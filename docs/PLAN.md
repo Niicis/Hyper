@@ -16,7 +16,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 1. ~~Installer Godot et créer le projet~~ (étape 1)
 2. ~~Un personnage (capsule) qui se déplace dans une salle 3D avec des murs ; la caméra le suit.~~ (étape 2)
 3. ~~Une première arme (l'épée) et son set d'attaques décrits en données, un ennemi qui poursuit le joueur et l'attaque.~~ (étape 3)
-4. Points de vie du joueur à l'écran, mort, et relance de la partie.
+4. ~~Points de vie du joueur à l'écran, mort (« Tu es mort »), retour au hub de démarrage, roulade.~~ (étape 4)
 5. Le socle du système d'effets (tags + effets en fichiers de données), avec 2 éléments qui interagissent.
 - **C'est fini quand** on joue 2 minutes, on meurt, on recommence, et on voit une réaction entre deux éléments.
 
@@ -45,7 +45,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 
 ## Jalon 5 : Contenu et progression
 - Boss, 2 ou 3 biomes, davantage d'ennemis, de sorts et d'objets.
-- Progression entre les parties (à décider ensemble : déblocages, monnaie, personnages…).
+- Progression entre les parties, autour du hub (à décider ensemble : déblocages, monnaie, choix de l'arme…).
 - Sauvegarde, statistiques, équilibrage.
 - **C'est fini quand** le jeu est « complet » et donne envie d'y revenir.
 

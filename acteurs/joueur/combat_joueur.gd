@@ -5,6 +5,7 @@
 # - bouton « attaque_speciale » : attaque spéciale, avec un temps de recharge.
 # Les valeurs (dégâts, portée...) ne sont pas ici : elles sont dans le fichier
 # de l'arme (donnees/armes/epee.tres). Ce script ne fait que les appliquer.
+class_name CombatJoueur
 extends Node3D
 
 # Les phases d'une attaque. C'est une « machine à états » : on est toujours
@@ -60,7 +61,11 @@ func _physics_process(delta: float) -> void:
 	if arme == null:
 		return
 	recharge_speciale = maxf(recharge_speciale - delta, 0.0)
-	_lire_commandes(delta)
+	# Pendant une roulade ou une fois mort, on ignore les boutons d'attaque.
+	if joueur.peut_agir():
+		_lire_commandes(delta)
+	else:
+		en_charge = false
 	_avancer_attaque(delta)
 	_mettre_a_jour_visuel()
 
@@ -211,6 +216,22 @@ func _mettre_a_jour_visuel() -> void:
 			Etat.RECUPERATION:
 				angle_epee = fin
 	pivot_epee.rotation.y = angle_epee
+
+
+# Vrai si on peut couper l'attaque en cours (pour une roulade) :
+# quand on n'attaque pas, ou pendant la récupération. Pas pendant que le coup part.
+func peut_etre_interrompu() -> bool:
+	return etat == Etat.LIBRE or etat == Etat.RECUPERATION
+
+
+# Arrête net l'attaque en cours, sans enchaîner (roulade, mort).
+func interrompre() -> void:
+	en_charge = false
+	demande_suivante = false
+	joueur.elan = Vector3.ZERO
+	joueur.peut_tourner = true
+	if etat != Etat.LIBRE:
+		_terminer_attaque()
 
 
 # Où en est-on de l'état actuel : 0 = au début, 1 = à la fin.

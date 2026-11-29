@@ -34,6 +34,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   committer les `.import` créés par l'éditeur.
 
 ## Points d'attention techniques
+- Scène principale : `niveaux/hub.tscn`. L'autoload `Jeu` (`systemes/jeu.gd`) gère les changements de scène.
+- Groupes utilisés : `joueur` (cible des ennemis, retiré à la mort), `ennemis` (cibles du joueur ;
+  une salle est terminée quand ce groupe est vide).
 - Les ressources (`epee.tres`, attaques des ennemis) sont partagées entre toutes les instances :
   pour faire évoluer l'arme d'UN personnage, travailler sur une copie (`arme.duplicate(true)`).
 

@@ -84,3 +84,33 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Fonction `static`** : une fonction qu'on appelle sur la classe elle-même (`ChiffreDegats.afficher(...)`).
 - **Lisibilité du combat** : chaque attaque a une préparation (on la voit venir), un moment actif
   (elle touche) et une récupération (on est vulnérable). C'est ce rythme qui rend un combat juste.
+
+---
+
+## Étape 4 : Vie, mort, hub et roulade
+
+**Ce qu'on a fait**
+- Un **hub** de départ (`niveaux/hub.tscn`) : le jeu démarre ici, avec le mannequin et un portail.
+- Des **portails** (`niveaux/commun/portail.tscn`) : vers la partie, ou retour au hub.
+- La salle de combat allume son portail de sortie quand tous les ennemis sont vaincus (`niveaux/commun/salle.gd`).
+- Un **HUD** (`interface/hud.tscn`) : barre de vie, aide des commandes, écran « Tu es mort ».
+- La **mort** du joueur : il s'effondre, les ennemis arrêtent de le viser, l'écran de mort apparaît.
+- La **roulade** (`acteurs/joueur/roulade.gd`) : esquive avec invulnérabilité et temps de recharge.
+- Le chef d'orchestre **`Jeu`** (`systemes/jeu.gd`) qui fait passer d'une scène à l'autre.
+
+**Notions apprises**
+- **Autoload** : un script chargé automatiquement au lancement, qui existe en permanence et
+  qu'on appelle de partout par son nom (`Jeu.aller_au_hub()`). Réglage : Projet > Paramètres du projet > Globals.
+- **Changer de scène** : `get_tree().change_scene_to_file(...)` remplace toute la scène actuelle.
+- **Scène principale** : celle qui se lance avec F5 (Projet > Paramètres du projet > Application > Exécuter).
+- **`Area3D`** : une zone qui détecte ce qui entre (signal `body_entered`), sans bloquer le passage.
+- **Interface (Control)** : `ProgressBar` (barre), `Label` (texte), `Button` (bouton) ; les
+  conteneurs (`CenterContainer`, `VBoxContainer`) rangent automatiquement leurs enfants.
+- **Ancres** : elles accrochent un élément d'interface à un bord de l'écran (la barre en haut à gauche,
+  l'aide en bas à gauche), quelle que soit la taille de l'écran.
+- **Pause** : `get_tree().paused = true` arrête tout, sauf les nœuds réglés sur « Process > Mode : Always »
+  (ici le HUD, pour que le bouton marche).
+- **`await`** : attendre un évènement (la fin d'un minuteur) avant de continuer la fonction.
+- **Focus** : l'élément d'interface qui reçoit le clavier ou la manette (Entrée / A valide le bouton).
+- **Frames d'invulnérabilité** : pendant une esquive, les coups ne comptent pas. C'est un grand
+  classique des jeux d'action, qui récompense le bon timing.

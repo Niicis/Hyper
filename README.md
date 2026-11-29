@@ -19,11 +19,11 @@ Contrôles : tactile, clavier/souris, manette.
 ## Organisation des dossiers
 
 ```
-niveaux/     salles et scènes de jeu (niveaux/commun/ : ce qui sert à toutes les salles, comme la caméra)
+niveaux/     le hub, les salles (niveaux/commun/ : caméra, portail, script de salle)
 acteurs/     joueur, ennemis, mannequin d'entraînement
-systemes/    les règles du jeu : combat (attaques, armes, points de vie), puis tags, effets, éléments
+systemes/    les règles du jeu : Jeu (changements de scène), combat (attaques, armes, points de vie), puis tags, effets, éléments
 donnees/     fichiers de données .tres : armes (puis éléments, sorts, objets…)
-interface/   affichages : chiffres de dégâts (puis menus, barres de vie, contrôles tactiles)
+interface/   affichages : HUD (barre de vie, écran de mort), chiffres de dégâts (puis menus, contrôles tactiles)
 docs/        plan et journal de bord
 ```
 

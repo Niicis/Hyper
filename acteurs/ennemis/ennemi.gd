@@ -48,8 +48,11 @@ func _physics_process(delta: float) -> void:
 		return
 	temps_dans_etat += delta
 	temps_flash = maxf(temps_flash - delta, 0.0)
-	# On cherche le joueur s'il n'est pas encore trouvé (ou s'il a disparu).
-	if cible == null or not is_instance_valid(cible):
+	# On oublie la cible si elle a disparu ou n'est plus visable (joueur mort).
+	if cible != null and (not is_instance_valid(cible) or not cible.is_in_group(GROUPE_CIBLES)):
+		cible = null
+	# On cherche le joueur s'il n'est pas encore trouvé.
+	if cible == null:
 		cible = get_tree().get_first_node_in_group(GROUPE_CIBLES) as Node3D
 
 	var vitesse_voulue := Vector3.ZERO

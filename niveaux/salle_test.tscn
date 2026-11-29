@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://xthw3jugjsl0" path="res://acteurs/joueur/joueur.tscn" id="1_joueur"]
 [ext_resource type="Script" uid="uid://bo6k4kl5kc5sy" path="res://niveaux/commun/camera_suiveuse.gd" id="2_camera"]
 [ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="3_ennemi"]
-[ext_resource type="PackedScene" uid="uid://c873280h6pckh" path="res://acteurs/mannequin/mannequin.tscn" id="4_mannequin"]
+[ext_resource type="PackedScene" uid="uid://bpn33u6vdh2vi" path="res://niveaux/commun/portail.tscn" id="4_portail"]
+[ext_resource type="PackedScene" uid="uid://bj8ky4wt5u0j2" path="res://interface/hud.tscn" id="5_hud"]
+[ext_resource type="Script" uid="uid://dje0utqldqisj" path="res://niveaux/commun/salle.gd" id="6_salle"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -57,7 +59,10 @@ size = Vector3(1.5, 2, 1.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_pilier"]
 size = Vector3(1.5, 2, 1.5)
 
-[node name="SalleTest" type="Node3D"]
+[node name="SalleTest" type="Node3D" node_paths=PackedStringArray("portail_sortie", "message")]
+script = ExtResource("6_salle")
+portail_sortie = NodePath("PortailSortie")
+message = NodePath("Interface/Message")
 
 [node name="Environnement" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_salle")
@@ -152,8 +157,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -7)
 [node name="Ennemi2" parent="Ennemis" instance=ExtResource("3_ennemi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -7.5)
 
-[node name="Mannequin" parent="." instance=ExtResource("4_mannequin")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 3)
+[node name="PortailSortie" parent="." instance=ExtResource("4_portail")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+destination = 1
+texte = "Retour au hub"
+actif_au_depart = false
 
 [node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("cible")]
 transform = Transform3D(1, 0, 0, 0, 0.6, 0.8, 0, -0.8, 0.6, 0, 12, 9)
@@ -162,16 +170,21 @@ fov = 50.0
 script = ExtResource("2_camera")
 cible = NodePath("../Joueur")
 
+[node name="Hud" parent="." instance=ExtResource("5_hud")]
+
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="Message" type="Label" parent="Interface"]
-offset_left = 24.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -420.0
 offset_top = 20.0
-offset_right = 924.0
-offset_bottom = 130.0
+offset_right = 420.0
+offset_bottom = 80.0
+grow_horizontal = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 20
-text = "Se déplacer : ZQSD, flèches ou stick gauche
-Attaquer : J, clic gauche ou X (maintenir puis relâcher = attaque chargée)
-Attaque spéciale : K, clic droit ou Y"
+theme_override_font_sizes/font_size = 22
+text = "Élimine tous les ennemis !"
+horizontal_alignment = 1

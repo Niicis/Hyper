@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://1w83faglg0ch" path="res://acteurs/joueur/combat_joueur.gd" id="3_combat"]
 [ext_resource type="Resource" uid="uid://cltl3fgx2qt2u" path="res://donnees/armes/epee.tres" id="4_epee"]
 [ext_resource type="Script" uid="uid://okemkbuib6av" path="res://systemes/combat/visuel_arc.gd" id="5_arc"]
+[ext_resource type="Script" uid="uid://bbcxw8fvi5sp4" path="res://acteurs/joueur/roulade.gd" id="6_roulade"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
 radius = 0.4
@@ -43,8 +44,8 @@ shape = SubResource("CapsuleShape3D_corps")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("CapsuleMesh_corps")
 
-[node name="Nez" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -0.45)
+[node name="Nez" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.45)
 mesh = SubResource("BoxMesh_nez")
 
 [node name="PointsDeVie" type="Node" parent="."]
@@ -65,3 +66,6 @@ mesh = SubResource("BoxMesh_lame")
 [node name="VisuelArc" type="MeshInstance3D" parent="Combat"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 script = ExtResource("5_arc")
+
+[node name="Roulade" type="Node" parent="."]
+script = ExtResource("6_roulade")

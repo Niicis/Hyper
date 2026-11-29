@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bpn33u6vdh2vi"]
+
+[ext_resource type="Script" uid="uid://bpg0kywj34wye" path="res://niveaux/commun/portail.gd" id="1_portail"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_zone"]
+height = 2.0
+radius = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_socle"]
+albedo_color = Color(0.2, 0.75, 1, 1)
+emission_enabled = true
+emission = Color(0.2, 0.75, 1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_socle"]
+material = SubResource("StandardMaterial3D_socle")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_halo"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.3, 0.85, 1, 0.25)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_halo"]
+material = SubResource("StandardMaterial3D_halo")
+top_radius = 0.9
+bottom_radius = 0.9
+height = 2.4
+
+[node name="Portail" type="Area3D"]
+script = ExtResource("1_portail")
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_zone")
+
+[node name="Socle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("CylinderMesh_socle")
+
+[node name="Halo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_halo")
+
+[node name="Etiquette" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0)
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+modulate = Color(0.75, 0.95, 1, 1)
+text = "Portail"
+font_size = 36
+outline_size = 8

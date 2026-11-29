@@ -37,6 +37,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - Si l'on change de salle pendant que des pièces volent vers le joueur, elles sont perdues.
 - Le coffre et le Shopper sont placés entre les portes : vérifier qu'ils ne gênent pas dans chaque salle.
 
+## Version web et mobile
+- Icône du jeu, écran de chargement et mode « application » (PWA) pour l'écran d'accueil de l'iPhone.
+- Performances de la version web sur iPhone à surveiller.
+
 ## Statistiques
 - Les dégâts comptés sont ceux du coup, même au-delà des points de vie restants (un coup de 20 sur
   un ennemi à 5 PV compte 20). À garder, ou à compter seulement les PV vraiment retirés ?

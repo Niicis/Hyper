@@ -11,6 +11,12 @@ Contrôles : tactile, clavier/souris, manette.
 - Sujets mis de côté pour le peaufinage : [docs/PEAUFINAGE.md](docs/PEAUFINAGE.md)
 - Journal de bord (ce qu'on a appris à chaque étape) : [docs/JOURNAL.md](docs/JOURNAL.md)
 
+## Jouer dans un navigateur (iPhone compris)
+
+À chaque mise à jour de la branche `main`, GitHub construit et publie une version web du jeu
+(workflow `.github/workflows/version_web.yml`). L'adresse est indiquée dans les réglages du dépôt :
+Settings > Pages. Sur iPhone : l'ouvrir dans Safari, puis Partager > « Sur l'écran d'accueil ».
+
 ## Ouvrir le projet
 
 1. Installer **Godot 4.7.2**, version « Standard » (pas la version .NET) : https://godotengine.org/download

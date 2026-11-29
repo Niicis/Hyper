@@ -271,3 +271,23 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Connexion de signal dans une scène** : `[connection signal="interagi" from="Pupitre/Interaction"
   to="MenuOutils" method="ouvrir"]` relie deux nœuds sans écrire de code (onglet Nœud > Signaux).
 - **Recharger une scène** : `get_tree().reload_current_scene()` remet tout à zéro.
+
+---
+
+## Étape 12 (jalon 4) : La version web automatique
+
+**Ce qu'on a fait**
+- Un **préréglage d'export « Web »** (`export_presets.cfg`).
+- Un **workflow GitHub Actions** (`.github/workflows/version_web.yml`) qui exporte le jeu et le publie
+  sur **GitHub Pages** à chaque mise à jour.
+- La version web utilise le moteur de rendu « Compatibility » (réglage `rendering_method.web`).
+
+**Notions apprises**
+- **Exporter** : transformer le projet Godot en jeu autonome (ici une page web : `index.html`,
+  `index.wasm`, `index.pck`…). Les « modèles d'export » sont les moteurs déjà compilés pour chaque plateforme.
+- **Intégration continue (CI)** : GitHub peut exécuter des tâches automatiquement à chaque envoi de code,
+  sur ses propres machines. Ici : lancer Godot sans écran (`--headless`), exporter, publier.
+- **Réglage par plateforme** : `renderer/rendering_method.web` ne s'applique qu'à la version web
+  (les navigateurs ne savent faire que le rendu « Compatibility »).
+- **Pourquoi pas d'application iPhone ?** Construire une application iOS exige un Mac (Xcode).
+  La version web permet de tester le tactile sur l'iPhone en attendant.

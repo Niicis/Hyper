@@ -1,0 +1,71 @@
+# Version web du jeu.
+# À chaque envoi (push) sur la branche main, GitHub :
+# 1. récupère le projet ;
+# 2. lance Godot (sans écran) pour exporter le jeu en version web ;
+# 3. publie le résultat sur GitHub Pages, à une adresse fixe qu'on ouvre
+#    dans un navigateur (par exemple Safari sur iPhone).
+name: Version web
+
+on:
+  push:
+    branches: [main]
+  # Permet aussi de relancer à la main depuis l'onglet « Actions » de GitHub.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Une seule publication à la fois : la plus récente remplace celle en cours.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  construire:
+    name: Exporter le jeu pour le web
+    runs-on: ubuntu-latest
+    # Une machine qui contient déjà Godot 4.7.2 et ses modèles d'export.
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Récupérer le projet
+        uses: actions/checkout@v4
+
+      - name: Ranger les modèles d'export là où Godot les cherche
+        run: |
+          if [ "$HOME" != "/root" ]; then
+            mkdir -v -p "$HOME/.local/share/godot/export_templates/"
+            mv "/root/.local/share/godot/export_templates/${GODOT_VERSION}.stable" \
+              "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          fi
+
+      - name: Importer le projet (première ouverture par Godot)
+        run: godot --headless --import || godot --headless --editor --quit
+
+      - name: Exporter la version web
+        run: |
+          mkdir -v -p build/web
+          godot --headless --verbose --export-release "Web" build/web/index.html
+          ls -la build/web
+
+      - name: Préparer la publication
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  publier:
+    name: Publier sur GitHub Pages
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - name: Publier
+        id: deploiement
+        uses: actions/deploy-pages@v4

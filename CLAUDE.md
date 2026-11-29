@@ -68,6 +68,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   applique `Element.statut`. Un statut peut en déclencher un autre au maximum de cumuls.
   Nouvel élément = `donnees/elements/*.tres` + son statut + ses bonus ajoutés à `donnees/bonus/catalogue.tres`.
 - Dégâts dans le temps : le porteur du composant `Statuts` doit avoir `subir_degats_statut(montant, statut, source)`.
+- Version web : `export_presets.cfg` (préréglage « Web », sans threads) + workflow
+  `.github/workflows/version_web.yml` (image `barichello/godot-ci:4.7.2`, GitHub Pages). Le web utilise le
+  rendu Compatibility : éviter les effets propres à Forward+/Mobile. Pas de Mac : pas de build iOS natif.
+  `export_presets.cfg` est versionné : n'y mettre JAMAIS de mot de passe (signature Android/iOS) ;
+  utiliser les secrets GitHub ou les réglages locaux de l'éditeur.
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
 - Après une grosse mise à jour (beaucoup de nouveaux `class_name`), rappeler de FERMER Godot avant le Pull

@@ -4,6 +4,7 @@
 # Jeux exportés (applications iPhone, Android, Mac...) : on ne les versionne pas.
 /exports/
 /android/
+/build/
 
 # Fichiers parasites des systèmes d'exploitation.
 .DS_Store

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cnevy81xoald2"]
 
-[ext_resource type="Script" uid="uid://cnqfy3si24vrc" path="res://niveaux/cube_tournant.gd" id="1_cube"]
+[ext_resource type="PackedScene" uid="uid://xthw3jugjsl0" path="res://acteurs/joueur/joueur.tscn" id="1_joueur"]
+[ext_resource type="Script" uid="uid://bo6k4kl5kc5sy" path="res://niveaux/commun/camera_suiveuse.gd" id="2_camera"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -27,11 +28,32 @@ size = Vector3(20, 1, 20)
 [sub_resource type="BoxShape3D" id="BoxShape3D_sol"]
 size = Vector3(20, 1, 20)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cube"]
-albedo_color = Color(0.95, 0.5, 0.15, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pierre"]
+albedo_color = Color(0.55, 0.53, 0.5, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_cube"]
-material = SubResource("StandardMaterial3D_cube")
+[sub_resource type="BoxMesh" id="BoxMesh_mur_long"]
+material = SubResource("StandardMaterial3D_pierre")
+size = Vector3(22, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mur_long"]
+size = Vector3(22, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mur_cote"]
+material = SubResource("StandardMaterial3D_pierre")
+size = Vector3(1, 2, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mur_cote"]
+size = Vector3(1, 2, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pilier"]
+albedo_color = Color(0.4, 0.38, 0.42, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pilier"]
+material = SubResource("StandardMaterial3D_pilier")
+size = Vector3(1.5, 2, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pilier"]
+size = Vector3(1.5, 2, 1.5)
 
 [node name="SalleTest" type="Node3D"]
 
@@ -42,11 +64,6 @@ environment = SubResource("Environment_salle")
 transform = Transform3D(0.819152, 0.469846, -0.32899, 0, 0.573576, 0.819152, 0.573576, -0.67101, 0.469846, 0, 10, 0)
 shadow_enabled = true
 
-[node name="Camera" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0.8, 0, -0.8, 0.6, 0, 12, 9)
-current = true
-fov = 50.0
-
 [node name="Sol" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
@@ -56,10 +73,81 @@ mesh = SubResource("BoxMesh_sol")
 [node name="Collision" type="CollisionShape3D" parent="Sol"]
 shape = SubResource("BoxShape3D_sol")
 
-[node name="CubeTournant" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("BoxMesh_cube")
-script = ExtResource("1_cube")
+[node name="Murs" type="Node3D" parent="."]
+
+[node name="MurNord" type="StaticBody3D" parent="Murs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -10.5)
+
+[node name="Forme" type="MeshInstance3D" parent="Murs/MurNord"]
+mesh = SubResource("BoxMesh_mur_long")
+
+[node name="Collision" type="CollisionShape3D" parent="Murs/MurNord"]
+shape = SubResource("BoxShape3D_mur_long")
+
+[node name="MurSud" type="StaticBody3D" parent="Murs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 10.5)
+
+[node name="Forme" type="MeshInstance3D" parent="Murs/MurSud"]
+mesh = SubResource("BoxMesh_mur_long")
+
+[node name="Collision" type="CollisionShape3D" parent="Murs/MurSud"]
+shape = SubResource("BoxShape3D_mur_long")
+
+[node name="MurOuest" type="StaticBody3D" parent="Murs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 1, 0)
+
+[node name="Forme" type="MeshInstance3D" parent="Murs/MurOuest"]
+mesh = SubResource("BoxMesh_mur_cote")
+
+[node name="Collision" type="CollisionShape3D" parent="Murs/MurOuest"]
+shape = SubResource("BoxShape3D_mur_cote")
+
+[node name="MurEst" type="StaticBody3D" parent="Murs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 1, 0)
+
+[node name="Forme" type="MeshInstance3D" parent="Murs/MurEst"]
+mesh = SubResource("BoxMesh_mur_cote")
+
+[node name="Collision" type="CollisionShape3D" parent="Murs/MurEst"]
+shape = SubResource("BoxShape3D_mur_cote")
+
+[node name="Obstacles" type="Node3D" parent="."]
+
+[node name="Pilier1" type="StaticBody3D" parent="Obstacles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, -3)
+
+[node name="Forme" type="MeshInstance3D" parent="Obstacles/Pilier1"]
+mesh = SubResource("BoxMesh_pilier")
+
+[node name="Collision" type="CollisionShape3D" parent="Obstacles/Pilier1"]
+shape = SubResource("BoxShape3D_pilier")
+
+[node name="Pilier2" type="StaticBody3D" parent="Obstacles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, -5)
+
+[node name="Forme" type="MeshInstance3D" parent="Obstacles/Pilier2"]
+mesh = SubResource("BoxMesh_pilier")
+
+[node name="Collision" type="CollisionShape3D" parent="Obstacles/Pilier2"]
+shape = SubResource("BoxShape3D_pilier")
+
+[node name="Pilier3" type="StaticBody3D" parent="Obstacles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 4)
+
+[node name="Forme" type="MeshInstance3D" parent="Obstacles/Pilier3"]
+mesh = SubResource("BoxMesh_pilier")
+
+[node name="Collision" type="CollisionShape3D" parent="Obstacles/Pilier3"]
+shape = SubResource("BoxShape3D_pilier")
+
+[node name="Joueur" parent="." instance=ExtResource("1_joueur")]
+
+[node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("cible")]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0.8, 0, -0.8, 0.6, 0, 12, 9)
+current = true
+fov = 50.0
+script = ExtResource("2_camera")
+cible = NodePath("../Joueur")
 
 [node name="Interface" type="CanvasLayer" parent="."]
 
@@ -71,5 +159,5 @@ offset_bottom = 100.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
-text = "Étape 1 réussie : Godot fonctionne !
-Sélectionne « CubeTournant » et change « Tours Par Seconde » dans l'Inspecteur."
+text = "Déplace-toi avec ZQSD, les flèches
+ou le stick gauche d'une manette."

@@ -3,6 +3,7 @@
 ## Le projet
 Roguelike 3D fantasy (Godot 4.7, GDScript), cœur du jeu = synergies entre éléments, sorts, objets,
 ennemis et terrain. Cibles : iPhone, iPad, Mac, puis Android. Plan : `docs/PLAN.md`.
+Décisions de design (à respecter, et à compléter à chaque décision) : `docs/DESIGN.md`.
 
 ## La personne avec qui tu travailles
 Aucune expérience en programmation : le projet sert aussi à apprendre. Donc :

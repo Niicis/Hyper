@@ -10,7 +10,7 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - Créé le projet Godot (`project.godot`) avec le moteur de rendu « Mobile », adapté aux
   iPhone, iPad et téléphones Android (il marche aussi sur Mac et PC).
 - Créé une salle de test : un sol, une lumière, un ciel, une caméra inclinée et un cube qui tourne.
-- Écrit le premier script : `niveaux/cube_tournant.gd`.
+- Écrit le premier script : `niveaux/cube_tournant.gd` (un cube qui tourne, retiré à l'étape 2).
 
 **Notions apprises**
 - **Projet** : un dossier qui contient un fichier `project.godot`. Tous les chemins du projet
@@ -26,3 +26,31 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **`@export`** : rend une variable réglable dans l'Inspecteur, sans toucher au code.
 - **Git** : chaque étape qui marche est enregistrée dans un « commit ». On peut toujours revenir
   à une version précédente, donc on peut expérimenter sans peur.
+
+---
+
+## Étape 2 : Un personnage qui se déplace dans une salle
+
+**Ce qu'on a fait**
+- Le joueur (`acteurs/joueur/`) : une capsule bleue avec un « nez » jaune qui montre où elle regarde.
+  Elle se déplace au clavier ou à la manette et pivote vers sa direction de marche.
+- La salle de test : quatre murs et trois piliers, pour tester les collisions.
+- Une caméra fixe qui suit le joueur en douceur (`niveaux/commun/camera_suiveuse.gd`).
+- Les contrôles : ZQSD (ou WASD sur un clavier QWERTY), les flèches, le stick gauche et la croix d'une manette.
+
+**Notions apprises**
+- **`CharacterBody3D`** : un corps physique pour personnage. C'est notre code qui fixe sa vitesse
+  (`velocity`), et `move_and_slide()` le déplace en glissant le long des murs.
+- **`StaticBody3D` + `CollisionShape3D`** : un objet immobile et solide (mur, sol, pilier).
+  La forme visible (`MeshInstance3D`) et la forme de collision sont deux nœuds séparés.
+- **`_physics_process(delta)`** : comme `_process`, mais appelée au rythme régulier de la physique
+  (60 fois par seconde). On y met les mouvements.
+- **Carte des contrôles (Input Map)** : on donne un nom à une action (`deplacement_gauche`) et on y
+  associe des touches et des boutons. Le code ne connaît que le nom de l'action, donc changer une touche
+  ne demande pas de toucher au code.
+- **Instancier une scène** : le joueur est une scène à part (`joueur.tscn`) placée dans la salle.
+  On pourra le placer dans n'importe quelle salle.
+- **`lerp`** (interpolation) : avancer d'une fraction du chemin restant, pour un mouvement doux
+  (caméra qui suit, personnage qui pivote).
+- **Interpolation physique** (réglage du projet) : Godot lisse l'affichage entre deux pas de physique,
+  ce qui évite les saccades sur les écrans rapides (120 ou 144 Hz).

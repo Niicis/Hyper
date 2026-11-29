@@ -7,6 +7,7 @@ Cibles : iPhone, iPad, Mac (App Store), puis Android (Google Play).
 Contrôles : tactile, clavier/souris, manette.
 
 - Plan du projet : [docs/PLAN.md](docs/PLAN.md)
+- Décisions de design : [docs/DESIGN.md](docs/DESIGN.md)
 - Journal de bord (ce qu'on a appris à chaque étape) : [docs/JOURNAL.md](docs/JOURNAL.md)
 
 ## Ouvrir le projet
@@ -18,8 +19,8 @@ Contrôles : tactile, clavier/souris, manette.
 ## Organisation des dossiers
 
 ```
-niveaux/     salles et scènes de jeu
-acteurs/     joueur et ennemis (à venir)
+niveaux/     salles et scènes de jeu (niveaux/commun/ : ce qui sert à toutes les salles, comme la caméra)
+acteurs/     joueur et ennemis
 systemes/    tags, effets, éléments : le moteur des synergies (à venir)
 donnees/     fichiers de données .tres : éléments, sorts, objets… (à venir)
 interface/   menus, barres de vie, contrôles tactiles (à venir)

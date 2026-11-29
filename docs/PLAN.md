@@ -10,12 +10,12 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 
 ## Jalon 0 : Installation
 - Installer Godot 4.7.2, récupérer le projet, le lancer.
-- **C'est fini quand** tu vois la salle de test et le cube qui tourne.
+- **C'est fini quand** le projet s'ouvre et se lance dans Godot.
 
 ## Jalon 1 : Prototype jouable
 1. ~~Installer Godot et créer le projet~~ (étape 1)
-2. Un personnage (capsule) qui se déplace dans une salle 3D avec des murs ; la caméra le suit.
-3. Une attaque de base, et un ennemi qui poursuit le joueur et l'attaque.
+2. ~~Un personnage (capsule) qui se déplace dans une salle 3D avec des murs ; la caméra le suit.~~ (étape 2)
+3. Une première arme et son set d'attaques (décrits en données), et un ennemi qui poursuit le joueur et l'attaque.
 4. Points de vie, mort, et relance de la partie.
 5. Le socle du système d'effets (tags + effets en fichiers de données), avec 2 éléments qui interagissent.
 - **C'est fini quand** on joue 2 minutes, on meurt, on recommence, et on voit une réaction entre deux éléments.
@@ -33,6 +33,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - Terrain réactif : l'herbe brûle, les flaques conduisent la foudre, la glace fait glisser, le poison explose au feu…
 - Sorts (actifs) et objets (passifs) décrits par des fichiers de ressources.
 - 5 à 8 ennemis avec leurs propres tags (ex. un élémentaire de feu immunisé au feu, qui enflamme le sol).
+- Les armes (une arme = une classe) et l'évolution de leur set d'attaques selon l'utilisation (voir `docs/DESIGN.md`).
 - Une salle « bac à sable » pour tester les combinaisons.
 - **C'est fini quand** on ajoute un nouvel élément ou un nouvel objet en créant des fichiers de données, sans réécrire le code existant.
 

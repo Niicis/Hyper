@@ -1,4 +1,4 @@
-# Plan du projet
+# Plan du projet : Hyper
 
 Roguelike 3D fantasy, combat en temps réel, caméra vue de dessus inclinée.
 Le cœur du jeu : **les synergies** entre sorts, objets, éléments, ennemis et terrain.
@@ -15,8 +15,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 ## Jalon 1 : Prototype jouable
 1. ~~Installer Godot et créer le projet~~ (étape 1)
 2. ~~Un personnage (capsule) qui se déplace dans une salle 3D avec des murs ; la caméra le suit.~~ (étape 2)
-3. Une première arme et son set d'attaques (décrits en données), et un ennemi qui poursuit le joueur et l'attaque.
-4. Points de vie, mort, et relance de la partie.
+3. ~~Une première arme (l'épée) et son set d'attaques décrits en données, un ennemi qui poursuit le joueur et l'attaque.~~ (étape 3)
+4. Points de vie du joueur à l'écran, mort, et relance de la partie.
 5. Le socle du système d'effets (tags + effets en fichiers de données), avec 2 éléments qui interagissent.
 - **C'est fini quand** on joue 2 minutes, on meurt, on recommence, et on voit une réaction entre deux éléments.
 

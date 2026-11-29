@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://xthw3jugjsl0" path="res://acteurs/joueur/joueur.tscn" id="1_joueur"]
 [ext_resource type="Script" uid="uid://bo6k4kl5kc5sy" path="res://niveaux/commun/camera_suiveuse.gd" id="2_camera"]
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="3_ennemi"]
+[ext_resource type="PackedScene" uid="uid://c873280h6pckh" path="res://acteurs/mannequin/mannequin.tscn" id="4_mannequin"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -142,6 +144,17 @@ shape = SubResource("BoxShape3D_pilier")
 
 [node name="Joueur" parent="." instance=ExtResource("1_joueur")]
 
+[node name="Ennemis" type="Node3D" parent="."]
+
+[node name="Ennemi1" parent="Ennemis" instance=ExtResource("3_ennemi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -7)
+
+[node name="Ennemi2" parent="Ennemis" instance=ExtResource("3_ennemi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -7.5)
+
+[node name="Mannequin" parent="." instance=ExtResource("4_mannequin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 3)
+
 [node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("cible")]
 transform = Transform3D(1, 0, 0, 0, 0.6, 0.8, 0, -0.8, 0.6, 0, 12, 9)
 current = true
@@ -154,10 +167,11 @@ cible = NodePath("../Joueur")
 [node name="Message" type="Label" parent="Interface"]
 offset_left = 24.0
 offset_top = 20.0
-offset_right = 824.0
-offset_bottom = 100.0
+offset_right = 924.0
+offset_bottom = 130.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 22
-text = "Déplace-toi avec ZQSD, les flèches
-ou le stick gauche d'une manette."
+theme_override_font_sizes/font_size = 20
+text = "Se déplacer : ZQSD, flèches ou stick gauche
+Attaquer : J, clic gauche ou X (maintenir puis relâcher = attaque chargée)
+Attaque spéciale : K, clic droit ou Y"

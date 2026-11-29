@@ -1,0 +1,171 @@
+# ennemi.gd
+# Un ennemi de base : il poursuit le joueur, prépare son attaque (il
+# s'allume et sa zone apparaît au sol : c'est le moment d'esquiver !),
+# frappe, puis reprend la poursuite. Un coup reçu l'étourdit un instant.
+class_name Ennemi
+extends CharacterBody3D
+
+# Sa machine à états (voir combat_joueur.gd pour l'explication).
+enum Etat { POURSUITE, PREPARATION, ACTIVE, RECUPERATION, ETOURDI, MORT }
+
+# L'ennemi frappe les nœuds du groupe « joueur ».
+const GROUPE_CIBLES: StringName = &"joueur"
+const FREINAGE_RECUL: float = 20.0
+const COULEUR_ALERTE: Color = Color(1.0, 0.6, 0.1)
+
+@export var vitesse: float = 3.0
+@export var vitesse_rotation: float = 8.0
+## Distance au joueur à partir de laquelle il commence son attaque.
+@export var distance_attaque: float = 1.5
+## Durée (s) pendant laquelle il est sonné après avoir reçu un coup.
+@export var duree_etourdissement: float = 0.35
+## Son attaque, décrite comme celles du joueur (une ressource Attaque).
+@export var attaque: Attaque
+@export var couleur: Color = Color(0.75, 0.15, 0.15)
+
+var etat: Etat = Etat.POURSUITE
+var temps_dans_etat: float = 0.0
+var cible: Node3D = null
+var recul: Vector3 = Vector3.ZERO
+var temps_flash: float = 0.0
+var cibles_touchees: Array[Node3D] = []
+var materiau := StandardMaterial3D.new()
+
+@onready var points_de_vie: PointsDeVie = $PointsDeVie
+@onready var corps: MeshInstance3D = $Corps
+@onready var collision: CollisionShape3D = $Collision
+@onready var visuel_arc: VisuelArc = $VisuelArc
+
+
+func _ready() -> void:
+	corps.material_override = materiau
+	# On « branche » le signal « mort » des points de vie sur notre fonction _mourir.
+	points_de_vie.mort.connect(_mourir)
+
+
+func _physics_process(delta: float) -> void:
+	if etat == Etat.MORT:
+		return
+	temps_dans_etat += delta
+	temps_flash = maxf(temps_flash - delta, 0.0)
+	# On cherche le joueur s'il n'est pas encore trouvé (ou s'il a disparu).
+	if cible == null or not is_instance_valid(cible):
+		cible = get_tree().get_first_node_in_group(GROUPE_CIBLES) as Node3D
+
+	var vitesse_voulue := Vector3.ZERO
+	match etat:
+		Etat.POURSUITE:
+			vitesse_voulue = _poursuivre(delta)
+		Etat.PREPARATION:
+			# Il ajuste encore sa visée pendant qu'il prend son élan.
+			_tourner_vers_cible(delta)
+			if temps_dans_etat >= attaque.duree_preparation:
+				cibles_touchees.clear()
+				_changer_etat(Etat.ACTIVE)
+		Etat.ACTIVE:
+			var vitesse_elan := attaque.avancee / maxf(attaque.duree_active, 0.01)
+			vitesse_voulue = direction_regard() * vitesse_elan
+			_toucher_les_cibles()
+			if temps_dans_etat >= attaque.duree_active:
+				_changer_etat(Etat.RECUPERATION)
+		Etat.RECUPERATION:
+			if temps_dans_etat >= attaque.duree_recuperation:
+				_changer_etat(Etat.POURSUITE)
+		Etat.ETOURDI:
+			if temps_dans_etat >= duree_etourdissement:
+				_changer_etat(Etat.POURSUITE)
+
+	velocity.x = vitesse_voulue.x + recul.x
+	velocity.z = vitesse_voulue.z + recul.z
+	recul = recul.move_toward(Vector3.ZERO, FREINAGE_RECUL * delta)
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	move_and_slide()
+	_mettre_a_jour_visuel()
+
+
+# Avance vers le joueur ; renvoie la vitesse voulue.
+func _poursuivre(delta: float) -> Vector3:
+	if cible == null:
+		return Vector3.ZERO
+	var vers_cible := cible.global_position - global_position
+	vers_cible.y = 0.0
+	_tourner_vers_cible(delta)
+	if attaque != null and vers_cible.length() <= distance_attaque:
+		_changer_etat(Etat.PREPARATION)
+		return Vector3.ZERO
+	return vers_cible.normalized() * vitesse
+
+
+func _tourner_vers_cible(delta: float) -> void:
+	if cible == null:
+		return
+	var vers_cible := cible.global_position - global_position
+	if Vector2(vers_cible.x, vers_cible.z).length() < 0.01:
+		return
+	var angle_cible := atan2(-vers_cible.x, -vers_cible.z)
+	rotation.y = lerp_angle(rotation.y, angle_cible, clampf(vitesse_rotation * delta, 0.0, 1.0))
+
+
+func _toucher_les_cibles() -> void:
+	for touche in attaque.trouver_cibles(self, direction_regard(), GROUPE_CIBLES):
+		if touche in cibles_touchees:
+			continue
+		cibles_touchees.append(touche)
+		if touche.has_method("recevoir_coup"):
+			var vers_touche := touche.global_position - global_position
+			touche.call("recevoir_coup", attaque.creer_coup(self, vers_touche))
+
+
+func _changer_etat(nouvel_etat: Etat) -> void:
+	etat = nouvel_etat
+	temps_dans_etat = 0.0
+
+
+func direction_regard() -> Vector3:
+	return -global_transform.basis.z
+
+
+# Appelée par une attaque du joueur qui nous touche.
+func recevoir_coup(coup: Coup) -> void:
+	if etat == Etat.MORT:
+		return
+	ChiffreDegats.afficher(self, coup.degats, Color.WHITE)
+	temps_flash = 0.12
+	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
+	recul = sens * coup.recul
+	# Le coup interrompt son attaque et l'étourdit un court instant.
+	_changer_etat(Etat.ETOURDI)
+	# En dernier : si ses points de vie tombent à 0, le signal « mort » appelle _mourir().
+	points_de_vie.subir_degats(coup.degats)
+
+
+func _mourir() -> void:
+	_changer_etat(Etat.MORT)
+	# Il quitte le groupe « ennemis » : on ne peut plus le viser.
+	remove_from_group(&"ennemis")
+	visuel_arc.cacher()
+	# set_deferred : on désactive la collision un peu plus tard, au bon moment pour la physique.
+	collision.set_deferred("disabled", true)
+	# Il rétrécit puis disparaît (queue_free supprime le nœud).
+	# TWEEN_PROCESS_PHYSICS : l'animation avance au rythme de la physique (plus fluide ici).
+	var animation := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	animation.tween_property(corps, "scale", Vector3(0.01, 0.01, 0.01), 0.3)
+	animation.tween_callback(queue_free)
+
+
+func _mettre_a_jour_visuel() -> void:
+	var couleur_affichee := couleur
+	if etat == Etat.PREPARATION:
+		# Il « s'allume » et sa zone apparaît de plus en plus nettement.
+		var avancement := clampf(temps_dans_etat / maxf(attaque.duree_preparation, 0.01), 0.0, 1.0)
+		couleur_affichee = couleur.lerp(COULEUR_ALERTE, avancement)
+		visuel_arc.montrer(attaque, 0.1 + 0.3 * avancement)
+	elif etat == Etat.ACTIVE:
+		visuel_arc.montrer(attaque, 0.6)
+	else:
+		visuel_arc.cacher()
+	# Blanc un court instant quand il est touché.
+	if temps_flash > 0.0:
+		couleur_affichee = Color.WHITE
+	materiau.albedo_color = couleur_affichee

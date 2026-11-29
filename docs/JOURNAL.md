@@ -54,3 +54,33 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   (caméra qui suit, personnage qui pivote).
 - **Interpolation physique** (réglage du projet) : Godot lisse l'affichage entre deux pas de physique,
   ce qui évite les saccades sur les écrans rapides (120 ou 144 Hz).
+
+---
+
+## Étape 3 : L'épée et un ennemi
+
+**Ce qu'on a fait**
+- Le socle du combat (`systemes/combat/`) : une **attaque** (`attaque.gd`), une **arme** et son set
+  d'attaques (`arme.gd`), le **coup** envoyé à une cible touchée (`coup.gd`), des **points de vie**
+  (`points_de_vie.gd`) et l'affichage au sol de la zone touchée (`visuel_arc.gd`).
+- L'épée (`donnees/armes/epee.tres`) : combo de 3 coups, attaque chargée, attaque spéciale.
+- Le combat du joueur (`acteurs/joueur/combat_joueur.gd`).
+- Un ennemi (`acteurs/ennemis/`) qui poursuit, prévient, frappe, et peut mourir.
+- Un mannequin d'entraînement (`acteurs/mannequin/`) qui affiche le total des dégâts d'une série.
+- Des chiffres de dégâts qui s'envolent (`interface/chiffre_degats.gd`).
+
+**Notions apprises**
+- **Ressource personnalisée** (`extends Resource` + `class_name`) : on invente notre propre type de
+  données (Attaque, Arme), qu'on enregistre dans un fichier `.tres` et qu'on règle dans l'Inspecteur.
+- **`class_name`** : donne un nom à un script pour que les autres puissent l'utiliser comme un type.
+- **Machine à états** (`enum` + `match`) : un personnage est toujours dans un seul état
+  (préparation, coup actif, récupération…), et des règles disent quand passer au suivant.
+- **Composant** : un nœud réutilisable qui ajoute une capacité (`PointsDeVie` sert au joueur ET aux ennemis).
+- **Signal** : un nœud annonce un évènement (« mort ») et d'autres s'y branchent avec `connect()`,
+  sans que l'émetteur ait besoin de les connaître.
+- **Groupes** : une étiquette posée sur des nœuds (« ennemis », « joueur ») pour les retrouver tous
+  d'un coup avec `get_tree().get_nodes_in_group()`.
+- **Tween** : faire varier une propriété en douceur dans le temps (le chiffre qui monte et s'efface).
+- **Fonction `static`** : une fonction qu'on appelle sur la classe elle-même (`ChiffreDegats.afficher(...)`).
+- **Lisibilité du combat** : chaque attaque a une préparation (on la voit venir), un moment actif
+  (elle touche) et une récupération (on est vulnérable). C'est ce rythme qui rend un combat juste.

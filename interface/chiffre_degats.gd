@@ -1,0 +1,45 @@
+# chiffre_degats.gd
+# Un chiffre qui s'envole au-dessus d'un personnage touché, puis s'efface.
+# Label3D : un texte placé dans le monde 3D.
+class_name ChiffreDegats
+extends Label3D
+
+const DUREE: float = 0.8
+
+
+# « static » : on appelle cette fonction sur la classe elle-même, sans avoir
+# besoin d'un chiffre déjà existant : ChiffreDegats.afficher(ennemi, 10, Color.WHITE)
+static func afficher(cible: Node3D, montant: float, couleur: Color) -> void:
+	var chiffre := ChiffreDegats.new()
+	chiffre.text = str(roundi(montant))
+	chiffre.modulate = couleur
+	# top_level : le chiffre ne suit pas les mouvements de son parent.
+	chiffre.top_level = true
+	# On l'ajoute à la salle (et pas à la cible, qui peut disparaître).
+	var salle: Node = cible.get_tree().current_scene
+	if salle == null:
+		salle = cible.get_parent()
+	salle.add_child(chiffre)
+	chiffre.global_position = cible.global_position + Vector3(randf_range(-0.3, 0.3), 2.2, 0.0)
+	chiffre.animer()
+
+
+func _ready() -> void:
+	billboard = BaseMaterial3D.BILLBOARD_ENABLED  # toujours tourné vers la caméra
+	no_depth_test = true  # visible même derrière un mur
+	font_size = 48
+	outline_size = 10
+	pixel_size = 0.01
+	# Il est animé hors du rythme de la physique : on ne le lisse pas.
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+
+
+func animer() -> void:
+	# Un « tween » fait varier une propriété en douceur pendant un temps donné.
+	# set_parallel(true) : les animations suivantes se jouent en même temps.
+	var animation := create_tween().set_parallel(true)
+	animation.tween_property(self, "position:y", position.y + 1.0, DUREE)
+	animation.tween_property(self, "modulate:a", 0.0, DUREE * 0.6).set_delay(DUREE * 0.4)
+	animation.tween_property(self, "outline_modulate:a", 0.0, DUREE * 0.6).set_delay(DUREE * 0.4)
+	# chain() : attendre la fin des animations, puis supprimer le chiffre.
+	animation.chain().tween_callback(queue_free)

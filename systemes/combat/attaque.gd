@@ -1,0 +1,84 @@
+# attaque.gd
+# Décrit UNE attaque : ses dégâts, la zone qu'elle touche, son rythme...
+# C'est une « ressource » : un paquet de données qu'on enregistre dans un
+# fichier .tres et qu'on règle dans l'Inspecteur, sans toucher au code.
+# Faire évoluer une arme, ce sera modifier ou remplacer ces données.
+# Les lignes qui commencent par ## s'affichent en bulle d'aide dans l'Inspecteur.
+class_name Attaque
+extends Resource
+
+# Rayon approximatif d'un personnage : une cible est touchée dès que son
+# bord entre dans la zone, pas seulement son centre.
+const RAYON_CIBLE: float = 0.4
+
+@export var nom: String = "Attaque"
+
+@export_group("Dégâts")
+## Points de vie retirés à la cible.
+@export var degats: float = 10.0
+## Force avec laquelle la cible est repoussée.
+@export var recul: float = 4.0
+
+@export_group("Zone touchée")
+## Distance maximale du coup, en mètres.
+@export var portee: float = 1.8
+## Largeur de l'arc devant le personnage, en degrés (360 = tout autour).
+@export_range(0.0, 360.0) var angle: float = 90.0
+
+@export_group("Rythme (en secondes)")
+## L'élan avant le coup : c'est ce qui permet à l'adversaire de le voir venir.
+@export var duree_preparation: float = 0.1
+## Le moment où le coup peut toucher.
+@export var duree_active: float = 0.12
+## Le temps de se remettre en garde après le coup.
+@export var duree_recuperation: float = 0.25
+
+@export_group("Mouvement")
+## Distance parcourue en avant pendant le coup (0 = sur place).
+@export var avancee: float = 0.0
+## Vitesse de déplacement autorisée pendant l'attaque (0 = immobile, 1 = normale).
+@export_range(0.0, 1.0) var facteur_deplacement: float = 0.2
+
+@export_group("Apparence")
+## Couleur de la zone affichée quand le coup part.
+@export var couleur: Color = Color(1, 1, 1)
+## Sens du coup d'épée : de gauche à droite, ou l'inverse.
+@export var balayage_inverse: bool = false
+
+
+# Renvoie la liste des cibles (nœuds du groupe « groupe ») qui se trouvent
+# dans la zone de l'attaque, devant « lanceur » dans la direction donnée.
+func trouver_cibles(lanceur: Node3D, direction: Vector3, groupe: StringName) -> Array[Node3D]:
+	var resultat: Array[Node3D] = []
+	# On travaille « vu de dessus » : on ignore la hauteur (axe Y).
+	var devant := Vector3(direction.x, 0.0, direction.z).normalized()
+	for noeud in lanceur.get_tree().get_nodes_in_group(groupe):
+		var cible := noeud as Node3D
+		if cible == null or cible == lanceur:
+			continue
+		var vers_cible := cible.global_position - lanceur.global_position
+		vers_cible.y = 0.0
+		var distance := vers_cible.length()
+		# Trop loin ?
+		if distance > portee + RAYON_CIBLE:
+			continue
+		# Collée à nous : touchée quel que soit l'angle.
+		if distance < 0.01:
+			resultat.append(cible)
+			continue
+		# Dans l'arc ? angle_to() donne l'angle (en radians) entre deux directions.
+		var ecart := rad_to_deg(devant.angle_to(vers_cible / distance))
+		if ecart <= angle / 2.0:
+			resultat.append(cible)
+	return resultat
+
+
+# Fabrique le « coup » qu'on envoie à une cible touchée.
+func creer_coup(lanceur: Node3D, direction: Vector3) -> Coup:
+	var coup := Coup.new()
+	coup.source = lanceur
+	coup.attaque = self
+	coup.degats = degats
+	coup.recul = recul
+	coup.direction = direction
+	return coup

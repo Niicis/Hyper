@@ -1,7 +1,7 @@
 # Consignes pour Claude
 
 ## Le projet
-Roguelike 3D fantasy (Godot 4.7, GDScript), cœur du jeu = synergies entre éléments, sorts, objets,
+**Hyper** (nom provisoire) : roguelike 3D fantasy (Godot 4.7, GDScript), cœur du jeu = synergies entre éléments, sorts, objets,
 ennemis et terrain. Cibles : iPhone, iPad, Mac, puis Android. Plan : `docs/PLAN.md`.
 Décisions de design (à respecter, et à compléter à chaque décision) : `docs/DESIGN.md`.
 
@@ -32,6 +32,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - générer les UID au format Godot : base 34, chiffres `a`-`y` puis `0`-`8`, à partir d'un entier aléatoire sur 63 bits.
 - éviter les fichiers à importer (images, sons) tant que possible ; s'il y en a, prévenir qu'il faudra
   committer les `.import` créés par l'éditeur.
+
+## Points d'attention techniques
+- Les ressources (`epee.tres`, attaques des ennemis) sont partagées entre toutes les instances :
+  pour faire évoluer l'arme d'UN personnage, travailler sur une copie (`arme.duplicate(true)`).
 
 ## Vérifications avant chaque commit
 - Syntaxe GDScript : `gdparse` et `gdlint` (paquet PyPI `gdtoolkit`, à installer dans un venv).

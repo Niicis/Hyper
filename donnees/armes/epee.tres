@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="Arme" format=3 uid="uid://cltl3fgx2qt2u"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_attaque"]
+[ext_resource type="Script" uid="uid://blbvxkkqidc52" path="res://systemes/combat/arme.gd" id="2_arme"]
+
+[sub_resource type="Resource" id="Resource_taille"]
+script = ExtResource("1_attaque")
+nom = "Taille"
+degats = 10.0
+recul = 4.0
+portee = 1.8
+angle = 100.0
+duree_preparation = 0.08
+duree_active = 0.12
+duree_recuperation = 0.25
+avancee = 0.3
+facteur_deplacement = 0.25
+couleur = Color(1, 1, 1, 1)
+balayage_inverse = false
+
+[sub_resource type="Resource" id="Resource_revers"]
+script = ExtResource("1_attaque")
+nom = "Revers"
+degats = 10.0
+recul = 4.0
+portee = 1.8
+angle = 100.0
+duree_preparation = 0.08
+duree_active = 0.12
+duree_recuperation = 0.25
+avancee = 0.3
+facteur_deplacement = 0.25
+couleur = Color(1, 1, 1, 1)
+balayage_inverse = true
+
+[sub_resource type="Resource" id="Resource_coup_puissant"]
+script = ExtResource("1_attaque")
+nom = "Coup puissant"
+degats = 20.0
+recul = 9.0
+portee = 2.2
+angle = 150.0
+duree_preparation = 0.18
+duree_active = 0.15
+duree_recuperation = 0.45
+avancee = 0.8
+facteur_deplacement = 0.1
+couleur = Color(1, 0.95, 0.7, 1)
+balayage_inverse = false
+
+[sub_resource type="Resource" id="Resource_tourbillon"]
+script = ExtResource("1_attaque")
+nom = "Tourbillon"
+degats = 30.0
+recul = 10.0
+portee = 2.6
+angle = 360.0
+duree_preparation = 0.05
+duree_active = 0.35
+duree_recuperation = 0.5
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.55, 0.1, 1)
+balayage_inverse = false
+
+[sub_resource type="Resource" id="Resource_estoc"]
+script = ExtResource("1_attaque")
+nom = "Estoc"
+degats = 25.0
+recul = 7.0
+portee = 1.6
+angle = 50.0
+duree_preparation = 0.12
+duree_active = 0.25
+duree_recuperation = 0.4
+avancee = 4.0
+facteur_deplacement = 0.0
+couleur = Color(0.3, 0.85, 1, 1)
+balayage_inverse = false
+
+[resource]
+script = ExtResource("2_arme")
+nom = "Épée"
+combo = Array[ExtResource("1_attaque")]([SubResource("Resource_taille"), SubResource("Resource_revers"), SubResource("Resource_coup_puissant")])
+delai_enchainement = 0.6
+attaque_chargee = SubResource("Resource_tourbillon")
+duree_charge = 0.45
+attaque_speciale = SubResource("Resource_estoc")
+recharge_speciale = 2.5

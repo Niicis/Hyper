@@ -1,4 +1,4 @@
-# Roguelike (titre provisoire)
+# Hyper
 
 Roguelike 3D fantasy en temps réel, vue de dessus inclinée, centré sur les **synergies** :
 sorts, objets, éléments (feu, glace, poison, foudre…), ennemis et terrain interagissent entre eux.
@@ -20,10 +20,10 @@ Contrôles : tactile, clavier/souris, manette.
 
 ```
 niveaux/     salles et scènes de jeu (niveaux/commun/ : ce qui sert à toutes les salles, comme la caméra)
-acteurs/     joueur et ennemis
-systemes/    tags, effets, éléments : le moteur des synergies (à venir)
-donnees/     fichiers de données .tres : éléments, sorts, objets… (à venir)
-interface/   menus, barres de vie, contrôles tactiles (à venir)
+acteurs/     joueur, ennemis, mannequin d'entraînement
+systemes/    les règles du jeu : combat (attaques, armes, points de vie), puis tags, effets, éléments
+donnees/     fichiers de données .tres : armes (puis éléments, sorts, objets…)
+interface/   affichages : chiffres de dégâts (puis menus, barres de vie, contrôles tactiles)
 docs/        plan et journal de bord
 ```
 

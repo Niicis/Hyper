@@ -1,0 +1,34 @@
+# Sujets de peaufinage
+
+Tous les sujets mis de côté « pour le peaufinage ». On les traitera **tous ensemble**, lors d'une
+étape de peaufinage. À ce moment-là, Claude rappelle la liste complète, et on décide ensemble
+quoi faire de chacun (le faire, le modifier, l'abandonner).
+
+On ajoute ici chaque nouveau sujet dès qu'il apparaît.
+
+---
+
+## Synergies et éléments
+- **Réactions entre éléments** : que se passe-t-il quand le feu et la foudre se rencontrent sur
+  un même ennemi ? (plus tard : entre tous les éléments). Reporté à l'étape 5.
+- **Couleur d'une attaque à deux éléments** : si une partie du set porte le feu ET la foudre, la zone
+  et la lame n'affichent que la couleur du dernier élément ajouté.
+
+## Bonus et progression
+- **Autres sortes de bonus de niveau** (améliorations de PV, dégâts, vitesse, recharge ; soin) :
+  écartés à l'étape 5, à reconsidérer.
+- **Équilibrage** des valeurs : dégâts et rythme de l'épée, points de vie, expérience par ennemi et
+  par niveau, brûlure (5/s pendant 3 s), foudre (5 charges, 1 s d'étourdissement, 4 s avant effacement).
+
+## Combat et ennemis
+- **Étourdissement à chaque coup** : pour le prototype, chaque coup interrompt l'ennemi. À revoir
+  (certains ennemis pourraient résister, sinon le joueur peut les « bloquer » en frappant sans arrêt).
+- **Déplacement des ennemis** : ils foncent tout droit et peuvent rester coincés derrière un pilier
+  (il faudra un vrai calcul de chemin).
+- **Apparition des ennemis** : ils apparaissent d'un coup, sans prévenir, parfois près du joueur.
+
+## Ressenti (« game feel »)
+- Tremblement de l'écran, micro-pause à l'impact, flash, petits ralentis.
+
+## Petits défauts connus
+- Si le portail de sortie s'allume juste sous le joueur, il faut en sortir puis y revenir pour l'utiliser.

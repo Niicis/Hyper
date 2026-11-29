@@ -4,6 +4,9 @@
 **Hyper** (nom provisoire) : roguelike 3D fantasy (Godot 4.7, GDScript), cœur du jeu = synergies entre éléments, sorts, objets,
 ennemis et terrain. Cibles : iPhone, iPad, Mac, puis Android. Plan : `docs/PLAN.md`.
 Décisions de design (à respecter, et à compléter à chaque décision) : `docs/DESIGN.md`.
+Sujets de peaufinage : `docs/PEAUFINAGE.md`. **Y ajouter chaque sujet mis de côté « pour le peaufinage »**
+(par la personne, ou défaut connu qu'on laisse pour plus tard). Quand on arrive à l'étape de peaufinage,
+ou quand la personne en parle, **lui rappeler TOUS les sujets de ce fichier** pour qu'elle décide quoi faire.
 
 ## La personne avec qui tu travailles
 Aucune expérience en programmation : le projet sert aussi à apprendre. Donc :

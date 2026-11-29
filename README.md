@@ -8,6 +8,7 @@ Contrôles : tactile, clavier/souris, manette.
 
 - Plan du projet : [docs/PLAN.md](docs/PLAN.md)
 - Décisions de design : [docs/DESIGN.md](docs/DESIGN.md)
+- Sujets mis de côté pour le peaufinage : [docs/PEAUFINAGE.md](docs/PEAUFINAGE.md)
 - Journal de bord (ce qu'on a appris à chaque étape) : [docs/JOURNAL.md](docs/JOURNAL.md)
 
 ## Ouvrir le projet

@@ -64,7 +64,7 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 | **Foudre** | **1 charge de foudre** par coup. À **5 charges**, la cible est **étourdie 1 s** (elle ne bouge plus et n'attaque plus) et les charges disparaissent. Les charges s'effacent après 4 s sans nouveau coup. |
 - Les éléments, les statuts et les bonus sont des fichiers de données (`donnees/elements/`,
   `donnees/statuts/`, `donnees/bonus/`).
-- **Réaction feu + foudre : aucune pour l'instant** (décision reportée).
+- **Réaction feu + foudre : aucune pour l'instant**, reportée au peaufinage (`docs/PEAUFINAGE.md`).
 
 ### La salle de combat
 - Les ennemis arrivent en **3 vagues** (2, puis 3, puis 4 ennemis) ; le portail de retour s'allume après la dernière.
@@ -77,9 +77,8 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 ---
 
 ## À décider
-- Forme du set d'attaques : un combo sur un seul bouton, ou plusieurs boutons ?
 - Moment du choix de l'arme : dans le hub avant la partie (comme une classe), ou pendant la partie ?
 - Ce qu'on trouvera dans le hub plus tard (personnages, améliorations, choix de l'arme…).
 - Facteurs d'évolution du set (utilisation, éléments, objets…) et leur durée : pendant la partie seulement, ou d'une partie à l'autre ?
-- La réaction entre le feu et la foudre (et plus tard entre tous les éléments).
-- D'autres sortes de bonus de niveau (améliorations, soin…) : écartées pour l'instant.
+- Sujets reportés au peaufinage (réactions entre éléments, autres bonus, équilibrage…) :
+  voir `docs/PEAUFINAGE.md`.

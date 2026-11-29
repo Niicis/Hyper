@@ -18,7 +18,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 3. ~~Une première arme (l'épée) et son set d'attaques décrits en données, un ennemi qui poursuit le joueur et l'attaque.~~ (étape 3)
 4. ~~Points de vie du joueur à l'écran, mort (« Tu es mort »), retour au hub de démarrage, roulade.~~ (étape 4)
 5. ~~Le socle du système d'effets (éléments, statuts en fichiers de données), le feu et la foudre, l'expérience et les bonus de niveau.~~ (étape 5)
-   Reste à décider : la réaction entre le feu et la foudre (voir `docs/DESIGN.md`).
+   La réaction entre le feu et la foudre est reportée au peaufinage (voir `docs/PEAUFINAGE.md`).
 - **C'est fini quand** on joue 2 minutes, on meurt, on recommence, et on voit une réaction entre deux éléments.
 
 ## Jalon 2 : La boucle roguelike
@@ -50,9 +50,10 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - Sauvegarde, statistiques, équilibrage.
 - **C'est fini quand** le jeu est « complet » et donne envie d'y revenir.
 
-## Jalon 6 : Habillage
+## Jalon 6 : Habillage et peaufinage
 - Modèles 3D simples (low-poly), animations, effets visuels, sons et musique, menus.
-- « Game feel » : tremblement de l'écran, flash à l'impact, petits ralentis…
+- **Peaufinage** : on reprend ensemble **tous** les sujets mis de côté dans `docs/PEAUFINAGE.md`
+  (réactions entre éléments, équilibrage, ressenti des coups…). On peut avancer cette étape si besoin.
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

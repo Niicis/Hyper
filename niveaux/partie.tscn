@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cyertmumw0c0y" path="res://niveaux/commun/coffre.tscn" id="11_coffre"]
 [ext_resource type="PackedScene" uid="uid://ddc52gflr8k0o" path="res://acteurs/pnj/shopper.tscn" id="12_shopper"]
 [ext_resource type="Resource" uid="uid://wtln2am0bkcf" path="res://donnees/salles/tresor.tres" id="13_tresor"]
+[ext_resource type="Script" uid="uid://c5nt7i4w1he2m" path="res://interface/message_lieu.gd" id="90_message"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -68,16 +69,9 @@ cible = NodePath("../Joueur")
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="Message" type="Label" parent="Interface"]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -420.0
-offset_top = 20.0
-offset_right = 420.0
-offset_bottom = 80.0
-grow_horizontal = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "Salle 1 / 6 : Combat"
 horizontal_alignment = 1
+script = ExtResource("90_message")

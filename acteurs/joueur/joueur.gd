@@ -134,6 +134,30 @@ func direction_regard() -> Vector3:
 	return -global_transform.basis.z
 
 
+# Aide à la visée (commandes tactiles) : le personnage se tourne d'un coup vers
+# l'ennemi le plus proche, s'il y en a un à moins de « portee » mètres.
+# Rien ne se passe pendant qu'un coup frappe ou qu'on roule (on ne peut pas tourner).
+func viser_ennemi_proche(portee: float) -> void:
+	if est_mort or not peut_tourner or statuts.est_immobilise():
+		return
+	var cible: Node3D = null
+	var distance_min := portee
+	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
+		var ennemi := noeud as Node3D
+		if ennemi == null:
+			continue
+		# On compare les distances « au sol » (sans tenir compte de la hauteur).
+		var ecart := ennemi.global_position - global_position
+		ecart.y = 0.0
+		if ecart.length() < distance_min:
+			distance_min = ecart.length()
+			cible = ennemi
+	if cible == null:
+		return
+	var direction := cible.global_position - global_position
+	rotation.y = atan2(-direction.x, -direction.z)
+
+
 # Le joueur peut-il attaquer ? (pas mort, pas en pleine roulade, pas étourdi)
 func peut_agir() -> bool:
 	return not est_mort and not roulade.en_cours and not statuts.est_immobilise()

@@ -1,8 +1,10 @@
 # maitre_armes.gd
 # Le maître d'armes, un personnage (PNJ) du hub. Quand le joueur est à côté de
-# lui, un texte l'invite à parler ; avec le bouton « interagir » (E ou B),
-# il ouvre le menu des armes : avancement de chaque arme et choix du combo.
+# lui, un texte l'invite à parler ; avec le bouton « interagir » (E ou B, ou le
+# bouton tactile), il ouvre le menu des armes : avancement de chaque arme et choix du combo.
 extends StaticBody3D
+
+const TEXTE_INVITE: String = "E ou B : parler"
 
 var joueur_proche: bool = false
 
@@ -12,6 +14,8 @@ var joueur_proche: bool = false
 
 
 func _ready() -> void:
+	# Le groupe « interactifs » : voir interactif.gd (bouton tactile pour interagir).
+	add_to_group(&"interactifs")
 	invite.visible = false
 	zone_dialogue.body_entered.connect(_quand_un_corps_entre)
 	zone_dialogue.body_exited.connect(_quand_un_corps_sort)
@@ -19,17 +23,27 @@ func _ready() -> void:
 
 # Quand le menu est ouvert, le jeu est en pause : cette fonction ne tourne plus.
 func _process(_delta: float) -> void:
-	if joueur_proche and not menu.est_ouvert() and Input.is_action_just_pressed("interagir"):
+	invite.visible = joueur_proche
+	var texte := texte_action() if Ecran.tactile else TEXTE_INVITE
+	if invite.text != texte:
+		invite.text = texte
+	if peut_interagir() and Input.is_action_just_pressed("interagir"):
 		menu.ouvrir()
+
+
+func peut_interagir() -> bool:
+	return joueur_proche and not menu.est_ouvert()
+
+
+func texte_action() -> String:
+	return Interactif.extraire_action(TEXTE_INVITE)
 
 
 func _quand_un_corps_entre(corps: Node3D) -> void:
 	if corps is Joueur:
 		joueur_proche = true
-		invite.visible = true
 
 
 func _quand_un_corps_sort(corps: Node3D) -> void:
 	if corps is Joueur:
 		joueur_proche = false
-		invite.visible = false

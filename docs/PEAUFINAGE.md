@@ -28,7 +28,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 ## Maîtrise des armes
 - **Seuils de déblocage** des coups (30, 80, 150, 250) volontairement rapides pour les tests : à ralentir.
 - **Équilibrage des nouveaux coups** (Fente, Moulinet, Fauchage, Écrasement).
-- **Menu du maître d'armes** : simple et fonctionnel ; à embellir (et à adapter au tactile au jalon 4).
+- **Menu du maître d'armes** : simple et fonctionnel ; à embellir (adapté aux écrans étroits à l'étape 13).
 
 ## Sorts, objets, or
 - **Équilibrage** : dégâts et recharges des sorts, effets et prix des objets, or lâché par les ennemis,
@@ -40,6 +40,15 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 ## Version web et mobile
 - Icône du jeu, écran de chargement et mode « application » (PWA) pour l'écran d'accueil de l'iPhone.
 - Performances de la version web sur iPhone à surveiller.
+- **Boutons tactiles** : taille et place à régler à l'usage ; des icônes à la place des mots ;
+  vibrations au toucher.
+- **Caméra en portrait** (inclinaison 64°, distance 16 m, largeur de vue 52°) : à régler sur l'iPhone.
+  On voit le « vide » au-delà des murs des salles.
+- **Téléphone tenu à l'horizontale** : l'affichage s'adapte mais n'est pas soigné (Safari ne permet pas
+  de bloquer l'orientation).
+- **Faire défiler un menu au doigt** : ne marche pas si l'on commence le geste sur un bouton
+  (il faut glisser à côté des boutons).
+- **Aide à la visée** : portées (7 m, 14 m) à équilibrer ; viser plutôt l'ennemi devant soi que le plus proche ?
 
 ## Statistiques
 - Les dégâts comptés sont ceux du coup, même au-delà des points de vie restants (un coup de 20 sur

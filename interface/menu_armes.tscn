@@ -50,23 +50,31 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.7)
 
-[node name="Centre" type="CenterContainer" parent="."]
+[node name="Defilement" type="ScrollContainer" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
 
-[node name="Panneau" type="PanelContainer" parent="Centre"]
+[node name="Centre" type="CenterContainer" parent="Defilement"]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Panneau" type="PanelContainer" parent="Defilement/Centre"]
+layout_mode = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_panneau")
 
-[node name="Boite" type="VBoxContainer" parent="Centre/Panneau"]
+[node name="Boite" type="VBoxContainer" parent="Defilement/Centre/Panneau"]
 custom_minimum_size = Vector2(720, 0)
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Titre" type="Label" parent="Centre/Panneau/Boite"]
+[node name="Titre" type="Label" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -75,101 +83,103 @@ theme_override_font_sizes/font_size = 32
 text = "Maître d'armes"
 horizontal_alignment = 1
 
-[node name="Onglets" type="HBoxContainer" parent="Centre/Panneau/Boite"]
+[node name="Onglets" type="HBoxContainer" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="BoutonArmes" type="Button" parent="Centre/Panneau/Boite/Onglets"]
+[node name="BoutonArmes" type="Button" parent="Defilement/Centre/Panneau/Boite/Onglets"]
 custom_minimum_size = Vector2(180, 42)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Armes"
 
-[node name="BoutonSorts" type="Button" parent="Centre/Panneau/Boite/Onglets"]
+[node name="BoutonSorts" type="Button" parent="Defilement/Centre/Panneau/Boite/Onglets"]
 custom_minimum_size = Vector2(180, 42)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Sorts"
 
-[node name="PageArmes" type="VBoxContainer" parent="Centre/Panneau/Boite"]
+[node name="PageArmes" type="VBoxContainer" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Armes" type="HBoxContainer" parent="Centre/Panneau/Boite/PageArmes"]
+[node name="Armes" type="HBoxContainer" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="InfosArme" type="Label" parent="Centre/Panneau/Boite/PageArmes"]
+[node name="InfosArme" type="Label" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="BarreProgression" type="ProgressBar" parent="Centre/Panneau/Boite/PageArmes"]
+[node name="BarreProgression" type="ProgressBar" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
 custom_minimum_size = Vector2(0, 14)
 layout_mode = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_fond_barre")
 theme_override_styles/fill = SubResource("StyleBoxFlat_barre")
 show_percentage = false
 
-[node name="TitreCombo" type="Label" parent="Centre/Panneau/Boite/PageArmes"]
+[node name="TitreCombo" type="Label" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
 theme_override_font_sizes/font_size = 20
 text = "Ton combo (3 coups maximum)"
 
-[node name="Emplacements" type="HBoxContainer" parent="Centre/Panneau/Boite/PageArmes"]
+[node name="Emplacements" type="HBoxContainer" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="TitreCoups" type="Label" parent="Centre/Panneau/Boite/PageArmes"]
+[node name="TitreCoups" type="Label" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
 theme_override_font_sizes/font_size = 20
 text = "Coups de l'arme"
 
-[node name="Coups" type="GridContainer" parent="Centre/Panneau/Boite/PageArmes"]
+[node name="Coups" type="GridContainer" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
 layout_mode = 2
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 8
 columns = 2
 
-[node name="PageSorts" type="VBoxContainer" parent="Centre/Panneau/Boite"]
+[node name="PageSorts" type="VBoxContainer" parent="Defilement/Centre/Panneau/Boite"]
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="TitreSorts" type="Label" parent="Centre/Panneau/Boite/PageSorts"]
+[node name="TitreSorts" type="Label" parent="Defilement/Centre/Panneau/Boite/PageSorts"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
 theme_override_font_sizes/font_size = 20
 text = "Les sorts (un seul à la fois ; d'autres se trouvent dans les trésors)"
+autowrap_mode = 3
 
-[node name="Sorts" type="VBoxContainer" parent="Centre/Panneau/Boite/PageSorts"]
+[node name="Sorts" type="VBoxContainer" parent="Defilement/Centre/Panneau/Boite/PageSorts"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Aide" type="Label" parent="Centre/Panneau/Boite"]
+[node name="Aide" type="Label" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Actions" type="HBoxContainer" parent="Centre/Panneau/Boite"]
+[node name="Actions" type="HBoxContainer" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="BoutonRetirer" type="Button" parent="Centre/Panneau/Boite/Actions"]
+[node name="BoutonRetirer" type="Button" parent="Defilement/Centre/Panneau/Boite/Actions"]
 custom_minimum_size = Vector2(220, 46)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Retirer le coup"
 
-[node name="BoutonFermer" type="Button" parent="Centre/Panneau/Boite/Actions"]
+[node name="BoutonFermer" type="Button" parent="Defilement/Centre/Panneau/Boite/Actions"]
 custom_minimum_size = Vector2(160, 46)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18

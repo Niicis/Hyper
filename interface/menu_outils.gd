@@ -5,8 +5,14 @@
 # - se soigner, devenir invincible, gagner un niveau, gagner de l'or, tout réinitialiser.
 # Les listes viennent des catalogues : un nouvel ennemi, sort ou objet ajouté
 # à ces listes apparaît automatiquement ici.
+# Sur un écran étroit, le menu est moins large (les boutons passent à la ligne)
+# et on peut le faire défiler du doigt.
 class_name MenuOutils
 extends CanvasLayer
+
+# Largeur du contenu du menu, au plus ; et la place prise par les marges (panneau + écran).
+const LARGEUR_MAX: float = 820.0
+const MARGES: float = 80.0
 
 ## Les ennemis qu'on peut faire apparaître.
 @export var ennemis: Array[PackedScene] = []
@@ -17,23 +23,30 @@ extends CanvasLayer
 ## Où apparaissent les ennemis.
 @export var point_apparition: Node3D
 
-@onready var boite_ennemis: HFlowContainer = $Centre/Panneau/Boite/Ennemis
-@onready var boite_elements: HFlowContainer = $Centre/Panneau/Boite/Elements
-@onready var boite_tresors: HFlowContainer = $Centre/Panneau/Boite/Tresors
-@onready var boite_joueur: HFlowContainer = $Centre/Panneau/Boite/Joueur
-@onready var aide: Label = $Centre/Panneau/Boite/Aide
-@onready var bouton_fermer: Button = $Centre/Panneau/Boite/BoutonFermer
+@onready var boite: VBoxContainer = $Defilement/Centre/Panneau/Boite
+@onready var boite_ennemis: HFlowContainer = $Defilement/Centre/Panneau/Boite/Ennemis
+@onready var boite_elements: HFlowContainer = $Defilement/Centre/Panneau/Boite/Elements
+@onready var boite_tresors: HFlowContainer = $Defilement/Centre/Panneau/Boite/Tresors
+@onready var boite_joueur: HFlowContainer = $Defilement/Centre/Panneau/Boite/Joueur
+@onready var aide: Label = $Defilement/Centre/Panneau/Boite/Aide
+@onready var bouton_fermer: Button = $Defilement/Centre/Panneau/Boite/BoutonFermer
 
 
 func _ready() -> void:
 	visible = false
 	bouton_fermer.pressed.connect(fermer)
+	Ecran.disposition_changee.connect(_adapter_a_l_ecran)
 
 
 func ouvrir() -> void:
+	_adapter_a_l_ecran()
 	get_tree().paused = true
 	visible = true
 	_construire("Choisis un outil.")
+
+
+func _adapter_a_l_ecran() -> void:
+	boite.custom_minimum_size.x = minf(LARGEUR_MAX, Ecran.largeur() - MARGES)
 
 
 func fermer() -> void:

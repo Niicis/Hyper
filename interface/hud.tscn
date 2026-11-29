@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dngyfo5ibk6lc" path="res://interface/hud.gd" id="1_hud"]
 [ext_resource type="Resource" uid="uid://o17jihswkb4c" path="res://donnees/bonus/catalogue.tres" id="2_catalogue"]
+[ext_resource type="Script" uid="uid://bquamv648e5w2" path="res://interface/commandes_tactiles.gd" id="3_commandes"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fond"]
 bg_color = Color(0.08, 0.08, 0.1, 0.85)
@@ -46,10 +47,10 @@ script = ExtResource("1_hud")
 catalogue = ExtResource("2_catalogue")
 
 [node name="BarreVie" type="ProgressBar" parent="."]
-offset_left = 24.0
-offset_top = 20.0
-offset_right = 344.0
-offset_bottom = 50.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 316.0
+offset_bottom = 52.0
 theme_override_styles/background = SubResource("StyleBoxFlat_fond")
 theme_override_styles/fill = SubResource("StyleBoxFlat_vie")
 value = 100.0
@@ -63,17 +64,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 18
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
 text = "100 / 100"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="BarreExperience" type="ProgressBar" parent="."]
-offset_left = 24.0
-offset_top = 56.0
-offset_right = 344.0
-offset_bottom = 78.0
+offset_left = 16.0
+offset_top = 58.0
+offset_right = 316.0
+offset_bottom = 82.0
 theme_override_styles/background = SubResource("StyleBoxFlat_fond")
 theme_override_styles/fill = SubResource("StyleBoxFlat_experience")
 max_value = 20.0
@@ -88,28 +89,28 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 15
 text = "Niveau 1   0 / 20"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TexteOr" type="Label" parent="."]
-offset_left = 356.0
-offset_top = 20.0
-offset_right = 556.0
-offset_bottom = 50.0
+offset_left = 16.0
+offset_top = 86.0
+offset_right = 316.0
+offset_bottom = 116.0
 theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 22
 text = "Or : 0"
 vertical_alignment = 1
 
 [node name="TexteArme" type="Label" parent="."]
-offset_left = 24.0
-offset_top = 86.0
-offset_right = 524.0
-offset_bottom = 160.0
+offset_left = 16.0
+offset_top = 120.0
+offset_right = 456.0
+offset_bottom = 200.0
 theme_override_colors/font_color = Color(0.92, 0.9, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
@@ -119,9 +120,9 @@ theme_override_font_sizes/font_size = 15
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = -164.0
-offset_right = 724.0
+offset_left = 16.0
+offset_top = -184.0
+offset_right = 716.0
 offset_bottom = -16.0
 grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -132,7 +133,8 @@ Attaquer : J, clic gauche ou X (maintenir puis relâcher = attaque chargée)
 Attaque spéciale : K, clic droit ou Y
 Roulade : Espace, Maj ou A
 Sort : L, molette ou RB
-Parler, acheter, ouvrir : E ou B"
+Parler, acheter, ouvrir : E ou B
+Pause : Échap ou Start"
 vertical_alignment = 2
 
 [node name="Sort" type="VBoxContainer" parent="."]
@@ -141,23 +143,24 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -404.0
-offset_top = -76.0
-offset_right = -24.0
+offset_left = -456.0
+offset_top = -84.0
+offset_right = -16.0
 offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_constants/separation = 6
 
 [node name="TexteSort" type="Label" parent="Sort"]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 17
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
 text = "Aucun sort"
 horizontal_alignment = 2
 
 [node name="BarreSort" type="ProgressBar" parent="Sort"]
-custom_minimum_size = Vector2(0, 12)
+custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_fond")
 theme_override_styles/fill = SubResource("StyleBoxFlat_experience")
@@ -166,12 +169,11 @@ value = 1.0
 show_percentage = false
 
 [node name="Annonce" type="Label" parent="."]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -420.0
-offset_top = 92.0
-offset_right = 420.0
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 340.0
+offset_top = 90.0
+offset_right = -340.0
 offset_bottom = 160.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
@@ -179,6 +181,18 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CommandesTactiles" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_commandes")
 
 [node name="EcranNiveau" type="Control" parent="."]
 visible = false
@@ -198,19 +212,26 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.05, 0.02, 0.12, 0.7)
 
-[node name="Centre" type="CenterContainer" parent="EcranNiveau"]
+[node name="Defilement" type="ScrollContainer" parent="EcranNiveau"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
 
-[node name="Boite" type="VBoxContainer" parent="EcranNiveau/Centre"]
+[node name="Centre" type="CenterContainer" parent="EcranNiveau/Defilement"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Boite" type="VBoxContainer" parent="EcranNiveau/Defilement/Centre"]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Titre" type="Label" parent="EcranNiveau/Centre/Boite"]
+[node name="Titre" type="Label" parent="EcranNiveau/Defilement/Centre/Boite"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -219,7 +240,7 @@ theme_override_font_sizes/font_size = 60
 text = "Niveau 2 !"
 horizontal_alignment = 1
 
-[node name="SousTitre" type="Label" parent="EcranNiveau/Centre/Boite"]
+[node name="SousTitre" type="Label" parent="EcranNiveau/Defilement/Centre/Boite"]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
@@ -227,13 +248,13 @@ theme_override_font_sizes/font_size = 24
 text = "Choisis un bonus"
 horizontal_alignment = 1
 
-[node name="Cartes" type="HBoxContainer" parent="EcranNiveau/Centre/Boite"]
+[node name="Cartes" type="BoxContainer" parent="EcranNiveau/Defilement/Centre/Boite"]
 layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="BoutonPartir" type="Button" parent="EcranNiveau/Centre/Boite"]
-custom_minimum_size = Vector2(220, 50)
+[node name="BoutonPartir" type="Button" parent="EcranNiveau/Defilement/Centre/Boite"]
+custom_minimum_size = Vector2(220, 52)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 20
@@ -257,19 +278,26 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.75)
 
-[node name="Centre" type="CenterContainer" parent="EcranFin"]
+[node name="Defilement" type="ScrollContainer" parent="EcranFin"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
 
-[node name="Boite" type="VBoxContainer" parent="EcranFin/Centre"]
+[node name="Centre" type="CenterContainer" parent="EcranFin/Defilement"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Boite" type="VBoxContainer" parent="EcranFin/Defilement/Centre"]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Titre" type="Label" parent="EcranFin/Centre/Boite"]
+[node name="Titre" type="Label" parent="EcranFin/Defilement/Centre/Boite"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.2, 0.2, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -278,27 +306,92 @@ theme_override_font_sizes/font_size = 60
 text = "Tu es mort"
 horizontal_alignment = 1
 
-[node name="Panneau" type="PanelContainer" parent="EcranFin/Centre/Boite"]
+[node name="Panneau" type="PanelContainer" parent="EcranFin/Defilement/Centre/Boite"]
 layout_mode = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_panneau")
 
-[node name="Colonnes" type="HBoxContainer" parent="EcranFin/Centre/Boite/Panneau"]
+[node name="Colonnes" type="BoxContainer" parent="EcranFin/Defilement/Centre/Boite/Panneau"]
 layout_mode = 2
 theme_override_constants/separation = 48
 
-[node name="Gauche" type="VBoxContainer" parent="EcranFin/Centre/Boite/Panneau/Colonnes"]
+[node name="Gauche" type="VBoxContainer" parent="EcranFin/Defilement/Centre/Boite/Panneau/Colonnes"]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Droite" type="VBoxContainer" parent="EcranFin/Centre/Boite/Panneau/Colonnes"]
+[node name="Droite" type="VBoxContainer" parent="EcranFin/Defilement/Centre/Boite/Panneau/Colonnes"]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="BoutonHub" type="Button" parent="EcranFin/Centre/Boite"]
+[node name="BoutonHub" type="Button" parent="EcranFin/Defilement/Centre/Boite"]
 custom_minimum_size = Vector2(280, 56)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
 text = "Retour au hub"
+
+[node name="EcranPause" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fond" type="ColorRect" parent="EcranPause"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Centre" type="CenterContainer" parent="EcranPause"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panneau" type="PanelContainer" parent="EcranPause/Centre"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panneau")
+
+[node name="Boite" type="VBoxContainer" parent="EcranPause/Centre/Panneau"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Titre" type="Label" parent="EcranPause/Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 44
+text = "Pause"
+horizontal_alignment = 1
+
+[node name="CaseAideVisee" type="CheckButton" parent="EcranPause/Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+button_pressed = true
+text = "Aide à la visée (tactile)"
+
+[node name="ExplicationAideVisee" type="Label" parent="EcranPause/Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+text = "Au doigt : si tu attaques ou lances ton sort sans diriger le joystick, ton personnage se tourne vers l'ennemi le plus proche."
+autowrap_mode = 3
+
+[node name="BoutonReprendre" type="Button" parent="EcranPause/Centre/Panneau/Boite"]
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "Reprendre"

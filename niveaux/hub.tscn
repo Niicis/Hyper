@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bpn33u6vdh2vi" path="res://niveaux/commun/portail.tscn" id="4_portail"]
 [ext_resource type="PackedScene" uid="uid://bj8ky4wt5u0j2" path="res://interface/hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" uid="uid://dymnm4kevpgqp" path="res://acteurs/pnj/maitre_armes.tscn" id="6_maitre"]
+[ext_resource type="Script" uid="uid://c5nt7i4w1he2m" path="res://interface/message_lieu.gd" id="90_message"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -137,17 +138,10 @@ cible = NodePath("../Joueur")
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="Message" type="Label" parent="Interface"]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -420.0
-offset_top = 20.0
-offset_right = 420.0
-offset_bottom = 80.0
-grow_horizontal = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
 text = "Le hub : entraîne-toi, parle au maître d'armes (armes et sorts),
 teste tout dans la salle d'essai, puis entre dans le portail bleu."
 horizontal_alignment = 1
+script = ExtResource("90_message")

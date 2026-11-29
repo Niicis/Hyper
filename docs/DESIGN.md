@@ -13,6 +13,22 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 
 ### Visée
 - Le personnage attaque **dans la direction où il regarde**, c'est-à-dire là où il marche.
+- Au tactile seulement : **aide à la visée** (voir ci-dessous), qu'on peut couper dans le menu Pause.
+
+### Téléphone et commandes tactiles (étape 13)
+- Sur téléphone, on joue **tenu à la verticale** (portrait) ; sur ordinateur, à l'horizontale.
+  Le jeu s'adapte à la forme de l'écran : en portrait, la caméra regarde plus vers le bas et garde
+  une largeur de vue fixe ; les menus passent sur une colonne et défilent au doigt.
+- **Joystick flottant** sur la moitié gauche de l'écran : il apparaît là où l'on pose le pouce.
+- Boutons à droite : **Attaque** (le plus gros ; maintenir puis relâcher = attaque chargée),
+  **Spéciale**, **Roulade**, **Sort** (à la couleur du sort, recharge affichée dessus, nom en dessous).
+- Bouton pour **interagir** seulement à côté de quelque chose ; il dit l'action (Parler, Acheter, Ouvrir…).
+- **Aide à la visée** (activée par défaut) : si l'on attaque ou lance son sort sans diriger le joystick,
+  le personnage se tourne vers l'ennemi le plus proche (à moins de 7 m pour l'arme, 14 m pour le sort).
+  Option « Aide à la visée (tactile) » dans le menu Pause, sauvegardée.
+- **Menu Pause** : Échap, Start, ou le bouton « II » en haut à droite au tactile.
+- Les commandes tactiles s'affichent dès qu'on touche l'écran (et d'emblée sur téléphone ou tablette) ;
+  le clavier, une vraie souris ou la manette les cachent. Au tactile, toute l'interface est plus grande.
 
 ### Armes
 - **Une arme = une classe** : l'arme définit la façon de jouer.

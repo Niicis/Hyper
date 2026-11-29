@@ -1,0 +1,36 @@
+# options.gd
+# Autoload « Options » : les réglages choisis par la personne qui joue (menu Pause).
+# Ils sont sauvegardés dans user://options.cfg et gardés d'une partie à l'autre.
+extends Node
+
+signal options_changees
+
+const CHEMIN: String = "user://options.cfg"
+
+# Au tactile : si on attaque sans diriger le joystick, le personnage se tourne
+# tout seul vers l'ennemi le plus proche.
+var aide_visee: bool = true
+
+
+func _ready() -> void:
+	charger()
+
+
+func definir_aide_visee(active: bool) -> void:
+	aide_visee = active
+	sauvegarder()
+	options_changees.emit()
+
+
+func charger() -> void:
+	var fichier := ConfigFile.new()
+	if fichier.load(CHEMIN) != OK:
+		# Pas encore de fichier (premier lancement) : on garde les valeurs par défaut.
+		return
+	aide_visee = bool(fichier.get_value("commandes", "aide_visee", aide_visee))
+
+
+func sauvegarder() -> void:
+	var fichier := ConfigFile.new()
+	fichier.set_value("commandes", "aide_visee", aide_visee)
+	fichier.save(CHEMIN)

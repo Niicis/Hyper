@@ -73,6 +73,18 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   rendu Compatibility : éviter les effets propres à Forward+/Mobile. Pas de Mac : pas de build iOS natif.
   `export_presets.cfg` est versionné : n'y mettre JAMAIS de mot de passe (signature Android/iOS) ;
   utiliser les secrets GitHub ou les réglages locaux de l'éditeur.
+- Téléphone tenu DEBOUT (portrait). Autoload `Ecran` (`systemes/ecran.gd`) : `Ecran.tactile`,
+  `Ecran.portrait`, `Ecran.est_etroit()`, `Ecran.largeur()`, signal `disposition_changee`. Il règle
+  `content_scale_size` (540 au tactile, 720 sinon, sur le petit côté). Tout menu doit tenir sur un écran
+  d'environ 500 px de large : largeur adaptée à `Ecran.largeur()` + `ScrollContainer` « Defilement »
+  autour du `CenterContainer` (modèle : `menu_armes.tscn`), `BoxContainer.vertical` si écran étroit.
+- Commandes tactiles : `interface/commandes_tactiles.gd` (nœud du HUD), via `Input.action_press`.
+  Une nouvelle chose avec laquelle on interagit : groupe `interactifs` + `peut_interagir()` +
+  `texte_action()` (déjà fourni par `Interactif`). Aide à la visée : `Joueur.viser_ennemi_proche()`.
+- Les clics de souris des actions (Input Map) sont sur l'appareil 0 (`"device":0`) : les touchers créent
+  de faux clics (appareil -1) qui ne doivent pas attaquer. Garder ce réglage pour tout nouveau clic.
+- Action `pause` (Échap, Start) : menu Pause du HUD. Réglages joueur : autoload `Options`
+  (`user://options.cfg`).
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
 - Après une grosse mise à jour (beaucoup de nouveaux `class_name`), rappeler de FERMER Godot avant le Pull

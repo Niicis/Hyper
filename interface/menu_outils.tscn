@@ -42,23 +42,31 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.65)
 
-[node name="Centre" type="CenterContainer" parent="."]
+[node name="Defilement" type="ScrollContainer" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
 
-[node name="Panneau" type="PanelContainer" parent="Centre"]
+[node name="Centre" type="CenterContainer" parent="Defilement"]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Panneau" type="PanelContainer" parent="Defilement/Centre"]
+layout_mode = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_panneau")
 
-[node name="Boite" type="VBoxContainer" parent="Centre/Panneau"]
+[node name="Boite" type="VBoxContainer" parent="Defilement/Centre/Panneau"]
 custom_minimum_size = Vector2(820, 0)
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Titre" type="Label" parent="Centre/Panneau/Boite"]
+[node name="Titre" type="Label" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 1, 0.75, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -67,57 +75,57 @@ theme_override_font_sizes/font_size = 30
 text = "Pupitre de la salle d'essai"
 horizontal_alignment = 1
 
-[node name="TitreEnnemis" type="Label" parent="Centre/Panneau/Boite"]
+[node name="TitreEnnemis" type="Label" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
 theme_override_font_sizes/font_size = 19
 text = "Faire apparaître un ennemi"
 
-[node name="Ennemis" type="HFlowContainer" parent="Centre/Panneau/Boite"]
+[node name="Ennemis" type="HFlowContainer" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 
-[node name="TitreElements" type="Label" parent="Centre/Panneau/Boite"]
+[node name="TitreElements" type="Label" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
 theme_override_font_sizes/font_size = 19
 text = "Bonus d'éléments (cartes de niveau)"
 
-[node name="Elements" type="HFlowContainer" parent="Centre/Panneau/Boite"]
+[node name="Elements" type="HFlowContainer" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 
-[node name="TitreTresors" type="Label" parent="Centre/Panneau/Boite"]
+[node name="TitreTresors" type="Label" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
 theme_override_font_sizes/font_size = 19
 text = "Sorts et objets (trésors)"
 
-[node name="Tresors" type="HFlowContainer" parent="Centre/Panneau/Boite"]
+[node name="Tresors" type="HFlowContainer" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 
-[node name="TitreJoueur" type="Label" parent="Centre/Panneau/Boite"]
+[node name="TitreJoueur" type="Label" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
 theme_override_font_sizes/font_size = 19
 text = "Joueur"
 
-[node name="Joueur" type="HFlowContainer" parent="Centre/Panneau/Boite"]
+[node name="Joueur" type="HFlowContainer" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 
-[node name="Aide" type="Label" parent="Centre/Panneau/Boite"]
+[node name="Aide" type="Label" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 
-[node name="BoutonFermer" type="Button" parent="Centre/Panneau/Boite"]
+[node name="BoutonFermer" type="Button" parent="Defilement/Centre/Panneau/Boite"]
 custom_minimum_size = Vector2(180, 44)
 layout_mode = 2
 size_flags_horizontal = 4

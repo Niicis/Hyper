@@ -1,11 +1,15 @@
 # hud.gd
 # L'interface affichée par-dessus le jeu (« HUD ») :
 # - en haut à gauche : vie, expérience, or, éléments de l'arme et objets ;
-# - en bas à gauche : l'aide des commandes ; en bas à droite : le sort et sa recharge ;
+# - en bas à gauche : l'aide des commandes ; en bas à droite : le sort et sa recharge
+#   (au tactile, ces deux-là sont remplacés par les commandes tactiles) ;
 # - l'écran de choix, qui sert à trois choses : choisir 1 bonus parmi 3 (niveau),
 #   1 trésor parmi 3 (coffre), ou acheter des objets (boutique du Shopper) ;
 # - l'écran de fin de partie (« Tu es mort » ou « Victoire ! ») avec le tableau
-#   des statistiques et le bouton de retour au hub.
+#   des statistiques et le bouton de retour au hub ;
+# - l'écran de pause (Échap, Start ou le bouton tactile « II ») et ses options.
+# Tout se réorganise quand la forme de l'écran change (autoload Ecran) : sur un écran
+# étroit (téléphone debout), les cartes et les colonnes s'empilent les unes sous les autres.
 class_name Hud
 extends CanvasLayer
 
@@ -21,6 +25,11 @@ const COULEUR_VICTOIRE: Color = Color(1, 0.85, 0.3)
 const COULEUR_SECTION: Color = Color(1, 0.85, 0.35)
 const COULEUR_TEXTE: Color = Color(0.9, 0.9, 0.95)
 const COULEUR_GRISEE: Color = Color(0.5, 0.5, 0.55)
+# Place de l'annonce : sur un écran large, entre la vie et le bord droit ;
+# sur un écran étroit, plus bas (sous la vie et le message du lieu).
+const MARGE_ANNONCE_LARGE: float = 340.0
+const HAUT_ANNONCE_LARGE: float = 90.0
+const HAUT_ANNONCE_ETROIT: float = 340.0
 
 ## La liste des bonus proposés quand on monte de niveau.
 @export var catalogue: CatalogueBonus
@@ -41,19 +50,28 @@ var offres_affichees: Array[Bonus] = []
 @onready var texte_niveau: Label = $BarreExperience/TexteNiveau
 @onready var texte_or: Label = $TexteOr
 @onready var texte_arme: Label = $TexteArme
+@onready var aide: Label = $Aide
+@onready var conteneur_sort: VBoxContainer = $Sort
 @onready var texte_sort: Label = $Sort/TexteSort
 @onready var barre_sort: ProgressBar = $Sort/BarreSort
+@onready var commandes_tactiles: CommandesTactiles = $CommandesTactiles
 @onready var ecran_niveau: Control = $EcranNiveau
-@onready var titre_niveau: Label = $EcranNiveau/Centre/Boite/Titre
-@onready var sous_titre_choix: Label = $EcranNiveau/Centre/Boite/SousTitre
-@onready var cartes: HBoxContainer = $EcranNiveau/Centre/Boite/Cartes
-@onready var bouton_partir: Button = $EcranNiveau/Centre/Boite/BoutonPartir
+@onready var titre_niveau: Label = $EcranNiveau/Defilement/Centre/Boite/Titre
+@onready var sous_titre_choix: Label = $EcranNiveau/Defilement/Centre/Boite/SousTitre
+@onready var cartes: BoxContainer = $EcranNiveau/Defilement/Centre/Boite/Cartes
+@onready var bouton_partir: Button = $EcranNiveau/Defilement/Centre/Boite/BoutonPartir
 @onready var annonce: Label = $Annonce
 @onready var ecran_fin: Control = $EcranFin
-@onready var titre_fin: Label = $EcranFin/Centre/Boite/Titre
-@onready var colonne_gauche: VBoxContainer = $EcranFin/Centre/Boite/Panneau/Colonnes/Gauche
-@onready var colonne_droite: VBoxContainer = $EcranFin/Centre/Boite/Panneau/Colonnes/Droite
-@onready var bouton_hub: Button = $EcranFin/Centre/Boite/BoutonHub
+@onready var titre_fin: Label = $EcranFin/Defilement/Centre/Boite/Titre
+@onready var colonnes: BoxContainer = $EcranFin/Defilement/Centre/Boite/Panneau/Colonnes
+@onready var colonne_gauche: VBoxContainer = \
+	$EcranFin/Defilement/Centre/Boite/Panneau/Colonnes/Gauche
+@onready var colonne_droite: VBoxContainer = \
+	$EcranFin/Defilement/Centre/Boite/Panneau/Colonnes/Droite
+@onready var bouton_hub: Button = $EcranFin/Defilement/Centre/Boite/BoutonHub
+@onready var ecran_pause: Control = $EcranPause
+@onready var case_aide_visee: CheckButton = $EcranPause/Centre/Panneau/Boite/CaseAideVisee
+@onready var bouton_reprendre: Button = $EcranPause/Centre/Panneau/Boite/BoutonReprendre
 
 
 func _ready() -> void:
@@ -62,9 +80,16 @@ func _ready() -> void:
 	ecran_fin.visible = false
 	ecran_niveau.visible = false
 	annonce.visible = false
+	ecran_pause.visible = false
 	bouton_hub.pressed.connect(_quand_bouton_hub_appuye)
 	bouton_partir.pressed.connect(_fermer_choix)
+	bouton_reprendre.pressed.connect(fermer_pause)
+	case_aide_visee.toggled.connect(Options.definir_aide_visee)
+	commandes_tactiles.pause_demandee.connect(ouvrir_pause)
 	Progression.coup_debloque.connect(_quand_coup_debloque)
+	# La forme de l'écran ou la façon de jouer change : on réorganise l'affichage.
+	Ecran.disposition_changee.connect(_adapter_a_l_ecran)
+	_adapter_a_l_ecran()
 	# call_deferred : on attend que toute la scène soit prête (le joueur compris)
 	# avant d'aller chercher ses composants.
 	_brancher_joueur.call_deferred()
@@ -90,6 +115,26 @@ func _brancher_joueur() -> void:
 	_afficher_arme()
 	joueur.lanceur_sort.sort_change.connect(_afficher_sort)
 	_afficher_sort(joueur.lanceur_sort.sort)
+
+
+# Réorganise l'interface selon l'écran (large ou étroit) et le mode (tactile ou non).
+func _adapter_a_l_ecran() -> void:
+	var etroit := Ecran.est_etroit()
+	# Au tactile, l'aide du clavier est inutile, et le sort est affiché sur son bouton.
+	aide.visible = not Ecran.tactile
+	conteneur_sort.visible = not Ecran.tactile
+	var marge := 16.0 if etroit else MARGE_ANNONCE_LARGE
+	var haut := HAUT_ANNONCE_ETROIT if etroit else HAUT_ANNONCE_LARGE
+	annonce.set_anchor_and_offset(SIDE_LEFT, 0.0, marge)
+	annonce.set_anchor_and_offset(SIDE_RIGHT, 1.0, -marge)
+	annonce.set_anchor_and_offset(SIDE_TOP, 0.0, haut)
+	annonce.set_anchor_and_offset(SIDE_BOTTOM, 0.0, haut + 70.0)
+	# Écran étroit : les cartes et les colonnes du tableau s'empilent (« vertical »).
+	cartes.vertical = etroit
+	colonnes.vertical = etroit
+	titre_niveau.add_theme_font_size_override("font_size", 44 if etroit else 60)
+	if ecran_niveau.visible:
+		_remplir_cartes()
 
 
 # La recharge du sort se lit à chaque image.
@@ -242,7 +287,11 @@ func _remplir_cartes() -> void:
 # Fabrique un bouton « carte » pour un bonus : son nom, sa description, sa couleur.
 func _creer_carte(bonus: Bonus) -> Button:
 	var carte := Button.new()
-	carte.custom_minimum_size = Vector2(280, 190)
+	# Écran large : cartes côte à côte ; écran étroit : cartes plus larges, l'une sous l'autre.
+	if Ecran.est_etroit():
+		carte.custom_minimum_size = Vector2(minf(440.0, Ecran.largeur() - 60.0), 130)
+	else:
+		carte.custom_minimum_size = Vector2(280, 190)
 	var texte := "%s\n\n%s" % [bonus.nom, bonus.description]
 	if bonus is BonusSort and joueur.lanceur_sort.sort != null:
 		texte += "\n(remplace : %s)" % joueur.lanceur_sort.sort.nom
@@ -333,6 +382,8 @@ func afficher_victoire() -> void:
 func _afficher_fin(titre: String, couleur: Color) -> void:
 	if ecran_fin.visible:
 		return
+	# Si la pause était ouverte (victoire pendant la pause), l'écran de fin la remplace.
+	ecran_pause.visible = false
 	titre_fin.text = titre
 	titre_fin.add_theme_color_override("font_color", couleur)
 	_remplir_tableau()
@@ -345,6 +396,44 @@ func _afficher_fin(titre: String, couleur: Color) -> void:
 
 func _quand_bouton_hub_appuye() -> void:
 	Jeu.aller_au_hub()
+
+
+# --- Pause -------------------------------------------------------------------------
+
+# Échap ou Start ouvre (ou ferme) la pause ; Échap ou B la ferment aussi.
+# On ne marque l'appui « traité » que si on s'en est servi : sinon, un menu ouvert
+# (maître d'armes, pupitre) doit encore pouvoir se fermer avec Échap.
+func _unhandled_input(event: InputEvent) -> void:
+	if ecran_pause.visible:
+		if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+			fermer_pause()
+			get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("pause") and _pause_possible():
+		ouvrir_pause()
+		get_viewport().set_input_as_handled()
+
+
+# Pas de pause par-dessus un autre écran (choix d'un bonus, menu, fin de partie),
+# ni une fois mort.
+func _pause_possible() -> bool:
+	var mort := joueur != null and joueur.est_mort
+	return not get_tree().paused and not ecran_fin.visible and not mort
+
+
+func ouvrir_pause() -> void:
+	if not _pause_possible():
+		return
+	get_tree().paused = true
+	# set_pressed_no_signal : on coche la case sans déclencher « toggled ».
+	case_aide_visee.set_pressed_no_signal(Options.aide_visee)
+	ecran_pause.visible = true
+	bouton_reprendre.grab_focus()
+
+
+func fermer_pause() -> void:
+	ecran_pause.visible = false
+	# À la fin de l'image : la touche utilisée pour fermer ne déclenche rien d'autre.
+	get_tree().set_deferred("paused", false)
 
 
 # --- Tableau des statistiques -----------------------------------------------------

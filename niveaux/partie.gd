@@ -124,12 +124,12 @@ func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 		var coffre := scene_coffre.instantiate() as Node3D
 		salle_actuelle.add_child(coffre)
 		coffre.global_position = milieu + Vector3(0.0, 0.0, 3.5)
-		_afficher("Salle terminée ! Ouvre le coffre (E ou B), puis choisis ta prochaine salle.")
+		_afficher("Salle terminée ! Ouvre le coffre, puis choisis ta prochaine salle.")
 	if scene_shopper != null and hasard.randf() < chance_boutique:
 		var shopper := scene_shopper.instantiate() as Node3D
 		salle_actuelle.add_child(shopper)
 		shopper.global_position = milieu + Vector3(0.0, 0.0, 1.6)
-		_afficher("Le Shopper est là ! Parle-lui (E ou B) pour acheter des objets.")
+		_afficher("Le Shopper est là ! Parle-lui pour acheter des objets.")
 
 
 # Tire « nombre » types différents parmi types_au_choix, selon leur poids.

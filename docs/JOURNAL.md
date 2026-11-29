@@ -291,3 +291,44 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   (les navigateurs ne savent faire que le rendu « Compatibility »).
 - **Pourquoi pas d'application iPhone ?** Construire une application iOS exige un Mac (Xcode).
   La version web permet de tester le tactile sur l'iPhone en attendant.
+
+---
+
+## Étape 13 (jalon 4) : Les commandes tactiles et l'écran vertical
+
+**Ce qu'on a fait**
+- Des **commandes tactiles** (`interface/commandes_tactiles.gd`, dans le HUD) :
+  - un joystick flottant ;
+  - les boutons Attaque, Spéciale, Roulade, Sort et Interagir ;
+  - un bouton Pause.
+- Un autoload **Ecran** (`systemes/ecran.gd`) qui détecte :
+  - le mode tactile ;
+  - l'orientation (portrait ou paysage) ;
+  - et règle la taille de l'interface.
+- L'interface s'adapte aux écrans étroits :
+  - vie, expérience et or agrandis ;
+  - cartes de bonus et tableau de fin empilés ;
+  - menus moins larges et qui défilent ;
+  - caméra « portrait ».
+- Un **menu Pause** avec une première option, l'**aide à la visée**, sauvegardée par l'autoload
+  **Options** (`systemes/options.gd`, fichier `user://options.cfg`).
+
+**Notions apprises**
+- **Toucher l'écran** : chaque doigt envoie `InputEventScreenTouch` (posé, levé) et
+  `InputEventScreenDrag` (il glisse). Chaque doigt a un numéro (`index`) : on sait ainsi quel doigt
+  tient le joystick et quel doigt appuie sur un bouton, même avec deux doigts à la fois.
+- **Appuyer sur une action par le code** : `Input.action_press("attaque")` fait comme si on appuyait
+  sur la touche. Le reste du jeu (combat, roulade…) ne voit aucune différence avec le clavier.
+  `Input.action_press("deplacement_droite", 0.5)` : un appui « à moitié », pour marcher doucement.
+- **Faux clics** : Godot transforme chaque toucher en clic de souris (pour les boutons des menus).
+  Ils viennent de l'« appareil » n° -1 ; dans la liste des actions (Input Map), les clics de souris
+  sont réglés sur l'appareil 0 (la vraie souris) pour que toucher l'écran ne fasse pas attaquer.
+- **Dessiner soi-même** : `_draw()` avec `draw_circle()`, `draw_arc()`, `draw_string()`,
+  `draw_colored_polygon()` (le « camembert » de recharge du sort). `queue_redraw()` redessine.
+- **Taille de l'interface** : `content_scale_size` est la taille d'écran que « voit » l'interface ;
+  Godot agrandit le tout pour remplir la vraie fenêtre. Plus elle est petite, plus tout paraît grand.
+- **Ancres et décalages** (`set_anchor_and_offset`) : placer un élément par rapport aux bords de l'écran,
+  quelle que soit sa taille.
+- **Conteneurs qui s'adaptent** : un `BoxContainer` peut passer de « en ligne » à « en colonne »
+  (`vertical = true`) ; un `ScrollContainer` fait défiler ce qui est trop grand.
+- **Caméra** : `keep_aspect` choisit si l'angle de vue (`fov`) règle la hauteur ou la largeur de l'image.

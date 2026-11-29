@@ -48,8 +48,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 ## Jalon 4 : Contrôles et premiers tests sur appareil
 - ~~Version web automatique, publiée sur GitHub Pages à chaque mise à jour, pour jouer dans Safari
   sur iPhone (pas de Mac pour l'instant : pas d'application iPhone native).~~ (étape 12)
-- Clavier + souris, manette, écran tactile (joystick virtuel + boutons).
-- Interface lisible sur petit écran, menu pause, réglages.
+- ~~Clavier + souris, manette, écran tactile (joystick virtuel + boutons).~~ (étape 13)
+- ~~Interface lisible sur petit écran (téléphone tenu debout), menu pause, premier réglage
+  (aide à la visée).~~ (étape 13)
 - Premier export sur ton téléphone : Android directement, iPhone/iPad via Xcode (Mac obligatoire).
 - **C'est fini quand** la même partie se joue confortablement sur ordinateur et sur téléphone.
 

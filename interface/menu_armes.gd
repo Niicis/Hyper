@@ -10,6 +10,8 @@
 # Onglet « Sorts » : tous les sorts du jeu (ce qu'ils font, leurs dégâts) ; on y
 # choisit son sort de départ.
 # Chaque changement est sauvegardé tout de suite.
+# Sur un écran étroit (téléphone debout), le menu est moins large et les coups
+# sont sur une seule colonne ; s'il est trop haut, on le fait défiler du doigt.
 class_name MenuArmes
 extends CanvasLayer
 
@@ -17,6 +19,9 @@ const COULEUR_CHOISIE: Color = Color(1, 0.85, 0.35)
 const COULEUR_VERROUILLE: Color = Color(0.55, 0.55, 0.6)
 const TEXTE_AIDE: String = "Choisis un emplacement du combo, puis un coup débloqué pour l'y placer."
 const TEXTE_AIDE_SORTS: String = "Choisis le sort avec lequel tu commences chaque partie."
+# Largeur du contenu du menu, au plus ; et la place prise par les marges (panneau + écran).
+const LARGEUR_MAX: float = 720.0
+const MARGES: float = 88.0
 
 ## La liste des armes à afficher.
 @export var catalogue: CatalogueArmes
@@ -27,20 +32,25 @@ var arme: Arme = null
 # Le combo en cours de modification : 3 cases, chacune une Attaque ou null (vide).
 var combo_edite: Array = []
 var emplacement_choisi: int = 0
+# La largeur du contenu, adaptée à l'écran.
+var largeur_contenu: float = LARGEUR_MAX
 
-@onready var bouton_onglet_armes: Button = $Centre/Panneau/Boite/Onglets/BoutonArmes
-@onready var bouton_onglet_sorts: Button = $Centre/Panneau/Boite/Onglets/BoutonSorts
-@onready var page_armes: VBoxContainer = $Centre/Panneau/Boite/PageArmes
-@onready var page_sorts: VBoxContainer = $Centre/Panneau/Boite/PageSorts
-@onready var boite_sorts: VBoxContainer = $Centre/Panneau/Boite/PageSorts/Sorts
-@onready var boite_armes: HBoxContainer = $Centre/Panneau/Boite/PageArmes/Armes
-@onready var infos_arme: Label = $Centre/Panneau/Boite/PageArmes/InfosArme
-@onready var barre_progression: ProgressBar = $Centre/Panneau/Boite/PageArmes/BarreProgression
-@onready var boite_emplacements: HBoxContainer = $Centre/Panneau/Boite/PageArmes/Emplacements
-@onready var boite_coups: GridContainer = $Centre/Panneau/Boite/PageArmes/Coups
-@onready var aide: Label = $Centre/Panneau/Boite/Aide
-@onready var bouton_retirer: Button = $Centre/Panneau/Boite/Actions/BoutonRetirer
-@onready var bouton_fermer: Button = $Centre/Panneau/Boite/Actions/BoutonFermer
+@onready var boite: VBoxContainer = $Defilement/Centre/Panneau/Boite
+@onready var bouton_onglet_armes: Button = $Defilement/Centre/Panneau/Boite/Onglets/BoutonArmes
+@onready var bouton_onglet_sorts: Button = $Defilement/Centre/Panneau/Boite/Onglets/BoutonSorts
+@onready var page_armes: VBoxContainer = $Defilement/Centre/Panneau/Boite/PageArmes
+@onready var page_sorts: VBoxContainer = $Defilement/Centre/Panneau/Boite/PageSorts
+@onready var boite_sorts: VBoxContainer = $Defilement/Centre/Panneau/Boite/PageSorts/Sorts
+@onready var boite_armes: HBoxContainer = $Defilement/Centre/Panneau/Boite/PageArmes/Armes
+@onready var infos_arme: Label = $Defilement/Centre/Panneau/Boite/PageArmes/InfosArme
+@onready var barre_progression: ProgressBar = \
+	$Defilement/Centre/Panneau/Boite/PageArmes/BarreProgression
+@onready var boite_emplacements: HBoxContainer = \
+	$Defilement/Centre/Panneau/Boite/PageArmes/Emplacements
+@onready var boite_coups: GridContainer = $Defilement/Centre/Panneau/Boite/PageArmes/Coups
+@onready var aide: Label = $Defilement/Centre/Panneau/Boite/Aide
+@onready var bouton_retirer: Button = $Defilement/Centre/Panneau/Boite/Actions/BoutonRetirer
+@onready var bouton_fermer: Button = $Defilement/Centre/Panneau/Boite/Actions/BoutonFermer
 
 
 func _ready() -> void:
@@ -49,6 +59,7 @@ func _ready() -> void:
 	bouton_fermer.pressed.connect(fermer)
 	bouton_onglet_armes.pressed.connect(_montrer_onglet.bind(false))
 	bouton_onglet_sorts.pressed.connect(_montrer_onglet.bind(true))
+	Ecran.disposition_changee.connect(_adapter_a_l_ecran)
 
 
 func est_ouvert() -> bool:
@@ -58,6 +69,7 @@ func est_ouvert() -> bool:
 func ouvrir() -> void:
 	if catalogue == null or catalogue.armes.is_empty():
 		return
+	_adapter_a_l_ecran()
 	# Pause : le hub s'arrête, sauf ce menu (réglé sur « Process > Mode : Always »).
 	get_tree().paused = true
 	visible = true
@@ -76,6 +88,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("ui_cancel"):
 		fermer()
 		get_viewport().set_input_as_handled()
+
+
+# Largeur du menu : 720 pixels, ou moins si l'écran est étroit.
+func _adapter_a_l_ecran() -> void:
+	largeur_contenu = minf(LARGEUR_MAX, Ecran.largeur() - MARGES)
+	boite.custom_minimum_size.x = largeur_contenu
+	boite_coups.columns = 1 if Ecran.est_etroit() else 2
+	if visible:
+		_montrer_onglet(page_sorts.visible)
 
 
 # Affiche l'onglet « Armes » (sorts = false) ou l'onglet « Sorts » (sorts = true).
@@ -192,18 +213,22 @@ func _rafraichir(message: String) -> void:
 		var attaque: Attaque = combo_edite[index]
 		var nom := attaque.nom if attaque != null else "(vide)"
 		var bouton := _creer_bouton("%d · %s" % [index + 1, nom], index == emplacement_choisi)
-		bouton.custom_minimum_size = Vector2(200, 48)
+		# Trois emplacements côte à côte, qui se partagent la largeur du menu.
+		bouton.custom_minimum_size = Vector2(minf(200.0, (largeur_contenu - 24.0) / 3.0), 48)
+		bouton.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		bouton.pressed.connect(_choisir_emplacement.bind(index))
 		boite_emplacements.add_child(bouton)
 		if index == emplacement_choisi:
 			bouton_choisi = bouton
 
-	# Tous les coups de l'arme (sur 2 colonnes, 2 lignes de texte par coup).
+	# Tous les coups de l'arme (sur 2 colonnes, ou 1 si l'écran est étroit ;
+	# 2 lignes de texte par coup).
+	var largeur_coup := 350.0 if boite_coups.columns == 2 else largeur_contenu
 	_vider(boite_coups)
 	for coup in arme.coups:
 		var bouton := Button.new()
 		bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		bouton.custom_minimum_size = Vector2(350, 56)
+		bouton.custom_minimum_size = Vector2(largeur_coup, 56)
 		bouton.add_theme_font_size_override("font_size", 16)
 		if Progression.est_debloque(arme, coup):
 			bouton.text = "%s\n%s" % [coup.attaque.nom, _decrire(coup.attaque)]
@@ -239,7 +264,7 @@ func _rafraichir_sorts(message: String) -> void:
 		var bouton := Button.new()
 		bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		bouton.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		bouton.custom_minimum_size = Vector2(700, 84)
+		bouton.custom_minimum_size = Vector2(largeur_contenu, 84)
 		bouton.add_theme_font_size_override("font_size", 16)
 		var titre := sort.nom
 		if sort == depart:

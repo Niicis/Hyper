@@ -26,6 +26,7 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [node name="MenuOutils" type="CanvasLayer"]
+visible = false
 process_mode = 3
 layer = 5
 script = ExtResource("1_menu")

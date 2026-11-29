@@ -68,6 +68,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   applique `Element.statut`. Un statut peut en déclencher un autre au maximum de cumuls.
   Nouvel élément = `donnees/elements/*.tres` + son statut + ses bonus ajoutés à `donnees/bonus/catalogue.tres`.
 - Dégâts dans le temps : le porteur du composant `Statuts` doit avoir `subir_degats_statut(montant, statut, source)`.
+- Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
+  pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
+- Après une grosse mise à jour (beaucoup de nouveaux `class_name`), rappeler de FERMER Godot avant le Pull
+  et de le rouvrir après : sinon Godot peut ne pas connaître les nouvelles classes au premier lancement.
 
 ## Vérifications avant chaque commit
 - Syntaxe GDScript : `gdparse` et `gdlint` (paquet PyPI `gdtoolkit`, à installer dans un venv).

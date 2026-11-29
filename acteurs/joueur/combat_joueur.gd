@@ -53,6 +53,10 @@ var materiau_lame := StandardMaterial3D.new()
 
 
 func _ready() -> void:
+	# On travaille sur une copie de l'arme : les bonus de la partie la modifient
+	# sans toucher au fichier d'origine (tout repart de zéro à la partie suivante).
+	if arme != null:
+		arme = arme.copier()
 	lame.material_override = materiau_lame
 	pivot_epee.rotation.y = deg_to_rad(ANGLE_REPOS)
 
@@ -187,7 +191,11 @@ func _mettre_a_jour_visuel() -> void:
 	var progression_charge := 0.0
 	if en_charge:
 		progression_charge = clampf(charge / maxf(arme.duree_charge, 0.01), 0.0, 1.0)
-	materiau_lame.albedo_color = COULEUR_LAME.lerp(COULEUR_CHARGE, progression_charge)
+	# Au repos, la lame prend la couleur de l'élément du combo (s'il y en a un).
+	var couleur_repos := COULEUR_LAME
+	if not arme.combo.is_empty() and not arme.combo[0].elements.is_empty():
+		couleur_repos = COULEUR_LAME.lerp(arme.combo[0].couleur_affichee(), 0.7)
+	materiau_lame.albedo_color = couleur_repos.lerp(COULEUR_CHARGE, progression_charge)
 
 	# La zone au sol : celle de l'attaque chargée quand elle est prête,
 	# celle du coup en cours pendant qu'il frappe.

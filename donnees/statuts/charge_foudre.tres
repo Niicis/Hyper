@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://bmsnswh8jnpdk"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://c8siwoosm41kr" path="res://donnees/statuts/etourdi.tres" id="2_au_max"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Foudre"
+tag = &"foudre"
+couleur = Color(0.7, 0.6, 1, 1)
+duree = 4.0
+degats_par_seconde = 0.0
+immobilise = false
+facteur_vitesse = 1.0
+cumuls_max = 5
+statut_au_max = ExtResource("2_au_max")

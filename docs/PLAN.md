@@ -17,7 +17,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 2. ~~Un personnage (capsule) qui se déplace dans une salle 3D avec des murs ; la caméra le suit.~~ (étape 2)
 3. ~~Une première arme (l'épée) et son set d'attaques décrits en données, un ennemi qui poursuit le joueur et l'attaque.~~ (étape 3)
 4. ~~Points de vie du joueur à l'écran, mort (« Tu es mort »), retour au hub de démarrage, roulade.~~ (étape 4)
-5. Le socle du système d'effets (tags + effets en fichiers de données), avec 2 éléments qui interagissent.
+5. ~~Le socle du système d'effets (éléments, statuts en fichiers de données), le feu et la foudre, l'expérience et les bonus de niveau.~~ (étape 5)
+   Reste à décider : la réaction entre le feu et la foudre (voir `docs/DESIGN.md`).
 - **C'est fini quand** on joue 2 minutes, on meurt, on recommence, et on voit une réaction entre deux éléments.
 
 ## Jalon 2 : La boucle roguelike

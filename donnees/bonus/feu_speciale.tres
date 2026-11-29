@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BonusElement" format=3 uid="uid://dpkv87jxkkmx2"]
+
+[ext_resource type="Script" uid="uid://dfce7u5o8ggok" path="res://systemes/progression/bonus_element.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="2_element"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_element")
+partie = 2
+nom = "Estoc de feu"
+description = "L'attaque spéciale enflamme les ennemis transpercés.
+Brûlure : 5 dégâts par seconde pendant 3 s."
+couleur = Color(1, 0.42, 0.12, 1)

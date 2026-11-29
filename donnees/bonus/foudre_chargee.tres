@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BonusElement" format=3 uid="uid://bop1nrrfoatdq"]
+
+[ext_resource type="Script" uid="uid://dfce7u5o8ggok" path="res://systemes/progression/bonus_element.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="2_element"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_element")
+partie = 1
+nom = "Tourbillon de foudre"
+description = "L'attaque chargée ajoute 1 charge de foudre aux ennemis autour de toi.
+À 5 charges, l'ennemi est étourdi 1 s."
+couleur = Color(0.7, 0.6, 1, 1)

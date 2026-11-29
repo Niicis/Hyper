@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Element" format=3 uid="uid://kkk1v7qrei7d"]
+
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://nq58lw2g6byx" path="res://donnees/statuts/brulure.tres" id="2_statut"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Feu"
+couleur = Color(1, 0.42, 0.12, 1)
+statut = ExtResource("2_statut")

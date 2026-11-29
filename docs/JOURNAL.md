@@ -114,3 +114,33 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Focus** : l'élément d'interface qui reçoit le clavier ou la manette (Entrée / A valide le bouton).
 - **Frames d'invulnérabilité** : pendant une esquive, les coups ne comptent pas. C'est un grand
   classique des jeux d'action, qui récompense le bon timing.
+
+---
+
+## Étape 5 : Éléments, expérience et bonus de niveau
+
+**Ce qu'on a fait**
+- Le socle des effets (`systemes/effets/`) : un **élément** pose un **statut** ; le composant
+  **Statuts** les gère sur chaque ennemi (durée, dégâts dans le temps, cumuls, immobilisation).
+- Deux éléments en données : le **feu** (brûlure) et la **foudre** (charges, étourdi à 5).
+- L'**expérience** et les **niveaux** du joueur (`systemes/progression/experience.gd`).
+- Les **bonus** : à chaque niveau, choisir 1 bonus parmi 3 pour imprégner une partie de l'arme.
+- Le HUD affiche la jauge d'expérience et les éléments de l'arme.
+- La salle de combat envoie les ennemis par **vagues**.
+
+**Notions apprises**
+- **Héritage** : `BonusElement extends Bonus`. La classe « fille » reprend tout ce qu'a la classe
+  « mère » (nom, description, couleur) et remplace la fonction `appliquer()` par la sienne.
+  Demain, `BonusSoin extends Bonus` pourra s'ajouter sans toucher au reste.
+- **Données qui pointent vers d'autres données** : le bonus « Combo de foudre » pointe vers
+  l'élément Foudre, qui pointe vers le statut « charge de foudre », qui pointe vers « Étourdi ».
+  Changer la durée de l'étourdissement = modifier un seul fichier.
+- **Dictionnaire** (`Dictionary`) : une liste rangée par « clé » (`{ tag -> statut actif }`).
+- **Classe interne** : une petite classe déclarée dans un script (`StatutActif` dans `statuts.gd`).
+- **Copier une ressource** : chaque joueur travaille sur une copie de l'épée (`arme.copier()`),
+  sinon les bonus modifieraient le fichier d'origine pour toutes les parties suivantes.
+- **Instancier par le code** : `scene_ennemi.instantiate()` fabrique un ennemi, `add_child()`
+  le place dans la salle. Les `Marker3D` servent de repères invisibles.
+- **`bind()`** : attacher une valeur à une fonction appelée plus tard (chaque carte sait quel
+  bonus elle représente).
+- **`set_deferred()`** : changer une valeur à la fin de l'image en cours, au bon moment.

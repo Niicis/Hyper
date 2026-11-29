@@ -1,0 +1,23 @@
+# catalogue_bonus.gd
+# La liste de tous les bonus qui peuvent être proposés au joueur.
+# Ajouter un bonus au jeu = créer son fichier .tres, puis l'ajouter à cette
+# liste dans l'Inspecteur (fichier donnees/bonus/catalogue.tres).
+class_name CatalogueBonus
+extends Resource
+
+@export var bonus: Array[Bonus] = []
+
+
+# Tire au hasard « nombre » bonus différents, en évitant ceux de « exclus »
+# (ceux que le joueur a déjà pris pendant cette partie).
+func tirer(nombre: int, exclus: Array[Bonus]) -> Array[Bonus]:
+	var disponibles: Array[Bonus] = []
+	for un_bonus in bonus:
+		if un_bonus != null and not un_bonus in exclus:
+			disponibles.append(un_bonus)
+	# shuffle() mélange la liste, comme un paquet de cartes.
+	disponibles.shuffle()
+	var tirage: Array[Bonus] = []
+	for i in mini(nombre, disponibles.size()):
+		tirage.append(disponibles[i])
+	return tirage

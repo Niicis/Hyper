@@ -33,6 +33,8 @@ var elan: Vector3 = Vector3.ZERO
 var invulnerable: bool = false
 
 var est_mort: bool = false
+# Les bonus choisis pendant cette partie (pour ne pas les reproposer).
+var bonus_obtenus: Array[Bonus] = []
 # Vitesse due à un coup reçu ; elle diminue toute seule.
 var recul: Vector3 = Vector3.ZERO
 var temps_flash: float = 0.0
@@ -42,6 +44,7 @@ var materiau := StandardMaterial3D.new()
 @onready var corps: MeshInstance3D = $Corps
 @onready var combat: CombatJoueur = $Combat
 @onready var roulade: Roulade = $Roulade
+@onready var experience: Experience = $Experience
 
 
 func _ready() -> void:
@@ -116,6 +119,12 @@ func direction_regard() -> Vector3:
 # Le joueur peut-il attaquer ? (pas mort, pas en pleine roulade)
 func peut_agir() -> bool:
 	return not est_mort and not roulade.en_cours
+
+
+# Applique un bonus choisi en montant de niveau, et s'en souvient.
+func appliquer_bonus(bonus: Bonus) -> void:
+	bonus.appliquer(self)
+	bonus_obtenus.append(bonus)
 
 
 # Appelée par une attaque ennemie qui nous touche.

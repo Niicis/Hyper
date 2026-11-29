@@ -38,7 +38,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Groupes utilisés : `joueur` (cible des ennemis, retiré à la mort), `ennemis` (cibles du joueur ;
   une salle est terminée quand ce groupe est vide).
 - Les ressources (`epee.tres`, attaques des ennemis) sont partagées entre toutes les instances :
-  pour faire évoluer l'arme d'UN personnage, travailler sur une copie (`arme.duplicate(true)`).
+  le joueur travaille sur une copie de son arme (`Arme.copier()`, appelée dans `combat_joueur.gd`).
+- Chaîne des synergies : `Attaque.elements` -> `Coup.elements` -> la cible (composant `Statuts`)
+  applique `Element.statut`. Un statut peut en déclencher un autre au maximum de cumuls.
+  Nouvel élément = `donnees/elements/*.tres` + son statut + ses bonus ajoutés à `donnees/bonus/catalogue.tres`.
+- Dégâts dans le temps : le porteur du composant `Statuts` doit avoir `subir_degats_statut(montant, statut, source)`.
 
 ## Vérifications avant chaque commit
 - Syntaxe GDScript : `gdparse` et `gdlint` (paquet PyPI `gdtoolkit`, à installer dans un venv).

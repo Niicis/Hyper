@@ -2,6 +2,8 @@
 # Un ennemi de base : il poursuit le joueur, prépare son attaque (il
 # s'allume et sa zone apparaît au sol : c'est le moment d'esquiver !),
 # frappe, puis reprend la poursuite. Un coup reçu l'étourdit un instant.
+# Il peut porter des statuts (brûlure, foudre...) et rapporte de
+# l'expérience à celui qui le termine.
 class_name Ennemi
 extends CharacterBody3D
 
@@ -22,6 +24,8 @@ const COULEUR_ALERTE: Color = Color(1.0, 0.6, 0.1)
 ## Son attaque, décrite comme celles du joueur (une ressource Attaque).
 @export var attaque: Attaque
 @export var couleur: Color = Color(0.75, 0.15, 0.15)
+## Expérience gagnée par le joueur qui le termine.
+@export var experience_donnee: float = 10.0
 
 var etat: Etat = Etat.POURSUITE
 var temps_dans_etat: float = 0.0
@@ -29,12 +33,15 @@ var cible: Node3D = null
 var recul: Vector3 = Vector3.ZERO
 var temps_flash: float = 0.0
 var cibles_touchees: Array[Node3D] = []
+# Le dernier à nous avoir fait des dégâts (il gagnera l'expérience).
+var dernier_attaquant: Node3D = null
 var materiau := StandardMaterial3D.new()
 
 @onready var points_de_vie: PointsDeVie = $PointsDeVie
 @onready var corps: MeshInstance3D = $Corps
 @onready var collision: CollisionShape3D = $Collision
 @onready var visuel_arc: VisuelArc = $VisuelArc
+@onready var statuts: Statuts = $Statuts
 
 
 func _ready() -> void:
@@ -55,10 +62,16 @@ func _physics_process(delta: float) -> void:
 	if cible == null:
 		cible = get_tree().get_first_node_in_group(GROUPE_CIBLES) as Node3D
 
+	# Immobilisé par un statut (étourdi...) : il reste sonné et son attaque est annulée.
+	# On remet l'état ETOURDI à zéro à chaque pas, tant que le statut dure.
+	if statuts.est_immobilise():
+		_changer_etat(Etat.ETOURDI)
+
 	var vitesse_voulue := Vector3.ZERO
 	match etat:
 		Etat.POURSUITE:
-			vitesse_voulue = _poursuivre(delta)
+			# Les statuts peuvent le ralentir.
+			vitesse_voulue = _poursuivre(delta) * statuts.facteur_vitesse()
 		Etat.PREPARATION:
 			# Il ajuste encore sa visée pendant qu'il prend son élan.
 			_tourner_vers_cible(delta)
@@ -133,14 +146,29 @@ func direction_regard() -> Vector3:
 func recevoir_coup(coup: Coup) -> void:
 	if etat == Etat.MORT:
 		return
+	dernier_attaquant = coup.source
 	ChiffreDegats.afficher(self, coup.degats, Color.WHITE)
 	temps_flash = 0.12
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
 	recul = sens * coup.recul
 	# Le coup interrompt son attaque et l'étourdit un court instant.
 	_changer_etat(Etat.ETOURDI)
-	# En dernier : si ses points de vie tombent à 0, le signal « mort » appelle _mourir().
+	# Si ses points de vie tombent à 0, le signal « mort » appelle _mourir().
 	points_de_vie.subir_degats(coup.degats)
+	# Toujours vivant : chaque élément du coup pose son statut.
+	if etat != Etat.MORT:
+		for element in coup.elements:
+			statuts.appliquer(element.statut, coup.source)
+
+
+# Appelée par le composant Statuts pour les dégâts dans le temps (brûlure...).
+# Pas d'étourdissement ni de recul : juste des dégâts.
+func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void:
+	if etat == Etat.MORT:
+		return
+	dernier_attaquant = source
+	ChiffreDegats.afficher(self, montant, statut.couleur)
+	points_de_vie.subir_degats(montant)
 
 
 func _mourir() -> void:
@@ -148,6 +176,11 @@ func _mourir() -> void:
 	# Il quitte le groupe « ennemis » : on ne peut plus le viser.
 	remove_from_group(&"ennemis")
 	visuel_arc.cacher()
+	statuts.vider()
+	# Celui qui l'a terminé gagne de l'expérience (si c'est le joueur).
+	if is_instance_valid(dernier_attaquant) and dernier_attaquant is Joueur:
+		var joueur := dernier_attaquant as Joueur
+		joueur.experience.gagner(experience_donnee)
 	# set_deferred : on désactive la collision un peu plus tard, au bon moment pour la physique.
 	collision.set_deferred("disabled", true)
 	# Il rétrécit puis disparaît (queue_free supprime le nœud).
@@ -168,6 +201,10 @@ func _mettre_a_jour_visuel() -> void:
 		visuel_arc.montrer(attaque, 0.6)
 	else:
 		visuel_arc.cacher()
+	# Teinté par ses statuts (orange s'il brûle, jaune s'il est étourdi...).
+	var teinte := statuts.couleur_dominante()
+	if teinte.a > 0.0:
+		couleur_affichee = couleur_affichee.lerp(teinte, 0.5)
 	# Blanc un court instant quand il est touché.
 	if temps_flash > 0.0:
 		couleur_affichee = Color.WHITE

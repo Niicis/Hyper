@@ -33,6 +33,11 @@ const RAYON_CIBLE: float = 0.4
 ## Le temps de se remettre en garde après le coup.
 @export var duree_recuperation: float = 0.25
 
+@export_group("Éléments")
+## Les éléments portés par cette attaque : chacun pose son statut sur la cible touchée.
+## Les bonus de niveau en ajoutent pendant la partie.
+@export var elements: Array[Element] = []
+
 @export_group("Mouvement")
 ## Distance parcourue en avant pendant le coup (0 = sur place).
 @export var avancee: float = 0.0
@@ -44,6 +49,21 @@ const RAYON_CIBLE: float = 0.4
 @export var couleur: Color = Color(1, 1, 1)
 ## Sens du coup d'épée : de gauche à droite, ou l'inverse.
 @export var balayage_inverse: bool = false
+
+
+# Une copie indépendante de cette attaque (on peut la modifier sans toucher à l'original).
+func copier() -> Attaque:
+	var copie := duplicate() as Attaque
+	copie.elements = elements.duplicate()
+	return copie
+
+
+# La couleur à afficher : celle du dernier élément ajouté, sinon la couleur de base.
+func couleur_affichee() -> Color:
+	if elements.is_empty():
+		return couleur
+	var dernier: Element = elements.back()
+	return dernier.couleur
 
 
 # Renvoie la liste des cibles (nœuds du groupe « groupe ») qui se trouvent
@@ -81,4 +101,5 @@ func creer_coup(lanceur: Node3D, direction: Vector3) -> Coup:
 	coup.degats = degats
 	coup.recul = recul
 	coup.direction = direction
+	coup.elements = elements.duplicate()
 	return coup

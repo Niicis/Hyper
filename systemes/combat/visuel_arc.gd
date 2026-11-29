@@ -30,7 +30,7 @@ func montrer(attaque: Attaque, opacite: float) -> void:
 	if not formes_en_memoire.has(cle):
 		formes_en_memoire[cle] = _fabriquer_forme(attaque.portee, attaque.angle)
 	mesh = formes_en_memoire[cle]
-	var couleur := attaque.couleur
+	var couleur := attaque.couleur_affichee()
 	couleur.a = opacite
 	materiau.albedo_color = couleur
 	visible = true

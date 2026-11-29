@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://c8siwoosm41kr"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Étourdi"
+tag = &"etourdi"
+couleur = Color(1, 0.95, 0.4, 1)
+duree = 1.0
+degats_par_seconde = 0.0
+immobilise = true
+facteur_vitesse = 1.0
+cumuls_max = 1

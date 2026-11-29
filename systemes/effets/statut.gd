@@ -1,0 +1,28 @@
+# statut.gd
+# Un statut : un état temporaire posé sur une cible (brûlure, étourdi...).
+# Tout est décrit par des données : ce script ne fait que les ranger.
+# C'est le composant « Statuts » de chaque personnage qui les applique.
+class_name Statut
+extends Resource
+
+@export var nom: String = "Statut"
+## Étiquette (« tag ») qui identifie le statut. Plus tard, les réactions entre
+## éléments s'appuieront dessus (« si la cible a le tag brulure... »).
+@export var tag: StringName = &"statut"
+@export var couleur: Color = Color(1, 1, 1)
+## Durée en secondes. Un nouveau coup la remet au maximum.
+@export var duree: float = 3.0
+
+@export_group("Effets")
+## Dégâts infligés chaque seconde tant que le statut dure (0 = aucun).
+@export var degats_par_seconde: float = 0.0
+## Si vrai, la cible ne peut plus bouger ni attaquer.
+@export var immobilise: bool = false
+## Vitesse de la cible : 1 = normale, 0,5 = moitié moins vite.
+@export_range(0.0, 1.0) var facteur_vitesse: float = 1.0
+
+@export_group("Cumuls")
+## Nombre maximum de cumuls (« stacks »). 1 = pas de cumul.
+@export var cumuls_max: int = 1
+## Statut déclenché quand on atteint le maximum de cumuls (les cumuls disparaissent).
+@export var statut_au_max: Statut

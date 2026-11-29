@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CatalogueBonus" format=3 uid="uid://o17jihswkb4c"]
+
+[ext_resource type="Script" uid="uid://b0bmxadsulhpa" path="res://systemes/progression/catalogue_bonus.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://b7djisimqlxvb" path="res://systemes/progression/bonus.gd" id="2_bonus"]
+[ext_resource type="Resource" uid="uid://dyunsohkjbi1q" path="res://donnees/bonus/feu_combo.tres" id="3_feu_combo"]
+[ext_resource type="Resource" uid="uid://ceem0nvx5h5lm" path="res://donnees/bonus/feu_chargee.tres" id="4_feu_chargee"]
+[ext_resource type="Resource" uid="uid://dpkv87jxkkmx2" path="res://donnees/bonus/feu_speciale.tres" id="5_feu_speciale"]
+[ext_resource type="Resource" uid="uid://dkad4ltfksx0g" path="res://donnees/bonus/foudre_combo.tres" id="6_foudre_combo"]
+[ext_resource type="Resource" uid="uid://bop1nrrfoatdq" path="res://donnees/bonus/foudre_chargee.tres" id="7_foudre_chargee"]
+[ext_resource type="Resource" uid="uid://ca442oooy8h4k" path="res://donnees/bonus/foudre_speciale.tres" id="8_foudre_speciale"]
+
+[resource]
+script = ExtResource("1_script")
+bonus = Array[ExtResource("2_bonus")]([ExtResource("3_feu_combo"), ExtResource("4_feu_chargee"), ExtResource("5_feu_speciale"), ExtResource("6_foudre_combo"), ExtResource("7_foudre_chargee"), ExtResource("8_foudre_speciale")])

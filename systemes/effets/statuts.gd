@@ -1,0 +1,150 @@
+# statuts.gd
+# Un composant à ajouter à un personnage pour qu'il puisse porter des statuts
+# (brûlure, charges de foudre, étourdi...). Il :
+# - compte les durées et les cumuls ;
+# - inflige les dégâts dans le temps ;
+# - dit au personnage s'il est immobilisé ou ralenti ;
+# - affiche le nom de chaque statut au-dessus de sa tête.
+class_name Statuts
+extends Node3D
+
+# Les dégâts dans le temps tombent toutes les secondes.
+const INTERVALLE_DEGATS: float = 1.0
+# Hauteur du premier texte au-dessus du personnage, et écart entre deux textes.
+const HAUTEUR_TEXTES: float = 2.3
+const ECART_TEXTES: float = 0.35
+
+
+# Une « classe interne » : un petit paquet de variables qui décrit
+# UN statut actif sur ce personnage (lequel, depuis quand, combien de cumuls...).
+class StatutActif:
+	var statut: Statut
+	var source: Node3D
+	var temps_restant: float = 0.0
+	var cumuls: int = 0
+	var temps_avant_degats: float = 0.0
+	var etiquette: Label3D
+
+
+# Les statuts actifs, rangés par tag : { tag -> StatutActif }.
+var actifs: Dictionary = {}
+
+
+# Pose (ou renouvelle) un statut. « source » : qui l'a posé (pour l'expérience).
+func appliquer(statut: Statut, source: Node3D) -> void:
+	if statut == null:
+		return
+	var actif := actifs.get(statut.tag) as StatutActif
+	if actif == null:
+		actif = StatutActif.new()
+		actif.statut = statut
+		actif.temps_avant_degats = INTERVALLE_DEGATS
+		actif.etiquette = _creer_etiquette(statut.couleur)
+		actifs[statut.tag] = actif
+	actif.source = source
+	actif.temps_restant = statut.duree
+	actif.cumuls = mini(actif.cumuls + 1, maxi(statut.cumuls_max, 1))
+	# Maximum de cumuls atteint : les cumuls disparaissent et déclenchent un autre statut.
+	if statut.statut_au_max != null and actif.cumuls >= statut.cumuls_max:
+		_retirer(statut.tag)
+		appliquer(statut.statut_au_max, source)
+	_mettre_a_jour_textes()
+
+
+func a_le_statut(tag: StringName) -> bool:
+	return actifs.has(tag)
+
+
+func est_immobilise() -> bool:
+	for valeur in actifs.values():
+		var actif := valeur as StatutActif
+		if actif.statut.immobilise:
+			return true
+	return false
+
+
+# Multiplicateur de vitesse : le produit de tous les ralentissements.
+func facteur_vitesse() -> float:
+	var facteur := 1.0
+	for valeur in actifs.values():
+		var actif := valeur as StatutActif
+		facteur *= actif.statut.facteur_vitesse
+	return facteur
+
+
+# La couleur du statut le plus important (transparente s'il n'y en a aucun).
+func couleur_dominante() -> Color:
+	var couleur := Color(0, 0, 0, 0)
+	for valeur in actifs.values():
+		var actif := valeur as StatutActif
+		if actif.statut.immobilise:
+			return actif.statut.couleur
+		couleur = actif.statut.couleur
+	return couleur
+
+
+# Retire tous les statuts (par exemple à la mort du personnage).
+func vider() -> void:
+	for tag in actifs.keys():
+		_retirer(tag)
+
+
+func _physics_process(delta: float) -> void:
+	if actifs.is_empty():
+		return
+	# keys() donne une copie de la liste : on peut retirer des statuts pendant la boucle.
+	for tag in actifs.keys():
+		var actif := actifs.get(tag) as StatutActif
+		if actif == null:
+			continue  # déjà retiré (le personnage est peut-être mort entre-temps)
+		actif.temps_restant -= delta
+		if actif.statut.degats_par_seconde > 0.0:
+			actif.temps_avant_degats -= delta
+			if actif.temps_avant_degats <= 0.0:
+				actif.temps_avant_degats += INTERVALLE_DEGATS
+				_infliger_degats(actif)
+		if actif.temps_restant <= 0.0:
+			_retirer(tag)
+	_mettre_a_jour_textes()
+
+
+func _infliger_degats(actif: StatutActif) -> void:
+	# Le personnage qui porte ce composant (notre parent) encaisse les dégâts.
+	var porteur := get_parent()
+	if porteur.has_method("subir_degats_statut"):
+		var montant := actif.statut.degats_par_seconde * INTERVALLE_DEGATS
+		porteur.call("subir_degats_statut", montant, actif.statut, actif.source)
+
+
+func _retirer(tag: StringName) -> void:
+	var actif := actifs.get(tag) as StatutActif
+	if actif == null:
+		return
+	if is_instance_valid(actif.etiquette):
+		actif.etiquette.queue_free()
+	actifs.erase(tag)
+
+
+func _creer_etiquette(couleur: Color) -> Label3D:
+	var etiquette := Label3D.new()
+	etiquette.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	etiquette.no_depth_test = true
+	etiquette.font_size = 30
+	etiquette.outline_size = 8
+	etiquette.pixel_size = 0.01
+	etiquette.modulate = couleur
+	add_child(etiquette)
+	return etiquette
+
+
+# Écrit le nom de chaque statut (et ses cumuls), empilés au-dessus de la tête.
+func _mettre_a_jour_textes() -> void:
+	var rang := 0
+	for valeur in actifs.values():
+		var actif := valeur as StatutActif
+		var texte := actif.statut.nom
+		if actif.statut.cumuls_max > 1:
+			texte += " %d/%d" % [actif.cumuls, actif.statut.cumuls_max]
+		actif.etiquette.text = texte
+		actif.etiquette.position = Vector3(0.0, HAUTEUR_TEXTES + ECART_TEXTES * rang, 0.0)
+		rang += 1

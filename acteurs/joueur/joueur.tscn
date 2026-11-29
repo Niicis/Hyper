@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://cltl3fgx2qt2u" path="res://donnees/armes/epee.tres" id="4_epee"]
 [ext_resource type="Script" uid="uid://okemkbuib6av" path="res://systemes/combat/visuel_arc.gd" id="5_arc"]
 [ext_resource type="Script" uid="uid://bbcxw8fvi5sp4" path="res://acteurs/joueur/roulade.gd" id="6_roulade"]
+[ext_resource type="Script" uid="uid://cmvcof54dmrea" path="res://systemes/progression/experience.gd" id="7_experience"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
 radius = 0.4
@@ -69,3 +70,6 @@ script = ExtResource("5_arc")
 
 [node name="Roulade" type="Node" parent="."]
 script = ExtResource("6_roulade")
+
+[node name="Experience" type="Node" parent="."]
+script = ExtResource("7_experience")

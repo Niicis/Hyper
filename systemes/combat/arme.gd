@@ -9,6 +9,9 @@
 class_name Arme
 extends Resource
 
+# Les trois parties du set d'attaques (utilisées par les bonus d'éléments).
+enum Partie { COMBO, CHARGEE, SPECIALE }
+
 @export var nom: String = "Arme"
 
 @export_group("Combo (appui court)")
@@ -28,3 +31,43 @@ extends Resource
 @export var attaque_speciale: Attaque
 ## Temps (s) avant de pouvoir réutiliser l'attaque spéciale.
 @export var recharge_speciale: float = 2.5
+
+
+# Une copie indépendante de l'arme et de toutes ses attaques. Chaque joueur
+# travaille sur sa copie : les bonus d'une partie ne modifient pas le fichier
+# epee.tres, et tout repart de zéro à la partie suivante.
+func copier() -> Arme:
+	var copie := duplicate() as Arme
+	var nouveau_combo: Array[Attaque] = []
+	for attaque in combo:
+		nouveau_combo.append(attaque.copier())
+	copie.combo = nouveau_combo
+	if attaque_chargee != null:
+		copie.attaque_chargee = attaque_chargee.copier()
+	if attaque_speciale != null:
+		copie.attaque_speciale = attaque_speciale.copier()
+	return copie
+
+
+# Les attaques qui composent une partie du set (les 3 coups pour le combo).
+func attaques_de_la_partie(partie: Partie) -> Array[Attaque]:
+	var resultat: Array[Attaque] = []
+	match partie:
+		Partie.COMBO:
+			resultat.append_array(combo)
+		Partie.CHARGEE:
+			if attaque_chargee != null:
+				resultat.append(attaque_chargee)
+		Partie.SPECIALE:
+			if attaque_speciale != null:
+				resultat.append(attaque_speciale)
+	return resultat
+
+
+# Les éléments portés par une partie du set (ceux de sa première attaque).
+func elements_de_la_partie(partie: Partie) -> Array[Element]:
+	var attaques := attaques_de_la_partie(partie)
+	if attaques.is_empty():
+		var aucun: Array[Element] = []
+		return aucun
+	return attaques[0].elements

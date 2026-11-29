@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
 [ext_resource type="Script" uid="uid://betovc181nhig" path="res://systemes/combat/points_de_vie.gd" id="3_pv"]
 [ext_resource type="Script" uid="uid://okemkbuib6av" path="res://systemes/combat/visuel_arc.gd" id="4_arc"]
+[ext_resource type="Script" uid="uid://bd1ebadx521gg" path="res://systemes/effets/statuts.gd" id="5_statuts"]
 
 [sub_resource type="Resource" id="Resource_griffes"]
 script = ExtResource("2_attaque")
@@ -62,3 +63,6 @@ maximum = 40.0
 [node name="VisuelArc" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 script = ExtResource("4_arc")
+
+[node name="Statuts" type="Node3D" parent="."]
+script = ExtResource("5_statuts")

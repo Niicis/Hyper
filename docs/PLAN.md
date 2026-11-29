@@ -40,7 +40,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - D'autres armes (= d'autres classes), à choisir avant la partie (à discuter).
 - ~~Sorts (Boule de feu, Bourrasque) et objets (7, en 3 catégories), en fichiers de données ; or, salles
   au trésor, Shopper ; sort de départ et fiche des sorts chez le maître d'armes.~~ (étape 10)
-- Une salle « bac à sable » pour tester les combinaisons.
+- ~~Une salle d'essai (« bac à sable »), reliée au hub, pour tester les combinaisons.~~ (étape 11)
 - Reportés au peaufinage (`docs/PEAUFINAGE.md`) : les réactions entre éléments et le terrain réactif.
 - **C'est fini quand** on ajoute un nouvel élément, un nouvel ennemi ou un nouvel objet en créant des
   fichiers de données, sans réécrire le code existant.

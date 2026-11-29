@@ -8,6 +8,7 @@ extends Node
 
 const SCENE_HUB: String = "res://niveaux/hub.tscn"
 const SCENE_PARTIE: String = "res://niveaux/partie.tscn"
+const SCENE_BAC_A_SABLE: String = "res://niveaux/bac_a_sable.tscn"
 
 # Vrai pendant une partie (réglé par la partie elle-même), faux dans le hub.
 var en_partie: bool = false
@@ -24,6 +25,12 @@ func aller_au_hub() -> void:
 # Départ d'une nouvelle partie depuis le hub.
 func commencer_partie() -> void:
 	_changer_de_scene(SCENE_PARTIE)
+
+
+# La salle d'essai, à côté du hub (pour tester sorts, objets, ennemis...).
+func aller_au_bac_a_sable() -> void:
+	en_partie = false
+	_changer_de_scene(SCENE_BAC_A_SABLE)
 
 
 func _changer_de_scene(chemin: String) -> void:

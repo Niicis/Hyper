@@ -20,7 +20,7 @@ Contrôles : tactile, clavier/souris, manette.
 ## Organisation des dossiers
 
 ```
-niveaux/     le hub, la partie, les plans de salle (niveaux/salles/), et niveaux/commun/ :
+niveaux/     le hub, la salle d'essai, la partie, les plans de salle (niveaux/salles/), et niveaux/commun/ :
              caméra, portail, fontaine, script commun des salles
 acteurs/     joueur, ennemis, projectiles, effets (or, zones), mannequin, PNJ (maître d'armes, Shopper)
 systemes/    les règles du jeu : Jeu (changements de scène), combat (attaques, armes, points de vie),

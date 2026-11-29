@@ -87,6 +87,13 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 - **Salle au trésor** : un type de salle derrière les portes, avec des ennemis (2 vagues). Une fois
   vaincus, un **coffre** apparaît : on choisit **1 trésor parmi 3** (sorts et objets).
 
+### Salle d'essai (bac à sable)
+- Reliée au hub par un portail (« Salle d'essai »), elle sert à tester sans contrainte.
+- Trois mannequins, et un **pupitre** (E ou B) qui permet de : faire apparaître n'importe quel ennemi
+  (ou vider la salle), obtenir n'importe quel bonus d'élément, sort ou objet, se soigner, devenir
+  invincible, gagner un niveau, gagner 100 pièces d'or, tout réinitialiser.
+- Rien n'y compte pour la progression (ni utilisations d'arme, ni statistiques).
+
 ### Défense : la roulade
 - Bouton « esquive » (Espace, Maj ou A) : roulade de 4 m en 0,35 s dans la direction des commandes
   (droit devant si on ne touche à rien).

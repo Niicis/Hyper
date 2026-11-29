@@ -1,0 +1,161 @@
+# menu_outils.gd
+# Le menu du pupitre de la salle d'essai : des outils pour tester rapidement.
+# - faire apparaître n'importe quel ennemi, ou vider la salle ;
+# - obtenir n'importe quel bonus d'élément, sort ou objet ;
+# - se soigner, devenir invincible, gagner un niveau, gagner de l'or, tout réinitialiser.
+# Les listes viennent des catalogues : un nouvel ennemi, sort ou objet ajouté
+# à ces listes apparaît automatiquement ici.
+class_name MenuOutils
+extends CanvasLayer
+
+## Les ennemis qu'on peut faire apparaître.
+@export var ennemis: Array[PackedScene] = []
+## Les bonus d'éléments (cartes de niveau).
+@export var catalogue_elements: CatalogueBonus
+## Les sorts et les objets (trésors).
+@export var catalogue_tresors: CatalogueBonus
+## Où apparaissent les ennemis.
+@export var point_apparition: Node3D
+
+@onready var boite_ennemis: HFlowContainer = $Centre/Panneau/Boite/Ennemis
+@onready var boite_elements: HFlowContainer = $Centre/Panneau/Boite/Elements
+@onready var boite_tresors: HFlowContainer = $Centre/Panneau/Boite/Tresors
+@onready var boite_joueur: HFlowContainer = $Centre/Panneau/Boite/Joueur
+@onready var aide: Label = $Centre/Panneau/Boite/Aide
+@onready var bouton_fermer: Button = $Centre/Panneau/Boite/BoutonFermer
+
+
+func _ready() -> void:
+	visible = false
+	bouton_fermer.pressed.connect(fermer)
+
+
+func ouvrir() -> void:
+	get_tree().paused = true
+	visible = true
+	_construire("Choisis un outil.")
+
+
+func fermer() -> void:
+	visible = false
+	get_tree().set_deferred("paused", false)
+
+
+# Échap (ou B sur la manette) ferme aussi le menu.
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed("ui_cancel"):
+		fermer()
+		get_viewport().set_input_as_handled()
+
+
+func _joueur() -> Joueur:
+	return get_tree().get_first_node_in_group(&"joueur") as Joueur
+
+
+# Crée tous les boutons (on les recrée pour mettre à jour « Invincible : oui/non »).
+func _construire(message: String) -> void:
+	for boite in [boite_ennemis, boite_elements, boite_tresors, boite_joueur]:
+		for enfant in (boite as Node).get_children():
+			boite.remove_child(enfant)
+			enfant.queue_free()
+	for scene in ennemis:
+		_ajouter_bouton(boite_ennemis, _nom_de_scene(scene), _faire_apparaitre.bind(scene))
+	_ajouter_bouton(boite_ennemis, "Vider la salle", _vider_la_salle)
+	if catalogue_elements != null:
+		for bonus in catalogue_elements.bonus:
+			_ajouter_bouton(boite_elements, bonus.nom, _donner.bind(bonus))
+	if catalogue_tresors != null:
+		for bonus in catalogue_tresors.bonus:
+			_ajouter_bouton(boite_tresors, bonus.nom, _donner.bind(bonus))
+	var joueur := _joueur()
+	var invincible := joueur != null and joueur.invincible
+	_ajouter_bouton(boite_joueur, "Soigner", _soigner)
+	var texte_invincible := "Invincible : %s" % ("oui" if invincible else "non")
+	_ajouter_bouton(boite_joueur, texte_invincible, _basculer_invincible)
+	_ajouter_bouton(boite_joueur, "Gagner un niveau", _gagner_niveau)
+	_ajouter_bouton(boite_joueur, "+100 or", _gagner_or)
+	_ajouter_bouton(boite_joueur, "Tout réinitialiser", _reinitialiser)
+	aide.text = message
+
+
+func _ajouter_bouton(boite: HFlowContainer, texte: String, action: Callable) -> void:
+	var bouton := Button.new()
+	bouton.text = texte
+	bouton.add_theme_font_size_override("font_size", 16)
+	# call_deferred : l'action s'exécute juste après le clic (on peut ainsi recréer les boutons).
+	bouton.pressed.connect(func() -> void: action.call_deferred())
+	boite.add_child(bouton)
+
+
+# « res://acteurs/ennemis/elementaire_feu.tscn » -> « Elementaire feu ».
+func _nom_de_scene(scene: PackedScene) -> String:
+	return scene.resource_path.get_file().get_basename().replace("_", " ").capitalize()
+
+
+# --- Actions -------------------------------------------------------------------------
+
+func _faire_apparaitre(scene: PackedScene) -> void:
+	var ennemi := scene.instantiate() as Node3D
+	get_tree().current_scene.add_child(ennemi)
+	var depart := point_apparition.global_position if point_apparition != null else Vector3.ZERO
+	ennemi.global_position = depart + Vector3(randf_range(-2.0, 2.0), 0.0, randf_range(-1.0, 1.0))
+	_construire("%s est apparu. (Ferme le menu pour le combattre.)" % _nom_de_scene(scene))
+
+
+# Supprime les ennemis (pas les mannequins).
+func _vider_la_salle() -> void:
+	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
+		if noeud is Ennemi:
+			noeud.queue_free()
+	_construire("Salle vidée.")
+
+
+func _donner(bonus: Bonus) -> void:
+	var joueur := _joueur()
+	if joueur == null:
+		return
+	if not bonus.est_disponible(joueur):
+		_construire("Tu as déjà : %s." % bonus.nom)
+		return
+	joueur.appliquer_bonus(bonus)
+	_construire("Obtenu : %s." % bonus.nom)
+
+
+func _soigner() -> void:
+	var joueur := _joueur()
+	if joueur != null:
+		joueur.soigner(joueur.points_de_vie.maximum)
+	_construire("Points de vie remis au maximum.")
+
+
+func _basculer_invincible() -> void:
+	var joueur := _joueur()
+	if joueur != null:
+		joueur.invincible = not joueur.invincible
+	_construire("Invincibilité changée.")
+
+
+# On ferme le menu d'abord (la pause s'arrête à la fin de l'image), PUIS on gagne
+# le niveau : l'écran du bonus de niveau remet la pause et s'affiche normalement.
+func _gagner_niveau() -> void:
+	fermer()
+	_monter_d_un_niveau.call_deferred()
+
+
+func _monter_d_un_niveau() -> void:
+	var joueur := _joueur()
+	if joueur != null:
+		joueur.experience.gagner(joueur.experience.necessaire() - joueur.experience.actuelle)
+
+
+func _gagner_or() -> void:
+	var joueur := _joueur()
+	if joueur != null:
+		joueur.gagner_or(100)
+	_construire("+100 or.")
+
+
+# Recharge toute la salle d'essai : le joueur repart de zéro.
+func _reinitialiser() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()

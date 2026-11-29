@@ -255,3 +255,19 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   trésors et à la boutique, avec une variable « mode » (`enum ModeChoix`) pour les différences.
 - **Fonction « anonyme » (lambda)** : `func() -> void: action.call_deferred()` est une petite fonction
   sans nom, écrite directement là où on en a besoin.
+
+---
+
+## Étape 11 (jalon 3) : La salle d'essai
+
+**Ce qu'on a fait**
+- Une **salle d'essai** (`niveaux/bac_a_sable.tscn`) reliée au hub, avec trois mannequins.
+- Un **pupitre** et son menu d'outils (`interface/menu_outils.gd`) : ennemis, bonus, sorts, objets,
+  soin, invincibilité, niveau, or, réinitialisation.
+
+**Notions apprises**
+- **Construire un menu à partir des données** : le pupitre lit les catalogues (ennemis, bonus,
+  trésors). Un nouvel ennemi, sort ou objet ajouté à ces listes apparaît tout seul dans le menu.
+- **Connexion de signal dans une scène** : `[connection signal="interagi" from="Pupitre/Interaction"
+  to="MenuOutils" method="ouvrir"]` relie deux nœuds sans écrire de code (onglet Nœud > Signaux).
+- **Recharger une scène** : `get_tree().reload_current_scene()` remet tout à zéro.

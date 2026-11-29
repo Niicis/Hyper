@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://dqqfgxuxc1fqk"]
+
+[ext_resource type="Script" uid="uid://di4ykcot2nqsv" path="res://interface/menu_outils.gd" id="1_menu"]
+[ext_resource type="Resource" uid="uid://o17jihswkb4c" path="res://donnees/bonus/catalogue.tres" id="2_elements"]
+[ext_resource type="Resource" uid="uid://xrrs1ne6phm4" path="res://donnees/bonus/catalogue_tresor.tres" id="3_tresors"]
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="4_ennemi"]
+[ext_resource type="PackedScene" uid="uid://dq0layryd854b" path="res://acteurs/ennemis/archer.tscn" id="5_ennemi"]
+[ext_resource type="PackedScene" uid="uid://db2b04g6s6t33" path="res://acteurs/ennemis/elementaire_feu.tscn" id="6_ennemi"]
+[ext_resource type="PackedScene" uid="uid://dh8skbscq4kj3" path="res://acteurs/ennemis/elementaire_foudre.tscn" id="7_ennemi"]
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="8_ennemi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panneau"]
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+bg_color = Color(0.06, 0.08, 0.08, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6, 1, 0.75, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="MenuOutils" type="CanvasLayer"]
+process_mode = 3
+layer = 5
+script = ExtResource("1_menu")
+ennemis = Array[PackedScene]([ExtResource("4_ennemi"), ExtResource("5_ennemi"), ExtResource("6_ennemi"), ExtResource("7_ennemi"), ExtResource("8_ennemi")])
+catalogue_elements = ExtResource("2_elements")
+catalogue_tresors = ExtResource("3_tresors")
+
+[node name="Fond" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Centre" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panneau" type="PanelContainer" parent="Centre"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panneau")
+
+[node name="Boite" type="VBoxContainer" parent="Centre/Panneau"]
+custom_minimum_size = Vector2(820, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Titre" type="Label" parent="Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 1, 0.75, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 30
+text = "Pupitre de la salle d'essai"
+horizontal_alignment = 1
+
+[node name="TitreEnnemis" type="Label" parent="Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 19
+text = "Faire apparaître un ennemi"
+
+[node name="Ennemis" type="HFlowContainer" parent="Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="TitreElements" type="Label" parent="Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 19
+text = "Bonus d'éléments (cartes de niveau)"
+
+[node name="Elements" type="HFlowContainer" parent="Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="TitreTresors" type="Label" parent="Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 19
+text = "Sorts et objets (trésors)"
+
+[node name="Tresors" type="HFlowContainer" parent="Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="TitreJoueur" type="Label" parent="Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 19
+text = "Joueur"
+
+[node name="Joueur" type="HFlowContainer" parent="Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="Aide" type="Label" parent="Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="BoutonFermer" type="Button" parent="Centre/Panneau/Boite"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "Fermer"

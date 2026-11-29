@@ -3,7 +3,8 @@
 # - PARTIE : depuis le hub, lance une nouvelle partie ;
 # - HUB : revient au hub ;
 # - SALLE : mène à la salle suivante de la partie (c'est la partie, qui
-#   écoute le signal « franchi », qui décide quoi faire).
+#   écoute le signal « franchi », qui décide quoi faire) ;
+# - BAC_A_SABLE : mène à la salle d'essai.
 # Area3D : une zone invisible qui détecte ce qui entre et sort,
 # sans bloquer le passage.
 class_name Portail
@@ -13,7 +14,7 @@ extends Area3D
 signal franchi
 
 # Où mène le portail.
-enum Destination { PARTIE, HUB, SALLE }
+enum Destination { PARTIE, HUB, SALLE, BAC_A_SABLE }
 
 @export var destination: Destination = Destination.PARTIE
 ## Texte affiché au-dessus du portail.
@@ -94,3 +95,5 @@ func _quand_un_corps_entre(corps: Node3D) -> void:
 			Jeu.aller_au_hub()
 		Destination.SALLE:
 			franchi.emit()
+		Destination.BAC_A_SABLE:
+			Jeu.aller_au_bac_a_sable()

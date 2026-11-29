@@ -50,6 +50,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `BonusSort`. `Bonus.est_disponible(joueur)` filtre les tirages. Or : `Joueur.gagner_or()`, pièces
   `PieceOr`. Écran de choix du HUD (groupe `hud`) : `ModeChoix` NIVEAU / TRESOR / BOUTIQUE.
   Interactions (E ou B) : scène `acteurs/pnj/interaction.tscn` (signal `interagi`).
+- Salle d'essai : `niveaux/bac_a_sable.tscn` (`Jeu.aller_au_bac_a_sable()`), menu `interface/menu_outils.gd`
+  construit depuis les catalogues. Pratique pour faire tester une nouveauté.
 - Le joueur a aussi un composant `Statuts` ; il implémente `recevoir_coup`, `subir_degats_statut`,
   `peut_etre_touche` (faux en roulade : les projectiles le traversent).
 - Autoload `Progression` : maîtrise des armes, SAUVEGARDÉE dans `user://progression.cfg` (section =

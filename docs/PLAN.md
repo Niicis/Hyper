@@ -1,0 +1,79 @@
+# Plan du projet
+
+Roguelike 3D fantasy, combat en temps réel, caméra vue de dessus inclinée.
+Le cœur du jeu : **les synergies** entre sorts, objets, éléments, ennemis et terrain.
+
+Chaque jalon se termine par un critère simple : « c'est fini quand… ».
+On avance par petites étapes testables, avec un commit git à chaque étape qui marche.
+
+---
+
+## Jalon 0 : Installation
+- Installer Godot 4.7.2, récupérer le projet, le lancer.
+- **C'est fini quand** tu vois la salle de test et le cube qui tourne.
+
+## Jalon 1 : Prototype jouable
+1. ~~Installer Godot et créer le projet~~ (étape 1)
+2. Un personnage (capsule) qui se déplace dans une salle 3D avec des murs ; la caméra le suit.
+3. Une attaque de base, et un ennemi qui poursuit le joueur et l'attaque.
+4. Points de vie, mort, et relance de la partie.
+5. Le socle du système d'effets (tags + effets en fichiers de données), avec 2 éléments qui interagissent.
+- **C'est fini quand** on joue 2 minutes, on meurt, on recommence, et on voit une réaction entre deux éléments.
+
+## Jalon 2 : La boucle roguelike
+- Des salles faites à la main, enchaînées au hasard ; les portes s'ouvrent quand la salle est vidée.
+- Fin de salle : choisir 1 récompense parmi 3.
+- Une partie (« run ») : plusieurs salles puis un mini-boss. Mort = retour au début.
+- Une « graine » aléatoire (seed) pour pouvoir rejouer exactement la même partie.
+- **C'est fini quand** une partie complète dure 10 à 15 minutes et change à chaque fois.
+
+## Jalon 3 : Les synergies (le cœur du jeu)
+- 4 à 6 éléments (feu, glace, poison, foudre, eau…) et une table des réactions décrite en données
+  (ex. glace + foudre = étourdissement, eau + foudre = électrocution en zone).
+- Terrain réactif : l'herbe brûle, les flaques conduisent la foudre, la glace fait glisser, le poison explose au feu…
+- Sorts (actifs) et objets (passifs) décrits par des fichiers de ressources.
+- 5 à 8 ennemis avec leurs propres tags (ex. un élémentaire de feu immunisé au feu, qui enflamme le sol).
+- Une salle « bac à sable » pour tester les combinaisons.
+- **C'est fini quand** on ajoute un nouvel élément ou un nouvel objet en créant des fichiers de données, sans réécrire le code existant.
+
+## Jalon 4 : Contrôles et premiers tests sur appareil
+- Clavier + souris, manette, écran tactile (joystick virtuel + boutons).
+- Interface lisible sur petit écran, menu pause, réglages.
+- Premier export sur ton téléphone : Android directement, iPhone/iPad via Xcode (Mac obligatoire).
+- **C'est fini quand** la même partie se joue confortablement sur ordinateur et sur téléphone.
+
+## Jalon 5 : Contenu et progression
+- Boss, 2 ou 3 biomes, davantage d'ennemis, de sorts et d'objets.
+- Progression entre les parties (à décider ensemble : déblocages, monnaie, personnages…).
+- Sauvegarde, statistiques, équilibrage.
+- **C'est fini quand** le jeu est « complet » et donne envie d'y revenir.
+
+## Jalon 6 : Habillage
+- Modèles 3D simples (low-poly), animations, effets visuels, sons et musique, menus.
+- « Game feel » : tremblement de l'écran, flash à l'impact, petits ralentis…
+- Identité : nom définitif, logo, icône.
+- **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
+
+## Jalon 7 : Optimisation et tests
+- Performances sur téléphone (fluidité, batterie, chauffe), poids de l'application.
+- Tests par d'autres joueurs : TestFlight (Apple), test fermé (Google Play).
+- Accessibilité : taille du texte, éléments reconnaissables autrement que par la couleur.
+- **C'est fini quand** le jeu tourne bien sur un téléphone moyen et que les testeurs n'ont plus de problème bloquant.
+
+## Jalon 8 : Publication
+- Comptes : Apple Developer (99 $ par an), Google Play Console (25 $ une fois).
+- Fiches des stores : captures, description, classification d'âge, politique de confidentialité.
+- App Store (iPhone, iPad, Mac), puis Google Play. Pour un nouveau compte personnel, Google demande
+  aujourd'hui un test fermé avec une douzaine de testeurs pendant 14 jours avant la publication
+  (règle à revérifier le moment venu).
+- **C'est fini quand** le jeu est téléchargeable sur les stores.
+
+---
+
+## Architecture des synergies (aperçu)
+
+Détaillée et discutée ensemble à l'étape 5. L'idée générale :
+- **Tags** : de simples étiquettes posées sur les choses (« feu », « mouillé », « herbe », « inflammable »…).
+- **Effets** : des fichiers de ressources (`.tres`). Un fichier = un effet (infliger des dégâts, poser un statut, créer une zone…).
+- **Réactions** : des règles en données, du style « si une cible porte le tag A et reçoit B, alors déclencher C ».
+- Ajouter une nouveauté = ajouter des fichiers de données (et parfois un petit script d'effet), sans toucher au reste.

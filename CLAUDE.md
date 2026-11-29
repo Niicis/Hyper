@@ -1,0 +1,38 @@
+# Consignes pour Claude
+
+## Le projet
+Roguelike 3D fantasy (Godot 4.7, GDScript), cœur du jeu = synergies entre éléments, sorts, objets,
+ennemis et terrain. Cibles : iPhone, iPad, Mac, puis Android. Plan : `docs/PLAN.md`.
+
+## La personne avec qui tu travailles
+Aucune expérience en programmation : le projet sert aussi à apprendre. Donc :
+- Avancer par **petites étapes testables**. À chaque étape : expliquer ce qu'on fait, pourquoi,
+  et **comment tester dans l'éditeur Godot** (clics précis, résultat attendu).
+- **Poser les questions avant toute décision de design importante** (gameplay, architecture visible).
+- Formes simples (cubes, capsules) tant que le gameplay n'est pas validé.
+- Ajouter une entrée dans `docs/JOURNAL.md` (notions apprises) et cocher l'avancement dans `docs/PLAN.md`.
+- Un commit git par étape fonctionnelle, message en français.
+
+## Conventions de code
+- Commentaires **en français**, simples, lisibles par un débutant.
+- Nos noms (variables, fonctions, fichiers, dossiers, nœuds) en **français sans accents** :
+  `snake_case` pour variables/fonctions/fichiers, `PascalCase` pour les nœuds et les `class_name`.
+  Les noms de Godot restent en anglais (c'est ainsi qu'on les distingue).
+- Typage statique partout (`var vitesse: float = 5.0`, `-> void`).
+- Indentation par tabulations (standard Godot).
+- Architecture data-driven pour les synergies : tags + effets décrits dans des ressources `.tres`
+  (dossiers `systemes/` et `donnees/`). Une nouveauté = de nouveaux fichiers, pas de réécriture.
+
+## Fichiers générés par Godot
+Godot n'est pas exécutable dans le conteneur cloud. Pour que l'éditeur Godot, de l'autre côté, ne crée pas
+de fichiers en plus à l'ouverture (et donc pas de conflits git) :
+- chaque script `.gd` a son fichier `.gd.uid` (une ligne `uid://...`) ;
+- chaque scène `.tscn` a un `uid="uid://..."` dans son en-tête, réutilisé dans les `ext_resource` ;
+- générer les UID au format Godot : base 34, chiffres `a`-`y` puis `0`-`8`, à partir d'un entier aléatoire sur 63 bits.
+- éviter les fichiers à importer (images, sons) tant que possible ; s'il y en a, prévenir qu'il faudra
+  committer les `.import` créés par l'éditeur.
+
+## Vérifications avant chaque commit
+- Syntaxe GDScript : `gdparse` et `gdlint` (paquet PyPI `gdtoolkit`, à installer dans un venv).
+- Scènes : vérifier que chaque `SubResource`/`ExtResource` est défini avant d'être utilisé
+  et que chaque `parent=` désigne un nœud existant.

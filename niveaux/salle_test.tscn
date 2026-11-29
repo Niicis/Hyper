@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cnevy81xoald2"]
+
+[ext_resource type="Script" uid="uid://cnqfy3si24vrc" path="res://niveaux/cube_tournant.gd" id="1_cube"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
+sky_top_color = Color(0.32, 0.42, 0.62, 1)
+sky_horizon_color = Color(0.66, 0.68, 0.72, 1)
+ground_bottom_color = Color(0.2, 0.18, 0.16, 1)
+ground_horizon_color = Color(0.66, 0.68, 0.72, 1)
+
+[sub_resource type="Sky" id="Sky_ciel"]
+sky_material = SubResource("ProceduralSkyMaterial_ciel")
+
+[sub_resource type="Environment" id="Environment_salle"]
+background_mode = 2
+sky = SubResource("Sky_ciel")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sol"]
+albedo_color = Color(0.36, 0.42, 0.33, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sol"]
+material = SubResource("StandardMaterial3D_sol")
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sol"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cube"]
+albedo_color = Color(0.95, 0.5, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cube"]
+material = SubResource("StandardMaterial3D_cube")
+
+[node name="SalleTest" type="Node3D"]
+
+[node name="Environnement" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_salle")
+
+[node name="Soleil" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.469846, -0.32899, 0, 0.573576, 0.819152, 0.573576, -0.67101, 0.469846, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0.8, 0, -0.8, 0.6, 0, 12, 9)
+current = true
+fov = 50.0
+
+[node name="Sol" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Forme" type="MeshInstance3D" parent="Sol"]
+mesh = SubResource("BoxMesh_sol")
+
+[node name="Collision" type="CollisionShape3D" parent="Sol"]
+shape = SubResource("BoxShape3D_sol")
+
+[node name="CubeTournant" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_cube")
+script = ExtResource("1_cube")
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Message" type="Label" parent="Interface"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 824.0
+offset_bottom = 100.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Étape 1 réussie : Godot fonctionne !
+Sélectionne « CubeTournant » et change « Tours Par Seconde » dans l'Inspecteur."

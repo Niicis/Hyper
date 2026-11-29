@@ -1,0 +1,10 @@
+# Cache de Godot : recréé automatiquement à l'ouverture du projet.
+.godot/
+
+# Jeux exportés (applications iPhone, Android, Mac...) : on ne les versionne pas.
+/exports/
+/android/
+
+# Fichiers parasites des systèmes d'exploitation.
+.DS_Store
+Thumbs.db

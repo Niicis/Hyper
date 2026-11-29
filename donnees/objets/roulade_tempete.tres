@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ObjetRouladeRepousse" format=3 uid="uid://btuw1m0k1t0qc"]
+
+[ext_resource type="Script" uid="uid://rc1du8sahun7" path="res://systemes/objets/objet_roulade_repousse.gd" id="1_script"]
+
+
+[resource]
+script = ExtResource("1_script")
+force = 12.0
+rayon = 1.6
+prix = 40
+nom = "Roulade tempête"
+description = "Ta roulade repousse les ennemis que tu traverses."
+couleur = Color(0.7, 1, 0.85, 1)

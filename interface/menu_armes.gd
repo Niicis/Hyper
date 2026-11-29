@@ -1,11 +1,14 @@
 # menu_armes.gd
-# Le menu du maître d'armes :
+# Le menu du maître d'armes, en deux onglets.
+# Onglet « Armes » :
 # - en haut, les armes du jeu et l'avancement de celle qui est choisie ;
 # - au milieu, les 3 emplacements du combo ;
 # - en bas, tous les coups de l'arme (débloqués ou encore verrouillés).
 # On choisit un emplacement, puis un coup débloqué pour l'y placer. Un coup déjà
 # dans le combo change simplement de place (pas de doublon). « Retirer le coup »
 # vide l'emplacement choisi (le combo garde toujours au moins un coup).
+# Onglet « Sorts » : tous les sorts du jeu (ce qu'ils font, leurs dégâts) ; on y
+# choisit son sort de départ.
 # Chaque changement est sauvegardé tout de suite.
 class_name MenuArmes
 extends CanvasLayer
@@ -13,20 +16,28 @@ extends CanvasLayer
 const COULEUR_CHOISIE: Color = Color(1, 0.85, 0.35)
 const COULEUR_VERROUILLE: Color = Color(0.55, 0.55, 0.6)
 const TEXTE_AIDE: String = "Choisis un emplacement du combo, puis un coup débloqué pour l'y placer."
+const TEXTE_AIDE_SORTS: String = "Choisis le sort avec lequel tu commences chaque partie."
 
 ## La liste des armes à afficher.
 @export var catalogue: CatalogueArmes
+## La liste des sorts à afficher.
+@export var catalogue_sorts: CatalogueSorts
 
 var arme: Arme = null
 # Le combo en cours de modification : 3 cases, chacune une Attaque ou null (vide).
 var combo_edite: Array = []
 var emplacement_choisi: int = 0
 
-@onready var boite_armes: HBoxContainer = $Centre/Panneau/Boite/Armes
-@onready var infos_arme: Label = $Centre/Panneau/Boite/InfosArme
-@onready var barre_progression: ProgressBar = $Centre/Panneau/Boite/BarreProgression
-@onready var boite_emplacements: HBoxContainer = $Centre/Panneau/Boite/Emplacements
-@onready var boite_coups: GridContainer = $Centre/Panneau/Boite/Coups
+@onready var bouton_onglet_armes: Button = $Centre/Panneau/Boite/Onglets/BoutonArmes
+@onready var bouton_onglet_sorts: Button = $Centre/Panneau/Boite/Onglets/BoutonSorts
+@onready var page_armes: VBoxContainer = $Centre/Panneau/Boite/PageArmes
+@onready var page_sorts: VBoxContainer = $Centre/Panneau/Boite/PageSorts
+@onready var boite_sorts: VBoxContainer = $Centre/Panneau/Boite/PageSorts/Sorts
+@onready var boite_armes: HBoxContainer = $Centre/Panneau/Boite/PageArmes/Armes
+@onready var infos_arme: Label = $Centre/Panneau/Boite/PageArmes/InfosArme
+@onready var barre_progression: ProgressBar = $Centre/Panneau/Boite/PageArmes/BarreProgression
+@onready var boite_emplacements: HBoxContainer = $Centre/Panneau/Boite/PageArmes/Emplacements
+@onready var boite_coups: GridContainer = $Centre/Panneau/Boite/PageArmes/Coups
 @onready var aide: Label = $Centre/Panneau/Boite/Aide
 @onready var bouton_retirer: Button = $Centre/Panneau/Boite/Actions/BoutonRetirer
 @onready var bouton_fermer: Button = $Centre/Panneau/Boite/Actions/BoutonFermer
@@ -36,6 +47,8 @@ func _ready() -> void:
 	visible = false
 	bouton_retirer.pressed.connect(_retirer_coup)
 	bouton_fermer.pressed.connect(fermer)
+	bouton_onglet_armes.pressed.connect(_montrer_onglet.bind(false))
+	bouton_onglet_sorts.pressed.connect(_montrer_onglet.bind(true))
 
 
 func est_ouvert() -> bool:
@@ -48,6 +61,7 @@ func ouvrir() -> void:
 	# Pause : le hub s'arrête, sauf ce menu (réglé sur « Process > Mode : Always »).
 	get_tree().paused = true
 	visible = true
+	_montrer_onglet(false)
 	_choisir_arme(catalogue.armes[0])
 
 
@@ -62,6 +76,25 @@ func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("ui_cancel"):
 		fermer()
 		get_viewport().set_input_as_handled()
+
+
+# Affiche l'onglet « Armes » (sorts = false) ou l'onglet « Sorts » (sorts = true).
+func _montrer_onglet(sorts: bool) -> void:
+	page_armes.visible = not sorts
+	page_sorts.visible = sorts
+	bouton_retirer.visible = not sorts
+	_colorer(bouton_onglet_armes, not sorts)
+	_colorer(bouton_onglet_sorts, sorts)
+	if sorts:
+		_rafraichir_sorts.call_deferred(TEXTE_AIDE_SORTS)
+	elif arme != null:
+		_rafraichir.call_deferred(TEXTE_AIDE)
+
+
+func _colorer(bouton: Button, choisi: bool) -> void:
+	var couleur := COULEUR_CHOISIE if choisi else Color.WHITE
+	bouton.add_theme_color_override("font_color", couleur)
+	bouton.add_theme_color_override("font_focus_color", couleur)
 
 
 func _choisir_arme(nouvelle_arme: Arme) -> void:
@@ -190,6 +223,68 @@ func _rafraichir(message: String) -> void:
 	# Le focus revient sur l'emplacement choisi : on peut tout faire au clavier ou à la manette.
 	if bouton_choisi != null:
 		bouton_choisi.grab_focus.call_deferred()
+
+
+# --- Onglet « Sorts » ------------------------------------------------------------------
+
+# Une ligne par sort : son nom, ce qu'il fait, ses chiffres. Cliquer le choisit
+# comme sort de départ.
+func _rafraichir_sorts(message: String) -> void:
+	_vider(boite_sorts)
+	if catalogue_sorts == null:
+		return
+	var depart := Progression.sort_de_depart(catalogue_sorts)
+	var bouton_choisi: Button = null
+	for sort in catalogue_sorts.sorts:
+		var bouton := Button.new()
+		bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		bouton.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		bouton.custom_minimum_size = Vector2(700, 84)
+		bouton.add_theme_font_size_override("font_size", 16)
+		var titre := sort.nom
+		if sort == depart:
+			titre += "   (sort de départ)"
+			bouton.add_theme_color_override("font_color", COULEUR_CHOISIE)
+			bouton_choisi = bouton
+		bouton.text = "%s\n%s\n%s" % [titre, sort.description, _decrire_sort(sort)]
+		bouton.pressed.connect(_choisir_sort_de_depart.bind(sort))
+		boite_sorts.add_child(bouton)
+	aide.text = message
+	if bouton_choisi != null:
+		bouton_choisi.grab_focus.call_deferred()
+
+
+func _choisir_sort_de_depart(sort: Sort) -> void:
+	Progression.definir_sort_de_depart(sort)
+	# Le joueur du hub le reçoit tout de suite (pour l'essayer sur le mannequin).
+	var joueur := get_tree().get_first_node_in_group(&"joueur") as Joueur
+	if joueur != null:
+		joueur.lanceur_sort.equiper(sort)
+	_rafraichir_sorts.call_deferred("%s sera ton sort de départ." % sort.nom)
+
+
+# Ex. « 20 dégâts · explosion de 2,5 m · Feu · recharge 4 s ».
+func _decrire_sort(sort: Sort) -> String:
+	var attaque := sort.attaque
+	var morceaux := PackedStringArray()
+	morceaux.append("%d dégâts" % roundi(attaque.degats))
+	if attaque.scene_projectile != null and attaque.rayon_explosion > 0.0:
+		morceaux.append("explosion de %s m" % _nombre(attaque.rayon_explosion))
+	elif attaque.scene_projectile != null:
+		morceaux.append("projectile")
+	else:
+		morceaux.append("portée %s m, arc %d°" % [_nombre(attaque.portee), roundi(attaque.angle)])
+	for element in attaque.elements:
+		morceaux.append(element.nom)
+	morceaux.append("recharge %s s" % _nombre(sort.recharge))
+	return " · ".join(morceaux)
+
+
+# 2.5 -> « 2,5 » ; 4.0 -> « 4 ».
+func _nombre(valeur: float) -> String:
+	if is_equal_approx(valeur, roundf(valeur)):
+		return str(roundi(valeur))
+	return ("%.1f" % valeur).replace(".", ",")
 
 
 # Ex. « 12 dégâts · portée 2,6 m · arc 35° ».

@@ -30,6 +30,13 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Équilibrage des nouveaux coups** (Fente, Moulinet, Fauchage, Écrasement).
 - **Menu du maître d'armes** : simple et fonctionnel ; à embellir (et à adapter au tactile au jalon 4).
 
+## Sorts, objets, or
+- **Équilibrage** : dégâts et recharges des sorts, effets et prix des objets, or lâché par les ennemis,
+  chance d'apparition du Shopper (30 %), fréquence des salles au trésor.
+- Les descriptions des trésors « Sort : ... » répètent les chiffres du sort : à générer automatiquement.
+- Si l'on change de salle pendant que des pièces volent vers le joueur, elles sont perdues.
+- Le coffre et le Shopper sont placés entre les portes : vérifier qu'ils ne gênent pas dans chaque salle.
+
 ## Statistiques
 - Les dégâts comptés sont ceux du coup, même au-delà des points de vie restants (un coup de 20 sur
   un ennemi à 5 PV compte 20). À garder, ou à compter seulement les PV vraiment retirés ?

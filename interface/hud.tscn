@@ -93,6 +93,18 @@ text = "Niveau 1   0 / 20"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TexteOr" type="Label" parent="."]
+offset_left = 356.0
+offset_top = 20.0
+offset_right = 556.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "Or : 0"
+vertical_alignment = 1
+
 [node name="TexteArme" type="Label" parent="."]
 offset_left = 24.0
 offset_top = 86.0
@@ -108,7 +120,7 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
-offset_top = -144.0
+offset_top = -164.0
 offset_right = 724.0
 offset_bottom = -16.0
 grow_vertical = 0
@@ -119,8 +131,39 @@ text = "Se déplacer : ZQSD, flèches ou stick gauche
 Attaquer : J, clic gauche ou X (maintenir puis relâcher = attaque chargée)
 Attaque spéciale : K, clic droit ou Y
 Roulade : Espace, Maj ou A
-Parler (hub) : E ou B"
+Sort : L, molette ou RB
+Parler, acheter, ouvrir : E ou B"
 vertical_alignment = 2
+
+[node name="Sort" type="VBoxContainer" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -404.0
+offset_top = -76.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="TexteSort" type="Label" parent="Sort"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 17
+text = "Aucun sort"
+horizontal_alignment = 2
+
+[node name="BarreSort" type="ProgressBar" parent="Sort"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_fond")
+theme_override_styles/fill = SubResource("StyleBoxFlat_experience")
+max_value = 1.0
+value = 1.0
+show_percentage = false
 
 [node name="Annonce" type="Label" parent="."]
 anchors_preset = 5
@@ -188,6 +231,13 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 1
+
+[node name="BoutonPartir" type="Button" parent="EcranNiveau/Centre/Boite"]
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Partir"
 
 [node name="EcranFin" type="Control" parent="."]
 visible = false

@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cyertmumw0c0y"]
+
+[ext_resource type="Script" uid="uid://cyui3j8h6ol2o" path="res://niveaux/commun/coffre.gd" id="1_coffre"]
+[ext_resource type="Resource" uid="uid://xrrs1ne6phm4" path="res://donnees/bonus/catalogue_tresor.tres" id="2_catalogue"]
+[ext_resource type="PackedScene" uid="uid://dwh2sp260oimq" path="res://acteurs/pnj/interaction.tscn" id="3_interaction"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_coffre"]
+size = Vector3(1.2, 0.9, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_caisse"]
+albedo_color = Color(0.5, 0.32, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_caisse"]
+material = SubResource("StandardMaterial3D_caisse")
+size = Vector3(1.2, 0.7, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_couvercle"]
+albedo_color = Color(1, 0.8, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.75, 0.2, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_couvercle"]
+material = SubResource("StandardMaterial3D_couvercle")
+size = Vector3(1.25, 0.2, 0.85)
+
+[node name="Coffre" type="StaticBody3D"]
+script = ExtResource("1_coffre")
+catalogue = ExtResource("2_catalogue")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_coffre")
+
+[node name="Caisse" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("BoxMesh_caisse")
+
+[node name="Couvercle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("BoxMesh_couvercle")
+
+[node name="Etiquette" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.85, 0.35, 1)
+text = "Trésor"
+font_size = 36
+outline_size = 8
+
+[node name="Interaction" parent="." instance=ExtResource("3_interaction")]
+texte_invite = "E ou B : ouvrir"

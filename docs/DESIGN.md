@@ -55,6 +55,38 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 - La progression est **sauvegardée sur l'appareil**, pour toujours (fichier `user://progression.cfg`).
 - Un coup débloqué en partie est annoncé à l'écran, et rappelé dans le tableau de fin de partie.
 
+### Sorts
+- **Un seul sort à la fois**, lancé avec **L**, la **molette** ou **RB**, puis un temps de recharge.
+  Il ne part pas pendant qu'un coup d'épée frappe, ni en roulade, ni étourdi ; il coupe la fin d'une attaque.
+- Le **sort de départ** se choisit chez le **maître d'armes** (onglet « Sorts », choix sauvegardé).
+  Cet onglet recense tous les sorts : ce qu'ils font et leurs chiffres.
+- En partie, un sort se trouve dans un **trésor** (il remplace le sort actuel).
+| Sort | Effet | Recharge |
+|---|---|---|
+| **Boule de feu** | Projectile qui explose à l'impact : 20 dégâts et brûlure dans un rayon de 2,5 m | 4 s |
+| **Bourrasque** | Cône de vent de 5 m devant soi (70°) : 8 dégâts et très fort recul | 5 s |
+
+### Objets
+- Passifs, gardés jusqu'à la fin de la partie (tout repart à zéro au hub). Un objet ne se possède qu'une fois.
+- On les trouve dans les **trésors** et chez le **Shopper**.
+| Objet | Catégorie | Effet | Prix |
+|---|---|---|---|
+| Coupe du vainqueur | Effet déclenché | Chaque ennemi vaincu rend 4 PV | 40 |
+| Lame ardente | Effet déclenché | Le 3e coup du combo enflamme | 50 |
+| Braises tenaces | Élémentaire | Brûlure +2 s | 35 |
+| Conducteur | Élémentaire | 2 charges de foudre par coup au lieu d'1 | 45 |
+| Œil du cyclone | Élémentaire | Vent : recul +50 % | 30 |
+| Bottes de braise | Roulade | La roulade laisse une traînée de feu | 50 |
+| Roulade tempête | Roulade | La roulade repousse les ennemis traversés | 40 |
+
+### Or, Shopper et trésors
+- Chaque ennemi vaincu lâche de l'**or** (5 ; élémentaires 8 ; mini-boss 40), qui vole vers le joueur
+  et est ramassé automatiquement. L'or appartient à la partie (remis à zéro au hub).
+- Le **Shopper** (PNJ marchand) apparaît **au hasard** (30 % de chance) quand une salle est terminée,
+  dans **toutes les salles sauf celle du mini-boss**. Il propose 3 objets ; on peut en acheter plusieurs.
+- **Salle au trésor** : un type de salle derrière les portes, avec des ennemis (2 vagues). Une fois
+  vaincus, un **coffre** apparaît : on choisit **1 trésor parmi 3** (sorts et objets).
+
 ### Défense : la roulade
 - Bouton « esquive » (Espace, Maj ou A) : roulade de 4 m en 0,35 s dans la direction des commandes
   (droit devant si on ne touche à rien).
@@ -99,6 +131,7 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
   | Combat | 2 vagues (2 puis 3 ennemis) | élevée |
   | Combat difficile | 3 vagues (3, 3, 4 ennemis), expérience ×1,5 | moyenne |
   | Fontaine de soin | pas de combat, rend 50 % des PV (une fois) | faible |
+  | Salle au trésor | 2 vagues, puis un coffre : 1 sort ou objet parmi 3 | faible |
 - Une fontaine compte comme une des 6 salles : c'est un choix entre se soigner et gagner de l'expérience.
 - Les salles de combat utilisent l'un des 3 plans (piliers, couloirs, salle ouverte), tiré au hasard.
 - Le joueur garde sa vie, son niveau et ses bonus d'une salle à l'autre ; tout repart à zéro au hub.

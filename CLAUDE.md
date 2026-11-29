@@ -44,6 +44,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Les ennemis héritent de `Ennemi` et remplacent ses « crochets » : `_poursuivre()`, `_choisir_attaque()`,
   `_debut_attaque_active()`, `_toucher_les_cibles()`. Variantes d'un même ennemi = scènes héritées
   (ex. `elementaire_feu.tscn`). `TypeSalle.ennemis` : liste tirée au hasard (répéter = plus fréquent).
+- Objets (`Objet extends Bonus`) : crochets `modifier_coup`, `quand_ennemi_vaincu`, `debut_roulade`,
+  `pendant_roulade` ; le joueur les appelle (`Joueur.preparer_coup()` pour TOUT coup du joueur : épée,
+  sort, projectile). Sorts (`Sort` = Attaque + recharge) lancés par `LanceurSort` ; trésor de sort =
+  `BonusSort`. `Bonus.est_disponible(joueur)` filtre les tirages. Or : `Joueur.gagner_or()`, pièces
+  `PieceOr`. Écran de choix du HUD (groupe `hud`) : `ModeChoix` NIVEAU / TRESOR / BOUTIQUE.
+  Interactions (E ou B) : scène `acteurs/pnj/interaction.tscn` (signal `interagi`).
 - Le joueur a aussi un composant `Statuts` ; il implémente `recevoir_coup`, `subir_degats_statut`,
   `peut_etre_touche` (faux en roulade : les projectiles le traversent).
 - Autoload `Progression` : maîtrise des armes, SAUVEGARDÉE dans `user://progression.cfg` (section =

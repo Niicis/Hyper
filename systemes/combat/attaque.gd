@@ -51,6 +51,8 @@ const RAYON_CIBLE: float = 0.4
 @export var vitesse_projectile: float = 14.0
 ## Distance maximale parcourue par le projectile.
 @export var portee_projectile: float = 14.0
+## Si plus grand que 0 : le projectile explose à l'impact et touche tout dans ce rayon (m).
+@export var rayon_explosion: float = 0.0
 
 @export_group("Apparence")
 ## Couleur de la zone affichée quand le coup part.

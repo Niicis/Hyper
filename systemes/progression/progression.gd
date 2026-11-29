@@ -1,7 +1,8 @@
 # progression.gd
 # La progression PERMANENTE du joueur, gardée d'une partie à l'autre et même
 # après avoir fermé le jeu. C'est un « autoload » (accessible partout sous le
-# nom « Progression »). Pour l'instant, elle contient la maîtrise des armes :
+# nom « Progression »). Elle contient le sort de départ choisi chez le maître
+# d'armes, et la maîtrise des armes :
 # - le nombre d'utilisations de chaque arme (un coup qui touche un ennemi en partie) ;
 # - les coups débloqués (calculés à partir des utilisations) ;
 # - le combo choisi chez le maître d'armes.
@@ -116,4 +117,22 @@ func definir_combo(arme: Arme, combo: Array[Attaque]) -> void:
 	for attaque in combo:
 		chemins.append(attaque.resource_path)
 	donnees.set_value(arme.identifiant, "combo", chemins)
+	sauvegarder()
+
+
+# --- Sort de départ (choisi chez le maître d'armes) -----------------------------------
+
+# Le sort de départ choisi (le premier du catalogue si rien n'a été choisi).
+func sort_de_depart(catalogue: CatalogueSorts) -> Sort:
+	if catalogue.sorts.is_empty():
+		return null
+	var chemin: String = donnees.get_value("joueur", "sort_de_depart", "")
+	for sort in catalogue.sorts:
+		if sort.resource_path == chemin:
+			return sort
+	return catalogue.sorts[0]
+
+
+func definir_sort_de_depart(sort: Sort) -> void:
+	donnees.set_value("joueur", "sort_de_depart", sort.resource_path)
 	sauvegarder()

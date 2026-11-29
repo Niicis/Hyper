@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ObjetElementaire" format=3 uid="uid://b05vgv4hkbet4"]
+
+[ext_resource type="Script" uid="uid://d1x1hy1jd7fby" path="res://systemes/objets/objet_elementaire.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="3_element"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("3_element")
+cumuls_en_plus = 0
+duree_en_plus = 0.0
+multiplicateur_recul = 1.5
+prix = 30
+nom = "Œil du cyclone"
+description = "Ton vent repousse 50 % plus loin."
+couleur = Color(0.7, 1, 0.85, 1)

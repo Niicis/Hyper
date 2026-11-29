@@ -19,6 +19,8 @@ var en_cours: bool = false
 var temps: float = 0.0
 var recharge_restante: float = 0.0
 var direction: Vector3 = Vector3.ZERO
+# Les ennemis déjà touchés par un effet de cette roulade (objets de roulade).
+var deja_touches: Array[Node3D] = []
 
 @onready var joueur: Joueur = get_parent() as Joueur
 
@@ -54,6 +56,9 @@ func _commencer() -> void:
 	joueur.facteur_vitesse = 0.0
 	en_cours = true
 	temps = 0.0
+	deja_touches.clear()
+	for objet in joueur.objets:
+		objet.debut_roulade(joueur)
 
 
 func _avancer(delta: float) -> void:
@@ -63,6 +68,9 @@ func _avancer(delta: float) -> void:
 	joueur.invulnerable = progression < part_invulnerable
 	# Animation : le corps fait un tour complet vers l'avant.
 	joueur.corps.rotation.x = -TAU * progression
+	# Les objets de roulade (traînée de feu...) agissent pendant qu'on roule.
+	for objet in joueur.objets:
+		objet.pendant_roulade(joueur, delta)
 	if temps >= duree:
 		arreter()
 

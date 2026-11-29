@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ObjetElementaire" format=3 uid="uid://babxiicnkj4no"]
+
+[ext_resource type="Script" uid="uid://d1x1hy1jd7fby" path="res://systemes/objets/objet_elementaire.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="3_element"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("3_element")
+cumuls_en_plus = 0
+duree_en_plus = 2.0
+multiplicateur_recul = 1.0
+prix = 35
+nom = "Braises tenaces"
+description = "Tes brûlures durent 2 s de plus."
+couleur = Color(1, 0.42, 0.12, 1)

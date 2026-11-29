@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dwh2sp260oimq"]
+
+[ext_resource type="Script" uid="uid://ds60sc5qjpv7d" path="res://acteurs/pnj/interactif.gd" id="1_interactif"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_zone"]
+height = 2.0
+radius = 2.0
+
+[node name="Interaction" type="Node3D"]
+script = ExtResource("1_interactif")
+
+[node name="ZoneDialogue" type="Area3D" parent="."]
+
+[node name="Zone" type="CollisionShape3D" parent="ZoneDialogue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_zone")
+
+[node name="Invite" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+text = "E ou B : parler"
+font_size = 28
+outline_size = 8

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ObjetTraineeRoulade" format=3 uid="uid://b57l6g7dsm1j4"]
+
+[ext_resource type="Script" uid="uid://d0q6vyjleg4as" path="res://systemes/objets/objet_trainee_roulade.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="3_element"]
+[ext_resource type="PackedScene" uid="uid://eotbpgjf6w8n" path="res://acteurs/effets/zone_element.tscn" id="4_zone"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("3_element")
+scene_zone = ExtResource("4_zone")
+intervalle = 0.1
+prix = 50
+nom = "Bottes de braise"
+description = "Ta roulade laisse une traînée de feu qui enflamme les ennemis."
+couleur = Color(1, 0.42, 0.12, 1)

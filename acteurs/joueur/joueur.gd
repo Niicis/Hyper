@@ -12,6 +12,10 @@ class_name Joueur
 # décide de sa vitesse, et Godot gère les collisions (murs, obstacles).
 extends CharacterBody3D
 
+# Émis quand l'or change, quand un objet est ajouté, quand un bonus est appliqué.
+signal or_change(total: int)
+signal bonus_ajoute
+
 # Vitesse à laquelle le recul (après un coup reçu) s'arrête.
 const FREINAGE_RECUL: float = 25.0
 const COULEUR_BLESSE: Color = Color(1.0, 0.35, 0.35)
@@ -33,8 +37,14 @@ var elan: Vector3 = Vector3.ZERO
 var invulnerable: bool = false
 
 var est_mort: bool = false
+# Salle d'essai : si vrai, le joueur ne perd plus de points de vie.
+var invincible: bool = false
 # Les bonus choisis pendant cette partie (pour ne pas les reproposer).
 var bonus_obtenus: Array[Bonus] = []
+# Les objets possédés pendant cette partie.
+var objets: Array[Objet] = []
+# L'or de la partie (il repart à zéro à chaque partie).
+var or_possede: int = 0
 # Vitesse due à un coup reçu ; elle diminue toute seule.
 var recul: Vector3 = Vector3.ZERO
 var temps_flash: float = 0.0
@@ -46,6 +56,7 @@ var materiau := StandardMaterial3D.new()
 @onready var roulade: Roulade = $Roulade
 @onready var experience: Experience = $Experience
 @onready var statuts: Statuts = $Statuts
+@onready var lanceur_sort: LanceurSort = $LanceurSort
 
 
 func _ready() -> void:
@@ -133,10 +144,44 @@ func peut_etre_touche() -> bool:
 	return not est_mort and not invulnerable
 
 
-# Applique un bonus choisi en montant de niveau, et s'en souvient.
+# Applique un bonus (carte de niveau, trésor, achat), et s'en souvient.
 func appliquer_bonus(bonus: Bonus) -> void:
 	bonus.appliquer(self)
 	bonus_obtenus.append(bonus)
+	bonus_ajoute.emit()
+
+
+func ajouter_objet(objet: Objet) -> void:
+	if not objet in objets:
+		objets.append(objet)
+
+
+func gagner_or(montant: int) -> void:
+	or_possede += montant
+	Statistiques.noter_or(montant)
+	or_change.emit(or_possede)
+
+
+# Dépense de l'or s'il y en a assez ; renvoie vrai si l'achat a pu se faire.
+func depenser_or(montant: int) -> bool:
+	if or_possede < montant:
+		return false
+	or_possede -= montant
+	or_change.emit(or_possede)
+	return true
+
+
+# --- Crochets des objets : le joueur prévient chacun de ses objets ------------------
+
+# Juste avant qu'un de nos coups parte : les objets peuvent le modifier.
+func preparer_coup(coup: Coup, partie: int, numero: int) -> void:
+	for objet in objets:
+		objet.modifier_coup(self, coup, partie, numero)
+
+
+func notifier_ennemi_vaincu(ennemi: Node3D) -> void:
+	for objet in objets:
+		objet.quand_ennemi_vaincu(self, ennemi)
 
 
 # Rend des points de vie au joueur. Les soins des fontaines ne comptent pas
@@ -151,7 +196,7 @@ func soigner(montant: float, depuis_fontaine: bool = false) -> void:
 
 # Appelée par une attaque ennemie qui nous touche.
 func recevoir_coup(coup: Coup) -> void:
-	if est_mort or invulnerable:
+	if est_mort or invulnerable or invincible:
 		return
 	Statistiques.noter_degats_subis(coup.degats)
 	points_de_vie.subir_degats(coup.degats)
@@ -167,7 +212,7 @@ func recevoir_coup(coup: Coup) -> void:
 
 # Appelée par le composant Statuts pour les dégâts dans le temps (brûlure...).
 func subir_degats_statut(montant: float, statut: Statut, _source: Node3D) -> void:
-	if est_mort:
+	if est_mort or invincible:
 		return
 	Statistiques.noter_degats_subis(montant)
 	points_de_vie.subir_degats(montant)

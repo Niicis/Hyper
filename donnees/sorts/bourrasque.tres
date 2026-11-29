@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Sort" format=3 uid="uid://dbbfrfol1xm2i"]
+
+[ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="1_sort"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="4_vent"]
+
+[sub_resource type="Resource" id="Resource_attaque"]
+script = ExtResource("2_attaque")
+nom = "Bourrasque"
+degats = 8.0
+recul = 8.0
+portee = 5.0
+angle = 70.0
+duree_preparation = 0.0
+duree_active = 0.1
+duree_recuperation = 0.0
+elements = Array[ExtResource("3_element")]([ExtResource("4_vent")])
+avancee = 0.0
+facteur_deplacement = 1.0
+couleur = Color(0.7, 1, 0.85, 1)
+balayage_inverse = false
+
+[resource]
+script = ExtResource("1_sort")
+nom = "Bourrasque"
+description = "Souffle un cône de vent devant toi qui repousse violemment les ennemis."
+couleur = Color(0.7, 1, 0.85, 1)
+attaque = SubResource("Resource_attaque")
+recharge = 5.0

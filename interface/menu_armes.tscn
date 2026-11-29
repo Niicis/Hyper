@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://csqdl0yy0he5" path="res://interface/menu_armes.gd" id="1_menu"]
 [ext_resource type="Resource" uid="uid://5a5elrycdlox" path="res://donnees/armes/catalogue.tres" id="2_catalogue"]
+[ext_resource type="Resource" uid="uid://ltjijswrd4hy" path="res://donnees/sorts/catalogue.tres" id="3_sorts"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panneau"]
 content_margin_left = 28.0
@@ -38,6 +39,7 @@ process_mode = 3
 layer = 5
 script = ExtResource("1_menu")
 catalogue = ExtResource("2_catalogue")
+catalogue_sorts = ExtResource("3_sorts")
 
 [node name="Fond" type="ColorRect" parent="."]
 anchors_preset = 15
@@ -72,45 +74,81 @@ theme_override_font_sizes/font_size = 32
 text = "Maître d'armes"
 horizontal_alignment = 1
 
-[node name="Armes" type="HBoxContainer" parent="Centre/Panneau/Boite"]
+[node name="Onglets" type="HBoxContainer" parent="Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="InfosArme" type="Label" parent="Centre/Panneau/Boite"]
+[node name="BoutonArmes" type="Button" parent="Centre/Panneau/Boite/Onglets"]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Armes"
+
+[node name="BoutonSorts" type="Button" parent="Centre/Panneau/Boite/Onglets"]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Sorts"
+
+[node name="PageArmes" type="VBoxContainer" parent="Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Armes" type="HBoxContainer" parent="Centre/Panneau/Boite/PageArmes"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="InfosArme" type="Label" parent="Centre/Panneau/Boite/PageArmes"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 
-[node name="BarreProgression" type="ProgressBar" parent="Centre/Panneau/Boite"]
+[node name="BarreProgression" type="ProgressBar" parent="Centre/Panneau/Boite/PageArmes"]
 custom_minimum_size = Vector2(0, 14)
 layout_mode = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_fond_barre")
 theme_override_styles/fill = SubResource("StyleBoxFlat_barre")
 show_percentage = false
 
-[node name="TitreCombo" type="Label" parent="Centre/Panneau/Boite"]
+[node name="TitreCombo" type="Label" parent="Centre/Panneau/Boite/PageArmes"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
 theme_override_font_sizes/font_size = 20
 text = "Ton combo (3 coups maximum)"
 
-[node name="Emplacements" type="HBoxContainer" parent="Centre/Panneau/Boite"]
+[node name="Emplacements" type="HBoxContainer" parent="Centre/Panneau/Boite/PageArmes"]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="TitreCoups" type="Label" parent="Centre/Panneau/Boite"]
+[node name="TitreCoups" type="Label" parent="Centre/Panneau/Boite/PageArmes"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
 theme_override_font_sizes/font_size = 20
 text = "Coups de l'arme"
 
-[node name="Coups" type="GridContainer" parent="Centre/Panneau/Boite"]
+[node name="Coups" type="GridContainer" parent="Centre/Panneau/Boite/PageArmes"]
 layout_mode = 2
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 8
 columns = 2
+
+[node name="PageSorts" type="VBoxContainer" parent="Centre/Panneau/Boite"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitreSorts" type="Label" parent="Centre/Panneau/Boite/PageSorts"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 20
+text = "Les sorts (un seul à la fois ; d'autres se trouvent dans les trésors)"
+
+[node name="Sorts" type="VBoxContainer" parent="Centre/Panneau/Boite/PageSorts"]
+layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="Aide" type="Label" parent="Centre/Panneau/Boite"]
 layout_mode = 2

@@ -1,23 +1,28 @@
 # hud.gd
 # L'interface affichée par-dessus le jeu (« HUD ») :
-# - en haut à gauche : la barre de vie, la jauge d'expérience et les éléments de l'arme ;
-# - en bas à gauche : l'aide des commandes ;
-# - l'écran de montée de niveau : choisir 1 bonus parmi 3 ;
+# - en haut à gauche : vie, expérience, or, éléments de l'arme et objets ;
+# - en bas à gauche : l'aide des commandes ; en bas à droite : le sort et sa recharge ;
+# - l'écran de choix, qui sert à trois choses : choisir 1 bonus parmi 3 (niveau),
+#   1 trésor parmi 3 (coffre), ou acheter des objets (boutique du Shopper) ;
 # - l'écran de fin de partie (« Tu es mort » ou « Victoire ! ») avec le tableau
 #   des statistiques et le bouton de retour au hub.
 class_name Hud
 extends CanvasLayer
 
+# Les trois usages de l'écran de choix.
+enum ModeChoix { NIVEAU, TRESOR, BOUTIQUE }
+
 # Temps (s) entre la mort et l'apparition de l'écran (pour voir le personnage tomber).
 const DELAI_ECRAN_MORT: float = 1.2
-# Nombre de bonus proposés à chaque niveau.
+# Nombre de bonus (ou de trésors) proposés à chaque fois.
 const NOMBRE_DE_CHOIX: int = 3
 const COULEUR_MORT: Color = Color(0.95, 0.2, 0.2)
 const COULEUR_VICTOIRE: Color = Color(1, 0.85, 0.3)
 const COULEUR_SECTION: Color = Color(1, 0.85, 0.35)
 const COULEUR_TEXTE: Color = Color(0.9, 0.9, 0.95)
+const COULEUR_GRISEE: Color = Color(0.5, 0.5, 0.55)
 
-## La liste des bonus qui peuvent être proposés.
+## La liste des bonus proposés quand on monte de niveau.
 @export var catalogue: CatalogueBonus
 
 var joueur: Joueur = null
@@ -26,15 +31,23 @@ var animation_annonce: Tween = null
 # Niveaux gagnés dont le bonus n'a pas encore été choisi.
 var niveaux_en_attente: int = 0
 var choix_en_cours: bool = false
+var mode_choix: ModeChoix = ModeChoix.NIVEAU
+# Les offres affichées (la boutique les réaffiche après chaque achat).
+var offres_affichees: Array[Bonus] = []
 
 @onready var barre_vie: ProgressBar = $BarreVie
 @onready var texte_vie: Label = $BarreVie/TexteVie
 @onready var barre_experience: ProgressBar = $BarreExperience
 @onready var texte_niveau: Label = $BarreExperience/TexteNiveau
+@onready var texte_or: Label = $TexteOr
 @onready var texte_arme: Label = $TexteArme
+@onready var texte_sort: Label = $Sort/TexteSort
+@onready var barre_sort: ProgressBar = $Sort/BarreSort
 @onready var ecran_niveau: Control = $EcranNiveau
 @onready var titre_niveau: Label = $EcranNiveau/Centre/Boite/Titre
+@onready var sous_titre_choix: Label = $EcranNiveau/Centre/Boite/SousTitre
 @onready var cartes: HBoxContainer = $EcranNiveau/Centre/Boite/Cartes
+@onready var bouton_partir: Button = $EcranNiveau/Centre/Boite/BoutonPartir
 @onready var annonce: Label = $Annonce
 @onready var ecran_fin: Control = $EcranFin
 @onready var titre_fin: Label = $EcranFin/Centre/Boite/Titre
@@ -44,10 +57,13 @@ var choix_en_cours: bool = false
 
 
 func _ready() -> void:
+	# Le groupe « hud » permet au Shopper et au coffre de nous trouver.
+	add_to_group(&"hud")
 	ecran_fin.visible = false
 	ecran_niveau.visible = false
 	annonce.visible = false
 	bouton_hub.pressed.connect(_quand_bouton_hub_appuye)
+	bouton_partir.pressed.connect(_fermer_choix)
 	Progression.coup_debloque.connect(_quand_coup_debloque)
 	# call_deferred : on attend que toute la scène soit prête (le joueur compris)
 	# avant d'aller chercher ses composants.
@@ -59,7 +75,7 @@ func _brancher_joueur() -> void:
 	if joueur == null:
 		push_warning("HUD : aucun joueur trouvé dans la scène.")
 		return
-	# On écoute les signaux des composants du joueur.
+	# On écoute les signaux du joueur et de ses composants.
 	var points_de_vie := joueur.points_de_vie
 	points_de_vie.points_changes.connect(_afficher_vie)
 	points_de_vie.mort.connect(_quand_joueur_meurt)
@@ -68,7 +84,18 @@ func _brancher_joueur() -> void:
 	experience.experience_changee.connect(_afficher_experience)
 	experience.niveau_gagne.connect(_quand_niveau_gagne)
 	_afficher_experience(experience.actuelle, experience.necessaire(), experience.niveau)
+	joueur.or_change.connect(_afficher_or)
+	_afficher_or(joueur.or_possede)
+	joueur.bonus_ajoute.connect(_afficher_arme)
 	_afficher_arme()
+	joueur.lanceur_sort.sort_change.connect(_afficher_sort)
+	_afficher_sort(joueur.lanceur_sort.sort)
+
+
+# La recharge du sort se lit à chaque image.
+func _process(_delta: float) -> void:
+	if joueur != null and joueur.lanceur_sort.sort != null:
+		barre_sort.value = joueur.lanceur_sort.progression_recharge()
 
 
 func _afficher_vie(actuels: float, maximum: float) -> void:
@@ -84,7 +111,19 @@ func _afficher_experience(actuelle: float, necessaire: float, niveau: int) -> vo
 	texte_niveau.text = "Niveau %d   %d / %d" % [niveau, roundi(actuelle), roundi(necessaire)]
 
 
-# Liste les éléments portés par chaque partie de l'arme.
+func _afficher_or(total: int) -> void:
+	texte_or.text = "Or : %d" % total
+
+
+func _afficher_sort(sort: Sort) -> void:
+	if sort == null:
+		texte_sort.text = "Aucun sort"
+		return
+	texte_sort.text = "Sort : %s   (L, molette ou RB)" % sort.nom
+	texte_sort.add_theme_color_override("font_color", sort.couleur)
+
+
+# Liste les éléments portés par chaque partie de l'arme, puis les objets.
 func _afficher_arme() -> void:
 	var lignes := PackedStringArray()
 	for partie in Arme.Partie.values():
@@ -93,6 +132,11 @@ func _afficher_arme() -> void:
 			noms.append(element.nom)
 		if not noms.is_empty():
 			lignes.append("%s : %s" % [Arme.NOMS_PARTIES[partie], ", ".join(noms)])
+	if not joueur.objets.is_empty():
+		var noms_objets := PackedStringArray()
+		for objet in joueur.objets:
+			noms_objets.append(objet.nom)
+		lignes.append("Objets : %s" % ", ".join(noms_objets))
 	texte_arme.text = "\n".join(lignes)
 
 
@@ -116,7 +160,7 @@ func _annoncer(texte: String) -> void:
 	animation_annonce.tween_callback(annonce.hide)
 
 
-# --- Montée de niveau -------------------------------------------------------
+# --- Écran de choix : niveau, trésor, boutique ----------------------------------------
 
 func _quand_niveau_gagne(_niveau: int) -> void:
 	if joueur.est_mort:
@@ -130,40 +174,95 @@ func _proposer_bonus() -> void:
 	niveaux_en_attente -= 1
 	var offres: Array[Bonus] = []
 	if catalogue != null:
-		offres = catalogue.tirer(NOMBRE_DE_CHOIX, joueur.bonus_obtenus)
+		offres = catalogue.tirer(NOMBRE_DE_CHOIX, joueur.bonus_obtenus, joueur)
 	if offres.is_empty():
 		# Plus aucun bonus disponible : on ne bloque pas le jeu.
 		return
+	var titre := "Niveau %d !" % joueur.experience.niveau
+	_afficher_choix(ModeChoix.NIVEAU, titre, "Choisis un bonus", offres)
+
+
+# Appelée par un coffre : choisir 1 trésor parmi 3 (sorts et objets).
+func ouvrir_tresor(catalogue_tresor: CatalogueBonus) -> void:
+	if joueur == null or choix_en_cours:
+		return
+	var aucun: Array[Bonus] = []
+	var offres := catalogue_tresor.tirer(NOMBRE_DE_CHOIX, aucun, joueur)
+	if offres.is_empty():
+		_annoncer("Le coffre est vide : tu possèdes déjà tous ces trésors !")
+		return
+	_afficher_choix(ModeChoix.TRESOR, "Trésor !", "Choisis un trésor", offres)
+
+
+# Appelée par le Shopper : ses objets, à acheter avec de l'or.
+func ouvrir_boutique(offres: Array[Bonus]) -> void:
+	if joueur == null or choix_en_cours:
+		return
+	_afficher_choix(ModeChoix.BOUTIQUE, "Boutique du Shopper", "", offres)
+
+
+func _afficher_choix(
+	mode: ModeChoix, titre: String, sous_titre: String, offres: Array[Bonus]
+) -> void:
+	mode_choix = mode
+	offres_affichees = offres
 	choix_en_cours = true
 	# Pause : tout s'arrête, sauf ce HUD (réglé sur « Process > Mode : Always »).
 	get_tree().paused = true
-	titre_niveau.text = "Niveau %d !" % joueur.experience.niveau
-	# On enlève les cartes de la fois précédente, puis on crée les nouvelles.
+	titre_niveau.text = titre
+	sous_titre_choix.text = sous_titre
+	# La boutique a un bouton « Partir » : on peut acheter plusieurs objets, ou aucun.
+	bouton_partir.visible = mode == ModeChoix.BOUTIQUE
+	ecran_niveau.visible = true
+	_remplir_cartes()
+
+
+# (Re)crée une carte par offre.
+func _remplir_cartes() -> void:
 	for ancienne in cartes.get_children():
+		cartes.remove_child(ancienne)
 		ancienne.queue_free()
-	var premiere_carte: Button = null
-	for bonus in offres:
+	if mode_choix == ModeChoix.BOUTIQUE:
+		sous_titre_choix.text = "Ton or : %d" % joueur.or_possede
+	var premiere: Control = null
+	for bonus in offres_affichees:
 		var carte := _creer_carte(bonus)
 		cartes.add_child(carte)
 		# bind() : quand on clique, _choisir_bonus recevra ce bonus-là.
 		carte.pressed.connect(_choisir_bonus.bind(bonus))
-		if premiere_carte == null:
-			premiere_carte = carte
-	ecran_niveau.visible = true
+		if premiere == null and not carte.disabled:
+			premiere = carte
+	if premiere == null and bouton_partir.visible:
+		premiere = bouton_partir
 	# La première carte reçoit le « focus » : on peut choisir au clavier ou à la manette.
-	premiere_carte.grab_focus.call_deferred()
+	if premiere != null:
+		premiere.grab_focus.call_deferred()
 
 
 # Fabrique un bouton « carte » pour un bonus : son nom, sa description, sa couleur.
 func _creer_carte(bonus: Bonus) -> Button:
 	var carte := Button.new()
-	carte.custom_minimum_size = Vector2(280, 170)
-	carte.text = "%s\n\n%s" % [bonus.nom, bonus.description]
+	carte.custom_minimum_size = Vector2(280, 190)
+	var texte := "%s\n\n%s" % [bonus.nom, bonus.description]
+	if bonus is BonusSort and joueur.lanceur_sort.sort != null:
+		texte += "\n(remplace : %s)" % joueur.lanceur_sort.sort.nom
+	if mode_choix == ModeChoix.BOUTIQUE:
+		var prix := (bonus as Objet).prix if bonus is Objet else 0
+		if not bonus.est_disponible(joueur):
+			texte += "\n\nDéjà acheté"
+			carte.disabled = true
+		elif joueur.or_possede < prix:
+			texte += "\n\nPrix : %d or (pas assez d'or)" % prix
+			carte.disabled = true
+		else:
+			texte += "\n\nPrix : %d or" % prix
+	carte.text = texte
 	carte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	carte.add_theme_font_size_override("font_size", 18)
+	carte.add_theme_font_size_override("font_size", 17)
 	carte.add_theme_color_override("font_color", bonus.couleur)
 	carte.add_theme_color_override("font_hover_color", Color.WHITE)
 	carte.add_theme_color_override("font_focus_color", Color.WHITE)
+	carte.add_theme_color_override("font_disabled_color", COULEUR_GRISEE)
 	# Un cadre de la couleur du bonus (une « StyleBox »).
 	var cadre := StyleBoxFlat.new()
 	cadre.bg_color = Color(0.1, 0.1, 0.13, 0.95)
@@ -172,6 +271,7 @@ func _creer_carte(bonus: Bonus) -> Button:
 	cadre.set_corner_radius_all(10)
 	cadre.set_content_margin_all(14)
 	carte.add_theme_stylebox_override("normal", cadre)
+	carte.add_theme_stylebox_override("disabled", cadre)
 	# Survolée ou sélectionnée : le même cadre, un peu plus clair.
 	var cadre_actif := cadre.duplicate() as StyleBoxFlat
 	cadre_actif.bg_color = Color(0.2, 0.2, 0.26, 0.98)
@@ -182,8 +282,20 @@ func _creer_carte(bonus: Bonus) -> Button:
 
 
 func _choisir_bonus(bonus: Bonus) -> void:
+	if mode_choix == ModeChoix.BOUTIQUE:
+		# Achat : on paie, on reçoit l'objet, et la boutique reste ouverte.
+		var prix := (bonus as Objet).prix if bonus is Objet else 0
+		if not bonus.est_disponible(joueur) or not joueur.depenser_or(prix):
+			return
+		joueur.appliquer_bonus(bonus)
+		# call_deferred : on ne supprime pas la carte pendant qu'elle signale le clic.
+		_remplir_cartes.call_deferred()
+		return
 	joueur.appliquer_bonus(bonus)
-	_afficher_arme()
+	_fermer_choix()
+
+
+func _fermer_choix() -> void:
 	ecran_niveau.visible = false
 	choix_en_cours = false
 	# D'autres niveaux en attente ? On propose le bonus suivant ; sinon le jeu reprend.
@@ -251,6 +363,7 @@ func _remplir_tableau() -> void:
 	_ajouter_ligne(colonne_gauche, "Salle atteinte", salle)
 	_ajouter_ligne(colonne_gauche, "Niveau atteint", str(joueur.experience.niveau))
 	_ajouter_ligne(colonne_gauche, "Ennemis vaincus", str(Statistiques.ennemis_vaincus))
+	_ajouter_ligne(colonne_gauche, "Or gagné", str(Statistiques.or_gagne))
 
 	_ajouter_section(colonne_gauche, "Combat")
 	_ajouter_ligne(colonne_gauche, "Dégâts infligés", str(roundi(Statistiques.degats_infliges)))
@@ -282,7 +395,7 @@ func _remplir_tableau() -> void:
 	for element in elements:
 		_ajouter_ligne(colonne_droite, element.nom, _decrire_element(element), element.couleur)
 
-	_ajouter_section(colonne_droite, "Bonus choisis")
+	_ajouter_section(colonne_droite, "Bonus, sorts et objets")
 	if joueur.bonus_obtenus.is_empty():
 		_ajouter_ligne(colonne_droite, "Aucun", "")
 	for bonus in joueur.bonus_obtenus:

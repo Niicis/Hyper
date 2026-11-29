@@ -14,3 +14,9 @@ extends Resource
 # Applique le bonus au joueur. Les classes filles remplacent cette fonction.
 func appliquer(_joueur: Joueur) -> void:
 	push_warning("Le bonus « %s » ne fait rien : appliquer() n'est pas défini." % nom)
+
+
+# Peut-on proposer ce bonus au joueur ? (Un objet déjà possédé, ou le sort qu'il
+# a déjà, ne sont pas proposés.) Les classes filles peuvent remplacer cette fonction.
+func est_disponible(_joueur: Joueur) -> bool:
+	return true

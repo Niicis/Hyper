@@ -26,6 +26,8 @@ const COULEUR_ALERTE: Color = Color(1.0, 0.6, 0.1)
 @export var couleur: Color = Color(0.75, 0.15, 0.15)
 ## Expérience gagnée par le joueur qui le termine.
 @export var experience_donnee: float = 10.0
+## Pièces d'or lâchées quand il est vaincu (elles volent vers le joueur).
+@export var or_donne: int = 5
 
 @export_group("Résistance")
 ## Si vrai, chaque coup reçu interrompt son attaque et l'étourdit un instant.
@@ -196,11 +198,29 @@ func recevoir_coup(coup: Coup) -> void:
 			if element in immunites:
 				immunise = true
 				continue
-			statuts.appliquer(element.statut, coup.source, element)
+			# Les objets du joueur peuvent ajouter des cumuls ou prolonger le statut.
+			var cumuls: int = 1 + coup.cumuls_bonus.get(element, 0)
+			var duree_en_plus: float = coup.duree_bonus.get(element, 0.0)
+			statuts.appliquer(element.statut, coup.source, element, cumuls, duree_en_plus)
 			if coup.source is Joueur:
 				Statistiques.noter_statut_pose(element)
 		if immunise:
 			ChiffreDegats.afficher_texte(self, "Immunisé", Color(0.8, 0.8, 0.85))
+
+
+# Pose un élément sans coup ni dégâts (ex. une traînée de feu au sol).
+func appliquer_element(element: Element, source: Node3D) -> void:
+	if etat == Etat.MORT or element in immunites:
+		return
+	statuts.appliquer(element.statut, source, element)
+	if source is Joueur:
+		Statistiques.noter_statut_pose(element)
+
+
+# Repoussé sans dégâts (ex. la roulade tempête).
+func repousser(vitesse_recul: Vector3) -> void:
+	if etat != Etat.MORT:
+		recul = vitesse_recul * (1.0 - resistance_recul)
 
 
 # Appelée par le composant Statuts pour les dégâts dans le temps (brûlure...).
@@ -223,9 +243,12 @@ func _mourir() -> void:
 	statuts.vider()
 	Statistiques.noter_ennemi_vaincu()
 	# Celui qui l'a terminé gagne de l'expérience (si c'est le joueur).
+	# Il lâche aussi ses pièces d'or, et prévient le joueur (pour ses objets).
 	if is_instance_valid(dernier_attaquant) and dernier_attaquant is Joueur:
 		var joueur := dernier_attaquant as Joueur
 		joueur.experience.gagner(experience_donnee)
+		PieceOr.lancer(self, joueur, or_donne)
+		joueur.notifier_ennemi_vaincu(self)
 	# set_deferred : on désactive la collision un peu plus tard, au bon moment pour la physique.
 	collision.set_deferred("disabled", true)
 	# Il rétrécit puis disparaît (queue_free supprime le nœud).

@@ -45,6 +45,7 @@ script = ExtResource("1_script")
 attaque = SubResource("Resource_attaque")
 couleur = Color(0.6, 0.6, 0.6, 1)
 vitesse = 2.6
+or_donne = 8
 experience_donnee = 15.0
 
 [node name="Collision" type="CollisionShape3D" parent="."]

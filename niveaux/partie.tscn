@@ -10,6 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://xthw3jugjsl0" path="res://acteurs/joueur/joueur.tscn" id="8_joueur"]
 [ext_resource type="Script" uid="uid://bo6k4kl5kc5sy" path="res://niveaux/commun/camera_suiveuse.gd" id="9_camera"]
 [ext_resource type="PackedScene" uid="uid://bj8ky4wt5u0j2" path="res://interface/hud.tscn" id="10_hud"]
+[ext_resource type="PackedScene" uid="uid://cyertmumw0c0y" path="res://niveaux/commun/coffre.tscn" id="11_coffre"]
+[ext_resource type="PackedScene" uid="uid://ddc52gflr8k0o" path="res://acteurs/pnj/shopper.tscn" id="12_shopper"]
+[ext_resource type="Resource" uid="uid://wtln2am0bkcf" path="res://donnees/salles/tresor.tres" id="13_tresor"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -30,9 +33,12 @@ tonemap_mode = 2
 script = ExtResource("1_partie")
 nombre_salles = 6
 type_premiere_salle = ExtResource("3_combat")
-types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine")])
+types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine"), ExtResource("13_tresor")])
 type_boss = ExtResource("6_mini_boss")
 scene_portail = ExtResource("7_portail")
+scene_coffre = ExtResource("11_coffre")
+scene_shopper = ExtResource("12_shopper")
+chance_boutique = 0.3
 joueur = NodePath("Joueur")
 camera = NodePath("Camera")
 hud = NodePath("Hud")

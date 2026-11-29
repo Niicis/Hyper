@@ -1,0 +1,79 @@
+# lanceur_sort.gd
+# Le sort du joueur (un seul à la fois), lancé avec le bouton « sort »
+# (L, molette de la souris, RB). Après un lancer, il faut attendre la recharge.
+# Le sort de départ est celui choisi chez le maître d'armes ; en partie, un trésor
+# peut le remplacer par un autre.
+class_name LanceurSort
+extends Node3D
+
+signal sort_change(sort: Sort)
+
+## La liste des sorts (pour retrouver le sort de départ choisi).
+@export var catalogue: CatalogueSorts
+
+var sort: Sort = null
+var recharge_restante: float = 0.0
+# Temps restant d'affichage de la zone du sort au sol.
+var temps_visuel: float = 0.0
+
+@onready var joueur: Joueur = get_parent() as Joueur
+@onready var visuel_arc: VisuelArc = $VisuelArc
+
+
+func _ready() -> void:
+	if catalogue != null:
+		equiper(Progression.sort_de_depart(catalogue))
+
+
+func equiper(nouveau_sort: Sort) -> void:
+	sort = nouveau_sort
+	recharge_restante = 0.0
+	sort_change.emit(sort)
+
+
+func _physics_process(delta: float) -> void:
+	recharge_restante = maxf(recharge_restante - delta, 0.0)
+	if temps_visuel > 0.0:
+		temps_visuel -= delta
+		if temps_visuel <= 0.0:
+			visuel_arc.cacher()
+	if sort != null and Input.is_action_just_pressed("sort") and peut_lancer():
+		lancer()
+
+
+# Pas pendant qu'un coup d'épée part, ni en roulade, ni étourdi, ni mort.
+func peut_lancer() -> bool:
+	return recharge_restante <= 0.0 and joueur.peut_agir() and joueur.combat.peut_etre_interrompu()
+
+
+func lancer() -> void:
+	# Le sort coupe la fin d'une attaque d'épée (comme la roulade).
+	joueur.combat.interrompre()
+	var attaque := sort.attaque
+	var direction := joueur.direction_regard()
+	if attaque.scene_projectile != null:
+		# Sort à projectile (boule de feu...).
+		var projectile := attaque.scene_projectile.instantiate() as Projectile
+		projectile.attaque = attaque
+		projectile.source = joueur
+		projectile.direction = direction
+		projectile.groupe_cibles = &"ennemis"
+		joueur.get_parent().add_child(projectile)
+		projectile.global_position = joueur.global_position + Vector3(0.0, 1.1, 0.0) + direction * 0.7
+	else:
+		# Sort de zone devant soi (bourrasque...) : touche tout ce qui est dans la zone.
+		for cible in attaque.trouver_cibles(joueur, direction, &"ennemis"):
+			if cible.has_method("recevoir_coup"):
+				var coup := attaque.creer_coup(joueur, cible.global_position - joueur.global_position)
+				joueur.preparer_coup(coup, -1, 0)
+				cible.call("recevoir_coup", coup)
+		visuel_arc.montrer(attaque, 0.5)
+		temps_visuel = 0.3
+	recharge_restante = sort.recharge
+
+
+# De 0 (vient d'être lancé) à 1 (prêt), pour l'affichage de la recharge.
+func progression_recharge() -> float:
+	if sort == null or sort.recharge <= 0.0:
+		return 1.0
+	return 1.0 - recharge_restante / sort.recharge

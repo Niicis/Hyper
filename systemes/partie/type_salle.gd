@@ -22,6 +22,8 @@ extends Resource
 @export var vagues: Array[int] = []
 ## Multiplie l'expérience rapportée par chaque ennemi.
 @export var multiplicateur_experience: float = 1.0
+## Si vrai, un coffre (1 trésor parmi 3) apparaît quand les ennemis sont vaincus.
+@export var contient_tresor: bool = false
 
 @export_group("Tirage")
 ## Chance relative d'être proposé derrière une porte (0 = jamais tiré au hasard).

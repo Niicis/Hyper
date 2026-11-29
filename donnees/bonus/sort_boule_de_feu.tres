@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BonusSort" format=3 uid="uid://x66nc8wgqorh"]
+
+[ext_resource type="Script" uid="uid://p1xk0iovvw1y" path="res://systemes/progression/bonus_sort.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://ctejw1ltrcgxl" path="res://donnees/sorts/boule_de_feu.tres" id="2_sort"]
+
+[resource]
+script = ExtResource("1_script")
+sort = ExtResource("2_sort")
+nom = "Sort : Boule de feu"
+description = "Une boule de feu qui explose et enflamme les ennemis autour (20 dégâts, recharge 4 s)."
+couleur = Color(1, 0.42, 0.12, 1)

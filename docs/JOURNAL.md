@@ -232,3 +232,26 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Interagir avec un PNJ** : une `Area3D` détecte le joueur à côté, une action « interagir » ouvre le menu.
 - **Menus construits par le code** : on reconstruit les boutons après chaque changement, avec
   `call_deferred` pour ne pas supprimer un bouton pendant qu'il signale un clic.
+
+---
+
+## Étape 10 (jalon 3) : Sorts, objets, or, trésors et Shopper
+
+**Ce qu'on a fait**
+- Les **sorts** (`systemes/sorts/`, `donnees/sorts/`) et le **lanceur de sort** du joueur.
+- Les **objets** (`systemes/objets/`, `donnees/objets/`) : 5 types d'objets, 7 objets.
+- L'**or** lâché par les ennemis (`acteurs/effets/piece_or.gd`), le **Shopper**, la **salle au trésor**
+  et son **coffre**.
+- Un **point d'interaction** réutilisable (`acteurs/pnj/interaction.tscn`).
+- L'onglet **Sorts** du maître d'armes, et le choix du sort de départ.
+
+**Notions apprises**
+- **Réutiliser plutôt que réécrire** : un sort est une `Attaque` (déjà capable de toucher en zone ou
+  de tirer un projectile) + une recharge. La Bourrasque, c'est un coup d'épée géant avec du vent.
+- **Les crochets des objets** : la classe `Objet` prévoit des moments (`modifier_coup`,
+  `quand_ennemi_vaincu`, `pendant_roulade`...). Le joueur prévient tous ses objets à ces moments ;
+  chaque objet ne réagit qu'à ceux qui le concernent. Un nouvel effet = une petite classe fille.
+- **Une fonction qui sert à plusieurs écrans** : l'écran de choix du HUD sert aux niveaux, aux
+  trésors et à la boutique, avec une variable « mode » (`enum ModeChoix`) pour les différences.
+- **Fonction « anonyme » (lambda)** : `func() -> void: action.call_deferred()` est une petite fonction
+  sans nom, écrite directement là où on en a besoin.

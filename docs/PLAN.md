@@ -38,7 +38,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - ~~L'évolution des armes : l'utilisation débloque de nouveaux coups de combo ; le maître d'armes du hub
   affiche l'avancement et permet de composer son combo (3 coups). Progression sauvegardée.~~ (étape 9)
 - D'autres armes (= d'autres classes), à choisir avant la partie (à discuter).
-- Sorts (actifs) et objets (passifs) décrits par des fichiers de ressources (à discuter).
+- ~~Sorts (Boule de feu, Bourrasque) et objets (7, en 3 catégories), en fichiers de données ; or, salles
+  au trésor, Shopper ; sort de départ et fiche des sorts chez le maître d'armes.~~ (étape 10)
 - Une salle « bac à sable » pour tester les combinaisons.
 - Reportés au peaufinage (`docs/PEAUFINAGE.md`) : les réactions entre éléments et le terrain réactif.
 - **C'est fini quand** on ajoute un nouvel élément, un nouvel ennemi ou un nouvel objet en créant des

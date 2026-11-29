@@ -1,0 +1,17 @@
+# sort.gd
+# Un sort : une attaque spéciale lancée avec le bouton « sort » (L, molette, RB),
+# puis un temps de recharge. Le joueur a un seul sort à la fois.
+# L'effet du sort est décrit par une Attaque : une zone devant soi (comme un coup
+# d'épée), ou un projectile si l'attaque a une « Scene Projectile ».
+# Ajouter un sort = créer un fichier .tres dans donnees/sorts/.
+class_name Sort
+extends Resource
+
+@export var nom: String = "Sort"
+## Ce que fait le sort, en une ou deux phrases (affiché chez le maître d'armes).
+@export_multiline var description: String = ""
+@export var couleur: Color = Color(1, 1, 1)
+## L'effet du sort (dégâts, zone, éléments, projectile...).
+@export var attaque: Attaque
+## Temps (s) avant de pouvoir relancer le sort.
+@export var recharge: float = 4.0

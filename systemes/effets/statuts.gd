@@ -38,7 +38,11 @@ var actifs: Dictionary = {}
 
 # Pose (ou renouvelle) un statut. « source » : qui l'a posé (pour l'expérience).
 # « element » : l'élément qui l'a posé, s'il y en a un (pour les statistiques).
-func appliquer(statut: Statut, source: Node3D, element: Element = null) -> void:
+# « nombre_cumuls » et « duree_en_plus » : renforts apportés par les objets du joueur.
+func appliquer(
+	statut: Statut, source: Node3D, element: Element = null,
+	nombre_cumuls: int = 1, duree_en_plus: float = 0.0
+) -> void:
 	if statut == null:
 		return
 	var actif := actifs.get(statut.tag) as StatutActif
@@ -50,8 +54,8 @@ func appliquer(statut: Statut, source: Node3D, element: Element = null) -> void:
 		actifs[statut.tag] = actif
 	actif.source = source
 	actif.element = element
-	actif.temps_restant = statut.duree
-	actif.cumuls = mini(actif.cumuls + 1, cumuls_max_de(statut))
+	actif.temps_restant = statut.duree + duree_en_plus
+	actif.cumuls = mini(actif.cumuls + maxi(nombre_cumuls, 1), cumuls_max_de(statut))
 	# Maximum de cumuls atteint : les cumuls disparaissent et déclenchent un autre statut.
 	if statut.statut_au_max != null and actif.cumuls >= cumuls_max_de(statut):
 		_retirer(statut.tag)

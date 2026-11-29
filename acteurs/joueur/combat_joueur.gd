@@ -32,6 +32,10 @@ var arme_originale: Arme = null
 
 var etat: Etat = Etat.LIBRE
 var attaque_en_cours: Attaque = null
+# La partie du set de l'attaque en cours, et sa place dans le combo (1, 2, 3 ; 0 hors combo).
+# Les objets en ont besoin (ex. « le 3e coup du combo enflamme »).
+var partie_en_cours: Arme.Partie = Arme.Partie.COMBO
+var numero_coup: int = 0
 var temps_dans_etat: float = 0.0
 # Numéro du prochain coup du combo (0 = premier coup).
 var index_combo: int = 0
@@ -132,6 +136,7 @@ func _lancer_coup_du_combo() -> void:
 	# « % » donne le reste de la division : après le dernier coup, on revient à 0.
 	index_combo = index_combo % arme.combo.size()
 	var attaque: Attaque = arme.combo[index_combo]
+	numero_coup = index_combo + 1
 	index_combo = (index_combo + 1) % arme.combo.size()
 	# On peut enchaîner rapidement, sauf après le dernier coup du combo.
 	_lancer(attaque, index_combo != 0, Arme.Partie.COMBO)
@@ -139,6 +144,9 @@ func _lancer_coup_du_combo() -> void:
 
 func _lancer(attaque: Attaque, enchainable: bool, partie: Arme.Partie) -> void:
 	Statistiques.noter_attaque_lancee(partie)
+	partie_en_cours = partie
+	if partie != Arme.Partie.COMBO:
+		numero_coup = 0
 	attaque_en_cours = attaque
 	peut_enchainer = enchainable
 	demande_suivante = false
@@ -203,10 +211,12 @@ func _toucher_les_cibles() -> void:
 			Progression.ajouter_utilisation(arme_originale)
 			Statistiques.noter_utilisation_arme()
 		cibles_touchees.append(cible)
-		# Si la cible sait recevoir un coup, on le lui envoie.
+		# Si la cible sait recevoir un coup, on le lui envoie (après passage par nos objets).
 		if cible.has_method("recevoir_coup"):
 			var vers_cible := cible.global_position - joueur.global_position
-			cible.call("recevoir_coup", attaque_en_cours.creer_coup(joueur, vers_cible))
+			var coup := attaque_en_cours.creer_coup(joueur, vers_cible)
+			joueur.preparer_coup(coup, partie_en_cours, numero_coup)
+			cible.call("recevoir_coup", coup)
 
 
 func _mettre_a_jour_visuel() -> void:

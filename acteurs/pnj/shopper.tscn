@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://ddc52gflr8k0o"]
+
+[ext_resource type="Script" uid="uid://bugfe7os12sch" path="res://acteurs/pnj/shopper.gd" id="1_shopper"]
+[ext_resource type="Resource" uid="uid://cigfnys6v8nnr" path="res://donnees/bonus/catalogue_boutique.tres" id="2_catalogue"]
+[ext_resource type="PackedScene" uid="uid://dwh2sp260oimq" path="res://acteurs/pnj/interaction.tscn" id="3_interaction"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_corps"]
+albedo_color = Color(0.25, 0.6, 0.6, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_corps"]
+material = SubResource("StandardMaterial3D_corps")
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sac"]
+albedo_color = Color(0.55, 0.4, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sac"]
+material = SubResource("StandardMaterial3D_sac")
+size = Vector3(0.7, 0.8, 0.4)
+
+[node name="Shopper" type="StaticBody3D"]
+script = ExtResource("1_shopper")
+catalogue = ExtResource("2_catalogue")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_corps")
+
+[node name="Corps" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_corps")
+
+[node name="Sac" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.45)
+mesh = SubResource("BoxMesh_sac")
+
+[node name="Nom" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+modulate = Color(0.4, 1, 0.95, 1)
+text = "Shopper"
+font_size = 36
+outline_size = 8
+
+[node name="Interaction" parent="." instance=ExtResource("3_interaction")]
+texte_invite = "E ou B : acheter"

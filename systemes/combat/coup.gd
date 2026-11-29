@@ -19,3 +19,7 @@ var recul: float = 0.0
 var direction: Vector3 = Vector3.ZERO
 ## Les éléments transportés : chacun pose son statut sur la cible.
 var elements: Array[Element] = []
+## Cumuls posés en plus, par élément (objets élémentaires) : { Element -> nombre }.
+var cumuls_bonus: Dictionary = {}
+## Durée ajoutée au statut, par élément (objets élémentaires) : { Element -> secondes }.
+var duree_bonus: Dictionary = {}

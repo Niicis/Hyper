@@ -19,6 +19,12 @@ extends Node3D
 @export var type_boss: TypeSalle
 ## La scène du portail utilisé comme porte.
 @export var scene_portail: PackedScene
+## Le coffre des salles au trésor.
+@export var scene_coffre: PackedScene
+## Le Shopper, qui apparaît parfois à la fin d'une salle (jamais chez le mini-boss).
+@export var scene_shopper: PackedScene
+## Chance (de 0 à 1) que le Shopper apparaisse à la fin d'une salle.
+@export_range(0.0, 1.0) var chance_boutique: float = 0.3
 
 @export_group("Nœuds de la scène")
 @export var joueur: Joueur
@@ -92,6 +98,7 @@ func _quand_salle_terminee() -> void:
 		_afficher("Salle terminée ! Choisis ta prochaine salle.")
 	# On ouvre une porte par type, aux repères prévus dans le plan de la salle.
 	var positions := salle_actuelle.positions_portes()
+	_placer_tresor_et_boutique(positions)
 	for i in mini(types.size(), positions.size()):
 		var porte := scene_portail.instantiate() as Portail
 		porte.destination = Portail.Destination.SALLE
@@ -102,6 +109,27 @@ func _quand_salle_terminee() -> void:
 		porte.global_position = positions[i]
 		# bind() : chaque porte sait vers quel type de salle elle mène.
 		porte.franchi.connect(_quand_porte_franchie.bind(types[i]))
+
+
+# Le coffre (salle au trésor) et, parfois, le Shopper, entre les portes et l'entrée.
+func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
+	if positions_portes.is_empty():
+		return
+	# Le milieu des portes, puis on recule vers l'entrée (le sud de la salle).
+	var milieu := Vector3.ZERO
+	for position_porte in positions_portes:
+		milieu += position_porte
+	milieu /= positions_portes.size()
+	if type_actuel.contient_tresor and scene_coffre != null:
+		var coffre := scene_coffre.instantiate() as Node3D
+		salle_actuelle.add_child(coffre)
+		coffre.global_position = milieu + Vector3(0.0, 0.0, 3.5)
+		_afficher("Salle terminée ! Ouvre le coffre (E ou B), puis choisis ta prochaine salle.")
+	if scene_shopper != null and hasard.randf() < chance_boutique:
+		var shopper := scene_shopper.instantiate() as Node3D
+		salle_actuelle.add_child(shopper)
+		shopper.global_position = milieu + Vector3(0.0, 0.0, 1.6)
+		_afficher("Le Shopper est là ! Parle-lui (E ou B) pour acheter des objets.")
 
 
 # Tire « nombre » types différents parmi types_au_choix, selon leur poids.

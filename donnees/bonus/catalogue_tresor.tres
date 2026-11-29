@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CatalogueBonus" format=3 uid="uid://xrrs1ne6phm4"]
+
+[ext_resource type="Script" uid="uid://b0bmxadsulhpa" path="res://systemes/progression/catalogue_bonus.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://b7djisimqlxvb" path="res://systemes/progression/bonus.gd" id="2_bonus"]
+[ext_resource type="Resource" uid="uid://x66nc8wgqorh" path="res://donnees/bonus/sort_boule_de_feu.tres" id="3_bonus"]
+[ext_resource type="Resource" uid="uid://5at6gv4wa7x4" path="res://donnees/bonus/sort_bourrasque.tres" id="4_bonus"]
+[ext_resource type="Resource" uid="uid://doh58a5aqk2tv" path="res://donnees/objets/coupe_du_vainqueur.tres" id="5_bonus"]
+[ext_resource type="Resource" uid="uid://ba15j5r0o80mp" path="res://donnees/objets/lame_ardente.tres" id="6_bonus"]
+[ext_resource type="Resource" uid="uid://babxiicnkj4no" path="res://donnees/objets/braises_tenaces.tres" id="7_bonus"]
+[ext_resource type="Resource" uid="uid://bi5y8j1xmslwy" path="res://donnees/objets/conducteur.tres" id="8_bonus"]
+[ext_resource type="Resource" uid="uid://b05vgv4hkbet4" path="res://donnees/objets/oeil_du_cyclone.tres" id="9_bonus"]
+[ext_resource type="Resource" uid="uid://b57l6g7dsm1j4" path="res://donnees/objets/bottes_de_braise.tres" id="10_bonus"]
+[ext_resource type="Resource" uid="uid://btuw1m0k1t0qc" path="res://donnees/objets/roulade_tempete.tres" id="11_bonus"]
+
+[resource]
+script = ExtResource("1_script")
+bonus = Array[ExtResource("2_bonus")]([ExtResource("3_bonus"), ExtResource("4_bonus"), ExtResource("5_bonus"), ExtResource("6_bonus"), ExtResource("7_bonus"), ExtResource("8_bonus"), ExtResource("9_bonus"), ExtResource("10_bonus"), ExtResource("11_bonus")])

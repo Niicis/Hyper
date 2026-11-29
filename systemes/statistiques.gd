@@ -15,6 +15,7 @@ var salle_atteinte: int = 0
 var nombre_salles: int = 0
 var boss_atteint: bool = false
 var ennemis_vaincus: int = 0
+var or_gagne: int = 0
 
 # --- Combat
 var degats_infliges: float = 0.0
@@ -46,6 +47,7 @@ func commencer(salles: int) -> void:
 	nombre_salles = salles
 	boss_atteint = false
 	ennemis_vaincus = 0
+	or_gagne = 0
 	degats_infliges = 0.0
 	degats_subis = 0.0
 	soins_recus = 0.0
@@ -105,6 +107,11 @@ func noter_soin(montant: float) -> void:
 func noter_etourdissement(secondes: float) -> void:
 	if partie_en_cours:
 		temps_etourdissement += secondes
+
+
+func noter_or(montant: int) -> void:
+	if partie_en_cours:
+		or_gagne += montant
 
 
 func noter_ennemi_vaincu() -> void:

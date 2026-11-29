@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CatalogueSorts" format=3 uid="uid://ltjijswrd4hy"]
+
+[ext_resource type="Script" uid="uid://b5to8lgfmwj7e" path="res://systemes/sorts/catalogue_sorts.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="2_sort"]
+[ext_resource type="Resource" uid="uid://ctejw1ltrcgxl" path="res://donnees/sorts/boule_de_feu.tres" id="3_boule_de_feu"]
+[ext_resource type="Resource" uid="uid://dbbfrfol1xm2i" path="res://donnees/sorts/bourrasque.tres" id="4_bourrasque"]
+
+[resource]
+script = ExtResource("1_script")
+sorts = Array[ExtResource("2_sort")]([ExtResource("3_boule_de_feu"), ExtResource("4_bourrasque")])

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ObjetSoinVictoire" format=3 uid="uid://doh58a5aqk2tv"]
+
+[ext_resource type="Script" uid="uid://b22w14u1xnyet" path="res://systemes/objets/objet_soin_victoire.gd" id="1_script"]
+
+
+[resource]
+script = ExtResource("1_script")
+soin = 4.0
+prix = 40
+nom = "Coupe du vainqueur"
+description = "Chaque ennemi vaincu te rend 4 PV."
+couleur = Color(0.35, 1, 0.55, 1)

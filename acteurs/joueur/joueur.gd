@@ -127,10 +127,21 @@ func appliquer_bonus(bonus: Bonus) -> void:
 	bonus_obtenus.append(bonus)
 
 
+# Rend des points de vie au joueur. Les soins des fontaines ne comptent pas
+# dans les statistiques (« soins reçus hors fontaine »).
+func soigner(montant: float, depuis_fontaine: bool = false) -> void:
+	if est_mort:
+		return
+	points_de_vie.soigner(montant)
+	if not depuis_fontaine:
+		Statistiques.noter_soin(montant)
+
+
 # Appelée par une attaque ennemie qui nous touche.
 func recevoir_coup(coup: Coup) -> void:
 	if est_mort or invulnerable:
 		return
+	Statistiques.noter_degats_subis(coup.degats)
 	points_de_vie.subir_degats(coup.degats)
 	ChiffreDegats.afficher(self, coup.degats, COULEUR_BLESSE)
 	temps_flash = 0.15

@@ -26,7 +26,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - ~~Types de salle : combat, combat difficile, fontaine de soin.~~ (étape 6)
 - ~~Une partie : 6 salles puis un mini-boss (2 attaques). Victoire ou mort = retour au hub.~~ (étape 6)
 - ~~Récompenses : le choix d'1 bonus parmi 3 se fait à chaque niveau (décidé à l'étape 5).~~
-- Une « graine » aléatoire (seed) pour pouvoir rejouer exactement la même partie : pas encore faite.
+- ~~Tableau de statistiques à la fin de chaque partie (mort ou victoire).~~ (étape 7)
+- Une « graine » aléatoire (seed) pour rejouer la même partie : **abandonnée** (décision du 29/11/2026).
 - **C'est fini quand** une partie complète dure 10 à 15 minutes et change à chaque fois.
 
 ## Jalon 3 : Les synergies (le cœur du jeu)

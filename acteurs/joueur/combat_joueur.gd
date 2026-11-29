@@ -81,7 +81,7 @@ func _lire_commandes(delta: float) -> void:
 			en_charge = false
 			index_combo = 0
 			recharge_speciale = arme.recharge_speciale
-			_lancer(arme.attaque_speciale, false)
+			_lancer(arme.attaque_speciale, false, Arme.Partie.SPECIALE)
 			return
 
 	if Input.is_action_just_pressed("attaque"):
@@ -104,7 +104,7 @@ func _lire_commandes(delta: float) -> void:
 			en_charge = false
 			if charge >= arme.duree_charge and arme.attaque_chargee != null:
 				index_combo = 0
-				_lancer(arme.attaque_chargee, false)
+				_lancer(arme.attaque_chargee, false, Arme.Partie.CHARGEE)
 			else:
 				_lancer_coup_du_combo()
 
@@ -117,10 +117,11 @@ func _lancer_coup_du_combo() -> void:
 	var attaque: Attaque = arme.combo[index_combo]
 	index_combo = (index_combo + 1) % arme.combo.size()
 	# On peut enchaîner rapidement, sauf après le dernier coup du combo.
-	_lancer(attaque, index_combo != 0)
+	_lancer(attaque, index_combo != 0, Arme.Partie.COMBO)
 
 
-func _lancer(attaque: Attaque, enchainable: bool) -> void:
+func _lancer(attaque: Attaque, enchainable: bool, partie: Arme.Partie) -> void:
+	Statistiques.noter_attaque_lancee(partie)
 	attaque_en_cours = attaque
 	peut_enchainer = enchainable
 	demande_suivante = false

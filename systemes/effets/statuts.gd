@@ -19,6 +19,8 @@ const ECART_TEXTES: float = 0.35
 class StatutActif:
 	var statut: Statut
 	var source: Node3D
+	# L'élément à l'origine du statut (pour les statistiques), ou null.
+	var element: Element
 	var temps_restant: float = 0.0
 	var cumuls: int = 0
 	var temps_avant_degats: float = 0.0
@@ -35,7 +37,8 @@ var actifs: Dictionary = {}
 
 
 # Pose (ou renouvelle) un statut. « source » : qui l'a posé (pour l'expérience).
-func appliquer(statut: Statut, source: Node3D) -> void:
+# « element » : l'élément qui l'a posé, s'il y en a un (pour les statistiques).
+func appliquer(statut: Statut, source: Node3D, element: Element = null) -> void:
 	if statut == null:
 		return
 	var actif := actifs.get(statut.tag) as StatutActif
@@ -46,12 +49,15 @@ func appliquer(statut: Statut, source: Node3D) -> void:
 		actif.etiquette = _creer_etiquette(statut.couleur)
 		actifs[statut.tag] = actif
 	actif.source = source
+	actif.element = element
 	actif.temps_restant = statut.duree
 	actif.cumuls = mini(actif.cumuls + 1, cumuls_max_de(statut))
 	# Maximum de cumuls atteint : les cumuls disparaissent et déclenchent un autre statut.
 	if statut.statut_au_max != null and actif.cumuls >= cumuls_max_de(statut):
 		_retirer(statut.tag)
-		appliquer(statut.statut_au_max, source)
+		if source is Joueur:
+			Statistiques.noter_declenchement(element)
+		appliquer(statut.statut_au_max, source, element)
 	_mettre_a_jour_textes()
 
 
@@ -103,6 +109,9 @@ func vider() -> void:
 func _physics_process(delta: float) -> void:
 	if actifs.is_empty():
 		return
+	# Statistiques : le temps passé étourdi par un élément.
+	if est_immobilise():
+		Statistiques.noter_etourdissement(delta)
 	# keys() donne une copie de la liste : on peut retirer des statuts pendant la boucle.
 	for tag in actifs.keys():
 		var actif := actifs.get(tag) as StatutActif
@@ -124,6 +133,8 @@ func _infliger_degats(actif: StatutActif) -> void:
 	var porteur := get_parent()
 	if porteur.has_method("subir_degats_statut"):
 		var montant := actif.statut.degats_par_seconde * INTERVALLE_DEGATS
+		if actif.source is Joueur:
+			Statistiques.noter_degats_element(actif.element, montant)
 		porteur.call("subir_degats_statut", montant, actif.statut, actif.source)
 
 

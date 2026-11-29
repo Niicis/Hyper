@@ -169,3 +169,21 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Repères (`Marker3D`)** : les plans de salle indiquent où arrive le joueur, où apparaissent les
   ennemis et où s'ouvrent les portes. Le code lit ces repères au lieu de coordonnées écrites en dur.
 - **Exporter un nœud** (`@export var joueur: Joueur`) : on relie les nœuds entre eux dans l'Inspecteur.
+
+---
+
+## Étape 7 : Le tableau de statistiques
+
+**Ce qu'on a fait**
+- Un second autoload, **`Statistiques`** (`systemes/statistiques.gd`), qui compte tout pendant la partie.
+- Les scripts du jeu lui signalent les évènements (coup porté, dégâts subis, brûlure, étourdissement…).
+- Un écran de fin unique (mort ou victoire) qui affiche le tableau en deux colonnes.
+
+**Notions apprises**
+- **Collecter des informations venues de partout** : au lieu que chaque script garde ses propres
+  compteurs, ils appellent tous `Statistiques.noter_...()`. Un seul endroit sait tout, facile à afficher.
+- **Paramètre avec valeur par défaut** : `soigner(montant, depuis_fontaine = false)`. Si on ne précise
+  rien, c'est `false` ; la fontaine, elle, passe `true`.
+- **Construire une interface par le code** : `Label.new()`, `HBoxContainer.new()`, `add_child()`.
+  Pratique quand le nombre de lignes change d'une partie à l'autre (éléments, bonus).
+- **Formater des nombres** : `"%.1f s"` (un chiffre après la virgule), `"%02d"` (toujours 2 chiffres : 05).

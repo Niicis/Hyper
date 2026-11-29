@@ -3,7 +3,8 @@
 # - en haut à gauche : la barre de vie, la jauge d'expérience et les éléments de l'arme ;
 # - en bas à gauche : l'aide des commandes ;
 # - l'écran de montée de niveau : choisir 1 bonus parmi 3 ;
-# - l'écran « Tu es mort » et l'écran « Victoire ! », avec le bouton de retour au hub.
+# - l'écran de fin de partie (« Tu es mort » ou « Victoire ! ») avec le tableau
+#   des statistiques et le bouton de retour au hub.
 class_name Hud
 extends CanvasLayer
 
@@ -11,12 +12,10 @@ extends CanvasLayer
 const DELAI_ECRAN_MORT: float = 1.2
 # Nombre de bonus proposés à chaque niveau.
 const NOMBRE_DE_CHOIX: int = 3
-# Le nom affiché pour chaque partie du set d'attaques.
-const NOMS_PARTIES: Dictionary = {
-	Arme.Partie.COMBO: "Combo",
-	Arme.Partie.CHARGEE: "Attaque chargée",
-	Arme.Partie.SPECIALE: "Attaque spéciale",
-}
+const COULEUR_MORT: Color = Color(0.95, 0.2, 0.2)
+const COULEUR_VICTOIRE: Color = Color(1, 0.85, 0.3)
+const COULEUR_SECTION: Color = Color(1, 0.85, 0.35)
+const COULEUR_TEXTE: Color = Color(0.9, 0.9, 0.95)
 
 ## La liste des bonus qui peuvent être proposés.
 @export var catalogue: CatalogueBonus
@@ -34,18 +33,17 @@ var choix_en_cours: bool = false
 @onready var ecran_niveau: Control = $EcranNiveau
 @onready var titre_niveau: Label = $EcranNiveau/Centre/Boite/Titre
 @onready var cartes: HBoxContainer = $EcranNiveau/Centre/Boite/Cartes
-@onready var ecran_mort: Control = $EcranMort
-@onready var bouton_hub: Button = $EcranMort/Centre/Boite/BoutonHub
-@onready var ecran_victoire: Control = $EcranVictoire
-@onready var bouton_hub_victoire: Button = $EcranVictoire/Centre/Boite/BoutonHub
+@onready var ecran_fin: Control = $EcranFin
+@onready var titre_fin: Label = $EcranFin/Centre/Boite/Titre
+@onready var colonne_gauche: VBoxContainer = $EcranFin/Centre/Boite/Panneau/Colonnes/Gauche
+@onready var colonne_droite: VBoxContainer = $EcranFin/Centre/Boite/Panneau/Colonnes/Droite
+@onready var bouton_hub: Button = $EcranFin/Centre/Boite/BoutonHub
 
 
 func _ready() -> void:
-	ecran_mort.visible = false
+	ecran_fin.visible = false
 	ecran_niveau.visible = false
-	ecran_victoire.visible = false
 	bouton_hub.pressed.connect(_quand_bouton_hub_appuye)
-	bouton_hub_victoire.pressed.connect(_quand_bouton_hub_appuye)
 	# call_deferred : on attend que toute la scène soit prête (le joueur compris)
 	# avant d'aller chercher ses composants.
 	_brancher_joueur.call_deferred()
@@ -89,7 +87,7 @@ func _afficher_arme() -> void:
 		for element in joueur.combat.arme.elements_de_la_partie(partie):
 			noms.append(element.nom)
 		if not noms.is_empty():
-			lignes.append("%s : %s" % [NOMS_PARTIES[partie], ", ".join(noms)])
+			lignes.append("%s : %s" % [Arme.NOMS_PARTIES[partie], ", ".join(noms)])
 	texte_arme.text = "\n".join(lignes)
 
 
@@ -172,32 +170,167 @@ func _choisir_bonus(bonus: Bonus) -> void:
 		get_tree().set_deferred("paused", false)
 
 
-# --- Mort ---------------------------------------------------------------------
+# --- Fin de partie : mort ou victoire -------------------------------------------
 
 func _quand_joueur_meurt() -> void:
+	# On arrête tout de suite de compter les statistiques (et le chronomètre).
+	Statistiques.terminer()
 	ecran_niveau.visible = false
 	choix_en_cours = false
 	niveaux_en_attente = 0
 	# « await » : on attend que le minuteur se termine avant de continuer.
 	await get_tree().create_timer(DELAI_ECRAN_MORT).timeout
-	get_tree().paused = true
-	ecran_mort.visible = true
-	# Le bouton reçoit le « focus » : on peut le valider avec Entrée ou la manette.
-	bouton_hub.grab_focus()
+	_afficher_fin("Tu es mort", COULEUR_MORT)
 
-
-# --- Victoire ------------------------------------------------------------------
 
 # Appelée par la partie quand le mini-boss est vaincu.
 func afficher_victoire() -> void:
+	Statistiques.terminer()
 	# Un bonus est peut-être en train d'être choisi : on laisse d'abord finir ce choix.
 	while choix_en_cours:
 		await get_tree().process_frame
 	await get_tree().create_timer(1.0).timeout
+	_afficher_fin("Victoire !", COULEUR_VICTOIRE)
+
+
+func _afficher_fin(titre: String, couleur: Color) -> void:
+	if ecran_fin.visible:
+		return
+	titre_fin.text = titre
+	titre_fin.add_theme_color_override("font_color", couleur)
+	_remplir_tableau()
+	# Pause : tout s'arrête, sauf ce HUD (réglé sur « Process > Mode : Always »).
 	get_tree().paused = true
-	ecran_victoire.visible = true
-	bouton_hub_victoire.grab_focus()
+	ecran_fin.visible = true
+	# Le bouton reçoit le « focus » : on peut le valider avec Entrée ou la manette.
+	bouton_hub.grab_focus()
 
 
 func _quand_bouton_hub_appuye() -> void:
 	Jeu.aller_au_hub()
+
+
+# --- Tableau des statistiques -----------------------------------------------------
+
+# Remplit les deux colonnes du tableau avec les statistiques de la partie.
+func _remplir_tableau() -> void:
+	_vider(colonne_gauche)
+	_vider(colonne_droite)
+
+	# Colonne de gauche : résumé, combat, records.
+	_ajouter_section(colonne_gauche, "Résumé")
+	_ajouter_ligne(colonne_gauche, "Durée", _formater_duree(Statistiques.duree))
+	var salle := "%d / %d" % [Statistiques.salle_atteinte, Statistiques.nombre_salles]
+	if Statistiques.boss_atteint:
+		salle = "Mini-boss"
+	_ajouter_ligne(colonne_gauche, "Salle atteinte", salle)
+	_ajouter_ligne(colonne_gauche, "Niveau atteint", str(joueur.experience.niveau))
+	_ajouter_ligne(colonne_gauche, "Ennemis vaincus", str(Statistiques.ennemis_vaincus))
+
+	_ajouter_section(colonne_gauche, "Combat")
+	_ajouter_ligne(colonne_gauche, "Dégâts infligés", str(roundi(Statistiques.degats_infliges)))
+	_ajouter_ligne(colonne_gauche, "Dégâts subis", str(roundi(Statistiques.degats_subis)))
+	var soins := str(roundi(Statistiques.soins_recus))
+	_ajouter_ligne(colonne_gauche, "Soins reçus (hors fontaine)", soins)
+	var etourdi := "%.1f s" % Statistiques.temps_etourdissement
+	_ajouter_ligne(colonne_gauche, "Ennemis étourdis (éléments)", etourdi)
+
+	_ajouter_section(colonne_gauche, "Records")
+	var gros_coup := "-"
+	if Statistiques.plus_gros_coup > 0.0:
+		gros_coup = "%d (%s)" % [roundi(Statistiques.plus_gros_coup), Statistiques.nom_plus_gros_coup]
+	_ajouter_ligne(colonne_gauche, "Plus gros coup", gros_coup)
+	_ajouter_ligne(colonne_gauche, "Attaque la plus utilisée", _attaque_la_plus_utilisee())
+
+	# Colonne de droite : éléments, bonus choisis.
+	_ajouter_section(colonne_droite, "Éléments")
+	var elements := _elements_choisis()
+	if elements.is_empty():
+		_ajouter_ligne(colonne_droite, "Aucun élément choisi", "")
+	for element in elements:
+		_ajouter_ligne(colonne_droite, element.nom, _decrire_element(element), element.couleur)
+
+	_ajouter_section(colonne_droite, "Bonus choisis")
+	if joueur.bonus_obtenus.is_empty():
+		_ajouter_ligne(colonne_droite, "Aucun", "")
+	for bonus in joueur.bonus_obtenus:
+		_ajouter_ligne(colonne_droite, bonus.nom, "", bonus.couleur)
+
+
+# Les éléments apportés par les bonus choisis (chacun une seule fois).
+func _elements_choisis() -> Array[Element]:
+	var liste: Array[Element] = []
+	for bonus in joueur.bonus_obtenus:
+		if bonus is BonusElement:
+			var element := (bonus as BonusElement).element
+			if element != null and not element in liste:
+				liste.append(element)
+	return liste
+
+
+# Ex. « 165 dégâts · 33 × Brûlure » ou « 0 dégâts · 85 × Foudre · 12 × Étourdi ».
+func _decrire_element(element: Element) -> String:
+	var infos := Statistiques.infos_element(element)
+	var texte := "%d dégâts" % roundi(infos["degats"])
+	if element.statut != null:
+		texte += " · %d × %s" % [infos["poses"], element.statut.nom]
+		if element.statut.statut_au_max != null:
+			texte += " · %d × %s" % [infos["declenchements"], element.statut.statut_au_max.nom]
+	return texte
+
+
+func _attaque_la_plus_utilisee() -> String:
+	var meilleure := -1
+	var nombre_max := 0
+	for partie in Statistiques.attaques_lancees:
+		var nombre: int = Statistiques.attaques_lancees[partie]
+		if nombre > nombre_max:
+			nombre_max = nombre
+			meilleure = partie
+	if meilleure < 0:
+		return "-"
+	return "%s (%d fois)" % [Arme.NOMS_PARTIES[meilleure], nombre_max]
+
+
+# 754 secondes -> « 12 min 34 s ».
+func _formater_duree(secondes: float) -> String:
+	var minutes := floori(secondes / 60.0)
+	var reste := floori(secondes) - minutes * 60
+	return "%d min %02d s" % [minutes, reste]
+
+
+func _vider(colonne: VBoxContainer) -> void:
+	for enfant in colonne.get_children():
+		colonne.remove_child(enfant)
+		enfant.queue_free()
+
+
+# Un titre de section (doré), avec un peu d'espace au-dessus sauf en haut de colonne.
+func _ajouter_section(colonne: VBoxContainer, titre: String) -> void:
+	var etiquette := Label.new()
+	etiquette.text = titre
+	etiquette.add_theme_font_size_override("font_size", 21)
+	etiquette.add_theme_color_override("font_color", COULEUR_SECTION)
+	if colonne.get_child_count() > 0:
+		etiquette.custom_minimum_size.y = 40
+		etiquette.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	colonne.add_child(etiquette)
+
+
+# Une ligne du tableau : le nom à gauche, la valeur à droite.
+func _ajouter_ligne(
+	colonne: VBoxContainer, nom: String, valeur: String, couleur: Color = COULEUR_TEXTE
+) -> void:
+	var ligne := HBoxContainer.new()
+	var etiquette_nom := Label.new()
+	etiquette_nom.text = nom
+	etiquette_nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	etiquette_nom.add_theme_font_size_override("font_size", 17)
+	etiquette_nom.add_theme_color_override("font_color", couleur)
+	var etiquette_valeur := Label.new()
+	etiquette_valeur.text = valeur
+	etiquette_valeur.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	etiquette_valeur.add_theme_font_size_override("font_size", 17)
+	ligne.add_child(etiquette_nom)
+	ligne.add_child(etiquette_valeur)
+	colonne.add_child(ligne)

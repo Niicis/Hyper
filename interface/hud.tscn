@@ -24,6 +24,22 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panneau"]
+content_margin_left = 28.0
+content_margin_top = 20.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.07, 0.07, 0.1, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.85, 0.35, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="Hud" type="CanvasLayer"]
 process_mode = 3
 script = ExtResource("1_hud")
@@ -157,7 +173,7 @@ layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="EcranVictoire" type="Control" parent="."]
+[node name="EcranFin" type="Control" parent="."]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -166,62 +182,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Fond" type="ColorRect" parent="EcranVictoire"]
+[node name="Fond" type="ColorRect" parent="EcranFin"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.08, 0.06, 0.0, 0.65)
+color = Color(0, 0, 0, 0.75)
 
-[node name="Centre" type="CenterContainer" parent="EcranVictoire"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Boite" type="VBoxContainer" parent="EcranVictoire/Centre"]
-layout_mode = 2
-theme_override_constants/separation = 32
-
-[node name="Titre" type="Label" parent="EcranVictoire/Centre/Boite"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 72
-text = "Victoire !"
-horizontal_alignment = 1
-
-[node name="BoutonHub" type="Button" parent="EcranVictoire/Centre/Boite"]
-custom_minimum_size = Vector2(280, 60)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 26
-text = "Retour au hub"
-
-[node name="EcranMort" type="Control" parent="."]
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Fond" type="ColorRect" parent="EcranMort"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.65)
-
-[node name="Centre" type="CenterContainer" parent="EcranMort"]
+[node name="Centre" type="CenterContainer" parent="EcranFin"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -229,22 +199,40 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Boite" type="VBoxContainer" parent="EcranMort/Centre"]
+[node name="Boite" type="VBoxContainer" parent="EcranFin/Centre"]
 layout_mode = 2
-theme_override_constants/separation = 32
+theme_override_constants/separation = 18
 
-[node name="Titre" type="Label" parent="EcranMort/Centre/Boite"]
+[node name="Titre" type="Label" parent="EcranFin/Centre/Boite"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.2, 0.2, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 72
+theme_override_font_sizes/font_size = 60
 text = "Tu es mort"
 horizontal_alignment = 1
 
-[node name="BoutonHub" type="Button" parent="EcranMort/Centre/Boite"]
-custom_minimum_size = Vector2(280, 60)
+[node name="Panneau" type="PanelContainer" parent="EcranFin/Centre/Boite"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panneau")
+
+[node name="Colonnes" type="HBoxContainer" parent="EcranFin/Centre/Boite/Panneau"]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="Gauche" type="VBoxContainer" parent="EcranFin/Centre/Boite/Panneau/Colonnes"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Droite" type="VBoxContainer" parent="EcranFin/Centre/Boite/Panneau/Colonnes"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BoutonHub" type="Button" parent="EcranFin/Centre/Boite"]
+custom_minimum_size = Vector2(280, 56)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 24
 text = "Retour au hub"

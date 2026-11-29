@@ -1,0 +1,139 @@
+# statistiques.gd
+# Les statistiques de la partie en cours. C'est un « autoload » (comme Jeu) :
+# il existe en permanence et on l'appelle de partout sous le nom « Statistiques ».
+# Pendant la partie, les différents scripts lui signalent ce qui se passe
+# (Statistiques.noter_degats_subis(10)...) ; à la fin, le HUD affiche le tableau.
+# Les fonctions « noter_... » ne font rien hors d'une partie (dans le hub, par exemple).
+extends Node
+
+var partie_en_cours: bool = false
+
+# --- Résumé
+## Durée de la partie en secondes (les pauses ne comptent pas).
+var duree: float = 0.0
+var salle_atteinte: int = 0
+var nombre_salles: int = 0
+var boss_atteint: bool = false
+var ennemis_vaincus: int = 0
+
+# --- Combat
+var degats_infliges: float = 0.0
+var degats_subis: float = 0.0
+## Soins reçus, sans compter les fontaines.
+var soins_recus: float = 0.0
+## Temps total (en secondes) passé par les ennemis à être étourdis par un élément.
+var temps_etourdissement: float = 0.0
+
+# --- Records
+var plus_gros_coup: float = 0.0
+var nom_plus_gros_coup: String = ""
+## Nombre d'attaques lancées par partie du set : { Arme.Partie -> nombre }.
+var attaques_lancees: Dictionary = {}
+
+# --- Éléments : { Element -> { "degats": ..., "poses": ..., "declenchements": ... } }
+var par_element: Dictionary = {}
+
+
+# Remet tout à zéro au début d'une partie.
+func commencer(salles: int) -> void:
+	partie_en_cours = true
+	duree = 0.0
+	salle_atteinte = 0
+	nombre_salles = salles
+	boss_atteint = false
+	ennemis_vaincus = 0
+	degats_infliges = 0.0
+	degats_subis = 0.0
+	soins_recus = 0.0
+	temps_etourdissement = 0.0
+	plus_gros_coup = 0.0
+	nom_plus_gros_coup = ""
+	attaques_lancees = {}
+	par_element = {}
+
+
+# La partie est finie (mort ou victoire) : on arrête de compter.
+func terminer() -> void:
+	partie_en_cours = false
+
+
+# Le chronomètre. Comme tout nœud normal, il s'arrête quand le jeu est en pause.
+func _process(delta: float) -> void:
+	if partie_en_cours:
+		duree += delta
+
+
+func noter_salle(numero: int, est_boss: bool) -> void:
+	if not partie_en_cours:
+		return
+	salle_atteinte = numero
+	boss_atteint = est_boss
+
+
+# Un coup porté par le joueur à un ennemi.
+func noter_coup_porte(coup: Coup) -> void:
+	if not partie_en_cours:
+		return
+	degats_infliges += coup.degats
+	if coup.degats > plus_gros_coup:
+		plus_gros_coup = coup.degats
+		nom_plus_gros_coup = coup.attaque.nom if coup.attaque != null else ""
+
+
+# Des dégâts infligés par le joueur sans coup direct (brûlure...).
+func noter_degats_infliges(montant: float) -> void:
+	if partie_en_cours:
+		degats_infliges += montant
+
+
+func noter_degats_subis(montant: float) -> void:
+	if partie_en_cours:
+		degats_subis += montant
+
+
+func noter_soin(montant: float) -> void:
+	if partie_en_cours:
+		soins_recus += montant
+
+
+func noter_etourdissement(secondes: float) -> void:
+	if partie_en_cours:
+		temps_etourdissement += secondes
+
+
+func noter_ennemi_vaincu() -> void:
+	if partie_en_cours:
+		ennemis_vaincus += 1
+
+
+func noter_attaque_lancee(partie: Arme.Partie) -> void:
+	if partie_en_cours:
+		attaques_lancees[partie] = attaques_lancees.get(partie, 0) + 1
+
+
+# Un élément a posé son statut sur un ennemi.
+func noter_statut_pose(element: Element) -> void:
+	if partie_en_cours and element != null:
+		var infos := infos_element(element)
+		infos["poses"] += 1
+
+
+# Les dégâts infligés par le statut d'un élément (la brûlure du feu...).
+func noter_degats_element(element: Element, montant: float) -> void:
+	if partie_en_cours and element != null:
+		var infos := infos_element(element)
+		infos["degats"] += montant
+
+
+# Le statut d'un élément a atteint son maximum de cumuls (5 charges de foudre -> étourdi).
+func noter_declenchement(element: Element) -> void:
+	if partie_en_cours and element != null:
+		var infos := infos_element(element)
+		infos["declenchements"] += 1
+
+
+# Les compteurs d'un élément (créés à zéro la première fois).
+func infos_element(element: Element) -> Dictionary:
+	if not par_element.has(element):
+		par_element[element] = {"degats": 0.0, "poses": 0, "declenchements": 0}
+	return par_element[element]

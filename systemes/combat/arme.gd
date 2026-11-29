@@ -12,6 +12,13 @@ extends Resource
 # Les trois parties du set d'attaques (utilisées par les bonus d'éléments).
 enum Partie { COMBO, CHARGEE, SPECIALE }
 
+# Le nom affiché de chaque partie du set.
+const NOMS_PARTIES: Dictionary = {
+	Partie.COMBO: "Combo",
+	Partie.CHARGEE: "Attaque chargée",
+	Partie.SPECIALE: "Attaque spéciale",
+}
+
 @export var nom: String = "Arme"
 
 @export_group("Combo (appui court)")

@@ -18,6 +18,7 @@ config/features=PackedStringArray("4.7", "Mobile")
 [autoload]
 
 Jeu="*res://systemes/jeu.gd"
+Statistiques="*res://systemes/statistiques.gd"
 
 [display]
 

@@ -22,6 +22,11 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   vagues des salles, fréquence des fontaines, soin (50 %), mini-boss (500 PV, dégâts, rythme).
 - **Plus de 6 niveaux** dans une partie : une fois les 6 bonus pris, les niveaux suivants ne proposent plus rien.
 
+## Statistiques
+- Les dégâts comptés sont ceux du coup, même au-delà des points de vie restants (un coup de 20 sur
+  un ennemi à 5 PV compte 20). À garder, ou à compter seulement les PV vraiment retirés ?
+- « Soins reçus (hors fontaine) » vaut toujours 0 tant qu'il n'existe pas d'autre source de soin.
+
 ## Combat et ennemis
 - **Étourdissement à chaque coup** : pour le prototype, chaque coup interrompt l'ennemi. À revoir
   (certains ennemis pourraient résister, sinon le joueur peut les « bloquer » en frappant sans arrêt).

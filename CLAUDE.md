@@ -42,6 +42,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   enfant de `SalleActuelle`. Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
   PointDepart / PointsApparition / PointsPortes). Types de salle : `donnees/salles/*.tres` (`TypeSalle`).
 - Les ennemis héritent de `Ennemi` (`boss.gd` remplace `_choisir_attaque()`).
+- Autoload `Statistiques` : tout nouvel évènement à compter passe par `Statistiques.noter_...()`
+  (sans effet hors partie). Tout soin du joueur passe par `Joueur.soigner(montant, depuis_fontaine)`.
 - Groupes utilisés : `joueur` (cible des ennemis, retiré à la mort), `ennemis` (cibles du joueur ;
   une salle est terminée quand ce groupe est vide).
 - Les ressources (`epee.tres`, attaques des ennemis) sont partagées entre toutes les instances :

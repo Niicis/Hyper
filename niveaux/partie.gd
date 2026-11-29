@@ -37,6 +37,7 @@ var hasard := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	hasard.randomize()
+	Statistiques.commencer(nombre_salles)
 	# On attend que toute la scène soit prête avant de construire la première salle.
 	_entrer_dans_salle.call_deferred(type_premiere_salle)
 
@@ -44,6 +45,7 @@ func _ready() -> void:
 func _entrer_dans_salle(type: TypeSalle) -> void:
 	numero_salle += 1
 	type_actuel = type
+	Statistiques.noter_salle(numero_salle, type == type_boss)
 	# 1. On retire l'ancienne salle (avec ses portes).
 	for ancienne in conteneur_salle.get_children():
 		conteneur_salle.remove_child(ancienne)

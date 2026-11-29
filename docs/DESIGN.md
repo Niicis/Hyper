@@ -82,6 +82,17 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 - Le joueur garde sa vie, son niveau et ses bonus d'une salle à l'autre ; tout repart à zéro au hub.
 - Mini-boss vaincu : écran **« Victoire ! »** puis retour au hub.
 
+### Fin de partie : le tableau de statistiques
+Affiché après la mort **et** après la victoire, avant le retour au hub.
+- **Résumé** : durée (les pauses ne comptent pas), salle atteinte, niveau atteint, ennemis vaincus.
+- **Combat** : dégâts infligés (coups + brûlures), dégâts subis, soins reçus **hors fontaine**,
+  temps passé par les ennemis à être étourdis **par un élément** (pas l'interruption à chaque coup).
+- **Éléments** (ceux des bonus choisis) : les dégâts propres à l'élément (brûlure ; la foudre n'en fait
+  pas) et ce qu'il a posé (ex. « 85 × Foudre · 12 × Étourdi »).
+- **Records** : plus gros coup (et son attaque), attaque la plus utilisée (combo, chargée ou spéciale).
+- **Bonus choisis** pendant la partie.
+- La « graine » de partie est abandonnée.
+
 ### Mini-boss
 - Plus grand, **500 points de vie**, rapporte 100 points d'expérience.
 - **Pas interrompu par les coups** et presque pas repoussé.

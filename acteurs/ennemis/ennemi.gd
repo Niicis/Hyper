@@ -168,6 +168,8 @@ func recevoir_coup(coup: Coup) -> void:
 	if etat == Etat.MORT:
 		return
 	dernier_attaquant = coup.source
+	if coup.source is Joueur:
+		Statistiques.noter_coup_porte(coup)
 	ChiffreDegats.afficher(self, coup.degats, Color.WHITE)
 	temps_flash = 0.12
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
@@ -180,7 +182,9 @@ func recevoir_coup(coup: Coup) -> void:
 	# Toujours vivant : chaque élément du coup pose son statut.
 	if etat != Etat.MORT:
 		for element in coup.elements:
-			statuts.appliquer(element.statut, coup.source)
+			statuts.appliquer(element.statut, coup.source, element)
+			if coup.source is Joueur:
+				Statistiques.noter_statut_pose(element)
 
 
 # Appelée par le composant Statuts pour les dégâts dans le temps (brûlure...).
@@ -189,6 +193,8 @@ func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void
 	if etat == Etat.MORT:
 		return
 	dernier_attaquant = source
+	if source is Joueur:
+		Statistiques.noter_degats_infliges(montant)
 	ChiffreDegats.afficher(self, montant, statut.couleur)
 	points_de_vie.subir_degats(montant)
 
@@ -199,6 +205,7 @@ func _mourir() -> void:
 	remove_from_group(&"ennemis")
 	visuel_arc.cacher()
 	statuts.vider()
+	Statistiques.noter_ennemi_vaincu()
 	# Celui qui l'a terminé gagne de l'expérience (si c'est le joueur).
 	if is_instance_valid(dernier_attaquant) and dernier_attaquant is Joueur:
 		var joueur := dernier_attaquant as Joueur

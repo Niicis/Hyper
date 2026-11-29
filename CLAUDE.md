@@ -6,7 +6,7 @@ ennemis et terrain. Cibles : iPhone, iPad, Mac, puis Android. Plan : `docs/PLAN.
 Décisions de design (à respecter, et à compléter à chaque décision) : `docs/DESIGN.md`.
 Sujets de peaufinage : `docs/PEAUFINAGE.md`. **Y ajouter chaque sujet mis de côté « pour le peaufinage »**
 (par la personne, ou défaut connu qu'on laisse pour plus tard). Quand on arrive à l'étape de peaufinage,
-ou quand la personne en parle, **lui rappeler TOUS les sujets de ce fichier** pour qu'elle décide quoi faire.
+ou quand la personne en parle, **rappeler TOUS les sujets de ce fichier** pour décider ensemble quoi faire de chacun.
 
 ## La personne avec qui tu travailles
 Aucune expérience en programmation : le projet sert aussi à apprendre. Donc :
@@ -37,7 +37,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   committer les `.import` créés par l'éditeur.
 
 ## Points d'attention techniques
-- Scène principale : `niveaux/hub.tscn`. L'autoload `Jeu` (`systemes/jeu.gd`) gère les changements de scène.
+- Scène principale : `niveaux/hub.tscn`. L'autoload `Jeu` (`systemes/jeu.gd`) passe du hub à la partie.
+- Une partie = `niveaux/partie.tscn` (garde Joueur, Camera, Hud) ; `partie.gd` remplace le plan de salle
+  enfant de `SalleActuelle`. Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
+  PointDepart / PointsApparition / PointsPortes). Types de salle : `donnees/salles/*.tres` (`TypeSalle`).
+- Les ennemis héritent de `Ennemi` (`boss.gd` remplace `_choisir_attaque()`).
 - Groupes utilisés : `joueur` (cible des ennemis, retiré à la mort), `ennemis` (cibles du joueur ;
   une salle est terminée quand ce groupe est vide).
 - Les ressources (`epee.tres`, attaques des ennemis) sont partagées entre toutes les instances :

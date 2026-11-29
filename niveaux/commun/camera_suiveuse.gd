@@ -1,6 +1,7 @@
 # camera_suiveuse.gd
 # Une caméra fixe (elle ne tourne jamais) qui suit une cible en douceur,
 # en restant toujours à la même distance au-dessus et derrière elle.
+class_name CameraSuiveuse
 extends Camera3D
 
 # La cible à suivre (le joueur). Se règle dans l'Inspecteur.
@@ -20,7 +21,14 @@ func _ready() -> void:
 	if cible == null:
 		push_warning("CameraSuiveuse : aucune cible à suivre, choisis-en une dans l'Inspecteur.")
 		return
-	# Au démarrage, on se place directement à la bonne position (sans glisser).
+	recentrer()
+
+
+# Se place directement à la bonne position, sans glisser (au démarrage,
+# ou quand le joueur change de salle).
+func recentrer() -> void:
+	if cible == null:
+		return
 	global_position = cible.global_position + decalage
 	# On prévient Godot que ce saut est voulu, pour qu'il ne l'adoucisse pas.
 	reset_physics_interpolation()

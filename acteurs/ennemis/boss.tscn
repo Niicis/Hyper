@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://bm33e1qy6k5gr"]
+
+[ext_resource type="Script" uid="uid://cgppwysshuwyg" path="res://acteurs/ennemis/boss.gd" id="1_boss"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Script" uid="uid://betovc181nhig" path="res://systemes/combat/points_de_vie.gd" id="3_pv"]
+[ext_resource type="Script" uid="uid://okemkbuib6av" path="res://systemes/combat/visuel_arc.gd" id="4_arc"]
+[ext_resource type="Script" uid="uid://bd1ebadx521gg" path="res://systemes/effets/statuts.gd" id="5_statuts"]
+
+[sub_resource type="Resource" id="Resource_balayage"]
+script = ExtResource("2_attaque")
+nom = "Balayage"
+degats = 20.0
+recul = 10.0
+portee = 3.6
+angle = 360.0
+duree_preparation = 1.0
+duree_active = 0.3
+duree_recuperation = 0.8
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.2, 0.1, 1)
+balayage_inverse = false
+
+[sub_resource type="Resource" id="Resource_charge"]
+script = ExtResource("2_attaque")
+nom = "Charge"
+degats = 25.0
+recul = 12.0
+portee = 1.8
+angle = 80.0
+duree_preparation = 0.9
+duree_active = 0.5
+duree_recuperation = 1.0
+avancee = 9.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.25, 0.1, 1)
+balayage_inverse = false
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
+radius = 0.9
+height = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_corps"]
+albedo_color = Color(0.45, 0.12, 0.55, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_corps"]
+material = SubResource("StandardMaterial3D_corps")
+radius = 0.9
+height = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yeux"]
+albedo_color = Color(1, 0.9, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yeux"]
+material = SubResource("StandardMaterial3D_yeux")
+size = Vector3(1, 0.2, 0.3)
+
+[node name="Boss" type="CharacterBody3D" groups=["ennemis"]]
+script = ExtResource("1_boss")
+vitesse = 2.2
+vitesse_rotation = 4.0
+couleur = Color(0.45, 0.12, 0.55, 1)
+experience_donnee = 100.0
+interrompu_par_les_coups = false
+resistance_recul = 0.85
+attaque_balayage = SubResource("Resource_balayage")
+attaque_charge = SubResource("Resource_charge")
+distance_balayage = 3.2
+distance_charge_min = 5.5
+recharge_charge = 4.0
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("CapsuleShape3D_corps")
+
+[node name="Corps" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("CapsuleMesh_corps")
+
+[node name="Yeux" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.8)
+mesh = SubResource("BoxMesh_yeux")
+
+[node name="PointsDeVie" type="Node" parent="."]
+script = ExtResource("3_pv")
+maximum = 500.0
+
+[node name="VisuelArc" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+script = ExtResource("4_arc")
+
+[node name="Statuts" type="Node3D" parent="."]
+script = ExtResource("5_statuts")
+multiplicateur_cumuls = 4
+hauteur_textes = 3.6

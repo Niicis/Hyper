@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TypeSalle" format=3 uid="uid://63klwci1tv2d"]
+
+[ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://2n63jamprw0d" path="res://niveaux/salles/arene_piliers.tscn" id="2_arene_piliers"]
+[ext_resource type="PackedScene" uid="uid://ddnmol3qlphny" path="res://niveaux/salles/arene_couloirs.tscn" id="3_arene_couloirs"]
+[ext_resource type="PackedScene" uid="uid://b62om7um6hvt3" path="res://niveaux/salles/arene_ouverte.tscn" id="4_arene_ouverte"]
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="9_ennemi"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Combat difficile"
+description = "Plus d'ennemis
+Expérience ×1,5"
+couleur = Color(1, 0.45, 0.25, 1)
+plans = Array[PackedScene]([ExtResource("2_arene_piliers"), ExtResource("3_arene_couloirs"), ExtResource("4_arene_ouverte")])
+scene_ennemi = ExtResource("9_ennemi")
+vagues = Array[int]([3, 3, 4])
+multiplicateur_experience = 1.5
+poids = 3.0

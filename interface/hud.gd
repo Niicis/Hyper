@@ -3,7 +3,8 @@
 # - en haut à gauche : la barre de vie, la jauge d'expérience et les éléments de l'arme ;
 # - en bas à gauche : l'aide des commandes ;
 # - l'écran de montée de niveau : choisir 1 bonus parmi 3 ;
-# - l'écran « Tu es mort » avec le bouton de retour au hub.
+# - l'écran « Tu es mort » et l'écran « Victoire ! », avec le bouton de retour au hub.
+class_name Hud
 extends CanvasLayer
 
 # Temps (s) entre la mort et l'apparition de l'écran (pour voir le personnage tomber).
@@ -35,12 +36,16 @@ var choix_en_cours: bool = false
 @onready var cartes: HBoxContainer = $EcranNiveau/Centre/Boite/Cartes
 @onready var ecran_mort: Control = $EcranMort
 @onready var bouton_hub: Button = $EcranMort/Centre/Boite/BoutonHub
+@onready var ecran_victoire: Control = $EcranVictoire
+@onready var bouton_hub_victoire: Button = $EcranVictoire/Centre/Boite/BoutonHub
 
 
 func _ready() -> void:
 	ecran_mort.visible = false
 	ecran_niveau.visible = false
+	ecran_victoire.visible = false
 	bouton_hub.pressed.connect(_quand_bouton_hub_appuye)
+	bouton_hub_victoire.pressed.connect(_quand_bouton_hub_appuye)
 	# call_deferred : on attend que toute la scène soit prête (le joueur compris)
 	# avant d'aller chercher ses composants.
 	_brancher_joueur.call_deferred()
@@ -179,6 +184,19 @@ func _quand_joueur_meurt() -> void:
 	ecran_mort.visible = true
 	# Le bouton reçoit le « focus » : on peut le valider avec Entrée ou la manette.
 	bouton_hub.grab_focus()
+
+
+# --- Victoire ------------------------------------------------------------------
+
+# Appelée par la partie quand le mini-boss est vaincu.
+func afficher_victoire() -> void:
+	# Un bonus est peut-être en train d'être choisi : on laisse d'abord finir ce choix.
+	while choix_en_cours:
+		await get_tree().process_frame
+	await get_tree().create_timer(1.0).timeout
+	get_tree().paused = true
+	ecran_victoire.visible = true
+	bouton_hub_victoire.grab_focus()
 
 
 func _quand_bouton_hub_appuye() -> void:

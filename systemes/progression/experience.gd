@@ -10,8 +10,8 @@ signal niveau_gagne(niveau: int)
 
 ## Expérience nécessaire pour passer du niveau 1 au niveau 2.
 @export var experience_base: float = 20.0
-## Expérience demandée en plus à chaque nouveau niveau (20, puis 30, puis 40...).
-@export var experience_par_niveau: float = 10.0
+## Expérience demandée en plus à chaque nouveau niveau (20, puis 40, puis 60...).
+@export var experience_par_niveau: float = 20.0
 
 var niveau: int = 1
 var actuelle: float = 0.0

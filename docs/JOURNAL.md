@@ -144,3 +144,28 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **`bind()`** : attacher une valeur à une fonction appelée plus tard (chaque carte sait quel
   bonus elle représente).
 - **`set_deferred()`** : changer une valeur à la fin de l'image en cours, au bon moment.
+
+---
+
+## Étape 6 (jalon 2) : La boucle roguelike
+
+**Ce qu'on a fait**
+- Une scène **Partie** (`niveaux/partie.tscn`) qui garde le joueur, la caméra et le HUD, et change
+  seulement le décor d'une salle à l'autre (`niveaux/partie.gd`).
+- 5 **plans de salle** (`niveaux/salles/`) : 3 arènes, une salle de fontaine, l'arène du mini-boss.
+- Des **types de salle** en données (`donnees/salles/`) : combat, combat difficile, fontaine, mini-boss.
+- **2 portes au choix** après chaque salle, une **fontaine de soin**, un **mini-boss** et un écran de victoire.
+
+**Notions apprises**
+- **Garder ce qui doit durer, remplacer le reste** : au lieu de changer de scène à chaque salle (ce qui
+  recréerait le joueur à zéro), la partie retire l'ancienne salle (`remove_child` + `queue_free`) et
+  ajoute la nouvelle. Le joueur, lui, ne bouge pas de l'arbre de la scène.
+- **Héritage de script et `super()`** : `Boss extends Ennemi` reprend tout le comportement de l'ennemi.
+  Il remplace seulement `_choisir_attaque()`, et dans son `_physics_process()` il appelle `super(delta)`
+  pour exécuter aussi la version de l'ennemi.
+- **Fonction « à remplacer »** : l'ennemi de base prévoit `_choisir_attaque()` exprès pour que des
+  ennemis plus complexes puissent changer ce choix sans réécrire le reste.
+- **Hasard pondéré** : `RandomNumberGenerator.rand_weighted()` tire plus souvent ce qui a un poids élevé.
+- **Repères (`Marker3D`)** : les plans de salle indiquent où arrive le joueur, où apparaissent les
+  ennemis et où s'ouvrent les portes. Le code lit ces repères au lieu de coordonnées écrites en dur.
+- **Exporter un nœud** (`@export var joueur: Joueur`) : on relie les nœuds entre eux dans l'Inspecteur.

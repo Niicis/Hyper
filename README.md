@@ -20,11 +20,12 @@ Contrôles : tactile, clavier/souris, manette.
 ## Organisation des dossiers
 
 ```
-niveaux/     le hub, les salles (niveaux/commun/ : caméra, portail, script de salle)
+niveaux/     le hub, la partie, les plans de salle (niveaux/salles/), et niveaux/commun/ :
+             caméra, portail, fontaine, script commun des salles
 acteurs/     joueur, ennemis, mannequin d'entraînement
 systemes/    les règles du jeu : Jeu (changements de scène), combat (attaques, armes, points de vie),
-             effets (éléments, statuts), progression (expérience, bonus)
-donnees/     fichiers de données .tres : armes, éléments, statuts, bonus (puis sorts, objets…)
+             effets (éléments, statuts), progression (expérience, bonus), partie (types de salle)
+donnees/     fichiers de données .tres : armes, éléments, statuts, bonus, types de salle (puis sorts, objets…)
 interface/   affichages : HUD (barre de vie, écran de mort), chiffres de dégâts (puis menus, contrôles tactiles)
 docs/        plan et journal de bord
 ```

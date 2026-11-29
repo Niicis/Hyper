@@ -1,0 +1,27 @@
+# type_salle.gd
+# Un type de salle (« Combat », « Combat difficile », « Fontaine de soin », « Mini-boss »).
+# Il décrit ce qu'on trouve derrière une porte. C'est la partie (niveaux/partie.gd)
+# qui tire les types proposés et fabrique la salle choisie.
+# Ajouter un type de salle = créer un fichier .tres dans donnees/salles/.
+class_name TypeSalle
+extends Resource
+
+@export var nom: String = "Salle"
+## Texte court affiché au-dessus de la porte.
+@export_multiline var description: String = ""
+## Couleur de la porte.
+@export var couleur: Color = Color(1, 1, 1)
+## Les plans de salle possibles : l'un d'eux est tiré au hasard.
+@export var plans: Array[PackedScene] = []
+
+@export_group("Combat")
+## L'ennemi qui apparaît dans les vagues.
+@export var scene_ennemi: PackedScene
+## Nombre d'ennemis de chaque vague (vide = pas de combat).
+@export var vagues: Array[int] = []
+## Multiplie l'expérience rapportée par chaque ennemi.
+@export var multiplicateur_experience: float = 1.0
+
+@export_group("Tirage")
+## Chance relative d'être proposé derrière une porte (0 = jamais tiré au hasard).
+@export var poids: float = 1.0

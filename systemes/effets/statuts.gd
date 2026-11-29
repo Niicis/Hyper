@@ -10,8 +10,7 @@ extends Node3D
 
 # Les dégâts dans le temps tombent toutes les secondes.
 const INTERVALLE_DEGATS: float = 1.0
-# Hauteur du premier texte au-dessus du personnage, et écart entre deux textes.
-const HAUTEUR_TEXTES: float = 2.3
+# Écart vertical entre deux textes de statut.
 const ECART_TEXTES: float = 0.35
 
 
@@ -25,6 +24,11 @@ class StatutActif:
 	var temps_avant_degats: float = 0.0
 	var etiquette: Label3D
 
+
+## Multiplie le nombre de cumuls nécessaires (ex. 4 : il faut 20 charges de foudre au lieu de 5).
+@export var multiplicateur_cumuls: int = 1
+## Hauteur du premier texte au-dessus du personnage.
+@export var hauteur_textes: float = 2.3
 
 # Les statuts actifs, rangés par tag : { tag -> StatutActif }.
 var actifs: Dictionary = {}
@@ -43,12 +47,19 @@ func appliquer(statut: Statut, source: Node3D) -> void:
 		actifs[statut.tag] = actif
 	actif.source = source
 	actif.temps_restant = statut.duree
-	actif.cumuls = mini(actif.cumuls + 1, maxi(statut.cumuls_max, 1))
+	actif.cumuls = mini(actif.cumuls + 1, cumuls_max_de(statut))
 	# Maximum de cumuls atteint : les cumuls disparaissent et déclenchent un autre statut.
-	if statut.statut_au_max != null and actif.cumuls >= statut.cumuls_max:
+	if statut.statut_au_max != null and actif.cumuls >= cumuls_max_de(statut):
 		_retirer(statut.tag)
 		appliquer(statut.statut_au_max, source)
 	_mettre_a_jour_textes()
+
+
+# Le nombre de cumuls maximum de ce statut SUR CE personnage (qui peut être plus résistant).
+func cumuls_max_de(statut: Statut) -> int:
+	if statut.cumuls_max <= 1:
+		return 1
+	return statut.cumuls_max * maxi(multiplicateur_cumuls, 1)
 
 
 func a_le_statut(tag: StringName) -> bool:
@@ -144,7 +155,7 @@ func _mettre_a_jour_textes() -> void:
 		var actif := valeur as StatutActif
 		var texte := actif.statut.nom
 		if actif.statut.cumuls_max > 1:
-			texte += " %d/%d" % [actif.cumuls, actif.statut.cumuls_max]
+			texte += " %d/%d" % [actif.cumuls, cumuls_max_de(actif.statut)]
 		actif.etiquette.text = texte
-		actif.etiquette.position = Vector3(0.0, HAUTEUR_TEXTES + ECART_TEXTES * rang, 0.0)
+		actif.etiquette.position = Vector3(0.0, hauteur_textes + ECART_TEXTES * rang, 0.0)
 		rang += 1

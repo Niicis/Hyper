@@ -1,47 +1,61 @@
 # salle.gd
-# Le script d'une salle du donjon. Les ennemis arrivent par vagues :
-# quand une vague est vaincue, la suivante apparaît. Après la dernière,
-# la salle est terminée et le portail de sortie s'allume.
+# Le script commun à tous les plans de salle (niveaux/salles/).
+# Un plan de salle ne contient que le décor et des repères :
+# - PointDepart : où le joueur arrive ;
+# - PointsApparition : où les ennemis apparaissent ;
+# - PointsPortes : où s'ouvrent les portes vers la salle suivante.
+# C'est la partie qui lui donne son « type » (combat, fontaine...) avant de
+# la placer dans le jeu. Les ennemis arrivent par vagues ; après la dernière,
+# la salle prévient la partie (signal « terminee »).
+class_name Salle
 extends Node3D
 
-## La scène de l'ennemi à faire apparaître.
-@export var scene_ennemi: PackedScene
-## Nombre d'ennemis de chaque vague (une case = une vague).
-@export var vagues: Array[int] = [2, 3, 4]
+signal vague_lancee(numero: int, total: int)
+signal terminee
+
+## Où le joueur arrive dans la salle.
+@export var point_depart: Marker3D
 ## Le nœud dont les enfants (des Marker3D) indiquent où les ennemis apparaissent.
 @export var points_apparition: Node3D
-## Le nœud dans lequel on range les ennemis créés.
-@export var conteneur_ennemis: Node3D
-## Le portail qui s'allume quand la salle est terminée.
-@export var portail_sortie: Portail
-## Le texte affiché en haut de l'écran.
-@export var message: Label
+## Le nœud dont les enfants (des Marker3D) indiquent où placer les portes.
+@export var points_portes: Node3D
 
-# Nombre de vagues déjà lancées.
+# Le type de la salle, donné par la partie avant qu'elle soit ajoutée au jeu.
+var type: TypeSalle = null
 var vagues_lancees: int = 0
-var terminee: bool = false
+var est_terminee: bool = false
 
 
 # « _delta » commence par « _ » : c'est la convention pour dire
 # qu'on reçoit cette valeur mais qu'on ne s'en sert pas.
 func _physics_process(_delta: float) -> void:
-	if terminee:
+	if est_terminee or type == null:
 		return
 	# Il reste des ennemis : la vague en cours n'est pas finie.
 	if not get_tree().get_nodes_in_group(&"ennemis").is_empty():
 		return
-	if vagues_lancees < vagues.size():
+	if vagues_lancees < type.vagues.size():
 		_lancer_vague()
 	else:
-		_terminer()
+		est_terminee = true
+		terminee.emit()
+
+
+# Les positions des portes (dans l'ordre des repères).
+func positions_portes() -> Array[Vector3]:
+	var positions: Array[Vector3] = []
+	if points_portes != null:
+		for repere in points_portes.get_children():
+			positions.append((repere as Node3D).global_position)
+	return positions
 
 
 func _lancer_vague() -> void:
-	var nombre := vagues[vagues_lancees]
+	var nombre := type.vagues[vagues_lancees]
 	vagues_lancees += 1
-	_afficher("Vague %d / %d" % [vagues_lancees, vagues.size()])
-	if scene_ennemi == null or points_apparition == null or conteneur_ennemis == null:
-		push_warning("Salle : réglages incomplets dans l'Inspecteur (ennemi, points, conteneur).")
+	vague_lancee.emit(vagues_lancees, type.vagues.size())
+	if type.scene_ennemi == null or points_apparition == null:
+		push_warning("Salle : il manque l'ennemi (type de salle) ou les points d'apparition.")
 		return
 	# On mélange les points d'apparition pour varier d'une vague à l'autre.
 	var points := points_apparition.get_children()
@@ -49,22 +63,11 @@ func _lancer_vague() -> void:
 	for i in nombre:
 		var point := points[i % points.size()] as Node3D
 		# instantiate() fabrique un nouvel exemplaire de la scène.
-		var ennemi := scene_ennemi.instantiate() as Node3D
-		conteneur_ennemis.add_child(ennemi)
+		var ennemi := type.scene_ennemi.instantiate() as Ennemi
+		ennemi.experience_donnee *= type.multiplicateur_experience
+		add_child(ennemi)
 		# Si plusieurs ennemis partagent un point, on les décale un peu.
-		var decalage := Vector3(randf_range(-1.0, 1.0), 0.0, randf_range(-1.0, 1.0))
-		if i < points.size():
-			decalage = Vector3.ZERO
+		var decalage := Vector3.ZERO
+		if i >= points.size():
+			decalage = Vector3(randf_range(-1.0, 1.0), 0.0, randf_range(-1.0, 1.0))
 		ennemi.global_position = point.global_position + decalage
-
-
-func _terminer() -> void:
-	terminee = true
-	if portail_sortie != null:
-		portail_sortie.activer()
-	_afficher("Salle terminée ! Prends le portail pour revenir au hub.")
-
-
-func _afficher(texte: String) -> void:
-	if message != null:
-		message.text = texte

@@ -22,10 +22,11 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - **C'est fini quand** on joue 2 minutes, on meurt, on recommence, et on voit une réaction entre deux éléments.
 
 ## Jalon 2 : La boucle roguelike
-- Des salles faites à la main, enchaînées au hasard ; les portes s'ouvrent quand la salle est vidée.
-- Fin de salle : choisir 1 récompense parmi 3.
-- Une partie (« run ») : plusieurs salles puis un mini-boss. Mort = retour au début.
-- Une « graine » aléatoire (seed) pour pouvoir rejouer exactement la même partie.
+- ~~Des salles faites à la main (5 plans), enchaînées au hasard ; 2 portes au choix quand la salle est vidée.~~ (étape 6)
+- ~~Types de salle : combat, combat difficile, fontaine de soin.~~ (étape 6)
+- ~~Une partie : 6 salles puis un mini-boss (2 attaques). Victoire ou mort = retour au hub.~~ (étape 6)
+- ~~Récompenses : le choix d'1 bonus parmi 3 se fait à chaque niveau (décidé à l'étape 5).~~
+- Une « graine » aléatoire (seed) pour pouvoir rejouer exactement la même partie : pas encore faite.
 - **C'est fini quand** une partie complète dure 10 à 15 minutes et change à chaque fois.
 
 ## Jalon 3 : Les synergies (le cœur du jeu)

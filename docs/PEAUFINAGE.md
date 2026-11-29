@@ -18,7 +18,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Autres sortes de bonus de niveau** (améliorations de PV, dégâts, vitesse, recharge ; soin) :
   écartés à l'étape 5, à reconsidérer.
 - **Équilibrage** des valeurs : dégâts et rythme de l'épée, points de vie, expérience par ennemi et
-  par niveau, brûlure (5/s pendant 3 s), foudre (5 charges, 1 s d'étourdissement, 4 s avant effacement).
+  par niveau, brûlure (5/s pendant 3 s), foudre (5 charges, 1 s d'étourdissement, 4 s avant effacement),
+  vagues des salles, fréquence des fontaines, soin (50 %), mini-boss (500 PV, dégâts, rythme).
+- **Plus de 6 niveaux** dans une partie : une fois les 6 bonus pris, les niveaux suivants ne proposent plus rien.
 
 ## Combat et ennemis
 - **Étourdissement à chaque coup** : pour le prototype, chaque coup interrompt l'ennemi. À revoir
@@ -31,4 +33,6 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - Tremblement de l'écran, micro-pause à l'impact, flash, petits ralentis.
 
 ## Petits défauts connus
-- Si le portail de sortie s'allume juste sous le joueur, il faut en sortir puis y revenir pour l'utiliser.
+- Si une porte s'ouvre juste sous le joueur, il faut en sortir puis y revenir pour l'utiliser
+  (voulu, pour éviter de partir par accident ; on pourrait plutôt placer les portes loin du joueur).
+- Les portes ne montrent pas qu'elles sont encore inactives pendant la 1re seconde.

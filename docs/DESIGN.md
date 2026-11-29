@@ -50,7 +50,7 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 
 ### Expérience et niveaux
 - Chaque ennemi vaincu rapporte **10 points d'expérience** à celui qui l'a terminé (dégâts de brûlure compris).
-- Niveau 2 à 20 points, puis 30, 40… de plus à chaque niveau.
+- Niveau 2 à 20 points, puis 40, 60… de plus à chaque niveau (environ 6 niveaux par partie).
 - À chaque niveau, le jeu se met en pause et propose **3 bonus tirés au hasard** : le joueur en choisit **1**.
 - Pour l'instant, les bonus sont uniquement des **éléments sur une partie du set d'attaques**
   (combo, attaque chargée ou attaque spéciale) : 2 éléments × 3 parties = 6 bonus. Un bonus déjà pris
@@ -66,8 +66,30 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
   `donnees/statuts/`, `donnees/bonus/`).
 - **Réaction feu + foudre : aucune pour l'instant**, reportée au peaufinage (`docs/PEAUFINAGE.md`).
 
-### La salle de combat
-- Les ennemis arrivent en **3 vagues** (2, puis 3, puis 4 ennemis) ; le portail de retour s'allume après la dernière.
+### Déroulement d'une partie
+- Depuis le hub, le portail lance une partie. **6 salles**, puis le **mini-boss**.
+- La 1re salle est un combat. Ensuite, quand une salle est terminée, **2 portes** s'ouvrent : chacune
+  annonce le type de la salle suivante, le joueur choisit sa route. Après la 6e salle, une seule
+  porte mène au mini-boss.
+- Types de salle (`donnees/salles/`) :
+  | Type | Contenu | Chance d'être proposé |
+  |---|---|---|
+  | Combat | 2 vagues (2 puis 3 ennemis) | élevée |
+  | Combat difficile | 3 vagues (3, 3, 4 ennemis), expérience ×1,5 | moyenne |
+  | Fontaine de soin | pas de combat, rend 50 % des PV (une fois) | faible |
+- Une fontaine compte comme une des 6 salles : c'est un choix entre se soigner et gagner de l'expérience.
+- Les salles de combat utilisent l'un des 3 plans (piliers, couloirs, salle ouverte), tiré au hasard.
+- Le joueur garde sa vie, son niveau et ses bonus d'une salle à l'autre ; tout repart à zéro au hub.
+- Mini-boss vaincu : écran **« Victoire ! »** puis retour au hub.
+
+### Mini-boss
+- Plus grand, **500 points de vie**, rapporte 100 points d'expérience.
+- **Pas interrompu par les coups** et presque pas repoussé.
+- Peut être étourdi, mais il lui faut **4 fois plus de cumuls** (20 charges de foudre au lieu de 5).
+- Deux attaques, annoncées au sol :
+  - **Balayage** circulaire (20 dégâts) quand le joueur est proche ;
+  - **Charge** en ligne droite sur 9 m (25 dégâts) quand le joueur est loin, au plus une toutes les 4 s.
+    Pendant la préparation, le couloir de la charge s'affiche au sol.
 
 ### Ennemis
 - Avant de frapper, un ennemi **s'allume** et sa zone d'attaque apparaît au sol : le joueur peut esquiver.

@@ -7,7 +7,7 @@
 extends Node
 
 const SCENE_HUB: String = "res://niveaux/hub.tscn"
-const SCENE_PREMIERE_SALLE: String = "res://niveaux/salle_test.tscn"
+const SCENE_PARTIE: String = "res://niveaux/partie.tscn"
 
 
 # Retour au hub de démarrage (après une mort ou une victoire).
@@ -17,7 +17,7 @@ func aller_au_hub() -> void:
 
 # Départ d'une nouvelle partie depuis le hub.
 func commencer_partie() -> void:
-	_changer_de_scene(SCENE_PREMIERE_SALLE)
+	_changer_de_scene(SCENE_PARTIE)
 
 
 func _changer_de_scene(chemin: String) -> void:

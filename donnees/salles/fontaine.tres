@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TypeSalle" format=3 uid="uid://c21aaqqpa6lbl"]
+
+[ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://dsniu87j73n7b" path="res://niveaux/salles/salle_fontaine.tscn" id="2_salle_fontaine"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Fontaine de soin"
+description = "Pas de combat
+Rend 50 % des PV"
+couleur = Color(0.35, 1, 0.55, 1)
+plans = Array[PackedScene]([ExtResource("2_salle_fontaine")])
+vagues = Array[int]([])
+multiplicateur_experience = 1.0
+poids = 2.0

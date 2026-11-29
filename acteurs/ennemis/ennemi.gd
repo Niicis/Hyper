@@ -4,6 +4,8 @@
 # frappe, puis reprend la poursuite. Un coup reçu l'étourdit un instant.
 # Il peut porter des statuts (brûlure, foudre...) et rapporte de
 # l'expérience à celui qui le termine.
+# Les ennemis plus complexes (comme le mini-boss) « héritent » de ce script
+# et changent seulement ce qui les rend différents (voir boss.gd).
 class_name Ennemi
 extends CharacterBody3D
 
@@ -19,16 +21,24 @@ const COULEUR_ALERTE: Color = Color(1.0, 0.6, 0.1)
 @export var vitesse_rotation: float = 8.0
 ## Distance au joueur à partir de laquelle il commence son attaque.
 @export var distance_attaque: float = 1.5
-## Durée (s) pendant laquelle il est sonné après avoir reçu un coup.
-@export var duree_etourdissement: float = 0.35
 ## Son attaque, décrite comme celles du joueur (une ressource Attaque).
 @export var attaque: Attaque
 @export var couleur: Color = Color(0.75, 0.15, 0.15)
 ## Expérience gagnée par le joueur qui le termine.
 @export var experience_donnee: float = 10.0
 
+@export_group("Résistance")
+## Si vrai, chaque coup reçu interrompt son attaque et l'étourdit un instant.
+@export var interrompu_par_les_coups: bool = true
+## Durée (s) pendant laquelle il est sonné après avoir reçu un coup.
+@export var duree_etourdissement: float = 0.35
+## Résistance au recul : 0 = repoussé normalement, 1 = inébranlable.
+@export_range(0.0, 1.0) var resistance_recul: float = 0.0
+
 var etat: Etat = Etat.POURSUITE
 var temps_dans_etat: float = 0.0
+# L'attaque en train d'être préparée ou portée.
+var attaque_en_cours: Attaque = null
 var cible: Node3D = null
 var recul: Vector3 = Vector3.ZERO
 var temps_flash: float = 0.0
@@ -75,17 +85,17 @@ func _physics_process(delta: float) -> void:
 		Etat.PREPARATION:
 			# Il ajuste encore sa visée pendant qu'il prend son élan.
 			_tourner_vers_cible(delta)
-			if temps_dans_etat >= attaque.duree_preparation:
+			if temps_dans_etat >= attaque_en_cours.duree_preparation:
 				cibles_touchees.clear()
 				_changer_etat(Etat.ACTIVE)
 		Etat.ACTIVE:
-			var vitesse_elan := attaque.avancee / maxf(attaque.duree_active, 0.01)
-			vitesse_voulue = direction_regard() * vitesse_elan
+			var duree := maxf(attaque_en_cours.duree_active, 0.01)
+			vitesse_voulue = direction_regard() * (attaque_en_cours.avancee / duree)
 			_toucher_les_cibles()
-			if temps_dans_etat >= attaque.duree_active:
+			if temps_dans_etat >= attaque_en_cours.duree_active:
 				_changer_etat(Etat.RECUPERATION)
 		Etat.RECUPERATION:
-			if temps_dans_etat >= attaque.duree_recuperation:
+			if temps_dans_etat >= attaque_en_cours.duree_recuperation:
 				_changer_etat(Etat.POURSUITE)
 		Etat.ETOURDI:
 			if temps_dans_etat >= duree_etourdissement:
@@ -101,16 +111,27 @@ func _physics_process(delta: float) -> void:
 
 
 # Avance vers le joueur ; renvoie la vitesse voulue.
+# S'il décide d'attaquer, il s'arrête et commence sa préparation.
 func _poursuivre(delta: float) -> Vector3:
 	if cible == null:
 		return Vector3.ZERO
 	var vers_cible := cible.global_position - global_position
 	vers_cible.y = 0.0
 	_tourner_vers_cible(delta)
-	if attaque != null and vers_cible.length() <= distance_attaque:
+	var choix := _choisir_attaque(vers_cible.length())
+	if choix != null:
+		attaque_en_cours = choix
 		_changer_etat(Etat.PREPARATION)
 		return Vector3.ZERO
 	return vers_cible.normalized() * vitesse
+
+
+# Quelle attaque lancer, à cette distance du joueur ? (null = aucune, on continue d'avancer)
+# Les ennemis plus complexes remplacent cette fonction pour choisir parmi plusieurs attaques.
+func _choisir_attaque(distance: float) -> Attaque:
+	if attaque != null and distance <= distance_attaque:
+		return attaque
+	return null
 
 
 func _tourner_vers_cible(delta: float) -> void:
@@ -124,13 +145,13 @@ func _tourner_vers_cible(delta: float) -> void:
 
 
 func _toucher_les_cibles() -> void:
-	for touche in attaque.trouver_cibles(self, direction_regard(), GROUPE_CIBLES):
+	for touche in attaque_en_cours.trouver_cibles(self, direction_regard(), GROUPE_CIBLES):
 		if touche in cibles_touchees:
 			continue
 		cibles_touchees.append(touche)
 		if touche.has_method("recevoir_coup"):
 			var vers_touche := touche.global_position - global_position
-			touche.call("recevoir_coup", attaque.creer_coup(self, vers_touche))
+			touche.call("recevoir_coup", attaque_en_cours.creer_coup(self, vers_touche))
 
 
 func _changer_etat(nouvel_etat: Etat) -> void:
@@ -150,9 +171,10 @@ func recevoir_coup(coup: Coup) -> void:
 	ChiffreDegats.afficher(self, coup.degats, Color.WHITE)
 	temps_flash = 0.12
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
-	recul = sens * coup.recul
-	# Le coup interrompt son attaque et l'étourdit un court instant.
-	_changer_etat(Etat.ETOURDI)
+	recul = sens * coup.recul * (1.0 - resistance_recul)
+	# Le coup interrompt son attaque et l'étourdit un court instant (sauf s'il résiste).
+	if interrompu_par_les_coups:
+		_changer_etat(Etat.ETOURDI)
 	# Si ses points de vie tombent à 0, le signal « mort » appelle _mourir().
 	points_de_vie.subir_degats(coup.degats)
 	# Toujours vivant : chaque élément du coup pose son statut.
@@ -194,11 +216,13 @@ func _mettre_a_jour_visuel() -> void:
 	var couleur_affichee := couleur
 	if etat == Etat.PREPARATION:
 		# Il « s'allume » et sa zone apparaît de plus en plus nettement.
-		var avancement := clampf(temps_dans_etat / maxf(attaque.duree_preparation, 0.01), 0.0, 1.0)
+		# Pour une charge, on montre aussi le couloir qu'il va parcourir.
+		var duree := maxf(attaque_en_cours.duree_preparation, 0.01)
+		var avancement := clampf(temps_dans_etat / duree, 0.0, 1.0)
 		couleur_affichee = couleur.lerp(COULEUR_ALERTE, avancement)
-		visuel_arc.montrer(attaque, 0.1 + 0.3 * avancement)
+		visuel_arc.montrer(attaque_en_cours, 0.1 + 0.3 * avancement, true)
 	elif etat == Etat.ACTIVE:
-		visuel_arc.montrer(attaque, 0.6)
+		visuel_arc.montrer(attaque_en_cours, 0.6)
 	else:
 		visuel_arc.cacher()
 	# Teinté par ses statuts (orange s'il brûle, jaune s'il est étourdi...).

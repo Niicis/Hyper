@@ -27,5 +27,13 @@ func subir_degats(montant: float) -> void:
 		mort.emit()
 
 
+# Rend des points de vie, sans dépasser le maximum.
+func soigner(montant: float) -> void:
+	if est_mort():
+		return
+	actuels = minf(actuels + montant, maximum)
+	points_changes.emit(actuels, maximum)
+
+
 func est_mort() -> bool:
 	return actuels <= 0.0

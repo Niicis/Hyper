@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://js1153abbmgl"]
+
+[ext_resource type="Script" uid="uid://clvlpuqceqxlj" path="res://niveaux/partie.gd" id="1_partie"]
+[ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="2_type_salle"]
+[ext_resource type="Resource" uid="uid://dx1jhkynwsvw2" path="res://donnees/salles/combat.tres" id="3_combat"]
+[ext_resource type="Resource" uid="uid://63klwci1tv2d" path="res://donnees/salles/combat_difficile.tres" id="4_combat_difficile"]
+[ext_resource type="Resource" uid="uid://c21aaqqpa6lbl" path="res://donnees/salles/fontaine.tres" id="5_fontaine"]
+[ext_resource type="Resource" uid="uid://c5vj42ir4afdh" path="res://donnees/salles/mini_boss.tres" id="6_mini_boss"]
+[ext_resource type="PackedScene" uid="uid://bpn33u6vdh2vi" path="res://niveaux/commun/portail.tscn" id="7_portail"]
+[ext_resource type="PackedScene" uid="uid://xthw3jugjsl0" path="res://acteurs/joueur/joueur.tscn" id="8_joueur"]
+[ext_resource type="Script" uid="uid://bo6k4kl5kc5sy" path="res://niveaux/commun/camera_suiveuse.gd" id="9_camera"]
+[ext_resource type="PackedScene" uid="uid://bj8ky4wt5u0j2" path="res://interface/hud.tscn" id="10_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
+sky_top_color = Color(0.32, 0.42, 0.62, 1)
+sky_horizon_color = Color(0.66, 0.68, 0.72, 1)
+ground_bottom_color = Color(0.2, 0.18, 0.16, 1)
+ground_horizon_color = Color(0.66, 0.68, 0.72, 1)
+
+[sub_resource type="Sky" id="Sky_ciel"]
+sky_material = SubResource("ProceduralSkyMaterial_ciel")
+
+[sub_resource type="Environment" id="Environment_partie"]
+background_mode = 2
+sky = SubResource("Sky_ciel")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[node name="Partie" type="Node3D" node_paths=PackedStringArray("joueur", "camera", "hud", "conteneur_salle", "message")]
+script = ExtResource("1_partie")
+nombre_salles = 6
+type_premiere_salle = ExtResource("3_combat")
+types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine")])
+type_boss = ExtResource("6_mini_boss")
+scene_portail = ExtResource("7_portail")
+joueur = NodePath("Joueur")
+camera = NodePath("Camera")
+hud = NodePath("Hud")
+conteneur_salle = NodePath("SalleActuelle")
+message = NodePath("Interface/Message")
+
+[node name="Environnement" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_partie")
+
+[node name="Soleil" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.469846, -0.32899, 0, 0.573576, 0.819152, 0.573576, -0.67101, 0.469846, 0, 10, 0)
+shadow_enabled = true
+
+[node name="SalleActuelle" type="Node3D" parent="."]
+
+[node name="Joueur" parent="." instance=ExtResource("8_joueur")]
+
+[node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("cible")]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0.8, 0, -0.8, 0.6, 0, 12, 9)
+current = true
+fov = 50.0
+script = ExtResource("9_camera")
+cible = NodePath("../Joueur")
+
+[node name="Hud" parent="." instance=ExtResource("10_hud")]
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Message" type="Label" parent="Interface"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -420.0
+offset_top = 20.0
+offset_right = 420.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Salle 1 / 6 : Combat"
+horizontal_alignment = 1

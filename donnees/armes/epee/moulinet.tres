@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://c40lngfcy8y6d"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Moulinet"
+degats = 9.0
+recul = 5.0
+portee = 1.8
+angle = 360.0
+duree_preparation = 0.1
+duree_active = 0.22
+duree_recuperation = 0.3
+avancee = 0.0
+facteur_deplacement = 0.4
+couleur = Color(0.95, 0.95, 0.8, 1)
+balayage_inverse = false

@@ -9,9 +9,15 @@ extends Node
 const SCENE_HUB: String = "res://niveaux/hub.tscn"
 const SCENE_PARTIE: String = "res://niveaux/partie.tscn"
 
+# Vrai pendant une partie (réglé par la partie elle-même), faux dans le hub.
+var en_partie: bool = false
+
 
 # Retour au hub de démarrage (après une mort ou une victoire).
 func aller_au_hub() -> void:
+	en_partie = false
+	# La progression des armes est enregistrée à chaque retour au hub.
+	Progression.sauvegarder()
 	_changer_de_scene(SCENE_HUB)
 
 

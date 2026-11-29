@@ -35,7 +35,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   foudre (immunisés contre leur élément, leurs coups le posent sur le joueur).~~ (étape 8)
 - ~~Nouvel élément : le vent (gros recul), avec ses 3 bonus.~~ (étape 8)
 - Le joueur peut maintenant porter des statuts (brûlure, foudre, étourdi). (étape 8)
-- Les armes (une arme = une classe) et l'évolution de leur set d'attaques selon l'utilisation (voir `docs/DESIGN.md`).
+- ~~L'évolution des armes : l'utilisation débloque de nouveaux coups de combo ; le maître d'armes du hub
+  affiche l'avancement et permet de composer son combo (3 coups). Progression sauvegardée.~~ (étape 9)
+- D'autres armes (= d'autres classes), à choisir avant la partie (à discuter).
 - Sorts (actifs) et objets (passifs) décrits par des fichiers de ressources (à discuter).
 - Une salle « bac à sable » pour tester les combinaisons.
 - Reportés au peaufinage (`docs/PEAUFINAGE.md`) : les réactions entre éléments et le terrain réactif.

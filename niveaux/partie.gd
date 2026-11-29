@@ -37,6 +37,7 @@ var hasard := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	hasard.randomize()
+	Jeu.en_partie = true
 	Statistiques.commencer(nombre_salles)
 	# On attend que toute la scène soit prête avant de construire la première salle.
 	_entrer_dans_salle.call_deferred(type_premiere_salle)

@@ -2,51 +2,49 @@
 
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_attaque"]
 [ext_resource type="Script" uid="uid://blbvxkkqidc52" path="res://systemes/combat/arme.gd" id="2_arme"]
+[ext_resource type="Script" uid="uid://dfvf64ti6u17x" path="res://systemes/combat/coup_deblocable.gd" id="3_coup_deblocable"]
+[ext_resource type="Resource" uid="uid://ch4nnd4fhdro7" path="res://donnees/armes/epee/taille.tres" id="4_taille"]
+[ext_resource type="Resource" uid="uid://jxdys4rkc7mo" path="res://donnees/armes/epee/revers.tres" id="5_revers"]
+[ext_resource type="Resource" uid="uid://cp5i8c3q55okd" path="res://donnees/armes/epee/coup_puissant.tres" id="6_coup_puissant"]
+[ext_resource type="Resource" uid="uid://d2mmip043mosn" path="res://donnees/armes/epee/fente.tres" id="7_fente"]
+[ext_resource type="Resource" uid="uid://c40lngfcy8y6d" path="res://donnees/armes/epee/moulinet.tres" id="8_moulinet"]
+[ext_resource type="Resource" uid="uid://c1s0ovli5ykco" path="res://donnees/armes/epee/fauchage.tres" id="9_fauchage"]
+[ext_resource type="Resource" uid="uid://cobb0k36om2s3" path="res://donnees/armes/epee/ecrasement.tres" id="10_ecrasement"]
 
-[sub_resource type="Resource" id="Resource_taille"]
-script = ExtResource("1_attaque")
-nom = "Taille"
-degats = 10.0
-recul = 4.0
-portee = 1.8
-angle = 100.0
-duree_preparation = 0.08
-duree_active = 0.12
-duree_recuperation = 0.25
-avancee = 0.3
-facteur_deplacement = 0.25
-couleur = Color(1, 1, 1, 1)
-balayage_inverse = false
+[sub_resource type="Resource" id="Coup_taille"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("4_taille")
+utilisations_requises = 0
 
-[sub_resource type="Resource" id="Resource_revers"]
-script = ExtResource("1_attaque")
-nom = "Revers"
-degats = 10.0
-recul = 4.0
-portee = 1.8
-angle = 100.0
-duree_preparation = 0.08
-duree_active = 0.12
-duree_recuperation = 0.25
-avancee = 0.3
-facteur_deplacement = 0.25
-couleur = Color(1, 1, 1, 1)
-balayage_inverse = true
+[sub_resource type="Resource" id="Coup_revers"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("5_revers")
+utilisations_requises = 0
 
-[sub_resource type="Resource" id="Resource_coup_puissant"]
-script = ExtResource("1_attaque")
-nom = "Coup puissant"
-degats = 20.0
-recul = 9.0
-portee = 2.2
-angle = 150.0
-duree_preparation = 0.18
-duree_active = 0.15
-duree_recuperation = 0.45
-avancee = 0.8
-facteur_deplacement = 0.1
-couleur = Color(1, 0.95, 0.7, 1)
-balayage_inverse = false
+[sub_resource type="Resource" id="Coup_coup_puissant"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("6_coup_puissant")
+utilisations_requises = 0
+
+[sub_resource type="Resource" id="Coup_fente"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("7_fente")
+utilisations_requises = 30
+
+[sub_resource type="Resource" id="Coup_moulinet"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("8_moulinet")
+utilisations_requises = 80
+
+[sub_resource type="Resource" id="Coup_fauchage"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("9_fauchage")
+utilisations_requises = 150
+
+[sub_resource type="Resource" id="Coup_ecrasement"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("10_ecrasement")
+utilisations_requises = 250
 
 [sub_resource type="Resource" id="Resource_tourbillon"]
 script = ExtResource("1_attaque")
@@ -81,7 +79,9 @@ balayage_inverse = false
 [resource]
 script = ExtResource("2_arme")
 nom = "Épée"
-combo = Array[ExtResource("1_attaque")]([SubResource("Resource_taille"), SubResource("Resource_revers"), SubResource("Resource_coup_puissant")])
+identifiant = "epee"
+combo = Array[ExtResource("1_attaque")]([ExtResource("4_taille"), ExtResource("5_revers"), ExtResource("6_coup_puissant")])
+coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_taille"), SubResource("Coup_revers"), SubResource("Coup_coup_puissant"), SubResource("Coup_fente"), SubResource("Coup_moulinet"), SubResource("Coup_fauchage"), SubResource("Coup_ecrasement")])
 delai_enchainement = 0.6
 attaque_chargee = SubResource("Resource_tourbillon")
 duree_charge = 0.45

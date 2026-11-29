@@ -108,7 +108,7 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
-offset_top = -124.0
+offset_top = -144.0
 offset_right = 724.0
 offset_bottom = -16.0
 grow_vertical = 0
@@ -118,8 +118,24 @@ theme_override_font_sizes/font_size = 16
 text = "Se déplacer : ZQSD, flèches ou stick gauche
 Attaquer : J, clic gauche ou X (maintenir puis relâcher = attaque chargée)
 Attaque spéciale : K, clic droit ou Y
-Roulade : Espace, Maj ou A"
+Roulade : Espace, Maj ou A
+Parler (hub) : E ou B"
 vertical_alignment = 2
+
+[node name="Annonce" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -420.0
+offset_top = 92.0
+offset_right = 420.0
+offset_bottom = 160.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
 
 [node name="EcranNiveau" type="Control" parent="."]
 visible = false

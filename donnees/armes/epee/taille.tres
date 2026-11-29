@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://ch4nnd4fhdro7"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Taille"
+degats = 10.0
+recul = 4.0
+portee = 1.8
+angle = 100.0
+duree_preparation = 0.08
+duree_active = 0.12
+duree_recuperation = 0.25
+avancee = 0.3
+facteur_deplacement = 0.25
+couleur = Color(1, 1, 1, 1)
+balayage_inverse = false

@@ -22,10 +22,10 @@ Contrôles : tactile, clavier/souris, manette.
 ```
 niveaux/     le hub, la partie, les plans de salle (niveaux/salles/), et niveaux/commun/ :
              caméra, portail, fontaine, script commun des salles
-acteurs/     joueur, ennemis (base, archer, élémentaires, mini-boss), projectiles, mannequin
+acteurs/     joueur, ennemis (base, archer, élémentaires, mini-boss), projectiles, mannequin, PNJ
 systemes/    les règles du jeu : Jeu (changements de scène), combat (attaques, armes, points de vie),
              effets (éléments, statuts), progression (expérience, bonus), partie (types de salle)
-donnees/     fichiers de données .tres : armes, éléments, statuts, bonus, types de salle (puis sorts, objets…)
+donnees/     fichiers de données .tres : armes (et leurs coups), éléments, statuts, bonus, types de salle
 interface/   affichages : HUD (barre de vie, écran de mort), chiffres de dégâts (puis menus, contrôles tactiles)
 docs/        plan et journal de bord
 ```

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://cp5i8c3q55okd"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Coup puissant"
+degats = 20.0
+recul = 9.0
+portee = 2.2
+angle = 150.0
+duree_preparation = 0.18
+duree_active = 0.15
+duree_recuperation = 0.45
+avancee = 0.8
+facteur_deplacement = 0.1
+couleur = Color(1, 0.95, 0.7, 1)
+balayage_inverse = false

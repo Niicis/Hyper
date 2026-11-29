@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c873280h6pckh" path="res://acteurs/mannequin/mannequin.tscn" id="3_mannequin"]
 [ext_resource type="PackedScene" uid="uid://bpn33u6vdh2vi" path="res://niveaux/commun/portail.tscn" id="4_portail"]
 [ext_resource type="PackedScene" uid="uid://bj8ky4wt5u0j2" path="res://interface/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" uid="uid://dymnm4kevpgqp" path="res://acteurs/pnj/maitre_armes.tscn" id="6_maitre"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -112,6 +113,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -3.5)
 destination = 0
 texte = "Commencer une partie"
 
+[node name="MaitreArmes" parent="." instance=ExtResource("6_maitre")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 2.5)
+
 [node name="Joueur" parent="." instance=ExtResource("1_joueur")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
 
@@ -138,6 +142,6 @@ grow_horizontal = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
-text = "Le hub : entraîne-toi sur le mannequin,
+text = "Le hub : entraîne-toi sur le mannequin, parle au maître d'armes,
 puis entre dans le portail pour commencer une partie."
 horizontal_alignment = 1

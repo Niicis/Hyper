@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dymnm4kevpgqp"]
+
+[ext_resource type="Script" uid="uid://bx4irdrmhy5v4" path="res://acteurs/pnj/maitre_armes.gd" id="1_maitre"]
+[ext_resource type="PackedScene" uid="uid://d211r2hivwri5" path="res://interface/menu_armes.tscn" id="2_menu"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
+radius = 0.45
+height = 1.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_corps"]
+albedo_color = Color(0.72, 0.52, 0.25, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_corps"]
+material = SubResource("StandardMaterial3D_corps")
+radius = 0.45
+height = 1.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chapeau"]
+albedo_color = Color(0.25, 0.18, 0.12, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_chapeau"]
+material = SubResource("StandardMaterial3D_chapeau")
+top_radius = 0.28
+bottom_radius = 0.55
+height = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lame"]
+albedo_color = Color(0.8, 0.82, 0.86, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lame"]
+material = SubResource("StandardMaterial3D_lame")
+size = Vector3(0.08, 1.2, 0.08)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dialogue"]
+height = 2.0
+radius = 2.2
+
+[node name="MaitreArmes" type="StaticBody3D"]
+script = ExtResource("1_maitre")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CapsuleShape3D_corps")
+
+[node name="Corps" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("CapsuleMesh_corps")
+
+[node name="Chapeau" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+mesh = SubResource("CylinderMesh_chapeau")
+
+[node name="Epee" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.7, 0)
+mesh = SubResource("BoxMesh_lame")
+
+[node name="ZoneDialogue" type="Area3D" parent="."]
+
+[node name="Zone" type="CollisionShape3D" parent="ZoneDialogue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_dialogue")
+
+[node name="Nom" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.85, 0.35, 1)
+text = "Maître d'armes"
+font_size = 36
+outline_size = 8
+
+[node name="Invite" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+text = "E ou B : parler"
+font_size = 28
+outline_size = 8
+
+[node name="MenuArmes" parent="." instance=ExtResource("2_menu")]

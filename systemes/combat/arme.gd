@@ -5,12 +5,16 @@
 # - un combo (appui court sur « attaque », plusieurs fois de suite) ;
 # - une attaque chargée (maintenir « attaque » puis relâcher) ;
 # - une attaque spéciale (bouton « attaque_speciale »), avec un temps de recharge.
-# Plus tard, ce set évoluera selon l'utilisation de l'arme (voir docs/DESIGN.md).
+# Le combo évolue avec l'utilisation de l'arme : de nouveaux coups se débloquent
+# (liste « coups ») et le joueur compose son combo chez le maître d'armes.
 class_name Arme
 extends Resource
 
 # Les trois parties du set d'attaques (utilisées par les bonus d'éléments).
 enum Partie { COMBO, CHARGEE, SPECIALE }
+
+# Un combo contient au plus 3 coups.
+const TAILLE_COMBO_MAX: int = 3
 
 # Le nom affiché de chaque partie du set.
 const NOMS_PARTIES: Dictionary = {
@@ -20,10 +24,14 @@ const NOMS_PARTIES: Dictionary = {
 }
 
 @export var nom: String = "Arme"
+## Identifiant de l'arme dans la sauvegarde (ne plus le changer ensuite).
+@export var identifiant: String = "arme"
 
 @export_group("Combo (appui court)")
-## Les coups enchaînés en appuyant plusieurs fois sur « attaque ».
+## Le combo de départ (3 coups au plus), avant tout changement chez le maître d'armes.
 @export var combo: Array[Attaque] = []
+## Tous les coups de combo de cette arme, avec l'utilisation nécessaire pour les débloquer.
+@export var coups: Array[CoupDeblocable] = []
 ## Temps (s) sans attaquer au bout duquel le combo repart du premier coup.
 @export var delai_enchainement: float = 0.6
 

@@ -25,6 +25,11 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   vagues des salles, fréquence des fontaines, soin (50 %), mini-boss (500 PV, dégâts, rythme).
 - **Plus de 6 niveaux** dans une partie : une fois les 6 bonus pris, les niveaux suivants ne proposent plus rien.
 
+## Maîtrise des armes
+- **Seuils de déblocage** des coups (30, 80, 150, 250) volontairement rapides pour les tests : à ralentir.
+- **Équilibrage des nouveaux coups** (Fente, Moulinet, Fauchage, Écrasement).
+- **Menu du maître d'armes** : simple et fonctionnel ; à embellir (et à adapter au tactile au jalon 4).
+
 ## Statistiques
 - Les dégâts comptés sont ceux du coup, même au-delà des points de vie restants (un coup de 20 sur
   un ennemi à 5 PV compte 20). À garder, ou à compter seulement les PV vraiment retirés ?

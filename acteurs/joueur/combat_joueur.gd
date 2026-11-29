@@ -26,6 +26,10 @@ const COULEUR_CHARGE: Color = Color(1.0, 0.55, 0.1)
 ## L'arme équipée : un fichier de données (.tres).
 @export var arme: Arme
 
+# L'arme d'origine (le fichier), gardée pour la progression et la sauvegarde.
+# « arme », elle, devient une copie que la partie peut modifier (bonus d'éléments).
+var arme_originale: Arme = null
+
 var etat: Etat = Etat.LIBRE
 var attaque_en_cours: Attaque = null
 var temps_dans_etat: float = 0.0
@@ -53,12 +57,25 @@ var materiau_lame := StandardMaterial3D.new()
 
 
 func _ready() -> void:
-	# On travaille sur une copie de l'arme : les bonus de la partie la modifient
-	# sans toucher au fichier d'origine (tout repart de zéro à la partie suivante).
-	if arme != null:
-		arme = arme.copier()
+	arme_originale = arme
+	charger_arme()
 	lame.material_override = materiau_lame
 	pivot_epee.rotation.y = deg_to_rad(ANGLE_REPOS)
+
+
+# Prépare l'arme utilisée : une copie de l'arme d'origine, avec le combo choisi
+# chez le maître d'armes. On travaille sur une copie : les bonus de la partie la
+# modifient sans toucher au fichier d'origine (tout repart de zéro à la partie suivante).
+func charger_arme() -> void:
+	if arme_originale == null:
+		return
+	arme = arme_originale.copier()
+	var combo: Array[Attaque] = []
+	for attaque in Progression.combo_choisi(arme_originale):
+		combo.append(attaque.copier())
+	if not combo.is_empty():
+		arme.combo = combo
+	index_combo = 0
 
 
 func _physics_process(delta: float) -> void:
@@ -180,6 +197,11 @@ func _toucher_les_cibles() -> void:
 		# Chaque cible n'est touchée qu'une fois par attaque.
 		if cible in cibles_touchees:
 			continue
+		# Première cible touchée par cette attaque, pendant une partie : l'arme
+		# compte une utilisation de plus (le mannequin du hub ne compte pas).
+		if cibles_touchees.is_empty() and Jeu.en_partie and cible is Ennemi:
+			Progression.ajouter_utilisation(arme_originale)
+			Statistiques.noter_utilisation_arme()
 		cibles_touchees.append(cible)
 		# Si la cible sait recevoir un coup, on le lui envoie.
 		if cible.has_method("recevoir_coup"):

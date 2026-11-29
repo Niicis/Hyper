@@ -21,6 +21,8 @@ const COULEUR_TEXTE: Color = Color(0.9, 0.9, 0.95)
 @export var catalogue: CatalogueBonus
 
 var joueur: Joueur = null
+# L'animation de l'annonce en cours (pour l'arrêter si une autre arrive).
+var animation_annonce: Tween = null
 # Niveaux gagnés dont le bonus n'a pas encore été choisi.
 var niveaux_en_attente: int = 0
 var choix_en_cours: bool = false
@@ -33,6 +35,7 @@ var choix_en_cours: bool = false
 @onready var ecran_niveau: Control = $EcranNiveau
 @onready var titre_niveau: Label = $EcranNiveau/Centre/Boite/Titre
 @onready var cartes: HBoxContainer = $EcranNiveau/Centre/Boite/Cartes
+@onready var annonce: Label = $Annonce
 @onready var ecran_fin: Control = $EcranFin
 @onready var titre_fin: Label = $EcranFin/Centre/Boite/Titre
 @onready var colonne_gauche: VBoxContainer = $EcranFin/Centre/Boite/Panneau/Colonnes/Gauche
@@ -43,7 +46,9 @@ var choix_en_cours: bool = false
 func _ready() -> void:
 	ecran_fin.visible = false
 	ecran_niveau.visible = false
+	annonce.visible = false
 	bouton_hub.pressed.connect(_quand_bouton_hub_appuye)
+	Progression.coup_debloque.connect(_quand_coup_debloque)
 	# call_deferred : on attend que toute la scène soit prête (le joueur compris)
 	# avant d'aller chercher ses composants.
 	_brancher_joueur.call_deferred()
@@ -89,6 +94,26 @@ func _afficher_arme() -> void:
 		if not noms.is_empty():
 			lignes.append("%s : %s" % [Arme.NOMS_PARTIES[partie], ", ".join(noms)])
 	texte_arme.text = "\n".join(lignes)
+
+
+# --- Annonces ------------------------------------------------------------------
+
+func _quand_coup_debloque(_arme: Arme, attaque: Attaque) -> void:
+	var texte := "Nouveau coup débloqué : %s !" % attaque.nom
+	_annoncer(texte + "\nÉquipe-le chez le maître d'armes, dans le hub.")
+
+
+# Affiche un message en haut de l'écran pendant quelques secondes, puis l'efface.
+func _annoncer(texte: String) -> void:
+	if animation_annonce != null:
+		animation_annonce.kill()
+	annonce.text = texte
+	annonce.modulate.a = 1.0
+	annonce.visible = true
+	animation_annonce = create_tween()
+	animation_annonce.tween_interval(3.5)
+	animation_annonce.tween_property(annonce, "modulate:a", 0.0, 0.6)
+	animation_annonce.tween_callback(annonce.hide)
 
 
 # --- Montée de niveau -------------------------------------------------------
@@ -242,7 +267,14 @@ func _remplir_tableau() -> void:
 	_ajouter_ligne(colonne_gauche, "Plus gros coup", gros_coup)
 	_ajouter_ligne(colonne_gauche, "Attaque la plus utilisée", _attaque_la_plus_utilisee())
 
-	# Colonne de droite : éléments, bonus choisis.
+	# Colonne de droite : arme, éléments, bonus choisis.
+	var arme := joueur.combat.arme_originale
+	_ajouter_section(colonne_droite, "Arme : %s" % arme.nom)
+	_ajouter_ligne(colonne_droite, "Utilisations gagnées", "+%d" % Statistiques.utilisations_arme)
+	_ajouter_ligne(colonne_droite, "Niveau de l'arme", str(Progression.niveau(arme)))
+	for nom_coup in Statistiques.coups_debloques:
+		_ajouter_ligne(colonne_droite, "Nouveau coup : %s" % nom_coup, "", COULEUR_SECTION)
+
 	_ajouter_section(colonne_droite, "Éléments")
 	var elements := _elements_choisis()
 	if elements.is_empty():

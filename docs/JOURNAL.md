@@ -209,3 +209,26 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   qu'elle rencontre (`body_entered`).
 - **Tirage pondéré par répétition** : dans la liste des ennemis d'une salle, un ennemi présent 3 fois
   sort 3 fois plus souvent qu'un ennemi présent 1 fois.
+
+---
+
+## Étape 9 (jalon 3) : La maîtrise des armes et le maître d'armes
+
+**Ce qu'on a fait**
+- L'autoload **`Progression`** (`systemes/progression/progression.gd`) : utilisations de chaque arme,
+  coups débloqués, combo choisi, le tout **sauvegardé** sur l'appareil.
+- Les coups de l'épée en fichiers séparés (`donnees/armes/epee/`), et la liste des coups déblocables
+  dans `epee.tres` (`CoupDeblocable` : un coup + le nombre d'utilisations nécessaires).
+- Le **maître d'armes** (`acteurs/pnj/`) et son menu (`interface/menu_armes.tscn`).
+- Une annonce à l'écran quand un coup se débloque, et une section « Arme » dans le tableau de fin.
+
+**Notions apprises**
+- **Sauvegarder** : `ConfigFile` écrit un petit fichier texte rangé en sections. `user://` est un
+  dossier réservé au jeu sur l'appareil (il existe sur PC, Mac, iPhone et Android).
+- **Progression permanente ou temporaire** : le niveau et les bonus repartent à zéro à chaque partie
+  (dans le joueur), la maîtrise des armes est gardée (dans l'autoload `Progression` et la sauvegarde).
+- **Identifier une donnée** : chaque coup est un fichier ; son chemin (`res://donnees/armes/epee/fente.tres`)
+  sert d'identifiant dans la sauvegarde.
+- **Interagir avec un PNJ** : une `Area3D` détecte le joueur à côté, une action « interagir » ouvre le menu.
+- **Menus construits par le code** : on reconstruit les boutons après chaque changement, avec
+  `call_deferred` pour ne pas supprimer un bouton pendant qu'il signale un clic.

@@ -30,6 +30,10 @@ var nom_plus_gros_coup: String = ""
 ## Nombre d'attaques lancées par partie du set : { Arme.Partie -> nombre }.
 var attaques_lancees: Dictionary = {}
 
+# --- Arme : utilisations gagnées et coups débloqués pendant la partie
+var utilisations_arme: int = 0
+var coups_debloques := PackedStringArray()
+
 # --- Éléments : { Element -> { "degats": ..., "poses": ..., "declenchements": ... } }
 var par_element: Dictionary = {}
 
@@ -49,6 +53,8 @@ func commencer(salles: int) -> void:
 	plus_gros_coup = 0.0
 	nom_plus_gros_coup = ""
 	attaques_lancees = {}
+	utilisations_arme = 0
+	coups_debloques = PackedStringArray()
 	par_element = {}
 
 
@@ -109,6 +115,16 @@ func noter_ennemi_vaincu() -> void:
 func noter_attaque_lancee(partie: Arme.Partie) -> void:
 	if partie_en_cours:
 		attaques_lancees[partie] = attaques_lancees.get(partie, 0) + 1
+
+
+func noter_utilisation_arme() -> void:
+	if partie_en_cours:
+		utilisations_arme += 1
+
+
+func noter_coup_debloque(nom_coup: String) -> void:
+	if partie_en_cours:
+		coups_debloques.append(nom_coup)
 
 
 # Un élément a posé son statut sur un ennemi.

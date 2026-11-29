@@ -34,6 +34,27 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 | Chargée | Tourbillon | 30 | Coup circulaire tout autour du personnage |
 | Spéciale | Estoc | 25 | Bond de 4 m vers l'avant, recharge 2,5 s |
 
+### Maîtrise des armes (progression permanente)
+- Chaque arme compte ses **utilisations** : une attaque (combo, chargée ou spéciale) qui touche
+  **au moins un ennemi pendant une partie** (le mannequin du hub ne compte pas).
+- Les utilisations **débloquent de nouveaux coups de combo**. Pour l'épée :
+  | Coup | Débloqué à | Description |
+  |---|---|---|
+  | Taille, Revers, Coup puissant | dès le départ | le combo d'origine |
+  | Fente | 30 utilisations | estoc rapide, porte loin (2,6 m), arc étroit |
+  | Moulinet | 80 | petit coup circulaire (360°), on peut bouger un peu |
+  | Fauchage | 150 | grand arc de 180° |
+  | Écrasement | 250 | lent mais 30 dégâts, gros recul |
+  Seuils volontairement rapides pour tester ; à ralentir au peaufinage.
+- Le **niveau** d'une arme = 1 + le nombre de coups débloqués par l'utilisation.
+- Un **combo contient au plus 3 coups, tous différents**.
+- Le **maître d'armes**, un PNJ du hub (E ou B pour lui parler), liste toutes les armes et leur
+  avancement, et permet de **placer** un coup débloqué dans un emplacement du combo (un coup déjà
+  placé change de place) ou de **retirer** un coup (le combo garde au moins un coup).
+- Seule l'utilisation fait progresser une arme (d'autres facteurs pourront s'ajouter plus tard).
+- La progression est **sauvegardée sur l'appareil**, pour toujours (fichier `user://progression.cfg`).
+- Un coup débloqué en partie est annoncé à l'écran, et rappelé dans le tableau de fin de partie.
+
 ### Défense : la roulade
 - Bouton « esquive » (Espace, Maj ou A) : roulade de 4 m en 0,35 s dans la direction des commandes
   (droit devant si on ne touche à rien).
@@ -121,6 +142,6 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 ## À décider
 - Moment du choix de l'arme : dans le hub avant la partie (comme une classe), ou pendant la partie ?
 - Ce qu'on trouvera dans le hub plus tard (personnages, améliorations, choix de l'arme…).
-- Facteurs d'évolution du set (utilisation, éléments, objets…) et leur durée : pendant la partie seulement, ou d'une partie à l'autre ?
+- D'autres facteurs d'évolution des armes (en plus de l'utilisation) : plus tard.
 - Sujets reportés au peaufinage (réactions entre éléments, autres bonus, équilibrage…) :
   voir `docs/PEAUFINAGE.md`.

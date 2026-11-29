@@ -46,6 +46,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (ex. `elementaire_feu.tscn`). `TypeSalle.ennemis` : liste tirée au hasard (répéter = plus fréquent).
 - Le joueur a aussi un composant `Statuts` ; il implémente `recevoir_coup`, `subir_degats_statut`,
   `peut_etre_touche` (faux en roulade : les projectiles le traversent).
+- Autoload `Progression` : maîtrise des armes, SAUVEGARDÉE dans `user://progression.cfg` (section =
+  `Arme.identifiant`, combo = chemins des fichiers d'attaque). Une utilisation = une attaque qui touche un
+  `Ennemi` pendant une partie (`Jeu.en_partie`). `CombatJoueur.charger_arme()` applique le combo choisi.
+  Ne jamais renommer `Arme.identifiant` ni déplacer les fichiers de coups sans prévoir la sauvegarde.
 - Autoload `Statistiques` : tout nouvel évènement à compter passe par `Statistiques.noter_...()`
   (sans effet hors partie). Tout soin du joueur passe par `Joueur.soigner(montant, depuis_fontaine)`.
 - Groupes utilisés : `joueur` (cible des ennemis, retiré à la mort), `ennemis` (cibles du joueur ;

@@ -45,6 +45,7 @@ var materiau := StandardMaterial3D.new()
 @onready var combat: CombatJoueur = $Combat
 @onready var roulade: Roulade = $Roulade
 @onready var experience: Experience = $Experience
+@onready var statuts: Statuts = $Statuts
 
 
 func _ready() -> void:
@@ -57,14 +58,16 @@ func _ready() -> void:
 # (60 fois par seconde, très régulièrement). On y met tout ce qui touche
 # aux mouvements et aux collisions.
 func _physics_process(delta: float) -> void:
-	# 1. Lire les commandes (plus aucune une fois mort).
+	# 1. Lire les commandes (plus aucune une fois mort, ou pendant un étourdissement).
 	var direction := Vector3.ZERO
-	if not est_mort:
+	if not est_mort and not statuts.est_immobilise():
 		direction = direction_commandes()
 
 	# 2. Vitesse horizontale = notre marche + l'élan (attaque, roulade) + le recul d'un coup reçu.
-	velocity.x = direction.x * vitesse * facteur_vitesse + elan.x + recul.x
-	velocity.z = direction.z * vitesse * facteur_vitesse + elan.z + recul.z
+	# Les statuts peuvent ralentir la marche.
+	var vitesse_marche := vitesse * facteur_vitesse * statuts.facteur_vitesse()
+	velocity.x = direction.x * vitesse_marche + elan.x + recul.x
+	velocity.z = direction.z * vitesse_marche + elan.z + recul.z
 	# move_toward() rapproche le recul de zéro : il s'éteint en douceur.
 	recul = recul.move_toward(Vector3.ZERO, FREINAGE_RECUL * delta)
 
@@ -88,12 +91,16 @@ func _physics_process(delta: float) -> void:
 	# « velocity » et le fait glisser le long des murs au lieu de s'y bloquer.
 	move_and_slide()
 
-	# 6. Couleur : rouge juste après un coup reçu, plus claire pendant l'invulnérabilité.
+	# 6. Couleur : rouge juste après un coup reçu, plus claire pendant l'invulnérabilité,
+	# teintée par les statuts (orange en brûlure, jaune quand on est étourdi...).
 	temps_flash = maxf(temps_flash - delta, 0.0)
+	var teinte := statuts.couleur_dominante()
 	if temps_flash > 0.0:
 		materiau.albedo_color = COULEUR_BLESSE
 	elif invulnerable:
 		materiau.albedo_color = couleur.lightened(0.5)
+	elif teinte.a > 0.0:
+		materiau.albedo_color = couleur.lerp(teinte, 0.5)
 	else:
 		materiau.albedo_color = couleur
 
@@ -116,9 +123,14 @@ func direction_regard() -> Vector3:
 	return -global_transform.basis.z
 
 
-# Le joueur peut-il attaquer ? (pas mort, pas en pleine roulade)
+# Le joueur peut-il attaquer ? (pas mort, pas en pleine roulade, pas étourdi)
 func peut_agir() -> bool:
-	return not est_mort and not roulade.en_cours
+	return not est_mort and not roulade.en_cours and not statuts.est_immobilise()
+
+
+# Le joueur peut-il être touché ? (les flèches traversent un joueur qui roule)
+func peut_etre_touche() -> bool:
+	return not est_mort and not invulnerable
 
 
 # Applique un bonus choisi en montant de niveau, et s'en souvient.
@@ -147,6 +159,19 @@ func recevoir_coup(coup: Coup) -> void:
 	temps_flash = 0.15
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
 	recul = sens * coup.recul
+	# Les éléments du coup (élémentaires) posent leur statut sur nous.
+	if not est_mort:
+		for element in coup.elements:
+			statuts.appliquer(element.statut, coup.source, element)
+
+
+# Appelée par le composant Statuts pour les dégâts dans le temps (brûlure...).
+func subir_degats_statut(montant: float, statut: Statut, _source: Node3D) -> void:
+	if est_mort:
+		return
+	Statistiques.noter_degats_subis(montant)
+	points_de_vie.subir_degats(montant)
+	ChiffreDegats.afficher(self, montant, statut.couleur)
 
 
 # Appelée par le signal « mort » des points de vie.
@@ -156,6 +181,7 @@ func _mourir() -> void:
 	remove_from_group(&"joueur")
 	roulade.arreter()
 	combat.interrompre()
+	statuts.vider()
 	peut_tourner = false
 	# Le personnage bascule en avant et se couche au sol.
 	var animation := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)

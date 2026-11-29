@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://okemkbuib6av" path="res://systemes/combat/visuel_arc.gd" id="5_arc"]
 [ext_resource type="Script" uid="uid://bbcxw8fvi5sp4" path="res://acteurs/joueur/roulade.gd" id="6_roulade"]
 [ext_resource type="Script" uid="uid://cmvcof54dmrea" path="res://systemes/progression/experience.gd" id="7_experience"]
+[ext_resource type="Script" uid="uid://bd1ebadx521gg" path="res://systemes/effets/statuts.gd" id="8_statuts"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
 radius = 0.4
@@ -73,3 +74,6 @@ script = ExtResource("6_roulade")
 
 [node name="Experience" type="Node" parent="."]
 script = ExtResource("7_experience")
+
+[node name="Statuts" type="Node3D" parent="."]
+script = ExtResource("8_statuts")

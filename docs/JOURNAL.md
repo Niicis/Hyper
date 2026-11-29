@@ -187,3 +187,25 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Construire une interface par le code** : `Label.new()`, `HBoxContainer.new()`, `add_child()`.
   Pratique quand le nombre de lignes change d'une partie à l'autre (éléments, bonus).
 - **Formater des nombres** : `"%.1f s"` (un chiffre après la virgule), `"%02d"` (toujours 2 chiffres : 05).
+
+---
+
+## Étape 8 (jalon 3) : L'archer, les élémentaires et le vent
+
+**Ce qu'on a fait**
+- L'**archer** (`acteurs/ennemis/archer.gd`) et son **projectile** (`acteurs/projectiles/`).
+- L'**élémentaire** (`elementaire.gd`) et ses deux variantes, feu et foudre.
+- Le **vent** : un élément sans statut, qui ajoute du recul ; 3 nouveaux bonus (9 au total).
+- Les **immunités** des ennemis, et des **statuts sur le joueur**.
+- Les types de salle tirent leurs ennemis dans une **liste**.
+
+**Notions apprises**
+- **Scène héritée** : `elementaire_feu.tscn` reprend toute la scène `elementaire.tscn` et ne change
+  qu'un réglage (l'élément). Créer un élémentaire de vent = un petit fichier de plus.
+- **Fonctions « crochets »** : l'ennemi de base prévoit des fonctions faites pour être remplacées
+  (`_poursuivre`, `_choisir_attaque`, `_debut_attaque_active`, `_toucher_les_cibles`). L'archer remplace
+  celles qui le rendent différent ; tout le reste (statuts, mort, expérience…) est hérité.
+- **Projectile** : une `Area3D` qu'on déplace soi-même à chaque pas de physique, et qui réagit à ce
+  qu'elle rencontre (`body_entered`).
+- **Tirage pondéré par répétition** : dans la liste des ennemis d'une salle, un ennemi présent 3 fois
+  sort 3 fois plus souvent qu'un ennemi présent 1 fois.

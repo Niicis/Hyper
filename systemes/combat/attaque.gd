@@ -44,6 +44,14 @@ const RAYON_CIBLE: float = 0.4
 ## Vitesse de déplacement autorisée pendant l'attaque (0 = immobile, 1 = normale).
 @export_range(0.0, 1.0) var facteur_deplacement: float = 0.2
 
+@export_group("Projectile")
+## Si renseigné, l'attaque tire ce projectile (une flèche...) au lieu de frapper au corps à corps.
+@export var scene_projectile: PackedScene
+## Vitesse du projectile, en mètres par seconde.
+@export var vitesse_projectile: float = 14.0
+## Distance maximale parcourue par le projectile.
+@export var portee_projectile: float = 14.0
+
 @export_group("Apparence")
 ## Couleur de la zone affichée quand le coup part.
 @export var couleur: Color = Color(1, 1, 1)
@@ -64,6 +72,13 @@ func couleur_affichee() -> Color:
 		return couleur
 	var dernier: Element = elements.back()
 	return dernier.couleur
+
+
+# Longueur du couloir à annoncer au sol : la distance de la charge, ou celle du tir.
+func longueur_couloir() -> float:
+	if scene_projectile != null:
+		return portee_projectile
+	return avancee
 
 
 # Renvoie la liste des cibles (nœuds du groupe « groupe ») qui se trouvent
@@ -100,6 +115,9 @@ func creer_coup(lanceur: Node3D, direction: Vector3) -> Coup:
 	coup.attaque = self
 	coup.degats = degats
 	coup.recul = recul
+	# Certains éléments (le vent) repoussent plus fort.
+	for element in elements:
+		coup.recul += element.recul_bonus
 	coup.direction = direction
 	coup.elements = elements.duplicate()
 	return coup

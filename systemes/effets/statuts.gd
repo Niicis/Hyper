@@ -80,6 +80,15 @@ func est_immobilise() -> bool:
 	return false
 
 
+# Qui a posé le statut qui immobilise ce personnage (null s'il n'est pas immobilisé).
+func _source_immobilisation() -> Node3D:
+	for valeur in actifs.values():
+		var actif := valeur as StatutActif
+		if actif.statut.immobilise and is_instance_valid(actif.source):
+			return actif.source
+	return null
+
+
 # Multiplicateur de vitesse : le produit de tous les ralentissements.
 func facteur_vitesse() -> float:
 	var facteur := 1.0
@@ -109,8 +118,8 @@ func vider() -> void:
 func _physics_process(delta: float) -> void:
 	if actifs.is_empty():
 		return
-	# Statistiques : le temps passé étourdi par un élément.
-	if est_immobilise():
+	# Statistiques : le temps passé par les ennemis à être étourdis par un élément du joueur.
+	if _source_immobilisation() is Joueur:
 		Statistiques.noter_etourdissement(delta)
 	# keys() donne une copie de la liste : on peut retirer des statuts pendant la boucle.
 	for tag in actifs.keys():

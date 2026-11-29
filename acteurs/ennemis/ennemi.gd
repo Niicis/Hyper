@@ -34,6 +34,8 @@ const COULEUR_ALERTE: Color = Color(1.0, 0.6, 0.1)
 @export var duree_etourdissement: float = 0.35
 ## Résistance au recul : 0 = repoussé normalement, 1 = inébranlable.
 @export_range(0.0, 1.0) var resistance_recul: float = 0.0
+## Éléments sans effet sur lui : leurs statuts ne sont pas posés (« Immunisé »).
+@export var immunites: Array[Element] = []
 
 var etat: Etat = Etat.POURSUITE
 var temps_dans_etat: float = 0.0
@@ -88,6 +90,7 @@ func _physics_process(delta: float) -> void:
 			if temps_dans_etat >= attaque_en_cours.duree_preparation:
 				cibles_touchees.clear()
 				_changer_etat(Etat.ACTIVE)
+				_debut_attaque_active()
 		Etat.ACTIVE:
 			var duree := maxf(attaque_en_cours.duree_active, 0.01)
 			vitesse_voulue = direction_regard() * (attaque_en_cours.avancee / duree)
@@ -144,6 +147,13 @@ func _tourner_vers_cible(delta: float) -> void:
 	rotation.y = lerp_angle(rotation.y, angle_cible, clampf(vitesse_rotation * delta, 0.0, 1.0))
 
 
+# Appelée au moment où le coup part. Rien de spécial pour un ennemi au corps à corps ;
+# l'archer, lui, remplace cette fonction pour tirer sa flèche.
+func _debut_attaque_active() -> void:
+	pass
+
+
+# Pendant le coup : touche les cibles dans la zone (corps à corps).
 func _toucher_les_cibles() -> void:
 	for touche in attaque_en_cours.trouver_cibles(self, direction_regard(), GROUPE_CIBLES):
 		if touche in cibles_touchees:
@@ -179,12 +189,18 @@ func recevoir_coup(coup: Coup) -> void:
 		_changer_etat(Etat.ETOURDI)
 	# Si ses points de vie tombent à 0, le signal « mort » appelle _mourir().
 	points_de_vie.subir_degats(coup.degats)
-	# Toujours vivant : chaque élément du coup pose son statut.
+	# Toujours vivant : chaque élément du coup pose son statut (sauf immunité).
 	if etat != Etat.MORT:
+		var immunise := false
 		for element in coup.elements:
+			if element in immunites:
+				immunise = true
+				continue
 			statuts.appliquer(element.statut, coup.source, element)
 			if coup.source is Joueur:
 				Statistiques.noter_statut_pose(element)
+		if immunise:
+			ChiffreDegats.afficher_texte(self, "Immunisé", Color(0.8, 0.8, 0.85))
 
 
 # Appelée par le composant Statuts pour les dégâts dans le temps (brûlure...).

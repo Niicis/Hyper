@@ -10,8 +10,13 @@ const DUREE: float = 0.8
 # « static » : on appelle cette fonction sur la classe elle-même, sans avoir
 # besoin d'un chiffre déjà existant : ChiffreDegats.afficher(ennemi, 10, Color.WHITE)
 static func afficher(cible: Node3D, montant: float, couleur: Color) -> void:
+	afficher_texte(cible, str(roundi(montant)), couleur)
+
+
+# Même chose avec un texte quelconque (par exemple « Immunisé »).
+static func afficher_texte(cible: Node3D, texte: String, couleur: Color) -> void:
 	var chiffre := ChiffreDegats.new()
-	chiffre.text = str(roundi(montant))
+	chiffre.text = texte
 	chiffre.modulate = couleur
 	# top_level : le chiffre ne suit pas les mouvements de son parent.
 	chiffre.top_level = true

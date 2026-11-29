@@ -1,0 +1,70 @@
+# archer.gd
+# Un archer : il garde ses distances. Trop près, il recule ; trop loin, il
+# s'approche ; à bonne distance, il vise (une ligne rouge s'affiche au sol)
+# puis tire une flèche. Fragile : il faut aller le chercher.
+# Il hérite de l'ennemi de base et ne remplace que sa façon de se déplacer,
+# de choisir son attaque et de frapper (tirer au lieu de toucher au corps à corps).
+class_name Archer
+extends Ennemi
+
+## En dessous de cette distance, il recule.
+@export var distance_min: float = 4.5
+## Au-dessus de cette distance, il s'approche.
+@export var distance_max: float = 9.0
+## Temps (s) minimum entre deux tirs.
+@export var recharge_tir: float = 1.5
+
+var temps_avant_tir: float = 1.0
+
+
+func _physics_process(delta: float) -> void:
+	temps_avant_tir = maxf(temps_avant_tir - delta, 0.0)
+	# super() : on exécute ensuite tout le comportement normal de l'ennemi.
+	super(delta)
+
+
+# Garde ses distances au lieu de foncer sur le joueur.
+func _poursuivre(delta: float) -> Vector3:
+	if cible == null:
+		return Vector3.ZERO
+	var vers_cible := cible.global_position - global_position
+	vers_cible.y = 0.0
+	var distance := vers_cible.length()
+	_tourner_vers_cible(delta)
+	var choix := _choisir_attaque(distance)
+	if choix != null:
+		attaque_en_cours = choix
+		_changer_etat(Etat.PREPARATION)
+		return Vector3.ZERO
+	if distance < distance_min:
+		return -vers_cible.normalized() * vitesse  # il recule
+	if distance > distance_max:
+		return vers_cible.normalized() * vitesse  # il s'approche
+	return Vector3.ZERO  # bonne distance : il attend de pouvoir tirer
+
+
+# Il tire quand le joueur est à bonne distance et que son arc est prêt.
+func _choisir_attaque(distance: float) -> Attaque:
+	var bonne_distance := distance >= distance_min - 1.0 and distance <= distance_max + 1.0
+	if attaque != null and bonne_distance and temps_avant_tir <= 0.0:
+		return attaque
+	return null
+
+
+# Au moment où le coup part : la flèche est tirée.
+func _debut_attaque_active() -> void:
+	temps_avant_tir = recharge_tir
+	if attaque_en_cours.scene_projectile == null:
+		return
+	var fleche := attaque_en_cours.scene_projectile.instantiate() as Projectile
+	fleche.attaque = attaque_en_cours
+	fleche.source = self
+	fleche.direction = direction_regard()
+	# On l'ajoute à la salle (pas à l'archer) : elle continue sa route s'il meurt.
+	get_parent().add_child(fleche)
+	fleche.global_position = global_position + Vector3(0.0, 1.1, 0.0) + direction_regard() * 0.6
+
+
+# Pas de coup au corps à corps : c'est la flèche qui touche.
+func _toucher_les_cibles() -> void:
+	pass

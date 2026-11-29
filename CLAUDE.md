@@ -41,7 +41,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Une partie = `niveaux/partie.tscn` (garde Joueur, Camera, Hud) ; `partie.gd` remplace le plan de salle
   enfant de `SalleActuelle`. Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
   PointDepart / PointsApparition / PointsPortes). Types de salle : `donnees/salles/*.tres` (`TypeSalle`).
-- Les ennemis héritent de `Ennemi` (`boss.gd` remplace `_choisir_attaque()`).
+- Les ennemis héritent de `Ennemi` et remplacent ses « crochets » : `_poursuivre()`, `_choisir_attaque()`,
+  `_debut_attaque_active()`, `_toucher_les_cibles()`. Variantes d'un même ennemi = scènes héritées
+  (ex. `elementaire_feu.tscn`). `TypeSalle.ennemis` : liste tirée au hasard (répéter = plus fréquent).
+- Le joueur a aussi un composant `Statuts` ; il implémente `recevoir_coup`, `subir_degats_statut`,
+  `peut_etre_touche` (faux en roulade : les projectiles le traversent).
 - Autoload `Statistiques` : tout nouvel évènement à compter passe par `Statistiques.noter_...()`
   (sans effet hors partie). Tout soin du joueur passe par `Joueur.soigner(montant, depuis_fontaine)`.
 - Groupes utilisés : `joueur` (cible des ennemis, retiré à la mort), `ennemis` (cibles du joueur ;

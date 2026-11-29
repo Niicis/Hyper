@@ -26,9 +26,9 @@ func _ready() -> void:
 
 
 # Affiche la zone de « attaque », avec une opacité de 0 (invisible) à 1 (opaque).
-# avec_couloir : ajoute le couloir que l'attaque va parcourir (si elle fait avancer).
+# avec_couloir : ajoute le couloir que l'attaque va parcourir (charge) ou tirer (projectile).
 func montrer(attaque: Attaque, opacite: float, avec_couloir: bool = false) -> void:
-	var couloir := attaque.avancee if avec_couloir else 0.0
+	var couloir := attaque.longueur_couloir() if avec_couloir else 0.0
 	var cle := Vector3(attaque.portee, attaque.angle, couloir)
 	if not formes_en_memoire.has(cle):
 		formes_en_memoire[cle] = _fabriquer_forme(attaque.portee, attaque.angle, couloir)

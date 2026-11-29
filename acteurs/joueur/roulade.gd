@@ -36,6 +36,7 @@ func peut_rouler() -> bool:
 	return (
 		recharge_restante <= 0.0
 		and not joueur.est_mort
+		and not joueur.statuts.est_immobilise()
 		and joueur.combat.peut_etre_interrompu()
 	)
 

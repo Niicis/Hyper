@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BonusElement" format=3 uid="uid://bnfpb5td2m2xx"]
+
+[ext_resource type="Script" uid="uid://dfce7u5o8ggok" path="res://systemes/progression/bonus_element.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="2_element"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_element")
+partie = 0
+nom = "Combo de vent"
+description = "Les coups du combo repoussent les ennemis bien plus loin."
+couleur = Color(0.7, 1, 0.85, 1)

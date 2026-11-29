@@ -53,7 +53,7 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 - Niveau 2 à 20 points, puis 40, 60… de plus à chaque niveau (environ 6 niveaux par partie).
 - À chaque niveau, le jeu se met en pause et propose **3 bonus tirés au hasard** : le joueur en choisit **1**.
 - Pour l'instant, les bonus sont uniquement des **éléments sur une partie du set d'attaques**
-  (combo, attaque chargée ou attaque spéciale) : 2 éléments × 3 parties = 6 bonus. Un bonus déjà pris
+  (combo, attaque chargée ou attaque spéciale) : 3 éléments × 3 parties = 9 bonus. Un bonus déjà pris
   n'est plus proposé.
 - **Tout repart à zéro à chaque partie** (niveau 1, aucun élément).
 
@@ -61,6 +61,7 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 | Élément | Effet sur la cible touchée |
 |---|---|
 | **Feu** | **Brûlure** : 5 dégâts par seconde pendant 3 s (un nouveau coup relance les 3 s). |
+| **Vent** | **Gros recul** : chaque coup repousse l'ennemi bien plus loin (+10 de recul). Pas de statut. |
 | **Foudre** | **1 charge de foudre** par coup. À **5 charges**, la cible est **étourdie 1 s** (elle ne bouge plus et n'attaque plus) et les charges disparaissent. Les charges s'effacent après 4 s sans nouveau coup. |
 - Les éléments, les statuts et les bonus sont des fichiers de données (`donnees/elements/`,
   `donnees/statuts/`, `donnees/bonus/`).
@@ -103,6 +104,14 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
     Pendant la préparation, le couloir de la charge s'affiche au sol.
 
 ### Ennemis
+| Ennemi | PV | Comportement |
+|---|---|---|
+| **Ennemi de base** (rouge) | 40 | Fonce sur le joueur, coup de griffes annoncé au sol. |
+| **Archer** (vert, fin) | 25 | Garde ses distances (recule sous 4,5 m, s'approche au-delà de 9 m). Tire une flèche annoncée par une ligne rouge au sol. Murs et piliers arrêtent les flèches ; une roulade les traverse. |
+| **Élémentaire de feu / de foudre** (couleur de l'élément, brillant) | 50 | Corps à corps. **Immunisé** contre son élément (« Immunisé » s'affiche). Ses coups posent son élément **sur le joueur** (brûlure, ou charges de foudre puis étourdi). |
+| **Mini-boss** | 500 | Voir plus bas. |
+- Les salles de combat mélangent les ennemis au hasard (l'ennemi de base reste le plus fréquent).
+- Le joueur peut porter des statuts : étourdi, il ne peut plus bouger, attaquer ni rouler.
 - Avant de frapper, un ennemi **s'allume** et sa zone d'attaque apparaît au sol : le joueur peut esquiver.
 - Pour le prototype, chaque coup reçu **interrompt** l'ennemi (étourdissement court). À rééquilibrer
   plus tard (certains ennemis pourraient résister).

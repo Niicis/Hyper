@@ -268,9 +268,12 @@ func _elements_choisis() -> Array[Element]:
 	return liste
 
 
-# Ex. « 165 dégâts · 33 × Brûlure » ou « 0 dégâts · 85 × Foudre · 12 × Étourdi ».
+# Ex. « 165 dégâts · 33 × Brûlure », « 0 dégâts · 85 × Foudre · 12 × Étourdi »,
+# ou pour un élément sans statut (le vent) : « 40 coups ».
 func _decrire_element(element: Element) -> String:
 	var infos := Statistiques.infos_element(element)
+	if element.statut == null:
+		return "%d coups" % infos["poses"]
 	var texte := "%d dégâts" % roundi(infos["degats"])
 	if element.statut != null:
 		texte += " · %d × %s" % [infos["poses"], element.statut.nom]

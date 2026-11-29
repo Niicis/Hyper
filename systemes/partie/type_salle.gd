@@ -15,8 +15,9 @@ extends Resource
 @export var plans: Array[PackedScene] = []
 
 @export_group("Combat")
-## L'ennemi qui apparaît dans les vagues.
-@export var scene_ennemi: PackedScene
+## Les ennemis qui peuvent apparaître dans les vagues (chacun est tiré au hasard).
+## Plus un ennemi est présent de fois dans la liste, plus il est fréquent.
+@export var ennemis: Array[PackedScene] = []
 ## Nombre d'ennemis de chaque vague (vide = pas de combat).
 @export var vagues: Array[int] = []
 ## Multiplie l'expérience rapportée par chaque ennemi.

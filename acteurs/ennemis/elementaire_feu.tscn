@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://db2b04g6s6t33"]
+
+[ext_resource type="PackedScene" uid="uid://bjnayp3b0y1i4" path="res://acteurs/ennemis/elementaire.tscn" id="1_base"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="2_element"]
+
+[node name="ElementaireFeu" instance=ExtResource("1_base")]
+element = ExtResource("2_element")

@@ -10,4 +10,7 @@ extends Resource
 ## Couleur de l'élément (zone d'attaque, lame, textes...).
 @export var couleur: Color = Color(1, 1, 1)
 ## Le statut posé sur la cible à chaque coup (brûlure, charge de foudre...).
+## Peut rester vide : le vent, par exemple, ne pose pas de statut.
 @export var statut: Statut
+## Recul ajouté à chaque coup (le vent repousse les ennemis bien plus loin).
+@export var recul_bonus: float = 0.0

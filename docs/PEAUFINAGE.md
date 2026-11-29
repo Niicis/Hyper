@@ -14,6 +14,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Couleur d'une attaque à deux éléments** : si une partie du set porte le feu ET la foudre, la zone
   et la lame n'affichent que la couleur du dernier élément ajouté.
 
+- **Terrain réactif** : l'herbe que le feu brûle, les flaques que la foudre électrifie, la glace qui fait
+  glisser… Reporté au peaufinage à l'étape 8 (jalon 3).
+
 ## Bonus et progression
 - **Autres sortes de bonus de niveau** (améliorations de PV, dégâts, vitesse, recharge ; soin) :
   écartés à l'étape 5, à reconsidérer.
@@ -33,6 +36,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Déplacement des ennemis** : ils foncent tout droit et peuvent rester coincés derrière un pilier
   (il faudra un vrai calcul de chemin).
 - **Apparition des ennemis** : ils apparaissent d'un coup, sans prévenir, parfois près du joueur.
+- **Archer** : il recule tout droit, même vers un mur ; il tire même si un pilier le sépare du joueur.
+- **Projectiles** : la flèche est une simple boule lumineuse.
 
 ## Ressenti (« game feel »)
 - Tremblement de l'écran, micro-pause à l'impact, flash, petits ralentis.

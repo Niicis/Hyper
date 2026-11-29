@@ -54,16 +54,18 @@ func _lancer_vague() -> void:
 	var nombre := type.vagues[vagues_lancees]
 	vagues_lancees += 1
 	vague_lancee.emit(vagues_lancees, type.vagues.size())
-	if type.scene_ennemi == null or points_apparition == null:
-		push_warning("Salle : il manque l'ennemi (type de salle) ou les points d'apparition.")
+	if type.ennemis.is_empty() or points_apparition == null:
+		push_warning("Salle : il manque les ennemis (type de salle) ou les points d'apparition.")
 		return
 	# On mélange les points d'apparition pour varier d'une vague à l'autre.
 	var points := points_apparition.get_children()
 	points.shuffle()
 	for i in nombre:
 		var point := points[i % points.size()] as Node3D
-		# instantiate() fabrique un nouvel exemplaire de la scène.
-		var ennemi := type.scene_ennemi.instantiate() as Ennemi
+		# On tire un ennemi au hasard dans la liste, puis
+		# instantiate() fabrique un nouvel exemplaire de sa scène.
+		var scene: PackedScene = type.ennemis.pick_random()
+		var ennemi := scene.instantiate() as Ennemi
 		ennemi.experience_donnee *= type.multiplicateur_experience
 		add_child(ennemi)
 		# Si plusieurs ennemis partagent un point, on les décale un peu.

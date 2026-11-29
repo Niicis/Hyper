@@ -31,14 +31,16 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - **C'est fini quand** une partie complète dure 10 à 15 minutes et change à chaque fois.
 
 ## Jalon 3 : Les synergies (le cœur du jeu)
-- 4 à 6 éléments (feu, glace, poison, foudre, eau…) et une table des réactions décrite en données
-  (ex. glace + foudre = étourdissement, eau + foudre = électrocution en zone).
-- Terrain réactif : l'herbe brûle, les flaques conduisent la foudre, la glace fait glisser, le poison explose au feu…
-- Sorts (actifs) et objets (passifs) décrits par des fichiers de ressources.
-- 5 à 8 ennemis avec leurs propres tags (ex. un élémentaire de feu immunisé au feu, qui enflamme le sol).
+- ~~Nouveaux ennemis : l'archer (tirs annoncés par une ligne au sol) et les élémentaires de feu et de
+  foudre (immunisés contre leur élément, leurs coups le posent sur le joueur).~~ (étape 8)
+- ~~Nouvel élément : le vent (gros recul), avec ses 3 bonus.~~ (étape 8)
+- Le joueur peut maintenant porter des statuts (brûlure, foudre, étourdi). (étape 8)
 - Les armes (une arme = une classe) et l'évolution de leur set d'attaques selon l'utilisation (voir `docs/DESIGN.md`).
+- Sorts (actifs) et objets (passifs) décrits par des fichiers de ressources (à discuter).
 - Une salle « bac à sable » pour tester les combinaisons.
-- **C'est fini quand** on ajoute un nouvel élément ou un nouvel objet en créant des fichiers de données, sans réécrire le code existant.
+- Reportés au peaufinage (`docs/PEAUFINAGE.md`) : les réactions entre éléments et le terrain réactif.
+- **C'est fini quand** on ajoute un nouvel élément, un nouvel ennemi ou un nouvel objet en créant des
+  fichiers de données, sans réécrire le code existant.
 
 ## Jalon 4 : Contrôles et premiers tests sur appareil
 - Clavier + souris, manette, écran tactile (joystick virtuel + boutons).

@@ -7,7 +7,7 @@
 script = ExtResource("1_script")
 force = 12.0
 rayon = 1.6
-prix = 40
+prix = 80
 nom = "Roulade tempête"
 description = "Ta roulade repousse les ennemis que tu traverses."
 couleur = Color(0.7, 1, 0.85, 1)

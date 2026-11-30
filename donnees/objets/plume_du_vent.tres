@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_script")
 roulades_en_plus = 1
-prix = 45
+prix = 90
 nom = "Plume du vent"
 description = "Tu peux faire une roulade de plus d'affilée (2 roulades avant d'attendre)."
 couleur = Color(0.75, 0.9, 1, 1)

@@ -7,7 +7,7 @@
 script = ExtResource("1_script")
 element = ExtResource("2_element")
 portee = 8.0
-prix = 40
+prix = 80
 nom = "Braise contagieuse"
 description = "Quand un ennemi meurt, ses brûlures passent à l'ennemi le plus proche."
 couleur = Color(1, 0.5, 0.15, 1)

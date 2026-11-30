@@ -44,8 +44,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Menu du maître d'armes** : simple et fonctionnel ; à embellir (adapté aux écrans étroits à l'étape 13).
 
 ## Sorts, objets, or
-- **Équilibrage** : dégâts et recharges des sorts, effets et prix des objets, or lâché par les ennemis,
-  chance d'apparition du Shopper (30 %), fréquence des salles au trésor.
+- **Équilibrage** : dégâts et recharges des sorts, effets et prix des objets (doublés à l'étape 39 :
+  60 à 100 or), or lâché par les ennemis, chance d'apparition du Shopper (30 %), fréquence des salles au trésor.
+- **PV des ennemis selon le monde** (× 1,5 Glacier, × 2 Crypte ; boss exclus) : à équilibrer avec la
+  puissance du joueur à ce moment-là.
 - Les descriptions des trésors « Sort : ... » répètent les chiffres du sort : à générer automatiquement.
 - Si l'on change de salle pendant que des pièces volent vers le joueur, elles sont perdues.
 - Le coffre et le Shopper sont placés entre les portes : vérifier qu'ils ne gênent pas dans chaque salle.
@@ -83,8 +85,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Apparition des ennemis** : ils apparaissent d'un coup, sans prévenir, parfois près du joueur.
 - **Archer** : il recule tout droit, même vers un mur ; il tire même si un pilier le sépare du joueur.
 - **Projectiles** : la flèche est une simple boule lumineuse.
-- **Course du loup-garou** (seconde phase) : cercle de 8 m à 11 m/s (1,5 à 4 s), puis ruée de 16 m :
-  45 dégâts, 0,9 s pour s'écarter, toutes les 9 s. Il passe à travers les obstacles et le joueur
+- **Course du loup-garou** (seconde phase) : cercle de 8 m à 12 m/s (1 à 3 s tirées au hasard, demi-tours
+  au hasard, 4 s au plus), puis ruée de 16 m en 0,35 s : 45 dégâts, 0,7 s pour s'écarter, toutes les 9 s ;
+  +40 % de vitesse une fois énervé, 3 loups par appel. Il passe à travers les obstacles et le joueur
   (pas d'animation : la capsule glisse et monte en arc). Centre du cercle = centre de la salle.
 - **Glacier** : équilibrage des loups, golems, esprits et du loup-garou (900 PV, morsure 35, appel de
   la meute toutes les 14 s). Ils gardent des formes simples (capsules, blocs).

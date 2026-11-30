@@ -7,7 +7,7 @@
 script = ExtResource("1_script")
 element = ExtResource("3_element")
 numero_du_coup = 3
-prix = 50
+prix = 100
 nom = "Lame ardente"
 description = "Le 3e coup du combo enflamme les ennemis (brûlure)."
 couleur = Color(1, 0.42, 0.12, 1)

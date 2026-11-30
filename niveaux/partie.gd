@@ -80,6 +80,8 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	var plan: PackedScene = type.plans[hasard.randi_range(0, type.plans.size() - 1)]
 	salle_actuelle = plan.instantiate() as Salle
 	salle_actuelle.type = type
+	# Les ennemis des mondes suivants sont plus solides.
+	salle_actuelle.multiplicateur_vie = monde.multiplicateur_vie_ennemis
 	# Les couleurs du monde (le Glacier : sol et murs de glace...).
 	monde.habiller(salle_actuelle)
 	conteneur_salle.add_child(salle_actuelle)

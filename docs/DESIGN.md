@@ -119,25 +119,25 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 
 ### Objets
 - Passifs, gardés jusqu'à la fin de la partie (tout repart à zéro au hub). Un objet ne se possède qu'une fois.
-- On les trouve dans les **trésors** et chez le **Shopper**.
+- On les trouve dans les **trésors** et chez le **Shopper** (prix en or ci-dessous, **doublés** à l'étape 39).
 | Objet | Catégorie | Effet | Prix |
 |---|---|---|---|
-| 🏆 Coupe du vainqueur | Effet déclenché | Chaque ennemi vaincu rend 4 PV | 40 |
-| 🗡 Lame ardente | Effet déclenché | Le 3e coup du combo enflamme | 50 |
-| 🦠 Braise contagieuse | Effet déclenché | Un ennemi qui meurt passe ses brûlures à l'ennemi le plus proche (8 m) | 40 |
-| 🩸 Sangsue | Effet déclenché | Chaque malus posé sur un ennemi (brûlure, charge de foudre, étourdissement) rend **1 PV** | 45 |
-| ⚡ Arc électrique | Effet déclenché | Toucher un ennemi chargé de foudre : l'ennemi le plus proche de lui subit 1 dégât par charge (sans étourdir, sans réaction en chaîne) | 45 |
-| ⏳ Braises tenaces | Élémentaire | Brûlure +2 s | 35 |
-| ⌛ Sablier ensorcelé | Élémentaire | Les malus posés sur les ennemis (brûlure, charges de foudre, étourdissement, mouillé) **durent deux fois plus longtemps** | 50 |
-| 🔋 Conducteur | Élémentaire | 2 charges de foudre par coup au lieu d'1 | 45 |
-| 🧿 Amulette des marées | Élémentaire | 2 cumuls de **Mouillé** par coup d'eau au lieu d'1 (les ennemis éclatent deux fois plus vite) | 45 |
-| 🧪 Fiole d'averse | Effet déclenché | Quand une **attaque ou un sort** touche un ennemi **déjà mouillé** (avant le coup), **1 goutte d'eau** jaillit de lui vers l'ennemi le plus proche (6 dégâts ; sur lui-même s'il est seul). Les gouttes ne déclenchent rien (pas de réaction en chaîne) | 45 |
-| 🔮 Lentille du mage | Projectiles | Les **projectiles des sorts et des éléments** (boule de feu, torrent, gouttes d'eau du Mouillé...) font **+50 % de dégâts**. Pas ceux de l'arme (shurikens, kunai, pièges de l'arme de jet) | 45 |
-| 📜 Parchemin d'écho | Sort | Les **sorts offensifs** ont **une utilisation de plus** (Torrent : 3 ; boule de feu, bourrasque : 2). Sans effet sur un sort d'amélioration (Surcharge) ; proposé seulement si le sort actuel est offensif | 45 |
-| 🌀 Œil du cyclone | Élémentaire | Vent : recul +50 % | 30 |
-| 👢 Bottes de braise | Roulade | La roulade laisse une traînée de feu | 50 |
-| 🌪 Roulade tempête | Roulade | La roulade repousse les ennemis traversés | 40 |
-| 🪶 Plume du vent | Roulade | **1 roulade de plus d'affilée** (2 roulades, puis elles reviennent une par une) | 45 |
+| 🏆 Coupe du vainqueur | Effet déclenché | Chaque ennemi vaincu rend 4 PV | 80 |
+| 🗡 Lame ardente | Effet déclenché | Le 3e coup du combo enflamme | 100 |
+| 🦠 Braise contagieuse | Effet déclenché | Un ennemi qui meurt passe ses brûlures à l'ennemi le plus proche (8 m) | 80 |
+| 🩸 Sangsue | Effet déclenché | Chaque malus posé sur un ennemi (brûlure, charge de foudre, étourdissement) rend **1 PV** | 90 |
+| ⚡ Arc électrique | Effet déclenché | Toucher un ennemi chargé de foudre : l'ennemi le plus proche de lui subit 1 dégât par charge (sans étourdir, sans réaction en chaîne) | 90 |
+| ⏳ Braises tenaces | Élémentaire | Brûlure +2 s | 70 |
+| ⌛ Sablier ensorcelé | Élémentaire | Les malus posés sur les ennemis (brûlure, charges de foudre, étourdissement, mouillé) **durent deux fois plus longtemps** | 100 |
+| 🔋 Conducteur | Élémentaire | 2 charges de foudre par coup au lieu d'1 | 90 |
+| 🧿 Amulette des marées | Élémentaire | 2 cumuls de **Mouillé** par coup d'eau au lieu d'1 (les ennemis éclatent deux fois plus vite) | 90 |
+| 🧪 Fiole d'averse | Effet déclenché | Quand une **attaque ou un sort** touche un ennemi **déjà mouillé** (avant le coup), **1 goutte d'eau** jaillit de lui vers l'ennemi le plus proche (6 dégâts ; sur lui-même s'il est seul). Les gouttes ne déclenchent rien (pas de réaction en chaîne) | 90 |
+| 🔮 Lentille du mage | Projectiles | Les **projectiles des sorts et des éléments** (boule de feu, torrent, gouttes d'eau du Mouillé...) font **+50 % de dégâts**. Pas ceux de l'arme (shurikens, kunai, pièges de l'arme de jet) | 90 |
+| 📜 Parchemin d'écho | Sort | Les **sorts offensifs** ont **une utilisation de plus** (Torrent : 3 ; boule de feu, bourrasque : 2). Sans effet sur un sort d'amélioration (Surcharge) ; proposé seulement si le sort actuel est offensif | 90 |
+| 🌀 Œil du cyclone | Élémentaire | Vent : recul +50 % | 60 |
+| 👢 Bottes de braise | Roulade | La roulade laisse une traînée de feu | 100 |
+| 🌪 Roulade tempête | Roulade | La roulade repousse les ennemis traversés | 80 |
+| 🪶 Plume du vent | Roulade | **1 roulade de plus d'affilée** (2 roulades, puis elles reviennent une par une) | 90 |
 
 ### Progression entre les parties : l'Essence et la Collectionneuse (étape 15)
 - **L'Essence** est la monnaie **permanente**. Elle est lâchée par les ennemis vaincus **pendant une
@@ -250,7 +250,10 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
      une fontaine, 6 salles et le **Gardien de la Crypte**. Pas d'élément Ombre pour l'instant (choix du
      30/11/2026). Ennemis et boss **provisoires** à l'étape 36 (ennemis des Ruines et du Glacier ;
      le loup-garou comme gardien), remplacés aux étapes suivantes.
-  Le joueur garde tout d'un monde à l'autre (niveau, objets, or, sort). La **victoire** (et sa prime
+  Le joueur garde tout d'un monde à l'autre (niveau, objets, or, sort).
+  Les ennemis sont plus solides dans les mondes suivants (étape 39, `Monde.multiplicateur_vie_ennemis`) :
+  **PV × 1,5** dans le Glacier, **× 2** dans la Crypte. Pas les boss (PV réglés à la main), mais bien les
+  créatures qu'ils invoquent. La **victoire** (et sa prime
   d'Essence) arrive quand le boss du dernier monde est vaincu.
 - Mondes : `donnees/mondes/*.tres` (salles, boss, matériaux du décor, ciel, lumière).
 - La 1re salle est un combat. Ensuite, quand une salle est terminée, **2 portes** s'ouvrent : chacune
@@ -306,13 +309,15 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   - **Appel de la meute** (toutes les 14 s, dès le début du combat) : 2 **loups des glaces** apparaissent
     (4 au plus en même temps ; sans Essence).
 - **Seconde phase** (étape 37), à **50 % de sa vie**, comme le premier boss : annonce « Le loup-garou
-  s'énerve ! », pelage **noir aux reflets rouges** (lueur), **25 % plus rapide** (déplacement et attaques),
-  il rappelle aussitôt sa meute, et il gagne la **course du loup** (étape 38, à la place du Bond de
-  l'étape 37), toutes les 9 s :
-  - il **court en cercle** autour de l'arène (8 m du centre, 11 m/s, par-dessus les obstacles), au moins
-    1,5 s et au plus 4 s : il s'arrête dès que le joueur est sur la ligne qui traverse l'arène ;
-  - puis il **bondit en ligne droite** à travers l'arène, jusqu'au côté opposé (16 m en 0,5 s), après
-    **0,9 s** pendant lesquelles la ligne s'affiche au sol : **45 dégâts** et très gros recul sur toute
+  s'énerve ! », pelage **noir aux reflets rouges** (lueur), **40 % plus rapide** (déplacement et attaques ;
+  25 % avant l'étape 39), il rappelle aussitôt sa meute (**3 loups** à la fois une fois énervé, au lieu de 2),
+  et il gagne la **course du loup** (étape 38, à la place du Bond de l'étape 37), toutes les 9 s :
+  - il **court en cercle** autour de l'arène (8 m du centre, 12 m/s, par-dessus les obstacles) et fait
+    **demi-tour au hasard** (un essai toutes les 0,5 à 1,3 s, une chance sur deux) ;
+  - il court un **temps tiré au hasard** (1 à 3 s), puis s'arrête dès que le joueur est sur la ligne qui
+    traverse l'arène (au plus 4 s de course) ;
+  - puis il **bondit en ligne droite** à travers l'arène, jusqu'au côté opposé (16 m en **0,35 s**), après
+    **0,7 s** pendant lesquelles la ligne s'affiche au sol : **45 dégâts** et très gros recul sur toute
     la ligne (environ 2,5 m de large). Il faut sortir de la ligne sur le côté.
 
 ### Ennemis

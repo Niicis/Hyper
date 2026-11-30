@@ -218,6 +218,13 @@ func recevoir_coup(coup: Coup) -> void:
 		(coup.source as Joueur).notifier_coup_porte(self, coup)
 
 
+# Multiplie ses points de vie (ex. × 1,5 dans le Glacier). À appeler AVANT de l'ajouter
+# à la salle : ses points de vie actuels sont alors remplis au nouveau maximum.
+func renforcer_vie(facteur: float) -> void:
+	var vie := get_node("PointsDeVie") as PointsDeVie
+	vie.maximum *= facteur
+
+
 # Pose un élément sans coup ni dégâts (ex. une traînée de feu au sol),
 # avec un ou plusieurs cumuls.
 func appliquer_element(element: Element, source: Node3D, nombre_cumuls: int = 1) -> void:

@@ -865,3 +865,24 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   scalaire, `dot`) pour trouver le point le plus proche, puis on mesure l'écart.
 - **Réutiliser l'affichage des charges** : la ligne au sol est dessinée par le même code que les
   charges des autres boss (le « couloir » d'une attaque qui avance).
+
+---
+
+## Étape 39 (jalon 5) : Réglages (Shopper, loup-garou, ennemis plus solides)
+
+**Ce qu'on a fait**
+- **Shopper** : le prix de tous les objets est **doublé** (60 à 100 or).
+- **Loup-garou**, seconde phase :
+  - sa **ruée** est plus rapide (ligne affichée 0,7 s au lieu de 0,9 ; bond en 0,35 s au lieu de 0,5) ;
+  - il fait **demi-tour au hasard** pendant sa course, et court un **temps tiré au hasard** avant de
+    bondir : on ne sait plus d'où il va partir ;
+  - il est **40 % plus rapide** une fois énervé (au lieu de 25 %), et appelle **3 loups** à la fois.
+- **Ennemis plus solides** à partir du 2e monde : PV × 1,5 dans le Glacier, × 2 dans la Crypte
+  (pas les boss ; mais les loups invoqués par le loup-garou, oui).
+
+**Notions apprises**
+- **Le hasard** : `randf()` donne un nombre entre 0 et 1 (« une chance sur deux » : `randf() < 0.5`),
+  `randf_range(a, b)` un nombre entre a et b.
+- **Régler avant d'ajouter à la scène** : la salle multiplie le maximum de PV d'un ennemi AVANT de
+  l'ajouter (`add_child`). Quand il arrive dans la scène, son composant PointsDeVie se remplit au
+  nouveau maximum (dans son `_ready()`).

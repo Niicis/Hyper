@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 soin = 4.0
-prix = 40
+prix = 80
 nom = "Coupe du vainqueur"
 description = "Chaque ennemi vaincu te rend 4 PV."
 couleur = Color(0.35, 1, 0.55, 1)

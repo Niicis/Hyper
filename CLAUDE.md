@@ -40,7 +40,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Scène principale : `niveaux/hub.tscn`. L'autoload `Jeu` (`systemes/jeu.gd`) passe du hub à la partie.
 - Une partie = `niveaux/partie.tscn` (garde Joueur, Camera, Hud) ; `partie.gd` remplace le plan de salle
   enfant de `SalleActuelle`. Elle enchaîne des MONDES (`Monde`, `donnees/mondes/*.tres` : salles, boss,
-  matériaux appliqués aux nœuds Sol/Murs/Obstacles des plans, ciel, lumière). Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
+  matériaux appliqués aux nœuds Sol/Murs/Obstacles des plans, ciel, lumière, `multiplicateur_vie_ennemis`
+  appliqué par la salle via `Ennemi.renforcer_vie()` avant `add_child`, sauf aux boss). Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
   PointDepart / PointsApparition / PointsPortes). Types de salle : `donnees/salles/*.tres` (`TypeSalle`).
 - Les ennemis héritent de `Ennemi` et remplacent ses « crochets » : `_poursuivre()`, `_choisir_attaque()`,
   `_debut_attaque_active()`, `_toucher_les_cibles()`. Variantes d'un même ennemi = scènes héritées

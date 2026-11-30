@@ -51,6 +51,8 @@ const MARGE_LIGNE_RUEE: float = 1.0
 ## Les créatures qu'il peut invoquer (tirées au hasard).
 @export var creatures: Array[PackedScene] = []
 @export var nombre_invocations: int = 2
+## Nombre de créatures invoquées à la fois une fois énervé (0 = comme avant).
+@export var nombre_invocations_colere: int = 0
 @export var recharge_invocation: float = 12.0
 ## Si coché : il peut invoquer dès le début du combat (sinon, seulement une fois énervé).
 @export var invocation_des_le_debut: bool = false
@@ -66,8 +68,13 @@ const MARGE_LIGNE_RUEE: float = 1.0
 @export var rayon_course: float = 8.0
 ## Vitesse de course (m/s).
 @export var vitesse_course: float = 11.0
-## Il court au moins ce temps (s), puis bondit dès que le joueur est sur sa ligne.
-@export var duree_course_min: float = 1.5
+## Il court un temps tiré au hasard entre ces deux durées (s), puis bondit dès que le
+## joueur est sur sa ligne (ou à la fin de la « durée active » de la course).
+@export var duree_course_min: float = 1.0
+@export var duree_course_max: float = 3.0
+## Pendant la course, il peut faire demi-tour : un essai toutes les 0,5 à 1,3 s, avec
+## cette chance (0,5 = une fois sur deux).
+@export_range(0.0, 1.0) var chance_demi_tour: float = 0.5
 @export var recharge_course: float = 9.0
 ## Hauteur du bond (m), pour l'effet visuel.
 @export var hauteur_ruee: float = 1.2
@@ -83,6 +90,11 @@ var centre_course: Vector3 = Vector3.ZERO
 var angle_course: float = 0.0
 var rayon_actuel: float = 0.0
 var sens_course: float = 1.0
+# Le temps de course tiré au hasard, et le temps avant le prochain essai de demi-tour.
+var duree_course_tiree: float = 0.0
+var temps_avant_demi_tour: float = 0.0
+# Les points de vie des créatures invoquées sont multipliés par ce nombre (réglé par la salle).
+var multiplicateur_vie_invocations: float = 1.0
 # La ruée : d'où il part, et dans quelle direction (vers le centre, puis au-delà).
 var depart_ruee: Vector3 = Vector3.ZERO
 var direction_ruee: Vector3 = Vector3.FORWARD
@@ -170,9 +182,13 @@ func _toucher_les_cibles() -> void:
 # Fait apparaître des créatures de chaque côté de lui.
 func _invoquer() -> void:
 	var cote := global_transform.basis.x.normalized()
-	for i in nombre_invocations:
+	var nombre := nombre_invocations
+	if en_colere and nombre_invocations_colere > 0:
+		nombre = nombre_invocations_colere
+	for i in nombre:
 		var scene: PackedScene = creatures.pick_random()
 		var creature := scene.instantiate() as Ennemi
+		creature.renforcer_vie(multiplicateur_vie_invocations)
 		# Les créatures invoquées ne rapportent pas d'Essence (sinon on pourrait en
 		# gagner sans fin en faisant durer le combat).
 		creature.essence_donnee = 0
@@ -250,8 +266,10 @@ func _commencer_course() -> void:
 	var depuis_centre := global_position - centre_course
 	angle_course = atan2(depuis_centre.z, depuis_centre.x)
 	rayon_actuel = Vector2(depuis_centre.x, depuis_centre.z).length()
-	# Il part au hasard dans un sens ou dans l'autre.
+	# Il part au hasard dans un sens ou dans l'autre, et court un temps tiré au hasard.
 	sens_course = 1.0 if randf() < 0.5 else -1.0
+	duree_course_tiree = randf_range(duree_course_min, duree_course_max)
+	temps_avant_demi_tour = randf_range(0.5, 1.3)
 
 
 # À chaque pas : il court en cercle, puis, pendant la ruée, il vole en arc sur la ligne.
@@ -272,6 +290,12 @@ func _mettre_a_jour_course() -> void:
 
 func _courir_en_cercle() -> void:
 	var delta := get_physics_process_delta_time()
+	# De temps en temps, il fait demi-tour (au hasard) : on ne sait pas d'où il va bondir.
+	temps_avant_demi_tour -= delta
+	if temps_avant_demi_tour <= 0.0:
+		temps_avant_demi_tour = randf_range(0.5, 1.3)
+		if randf() < chance_demi_tour:
+			sens_course = -sens_course
 	# Il rejoint peu à peu le cercle, et avance le long du cercle.
 	rayon_actuel = move_toward(rayon_actuel, rayon_course, vitesse_course * delta)
 	angle_course += sens_course * vitesse_course / maxf(rayon_actuel, 1.0) * delta
@@ -285,7 +309,7 @@ func _courir_en_cercle() -> void:
 	# Assez couru, et le joueur est sur la ligne : il s'arrête et prépare sa ruée.
 	# (_changer_etat enchaîne la ruée au lieu de la récupération.)
 	var sur_le_cercle := absf(rayon_actuel - rayon_course) < 0.5
-	if temps_dans_etat >= duree_course_min and sur_le_cercle and _joueur_sur_la_ligne():
+	if temps_dans_etat >= duree_course_tiree and sur_le_cercle and _joueur_sur_la_ligne():
 		_changer_etat(Etat.RECUPERATION)
 
 

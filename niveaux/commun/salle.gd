@@ -22,6 +22,8 @@ signal terminee
 
 # Le type de la salle, donné par la partie avant qu'elle soit ajoutée au jeu.
 var type: TypeSalle = null
+# Les points de vie des ennemis sont multipliés par ce nombre (réglé par la partie, selon le monde).
+var multiplicateur_vie: float = 1.0
 var vagues_lancees: int = 0
 var est_terminee: bool = false
 
@@ -67,6 +69,12 @@ func _lancer_vague() -> void:
 		var scene: PackedScene = type.ennemis.pick_random()
 		var ennemi := scene.instantiate() as Ennemi
 		ennemi.experience_donnee *= type.multiplicateur_experience
+		# Plus de points de vie dans les mondes suivants ; un boss garde les siens, mais
+		# renforce les créatures qu'il invoque.
+		if ennemi is Boss:
+			(ennemi as Boss).multiplicateur_vie_invocations = multiplicateur_vie
+		else:
+			ennemi.renforcer_vie(multiplicateur_vie)
 		add_child(ennemi)
 		# Si plusieurs ennemis partagent un point, on les décale un peu.
 		var decalage := Vector3.ZERO

@@ -42,6 +42,7 @@ nombre_salles = 6
 type_premiere_salle = ExtResource("5_fontaine")
 types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine"), ExtResource("6_tresor")])
 type_boss = ExtResource("7_boss")
+multiplicateur_vie_ennemis = 2.0
 materiau_sol = SubResource("Materiau_sol")
 materiau_murs = SubResource("Materiau_murs")
 materiau_obstacles = SubResource("Materiau_obstacles")

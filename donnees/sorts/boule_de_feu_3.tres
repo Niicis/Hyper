@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="Sort" format=3 uid="uid://ljccs5y4gc8d"]
+
+[ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="1_sort"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="4_feu"]
+[ext_resource type="PackedScene" uid="uid://b2kb18ct73ngx" path="res://acteurs/projectiles/boule_de_feu.tscn" id="5_boule"]
+[ext_resource type="PackedScene" uid="uid://dgnkxfk6l720d" path="res://acteurs/effets/zone_feu_large.tscn" id="6_zone"]
+
+[sub_resource type="Resource" id="Resource_eclat"]
+script = ExtResource("2_attaque")
+nom = "Éclat de feu"
+degats = 8.0
+recul = 3.0
+portee = 0.4
+angle = 40.0
+duree_preparation = 0.0
+duree_active = 0.1
+duree_recuperation = 0.0
+elements = Array[ExtResource("3_element")]([ExtResource("4_feu")])
+avancee = 0.0
+facteur_deplacement = 1.0
+scene_projectile = ExtResource("5_boule")
+vitesse_projectile = 13.0
+portee_projectile = 7.0
+rayon_explosion = 1.3
+couleur = Color(1, 0.42, 0.12, 1)
+
+[sub_resource type="Resource" id="Resource_attaque"]
+script = ExtResource("2_attaque")
+nom = "Boule de feu"
+degats = 20.0
+recul = 6.0
+portee = 0.6
+angle = 40.0
+duree_preparation = 0.0
+duree_active = 0.1
+duree_recuperation = 0.0
+elements = Array[ExtResource("3_element")]([ExtResource("4_feu")])
+avancee = 0.0
+facteur_deplacement = 1.0
+scene_projectile = ExtResource("5_boule")
+vitesse_projectile = 16.0
+portee_projectile = 16.0
+couleur = Color(1, 0.42, 0.12, 1)
+rayon_explosion = 3.5
+projectiles_en_orbite = 2
+rayon_orbite = 1.1
+vitesse_orbite = 300.0
+eclats_a_l_impact = 3
+attaque_eclats = SubResource("Resource_eclat")
+ecart_eclats = 120.0
+scene_zone_impact = ExtResource("6_zone")
+
+[resource]
+script = ExtResource("1_sort")
+nom = "Boule de feu"
+description = "Lance trois boules de feu (deux tournent autour de la première) : chacune explose en grand, embrase le sol et se divise en 3 petites boules."
+couleur = Color(1, 0.42, 0.12, 1)
+attaque = SubResource("Resource_attaque")
+recharge = 4.0
+icone = "🔥"
+niveau = 3
+description_amelioration = "L'explosion est plus grande et embrase le sol (zone de feu pendant 3 s). Chaque boule de feu se divise en 3 petites boules qui s'éloignent de la cible (elles ne se divisent pas)."

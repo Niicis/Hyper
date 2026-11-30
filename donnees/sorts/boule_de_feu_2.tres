@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="Sort" format=3 uid="uid://b45rg3bwloxrj"]
+
+[ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="1_sort"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="4_feu"]
+[ext_resource type="PackedScene" uid="uid://b2kb18ct73ngx" path="res://acteurs/projectiles/boule_de_feu.tscn" id="5_boule"]
+[ext_resource type="Resource" uid="uid://ljccs5y4gc8d" path="res://donnees/sorts/boule_de_feu_3.tres" id="6_suivant"]
+
+[sub_resource type="Resource" id="Resource_attaque"]
+script = ExtResource("2_attaque")
+nom = "Boule de feu"
+degats = 20.0
+recul = 6.0
+portee = 0.6
+angle = 40.0
+duree_preparation = 0.0
+duree_active = 0.1
+duree_recuperation = 0.0
+elements = Array[ExtResource("3_element")]([ExtResource("4_feu")])
+avancee = 0.0
+facteur_deplacement = 1.0
+scene_projectile = ExtResource("5_boule")
+vitesse_projectile = 16.0
+portee_projectile = 16.0
+couleur = Color(1, 0.42, 0.12, 1)
+rayon_explosion = 2.5
+projectiles_en_orbite = 2
+rayon_orbite = 1.1
+vitesse_orbite = 300.0
+
+[resource]
+script = ExtResource("1_sort")
+nom = "Boule de feu"
+description = "Lance une boule de feu, avec deux autres qui tournent autour d'elle : chacune explose à l'impact et enflamme les ennemis autour."
+couleur = Color(1, 0.42, 0.12, 1)
+attaque = SubResource("Resource_attaque")
+recharge = 4.0
+icone = "🔥"
+niveau = 2
+niveau_suivant = ExtResource("6_suivant")
+description_amelioration = "Lance 2 boules de feu supplémentaires, qui tournent autour de la première."

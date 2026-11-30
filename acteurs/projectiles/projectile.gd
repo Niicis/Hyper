@@ -28,6 +28,9 @@ var numero: int = 0
 var par_sort: bool = false
 # Ses dégâts sont multipliés par ce nombre (ex. la Force du joueur au moment du lancer).
 var multiplicateur_degats: float = 1.0
+# Projectile en orbite (ex. Boule de feu niv. 2) : il tourne autour de « centre_orbite ».
+var centre_orbite: Projectile = null
+var angle_orbite: float = 0.0
 # Fonction appelée à chaque cible touchée (le joueur s'en sert pour compter
 # l'utilisation de son arme). Un « Callable » est une fonction rangée dans une variable.
 var quand_cible_touchee: Callable
@@ -53,6 +56,14 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_faire_tourner_la_forme(delta)
+	# En orbite : il tourne autour du projectile central (tant qu'il vole encore).
+	if is_instance_valid(centre_orbite) and not centre_orbite.a_touche:
+		angle_orbite += deg_to_rad(attaque.vitesse_orbite) * delta
+		var autour := Vector3(cos(angle_orbite), 0.0, sin(angle_orbite)) * attaque.rayon_orbite
+		global_position = centre_orbite.global_position + autour
+		direction = centre_orbite.direction
+		distance_parcourue = centre_orbite.distance_parcourue
+		return
 	var pas := attaque.vitesse_projectile * delta
 	global_position += direction * pas
 	distance_parcourue += pas
@@ -80,13 +91,71 @@ func _quand_un_corps_entre(corps: Node3D) -> void:
 			_exploser()
 		else:
 			_toucher(corps, direction)
+		_apres_impact(corps)
 		queue_free()
 	elif corps is StaticBody3D:
 		# Un mur, un pilier : le projectile s'y écrase (et explose s'il le peut).
 		a_touche = true
 		if attaque.rayon_explosion > 0.0:
 			_exploser()
+		_apres_impact(null)
 		queue_free()
+
+
+# Crée les projectiles en orbite autour de celui-ci (appelé par le lanceur, une fois
+# le projectile placé dans la salle). Ils ont la même attaque et le même lanceur.
+func creer_satellites() -> void:
+	var nombre := attaque.projectiles_en_orbite
+	for i in nombre:
+		var satellite := attaque.scene_projectile.instantiate() as Projectile
+		_copier_reglages(satellite, attaque)
+		satellite.direction = direction
+		satellite.centre_orbite = self
+		satellite.angle_orbite = TAU * i / float(nombre)
+		get_parent().add_child(satellite)
+		var autour := Vector3(cos(satellite.angle_orbite), 0.0, sin(satellite.angle_orbite))
+		satellite.global_position = global_position + autour * attaque.rayon_orbite
+		satellite.reset_physics_interpolation()
+
+
+# Après l'impact : une zone au sol (ex. le feu), et les éclats (le projectile se divise).
+# Ajoutés « en différé » (call_deferred) : on est au milieu d'un calcul de collisions.
+func _apres_impact(cible: Node3D) -> void:
+	var salle := get_parent()
+	if attaque.scene_zone_impact != null:
+		var zone := attaque.scene_zone_impact.instantiate() as ZoneElement
+		zone.element = attaque.elements[0] if not attaque.elements.is_empty() else null
+		zone.source = source
+		zone.position = salle.to_local(Vector3(global_position.x, 0.02, global_position.z))
+		salle.add_child.call_deferred(zone)
+	var eclats := attaque.attaque_eclats
+	if attaque.eclats_a_l_impact <= 0 or eclats == null or eclats.scene_projectile == null:
+		return
+	var nombre := attaque.eclats_a_l_impact
+	for i in nombre:
+		var angle := 0.0
+		if nombre > 1:
+			angle = lerpf(-attaque.ecart_eclats / 2.0, attaque.ecart_eclats / 2.0, i / float(nombre - 1))
+		var eclat := eclats.scene_projectile.instantiate() as Projectile
+		_copier_reglages(eclat, eclats)
+		eclat.direction = direction.rotated(Vector3.UP, deg_to_rad(angle))
+		# Il ne retouche pas tout de suite la cible qu'on vient de frapper.
+		if cible != null:
+			eclat.deja_touches.append(cible)
+		eclat.position = salle.to_local(global_position + eclat.direction * 0.4)
+		salle.add_child.call_deferred(eclat)
+
+
+# Donne à un nouveau projectile (satellite, éclat) les réglages de celui-ci, avec son attaque.
+func _copier_reglages(nouveau: Projectile, son_attaque: Attaque) -> void:
+	nouveau.attaque = son_attaque
+	nouveau.source = source
+	nouveau.groupe_cibles = groupe_cibles
+	nouveau.partie = partie
+	nouveau.numero = numero
+	nouveau.par_sort = par_sort
+	nouveau.multiplicateur_degats = multiplicateur_degats
+	nouveau.quand_cible_touchee = quand_cible_touchee
 
 
 # Le projectile est soufflé (ex. par la Bourrasque) : il disparaît sans rien toucher

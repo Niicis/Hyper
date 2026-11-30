@@ -141,6 +141,8 @@ func lancer() -> void:
 		projectile.multiplicateur_degats = multiplicateur
 		joueur.get_parent().add_child(projectile)
 		projectile.global_position = joueur.global_position + Vector3(0.0, 1.1, 0.0) + direction * 0.7
+		# Boule de feu niv. 2 : des boules en plus qui tournent autour.
+		projectile.creer_satellites()
 	else:
 		# Sort de zone devant soi (bourrasque...) : touche tout ce qui est dans la zone.
 		# La Bourrasque dissipe aussi les projectiles ennemis (ceux qui visent le joueur).

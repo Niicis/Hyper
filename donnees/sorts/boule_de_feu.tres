@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
 [ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="4_feu"]
 [ext_resource type="PackedScene" uid="uid://b2kb18ct73ngx" path="res://acteurs/projectiles/boule_de_feu.tscn" id="5_boule"]
+[ext_resource type="Resource" uid="uid://b45rg3bwloxrj" path="res://donnees/sorts/boule_de_feu_2.tres" id="6_suivant"]
 
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
@@ -34,3 +35,4 @@ couleur = Color(1, 0.42, 0.12, 1)
 attaque = SubResource("Resource_attaque")
 recharge = 4.0
 icone = "🔥"
+niveau_suivant = ExtResource("6_suivant")

@@ -68,6 +68,19 @@ const RAYON_CIBLE: float = 0.4
 @export_range(0.0, 180.0) var ecart_projectiles: float = 0.0
 ## Si coché : le projectile traverse les cibles (il touche chacune une fois) au lieu de s'arrêter.
 @export var perforant: bool = false
+## Projectiles en plus qui tournent autour du premier (ex. Boule de feu niv. 2 : 2).
+@export var projectiles_en_orbite: int = 0
+## Distance (m) et vitesse (degrés par seconde) de leur ronde.
+@export var rayon_orbite: float = 1.1
+@export var vitesse_orbite: float = 300.0
+## À l'impact, le projectile se divise en ce nombre d'éclats, qui partent en éventail vers l'avant
+## (ex. Boule de feu niv. 3 : 3). Les éclats utilisent « Attaque Eclats » (sans éclats : ils ne
+## se divisent pas à leur tour).
+@export var eclats_a_l_impact: int = 0
+@export var attaque_eclats: Attaque
+@export_range(0.0, 360.0) var ecart_eclats: float = 120.0
+## Une zone laissée au sol à l'impact (ex. une zone de feu), avec l'élément de l'attaque.
+@export var scene_zone_impact: PackedScene
 
 @export_group("Objet posé")
 ## Si renseigné, l'attaque pose cet objet aux pieds du lanceur (un piège...) au lieu de frapper.

@@ -118,6 +118,12 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | 💧 **Torrent** | Jet d'eau : 10 dégâts et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | 4 s |
 | 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 5 s** (le personnage prend une teinte violette) | 16 s (12 avant l'étape 56) |
 - **Images** : chaque sort et chaque objet a un **emoji** (cartes, menus, bouton tactile du sort).
+- **Niveaux des sorts** (étapes 58 à 62, demandés le 30/11/2026) : niveau 2 au niveau 10 du joueur, niveau 3 au
+  niveau 20 (voir « Amélioration du sort » plus bas).
+
+  | Sort | Niveau 2 | Niveau 3 |
+  |---|---|---|
+  | 🔥 Boule de feu | **2 boules en plus tournent** autour de la première (1,1 m) | En plus : **explosion plus grande** (3,5 m au lieu de 2,5), **zone de feu** au sol (3 s), et chaque boule **se divise en 3 éclats** (8 dégâts, petite explosion) qui s'éloignent de la cible (ils ne se divisent pas) |
 
 ### Objets
 - Passifs, gardés jusqu'à la fin de la partie (tout repart à zéro au hub). Un objet ne se possède qu'une fois.

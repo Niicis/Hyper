@@ -1190,3 +1190,20 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   (« Niveau Suivant »). Pour trouver le niveau 3, on suit la chaîne : niveau 1 → 2 → 3.
 - **Découper un script trop long** : quand un fichier grossit, on range une partie dans un autre script,
   attaché à un nœud de la scène (ici, le nœud des onglets).
+
+---
+
+## Étape 59 (jalon 5) : La Boule de feu, niveaux 2 et 3
+
+**Ce qu'on a fait**
+- 🔥 **Niveau 2** : deux boules de feu en plus **tournent autour** de la première.
+- 🔥 **Niveau 3** : en plus, l'**explosion est plus grande**, le sol **s'embrase** (une zone de feu de 3 s),
+  et chaque boule **se divise en 3 petites boules** qui partent vers l'avant (elles ne se divisent pas).
+
+**Notions apprises**
+- **Faire tourner un objet autour d'un autre** : à chaque instant, position = centre + (cos, 0, sin) × rayon,
+  avec un angle qui augmente. Quand le centre explose, les satellites continuent tout droit.
+- **Ajouter « en différé »** (`add_child.call_deferred`) : pendant qu'une collision est traitée, Godot
+  préfère qu'on attende la fin du calcul pour ajouter de nouvelles zones de collision.
+- **Des réglages réutilisables** : « Projectiles En Orbite », « Eclats A L Impact », « Scene Zone Impact »
+  sont des réglages d'attaque : une arme de jet pourrait s'en servir un jour, sans code.

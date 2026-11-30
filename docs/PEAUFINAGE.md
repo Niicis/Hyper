@@ -33,6 +33,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Améliorations de niveau** (Ressac, Pas de l'éclair) : à équilibrer ; en imaginer pour le feu et le vent.
 - **Sablier ensorcelé** (malus × 2) : l'étourdissement de la foudre passe à 2 s, à surveiller.
 - **Vendre un niveau** (10 or × niveau) : prix à équilibrer avec ceux du Shopper.
+- **Montée de niveau en deux étapes** (étape 48) : 3 éléments proposés (sur 4) ; les bonus sans élément
+  (Allonge) ne viennent qu'en complément. À revoir : nombre d'éléments, place des bonus généraux.
 - **Plus de 6 niveaux** dans une partie : une fois les 6 bonus pris, les niveaux suivants ne proposent plus rien.
 
 ## Maîtrise des armes

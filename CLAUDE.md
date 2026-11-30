@@ -53,7 +53,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `pendant_roulade` ; le joueur les appelle (`Joueur.preparer_coup()` pour TOUT coup du joueur : épée,
   sort, projectile). Sorts (`Sort` = Attaque + recharge) lancés par `LanceurSort` ; trésor de sort =
   `BonusSort`. `Bonus.est_disponible(joueur)` filtre les tirages. Or : `Joueur.gagner_or()`, pièces
-  `PieceOr`. Écran de choix du HUD (groupe `hud`) : `ModeChoix` NIVEAU / TRESOR / BOUTIQUE.
+  `PieceOr`. Écran de choix du HUD (groupe `hud`) : `ModeChoix` NIVEAU / TRESOR / BOUTIQUE / ELEMENT (montée de
+  niveau : élément d'abord, `Element.icone`/`description`, puis ses bonus ; `CatalogueBonus.disponibles_pour()`).
   Interactions (E ou B) : scène `acteurs/pnj/interaction.tscn` (signal `interagi`).
 - Salle d'essai : `niveaux/bac_a_sable.tscn` (`Jeu.aller_au_bac_a_sable()`), menu `interface/menu_outils.gd`
   construit depuis les catalogues. Pratique pour faire tester une nouveauté.

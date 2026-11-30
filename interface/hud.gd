@@ -15,7 +15,9 @@ class_name Hud
 extends CanvasLayer
 
 # Les trois usages de l'écran de choix.
-enum ModeChoix { NIVEAU, TRESOR, BOUTIQUE }
+# ELEMENT : la 1re étape d'une montée de niveau (choisir un élément) ; NIVEAU : la 2e
+# (choisir une amélioration de cet élément).
+enum ModeChoix { NIVEAU, TRESOR, BOUTIQUE, ELEMENT }
 
 # Temps (s) entre la mort et l'apparition de l'écran (pour voir le personnage tomber).
 const DELAI_ECRAN_MORT: float = 1.2
@@ -61,6 +63,8 @@ var choix_en_cours: bool = false
 var mode_choix: ModeChoix = ModeChoix.NIVEAU
 # Les offres affichées (la boutique les réaffiche après chaque achat).
 var offres_affichees: Array[Bonus] = []
+# Les éléments proposés (1re étape de la montée de niveau).
+var elements_affiches: Array[Element] = []
 # Temps restant avant de pouvoir choisir (0 = on peut choisir).
 var temps_avant_choix: float = 0.0
 
@@ -253,19 +257,88 @@ func _quand_niveau_gagne(_niveau: int) -> void:
 		return
 	niveaux_en_attente += 1
 	if not choix_en_cours:
-		_proposer_bonus()
+		_proposer_niveau()
 
 
-func _proposer_bonus() -> void:
+# Une montée de niveau se fait en deux étapes :
+# 1. choisir un élément parmi 3 tirés au hasard (ceux qui ont encore des bonus à prendre) ;
+# 2. choisir 1 amélioration parmi 3 de cet élément (voir _choisir_element).
+func _proposer_niveau() -> void:
 	niveaux_en_attente -= 1
-	var offres: Array[Bonus] = []
-	if catalogue != null:
-		offres = catalogue.tirer(NOMBRE_DE_CHOIX, joueur.bonus_obtenus, joueur)
-	if offres.is_empty():
-		# Plus aucun bonus disponible : on ne bloque pas le jeu.
+	if catalogue == null:
 		return
 	var titre := "Niveau %d !" % joueur.experience.niveau
-	_afficher_choix(ModeChoix.NIVEAU, titre, "Choisis un bonus", offres)
+	var elements := _elements_proposables()
+	if elements.is_empty():
+		# Plus aucun élément à améliorer : les autres bonus (ex. Allonge), comme avant.
+		var offres := catalogue.tirer(NOMBRE_DE_CHOIX, joueur.bonus_obtenus, joueur)
+		if offres.is_empty():
+			# Plus aucun bonus disponible : on ne bloque pas le jeu.
+			return
+		_afficher_choix(ModeChoix.NIVEAU, titre, "Choisis un bonus", offres)
+		return
+	elements.shuffle()
+	elements_affiches = elements.slice(0, NOMBRE_DE_CHOIX)
+	var aucun: Array[Bonus] = []
+	_afficher_choix(ModeChoix.ELEMENT, titre, "Choisis un élément", aucun)
+
+
+# Les éléments qui ont encore au moins un bonus disponible pour le joueur.
+func _elements_proposables() -> Array[Element]:
+	var elements: Array[Element] = []
+	for bonus in catalogue.disponibles_pour(joueur.bonus_obtenus, joueur):
+		var element := _element_du_bonus(bonus)
+		if element != null and not element in elements:
+			elements.append(element)
+	return elements
+
+
+# L'élément d'un bonus de niveau : celui qu'il pose (bonus d'élément) ou celui qu'il
+# demande (amélioration) ; null s'il n'en a pas (ex. Allonge).
+func _element_du_bonus(bonus: Bonus) -> Element:
+	if bonus is BonusElement:
+		return (bonus as BonusElement).element
+	if bonus is Amelioration:
+		return (bonus as Amelioration).element_requis
+	return null
+
+
+# Jusqu'à 3 bonus de cet élément, tirés au hasard. S'il en manque, on complète avec les
+# bonus qui n'ont pas d'élément (ex. Allonge).
+func _bonus_de_l_element(element: Element) -> Array[Bonus]:
+	var de_l_element: Array[Bonus] = []
+	var sans_element: Array[Bonus] = []
+	for bonus in catalogue.disponibles_pour(joueur.bonus_obtenus, joueur):
+		var son_element := _element_du_bonus(bonus)
+		if son_element == element:
+			de_l_element.append(bonus)
+		elif son_element == null:
+			sans_element.append(bonus)
+	de_l_element.shuffle()
+	sans_element.shuffle()
+	var offres := de_l_element.slice(0, NOMBRE_DE_CHOIX)
+	for bonus in sans_element:
+		if offres.size() >= NOMBRE_DE_CHOIX:
+			break
+		offres.append(bonus)
+	return offres
+
+
+# 1re étape choisie : on propose les améliorations de cet élément (2e étape).
+func _choisir_element(element: Element) -> void:
+	if not _choix_possible():
+		return
+	# call_deferred : on ne remplace pas les cartes pendant que l'une d'elles signale le clic.
+	_afficher_bonus_de_l_element.call_deferred(element)
+
+
+func _afficher_bonus_de_l_element(element: Element) -> void:
+	var offres := _bonus_de_l_element(element)
+	if offres.is_empty():
+		_fermer_choix()
+		return
+	var sous_titre := "Choisis une amélioration : %s" % element.nom_avec_icone()
+	_afficher_choix(ModeChoix.NIVEAU, titre_niveau.text, sous_titre, offres)
 
 
 # Appelée par un coffre : choisir 1 trésor parmi 3 (sorts et objets).
@@ -304,7 +377,7 @@ func _afficher_choix(
 	# La boutique a un bouton « Partir » : on peut acheter plusieurs objets, ou aucun.
 	bouton_partir.visible = mode == ModeChoix.BOUTIQUE
 	# Montée de niveau ou coffre : on peut prendre de l'or au lieu du bonus ou du trésor.
-	bouton_vendre.visible = mode == ModeChoix.NIVEAU or mode == ModeChoix.TRESOR
+	bouton_vendre.visible = mode != ModeChoix.BOUTIQUE
 	bouton_vendre.text = "Prendre de l'or à la place (+%d or)" % _or_de_vente()
 	# On ne peut pas choisir tout de suite (voir DELAI_AVANT_CHOIX). Aucun bouton n'a
 	# le focus pendant ce temps : Espace ou A ne choisissent rien non plus.
@@ -334,6 +407,12 @@ func _remplir_cartes() -> void:
 		ancienne.queue_free()
 	if mode_choix == ModeChoix.BOUTIQUE:
 		sous_titre_choix.text = "Ton or : %d" % joueur.or_possede
+	if mode_choix == ModeChoix.ELEMENT:
+		for element in elements_affiches:
+			var carte_element := _creer_carte_element(element)
+			cartes.add_child(carte_element)
+			carte_element.pressed.connect(_choisir_element.bind(element))
+	# (À l'étape de l'élément, offres_affichees est vide : rien de plus.)
 	for bonus in offres_affichees:
 		var carte := _creer_carte(bonus)
 		cartes.add_child(carte)
@@ -379,16 +458,42 @@ func _creer_carte(bonus: Bonus) -> Button:
 		else:
 			texte += "\n\nPrix : %d or" % prix
 	carte.text = texte
+	_styliser_carte(carte, bonus.couleur)
+	return carte
+
+
+# La carte d'un élément (1re étape de la montée de niveau) : son nom, ce qu'il fait,
+# et combien d'améliorations il propose encore.
+func _creer_carte_element(element: Element) -> Button:
+	var carte := Button.new()
+	if Ecran.est_etroit():
+		carte.custom_minimum_size = Vector2(minf(440.0, Ecran.largeur() - 60.0), 130)
+	else:
+		carte.custom_minimum_size = Vector2(280, 190)
+	var nombre := 0
+	for bonus in catalogue.disponibles_pour(joueur.bonus_obtenus, joueur):
+		if _element_du_bonus(bonus) == element:
+			nombre += 1
+	var reste := "1 amélioration possible" if nombre == 1 else "%d améliorations possibles" % nombre
+	carte.text = "ÉLÉMENT\n%s\n\n%s\n\n%s" % [
+		element.nom_avec_icone(), element.description, reste
+	]
+	_styliser_carte(carte, element.couleur)
+	return carte
+
+
+# L'apparence commune des cartes : texte de la couleur donnée, cadre de la même couleur.
+func _styliser_carte(carte: Button, couleur: Color) -> void:
 	carte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	carte.add_theme_font_size_override("font_size", 17)
-	carte.add_theme_color_override("font_color", bonus.couleur)
+	carte.add_theme_color_override("font_color", couleur)
 	carte.add_theme_color_override("font_hover_color", Color.WHITE)
 	carte.add_theme_color_override("font_focus_color", Color.WHITE)
 	carte.add_theme_color_override("font_disabled_color", COULEUR_GRISEE)
-	# Un cadre de la couleur du bonus (une « StyleBox »).
+	# Un cadre de la couleur de la carte (une « StyleBox »).
 	var cadre := StyleBoxFlat.new()
 	cadre.bg_color = Color(0.1, 0.1, 0.13, 0.95)
-	cadre.border_color = bonus.couleur
+	cadre.border_color = couleur
 	cadre.set_border_width_all(3)
 	cadre.set_corner_radius_all(10)
 	cadre.set_content_margin_all(14)
@@ -400,7 +505,6 @@ func _creer_carte(bonus: Bonus) -> Button:
 	carte.add_theme_stylebox_override("hover", cadre_actif)
 	carte.add_theme_stylebox_override("focus", cadre_actif)
 	carte.add_theme_stylebox_override("pressed", cadre_actif)
-	return carte
 
 
 # L'or rapporté en vendant le bonus de ce niveau, ou le trésor de ce coffre.
@@ -450,7 +554,7 @@ func _fermer_choix() -> void:
 	choix_en_cours = false
 	# D'autres niveaux en attente ? On propose le bonus suivant ; sinon le jeu reprend.
 	while niveaux_en_attente > 0 and not choix_en_cours:
-		_proposer_bonus()
+		_proposer_niveau()
 	if not choix_en_cours:
 		# set_deferred : la pause s'arrête à la fin de l'image en cours. Ainsi, le
 		# bouton utilisé pour choisir (Espace, A...) ne déclenche pas aussi une roulade.

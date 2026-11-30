@@ -7,4 +7,6 @@
 script = ExtResource("1_script")
 nom = "Foudre"
 couleur = Color(0.7, 0.6, 1, 1)
+icone = "⚡"
+description = "Charges de foudre : à 5 charges, l'ennemi est étourdi 1 s."
 statut = ExtResource("2_statut")

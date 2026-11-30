@@ -1006,3 +1006,24 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Une condition de plus** : `index_monde == 0 and numero_salle == 1` dit « première salle du premier
   monde » ; on l'ajoute au tirage du Shopper avec `and not premiere_salle`.
+
+---
+
+## Étape 48 (jalon 5) : Monter de niveau en deux étapes
+
+**Ce qu'on a fait**
+- Quand tu montes de niveau :
+  1. **3 éléments** tirés au hasard te sont proposés (🔥 Feu, ⚡ Foudre, 💨 Vent, 💧 Eau), avec ce
+     qu'ils font et le nombre d'améliorations qui restent ;
+  2. une fois l'élément choisi, **3 améliorations de cet élément** (combo, attaque chargée, spéciale,
+     cartes « Amélioration ») : tu en prends une.
+- On peut toujours « Prendre de l'or à la place », aux deux étapes.
+
+**Notions apprises**
+- **Un écran en deux temps** : le même écran de choix sert deux fois. Choisir un élément ne ferme pas
+  l'écran : il le remplit à nouveau avec d'autres cartes (mode `ELEMENT`, puis mode `NIVEAU`).
+- **Trier selon une propriété** : pour chaque bonus, on regarde son élément (`_element_du_bonus`) et
+  on ne garde que ceux de l'élément choisi.
+- **`slice(0, 3)`** : les 3 premiers éléments d'une liste (après l'avoir mélangée avec `shuffle()`).
+- **Ne pas recopier du code** : les deux sortes de cartes (bonus, élément) partagent leur apparence
+  grâce à `_styliser_carte()`.

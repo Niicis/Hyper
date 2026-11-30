@@ -7,4 +7,6 @@
 script = ExtResource("1_script")
 nom = "Feu"
 couleur = Color(1, 0.42, 0.12, 1)
+icone = "🔥"
+description = "Brûlure : des dégâts chaque seconde, plus forts à chaque coup (jusqu'à 10 cumuls)."
 statut = ExtResource("2_statut")

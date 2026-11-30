@@ -9,6 +9,10 @@ extends Resource
 @export var nom: String = "Élément"
 ## Couleur de l'élément (zone d'attaque, lame, textes...).
 @export var couleur: Color = Color(1, 1, 1)
+## Son emoji (ex. 🔥), affiché sur sa carte quand on monte de niveau.
+@export var icone: String = ""
+## Ce qu'il fait, en une ou deux phrases (carte de la montée de niveau).
+@export_multiline var description: String = ""
 ## Le statut posé sur la cible à chaque coup (brûlure, charge de foudre...).
 ## Peut rester vide : le vent, par exemple, ne pose pas de statut.
 @export var statut: Statut
@@ -21,3 +25,8 @@ extends Resource
 ## ramasse, ou blesse l'ennemi qui la touche).
 @export var scene_orbe: PackedScene
 @export var coups_par_orbe: int = 5
+
+
+# Le nom précédé de son emoji : « 🔥 Feu ».
+func nom_avec_icone() -> String:
+	return nom if icone.is_empty() else "%s %s" % [icone, nom]

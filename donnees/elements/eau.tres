@@ -8,6 +8,8 @@
 script = ExtResource("1_script")
 nom = "Eau"
 couleur = Color(0.3, 0.6, 1, 1)
+icone = "💧"
+description = "Mouillé : à 5 cumuls, des gouttes jaillissent vers les ennemis. Tous les 5 coups, une orbe d'eau qui soigne."
 statut = ExtResource("2_statut")
 scene_orbe = ExtResource("3_orbe")
 coups_par_orbe = 5

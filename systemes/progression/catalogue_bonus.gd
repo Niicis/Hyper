@@ -13,6 +13,17 @@ extends Resource
 # pas disponibles pour ce joueur (objet déjà possédé, sort déjà équipé...), ni ceux
 # qui n'ont pas encore été débloqués chez la Collectionneuse.
 func tirer(nombre: int, exclus: Array[Bonus], joueur: Joueur = null) -> Array[Bonus]:
+	var disponibles := disponibles_pour(exclus, joueur)
+	# shuffle() mélange la liste, comme un paquet de cartes.
+	disponibles.shuffle()
+	var tirage: Array[Bonus] = []
+	for i in mini(nombre, disponibles.size()):
+		tirage.append(disponibles[i])
+	return tirage
+
+
+# Tous les bonus qu'on peut proposer à ce joueur (mêmes règles que tirer(), sans hasard).
+func disponibles_pour(exclus: Array[Bonus], joueur: Joueur = null) -> Array[Bonus]:
 	var disponibles: Array[Bonus] = []
 	for un_bonus in bonus:
 		if un_bonus == null or un_bonus in exclus:
@@ -22,9 +33,4 @@ func tirer(nombre: int, exclus: Array[Bonus], joueur: Joueur = null) -> Array[Bo
 		if not Progression.est_debloque_contenu(un_bonus.contenu_a_debloquer()):
 			continue
 		disponibles.append(un_bonus)
-	# shuffle() mélange la liste, comme un paquet de cartes.
-	disponibles.shuffle()
-	var tirage: Array[Bonus] = []
-	for i in mini(nombre, disponibles.size()):
-		tirage.append(disponibles[i])
-	return tirage
+	return disponibles

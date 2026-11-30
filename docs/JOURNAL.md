@@ -785,3 +785,25 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   de l'arme), l'objet sait exactement quels coups renforcer.
 - **Un réglage pour plus tard** : la case « Aussi Ceux De L Arme » permettrait de faire un autre
   objet qui renforce TOUS les projectiles, sans écrire de code.
+
+---
+
+## Étape 35 (jalon 5) : Fiole d'averse et Allonge
+
+**Ce qu'on a fait**
+- 🧪 **Fiole d'averse** (objet, à débloquer : 35 Essence ; 45 or) : quand une **attaque ou un
+  sort** touche un ennemi **déjà mouillé**, une goutte d'eau jaillit de lui et file vers l'ennemi
+  le plus proche (6 dégâts).
+- 🎯 **Allonge** (amélioration, sur les cartes de niveau, sans élément demandé) : l'**attaque
+  chargée** porte **50 % plus loin** (tourbillon plus large pour l'épée, kunai qui vont plus loin).
+
+**Notions apprises**
+- **Éviter une réaction en chaîne sans fin** : la goutte touche un ennemi mouillé... qui ferait
+  jaillir une goutte, qui toucherait un ennemi mouillé... Pour l'empêcher, chaque coup dit d'où
+  il vient : `partie` (0 ou plus = l'arme) et `par_sort` (un sort). Les gouttes ne sont ni l'un
+  ni l'autre : elles ne déclenchent pas la Fiole.
+- **« Avant » ou « après » le coup** : quand le coup arrive, l'ennemi note ses statuts AVANT
+  qu'on lui en ajoute (`coup.statuts_avant`). Ainsi, le premier coup d'eau (qui le mouille)
+  ne compte pas : il faut qu'il soit déjà mouillé.
+- **Ne pas recopier du code** : les gouttes de l'éclatement et celles de la Fiole sont créées
+  par la même fonction, `Statuts.lancer_eclats()`.

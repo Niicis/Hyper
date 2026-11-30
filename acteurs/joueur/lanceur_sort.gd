@@ -102,6 +102,7 @@ func lancer() -> void:
 		projectile.source = joueur
 		projectile.direction = direction
 		projectile.groupe_cibles = &"ennemis"
+		projectile.par_sort = true
 		joueur.get_parent().add_child(projectile)
 		projectile.global_position = joueur.global_position + Vector3(0.0, 1.1, 0.0) + direction * 0.7
 	else:
@@ -112,6 +113,7 @@ func lancer() -> void:
 		for cible in attaque.trouver_cibles(joueur, direction, &"ennemis"):
 			if cible.has_method("recevoir_coup"):
 				var coup := attaque.creer_coup(joueur, cible.global_position - joueur.global_position)
+				coup.par_sort = true
 				joueur.preparer_coup(coup, -1, 0)
 				cible.call("recevoir_coup", coup)
 		visuel_arc.montrer(attaque, 0.5)

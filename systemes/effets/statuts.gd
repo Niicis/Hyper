@@ -158,20 +158,34 @@ func eclater_tout() -> void:
 			_eclater(actif)
 
 
-# Un projectile par cumul, autour du porteur ; après un court délai, chacun part vers
-# l'un des ennemis les plus proches (le 1er vers le plus proche, le 2e vers le suivant...).
+# Un projectile par cumul, autour du porteur (voir lancer_eclats).
 func _eclater(actif: StatutActif) -> void:
+	lancer_eclats(actif.statut, actif.source, actif.cumuls)
+
+
+# Les statuts actifs en ce moment (leur « tag », ex. &"mouille").
+func tags_actifs() -> Array[StringName]:
+	var tags: Array[StringName] = []
+	for cle in actifs.keys():
+		tags.append(StringName(cle))
+	return tags
+
+
+# Fait jaillir « nombre » projectiles du statut (ex. des gouttes d'eau), autour du porteur ;
+# après un court délai, chacun part vers l'un des ennemis les plus proches (le 1er vers le
+# plus proche, le 2e vers le suivant...). Utilisé quand un statut éclate, et par des objets
+# (Fiole d'averse).
+func lancer_eclats(statut: Statut, source_eclats: Node3D, nombre: int) -> void:
 	var porteur := get_parent() as Node3D
-	var statut := actif.statut
-	if porteur == null or statut.attaque_eclatement == null:
+	if porteur == null or statut.scene_eclatement == null or statut.attaque_eclatement == null:
 		return
 	var groupe := &"ennemis" if porteur is Ennemi else &"joueur"
 	var cibles := _les_plus_proches(porteur, groupe)
 	# Personne d'autre : les gouttes retombent sur le porteur lui-même (s'il est encore là).
 	if cibles.is_empty() and porteur.is_in_group(groupe):
 		cibles.append(porteur)
-	var source: Node3D = actif.source if is_instance_valid(actif.source) else null
-	for i in actif.cumuls:
+	var source: Node3D = source_eclats if is_instance_valid(source_eclats) else null
+	for i in nombre:
 		var projectile := statut.scene_eclatement.instantiate() as ProjectileChercheur
 		projectile.attaque = statut.attaque_eclatement
 		projectile.source = source
@@ -184,7 +198,7 @@ func _eclater(actif: StatutActif) -> void:
 				projectile.ignore = null
 		porteur.get_parent().add_child(projectile)
 		# En cercle au-dessus du porteur.
-		var angle := TAU * i / float(actif.cumuls)
+		var angle := TAU * i / float(nombre)
 		var autour := Vector3(cos(angle) * 0.8, 1.6, sin(angle) * 0.8)
 		projectile.global_position = porteur.global_position + autour
 		projectile.reset_physics_interpolation()

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ObjetEclatsSurCoup" format=3 uid="uid://bv8prtsh1lcgb"]
+
+[ext_resource type="Script" uid="uid://ofwrvcljedh7" path="res://systemes/objets/objet_eclats_sur_coup.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://buj0dewi051yc" path="res://donnees/statuts/mouille.tres" id="2_mouille"]
+
+[resource]
+script = ExtResource("1_script")
+statut = ExtResource("2_mouille")
+nombre = 1
+prix = 45
+nom = "Fiole d'averse"
+description = "Quand une attaque ou un sort touche un ennemi déjà mouillé, une goutte d'eau jaillit de lui et file vers l'ennemi le plus proche (6 dégâts)."
+couleur = Color(0.45, 0.75, 1, 1)
+icone = "🧪"

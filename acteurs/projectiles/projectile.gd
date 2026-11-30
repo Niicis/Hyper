@@ -24,6 +24,8 @@ var groupe_cibles: StringName = &"joueur"
 # la place du coup dans le combo (1, 2, 3 ; 0 sinon). Les objets du joueur en ont besoin.
 var partie: int = -1
 var numero: int = 0
+# Vrai si un sort du joueur l'a lancé (boule de feu, torrent...).
+var par_sort: bool = false
 # Fonction appelée à chaque cible touchée (le joueur s'en sert pour compter
 # l'utilisation de son arme). Un « Callable » est une fonction rangée dans une variable.
 var quand_cible_touchee: Callable
@@ -131,6 +133,7 @@ func _creer_coup(sens: Vector3) -> Coup:
 	var tireur: Node3D = source if is_instance_valid(source) else null
 	var coup := attaque.creer_coup(tireur, sens)
 	coup.par_projectile = true
+	coup.par_sort = par_sort
 	if tireur is Joueur:
 		(tireur as Joueur).preparer_coup(coup, partie, numero)
 	return coup

@@ -181,6 +181,8 @@ func direction_regard() -> Vector3:
 func recevoir_coup(coup: Coup) -> void:
 	if etat == Etat.MORT:
 		return
+	# On note ses statuts d'avant le coup (ex. la Fiole d'averse : « déjà mouillé ? »).
+	coup.statuts_avant = statuts.tags_actifs()
 	dernier_attaquant = coup.source
 	if coup.source is Joueur:
 		Statistiques.noter_coup_porte(coup)

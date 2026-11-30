@@ -120,7 +120,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   et `quand_statut_pose(joueur, ennemi, statut)` (appelé par `Statuts.appliquer`) ;
   `quand_ennemi_vaincu` est appelé AVANT que les statuts de l'ennemi soient effacés. Outil
   `Objet.ennemi_le_plus_proche()`. `Coup.par_projectile` : le coup vient d'un projectile (partie -1 =
-  sort ou élément, sinon arme ; ex. `ObjetDegatsProjectiles`). Mini-boss : `Boss` (colère à 50 %, onde de choc = `scene_posee`
+  sort ou élément, sinon arme ; ex. `ObjetDegatsProjectiles`). `Coup.par_sort` (sort du joueur),
+  `Coup.statuts_avant` (tags des statuts de l'ennemi avant le coup) ; `Statuts.lancer_eclats()` fait
+  jaillir des projectiles d'un statut (ex. `ObjetEclatsSurCoup`). Portée d'une partie du set :
+  `AmeliorationPortee`. Mini-boss : `Boss` (colère à 50 %, onde de choc = `scene_posee`
   `OndeDeChoc`, invocations dans le groupe `invocations`, `invocation_des_le_debut`). Loup-garou =
   `loup_garou.tscn` (scène héritée de `boss.tscn`). Zone en rectangle : `Attaque.largeur_rectangle`. `Hud.annoncer(texte)` pour un message.
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,

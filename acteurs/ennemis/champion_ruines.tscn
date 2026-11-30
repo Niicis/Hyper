@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bktymbgaij2al"]
+
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="1_base"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_champion"]
+radius = 0.8
+height = 2.7
+
+[node name="ChampionRuines" instance=ExtResource("1_base")]
+vitesse = 2.6
+couleur = Color(0.62, 0.47, 0.27, 1)
+or_donne = 25
+essence_donnee = 6
+experience_donnee = 60.0
+nom_annonce = "Le Champion des Ruines"
+seuil_colere = 0.0
+attaque_onde = null
+attaque_invocation = null
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+mesh = SubResource("CapsuleMesh_champion")
+
+[node name="PointsDeVie" parent="."]
+maximum = 300.0
+
+[node name="Statuts" parent="."]
+multiplicateur_cumuls = 2

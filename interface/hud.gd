@@ -32,6 +32,8 @@ const COULEUR_SECTION: Color = Color(1, 0.85, 0.35)
 const COULEUR_TEXTE: Color = Color(0.9, 0.9, 0.95)
 const COULEUR_GRISEE: Color = Color(0.5, 0.5, 0.55)
 const COULEUR_ESSENCE: Color = Color(0.45, 0.85, 1.0)
+# La couleur habituelle des annonces (jaune doré).
+const COULEUR_ANNONCE: Color = Color(1, 0.85, 0.35)
 # Or gagné en « vendant » le bonus d'un niveau : 10 × le niveau atteint.
 const OR_PAR_NIVEAU_VENDU: int = 10
 # Or gagné en « vendant » le trésor d'un coffre : 10 × le niveau du joueur.
@@ -225,15 +227,17 @@ func _quand_coup_debloque(_arme: Arme, attaque: Attaque) -> void:
 
 
 # Pour les autres nœuds du jeu (ex. le mini-boss qui s'énerve).
-func annoncer(texte: String) -> void:
-	_annoncer(texte)
+func annoncer(texte: String, couleur: Color = COULEUR_ANNONCE) -> void:
+	_annoncer(texte, couleur)
 
 
 # Affiche un message en haut de l'écran pendant quelques secondes, puis l'efface.
-func _annoncer(texte: String) -> void:
+# (La couleur : jaune d'habitude ; rouge pour la maison de monstres.)
+func _annoncer(texte: String, couleur: Color = COULEUR_ANNONCE) -> void:
 	if animation_annonce != null:
 		animation_annonce.kill()
 	annonce.text = texte
+	annonce.add_theme_color_override("font_color", couleur)
 	annonce.modulate.a = 1.0
 	annonce.visible = true
 	animation_annonce = create_tween()

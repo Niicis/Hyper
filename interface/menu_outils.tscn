@@ -12,6 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://d0ans3st185bp" path="res://acteurs/ennemis/golem_glace.tscn" id="10_ennemi"]
 [ext_resource type="PackedScene" uid="uid://c67k70yoemlo" path="res://acteurs/ennemis/esprit_blizzard.tscn" id="11_ennemi"]
 [ext_resource type="PackedScene" uid="uid://rdvx46m4mgnv" path="res://acteurs/ennemis/loup_garou.tscn" id="12_ennemi"]
+[ext_resource type="PackedScene" uid="uid://bktymbgaij2al" path="res://acteurs/ennemis/champion_ruines.tscn" id="13_ennemi"]
+[ext_resource type="PackedScene" uid="uid://blodxgethph8p" path="res://acteurs/ennemis/loup_alpha.tscn" id="14_ennemi"]
+[ext_resource type="PackedScene" uid="uid://bhxl1m40m2exh" path="res://acteurs/ennemis/colosse_os.tscn" id="15_ennemi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panneau"]
 content_margin_left = 24.0
@@ -34,7 +37,7 @@ visible = false
 process_mode = 3
 layer = 5
 script = ExtResource("1_menu")
-ennemis = Array[PackedScene]([ExtResource("4_ennemi"), ExtResource("5_ennemi"), ExtResource("6_ennemi"), ExtResource("7_ennemi"), ExtResource("8_ennemi"), ExtResource("9_ennemi"), ExtResource("10_ennemi"), ExtResource("11_ennemi"), ExtResource("12_ennemi")])
+ennemis = Array[PackedScene]([ExtResource("4_ennemi"), ExtResource("5_ennemi"), ExtResource("6_ennemi"), ExtResource("7_ennemi"), ExtResource("8_ennemi"), ExtResource("9_ennemi"), ExtResource("10_ennemi"), ExtResource("11_ennemi"), ExtResource("12_ennemi"), ExtResource("13_ennemi"), ExtResource("14_ennemi"), ExtResource("15_ennemi")])
 catalogue_elements = ExtResource("2_elements")
 catalogue_tresors = ExtResource("3_tresors")
 

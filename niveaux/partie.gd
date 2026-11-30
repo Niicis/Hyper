@@ -23,6 +23,9 @@ extends Node3D
 
 ## Essence donnée en plus quand on gagne la partie (mini-boss vaincu).
 @export var prime_victoire: int = 25
+## Les événements de salle possibles (ex. la maison de monstres), tirés en entrant dans
+## une salle de combat (pas celle du boss, ni la fontaine).
+@export var evenements: Array[EvenementSalle] = []
 
 @export_group("Nœuds de la scène")
 @export var joueur: Joueur
@@ -40,6 +43,8 @@ var monde: Monde = null
 var numero_salle: int = 0
 var salle_actuelle: Salle = null
 var type_actuel: TypeSalle = null
+# L'événement de la salle actuelle (maison de monstres...), ou null.
+var evenement_actuel: EvenementSalle = null
 # Le tirage au hasard des portes et des plans de salle.
 var hasard := RandomNumberGenerator.new()
 
@@ -82,10 +87,16 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	salle_actuelle.type = type
 	# Les ennemis des mondes suivants sont plus solides.
 	salle_actuelle.multiplicateur_vie = monde.multiplicateur_vie_ennemis
+	# Un événement de salle ? (une maison de monstres, une fois sur dix...)
+	evenement_actuel = _tirer_evenement(type)
+	salle_actuelle.evenement = evenement_actuel
+	if evenement_actuel != null and evenement_actuel.avec_mini_boss:
+		salle_actuelle.mini_boss = monde.mini_boss
 	# Les couleurs du monde (le Glacier : sol et murs de glace...).
 	monde.habiller(salle_actuelle)
 	conteneur_salle.add_child(salle_actuelle)
 	salle_actuelle.vague_lancee.connect(_quand_vague_lancee)
+	salle_actuelle.mini_boss_apparu.connect(_quand_mini_boss_apparu)
 	salle_actuelle.terminee.connect(_quand_salle_terminee)
 	# 3. On place le joueur à l'entrée, et la caméra le rejoint d'un coup.
 	joueur.global_position = salle_actuelle.point_depart.global_position
@@ -95,12 +106,41 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	joueur.reset_physics_interpolation()
 	camera.recentrer()
 	_afficher(_titre_salle())
+	# L'événement s'annonce en grand, dans sa couleur (rouge pour la maison de monstres).
+	if evenement_actuel != null:
+		hud.annoncer(evenement_actuel.annonce, evenement_actuel.couleur)
 
 
 func _titre_salle() -> String:
 	if type_actuel == monde.type_boss:
 		return "%s : %s !" % [monde.nom, type_actuel.nom]
-	return "%s · salle %d / %d : %s" % [monde.nom, numero_salle, monde.nombre_salles, type_actuel.nom]
+	var titre := "%s · salle %d / %d : %s" % [
+		monde.nom, numero_salle, monde.nombre_salles, type_actuel.nom
+	]
+	if evenement_actuel != null:
+		titre += "  —  %s !" % evenement_actuel.nom
+	return titre
+
+
+# Un événement pour cette salle ? Seulement une salle de combat (avec des vagues),
+# pas celle du boss. Chaque événement a sa chance (0,1 = une fois sur dix).
+func _tirer_evenement(type: TypeSalle) -> EvenementSalle:
+	if type == monde.type_boss or type.vagues.is_empty():
+		return null
+	for evenement in evenements:
+		if hasard.randf() < evenement.chance:
+			return evenement
+	return null
+
+
+# Le mini-boss de la maison de monstres surgit : on l'annonce (dans la couleur de l'événement).
+func _quand_mini_boss_apparu(mini_boss: Ennemi) -> void:
+	var nom := "Un mini-boss"
+	if mini_boss is Boss:
+		nom = (mini_boss as Boss).nom_annonce
+	var couleur := evenement_actuel.couleur if evenement_actuel != null else Color(1, 0.2, 0.15)
+	hud.annoncer("%s surgit !" % nom, couleur)
+	_afficher("%s  —  %s surgit !" % [_titre_salle(), nom])
 
 
 func _quand_vague_lancee(numero: int, total: int) -> void:

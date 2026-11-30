@@ -278,6 +278,23 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - Boss du dernier monde vaincu : écran **« Victoire ! »** puis retour au hub. Le tableau de fin indique
   le monde et la salle atteints (« Le Glacier · salle 3 / 6 »).
 
+### Événements de salle : la maison de monstres (étape 44)
+- En entrant dans une salle de **combat** (combat, combat difficile, salle au trésor ; **pas** la salle du
+  boss ni la fontaine), la partie tire les événements : **1 chance sur 10** d'une **maison de monstres**.
+- Elle s'annonce **en rouge** en grand (« MAISON DE MONSTRES ! ») et dans le menu Pause (titre de la salle).
+- Chaque vague a **deux fois plus d'ennemis**. Après la dernière vague, le **mini-boss du monde** surgit
+  (au point d'apparition le plus éloigné du joueur, annoncé en rouge) ; la salle est finie quand il est vaincu.
+- Mini-boss des maisons de monstres (scènes héritées de `boss.tscn`, 2 fois plus de cumuls pour
+  l'étourdir, PV réglés à la main) :
+
+  | Monde | Mini-boss | PV | Attaques |
+  |---|---|---|---|
+  | Ruines | **Champion des Ruines** (pierre bronze) | 300 | Balayage tout autour, charge. Pas de colère |
+  | Glacier | **Loup alpha** (gris glacé, rapide) | 380 | Morsure (rectangle, 22), bond (7 m, 20), hurlement : 2 loups des glaces dès le début (3 au plus) |
+  | Crypte | **Colosse d'os** (couleur d'os, lent) | 500 | Fauchage tout autour (25), charge ; à 50 % : lueur verte, plus rapide, **onde maudite** |
+- Données : `donnees/evenements/*.tres` (`EvenementSalle` : chance, multiplicateur des vagues, mini-boss
+  oui/non, annonce, couleur), liste « Evenements » de la partie ; `Monde.mini_boss`.
+
 ### Fin de partie : le tableau de statistiques
 Affiché après la mort **et** après la victoire, avant le retour au hub.
 - **Résumé** : durée (les pauses ne comptent pas), salle atteinte, niveau atteint, ennemis vaincus.

@@ -946,3 +946,26 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Brancher un objet sur un crochet existant** : il suffit de remplacer `quand_ennemi_vaincu()`,
   que le joueur appelle déjà pour tous ses objets. Le lanceur de sorts a juste reçu une petite
   fonction, `recuperer_utilisations()`.
+
+---
+
+## Étape 44 (jalon 5) : La maison de monstres
+
+**Ce qu'on a fait**
+- Un **événement de salle** : en entrant dans une salle de combat (pas le boss ni la fontaine),
+  **1 chance sur 10** de tomber sur une **maison de monstres**, annoncée **en rouge**.
+- Chaque vague a **deux fois plus d'ennemis**, puis le **mini-boss du monde** surgit :
+  - Ruines : le **Champion des Ruines** (balayage, charge) ;
+  - Glacier : le **Loup alpha** (morsure, bond, il appelle 2 loups des glaces) ;
+  - Crypte : le **Colosse d'os** (fauchage, charge ; à 50 % : lueur verte et onde maudite).
+- Les trois mini-boss sont aussi au pupitre du bac à sable.
+
+**Notions apprises**
+- **Un nouveau type de données** (`EvenementSalle`) : la chance, le multiplicateur des vagues, le
+  mini-boss... Un autre événement plus tard (une salle piégée, une salle dorée) = un nouveau fichier.
+- **Un signal de plus** : la salle prévient la partie quand le mini-boss apparaît
+  (`mini_boss_apparu`), et la partie l'annonce. La salle n'a pas besoin de connaître le HUD.
+- **Une valeur par défaut** : `annoncer(texte, couleur = jaune)` : on peut donner une couleur, ou
+  pas ; sans couleur, c'est le jaune habituel.
+- **Tester un événement rare** : dans Godot, ouvre `donnees/evenements/maison_de_monstres.tres`,
+  mets « Chance » à 1 (toujours), teste, puis remets 0,1.

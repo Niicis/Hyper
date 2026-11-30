@@ -11,6 +11,7 @@ class_name Salle
 extends Node3D
 
 signal vague_lancee(numero: int, total: int)
+signal mini_boss_apparu(mini_boss: Ennemi)
 signal terminee
 
 ## Où le joueur arrive dans la salle.
@@ -24,6 +25,11 @@ signal terminee
 var type: TypeSalle = null
 # Les points de vie des ennemis sont multipliés par ce nombre (réglé par la partie, selon le monde).
 var multiplicateur_vie: float = 1.0
+# Un événement de salle (ex. la maison de monstres), tiré par la partie ; null = aucun.
+var evenement: EvenementSalle = null
+# Le mini-boss qui apparaît après la dernière vague (null = aucun), et s'il est déjà là.
+var mini_boss: PackedScene = null
+var mini_boss_lance: bool = false
 var vagues_lancees: int = 0
 var est_terminee: bool = false
 
@@ -38,6 +44,9 @@ func _physics_process(_delta: float) -> void:
 		return
 	if vagues_lancees < type.vagues.size():
 		_lancer_vague()
+	elif mini_boss != null and not mini_boss_lance:
+		# Toutes les vagues sont vaincues : le mini-boss surgit (maison de monstres).
+		_lancer_mini_boss()
 	else:
 		est_terminee = true
 		terminee.emit()
@@ -54,6 +63,9 @@ func positions_portes() -> Array[Vector3]:
 
 func _lancer_vague() -> void:
 	var nombre := type.vagues[vagues_lancees]
+	# Un événement peut augmenter le nombre d'ennemis (maison de monstres : × 2).
+	if evenement != null:
+		nombre = roundi(nombre * evenement.multiplicateur_vagues)
 	vagues_lancees += 1
 	vague_lancee.emit(vagues_lancees, type.vagues.size())
 	if type.ennemis.is_empty() or points_apparition == null:
@@ -67,17 +79,42 @@ func _lancer_vague() -> void:
 		# On tire un ennemi au hasard dans la liste, puis
 		# instantiate() fabrique un nouvel exemplaire de sa scène.
 		var scene: PackedScene = type.ennemis.pick_random()
-		var ennemi := scene.instantiate() as Ennemi
-		ennemi.experience_donnee *= type.multiplicateur_experience
-		# Plus de points de vie dans les mondes suivants ; un boss garde les siens, mais
-		# renforce les créatures qu'il invoque.
-		if ennemi is Boss:
-			(ennemi as Boss).multiplicateur_vie_invocations = multiplicateur_vie
-		else:
-			ennemi.renforcer_vie(multiplicateur_vie)
-		add_child(ennemi)
 		# Si plusieurs ennemis partagent un point, on les décale un peu.
 		var decalage := Vector3.ZERO
 		if i >= points.size():
 			decalage = Vector3(randf_range(-1.0, 1.0), 0.0, randf_range(-1.0, 1.0))
-		ennemi.global_position = point.global_position + decalage
+		_faire_apparaitre(scene, point.global_position + decalage)
+
+
+# Fabrique un ennemi de cette scène et le place à cette position.
+func _faire_apparaitre(scene: PackedScene, position_apparition: Vector3) -> Ennemi:
+	# instantiate() fabrique un nouvel exemplaire de la scène.
+	var ennemi := scene.instantiate() as Ennemi
+	ennemi.experience_donnee *= type.multiplicateur_experience
+	# Plus de points de vie dans les mondes suivants ; un boss garde les siens, mais
+	# renforce les créatures qu'il invoque.
+	if ennemi is Boss:
+		(ennemi as Boss).multiplicateur_vie_invocations = multiplicateur_vie
+	else:
+		ennemi.renforcer_vie(multiplicateur_vie)
+	add_child(ennemi)
+	ennemi.global_position = position_apparition
+	return ennemi
+
+
+# Le mini-boss apparaît au point d'apparition le plus éloigné du joueur.
+func _lancer_mini_boss() -> void:
+	mini_boss_lance = true
+	if points_apparition == null or points_apparition.get_child_count() == 0:
+		return
+	var joueur := get_tree().get_first_node_in_group(&"joueur") as Node3D
+	var meilleur := points_apparition.get_child(0) as Node3D
+	if joueur != null:
+		for repere in points_apparition.get_children():
+			var point := repere as Node3D
+			var plus_loin := point.global_position.distance_to(joueur.global_position) \
+				> meilleur.global_position.distance_to(joueur.global_position)
+			if plus_loin:
+				meilleur = point
+	var ennemi := _faire_apparaitre(mini_boss, meilleur.global_position)
+	mini_boss_apparu.emit(ennemi)

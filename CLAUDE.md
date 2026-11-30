@@ -43,6 +43,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   matériaux appliqués aux nœuds Sol/Murs/Obstacles des plans, ciel, lumière, `multiplicateur_vie_ennemis`
   appliqué par la salle via `Ennemi.renforcer_vie()` avant `add_child`, sauf aux boss). Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
   PointDepart / PointsApparition / PointsPortes). Types de salle : `donnees/salles/*.tres` (`TypeSalle`).
+  Événements de salle : `EvenementSalle` (`donnees/evenements/`, liste `evenements` de la partie), tirés
+  par `partie._tirer_evenement()` ; `Salle.evenement` (vagues × n), `Salle.mini_boss` = `Monde.mini_boss`
+  après la dernière vague (signal `mini_boss_apparu`). `Hud.annoncer(texte, couleur)`.
 - Les ennemis héritent de `Ennemi` et remplacent ses « crochets » : `_poursuivre()`, `_choisir_attaque()`,
   `_debut_attaque_active()`, `_toucher_les_cibles()`. Variantes d'un même ennemi = scènes héritées
   (ex. `elementaire_feu.tscn`). `TypeSalle.ennemis` : liste tirée au hasard (répéter = plus fréquent).

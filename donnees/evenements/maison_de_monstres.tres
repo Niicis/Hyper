@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EvenementSalle" format=3 uid="uid://cijimx6q6dxh3"]
+
+[ext_resource type="Script" uid="uid://skdfmk2e1nnd" path="res://systemes/partie/evenement_salle.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Maison de monstres"
+annonce = "MAISON DE MONSTRES !
+Deux fois plus d'ennemis... et un mini-boss à la fin."
+couleur = Color(1, 0.2, 0.15, 1)
+chance = 0.1
+multiplicateur_vagues = 2.0
+avec_mini_boss = true

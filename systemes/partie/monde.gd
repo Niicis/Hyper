@@ -16,6 +16,8 @@ extends Resource
 @export var types_au_choix: Array[TypeSalle] = []
 ## Le type de la salle du boss du monde.
 @export var type_boss: TypeSalle
+## Le mini-boss du monde, qui surgit à la fin d'une « maison de monstres » (événement de salle).
+@export var mini_boss: PackedScene
 ## Les points de vie des ennemis de ce monde sont multipliés par ce nombre (1,5 = + 50 %).
 ## Pas ceux du boss (réglés à la main), mais bien ceux des créatures qu'il invoque.
 @export var multiplicateur_vie_ennemis: float = 1.0

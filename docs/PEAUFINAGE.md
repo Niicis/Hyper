@@ -78,6 +78,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - « Soins reçus (hors fontaine) » vaut toujours 0 tant qu'il n'existe pas d'autre source de soin.
 
 ## Combat et ennemis
+- **Maison de monstres** : chance (1/10), vagues × 2, récompenses (pas de bonus particulier à part
+  l'expérience et l'or en plus) ; mini-boss à équilibrer (Champion 300 PV, Loup alpha 380, Colosse 500).
+  Pour la tester : mettre « Chance » à 1 dans `donnees/evenements/maison_de_monstres.tres`.
 - **Étourdissement à chaque coup** : pour le prototype, chaque coup interrompt l'ennemi. À revoir
   (certains ennemis pourraient résister, sinon le joueur peut les « bloquer » en frappant sans arrêt).
 - **Déplacement des ennemis** : ils foncent tout droit et peuvent rester coincés derrière un pilier

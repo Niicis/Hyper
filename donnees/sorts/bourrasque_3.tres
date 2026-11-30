@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="Sort" format=3 uid="uid://tsv7nntqyafm"]
+
+[ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="1_sort"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="4_vent"]
+
+[sub_resource type="Resource" id="Resource_attaque"]
+script = ExtResource("2_attaque")
+nom = "Bourrasque"
+degats = 24.0
+recul = 8.0
+portee = 5.0
+angle = 160.0
+duree_preparation = 0.0
+duree_active = 0.1
+duree_recuperation = 0.0
+elements = Array[ExtResource("3_element")]([ExtResource("4_vent")])
+annule_projectiles = true
+avancee = 0.0
+facteur_deplacement = 1.0
+couleur = Color(0.7, 1, 0.85, 1)
+
+[sub_resource type="Resource" id="Resource_echo"]
+script = ExtResource("2_attaque")
+nom = "Vent persistant"
+degats = 16.0
+recul = 5.0
+portee = 5.0
+angle = 160.0
+duree_preparation = 0.0
+duree_active = 0.1
+duree_recuperation = 0.0
+elements = Array[ExtResource("3_element")]([ExtResource("4_vent")])
+annule_projectiles = true
+avancee = 0.0
+facteur_deplacement = 1.0
+couleur = Color(0.7, 1, 0.85, 1)
+
+[resource]
+script = ExtResource("1_sort")
+nom = "Bourrasque"
+description = "Souffle un vent sur 160° devant toi (300 % des dégâts) qui repousse violemment les ennemis et dissipe leurs projectiles ; le vent souffle encore 3 fois (une par seconde, 200 %)."
+couleur = Color(0.7, 1, 0.85, 1)
+attaque = SubResource("Resource_attaque")
+echos = 3
+intervalle_echos = 1.0
+attaque_echo = SubResource("Resource_echo")
+recharge = 5.0
+icone = "💨"
+niveau = 3
+description_amelioration = "Le vent souffle sur 160° et inflige 300 % des dégâts ; ensuite, il continue de souffler devant toi une fois par seconde pendant 3 s (200 % des dégâts)."

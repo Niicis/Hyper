@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
 [ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
 [ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="4_vent"]
+[ext_resource type="Resource" uid="uid://dwdopkvwlacym" path="res://donnees/sorts/bourrasque_2.tres" id="5_suivant"]
 
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
@@ -30,3 +31,4 @@ couleur = Color(0.7, 1, 0.85, 1)
 attaque = SubResource("Resource_attaque")
 recharge = 5.0
 icone = "💨"
+niveau_suivant = ExtResource("5_suivant")

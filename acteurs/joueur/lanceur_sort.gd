@@ -26,6 +26,9 @@ var charges: int = 0
 var utilisations_en_plus: int = 0
 # Temps restant d'affichage de la zone du sort au sol.
 var temps_visuel: float = 0.0
+# Les échos du sort (Bourrasque niv. 2 et 3) : combien il en reste, et dans combien de temps.
+var echos_restants: int = 0
+var temps_avant_echo: float = 0.0
 
 @onready var joueur: Joueur = get_parent() as Joueur
 @onready var visuel_arc: VisuelArc = $VisuelArc
@@ -115,6 +118,7 @@ func _physics_process(delta: float) -> void:
 		temps_visuel -= delta
 		if temps_visuel <= 0.0:
 			visuel_arc.cacher()
+	_mettre_a_jour_echos(delta)
 	if sort != null and Input.is_action_just_pressed("sort") and peut_lancer():
 		lancer()
 
@@ -156,18 +160,46 @@ func lancer() -> void:
 		projectile.creer_satellites()
 	else:
 		# Sort de zone devant soi (bourrasque...) : touche tout ce qui est dans la zone.
-		# La Bourrasque dissipe aussi les projectiles ennemis (ceux qui visent le joueur).
-		if attaque.annule_projectiles:
-			attaque.annuler_projectiles(joueur, direction, &"joueur")
-		for cible in attaque.trouver_cibles(joueur, direction, &"ennemis"):
-			if cible.has_method("recevoir_coup"):
-				var coup := attaque.creer_coup(joueur, cible.global_position - joueur.global_position)
-				coup.par_sort = true
-				coup.degats *= multiplicateur
-				joueur.preparer_coup(coup, -1, 0)
-				cible.call("recevoir_coup", coup)
-		visuel_arc.montrer(attaque, 0.5)
-		temps_visuel = 0.3
+		_frapper_zone(attaque, direction, multiplicateur, 0.5)
+		# Bourrasque niv. 2 et 3 : le vent continue de souffler (les échos).
+		if sort.echos > 0 and sort.attaque_echo != null:
+			echos_restants = sort.echos
+			temps_avant_echo = sort.intervalle_echos
+
+
+# Touche tout ce qui est dans la zone de l'attaque, devant le joueur, et montre la zone.
+# La Bourrasque dissipe aussi les projectiles ennemis (ceux qui visent le joueur).
+func _frapper_zone(
+	attaque: Attaque, direction: Vector3, multiplicateur: float, opacite: float
+) -> void:
+	if attaque.annule_projectiles:
+		attaque.annuler_projectiles(joueur, direction, &"joueur")
+	for cible in attaque.trouver_cibles(joueur, direction, &"ennemis"):
+		if cible.has_method("recevoir_coup"):
+			var coup := attaque.creer_coup(joueur, cible.global_position - joueur.global_position)
+			coup.par_sort = true
+			coup.degats *= multiplicateur
+			joueur.preparer_coup(coup, -1, 0)
+			cible.call("recevoir_coup", coup)
+	visuel_arc.montrer(attaque, opacite)
+	temps_visuel = 0.3
+
+
+# Les échos : toutes les « intervalle » secondes, le vent souffle encore devant le joueur.
+func _mettre_a_jour_echos(delta: float) -> void:
+	if echos_restants <= 0:
+		return
+	if sort == null or sort.attaque_echo == null or joueur.est_mort:
+		echos_restants = 0
+		return
+	# En roulade ou étourdi : le vent attend (il reprend juste après).
+	if not joueur.peut_agir():
+		return
+	temps_avant_echo -= delta
+	if temps_avant_echo <= 0.0:
+		echos_restants -= 1
+		temps_avant_echo = sort.intervalle_echos
+		_frapper_zone(sort.attaque_echo, joueur.direction_regard(), 1.0, 0.3)
 
 
 # De 0 (vient d'être lancé) à 1 (prêt), pour l'affichage de la recharge.

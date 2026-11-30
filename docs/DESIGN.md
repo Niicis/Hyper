@@ -125,6 +125,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   |---|---|---|
   | 🔥 Boule de feu | **2 boules en plus tournent** autour de la première (1,1 m) | En plus : **explosion plus grande** (3,5 m au lieu de 2,5), **zone de feu** au sol (3 s), et chaque boule **se divise en 3 éclats** (8 dégâts, petite explosion) qui s'éloignent de la cible (ils ne se divisent pas) |
   | 🌩 Surcharge | Vitesse d'attaque **+40 %** (au lieu de 30) ; chaque ennemi vaincu pendant l'effet le **prolonge de 1 s** | Attaque **+50 %**, déplacement **+40 %** ; chaque ennemi vaincu le **prolonge de 2 s** |
+  | 💨 Bourrasque | Vent sur **180°**, **200 %** des dégâts (16) ; puis le vent **souffle encore 2 fois** (1 par seconde, devant le joueur, 100 % = 8 dégâts, dissipe aussi les projectiles) | Vent sur **160°**, **300 %** (24) ; puis **3 souffles** (1 par seconde, 200 % = 16) |
 
 ### Objets
 - Passifs, gardés jusqu'à la fin de la partie (tout repart à zéro au hub). Un objet ne se possède qu'une fois.

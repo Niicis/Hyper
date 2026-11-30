@@ -1221,3 +1221,18 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Un statut par niveau** : `surcharge_2.tres` et `surcharge_3.tres` ont la même étiquette (« tag »
   `surcharge`) mais des vitesses différentes : relancer le sort remplace l'ancien effet.
 - **Prolonger un statut** : `Statuts.prolonger()` ajoute du temps à un effet déjà actif.
+
+---
+
+## Étape 61 (jalon 5) : La Bourrasque, niveaux 2 et 3
+
+**Ce qu'on a fait**
+- 💨 **Niveau 2** : le vent souffle sur **180°** devant toi avec **200 %** des dégâts ; ensuite, il
+  **continue de souffler** devant toi une fois par seconde pendant 2 s (100 % des dégâts).
+- 💨 **Niveau 3** : **160°**, **300 %** des dégâts, puis **3 souffles** (200 %).
+- Les souffles suivent ta direction : tourne-toi vers les ennemis ! Ils attendent si tu roules.
+
+**Notions apprises**
+- **Un compte à rebours qui se répète** : `echos_restants` et `temps_avant_echo` ; à chaque fois que le
+  temps tombe à 0, on frappe, on retire un écho et on relance le compte à rebours.
+- **Une fonction pour ne pas se répéter** : `_frapper_zone()` sert au sort ET à ses échos.

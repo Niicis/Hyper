@@ -19,6 +19,11 @@ extends Resource
 @export var attaque: Attaque
 ## Sort d'amélioration : le statut posé sur le joueur qui lance le sort.
 @export var statut_lanceur: Statut
+## Sort de zone : après le sort, des « échos » frappent encore devant le joueur, un toutes les
+## « Intervalle Echos » secondes (ex. Bourrasque niv. 2 : 2 échos, 1 par seconde), avec « Attaque Echo ».
+@export var echos: int = 0
+@export var intervalle_echos: float = 1.0
+@export var attaque_echo: Attaque
 ## Sort d'amélioration : chaque ennemi vaincu pendant l'effet le prolonge de ce nombre de
 ## secondes (ex. Surcharge niv. 2 : 1 s).
 @export var prolongation_par_victoire: float = 0.0

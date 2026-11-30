@@ -4,11 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://2n63jamprw0d" path="res://niveaux/salles/arene_piliers.tscn" id="2_arene_piliers"]
 [ext_resource type="PackedScene" uid="uid://ddnmol3qlphny" path="res://niveaux/salles/arene_couloirs.tscn" id="3_arene_couloirs"]
 [ext_resource type="PackedScene" uid="uid://b62om7um6hvt3" path="res://niveaux/salles/arene_ouverte.tscn" id="4_arene_ouverte"]
-[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="e_ennemi"]
-[ext_resource type="PackedScene" uid="uid://dq0layryd854b" path="res://acteurs/ennemis/archer.tscn" id="e_archer"]
-[ext_resource type="PackedScene" uid="uid://dlj54hnswvttj" path="res://acteurs/ennemis/loup_glaces.tscn" id="e_loup"]
-[ext_resource type="PackedScene" uid="uid://d0ans3st185bp" path="res://acteurs/ennemis/golem_glace.tscn" id="e_golem"]
-[ext_resource type="PackedScene" uid="uid://c67k70yoemlo" path="res://acteurs/ennemis/esprit_blizzard.tscn" id="e_esprit"]
+[ext_resource type="PackedScene" uid="uid://bqgmgunvqfkx6" path="res://acteurs/ennemis/corbeau.tscn" id="e_corbeau"]
+[ext_resource type="PackedScene" uid="uid://dexkgg0tqarns" path="res://acteurs/ennemis/spectre.tscn" id="e_spectre"]
+[ext_resource type="PackedScene" uid="uid://cu4f7b2a78ub8" path="res://acteurs/ennemis/necromancien.tscn" id="e_necro"]
 
 [resource]
 script = ExtResource("1_script")
@@ -16,7 +14,7 @@ nom = "Combat"
 description = "Des ennemis à vaincre"
 couleur = Color(0.8, 0.9, 0.8, 1)
 plans = Array[PackedScene]([ExtResource("2_arene_piliers"), ExtResource("3_arene_couloirs"), ExtResource("4_arene_ouverte")])
-ennemis = Array[PackedScene]([ExtResource("e_ennemi"), ExtResource("e_ennemi"), ExtResource("e_archer"), ExtResource("e_archer"), ExtResource("e_loup"), ExtResource("e_golem"), ExtResource("e_esprit")])
+ennemis = Array[PackedScene]([ExtResource("e_corbeau"), ExtResource("e_corbeau"), ExtResource("e_corbeau"), ExtResource("e_spectre"), ExtResource("e_spectre"), ExtResource("e_necro")])
 vagues = Array[int]([2, 3])
 multiplicateur_experience = 1.0
 poids = 5.0

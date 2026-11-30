@@ -261,8 +261,8 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   3. le loup-garou vaincu, un portail mène à **la Crypte** (étape 36 : sol de pierre sombre, murs presque
      noirs, tombeaux de pierre pâle verdâtre, ciel violet et brume verte, lumière de lune verdâtre) :
      une fontaine, 6 salles et le **Gardien de la Crypte**. Pas d'élément Ombre pour l'instant (choix du
-     30/11/2026). Ennemis et boss **provisoires** à l'étape 36 (ennemis des Ruines et du Glacier ;
-     le loup-garou comme gardien), remplacés aux étapes suivantes.
+     30/11/2026). Ennemis **de la Crypte** depuis l'étape 52 (corbeaux, spectres, nécromanciens) ;
+     boss **provisoire** (le loup-garou comme gardien) en attendant le **Vampire** (choisi le 30/11/2026).
   Le joueur garde tout d'un monde à l'autre (niveau, objets, or, sort).
   Les ennemis sont plus solides dans les mondes suivants (étape 39, `Monde.multiplicateur_vie_ennemis`) :
   **PV × 1,5** dans le Glacier, **× 2** dans la Crypte. Pas les boss (PV réglés à la main), mais bien les
@@ -375,6 +375,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 | **Spectre** (bleu pâle, transparent, flotte) | 35 | Lent (2,8 m/s) ; **traverse les murs et les piliers**. Pendant la préparation de sa griffe (0,8 s, 14 dégâts), il est **intangible** : les coups et projectiles le traversent (« Intangible »). Il faut frapper juste après son attaque. À moitié repoussé. | 2 |
 | **Nécromancien** (robe vert pâle) | 40 | N'attaque pas lui-même : **garde ses distances** (fuit à moins de 5 m, se rapproche au-delà de 9 m) et **relève des squelettes** (cercle vert pendant 1,4 s, toutes les 6 s, **2 au plus** à lui). Vaincu, **ses squelettes s'effondrent**. | 3 |
 | **Squelette** (couleur d'os ; seulement relevé par le nécromancien) | 22 | Comme l'ennemi de base : coup d'épée (9 dégâts). PV renforcés comme ceux du monde ; pas d'Essence. | 0 |
+- Salles de la Crypte (étape 52) : corbeaux (souvent), spectres, nécromanciens (plus rares).
 - Le joueur peut porter des statuts : étourdi, il ne peut plus bouger, attaquer ni rouler.
 - Avant de frapper, un ennemi **s'allume** et sa zone d'attaque apparaît au sol : le joueur peut esquiver.
 - Pour le prototype, chaque coup reçu **interrompt** l'ennemi (étourdissement court). À rééquilibrer

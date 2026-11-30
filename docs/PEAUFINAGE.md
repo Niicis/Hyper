@@ -80,6 +80,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - « Soins reçus (hors fontaine) » vaut toujours 0 tant qu'il n'existe pas d'autre source de soin.
 
 ## Combat et ennemis
+- **Crypte** : équilibrage des corbeaux (piqué 10, 2 s de repos), spectres (intangibles 0,8 s, traversent
+  les murs : ils peuvent être repoussés hors de la salle et revenir), nécromanciens (fuite à 5 m, 2 squelettes).
+  Le corbeau vole (affichage) mais est arrêté par les piliers comme les autres.
 - **Maison de monstres** : chance (1/10), vagues × 2, récompenses (pas de bonus particulier à part
   l'expérience et l'or en plus) ; mini-boss à équilibrer (Champion 300 PV, Loup alpha 380, Colosse 500).
   Pour la tester : mettre « Chance » à 1 dans `donnees/evenements/maison_de_monstres.tres`.

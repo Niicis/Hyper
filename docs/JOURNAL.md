@@ -1080,3 +1080,16 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   « squelettes_1234 » contient seulement SES squelettes, pour les compter et les faire s'effondrer.
 - **Changer le script dans une scène héritée** : `necromancien.tscn` hérite de l'ennemi de base mais
   utilise `necromancien.gd` (qui hérite lui-même d'`Ennemi`).
+
+---
+
+## Étape 52 (jalon 5) : La Crypte a ses propres ennemis
+
+**Ce qu'on a fait**
+- Les salles de la Crypte (combat, combat difficile, trésor) n'ont plus les ennemis provisoires :
+  on y croise des **corbeaux** (souvent), des **spectres** et, plus rarement, des **nécromanciens**.
+- Le boss reste provisoire (le loup-garou) jusqu'à l'arrivée du **Vampire**.
+
+**Notions apprises**
+- **La fréquence par répétition** : dans la liste des ennemis d'un type de salle, le corbeau est écrit
+  3 fois, le spectre 2 fois, le nécromancien 1 fois : il y a 3 chances sur 6 de tirer un corbeau.

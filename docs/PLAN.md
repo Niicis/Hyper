@@ -64,8 +64,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   les ennemis du Glacier ; le loup-garou, boss du Glacier.)
   3e monde, **la Crypte** (sans nouvel élément pour l'instant) :
   - ~~la structure en trois mondes et le décor de la Crypte~~ (étape 36) ;
-  - les ennemis de la Crypte ;
-  - le boss de la Crypte ;
+  - ~~les ennemis de la Crypte~~ (étapes 49 à 52 : corbeau, spectre, nécromancien et ses squelettes) ;
+  - le boss de la Crypte : le **Vampire** (choisi) ;
   - des bonus de niveau simples (PV, dégâts, vitesse), pour qu'une longue partie propose toujours des cartes.
   (Étape 16 : 2 nouveaux objets, le mini-boss s'énerve, des emojis pour les sorts et objets.)
 - ~~Progression entre les parties : l'Essence (monnaie permanente) et la Collectionneuse (débloquer

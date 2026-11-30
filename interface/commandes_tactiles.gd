@@ -146,7 +146,7 @@ func _mettre_a_jour_boutons() -> void:
 		# Son emoji sur le bouton (sinon le mot « Sort ») ; rien pendant la recharge
 		# (on y écrit alors les secondes restantes, voir _dessiner_recharge).
 		bouton_sort.texte = sort.icone if not sort.icone.is_empty() else "Sort"
-		if joueur.lanceur_sort.recharge_restante > 0.0:
+		if joueur.lanceur_sort.charges <= 0:
 			bouton_sort.texte = ""
 	if joueur != null:
 		var en_recharge := joueur.combat.recharge_speciale > 0.0
@@ -295,9 +295,12 @@ func _draw() -> void:
 	)
 	if bouton_sort.visible:
 		var lanceur := joueur.lanceur_sort
-		_dessiner_recharge(
-			bouton_sort, 1.0 - lanceur.progression_recharge(), lanceur.recharge_restante
-		)
+		# La part sombre et les secondes : seulement quand plus aucune utilisation n'est prête.
+		if lanceur.charges <= 0:
+			_dessiner_recharge(
+				bouton_sort, 1.0 - lanceur.progression_recharge(), lanceur.recharge_restante
+			)
+		_dessiner_charges(bouton_sort, lanceur.charges, lanceur.charges_max(), -1.0)
 		# Le nom du sort, sous son bouton.
 		var sort := lanceur.sort
 		_ecrire(sort.nom, bouton_sort.centre + Vector2(0.0, bouton_sort.rayon + 16.0), 15, sort.couleur)
@@ -350,18 +353,23 @@ func _dessiner_recharge(bouton: BoutonTactile, reste: float, secondes: float) ->
 # Avec plusieurs roulades d'affilée (Plume du vent...) : un petit rond par roulade
 # sous le bouton, plein si elle est disponible.
 func _dessiner_charges_roulade() -> void:
-	var roulade := joueur.roulade
-	if roulade.charges_max <= 1:
+	_dessiner_charges(bouton_roulade, joueur.roulade.charges, joueur.roulade.charges_max, 1.0)
+
+
+# Un petit rond par utilisation (plein si elle est prête), sous le bouton (cote = 1)
+# ou au-dessus (cote = -1). Rien s'il n'y a qu'une seule utilisation.
+func _dessiner_charges(bouton: BoutonTactile, charges: int, charges_max: int, cote: float) -> void:
+	if charges_max <= 1:
 		return
 	var ecart := 16.0
-	var depart_x := bouton_roulade.centre.x - ecart * (roulade.charges_max - 1) / 2.0
-	var y := bouton_roulade.centre.y + bouton_roulade.rayon + 12.0
-	for i in roulade.charges_max:
+	var depart_x := bouton.centre.x - ecart * (charges_max - 1) / 2.0
+	var y := bouton.centre.y + cote * (bouton.rayon + 12.0)
+	for i in charges_max:
 		var point := Vector2(depart_x + ecart * i, y)
-		if i < roulade.charges:
-			draw_circle(point, 5.0, bouton_roulade.couleur)
+		if i < charges:
+			draw_circle(point, 5.0, bouton.couleur)
 		else:
-			draw_arc(point, 5.0, 0.0, TAU, 16, bouton_roulade.couleur, 2.0)
+			draw_arc(point, 5.0, 0.0, TAU, 16, bouton.couleur, 2.0)
 
 
 # 3.4 s -> « 4 » ; sous une seconde : 0.6 s -> « 0,6 ».

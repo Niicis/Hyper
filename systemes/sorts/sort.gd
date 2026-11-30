@@ -19,8 +19,10 @@ extends Resource
 @export var attaque: Attaque
 ## Sort d'amélioration : le statut posé sur le joueur qui lance le sort.
 @export var statut_lanceur: Statut
-## Temps (s) avant de pouvoir relancer le sort.
+## Temps (s) avant de pouvoir relancer le sort (pour récupérer une utilisation).
 @export var recharge: float = 4.0
+## Nombre d'utilisations d'affilée avant de devoir attendre ; elles reviennent une par une.
+@export var utilisations: int = 1
 
 
 # Le nom précédé de son emoji : « 🔥 Boule de feu ».

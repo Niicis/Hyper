@@ -632,3 +632,19 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Un seul endroit pour une règle commune** : toutes les durées de statuts sont calculées dans
   `Statuts.appliquer()`. On y multiplie la durée par `facteur_duree_statuts` du joueur (1 au départ,
   2 avec le Sablier). Coups, sorts, traînées de feu, éclairs de roulade : tout en profite.
+
+---
+
+## Étape 26 (jalon 5) : Le Torrent a 2 utilisations
+
+**Ce qu'on a fait**
+- Un sort peut maintenant avoir **plusieurs utilisations** (`Sort.utilisations`, 1 par défaut).
+  On les lance d'affilée, puis elles reviennent **une par une** (une recharge chacune).
+- 💧 **Torrent** : 2 utilisations, recharge de 4 s.
+- Affichage : « ×2 » à côté du nom du sort (HUD et maître d'armes) ; sur le téléphone, deux petits
+  ronds au-dessus du bouton Sort (pleins = prêts). Le bouton ne s'assombrit que quand il n'en reste plus.
+
+**Notions apprises**
+- **Réutiliser une idée qui marche** : c'est exactement le système des roulades (Plume du vent).
+  Même logique (`charges`, `charges_max`), et le même dessin de petits ronds, rangé dans une seule
+  fonction `_dessiner_charges()` utilisée pour les deux boutons.

@@ -1,6 +1,8 @@
 # lanceur_sort.gd
 # Le sort du joueur (un seul à la fois), lancé avec le bouton « sort »
 # (L, molette de la souris, RB). Après un lancer, il faut attendre la recharge.
+# Certains sorts ont plusieurs utilisations (ex. le Torrent : 2) : on peut les lancer
+# d'affilée, puis elles reviennent une par une.
 # Le sort de départ est celui choisi chez le maître d'armes ; en partie, un trésor
 # peut le remplacer par un autre.
 class_name LanceurSort
@@ -12,7 +14,10 @@ signal sort_change(sort: Sort)
 @export var catalogue: CatalogueSorts
 
 var sort: Sort = null
+# Temps avant de récupérer la prochaine utilisation.
 var recharge_restante: float = 0.0
+# Les utilisations disponibles en ce moment.
+var charges: int = 0
 # Temps restant d'affichage de la zone du sort au sol.
 var temps_visuel: float = 0.0
 
@@ -28,11 +33,22 @@ func _ready() -> void:
 func equiper(nouveau_sort: Sort) -> void:
 	sort = nouveau_sort
 	recharge_restante = 0.0
+	charges = charges_max()
 	sort_change.emit(sort)
 
 
+# Le nombre d'utilisations du sort (0 sans sort).
+func charges_max() -> int:
+	return maxi(sort.utilisations, 1) if sort != null else 0
+
+
 func _physics_process(delta: float) -> void:
-	recharge_restante = maxf(recharge_restante - delta, 0.0)
+	# Les utilisations dépensées reviennent une par une.
+	if charges < charges_max():
+		recharge_restante -= delta
+		if recharge_restante <= 0.0:
+			charges += 1
+			recharge_restante = sort.recharge if charges < charges_max() else 0.0
 	if temps_visuel > 0.0:
 		temps_visuel -= delta
 		if temps_visuel <= 0.0:
@@ -43,13 +59,16 @@ func _physics_process(delta: float) -> void:
 
 # Pas pendant qu'un coup d'épée part, ni en roulade, ni étourdi, ni mort.
 func peut_lancer() -> bool:
-	return recharge_restante <= 0.0 and joueur.peut_agir() and joueur.combat.peut_etre_interrompu()
+	return charges > 0 and joueur.peut_agir() and joueur.combat.peut_etre_interrompu()
 
 
 func lancer() -> void:
 	# Le sort coupe la fin d'une attaque d'épée (comme la roulade).
 	joueur.combat.interrompre()
-	recharge_restante = sort.recharge
+	charges -= 1
+	# Le compte à rebours de la prochaine utilisation démarre (s'il ne tourne pas déjà).
+	if recharge_restante <= 0.0:
+		recharge_restante = sort.recharge
 	# Sort d'amélioration : un statut sur le joueur lui-même.
 	if sort.statut_lanceur != null:
 		joueur.statuts.appliquer(sort.statut_lanceur, joueur)
@@ -79,7 +98,8 @@ func lancer() -> void:
 
 
 # De 0 (vient d'être lancé) à 1 (prêt), pour l'affichage de la recharge.
+# (Pour la prochaine utilisation ; 1 si toutes les utilisations sont là.)
 func progression_recharge() -> float:
-	if sort == null or sort.recharge <= 0.0:
+	if sort == null or sort.recharge <= 0.0 or charges >= charges_max():
 		return 1.0
 	return 1.0 - recharge_restante / sort.recharge

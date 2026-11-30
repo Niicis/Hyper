@@ -26,8 +26,9 @@ couleur = Color(0.3, 0.6, 1, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Torrent"
-description = "Lance un jet d'eau qui mouille l'ennemi touché."
+description = "Lance un jet d'eau qui mouille l'ennemi touché. 2 utilisations d'affilée."
 couleur = Color(0.3, 0.6, 1, 1)
 attaque = SubResource("Resource_attaque")
 recharge = 4.0
+utilisations = 2
 icone = "💧"

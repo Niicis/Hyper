@@ -103,7 +103,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 |---|---|---|
 | 🔥 **Boule de feu** | Projectile qui explose à l'impact : 20 dégâts et brûlure dans un rayon de 2,5 m | 4 s |
 | 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : 8 dégâts et très fort recul | 5 s |
-| 💧 **Torrent** | Jet d'eau : 10 dégâts et **Mouillé** | 4 s |
+| 💧 **Torrent** | Jet d'eau : 10 dégâts et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | 4 s |
 | 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 5 s** (le personnage prend une teinte violette) | 12 s |
 - **Images** : chaque sort et chaque objet a un **emoji** (cartes, menus, bouton tactile du sort).
 

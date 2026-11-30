@@ -179,7 +179,10 @@ func _afficher_sort(sort: Sort) -> void:
 	if sort == null:
 		texte_sort.text = "Aucun sort"
 		return
-	texte_sort.text = "Sort : %s   (L, molette ou RB)" % sort.nom_avec_icone()
+	var nom := sort.nom_avec_icone()
+	if sort.utilisations > 1:
+		nom += " ×%d" % sort.utilisations
+	texte_sort.text = "Sort : %s   (L, molette ou RB)" % nom
 	texte_sort.add_theme_color_override("font_color", sort.couleur)
 
 

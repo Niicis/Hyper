@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://b162jbseung3k"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bv0jlv4mjmym2" path="res://acteurs/projectiles/shuriken.tscn" id="2_projectile"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Deux shurikens"
+degats = 6.0
+recul = 2.0
+portee = 1.0
+angle = 60.0
+duree_preparation = 0.07
+duree_active = 0.08
+duree_recuperation = 0.2
+avancee = 0.0
+facteur_deplacement = 0.5
+vitesse_projectile = 18.0
+portee_projectile = 12.0
+rayon_explosion = 0.0
+nombre_projectiles = 2
+ecart_projectiles = 12.0
+perforant = false
+couleur = Color(0.85, 0.9, 1, 1)
+balayage_inverse = false
+scene_projectile = ExtResource("2_projectile")

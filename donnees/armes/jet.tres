@@ -1,0 +1,102 @@
+[gd_resource type="Resource" script_class="Arme" format=3 uid="uid://col04t46gtdm3"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_attaque"]
+[ext_resource type="Script" uid="uid://blbvxkkqidc52" path="res://systemes/combat/arme.gd" id="2_arme"]
+[ext_resource type="Script" uid="uid://dfvf64ti6u17x" path="res://systemes/combat/coup_deblocable.gd" id="3_coup_deblocable"]
+[ext_resource type="Resource" uid="uid://b162jbseung3k" path="res://donnees/armes/jet/deux_shurikens.tres" id="4_deux_shurikens"]
+[ext_resource type="Resource" uid="uid://depwqlyjrjfjj" path="res://donnees/armes/jet/trois_kunai.tres" id="5_trois_kunai"]
+[ext_resource type="Resource" uid="uid://dwibr2mcebvqy" path="res://donnees/armes/jet/shuriken_geant.tres" id="6_shuriken_geant"]
+[ext_resource type="Resource" uid="uid://ilx1ubaonsp5" path="res://donnees/armes/jet/eventail.tres" id="7_eventail"]
+[ext_resource type="Resource" uid="uid://b6pdxm41h2kow" path="res://donnees/armes/jet/kunai_perforant.tres" id="8_kunai_perforant"]
+[ext_resource type="Resource" uid="uid://csfnfsbnmudic" path="res://donnees/armes/jet/salve.tres" id="9_salve"]
+[ext_resource type="Resource" uid="uid://bovasxjf7phwt" path="res://donnees/armes/jet/shuriken_explosif.tres" id="10_shuriken_explosif"]
+[ext_resource type="PackedScene" uid="uid://dhui131si7ofk" path="res://acteurs/projectiles/kunai_explosif.tscn" id="11_kunai_explosif"]
+[ext_resource type="PackedScene" uid="uid://bstwhn2os1mky" path="res://acteurs/projectiles/piege_kunai.tscn" id="12_piege"]
+
+[sub_resource type="Resource" id="Coup_deux_shurikens"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("4_deux_shurikens")
+utilisations_requises = 0
+
+[sub_resource type="Resource" id="Coup_trois_kunai"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("5_trois_kunai")
+utilisations_requises = 0
+
+[sub_resource type="Resource" id="Coup_shuriken_geant"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("6_shuriken_geant")
+utilisations_requises = 0
+
+[sub_resource type="Resource" id="Coup_eventail"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("7_eventail")
+utilisations_requises = 30
+
+[sub_resource type="Resource" id="Coup_kunai_perforant"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("8_kunai_perforant")
+utilisations_requises = 80
+
+[sub_resource type="Resource" id="Coup_salve"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("9_salve")
+utilisations_requises = 150
+
+[sub_resource type="Resource" id="Coup_shuriken_explosif"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("10_shuriken_explosif")
+utilisations_requises = 250
+
+[sub_resource type="Resource" id="Resource_kunai_explosif"]
+script = ExtResource("1_attaque")
+nom = "Kunai explosif"
+degats = 28.0
+recul = 9.0
+portee = 1.0
+angle = 80.0
+duree_preparation = 0.05
+duree_active = 0.1
+duree_recuperation = 0.4
+avancee = 0.0
+facteur_deplacement = 0.0
+vitesse_projectile = 13.0
+portee_projectile = 12.0
+rayon_explosion = 2.5
+nombre_projectiles = 1
+ecart_projectiles = 0.0
+perforant = false
+couleur = Color(1, 0.55, 0.15, 1)
+balayage_inverse = false
+scene_projectile = ExtResource("11_kunai_explosif")
+
+[sub_resource type="Resource" id="Resource_piege"]
+script = ExtResource("1_attaque")
+nom = "Piège à kunai"
+degats = 35.0
+recul = 10.0
+portee = 1.0
+angle = 0.0
+duree_preparation = 0.12
+duree_active = 0.1
+duree_recuperation = 0.25
+avancee = 0.0
+facteur_deplacement = 0.0
+rayon_explosion = 2.6
+couleur = Color(1, 0.3, 0.25, 1)
+balayage_inverse = false
+scene_posee = ExtResource("12_piege")
+
+[resource]
+script = ExtResource("2_arme")
+nom = "Arme de jet"
+identifiant = "jet"
+combo = Array[ExtResource("1_attaque")]([ExtResource("4_deux_shurikens"), ExtResource("5_trois_kunai"), ExtResource("6_shuriken_geant")])
+coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_deux_shurikens"), SubResource("Coup_trois_kunai"), SubResource("Coup_shuriken_geant"), SubResource("Coup_eventail"), SubResource("Coup_kunai_perforant"), SubResource("Coup_salve"), SubResource("Coup_shuriken_explosif")])
+delai_enchainement = 0.7
+attaque_chargee = SubResource("Resource_kunai_explosif")
+duree_charge = 0.5
+attaque_speciale = SubResource("Resource_piege")
+recharge_speciale = 5.0
+taille_lame = Vector3(0.06, 0.04, 0.4)
+couleur_lame = Color(0.5, 0.53, 0.6, 1)

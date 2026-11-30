@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://dv5plmfagejt8" path="res://systemes/combat/catalogue_armes.gd" id="1_script"]
 [ext_resource type="Script" uid="uid://blbvxkkqidc52" path="res://systemes/combat/arme.gd" id="2_arme"]
 [ext_resource type="Resource" uid="uid://cltl3fgx2qt2u" path="res://donnees/armes/epee.tres" id="3_epee"]
+[ext_resource type="Resource" uid="uid://col04t46gtdm3" path="res://donnees/armes/jet.tres" id="4_jet"]
 
 [resource]
 script = ExtResource("1_script")
-armes = Array[ExtResource("2_arme")]([ExtResource("3_epee")])
+armes = Array[ExtResource("2_arme")]([ExtResource("3_epee"), ExtResource("4_jet")])

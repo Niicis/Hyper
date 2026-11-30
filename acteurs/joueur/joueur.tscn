@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bd1ebadx521gg" path="res://systemes/effets/statuts.gd" id="8_statuts"]
 [ext_resource type="Script" uid="uid://cgix1kq7ihq3r" path="res://acteurs/joueur/lanceur_sort.gd" id="9_lanceur"]
 [ext_resource type="Resource" uid="uid://ltjijswrd4hy" path="res://donnees/sorts/catalogue.tres" id="10_sorts"]
+[ext_resource type="Resource" uid="uid://5a5elrycdlox" path="res://donnees/armes/catalogue.tres" id="11_armes"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
 radius = 0.4
@@ -59,6 +60,7 @@ maximum = 100.0
 [node name="Combat" type="Node3D" parent="."]
 script = ExtResource("3_combat")
 arme = ExtResource("4_epee")
+catalogue = ExtResource("11_armes")
 
 [node name="PivotEpee" type="Node3D" parent="Combat"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

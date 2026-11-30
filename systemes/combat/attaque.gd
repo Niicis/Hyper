@@ -53,6 +53,16 @@ const RAYON_CIBLE: float = 0.4
 @export var portee_projectile: float = 14.0
 ## Si plus grand que 0 : le projectile explose à l'impact et touche tout dans ce rayon (m).
 @export var rayon_explosion: float = 0.0
+## Nombre de projectiles lancés d'un coup (ex. 3 kunai).
+@export var nombre_projectiles: int = 1
+## Ouverture de l'éventail des projectiles, en degrés (0 = tous dans la même direction).
+@export_range(0.0, 180.0) var ecart_projectiles: float = 0.0
+## Si coché : le projectile traverse les cibles (il touche chacune une fois) au lieu de s'arrêter.
+@export var perforant: bool = false
+
+@export_group("Objet posé")
+## Si renseigné, l'attaque pose cet objet aux pieds du lanceur (un piège...) au lieu de frapper.
+@export var scene_posee: PackedScene
 
 @export_group("Apparence")
 ## Couleur de la zone affichée quand le coup part.
@@ -74,6 +84,28 @@ func couleur_affichee() -> Color:
 		return couleur
 	var dernier: Element = elements.back()
 	return dernier.couleur
+
+
+# Vrai si l'attaque frappe au corps à corps (pas de projectile, rien de posé au sol).
+func est_au_corps_a_corps() -> bool:
+	return scene_projectile == null and scene_posee == null
+
+
+# Les directions des projectiles, en éventail autour de « direction » (vu de dessus).
+# Ex. 3 projectiles avec un écart de 20° : -10°, 0° et +10°.
+func directions_projectiles(direction: Vector3) -> Array[Vector3]:
+	var resultat: Array[Vector3] = []
+	var devant := Vector3(direction.x, 0.0, direction.z).normalized()
+	var nombre := maxi(nombre_projectiles, 1)
+	for i in nombre:
+		var angle_degres := 0.0
+		if nombre > 1:
+			# De -écart/2 à +écart/2, à intervalles réguliers.
+			var part := float(i) / float(nombre - 1)
+			angle_degres = lerpf(-ecart_projectiles / 2.0, ecart_projectiles / 2.0, part)
+		# rotated() : tourne la direction autour de l'axe vertical (Y).
+		resultat.append(devant.rotated(Vector3.UP, deg_to_rad(angle_degres)))
+	return resultat
 
 
 # Longueur du couloir à annoncer au sol : la distance de la charge, ou celle du tir.

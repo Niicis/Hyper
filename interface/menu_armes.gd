@@ -1,7 +1,9 @@
 # menu_armes.gd
 # Le menu du maître d'armes, en deux onglets.
 # Onglet « Armes » :
-# - en haut, les armes du jeu et l'avancement de celle qui est choisie ;
+# - en haut, les armes du jeu (la « classe » : celle marquée « équipée » est celle
+#   avec laquelle on part en partie) et l'avancement de celle qu'on regarde ;
+#   « Partir avec cette arme » l'équipe (choix sauvegardé) ;
 # - au milieu, les 3 emplacements du combo ;
 # - en bas, tous les coups de l'arme (débloqués ou encore verrouillés).
 # On choisit un emplacement, puis un coup débloqué pour l'y placer. Un coup déjà
@@ -45,6 +47,7 @@ var largeur_contenu: float = LARGEUR_MAX
 @onready var infos_arme: Label = $Defilement/Centre/Panneau/Boite/PageArmes/InfosArme
 @onready var barre_progression: ProgressBar = \
 	$Defilement/Centre/Panneau/Boite/PageArmes/BarreProgression
+@onready var bouton_equiper: Button = $Defilement/Centre/Panneau/Boite/PageArmes/BoutonEquiper
 @onready var boite_emplacements: HBoxContainer = \
 	$Defilement/Centre/Panneau/Boite/PageArmes/Emplacements
 @onready var boite_coups: GridContainer = $Defilement/Centre/Panneau/Boite/PageArmes/Coups
@@ -57,6 +60,7 @@ func _ready() -> void:
 	visible = false
 	bouton_retirer.pressed.connect(_retirer_coup)
 	bouton_fermer.pressed.connect(fermer)
+	bouton_equiper.pressed.connect(_equiper)
 	bouton_onglet_armes.pressed.connect(_montrer_onglet.bind(false))
 	bouton_onglet_sorts.pressed.connect(_montrer_onglet.bind(true))
 	Ecran.disposition_changee.connect(_adapter_a_l_ecran)
@@ -74,7 +78,8 @@ func ouvrir() -> void:
 	get_tree().paused = true
 	visible = true
 	_montrer_onglet(false)
-	_choisir_arme(catalogue.armes[0])
+	# On ouvre sur l'arme équipée.
+	_choisir_arme(Progression.arme_choisie(catalogue))
 
 
 func fermer() -> void:
@@ -127,6 +132,16 @@ func _choisir_arme(nouvelle_arme: Arme) -> void:
 		combo_edite.append(null)
 	emplacement_choisi = 0
 	_rafraichir.call_deferred(TEXTE_AIDE)
+
+
+# « Partir avec cette arme » : elle devient l'arme équipée (sauvegardé), et le joueur
+# du hub la reçoit tout de suite pour l'essayer sur le mannequin.
+func _equiper() -> void:
+	Progression.definir_arme_choisie(arme)
+	var joueur := get_tree().get_first_node_in_group(&"joueur") as Joueur
+	if joueur != null:
+		joueur.combat.equiper_arme(arme)
+	_rafraichir.call_deferred("Tu pars maintenant avec : %s." % arme.nom)
 
 
 func _choisir_emplacement(index: int) -> void:
@@ -183,10 +198,17 @@ func _enregistrer(message: String) -> void:
 # même où il signale qu'on vient de cliquer dessus.
 func _rafraichir(message: String) -> void:
 	_vider(boite_armes)
+	var equipee := Progression.arme_choisie(catalogue)
 	for une_arme in catalogue.armes:
-		var bouton := _creer_bouton(une_arme.nom, une_arme == arme)
+		var nom_affiche := une_arme.nom
+		if une_arme == equipee:
+			nom_affiche += "  (équipée)"
+		var bouton := _creer_bouton(nom_affiche, une_arme == arme)
 		bouton.pressed.connect(_choisir_arme.bind(une_arme))
 		boite_armes.add_child(bouton)
+	# Le bouton pour l'équiper, seulement si on regarde une autre arme que celle équipée.
+	bouton_equiper.visible = arme != equipee
+	bouton_equiper.text = "Partir avec : %s" % arme.nom
 
 	# Avancement de l'arme.
 	var utilisations := Progression.utilisations(arme)
@@ -312,8 +334,19 @@ func _nombre(valeur: float) -> String:
 	return ("%.1f" % valeur).replace(".", ",")
 
 
-# Ex. « 12 dégâts · portée 2,6 m · arc 35° ».
+# Ex. « 12 dégâts · portée 2,6 m · arc 35° », ou pour un lancer :
+# « 3 × 5 dégâts · tir 13 m », « 18 dégâts · tir 14 m · traverse ».
 func _decrire(attaque: Attaque) -> String:
+	if attaque.scene_projectile != null:
+		var texte := "%d dégâts" % roundi(attaque.degats)
+		if attaque.nombre_projectiles > 1:
+			texte = "%d × %d dégâts" % [attaque.nombre_projectiles, roundi(attaque.degats)]
+		texte += " · tir %s m" % _nombre(attaque.portee_projectile)
+		if attaque.perforant:
+			texte += " · traverse"
+		if attaque.rayon_explosion > 0.0:
+			texte += " · explosion %s m" % _nombre(attaque.rayon_explosion)
+		return texte
 	var portee := ("%.1f" % attaque.portee).replace(".", ",")
 	var degats := roundi(attaque.degats)
 	return "%d dégâts · portée %s m · arc %d°" % [degats, portee, roundi(attaque.angle)]

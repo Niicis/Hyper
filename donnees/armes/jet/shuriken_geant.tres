@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://dwibr2mcebvqy"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://c7j5s322simsr" path="res://acteurs/projectiles/shuriken_geant.tscn" id="2_projectile"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Shuriken géant"
+degats = 18.0
+recul = 7.0
+portee = 1.0
+angle = 120.0
+duree_preparation = 0.16
+duree_active = 0.1
+duree_recuperation = 0.38
+avancee = 0.0
+facteur_deplacement = 0.2
+vitesse_projectile = 11.0
+portee_projectile = 14.0
+rayon_explosion = 0.0
+nombre_projectiles = 1
+ecart_projectiles = 0.0
+perforant = true
+couleur = Color(0.65, 0.8, 1, 1)
+balayage_inverse = false
+scene_projectile = ExtResource("2_projectile")

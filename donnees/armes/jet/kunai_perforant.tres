@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://b6pdxm41h2kow"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://c5o81vgbo56lo" path="res://acteurs/projectiles/kunai.tscn" id="2_projectile"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Kunai perforant"
+degats = 14.0
+recul = 3.0
+portee = 1.0
+angle = 40.0
+duree_preparation = 0.1
+duree_active = 0.08
+duree_recuperation = 0.26
+avancee = 0.0
+facteur_deplacement = 0.35
+vitesse_projectile = 30.0
+portee_projectile = 18.0
+rayon_explosion = 0.0
+nombre_projectiles = 1
+ecart_projectiles = 0.0
+perforant = true
+couleur = Color(0.85, 0.9, 1, 1)
+balayage_inverse = false
+scene_projectile = ExtResource("2_projectile")

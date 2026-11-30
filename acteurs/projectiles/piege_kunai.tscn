@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bstwhn2os1mky"]
+
+[ext_resource type="Script" uid="uid://b7mkmdvlv2nnp" path="res://acteurs/projectiles/piege.gd" id="1_piege"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_zone"]
+height = 2.0
+radius = 1.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lame"]
+albedo_color = Color(0.45, 0.47, 0.52, 1)
+metallic = 0.7
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_lame"]
+material = SubResource("StandardMaterial3D_lame")
+size = Vector3(0.07, 0.4, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_etiquette"]
+albedo_color = Color(1, 0.5, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.45, 0.05, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_etiquette"]
+material = SubResource("StandardMaterial3D_etiquette")
+size = Vector3(0.14, 0.12, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_anneau"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.3, 0.2, 0.25)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_anneau"]
+material = SubResource("StandardMaterial3D_anneau")
+top_radius = 1.4
+bottom_radius = 1.4
+height = 0.02
+
+[node name="PiegeKunai" type="Area3D"]
+script = ExtResource("1_piege")
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_zone")
+
+[node name="Forme" type="Node3D" parent="."]
+
+[node name="Lame" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_lame")
+
+[node name="Etiquette" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0.03)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_etiquette")
+
+[node name="Anneau" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_anneau")

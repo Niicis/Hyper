@@ -1,8 +1,8 @@
 # progression.gd
 # La progression PERMANENTE du joueur, gardée d'une partie à l'autre et même
 # après avoir fermé le jeu. C'est un « autoload » (accessible partout sous le
-# nom « Progression »). Elle contient le sort de départ choisi chez le maître
-# d'armes, et la maîtrise des armes :
+# nom « Progression »). Elle contient l'arme et le sort de départ choisis chez
+# le maître d'armes, et la maîtrise des armes :
 # - le nombre d'utilisations de chaque arme (un coup qui touche un ennemi en partie) ;
 # - les coups débloqués (calculés à partir des utilisations) ;
 # - le combo choisi chez le maître d'armes.
@@ -135,4 +135,23 @@ func sort_de_depart(catalogue: CatalogueSorts) -> Sort:
 
 func definir_sort_de_depart(sort: Sort) -> void:
 	donnees.set_value("joueur", "sort_de_depart", sort.resource_path)
+	sauvegarder()
+
+
+# --- Arme choisie (chez le maître d'armes) --------------------------------------------
+
+# L'arme avec laquelle on part en partie (la première du catalogue si rien n'a été choisi).
+# On l'enregistre par son identifiant, qui ne change jamais.
+func arme_choisie(catalogue: CatalogueArmes) -> Arme:
+	if catalogue.armes.is_empty():
+		return null
+	var identifiant: String = donnees.get_value("joueur", "arme", "")
+	for arme in catalogue.armes:
+		if arme.identifiant == identifiant:
+			return arme
+	return catalogue.armes[0]
+
+
+func definir_arme_choisie(arme: Arme) -> void:
+	donnees.set_value("joueur", "arme", arme.identifiant)
 	sauvegarder()

@@ -47,6 +47,12 @@ const NOMS_PARTIES: Dictionary = {
 ## Temps (s) avant de pouvoir réutiliser l'attaque spéciale.
 @export var recharge_speciale: float = 2.5
 
+@export_group("Apparence")
+## Taille de l'arme tenue en main (largeur, épaisseur, longueur), en mètres.
+@export var taille_lame: Vector3 = Vector3(0.08, 0.06, 1.1)
+## Couleur de l'arme tenue en main.
+@export var couleur_lame: Color = Color(0.8, 0.82, 0.86)
+
 
 # Une copie indépendante de l'arme et de toutes ses attaques. Chaque joueur
 # travaille sur sa copie : les bonus d'une partie ne modifient pas le fichier

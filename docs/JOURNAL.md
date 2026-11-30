@@ -350,3 +350,33 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Remplacer une fonction dans une classe fille** : `Bonus.categorie()` renvoie « Bonus » ;
   `BonusSort`, `Objet` et `BonusElement` la remplacent par « Sort », « Objet », « Élément ».
   Le HUD appelle `bonus.categorie()` sans savoir de quelle sorte de bonus il s'agit.
+
+---
+
+## Étape 14 (jalon 3) : La deuxième arme, l'arme de jet
+
+**Ce qu'on a fait**
+- L'**arme de jet** (`donnees/armes/jet.tres`), une arme à distance :
+  - combo : 2 shurikens, 3 kunai, puis un shuriken géant qui traverse les ennemis ;
+  - attaque chargée : un kunai explosif ;
+  - attaque spéciale : un piège à kunai posé au sol ;
+  - 4 coups à débloquer.
+- Le **choix de l'arme** chez le maître d'armes (« Partir avec : … »), sauvegardé.
+- Des attaques plus riches, sans code propre à l'arme de jet :
+  - plusieurs projectiles en éventail ;
+  - projectiles qui traversent les cibles ;
+  - objet posé au sol.
+  Une prochaine arme pourra s'en servir avec de simples fichiers de données.
+
+**Notions apprises**
+- **Hériter d'une classe et remplacer ses fonctions** : `Piege extends Projectile`. Le piège reprend
+  tout du projectile (explosion, fabrication des coups) et remplace seulement `_physics_process()`
+  (il ne vole pas) et `_quand_un_corps_entre()` (il ignore les murs). `super()` appelle la version
+  de la classe mère.
+- **Callable et bind()** : une fonction rangée dans une variable (`quand_cible_touchee`), que le
+  projectile appelle quand il touche. `bind(lancer)` y attache une information en plus.
+- **Un dictionnaire partagé** : les projectiles d'un même lancer partagent le même `{"compte": false}` ;
+  le premier qui touche le passe à `true`, et l'arme ne compte qu'une utilisation.
+- **Groupes et call_group()** : `get_tree().call_group("pieges", "queue_free")` retire d'un coup
+  tous les pièges en changeant de salle.
+- **Tourner un vecteur** : `rotated(Vector3.UP, angle)` donne les directions de l'éventail.

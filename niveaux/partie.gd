@@ -53,10 +53,12 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	numero_salle += 1
 	type_actuel = type
 	Statistiques.noter_salle(numero_salle, type == type_boss)
-	# 1. On retire l'ancienne salle (avec ses portes).
+	# 1. On retire l'ancienne salle (avec ses portes), et les pièges posés par le joueur.
 	for ancienne in conteneur_salle.get_children():
 		conteneur_salle.remove_child(ancienne)
 		ancienne.queue_free()
+	# call_group : appelle queue_free() sur chaque nœud du groupe « pieges ».
+	get_tree().call_group(&"pieges", "queue_free")
 	# 2. On fabrique la nouvelle à partir d'un des plans possibles, tiré au hasard.
 	var plan: PackedScene = type.plans[hasard.randi_range(0, type.plans.size() - 1)]
 	salle_actuelle = plan.instantiate() as Salle

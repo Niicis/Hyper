@@ -62,6 +62,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (sans effet hors partie). Tout soin du joueur passe par `Joueur.soigner(montant, depuis_fontaine)`.
 - Groupes utilisés : `joueur` (cible des ennemis, retiré à la mort), `ennemis` (cibles du joueur ;
   une salle est terminée quand ce groupe est vide).
+- Armes : `donnees/armes/*.tres` + leurs coups dans `donnees/armes/<arme>/` + `donnees/armes/catalogue.tres`.
+  Arme choisie chez le maître d'armes : `Progression.arme_choisie(catalogue)` (sauvée par `identifiant`),
+  `CombatJoueur.equiper_arme()`. Une `Attaque` frappe au corps à corps, OU lance `scene_projectile`
+  (`nombre_projectiles`, `ecart_projectiles`, `perforant`, `rayon_explosion`), OU pose `scene_posee`
+  (ex. `Piege extends Projectile`, groupe `pieges`, retiré au changement de salle). `Arme.taille_lame`
+  et `couleur_lame` règlent l'arme tenue en main.
 - Les ressources (`epee.tres`, attaques des ennemis) sont partagées entre toutes les instances :
   le joueur travaille sur une copie de son arme (`Arme.copier()`, appelée dans `combat_joueur.gd`).
 - Chaîne des synergies : `Attaque.elements` -> `Coup.elements` -> la cible (composant `Statuts`)

@@ -22,8 +22,10 @@ const RAYON_POUCE: float = 42.0
 const HAUT_RESERVE: float = 130.0
 # Position du joystick « au repos » (une simple indication), depuis le coin bas-gauche.
 const REPOS_JOYSTICK: Vector2 = Vector2(140.0, -190.0)
-# Aide à la visée : distance (m) jusqu'à laquelle on cherche un ennemi.
+# Aide à la visée : distance (m) jusqu'à laquelle on cherche un ennemi
+# (plus loin avec une arme à distance : presque toute sa portée de tir).
 const PORTEE_VISEE_ATTAQUE: float = 7.0
+const PART_PORTEE_TIR: float = 0.85
 const PORTEE_VISEE_SORT: float = 14.0
 # Le joystick doit être poussé au moins de cette part pour « diriger » le personnage.
 const SEUIL_DIRECTION: float = 0.2
@@ -225,7 +227,8 @@ func _appuyer(bouton: BoutonTactile) -> void:
 	# Aide à la visée : on attaque sans diriger le joystick -> vers l'ennemi le plus proche.
 	if Options.aide_visee and joueur != null and not _joystick_dirige():
 		if bouton == bouton_attaque or bouton == bouton_speciale:
-			joueur.viser_ennemi_proche(PORTEE_VISEE_ATTAQUE)
+			var portee_tir := joueur.combat.portee_de_tir() * PART_PORTEE_TIR
+			joueur.viser_ennemi_proche(maxf(PORTEE_VISEE_ATTAQUE, portee_tir))
 		elif bouton == bouton_sort:
 			joueur.viser_ennemi_proche(PORTEE_VISEE_SORT)
 	Input.action_press(bouton.action)

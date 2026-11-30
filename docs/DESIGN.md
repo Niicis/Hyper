@@ -40,6 +40,8 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
   - **2e bouton** : une **attaque spéciale**, avec un temps de recharge.
 - Technique : une arme et ses attaques sont des fichiers de données (`donnees/armes/*.tres`),
   pour pouvoir faire évoluer une attaque sans réécrire le code du joueur.
+- **Choix de l'arme** : chez le **maître d'armes**, bouton « Partir avec : … ». L'arme équipée est
+  sauvegardée et utilisée à chaque partie (et tout de suite dans le hub, pour l'essayer).
 
 ### Première arme : l'épée (`donnees/armes/epee.tres`)
 | Partie | Attaque | Dégâts | Description |
@@ -49,6 +51,22 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 | Combo 3 | Coup puissant | 20 | Arc plus large, fort recul, plus lent |
 | Chargée | Tourbillon | 30 | Coup circulaire tout autour du personnage |
 | Spéciale | Estoc | 25 | Bond de 4 m vers l'avant, recharge 2,5 s |
+
+### Deuxième arme : l'arme de jet (`donnees/armes/jet.tres`)
+Une arme à distance : shurikens et kunai lancés dans la direction où l'on regarde.
+| Partie | Attaque | Dégâts | Description |
+|---|---|---|---|
+| Combo 1 | Deux shurikens | 2 × 6 | Deux shurikens en petit éventail |
+| Combo 2 | Trois kunai | 3 × 5 | Trois kunai en éventail |
+| Combo 3 | Shuriken géant | 18 | Plus lent, **traverse** les ennemis (touche chacun une fois) |
+| Chargée | Kunai explosif | 28 | Un kunai qui **explose** à l'impact (rayon 2,5 m) |
+| Spéciale | Piège à kunai | 35 | Posé au sol ; explose (2,6 m) quand un ennemi entre dans son cercle ; recharge 5 s |
+
+Coups à débloquer : **Éventail** (30 utilisations : 5 shurikens en large éventail), **Kunai perforant**
+(80 : très rapide, longue portée, traverse), **Salve** (150 : 5 kunai serrés droit devant),
+**Shuriken explosif** (250 : explose à l'impact). Une utilisation = un lancer dont au moins un
+projectile touche un ennemi. Les pièges disparaissent au bout de 20 s, ou quand on change de salle.
+Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la portée de tir.
 
 ### Maîtrise des armes (progression permanente)
 - Chaque arme compte ses **utilisations** : une attaque (combo, chargée ou spéciale) qui touche
@@ -198,7 +216,6 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 ---
 
 ## À décider
-- Moment du choix de l'arme : dans le hub avant la partie (comme une classe), ou pendant la partie ?
 - Ce qu'on trouvera dans le hub plus tard (personnages, améliorations, choix de l'arme…).
 - D'autres facteurs d'évolution des armes (en plus de l'utilisation) : plus tard.
 - Sujets reportés au peaufinage (réactions entre éléments, autres bonus, équilibrage…) :

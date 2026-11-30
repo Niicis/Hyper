@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://blirqbutk532b"]
+
+[ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_projectile"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
+albedo_color = Color(1, 0.55, 0.2, 1)
+metallic = 0.6
+roughness = 0.35
+emission_enabled = true
+emission = Color(1, 0.4, 0.05, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_branche"]
+material = SubResource("StandardMaterial3D_metal")
+size = Vector3(0.55, 0.04, 0.12)
+
+[node name="ShurikenExplosif" type="Area3D"]
+script = ExtResource("1_projectile")
+rotation_forme = 900.0
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="Forme" type="Node3D" parent="."]
+
+[node name="Branche1" type="MeshInstance3D" parent="Forme"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_branche")
+
+[node name="Branche2" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_branche")

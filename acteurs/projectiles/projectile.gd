@@ -1,30 +1,50 @@
 # projectile.gd
-# Un projectile (une flèche, une boule de feu...) : il avance tout droit et touche
-# la première cible qu'il rencontre. Les murs et les piliers l'arrêtent : on peut
-# s'abriter derrière. Pendant une roulade, il traverse le joueur.
+# Un projectile (une flèche, une boule de feu, un shuriken...) : il avance tout droit
+# et touche la première cible qu'il rencontre. Les murs et les piliers l'arrêtent :
+# on peut s'abriter derrière. Pendant une roulade, il traverse le joueur.
 # S'il a un rayon d'explosion, il explose à l'impact et touche tout autour.
+# S'il est « perforant », il traverse les cibles (chacune n'est touchée qu'une fois).
 # Ses dégâts, sa vitesse et sa portée viennent de l'Attaque qui l'a tiré.
 class_name Projectile
 extends Area3D
+
+## Vitesse de rotation de la forme, en degrés par seconde (un shuriken qui tourne).
+@export var rotation_forme: float = 0.0
 
 # Réglés par celui qui tire, avant d'ajouter le projectile à la salle.
 var attaque: Attaque
 var source: Node3D
 var direction: Vector3 = Vector3.FORWARD
-## Le groupe des cibles qu'il peut toucher (« joueur » ou « ennemis »).
+# Le groupe des cibles qu'il peut toucher (« joueur » ou « ennemis »).
 var groupe_cibles: StringName = &"joueur"
+# Pour les projectiles du joueur : la partie du set (Arme.Partie ; -1 pour un sort) et
+# la place du coup dans le combo (1, 2, 3 ; 0 sinon). Les objets du joueur en ont besoin.
+var partie: int = -1
+var numero: int = 0
+# Fonction appelée à chaque cible touchée (le joueur s'en sert pour compter
+# l'utilisation de son arme). Un « Callable » est une fonction rangée dans une variable.
+var quand_cible_touchee: Callable
 
 var distance_parcourue: float = 0.0
 # Vrai dès qu'il a touché quelque chose (il ne touche qu'une fois, même s'il
 # rencontre deux corps au même instant).
 var a_touche: bool = false
+# Les cibles déjà traversées (projectile perforant).
+var deja_touches: Array[Node3D] = []
+
+# get_node_or_null : le nœud « Forme » s'il existe (sinon null, sans erreur).
+@onready var forme: Node3D = get_node_or_null("Forme") as Node3D
 
 
 func _ready() -> void:
 	body_entered.connect(_quand_un_corps_entre)
+	# Le projectile « regarde » dans sa direction (un kunai vole pointe en avant).
+	if direction.length() > 0.01:
+		look_at(global_position + direction, Vector3.UP)
 
 
 func _physics_process(delta: float) -> void:
+	_faire_tourner_la_forme(delta)
 	var pas := attaque.vitesse_projectile * delta
 	global_position += direction * pas
 	distance_parcourue += pas
@@ -33,18 +53,25 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 
+func _faire_tourner_la_forme(delta: float) -> void:
+	if forme != null and rotation_forme != 0.0:
+		forme.rotate_y(deg_to_rad(rotation_forme) * delta)
+
+
 func _quand_un_corps_entre(corps: Node3D) -> void:
-	if a_touche or corps == source:
+	if a_touche or corps == source or corps in deja_touches:
 		return
-	if corps.is_in_group(groupe_cibles):
-		# Une cible qui ne peut pas être touchée (joueur en roulade) : on la traverse.
-		if corps.has_method("peut_etre_touche") and not corps.call("peut_etre_touche"):
+	if _est_une_cible(corps):
+		if attaque.perforant:
+			# Il traverse : il touche cette cible et continue sa route.
+			deja_touches.append(corps)
+			_toucher(corps, direction)
 			return
 		a_touche = true
 		if attaque.rayon_explosion > 0.0:
 			_exploser()
-		elif corps.has_method("recevoir_coup"):
-			corps.call("recevoir_coup", _creer_coup(direction))
+		else:
+			_toucher(corps, direction)
 		queue_free()
 	elif corps is StaticBody3D:
 		# Un mur, un pilier : le projectile s'y écrase (et explose s'il le peut).
@@ -52,6 +79,23 @@ func _quand_un_corps_entre(corps: Node3D) -> void:
 		if attaque.rayon_explosion > 0.0:
 			_exploser()
 		queue_free()
+
+
+# Une cible qu'on peut toucher maintenant ? (Un joueur en roulade ne l'est pas.)
+func _est_une_cible(corps: Node3D) -> bool:
+	if not corps.is_in_group(groupe_cibles):
+		return false
+	if corps.has_method("peut_etre_touche") and not corps.call("peut_etre_touche"):
+		return false
+	return true
+
+
+# Envoie un coup à une cible, et prévient celui qui a tiré.
+func _toucher(cible: Node3D, sens: Vector3) -> void:
+	if cible.has_method("recevoir_coup"):
+		cible.call("recevoir_coup", _creer_coup(sens))
+	if quand_cible_touchee.is_valid():
+		quand_cible_touchee.call(cible)
 
 
 # Touche toutes les cibles dans le rayon d'explosion.
@@ -65,7 +109,7 @@ func _exploser() -> void:
 		var vers_cible := cible.global_position - global_position
 		vers_cible.y = 0.0
 		if vers_cible.length() <= attaque.rayon_explosion + Attaque.RAYON_CIBLE:
-			cible.call("recevoir_coup", _creer_coup(vers_cible))
+			_toucher(cible, vers_cible)
 	_afficher_explosion()
 
 
@@ -75,23 +119,23 @@ func _creer_coup(sens: Vector3) -> Coup:
 	var tireur: Node3D = source if is_instance_valid(source) else null
 	var coup := attaque.creer_coup(tireur, sens)
 	if tireur is Joueur:
-		(tireur as Joueur).preparer_coup(coup, -1, 0)
+		(tireur as Joueur).preparer_coup(coup, partie, numero)
 	return coup
 
 
 # Un disque de la couleur de l'attaque, qui grandit puis s'efface.
 func _afficher_explosion() -> void:
 	var disque := MeshInstance3D.new()
-	var forme := CylinderMesh.new()
-	forme.top_radius = attaque.rayon_explosion
-	forme.bottom_radius = attaque.rayon_explosion
-	forme.height = 0.05
+	var forme_disque := CylinderMesh.new()
+	forme_disque.top_radius = attaque.rayon_explosion
+	forme_disque.bottom_radius = attaque.rayon_explosion
+	forme_disque.height = 0.05
 	var materiau := StandardMaterial3D.new()
 	materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	materiau.albedo_color = Color(attaque.couleur_affichee(), 0.6)
-	forme.material = materiau
-	disque.mesh = forme
+	forme_disque.material = materiau
+	disque.mesh = forme_disque
 	disque.top_level = true
 	disque.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	get_parent().add_child(disque)

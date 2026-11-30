@@ -4,7 +4,9 @@
 # - appui long puis relâcher : attaque chargée ;
 # - bouton « attaque_speciale » : attaque spéciale, avec un temps de recharge.
 # Les valeurs (dégâts, portée...) ne sont pas ici : elles sont dans le fichier
-# de l'arme (donnees/armes/epee.tres). Ce script ne fait que les appliquer.
+# de l'arme (donnees/armes/epee.tres, jet.tres...). Ce script ne fait que les appliquer.
+# Une attaque peut frapper au corps à corps (épée), lancer des projectiles (shurikens,
+# kunai...) ou poser un objet au sol (piège) : c'est son fichier qui le dit.
 class_name CombatJoueur
 extends Node3D
 
@@ -20,11 +22,15 @@ enum Etat { LIBRE, PREPARATION, ACTIVE, RECUPERATION }
 const GROUPE_CIBLES: StringName = &"ennemis"
 # Angle de l'épée au repos (tenue sur le côté droit), en degrés.
 const ANGLE_REPOS: float = -70.0
-const COULEUR_LAME: Color = Color(0.8, 0.82, 0.86)
 const COULEUR_CHARGE: Color = Color(1.0, 0.55, 0.1)
+# Hauteur (m) d'où partent les projectiles, et distance devant le joueur.
+const HAUTEUR_TIR: float = 1.1
+const DISTANCE_TIR: float = 0.7
 
-## L'arme équipée : un fichier de données (.tres).
+## L'arme utilisée si rien n'a été choisi chez le maître d'armes.
 @export var arme: Arme
+## La liste des armes, pour retrouver celle choisie chez le maître d'armes.
+@export var catalogue: CatalogueArmes
 
 # L'arme d'origine (le fichier), gardée pour la progression et la sauvegarde.
 # « arme », elle, devient une copie que la partie peut modifier (bonus d'éléments).
@@ -61,10 +67,30 @@ var materiau_lame := StandardMaterial3D.new()
 
 
 func _ready() -> void:
+	# L'arme choisie chez le maître d'armes (sauvegardée), sinon celle de la scène.
+	if catalogue != null and not catalogue.armes.is_empty():
+		arme = Progression.arme_choisie(catalogue)
 	arme_originale = arme
 	charger_arme()
 	lame.material_override = materiau_lame
 	pivot_epee.rotation.y = deg_to_rad(ANGLE_REPOS)
+
+
+# Change d'arme (choix chez le maître d'armes) : le joueur du hub peut l'essayer tout de suite.
+func equiper_arme(nouvelle_arme: Arme) -> void:
+	interrompre()
+	arme_originale = nouvelle_arme
+	recharge_speciale = 0.0
+	charger_arme()
+
+
+# La forme de l'arme tenue en main (une longue lame pour l'épée, un kunai pour l'arme de jet).
+func _appliquer_apparence() -> void:
+	var forme := BoxMesh.new()
+	forme.size = arme.taille_lame
+	lame.mesh = forme
+	# La lame part de la main : son centre est à la moitié de sa longueur, devant.
+	lame.position.z = -(arme.taille_lame.z / 2.0 + 0.3)
 
 
 # Prépare l'arme utilisée : une copie de l'arme d'origine, avec le combo choisi
@@ -80,6 +106,7 @@ func charger_arme() -> void:
 	if not combo.is_empty():
 		arme.combo = combo
 	index_combo = 0
+	_appliquer_apparence()
 
 
 func _physics_process(delta: float) -> void:
@@ -172,12 +199,18 @@ func _avancer_attaque(delta: float) -> void:
 				# Le coup part : on fige l'orientation pendant qu'il frappe.
 				joueur.peut_tourner = false
 				_changer_etat(Etat.ACTIVE)
+				# Une attaque à distance part une seule fois, au début du coup.
+				if attaque.scene_projectile != null:
+					_lancer_projectiles(attaque)
+				if attaque.scene_posee != null:
+					_poser_objet(attaque)
 		Etat.ACTIVE:
 			if attaque.avancee > 0.0:
 				# Vitesse = distance / temps : on parcourt « avancee » mètres pendant le coup.
 				var vitesse_elan := attaque.avancee / maxf(attaque.duree_active, 0.01)
 				joueur.elan = joueur.direction_regard() * vitesse_elan
-			_toucher_les_cibles()
+			if attaque.est_au_corps_a_corps():
+				_toucher_les_cibles()
 			if temps_dans_etat >= attaque.duree_active:
 				joueur.elan = Vector3.ZERO
 				joueur.peut_tourner = true
@@ -219,22 +252,79 @@ func _toucher_les_cibles() -> void:
 			cible.call("recevoir_coup", coup)
 
 
+# Lance les projectiles de l'attaque (en éventail s'il y en a plusieurs).
+func _lancer_projectiles(attaque: Attaque) -> void:
+	# Un « lancer » partagé par tous les projectiles de ce coup : l'arme ne compte
+	# qu'une utilisation, même si plusieurs projectiles touchent.
+	var lancer := {"compte": false}
+	var depart := joueur.global_position + Vector3(0.0, HAUTEUR_TIR, 0.0)
+	for direction in attaque.directions_projectiles(joueur.direction_regard()):
+		var projectile := attaque.scene_projectile.instantiate() as Projectile
+		_preparer_projectile(projectile, attaque, lancer)
+		projectile.direction = direction
+		# On l'ajoute à la salle (pas au joueur : il ne doit pas suivre ses mouvements).
+		joueur.get_parent().add_child(projectile)
+		projectile.global_position = depart + direction * DISTANCE_TIR
+		projectile.reset_physics_interpolation()
+
+
+# Pose l'objet de l'attaque (un piège...) aux pieds du joueur.
+func _poser_objet(attaque: Attaque) -> void:
+	var objet := attaque.scene_posee.instantiate() as Projectile
+	_preparer_projectile(objet, attaque, {"compte": false})
+	joueur.get_parent().add_child(objet)
+	objet.global_position = joueur.global_position
+	objet.reset_physics_interpolation()
+
+
+func _preparer_projectile(projectile: Projectile, attaque: Attaque, lancer: Dictionary) -> void:
+	projectile.attaque = attaque
+	projectile.source = joueur
+	projectile.groupe_cibles = GROUPE_CIBLES
+	projectile.partie = partie_en_cours
+	projectile.numero = numero_coup
+	# bind() : quand le projectile appellera cette fonction avec la cible touchée,
+	# elle recevra aussi « lancer » (pour ne compter qu'une utilisation par lancer).
+	projectile.quand_cible_touchee = _quand_projectile_touche.bind(lancer)
+
+
+# Un de nos projectiles a touché une cible : la première fois, pendant une partie,
+# l'arme compte une utilisation de plus (comme un coup d'épée qui touche).
+func _quand_projectile_touche(cible: Node3D, lancer: Dictionary) -> void:
+	if lancer["compte"] or not Jeu.en_partie or not (cible is Ennemi):
+		return
+	lancer["compte"] = true
+	Progression.ajouter_utilisation(arme_originale)
+	Statistiques.noter_utilisation_arme()
+
+
+# Distance de tir du combo (0 pour une arme de corps à corps) : sert à l'aide à la visée.
+func portee_de_tir() -> float:
+	if arme == null or arme.combo.is_empty() or arme.combo[0].scene_projectile == null:
+		return 0.0
+	return arme.combo[0].portee_projectile
+
+
 func _mettre_a_jour_visuel() -> void:
 	# La lame chauffe (devient orange) pendant la charge.
 	var progression_charge := 0.0
 	if en_charge:
 		progression_charge = clampf(charge / maxf(arme.duree_charge, 0.01), 0.0, 1.0)
 	# Au repos, la lame prend la couleur de l'élément du combo (s'il y en a un).
-	var couleur_repos := COULEUR_LAME
+	var couleur_repos := arme.couleur_lame
 	if not arme.combo.is_empty() and not arme.combo[0].elements.is_empty():
-		couleur_repos = COULEUR_LAME.lerp(arme.combo[0].couleur_affichee(), 0.7)
+		couleur_repos = arme.couleur_lame.lerp(arme.combo[0].couleur_affichee(), 0.7)
 	materiau_lame.albedo_color = couleur_repos.lerp(COULEUR_CHARGE, progression_charge)
 
-	# La zone au sol : celle de l'attaque chargée quand elle est prête,
-	# celle du coup en cours pendant qu'il frappe.
-	if en_charge and progression_charge >= 1.0 and arme.attaque_chargee != null:
-		visuel_arc.montrer(arme.attaque_chargee, 0.15)
-	elif etat == Etat.ACTIVE:
+	# La zone au sol (seulement pour les coups au corps à corps) : celle de l'attaque
+	# chargée quand elle est prête, celle du coup en cours pendant qu'il frappe.
+	var chargee := arme.attaque_chargee
+	if en_charge and progression_charge >= 1.0 and chargee != null:
+		if chargee.est_au_corps_a_corps():
+			visuel_arc.montrer(chargee, 0.15)
+		else:
+			visuel_arc.cacher()
+	elif etat == Etat.ACTIVE and attaque_en_cours.est_au_corps_a_corps():
 		visuel_arc.montrer(attaque_en_cours, 0.45)
 	else:
 		visuel_arc.cacher()

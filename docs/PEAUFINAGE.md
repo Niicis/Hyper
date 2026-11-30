@@ -28,6 +28,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 ## Maîtrise des armes
 - **Seuils de déblocage** des coups (30, 80, 150, 250) volontairement rapides pour les tests : à ralentir.
 - **Équilibrage des nouveaux coups** (Fente, Moulinet, Fauchage, Écrasement).
+- **Arme de jet** : équilibrage (dégâts, vitesse, portée, recharge du piège), et viser au clavier
+  (8 directions seulement : faut-il une aide à la visée au clavier aussi, ou viser à la souris ?).
+  Formes simples des shurikens, kunai et du piège : à remplacer par de vrais modèles.
 - **Menu du maître d'armes** : simple et fonctionnel ; à embellir (adapté aux écrans étroits à l'étape 13).
 
 ## Sorts, objets, or

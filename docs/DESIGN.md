@@ -21,7 +21,8 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
   une largeur de vue fixe ; les menus passent sur une colonne et défilent au doigt.
 - **Joystick flottant** sur la moitié gauche de l'écran : il apparaît là où l'on pose le pouce.
 - Boutons à droite : **Attaque** (le plus gros ; maintenir puis relâcher = attaque chargée),
-  **Spéciale**, **Roulade**, **Sort** (à la couleur du sort, recharge affichée dessus, nom en dessous).
+  **Spéciale**, **Roulade**, **Sort** (à la couleur du sort, son emoji dessus, nom en dessous).
+  Pendant la recharge de la Spéciale et du Sort : une part sombre qui diminue et les secondes restantes.
 - Bouton pour **interagir** seulement à côté de quelque chose ; il dit l'action (Parler, Acheter, Ouvrir…).
 - **Aide à la visée** (activée par défaut) : si l'on attaque ou lance son sort sans diriger le joystick,
   le personnage se tourne vers l'ennemi le plus proche (à moins de 7 m pour l'arme, 14 m pour le sort).

@@ -298,6 +298,13 @@ func _quand_projectile_touche(cible: Node3D, lancer: Dictionary) -> void:
 	Statistiques.noter_utilisation_arme()
 
 
+# De 0 (vient d'être lancée) à 1 (prête) : la recharge de l'attaque spéciale, pour l'affichage.
+func progression_recharge_speciale() -> float:
+	if arme == null or arme.recharge_speciale <= 0.0:
+		return 1.0
+	return 1.0 - recharge_speciale / arme.recharge_speciale
+
+
 # Distance de tir du combo (0 pour une arme de corps à corps) : sert à l'aide à la visée.
 func portee_de_tir() -> float:
 	if arme == null or arme.combo.is_empty() or arme.combo[0].scene_projectile == null:

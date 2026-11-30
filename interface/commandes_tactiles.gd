@@ -3,7 +3,8 @@
 # - à gauche, un joystick « flottant » : il apparaît là où l'on pose le pouce,
 #   et le personnage marche dans la direction où l'on glisse ;
 # - à droite, les boutons : Attaque (maintenir puis relâcher = attaque chargée),
-#   Spéciale, Roulade, Sort (avec sa recharge), et un bouton pour interagir,
+#   Spéciale et Sort (pendant leur recharge : une part sombre qui diminue et les
+#   secondes restantes), Roulade, et un bouton pour interagir,
 #   affiché seulement à côté d'un personnage, d'un coffre, du pupitre... ;
 # - en haut à droite, le bouton Pause.
 # Ces commandes « appuient » sur les mêmes actions que le clavier et la manette
@@ -142,8 +143,14 @@ func _mettre_a_jour_boutons() -> void:
 	if bouton_sort.visible:
 		var sort := joueur.lanceur_sort.sort
 		bouton_sort.couleur = sort.couleur
-		# Son emoji sur le bouton (sinon le mot « Sort »).
+		# Son emoji sur le bouton (sinon le mot « Sort ») ; rien pendant la recharge
+		# (on y écrit alors les secondes restantes, voir _dessiner_recharge).
 		bouton_sort.texte = sort.icone if not sort.icone.is_empty() else "Sort"
+		if joueur.lanceur_sort.recharge_restante > 0.0:
+			bouton_sort.texte = ""
+	if joueur != null:
+		var en_recharge := joueur.combat.recharge_speciale > 0.0
+		bouton_speciale.texte = "" if en_recharge else "Spéciale"
 	# Le bouton pour interagir n'apparaît qu'à côté de quelque chose (coffre, PNJ...).
 	var interaction := _interaction_proche()
 	bouton_interagir.visible = interaction != null
@@ -278,8 +285,21 @@ func _draw() -> void:
 	for bouton in boutons:
 		if bouton.visible:
 			_dessiner_bouton(bouton)
+	if joueur == null:
+		return
+	# Les recharges : celle de l'attaque spéciale et celle du sort.
+	_dessiner_recharge(
+		bouton_speciale, 1.0 - joueur.combat.progression_recharge_speciale(),
+		joueur.combat.recharge_speciale
+	)
 	if bouton_sort.visible:
-		_dessiner_recharge_sort()
+		var lanceur := joueur.lanceur_sort
+		_dessiner_recharge(
+			bouton_sort, 1.0 - lanceur.progression_recharge(), lanceur.recharge_restante
+		)
+		# Le nom du sort, sous son bouton.
+		var sort := lanceur.sort
+		_ecrire(sort.nom, bouton_sort.centre + Vector2(0.0, bouton_sort.rayon + 16.0), 15, sort.couleur)
 
 
 func _dessiner_joystick() -> void:
@@ -310,20 +330,27 @@ func _dessiner_bouton(bouton: BoutonTactile) -> void:
 	_ecrire(bouton.texte, bouton.centre, taille_texte, COULEUR_TEXTE)
 
 
-# La recharge du sort : une part sombre qui diminue, et le nom du sort en dessous.
-func _dessiner_recharge_sort() -> void:
-	var sort := joueur.lanceur_sort.sort
-	var reste := 1.0 - joueur.lanceur_sort.progression_recharge()
-	var centre := bouton_sort.centre
-	if reste > 0.01:
-		# Un « camembert » : le centre, puis des points le long de l'arc.
-		var points := PackedVector2Array([centre])
-		var debut := -PI / 2.0
-		for i in 33:
-			var angle := debut + TAU * reste * i / 32.0
-			points.append(centre + Vector2.from_angle(angle) * bouton_sort.rayon)
-		draw_colored_polygon(points, COULEUR_RECHARGE)
-	_ecrire(sort.nom, centre + Vector2(0.0, bouton_sort.rayon + 16.0), 15, sort.couleur)
+# Une recharge en cours : une part sombre qui diminue (« reste » : de 1 juste après
+# l'utilisation à 0 quand c'est prêt), et les secondes restantes au milieu.
+func _dessiner_recharge(bouton: BoutonTactile, reste: float, secondes: float) -> void:
+	if not bouton.visible or reste <= 0.01 or secondes <= 0.0:
+		return
+	var centre := bouton.centre
+	# Un « camembert » : le centre, puis des points le long de l'arc.
+	var points := PackedVector2Array([centre])
+	var debut := -PI / 2.0
+	for i in 33:
+		var angle := debut + TAU * reste * i / 32.0
+		points.append(centre + Vector2.from_angle(angle) * bouton.rayon)
+	draw_colored_polygon(points, COULEUR_RECHARGE)
+	_ecrire(_texte_secondes(secondes), centre, 24, COULEUR_TEXTE)
+
+
+# 3.4 s -> « 4 » ; sous une seconde : 0.6 s -> « 0,6 ».
+func _texte_secondes(secondes: float) -> String:
+	if secondes >= 1.0:
+		return str(ceili(secondes))
+	return ("%.1f" % secondes).replace(".", ",")
 
 
 # Écrit un texte centré sur un point, avec un contour sombre pour bien le lire.

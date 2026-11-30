@@ -433,3 +433,16 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Police de secours** : quand la police n'a pas un caractère (un emoji), Godot le cherche dans ses
   polices de secours (`fallbacks`). Dans un navigateur, Godot n'a pas accès aux emojis du système :
   on embarque donc une petite police d'emojis.
+
+---
+
+## Étape 16 bis : La recharge de l'attaque spéciale sur le bouton tactile
+
+**Ce qu'on a fait**
+- Comme pour le sort, le bouton « Spéciale » montre sa recharge : une part sombre qui diminue, et
+  les secondes restantes au milieu (le sort affiche aussi ses secondes).
+
+**Notions apprises**
+- **Une fonction pour deux usages** : `_dessiner_recharge(bouton, reste, secondes)` dessine la recharge
+  de n'importe quel bouton ; on l'appelle pour la Spéciale et pour le Sort.
+- **Arrondir** : `ceili(3.4)` donne 4 (arrondi au-dessus), pour afficher « 4 » tant qu'il reste plus de 3 s.

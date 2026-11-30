@@ -15,8 +15,8 @@ const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 @export var soin: float = 4.0
 ## Le coup reçu par l'ennemi qui la touche.
 @export var attaque: Attaque
-## Temps (s) avant qu'elle s'évapore.
-@export var duree_de_vie: float = 10.0
+## Temps (s) avant qu'elle s'évapore (10 avant l'étape 56).
+@export var duree_de_vie: float = 15.0
 ## Temps (s) avant qu'elle soit active (juste après son apparition).
 @export var delai_armement: float = 1.0
 ## Sa taille à l'apparition (1 = sa taille normale, atteinte quand elle devient active).

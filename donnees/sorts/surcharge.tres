@@ -11,5 +11,5 @@ description = "La foudre parcourt ton corps : tu te déplaces et tu attaques 30 
 couleur = Color(0.8, 0.7, 1, 1)
 statut_lanceur = ExtResource("2_statut")
 element = ExtResource("3_foudre")
-recharge = 12.0
+recharge = 16.0
 icone = "🌩"

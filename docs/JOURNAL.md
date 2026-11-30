@@ -1144,3 +1144,15 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   la frappe, puis (énervé) la frappe par une deuxième nuée.
 - **Cacher un nœud** : `corps.visible = false` fait disparaître le corps pendant la nuée ; on montre à
   la place 7 petites chauves-souris (des boîtes plates) qui tournent.
+
+---
+
+## Étape 56 (jalon 5) : Réglages (Surcharge, orbes d'eau)
+
+**Ce qu'on a fait**
+- 🌩 **Surcharge** : recharge de **16 s** (au lieu de 12).
+- Les **orbes d'eau** restent **15 s** sur le terrain (au lieu de 10).
+
+**Notions apprises**
+- **Régler sans coder** : la recharge est dans le fichier du sort (`donnees/sorts/surcharge.tres`),
+  la durée des orbes dans le réglage « Duree De Vie » de leur script.

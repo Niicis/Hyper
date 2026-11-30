@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c67k70yoemlo"]
+
+[ext_resource type="PackedScene" uid="uid://dq0layryd854b" path="res://acteurs/ennemis/archer.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
+[ext_resource type="Resource" uid="uid://ci2jt7pkjfnuu" path="res://donnees/elements/givre.tres" id="4_givre"]
+[ext_resource type="PackedScene" uid="uid://bu4ns2axpe542" path="res://acteurs/projectiles/eclat_glace.tscn" id="5_eclat"]
+
+[sub_resource type="Resource" id="Attaque_eclat"]
+script = ExtResource("2_attaque")
+nom = "Éclat de glace"
+degats = 8.0
+recul = 4.0
+portee = 0.5
+angle = 60.0
+duree_preparation = 0.7
+duree_active = 0.1
+duree_recuperation = 0.4
+elements = Array[ExtResource("3_element")]([ExtResource("4_givre")])
+facteur_deplacement = 0.0
+scene_projectile = ExtResource("5_eclat")
+vitesse_projectile = 16.0
+portee_projectile = 15.0
+couleur = Color(0.6, 0.85, 1, 1)
+
+[node name="EspritDuBlizzard" instance=ExtResource("1_base")]
+attaque = SubResource("Attaque_eclat")
+couleur = Color(0.85, 0.95, 1, 1)
+experience_donnee = 12.0
+or_donne = 6
+essence_donnee = 2
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+
+[node name="PointsDeVie" parent="."]
+maximum = 25.0

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bu4ns2axpe542"]
+
+[ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_script"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glace"]
+albedo_color = Color(0.8, 0.95, 1, 1)
+emission_enabled = true
+emission = Color(0.6, 0.85, 1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_eclat"]
+material = SubResource("StandardMaterial3D_glace")
+size = Vector3(0.12, 0.12, 0.55)
+
+[node name="EclatGlace" type="Area3D"]
+script = ExtResource("1_script")
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="Forme" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_eclat")

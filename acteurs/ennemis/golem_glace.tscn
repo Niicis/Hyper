@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://d0ans3st185bp"]
+
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
+[ext_resource type="Resource" uid="uid://ci2jt7pkjfnuu" path="res://donnees/elements/givre.tres" id="4_givre"]
+
+[sub_resource type="Resource" id="Attaque_frappe"]
+script = ExtResource("2_attaque")
+nom = "Frappe du sol"
+degats = 14.0
+recul = 8.0
+portee = 2.8
+angle = 360.0
+duree_preparation = 0.9
+duree_active = 0.15
+duree_recuperation = 0.8
+elements = Array[ExtResource("3_element")]([ExtResource("4_givre")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.6, 0.85, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_golem"]
+size = Vector3(1.3, 1.8, 1)
+
+[node name="GolemDeGlace" instance=ExtResource("1_base")]
+vitesse = 1.6
+vitesse_rotation = 5.0
+distance_attaque = 2.4
+attaque = SubResource("Attaque_frappe")
+couleur = Color(0.55, 0.75, 0.95, 1)
+experience_donnee = 20.0
+or_donne = 10
+essence_donnee = 3
+interrompu_par_les_coups = false
+resistance_recul = 0.7
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("BoxMesh_golem")
+
+[node name="Yeux" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.52)
+
+[node name="PointsDeVie" parent="."]
+maximum = 120.0

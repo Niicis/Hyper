@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Element" format=3 uid="uid://ci2jt7pkjfnuu"]
+
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bi4fby2a6fceu" path="res://donnees/statuts/gelure.tres" id="2_statut"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Givre"
+couleur = Color(0.7, 0.9, 1, 1)
+statut = ExtResource("2_statut")

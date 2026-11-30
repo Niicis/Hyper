@@ -564,3 +564,22 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Des données qui décrivent un comportement** : « éclater » est un réglage du statut (scène des
   gouttes, leurs dégâts, le délai) ; « faire des orbes » est un réglage de l'élément. Un futur élément
   pourra les réutiliser sans nouveau code.
+
+---
+
+## Étape 22 (jalon 5) : Les ennemis du Glacier
+
+**Ce qu'on a fait**
+- Trois ennemis :
+  - le **loup des glaces**, rapide, qui bondit ;
+  - le **golem de glace**, lent et solide, qui frappe le sol ;
+  - l'**esprit du blizzard**, qui tire des éclats de glace.
+- Le **givre**, un élément des ennemis : il pose la **Gelure** sur le joueur (ralenti).
+- Ils peuplent les salles du Glacier et sont dans le pupitre de la salle d'essai.
+
+**Notions apprises**
+- **Les scènes héritées** : le loup et le golem sont des « copies modifiables » de l'ennemi de base
+  (`instance=ExtResource(...)`) ; l'esprit, de l'archer. On ne réécrit que ce qui change : la vitesse,
+  l'attaque, la couleur, la forme du corps, les points de vie. Le comportement vient du script parent.
+- **Réutiliser les systèmes** : le bond du loup est une attaque avec « avancée » (comme la charge du
+  mini-boss) ; la Gelure est un statut qui ralentit (comme ceux du joueur), posé par un élément.

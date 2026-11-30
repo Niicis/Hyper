@@ -268,6 +268,14 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 | **Élémentaire de feu / de foudre** (couleur de l'élément, brillant) | 50 | Corps à corps. **Immunisé** contre son élément (« Immunisé » s'affiche). Ses coups posent son élément **sur le joueur** (brûlure, ou charges de foudre puis étourdi). |
 | **Mini-boss** | 500 | Voir plus bas. |
 - Les salles de combat mélangent les ennemis au hasard (l'ennemi de base reste le plus fréquent).
+
+**Ennemis du Glacier** (étape 22) ; leur givre pose la **Gelure** sur le joueur (60 % de vitesse pendant 2 s) :
+| Ennemi | PV | Comportement | Essence |
+|---|---|---|---|
+| **Loup des glaces** (corps allongé, gris-bleu) | 30 | Rapide ; à 4,5 m, il **bondit** de 4 m vers le joueur (couloir annoncé au sol). | 2 |
+| **Golem de glace** (gros bloc bleu) | 120 | Lent, ni interrompu par les coups ni presque repoussé ; **frappe le sol** tout autour de lui (2,8 m) et pose la Gelure. | 3 |
+| **Esprit du blizzard** (blanc, flottant) | 25 | Comme l'archer : garde ses distances et tire des **éclats de glace** qui posent la Gelure. | 2 |
+- Salles du Glacier : loups (souvent), esprits, golems (plus rares).
 - Le joueur peut porter des statuts : étourdi, il ne peut plus bouger, attaquer ni rouler.
 - Avant de frapper, un ennemi **s'allume** et sa zone d'attaque apparaît au sol : le joueur peut esquiver.
 - Pour le prototype, chaque coup reçu **interrompt** l'ennemi (étourdissement court). À rééquilibrer

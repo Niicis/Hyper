@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://bdkvwv7uiof6l"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Force"
+tag = &"force"
+couleur = Color(1, 0.6, 0.2, 1)
+duree = 5.0
+degats_par_seconde = 0.0
+immobilise = false
+facteur_vitesse = 1.0
+facteur_vitesse_attaque = 1.0
+cumuls_max = 10

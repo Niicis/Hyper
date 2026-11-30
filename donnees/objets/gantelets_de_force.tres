@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ObjetForce" format=3 uid="uid://dbdyn388uf4cr"]
+
+[ext_resource type="Script" uid="uid://bk4hmwa3ue54l" path="res://systemes/objets/objet_force.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bdkvwv7uiof6l" path="res://donnees/statuts/force.tres" id="2_force"]
+
+[resource]
+script = ExtResource("1_script")
+statut = ExtResource("2_force")
+bonus_par_cumul = 0.3
+prix = 90
+nom = "Gantelets de force"
+description = "Chaque roulade te donne 1 cumul de Force (10 au plus, perdus 5 s après le dernier). Ta prochaine attaque ou ton prochain sort les dépense : +30 % de dégâts par cumul."
+couleur = Color(1, 0.6, 0.2, 1)
+icone = "🧤"

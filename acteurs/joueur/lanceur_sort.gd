@@ -94,6 +94,8 @@ func lancer() -> void:
 	var attaque := sort.attaque
 	if attaque == null:
 		return
+	# Les objets du joueur peuvent renforcer ce sort (ex. la Force).
+	var multiplicateur := Objet.multiplicateur_attaque_lancee(joueur)
 	var direction := joueur.direction_regard()
 	if attaque.scene_projectile != null:
 		# Sort à projectile (boule de feu...).
@@ -103,6 +105,7 @@ func lancer() -> void:
 		projectile.direction = direction
 		projectile.groupe_cibles = &"ennemis"
 		projectile.par_sort = true
+		projectile.multiplicateur_degats = multiplicateur
 		joueur.get_parent().add_child(projectile)
 		projectile.global_position = joueur.global_position + Vector3(0.0, 1.1, 0.0) + direction * 0.7
 	else:
@@ -114,6 +117,7 @@ func lancer() -> void:
 			if cible.has_method("recevoir_coup"):
 				var coup := attaque.creer_coup(joueur, cible.global_position - joueur.global_position)
 				coup.par_sort = true
+				coup.degats *= multiplicateur
 				joueur.preparer_coup(coup, -1, 0)
 				cible.call("recevoir_coup", coup)
 		visuel_arc.montrer(attaque, 0.5)

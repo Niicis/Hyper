@@ -58,6 +58,8 @@ var charge: float = 0.0
 var recharge_speciale: float = 0.0
 # Les cibles déjà touchées par l'attaque en cours (une seule fois chacune).
 var cibles_touchees: Array[Node3D] = []
+# Les dégâts de l'attaque en cours sont multipliés par ce nombre (objets : la Force...).
+var multiplicateur_degats: float = 1.0
 var materiau_lame := StandardMaterial3D.new()
 
 # « @onready » : la valeur est récupérée quand le nœud est prêt.
@@ -213,6 +215,8 @@ func _lancer(attaque: Attaque, enchainable: bool, partie: Arme.Partie) -> void:
 	peut_enchainer = enchainable
 	demande_suivante = false
 	cibles_touchees.clear()
+	# Les objets du joueur peuvent renforcer toute cette attaque (ex. la Force).
+	multiplicateur_degats = Objet.multiplicateur_attaque_lancee(joueur)
 	joueur.facteur_vitesse = attaque.facteur_deplacement
 	_changer_etat(Etat.PREPARATION)
 
@@ -293,6 +297,7 @@ func _toucher_les_cibles() -> void:
 		if cible.has_method("recevoir_coup"):
 			var vers_cible := cible.global_position - joueur.global_position
 			var coup := attaque_en_cours.creer_coup(joueur, vers_cible)
+			coup.degats *= multiplicateur_degats
 			joueur.preparer_coup(coup, partie_en_cours, numero_coup)
 			cible.call("recevoir_coup", coup)
 
@@ -328,6 +333,7 @@ func _preparer_projectile(projectile: Projectile, attaque: Attaque, lancer: Dict
 	projectile.groupe_cibles = GROUPE_CIBLES
 	projectile.partie = partie_en_cours
 	projectile.numero = numero_coup
+	projectile.multiplicateur_degats = multiplicateur_degats
 	# bind() : quand le projectile appellera cette fonction avec la cible touchée,
 	# elle recevra aussi « lancer » (pour ne compter qu'une utilisation par lancer).
 	projectile.quand_cible_touchee = _quand_projectile_touche.bind(lancer)

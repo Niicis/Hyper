@@ -914,3 +914,22 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   (`{"element": ..., "sorts": [...]}`).
 - **Découper une grosse fonction** : la fabrication d'un bouton de sort est maintenant dans sa propre
   fonction (`_creer_bouton_sort`), plus facile à lire.
+
+---
+
+## Étape 42 (jalon 5) : Les Gantelets de force
+
+**Ce qu'on a fait**
+- 🧤 **Gantelets de force** (objet, à débloquer : 35 Essence ; 90 or chez le Shopper) : chaque
+  roulade donne **1 cumul de Force** (10 au plus ; ils disparaissent 5 s après le dernier gagné).
+  La **prochaine attaque ou le prochain sort** les dépense tous : **+30 % de dégâts par cumul**,
+  sur tous ses coups (y compris ses projectiles). « Force 3/10 » s'affiche au-dessus du joueur.
+
+**Notions apprises**
+- **Un statut « bonus » sur le joueur** : la Force utilise le même système que les malus des
+  ennemis (cumuls, durée, texte au-dessus de la tête). Seul son effet est différent.
+- **Un nouveau crochet** : `quand_attaque_lancee()` est appelé quand une attaque ou un sort part ;
+  il renvoie un multiplicateur de dégâts. Les projectiles le gardent (`multiplicateur_degats`)
+  jusqu'à ce qu'ils touchent.
+- **Une fonction « static »** : `Objet.multiplicateur_attaque_lancee(joueur)` s'appelle sur la
+  classe elle-même, sans avoir besoin d'un objet précis.

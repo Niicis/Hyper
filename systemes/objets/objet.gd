@@ -52,6 +52,13 @@ func quand_statut_pose(_joueur: Joueur, _ennemi: Ennemi, _statut: Statut) -> voi
 	pass
 
 
+# Quand le joueur lance une attaque (arme) ou un sort offensif : l'objet peut renforcer
+# TOUS les coups de cette attaque, projectiles compris. Renvoie un multiplicateur de
+# dégâts (1 = rien ; 1,9 = + 90 %). Ex. les Gantelets de force.
+func quand_attaque_lancee(_joueur: Joueur) -> float:
+	return 1.0
+
+
 # Au début d'une roulade.
 func debut_roulade(_joueur: Joueur) -> void:
 	pass
@@ -63,6 +70,16 @@ func pendant_roulade(_joueur: Joueur, _delta: float) -> void:
 
 
 # --- Outils pour les objets -------------------------------------------------------------
+
+# Le joueur lance une attaque ou un sort offensif : le multiplicateur de dégâts de tous
+# les coups de cette attaque, donné par ses objets (ex. la Force des Gantelets).
+# « static » : on l'appelle sur la classe, Objet.multiplicateur_attaque_lancee(joueur).
+static func multiplicateur_attaque_lancee(joueur: Joueur) -> float:
+	var multiplicateur := 1.0
+	for objet in joueur.objets:
+		multiplicateur *= objet.quand_attaque_lancee(joueur)
+	return multiplicateur
+
 
 # L'ennemi le plus proche de « depuis » (sans compter « exclu »), à moins de « portee » mètres.
 func ennemi_le_plus_proche(depuis: Node3D, portee: float, exclu: Node3D = null) -> Ennemi:

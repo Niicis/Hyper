@@ -139,6 +139,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | 🌀 Œil du cyclone | Élémentaire | Vent : recul +50 % | 60 |
 | 👢 Bottes de braise | Roulade | La roulade laisse une traînée de feu | 100 |
 | 🌪 Roulade tempête | Roulade | La roulade repousse les ennemis traversés | 80 |
+| 🧤 Gantelets de force | Roulade | Chaque roulade donne **1 cumul de Force** (10 au plus, perdus 5 s après le dernier gagné, affichés « Force 3/10 » au-dessus du joueur). La **prochaine attaque ou le prochain sort offensif** les dépense tous : **+30 % de dégâts par cumul** sur tous ses coups (projectiles compris) | 90 |
 | 🪶 Plume du vent | Roulade | **1 roulade de plus d'affilée** (2 roulades, puis elles reviennent une par une) | 90 |
 
 ### Progression entre les parties : l'Essence et la Collectionneuse (étape 15)
@@ -166,6 +167,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Parchemin d'écho | 40 |
   | Lentille du mage | 35 |
   | Fiole d'averse | 35 |
+  | Gantelets de force | 35 |
   | Sort Surcharge | 40 |
 - **Au départ** : l'épée et le sort Boule de feu seulement, **aucun objet**. Les bonus d'éléments
   (cartes de niveau) restent tous disponibles.

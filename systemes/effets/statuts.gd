@@ -262,6 +262,12 @@ func _infliger_degats(actif: StatutActif) -> void:
 		porteur.call("subir_degats_statut", montant, actif.statut, actif.source)
 
 
+# Retire un statut tout de suite (ex. la Force, dépensée par une attaque).
+func retirer(tag: StringName) -> void:
+	_retirer(tag)
+	_mettre_a_jour_textes()
+
+
 func _retirer(tag: StringName) -> void:
 	var actif := actifs.get(tag) as StatutActif
 	if actif == null:

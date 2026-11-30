@@ -25,6 +25,9 @@ const COULEUR_VICTOIRE: Color = Color(1, 0.85, 0.3)
 const COULEUR_SECTION: Color = Color(1, 0.85, 0.35)
 const COULEUR_TEXTE: Color = Color(0.9, 0.9, 0.95)
 const COULEUR_GRISEE: Color = Color(0.5, 0.5, 0.55)
+const COULEUR_ESSENCE: Color = Color(0.45, 0.85, 1.0)
+# Essence donnée par un coffre qui n'a aucun trésor à proposer.
+const ESSENCE_COFFRE_VIDE: int = 10
 # Place de l'annonce : sur un écran large, entre la vie et le bord droit ;
 # sur un écran étroit, plus bas (sous la vie et le message du lieu).
 const MARGE_ANNONCE_LARGE: float = 340.0
@@ -49,6 +52,7 @@ var offres_affichees: Array[Bonus] = []
 @onready var barre_experience: ProgressBar = $BarreExperience
 @onready var texte_niveau: Label = $BarreExperience/TexteNiveau
 @onready var texte_or: Label = $TexteOr
+@onready var texte_essence: Label = $TexteEssence
 @onready var texte_arme: Label = $TexteArme
 @onready var aide: Label = $Aide
 @onready var conteneur_sort: VBoxContainer = $Sort
@@ -87,6 +91,8 @@ func _ready() -> void:
 	case_aide_visee.toggled.connect(Options.definir_aide_visee)
 	commandes_tactiles.pause_demandee.connect(ouvrir_pause)
 	Progression.coup_debloque.connect(_quand_coup_debloque)
+	Progression.essence_changee.connect(_afficher_essence)
+	_afficher_essence(Progression.essence())
 	# La forme de l'écran ou la façon de jouer change : on réorganise l'affichage.
 	Ecran.disposition_changee.connect(_adapter_a_l_ecran)
 	_adapter_a_l_ecran()
@@ -158,6 +164,10 @@ func _afficher_experience(actuelle: float, necessaire: float, niveau: int) -> vo
 
 func _afficher_or(total: int) -> void:
 	texte_or.text = "Or : %d" % total
+
+
+func _afficher_essence(total: int) -> void:
+	texte_essence.text = "Essence : %d" % total
 
 
 func _afficher_sort(sort: Sort) -> void:
@@ -234,7 +244,11 @@ func ouvrir_tresor(catalogue_tresor: CatalogueBonus) -> void:
 	var aucun: Array[Bonus] = []
 	var offres := catalogue_tresor.tirer(NOMBRE_DE_CHOIX, aucun, joueur)
 	if offres.is_empty():
-		_annoncer("Le coffre est vide : tu possèdes déjà tous ces trésors !")
+		# Aucun trésor à proposer (rien de débloqué, ou tout est déjà à toi) :
+		# le coffre donne de l'Essence à la place.
+		joueur.gagner_essence(ESSENCE_COFFRE_VIDE)
+		var texte := "Aucun trésor débloqué dans ce coffre : +%d Essence à la place."
+		_annoncer(texte % ESSENCE_COFFRE_VIDE)
 		return
 	_afficher_choix(ModeChoix.TRESOR, "Trésor !", "Choisis un trésor", offres)
 
@@ -454,6 +468,10 @@ func _remplir_tableau() -> void:
 	_ajouter_ligne(colonne_gauche, "Niveau atteint", str(joueur.experience.niveau))
 	_ajouter_ligne(colonne_gauche, "Ennemis vaincus", str(Statistiques.ennemis_vaincus))
 	_ajouter_ligne(colonne_gauche, "Or gagné", str(Statistiques.or_gagne))
+	var essence := str(Statistiques.essence_gagnee)
+	if Statistiques.prime_victoire > 0:
+		essence += "  (dont prime %d)" % Statistiques.prime_victoire
+	_ajouter_ligne(colonne_gauche, "Essence gagnée", essence, COULEUR_ESSENCE)
 
 	_ajouter_section(colonne_gauche, "Combat")
 	_ajouter_ligne(colonne_gauche, "Dégâts infligés", str(roundi(Statistiques.degats_infliges)))

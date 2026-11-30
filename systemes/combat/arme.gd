@@ -24,6 +24,8 @@ const NOMS_PARTIES: Dictionary = {
 }
 
 @export var nom: String = "Arme"
+## Le style de l'arme, en une phrase (affiché chez la Collectionneuse).
+@export_multiline var description: String = ""
 ## Identifiant de l'arme dans la sauvegarde (ne plus le changer ensuite).
 @export var identifiant: String = "arme"
 

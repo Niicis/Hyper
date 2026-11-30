@@ -1,8 +1,10 @@
 # progression.gd
 # La progression PERMANENTE du joueur, gardée d'une partie à l'autre et même
 # après avoir fermé le jeu. C'est un « autoload » (accessible partout sous le
-# nom « Progression »). Elle contient l'arme et le sort de départ choisis chez
-# le maître d'armes, et la maîtrise des armes :
+# nom « Progression »). Elle contient :
+# - l'Essence (la monnaie permanente) et ce qui a été débloqué chez la Collectionneuse ;
+# - l'arme et le sort de départ choisis chez le maître d'armes ;
+# - la maîtrise des armes :
 # - le nombre d'utilisations de chaque arme (un coup qui touche un ennemi en partie) ;
 # - les coups débloqués (calculés à partir des utilisations) ;
 # - le combo choisi chez le maître d'armes.
@@ -12,17 +14,23 @@ extends Node
 
 # Émis quand une utilisation débloque un nouveau coup.
 signal coup_debloque(arme: Arme, attaque: Attaque)
+# Émis quand l'Essence change (gagnée ou dépensée).
+signal essence_changee(total: int)
 
 const CHEMIN_SAUVEGARDE: String = "user://progression.cfg"
+# La liste de ce qu'on peut débloquer chez la Collectionneuse (et leurs prix).
+const CHEMIN_COLLECTION: String = "res://donnees/collection/catalogue.tres"
 
 # ConfigFile : un petit fichier texte rangé en sections, du style
 # [epee]
 # utilisations=42
 var donnees := ConfigFile.new()
+var collection: CatalogueCollection = null
 
 
 func _ready() -> void:
 	charger()
+	collection = load(CHEMIN_COLLECTION) as CatalogueCollection
 
 
 func charger() -> void:
@@ -128,9 +136,13 @@ func sort_de_depart(catalogue: CatalogueSorts) -> Sort:
 		return null
 	var chemin: String = donnees.get_value("joueur", "sort_de_depart", "")
 	for sort in catalogue.sorts:
-		if sort.resource_path == chemin:
+		if sort.resource_path == chemin and est_debloque_contenu(sort):
 			return sort
-	return catalogue.sorts[0]
+	# Sinon, le premier sort débloqué.
+	for sort in catalogue.sorts:
+		if est_debloque_contenu(sort):
+			return sort
+	return null
 
 
 func definir_sort_de_depart(sort: Sort) -> void:
@@ -147,7 +159,11 @@ func arme_choisie(catalogue: CatalogueArmes) -> Arme:
 		return null
 	var identifiant: String = donnees.get_value("joueur", "arme", "")
 	for arme in catalogue.armes:
-		if arme.identifiant == identifiant:
+		if arme.identifiant == identifiant and est_debloque_contenu(arme):
+			return arme
+	# Sinon, la première arme débloquée.
+	for arme in catalogue.armes:
+		if est_debloque_contenu(arme):
 			return arme
 	return catalogue.armes[0]
 
@@ -155,3 +171,51 @@ func arme_choisie(catalogue: CatalogueArmes) -> Arme:
 func definir_arme_choisie(arme: Arme) -> void:
 	donnees.set_value("joueur", "arme", arme.identifiant)
 	sauvegarder()
+
+
+# --- Essence et Collectionneuse ---------------------------------------------------------
+
+func essence() -> int:
+	return donnees.get_value("joueur", "essence", 0)
+
+
+func ajouter_essence(montant: int) -> void:
+	if montant <= 0:
+		return
+	donnees.set_value("joueur", "essence", essence() + montant)
+	essence_changee.emit(essence())
+
+
+# Le prix de ce contenu chez la Collectionneuse (0 s'il est gratuit, hors de sa liste).
+func prix_deblocage(contenu: Resource) -> int:
+	var deblocage := _deblocage_de(contenu)
+	return deblocage.prix if deblocage != null else 0
+
+
+# Ce contenu (arme, sort, objet) peut-il être utilisé ? Vrai s'il est gratuit
+# (pas dans la liste de la Collectionneuse) ou s'il a été débloqué.
+# On le retrouve dans la sauvegarde par le chemin de son fichier (ne pas le déplacer).
+func est_debloque_contenu(contenu: Resource) -> bool:
+	if contenu == null or _deblocage_de(contenu) == null:
+		return true
+	return donnees.get_value("collection", contenu.resource_path, false)
+
+
+# Débloque un contenu en payant son prix. Renvoie vrai si c'est fait.
+func debloquer(contenu: Resource) -> bool:
+	if est_debloque_contenu(contenu):
+		return false
+	var prix := prix_deblocage(contenu)
+	if essence() < prix:
+		return false
+	donnees.set_value("joueur", "essence", essence() - prix)
+	donnees.set_value("collection", contenu.resource_path, true)
+	sauvegarder()
+	essence_changee.emit(essence())
+	return true
+
+
+func _deblocage_de(contenu: Resource) -> Deblocage:
+	if collection == null:
+		return null
+	return collection.deblocage_de(contenu)

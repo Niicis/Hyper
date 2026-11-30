@@ -90,6 +90,7 @@ scene_posee = ExtResource("12_piege")
 [resource]
 script = ExtResource("2_arme")
 nom = "Arme de jet"
+description = "À distance : shurikens et kunai en éventail, kunai explosif, piège posé au sol."
 identifiant = "jet"
 combo = Array[ExtResource("1_attaque")]([ExtResource("4_deux_shurikens"), ExtResource("5_trois_kunai"), ExtResource("6_shuriken_geant")])
 coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_deux_shurikens"), SubResource("Coup_trois_kunai"), SubResource("Coup_shuriken_geant"), SubResource("Coup_eventail"), SubResource("Coup_kunai_perforant"), SubResource("Coup_salve"), SubResource("Coup_shuriken_explosif")])

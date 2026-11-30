@@ -380,3 +380,27 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Groupes et call_group()** : `get_tree().call_group("pieges", "queue_free")` retire d'un coup
   tous les pièges en changeant de salle.
 - **Tourner un vecteur** : `rotated(Vector3.UP, angle)` donne les directions de l'éventail.
+
+---
+
+## Étape 15 (jalon 5) : L'Essence et la Collectionneuse
+
+**Ce qu'on a fait**
+- **L'Essence**, une monnaie permanente :
+  - lâchée par les ennemis en partie ;
+  - gardée même en mourant ;
+  - une prime de 25 en cas de victoire.
+- **La Collectionneuse**, nouveau personnage du hub : on y débloque l'arme de jet, la Bourrasque et les 7 objets.
+- Au départ : l'épée, la Boule de feu, aucun objet. Ce qui n'est pas débloqué n'apparaît plus en partie.
+
+**Notions apprises**
+- **Une liste de données qui décide de tout** : `donnees/collection/catalogue.tres` liste ce qu'on
+  peut débloquer et son prix (une ressource `Deblocage` par ligne). Ce qui n'y est pas est gratuit.
+  Ajouter quelque chose à débloquer = une ligne de plus, sans toucher au code.
+- **Filtrer au bon endroit** : tous les tirages (coffres, Shopper) passent par `CatalogueBonus.tirer()`.
+  On y a ajouté une seule condition (« est-ce débloqué ? »), et tout le jeu en tient compte.
+- **Encore l'héritage** : `GoutteEssence extends PieceOr`. La goutte vole comme une pièce ; elle
+  remplace seulement `fabriquer_forme()` (une boule bleue) et `encaisser()` (de l'Essence au lieu de l'or).
+- **Lire une propriété par son nom** : `contenu.get("nom")` marche pour une arme, un sort ou un objet,
+  sans savoir lequel des trois on a.
+- **`is`** : `contenu is Arme` vérifie de quelle sorte est une ressource (pour la ranger dans la bonne section).

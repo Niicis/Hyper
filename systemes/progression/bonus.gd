@@ -16,6 +16,12 @@ func appliquer(_joueur: Joueur) -> void:
 	push_warning("Le bonus « %s » ne fait rien : appliquer() n'est pas défini." % nom)
 
 
+# Ce qu'il faut avoir débloqué chez la Collectionneuse pour que ce bonus soit proposé
+# (le bonus lui-même pour un objet ; le sort pour un trésor de sort).
+func contenu_a_debloquer() -> Resource:
+	return self
+
+
 # La catégorie du bonus, écrite en haut des cartes de choix (« Sort », « Objet »...).
 # Les classes filles remplacent cette fonction.
 func categorie() -> String:

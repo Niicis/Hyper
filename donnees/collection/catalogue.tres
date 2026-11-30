@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="CatalogueCollection" format=3 uid="uid://dw1suinru1wry"]
+
+[ext_resource type="Script" uid="uid://cabj4tmkss0vw" path="res://systemes/progression/catalogue_collection.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://blv08s0tjltng" path="res://systemes/progression/deblocage.gd" id="2_deblocage"]
+[ext_resource type="Resource" uid="uid://col04t46gtdm3" path="res://donnees/armes/jet.tres" id="3_jet"]
+[ext_resource type="Resource" uid="uid://dbbfrfol1xm2i" path="res://donnees/sorts/bourrasque.tres" id="4_bourrasque"]
+[ext_resource type="Resource" uid="uid://doh58a5aqk2tv" path="res://donnees/objets/coupe_du_vainqueur.tres" id="5_coupe_du_vainqueur"]
+[ext_resource type="Resource" uid="uid://b05vgv4hkbet4" path="res://donnees/objets/oeil_du_cyclone.tres" id="6_oeil_du_cyclone"]
+[ext_resource type="Resource" uid="uid://btuw1m0k1t0qc" path="res://donnees/objets/roulade_tempete.tres" id="7_roulade_tempete"]
+[ext_resource type="Resource" uid="uid://babxiicnkj4no" path="res://donnees/objets/braises_tenaces.tres" id="8_braises_tenaces"]
+[ext_resource type="Resource" uid="uid://bi5y8j1xmslwy" path="res://donnees/objets/conducteur.tres" id="9_conducteur"]
+[ext_resource type="Resource" uid="uid://b57l6g7dsm1j4" path="res://donnees/objets/bottes_de_braise.tres" id="10_bottes_de_braise"]
+[ext_resource type="Resource" uid="uid://ba15j5r0o80mp" path="res://donnees/objets/lame_ardente.tres" id="11_lame_ardente"]
+
+[sub_resource type="Resource" id="Deblocage_jet"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("3_jet")
+prix = 60
+
+[sub_resource type="Resource" id="Deblocage_bourrasque"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("4_bourrasque")
+prix = 30
+
+[sub_resource type="Resource" id="Deblocage_coupe_du_vainqueur"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("5_coupe_du_vainqueur")
+prix = 15
+
+[sub_resource type="Resource" id="Deblocage_oeil_du_cyclone"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("6_oeil_du_cyclone")
+prix = 20
+
+[sub_resource type="Resource" id="Deblocage_roulade_tempete"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("7_roulade_tempete")
+prix = 20
+
+[sub_resource type="Resource" id="Deblocage_braises_tenaces"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("8_braises_tenaces")
+prix = 25
+
+[sub_resource type="Resource" id="Deblocage_conducteur"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("9_conducteur")
+prix = 25
+
+[sub_resource type="Resource" id="Deblocage_bottes_de_braise"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("10_bottes_de_braise")
+prix = 30
+
+[sub_resource type="Resource" id="Deblocage_lame_ardente"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("11_lame_ardente")
+prix = 30
+
+[resource]
+script = ExtResource("1_script")
+deblocages = Array[ExtResource("2_deblocage")]([SubResource("Deblocage_jet"), SubResource("Deblocage_bourrasque"), SubResource("Deblocage_coupe_du_vainqueur"), SubResource("Deblocage_oeil_du_cyclone"), SubResource("Deblocage_roulade_tempete"), SubResource("Deblocage_braises_tenaces"), SubResource("Deblocage_conducteur"), SubResource("Deblocage_bottes_de_braise"), SubResource("Deblocage_lame_ardente")])

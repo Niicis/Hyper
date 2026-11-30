@@ -113,6 +113,31 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | Bottes de braise | Roulade | La roulade laisse une traînée de feu | 50 |
 | Roulade tempête | Roulade | La roulade repousse les ennemis traversés | 40 |
 
+### Progression entre les parties : l'Essence et la Collectionneuse (étape 15)
+- **L'Essence** est la monnaie **permanente**. Elle est lâchée par les ennemis vaincus **pendant une
+  partie** : 1 par ennemi, 2 par élémentaire, 15 pour le mini-boss. Ce sont des gouttes bleues
+  lumineuses, ramassées automatiquement comme l'or. Pas d'Essence dans la salle d'essai.
+- **On garde toute l'Essence gagnée**, mort ou victoire, et une **victoire donne une prime de 25**.
+- L'or reste la monnaie **de la partie** (Shopper) et repart à zéro.
+- On la dépense chez **la Collectionneuse**, un nouveau personnage du hub, pour **débloquer** :
+  | Contenu | Prix (Essence) |
+  |---|---|
+  | Arme de jet | 60 |
+  | Sort Bourrasque | 30 |
+  | Coupe du vainqueur | 15 |
+  | Œil du cyclone, Roulade tempête | 20 |
+  | Braises tenaces, Conducteur | 25 |
+  | Bottes de braise, Lame ardente | 30 |
+- **Au départ** : l'épée et le sort Boule de feu seulement, **aucun objet**. Les bonus d'éléments
+  (cartes de niveau) restent tous disponibles.
+- Ce qui n'est pas débloqué n'apparaît ni dans les coffres ni chez le Shopper, et ne peut pas être
+  choisi chez le maître d'armes (affiché « verrouillé »).
+- Un **coffre sans aucun trésor à proposer** donne **10 Essence** à la place. Le **Shopper ne vient pas**
+  s'il n'a rien à vendre.
+- L'Essence possédée s'affiche en haut de l'écran, à côté de l'or ; « Essence gagnée » apparaît
+  dans le tableau de fin de partie.
+- Liste et prix : `donnees/collection/catalogue.tres` (ce qui n'y est pas est gratuit).
+
 ### Or, Shopper et trésors
 - Chaque carte de choix (niveau, trésor, boutique) indique sa **catégorie** en haut : SORT, OBJET
   ou ÉLÉMENT.

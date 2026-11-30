@@ -53,6 +53,13 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   (il faut glisser à côté des boutons).
 - **Aide à la visée** : portées (7 m, 14 m) à équilibrer ; viser plutôt l'ennemi devant soi que le plus proche ?
 
+## Essence et Collectionneuse
+- **Équilibrage** : Essence lâchée (1 / 2 / 15), prime de victoire (25), prix des déblocages (15 à 60),
+  coffre vide (10 Essence). Volontairement rapide pour tester.
+- Au départ, aucun objet : les premières salles au trésor ne donnent que de l'Essence.
+- La salle d'essai (pupitre) donne accès à tout, même à ce qui n'est pas débloqué (outil de test).
+- Plus tard : d'autres choses à débloquer (améliorations ? départ amélioré ?) si on le souhaite.
+
 ## Statistiques
 - Les dégâts comptés sont ceux du coup, même au-delà des points de vie restants (un coup de 20 sur
   un ennemi à 5 PV compte 20). À garder, ou à compter seulement les PV vraiment retirés ?

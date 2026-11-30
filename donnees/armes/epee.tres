@@ -79,6 +79,7 @@ balayage_inverse = false
 [resource]
 script = ExtResource("2_arme")
 nom = "Épée"
+description = "Corps à corps : coups en arc, tourbillon tout autour de soi, estoc en avant."
 identifiant = "epee"
 combo = Array[ExtResource("1_attaque")]([ExtResource("4_taille"), ExtResource("5_revers"), ExtResource("6_coup_puissant")])
 coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_taille"), SubResource("Coup_revers"), SubResource("Coup_coup_puissant"), SubResource("Coup_fente"), SubResource("Coup_moulinet"), SubResource("Coup_fauchage"), SubResource("Coup_ecrasement")])

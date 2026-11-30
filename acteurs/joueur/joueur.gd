@@ -196,6 +196,12 @@ func gagner_or(montant: int) -> void:
 	or_change.emit(or_possede)
 
 
+# L'Essence est permanente : elle va tout de suite dans la progression (sauvegardée).
+func gagner_essence(montant: int) -> void:
+	Progression.ajouter_essence(montant)
+	Statistiques.noter_essence(montant)
+
+
 # Dépense de l'or s'il y en a assez ; renvoie vrai si l'achat a pu se faire.
 func depenser_or(montant: int) -> bool:
 	if or_possede < montant:

@@ -12,6 +12,8 @@
 # Onglet « Sorts » : tous les sorts du jeu (ce qu'ils font, leurs dégâts) ; on y
 # choisit son sort de départ.
 # Chaque changement est sauvegardé tout de suite.
+# Une arme ou un sort pas encore débloqué chez la Collectionneuse est affiché
+# « verrouillé » : on peut le regarder, mais pas le choisir.
 # Sur un écran étroit (téléphone debout), le menu est moins large et les coups
 # sont sur une seule colonne ; s'il est trop haut, on le fait défiler du doigt.
 class_name MenuArmes
@@ -203,11 +205,14 @@ func _rafraichir(message: String) -> void:
 		var nom_affiche := une_arme.nom
 		if une_arme == equipee:
 			nom_affiche += "  (équipée)"
+		elif not Progression.est_debloque_contenu(une_arme):
+			nom_affiche += "  (verrouillée)"
 		var bouton := _creer_bouton(nom_affiche, une_arme == arme)
 		bouton.pressed.connect(_choisir_arme.bind(une_arme))
 		boite_armes.add_child(bouton)
-	# Le bouton pour l'équiper, seulement si on regarde une autre arme que celle équipée.
-	bouton_equiper.visible = arme != equipee
+	# Le bouton pour l'équiper, seulement si on regarde une autre arme (débloquée) que celle équipée.
+	var debloquee := Progression.est_debloque_contenu(arme)
+	bouton_equiper.visible = arme != equipee and debloquee
 	bouton_equiper.text = "Partir avec : %s" % arme.nom
 
 	# Avancement de l'arme.
@@ -226,6 +231,10 @@ func _rafraichir(message: String) -> void:
 		texte += "\nTous les coups sont débloqués !"
 		barre_progression.max_value = 1
 		barre_progression.value = 1
+	if not debloquee:
+		texte += "\nVerrouillée : à débloquer chez la Collectionneuse (%d Essence)." % [
+			Progression.prix_deblocage(arme)
+		]
 	infos_arme.text = texte
 
 	# Les 3 emplacements du combo.
@@ -293,6 +302,10 @@ func _rafraichir_sorts(message: String) -> void:
 			titre += "   (sort de départ)"
 			bouton.add_theme_color_override("font_color", COULEUR_CHOISIE)
 			bouton_choisi = bouton
+		elif not Progression.est_debloque_contenu(sort):
+			titre += "   (verrouillé : à débloquer chez la Collectionneuse)"
+			bouton.add_theme_color_override("font_disabled_color", COULEUR_VERROUILLE)
+			bouton.disabled = true
 		bouton.text = "%s\n%s\n%s" % [titre, sort.description, _decrire_sort(sort)]
 		bouton.pressed.connect(_choisir_sort_de_depart.bind(sort))
 		boite_sorts.add_child(bouton)

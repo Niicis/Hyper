@@ -14,6 +14,11 @@ func categorie() -> String:
 	return "Sort"
 
 
+# C'est le sort qui se débloque chez la Collectionneuse.
+func contenu_a_debloquer() -> Resource:
+	return sort
+
+
 # On ne propose pas le sort que le joueur a déjà.
 func est_disponible(joueur: Joueur) -> bool:
 	return joueur.lanceur_sort.sort != sort

@@ -97,13 +97,25 @@ vertical_alignment = 1
 [node name="TexteOr" type="Label" parent="."]
 offset_left = 16.0
 offset_top = 86.0
-offset_right = 316.0
+offset_right = 146.0
 offset_bottom = 116.0
 theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 22
 text = "Or : 0"
+vertical_alignment = 1
+
+[node name="TexteEssence" type="Label" parent="."]
+offset_left = 150.0
+offset_top = 86.0
+offset_right = 316.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(0.45, 0.85, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = "Essence : 0"
 vertical_alignment = 1
 
 [node name="TexteArme" type="Label" parent="."]

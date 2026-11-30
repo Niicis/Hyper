@@ -61,6 +61,7 @@ vitesse = 2.2
 vitesse_rotation = 4.0
 couleur = Color(0.45, 0.12, 0.55, 1)
 or_donne = 40
+essence_donnee = 15
 experience_donnee = 100.0
 interrompu_par_les_coups = false
 resistance_recul = 0.85

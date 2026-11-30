@@ -26,6 +26,9 @@ extends Node3D
 ## Chance (de 0 à 1) que le Shopper apparaisse à la fin d'une salle.
 @export_range(0.0, 1.0) var chance_boutique: float = 0.3
 
+## Essence donnée en plus quand on gagne la partie (mini-boss vaincu).
+@export var prime_victoire: int = 25
+
 @export_group("Nœuds de la scène")
 @export var joueur: Joueur
 @export var camera: CameraSuiveuse
@@ -88,7 +91,9 @@ func _quand_vague_lancee(numero: int, total: int) -> void:
 
 func _quand_salle_terminee() -> void:
 	if type_actuel == type_boss:
-		_afficher("Victoire !")
+		_afficher("Victoire !   Prime : +%d Essence" % prime_victoire)
+		Progression.ajouter_essence(prime_victoire)
+		Statistiques.noter_prime_victoire(prime_victoire)
 		hud.afficher_victoire()
 		return
 	# Quels types derrière les portes ?
@@ -130,6 +135,11 @@ func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 		_afficher("Salle terminée ! Ouvre le coffre, puis choisis ta prochaine salle.")
 	if scene_shopper != null and hasard.randf() < chance_boutique:
 		var shopper := scene_shopper.instantiate() as Node3D
+		# Rien à vendre (aucun objet débloqué chez la Collectionneuse) : il ne vient pas.
+		var a_vendre: bool = shopper.call("a_quelque_chose_a_vendre", joueur)
+		if not a_vendre:
+			shopper.free()
+			return
 		salle_actuelle.add_child(shopper)
 		shopper.global_position = milieu + Vector3(0.0, 0.0, 1.6)
 		_afficher("Le Shopper est là ! Parle-lui pour acheter des objets.")

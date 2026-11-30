@@ -10,13 +10,16 @@ extends Resource
 
 # Tire au hasard « nombre » bonus différents, en évitant ceux de « exclus »
 # (ceux que le joueur a déjà pris pendant cette partie) et ceux qui ne sont
-# pas disponibles pour ce joueur (objet déjà possédé, sort déjà équipé...).
+# pas disponibles pour ce joueur (objet déjà possédé, sort déjà équipé...), ni ceux
+# qui n'ont pas encore été débloqués chez la Collectionneuse.
 func tirer(nombre: int, exclus: Array[Bonus], joueur: Joueur = null) -> Array[Bonus]:
 	var disponibles: Array[Bonus] = []
 	for un_bonus in bonus:
 		if un_bonus == null or un_bonus in exclus:
 			continue
 		if joueur != null and not un_bonus.est_disponible(joueur):
+			continue
+		if not Progression.est_debloque_contenu(un_bonus.contenu_a_debloquer()):
 			continue
 		disponibles.append(un_bonus)
 	# shuffle() mélange la liste, comme un paquet de cartes.

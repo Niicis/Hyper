@@ -29,12 +29,12 @@ faire Partager > « Sur l'écran d'accueil »). Les commandes tactiles s'affiche
 ```
 niveaux/     le hub, la salle d'essai, la partie, les plans de salle (niveaux/salles/), et niveaux/commun/ :
              caméra, portail, fontaine, script commun des salles
-acteurs/     joueur, ennemis, projectiles, effets (or, zones), mannequin, PNJ (maître d'armes, Shopper)
+acteurs/     joueur, ennemis, projectiles, effets (or, zones), mannequin, PNJ (maître d'armes, Shopper, Collectionneuse)
 systemes/    les règles du jeu : Jeu (changements de scène), Ecran (forme de l'écran, mode tactile),
              Options (réglages), combat (attaques, armes, points de vie),
              effets (éléments, statuts), progression (expérience, bonus, sauvegarde), partie (types
              de salle), sorts, objets
-donnees/     fichiers de données .tres : armes (et leurs coups), éléments, statuts, bonus, sorts,
+donnees/     fichiers de données .tres : armes (et leurs coups), éléments, statuts, bonus, sorts, collection,
              objets, types de salle
 interface/   affichages : HUD (vie, écrans de choix, de fin et de pause), commandes tactiles, menus,
              chiffres de dégâts

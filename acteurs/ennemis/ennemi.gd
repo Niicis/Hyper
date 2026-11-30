@@ -28,6 +28,8 @@ const COULEUR_ALERTE: Color = Color(1.0, 0.6, 0.1)
 @export var experience_donnee: float = 10.0
 ## Pièces d'or lâchées quand il est vaincu (elles volent vers le joueur).
 @export var or_donne: int = 5
+## Essence lâchée à sa mort, pendant une partie (la monnaie permanente).
+@export var essence_donnee: int = 1
 
 @export_group("Résistance")
 ## Si vrai, chaque coup reçu interrompt son attaque et l'étourdit un instant.
@@ -248,6 +250,9 @@ func _mourir() -> void:
 		var joueur := dernier_attaquant as Joueur
 		joueur.experience.gagner(experience_donnee)
 		PieceOr.lancer(self, joueur, or_donne)
+		# Pas d'Essence dans la salle d'essai : elle ne compte que pendant une partie.
+		if Jeu.en_partie:
+			GoutteEssence.repandre(self, joueur, essence_donnee)
 		joueur.notifier_ennemi_vaincu(self)
 	# set_deferred : on désactive la collision un peu plus tard, au bon moment pour la physique.
 	collision.set_deferred("disabled", true)

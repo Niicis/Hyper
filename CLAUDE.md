@@ -58,6 +58,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Arme.identifiant`, combo = chemins des fichiers d'attaque). Une utilisation = une attaque qui touche un
   `Ennemi` pendant une partie (`Jeu.en_partie`). `CombatJoueur.charger_arme()` applique le combo choisi.
   Ne jamais renommer `Arme.identifiant` ni déplacer les fichiers de coups sans prévoir la sauvegarde.
+- Essence (monnaie PERMANENTE) : `Progression.essence()`, `ajouter_essence()`, signal `essence_changee` ;
+  gagnée via `Joueur.gagner_essence()` (gouttes `GoutteEssence extends PieceOr`, seulement si
+  `Jeu.en_partie`). Déblocages chez la Collectionneuse : `donnees/collection/catalogue.tres`
+  (`Deblocage` = contenu + prix ; absent = gratuit), `Progression.est_debloque_contenu()` (sauvé par
+  chemin du fichier : ne pas déplacer ces fichiers), filtré dans `CatalogueBonus.tirer()` via
+  `Bonus.contenu_a_debloquer()`, et dans `arme_choisie()` / `sort_de_depart()`.
 - Autoload `Statistiques` : tout nouvel évènement à compter passe par `Statistiques.noter_...()`
   (sans effet hors partie). Tout soin du joueur passe par `Joueur.soigner(montant, depuis_fontaine)`.
 - Groupes utilisés : `joueur` (cible des ennemis, retiré à la mort), `ennemis` (cibles du joueur ;

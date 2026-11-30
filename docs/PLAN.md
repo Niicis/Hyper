@@ -60,7 +60,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 
 ## Jalon 5 : Contenu et progression
 - Boss, 2 ou 3 biomes, davantage d'ennemis, de sorts et d'objets.
-- Progression entre les parties, autour du hub (à décider ensemble : déblocages, monnaie, choix de l'arme…).
+- ~~Progression entre les parties : l'Essence (monnaie permanente) et la Collectionneuse (débloquer
+  armes, sorts et objets).~~ (étape 15)
 - Sauvegarde, statistiques, équilibrage.
 - **C'est fini quand** le jeu est « complet » et donne envie d'y revenir.
 

@@ -1,6 +1,8 @@
 # piece_or.gd
 # Les pièces d'or lâchées par un ennemi vaincu : elles sautent, puis volent
 # vers le joueur, qui les ramasse automatiquement.
+# Les gouttes d'Essence (goutte_essence.gd) sont une sorte de pièce : elles volent
+# pareil, mais ont une autre forme et rapportent de l'Essence.
 class_name PieceOr
 extends MeshInstance3D
 
@@ -16,9 +18,23 @@ var depart: Vector3 = Vector3.ZERO
 static func lancer(depuis: Node3D, joueur_cible: Joueur, montant_or: int) -> void:
 	if montant_or <= 0 or joueur_cible == null:
 		return
-	var piece := PieceOr.new()
-	piece.joueur = joueur_cible
-	piece.montant = montant_or
+	PieceOr.faire_voler(PieceOr.new(), depuis, joueur_cible, montant_or)
+
+
+# Commun aux pièces et aux gouttes d'Essence : place le butin et le fait voler.
+static func faire_voler(butin: PieceOr, depuis: Node3D, joueur_cible: Joueur, valeur: int) -> void:
+	butin.joueur = joueur_cible
+	butin.montant = valeur
+	butin.mesh = butin.fabriquer_forme()
+	butin.top_level = true
+	butin.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	depuis.get_parent().add_child(butin)
+	butin.global_position = depuis.global_position + Vector3(0.0, 1.0, 0.0)
+	butin.animer()
+
+
+# La forme : une pièce dorée. (Une goutte d'Essence remplace cette fonction.)
+func fabriquer_forme() -> Mesh:
 	var forme := CylinderMesh.new()
 	forme.top_radius = 0.2
 	forme.bottom_radius = 0.2
@@ -28,12 +44,7 @@ static func lancer(depuis: Node3D, joueur_cible: Joueur, montant_or: int) -> voi
 	materiau.emission_enabled = true
 	materiau.emission = COULEUR_OR
 	forme.material = materiau
-	piece.mesh = forme
-	piece.top_level = true
-	piece.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	depuis.get_parent().add_child(piece)
-	piece.global_position = depuis.global_position + Vector3(0.0, 1.0, 0.0)
-	piece.animer()
+	return forme
 
 
 func animer() -> void:
@@ -61,6 +72,11 @@ func _voler(t: float) -> void:
 
 func _encaisser() -> void:
 	if is_instance_valid(joueur) and not joueur.est_mort:
-		joueur.gagner_or(montant)
-		ChiffreDegats.afficher_texte(joueur, "+%d or" % montant, COULEUR_OR)
+		encaisser()
 	queue_free()
+
+
+# Ce que rapporte le butin en arrivant (une goutte d'Essence remplace cette fonction).
+func encaisser() -> void:
+	joueur.gagner_or(montant)
+	ChiffreDegats.afficher_texte(joueur, "+%d or" % montant, COULEUR_OR)

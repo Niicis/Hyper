@@ -16,6 +16,8 @@ var nombre_salles: int = 0
 var boss_atteint: bool = false
 var ennemis_vaincus: int = 0
 var or_gagne: int = 0
+var essence_gagnee: int = 0
+var prime_victoire: int = 0
 
 # --- Combat
 var degats_infliges: float = 0.0
@@ -48,6 +50,8 @@ func commencer(salles: int) -> void:
 	boss_atteint = false
 	ennemis_vaincus = 0
 	or_gagne = 0
+	essence_gagnee = 0
+	prime_victoire = 0
 	degats_infliges = 0.0
 	degats_subis = 0.0
 	soins_recus = 0.0
@@ -112,6 +116,18 @@ func noter_etourdissement(secondes: float) -> void:
 func noter_or(montant: int) -> void:
 	if partie_en_cours:
 		or_gagne += montant
+
+
+# Pas de test « partie_en_cours » ici : l'Essence ne tombe qu'en partie, et celle du
+# mini-boss arrive juste après la fin de la partie (elle doit compter quand même).
+func noter_essence(montant: int) -> void:
+	essence_gagnee += montant
+
+
+# La prime de victoire compte aussi dans l'Essence gagnée.
+func noter_prime_victoire(montant: int) -> void:
+	prime_victoire += montant
+	essence_gagnee += montant
 
 
 func noter_ennemi_vaincu() -> void:

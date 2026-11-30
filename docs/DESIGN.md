@@ -212,7 +212,8 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 ### Déroulement d'une partie
 - Depuis le hub, le portail lance une partie, qui traverse **deux mondes** (étape 20) :
   1. **Les Ruines** : 6 salles, puis le **mini-boss** ;
-  2. le mini-boss vaincu, un **portail** mène au **Glacier** (sol et murs de glace, ciel froid) :
+  2. le mini-boss vaincu, un **portail** mène au **Glacier** (sol gris-bleu, murs bleu sombre, piliers
+     de glace pâle, ciel froid ; couleurs choisies pour bien voir la salle et les monstres) :
      on y arrive dans une **fontaine de soin**, puis 6 salles (fontaine comprise) et le **boss du Glacier**.
   Le joueur garde tout entre les deux mondes (niveau, objets, or, sort). La **victoire** (et sa prime
   d'Essence) arrive quand le boss du dernier monde est vaincu.
@@ -283,9 +284,9 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 **Ennemis du Glacier** (étape 22) ; leur givre pose la **Gelure** sur le joueur (60 % de vitesse pendant 2 s) :
 | Ennemi | PV | Comportement | Essence |
 |---|---|---|---|
-| **Loup des glaces** (corps allongé, gris-bleu) | 30 | Rapide ; à 4,5 m, il **bondit** de 4 m vers le joueur (couloir annoncé au sol). | 2 |
-| **Golem de glace** (gros bloc bleu) | 120 | Lent, ni interrompu par les coups ni presque repoussé ; **frappe le sol** tout autour de lui (2,8 m) et pose la Gelure. | 3 |
-| **Esprit du blizzard** (blanc, flottant) | 25 | Comme l'archer : garde ses distances et tire des **éclats de glace** qui posent la Gelure. | 2 |
+| **Loup des glaces** (corps allongé, gris clair) | 30 | Rapide ; à 4,5 m, il **bondit** de 4 m vers le joueur (couloir annoncé au sol). | 2 |
+| **Golem de glace** (gros bloc cyan) | 120 | Lent, ni interrompu par les coups ni presque repoussé ; **frappe le sol** tout autour de lui (2,8 m) et pose la Gelure. | 3 |
+| **Esprit du blizzard** (mauve pâle, flottant) | 25 | Comme l'archer : garde ses distances et tire des **éclats de glace** qui posent la Gelure. | 2 |
 - Salles du Glacier : loups (souvent), esprits, golems (plus rares).
 - Le joueur peut porter des statuts : étourdi, il ne peut plus bouger, attaquer ni rouler.
 - Avant de frapper, un ennemi **s'allume** et sa zone d'attaque apparaît au sol : le joueur peut esquiver.

@@ -9,23 +9,23 @@
 [ext_resource type="Resource" uid="uid://cteu0kunhckpq" path="res://donnees/salles/glacier/boss.tres" id="7_boss"]
 
 [sub_resource type="StandardMaterial3D" id="Materiau_sol"]
-albedo_color = Color(0.84, 0.92, 0.98, 1)
-roughness = 0.25
+albedo_color = Color(0.36, 0.45, 0.55, 1)
+roughness = 0.6
 
 [sub_resource type="StandardMaterial3D" id="Materiau_murs"]
-albedo_color = Color(0.55, 0.72, 0.9, 1)
-roughness = 0.3
+albedo_color = Color(0.2, 0.3, 0.45, 1)
+roughness = 0.4
 
 [sub_resource type="StandardMaterial3D" id="Materiau_obstacles"]
-albedo_color = Color(0.62, 0.86, 1, 1)
-metallic = 0.2
-roughness = 0.1
+albedo_color = Color(0.72, 0.86, 0.95, 1)
+metallic = 0.1
+roughness = 0.15
 
 [sub_resource type="ProceduralSkyMaterial" id="Ciel_glacier"]
-sky_top_color = Color(0.55, 0.72, 0.92, 1)
-sky_horizon_color = Color(0.88, 0.93, 0.98, 1)
-ground_bottom_color = Color(0.7, 0.78, 0.86, 1)
-ground_horizon_color = Color(0.88, 0.93, 0.98, 1)
+sky_top_color = Color(0.3, 0.42, 0.6, 1)
+sky_horizon_color = Color(0.6, 0.7, 0.8, 1)
+ground_bottom_color = Color(0.14, 0.18, 0.24, 1)
+ground_horizon_color = Color(0.6, 0.7, 0.8, 1)
 
 [sub_resource type="Sky" id="Sky_glacier"]
 sky_material = SubResource("Ciel_glacier")
@@ -47,4 +47,4 @@ materiau_sol = SubResource("Materiau_sol")
 materiau_murs = SubResource("Materiau_murs")
 materiau_obstacles = SubResource("Materiau_obstacles")
 environnement = SubResource("Environnement_glacier")
-couleur_lumiere = Color(0.88, 0.94, 1, 1)
+couleur_lumiere = Color(0.92, 0.96, 1, 1)

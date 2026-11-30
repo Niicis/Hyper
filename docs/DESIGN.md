@@ -284,6 +284,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - Elle s'annonce **en rouge** en grand (« MAISON DE MONSTRES ! ») et dans le menu Pause (titre de la salle).
 - Chaque vague a **deux fois plus d'ennemis**. Après la dernière vague, le **mini-boss du monde** surgit
   (au point d'apparition le plus éloigné du joueur, annoncé en rouge) ; la salle est finie quand il est vaincu.
+- Dans une **salle au trésor**, une maison de monstres donne **2 coffres** à la fin (étape 46).
 - Mini-boss des maisons de monstres (scènes héritées de `boss.tscn`, 2 fois plus de cumuls pour
   l'étourdir, PV réglés à la main) :
 

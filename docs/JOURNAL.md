@@ -982,3 +982,15 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Donner plus d'informations à un crochet** : `quand_attaque_lancee(joueur, par_sort)` dit
   maintenant si c'est un sort. Chaque objet décide quoi en faire ; les Gantelets ont une case
   « Aussi Les Sorts » (décochée) si on veut un jour un objet qui marche avec les deux.
+
+---
+
+## Étape 46 (jalon 5) : Deux coffres après une maison de monstres
+
+**Ce qu'on a fait**
+- Si la maison de monstres tombe dans une **salle au trésor**, **deux coffres** apparaissent à la fin
+  (côte à côte) : deux trésors à choisir.
+
+**Notions apprises**
+- **Placer des objets côte à côte** : le coffre n° i est décalé de `(i - (nombre - 1) / 2) × 3` m :
+  pour 2 coffres, -1,5 m et +1,5 m, bien centrés.

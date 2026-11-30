@@ -11,3 +11,4 @@ couleur = Color(1, 0.2, 0.15, 1)
 chance = 0.1
 multiplicateur_vagues = 2.0
 avec_mini_boss = true
+coffres_en_plus = 1

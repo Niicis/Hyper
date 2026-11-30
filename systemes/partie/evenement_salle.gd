@@ -18,3 +18,5 @@ extends Resource
 @export var multiplicateur_vagues: float = 2.0
 ## Si coché : à la fin des vagues, le mini-boss du monde apparaît (réglage « Mini Boss » du Monde).
 @export var avec_mini_boss: bool = true
+## Coffres en plus à la fin, si la salle en a déjà un (salle au trésor).
+@export var coffres_en_plus: int = 1

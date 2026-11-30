@@ -190,10 +190,19 @@ func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 		milieu += position_porte
 	milieu /= positions_portes.size()
 	if type_actuel.contient_tresor and scene_coffre != null:
-		var coffre := scene_coffre.instantiate() as Node3D
-		salle_actuelle.add_child(coffre)
-		coffre.global_position = milieu + Vector3(0.0, 0.0, 3.5)
-		_afficher("Salle terminée ! Ouvre le coffre, puis choisis ta prochaine salle.")
+		# Une maison de monstres dans une salle au trésor : un coffre de plus (côte à côte).
+		var nombre := 1
+		if evenement_actuel != null:
+			nombre += evenement_actuel.coffres_en_plus
+		for i in nombre:
+			var coffre := scene_coffre.instantiate() as Node3D
+			salle_actuelle.add_child(coffre)
+			var decalage_x := (i - (nombre - 1) / 2.0) * 3.0
+			coffre.global_position = milieu + Vector3(decalage_x, 0.0, 3.5)
+		if nombre > 1:
+			_afficher("Salle terminée ! Ouvre les %d coffres, puis choisis ta prochaine salle." % nombre)
+		else:
+			_afficher("Salle terminée ! Ouvre le coffre, puis choisis ta prochaine salle.")
 	if scene_shopper != null and hasard.randf() < chance_boutique:
 		var shopper := scene_shopper.instantiate() as Node3D
 		# Rien à vendre (aucun objet débloqué chez la Collectionneuse) : il ne vient pas.

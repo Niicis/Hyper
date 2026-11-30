@@ -284,34 +284,69 @@ func _rafraichir(message: String) -> void:
 # --- Onglet « Sorts » ------------------------------------------------------------------
 
 # Une ligne par sort : son nom, ce qu'il fait, ses chiffres. Cliquer le choisit
-# comme sort de départ.
+# comme sort de départ. Les sorts sont rangés par élément (Feu, Vent, Foudre, Eau...),
+# sous un titre de la couleur de l'élément.
 func _rafraichir_sorts(message: String) -> void:
 	_vider(boite_sorts)
 	if catalogue_sorts == null:
 		return
 	var depart := Progression.sort_de_depart(catalogue_sorts)
 	var bouton_choisi: Button = null
-	for sort in catalogue_sorts.sorts:
-		var bouton := Button.new()
-		bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		bouton.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		bouton.custom_minimum_size = Vector2(largeur_contenu, 84)
-		bouton.add_theme_font_size_override("font_size", 16)
-		var titre := sort.nom_avec_icone()
-		if sort == depart:
-			titre += "   (sort de départ)"
-			bouton.add_theme_color_override("font_color", COULEUR_CHOISIE)
-			bouton_choisi = bouton
-		elif not Progression.est_debloque_contenu(sort):
-			titre += "   (verrouillé : à débloquer chez la Collectionneuse)"
-			bouton.add_theme_color_override("font_disabled_color", COULEUR_VERROUILLE)
-			bouton.disabled = true
-		bouton.text = "%s\n%s\n%s" % [titre, sort.description, _decrire_sort(sort)]
-		bouton.pressed.connect(_choisir_sort_de_depart.bind(sort))
-		boite_sorts.add_child(bouton)
+	for groupe in _sorts_par_element():
+		var element := groupe["element"] as Element
+		var titre_section := Label.new()
+		titre_section.text = element.nom if element != null else "Autres sorts"
+		titre_section.add_theme_font_size_override("font_size", 20)
+		titre_section.add_theme_color_override(
+			"font_color", element.couleur if element != null else COULEUR_CHOISIE
+		)
+		boite_sorts.add_child(titre_section)
+		for sort: Sort in groupe["sorts"]:
+			var bouton := _creer_bouton_sort(sort, depart)
+			boite_sorts.add_child(bouton)
+			if sort == depart:
+				bouton_choisi = bouton
 	aide.text = message
 	if bouton_choisi != null:
 		bouton_choisi.grab_focus.call_deferred()
+
+
+# Les sorts du catalogue rangés par élément, dans l'ordre où les éléments apparaissent :
+# une liste de { "element": Element (ou null), "sorts": [Sort, ...] }.
+func _sorts_par_element() -> Array[Dictionary]:
+	var groupes: Array[Dictionary] = []
+	for sort in catalogue_sorts.sorts:
+		var element := sort.element_du_sort()
+		var trouve: Dictionary = {}
+		for groupe in groupes:
+			if groupe["element"] == element:
+				trouve = groupe
+		if trouve.is_empty():
+			trouve = {"element": element, "sorts": []}
+			groupes.append(trouve)
+		(trouve["sorts"] as Array).append(sort)
+	return groupes
+
+
+# Le bouton d'un sort : son nom (et s'il est le sort de départ, ou verrouillé), sa
+# description et ses chiffres.
+func _creer_bouton_sort(sort: Sort, depart: Sort) -> Button:
+	var bouton := Button.new()
+	bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	bouton.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	bouton.custom_minimum_size = Vector2(largeur_contenu, 84)
+	bouton.add_theme_font_size_override("font_size", 16)
+	var titre := sort.nom_avec_icone()
+	if sort == depart:
+		titre += "   (sort de départ)"
+		bouton.add_theme_color_override("font_color", COULEUR_CHOISIE)
+	elif not Progression.est_debloque_contenu(sort):
+		titre += "   (verrouillé : à débloquer chez la Collectionneuse)"
+		bouton.add_theme_color_override("font_disabled_color", COULEUR_VERROUILLE)
+		bouton.disabled = true
+	bouton.text = "%s\n%s\n%s" % [titre, sort.description, _decrire_sort(sort)]
+	bouton.pressed.connect(_choisir_sort_de_depart.bind(sort))
+	return bouton
 
 
 func _choisir_sort_de_depart(sort: Sort) -> void:

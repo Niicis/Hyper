@@ -23,9 +23,20 @@ extends Resource
 @export var recharge: float = 4.0
 ## Nombre d'utilisations d'affilée avant de devoir attendre ; elles reviennent une par une.
 @export var utilisations: int = 1
+## Son élément, pour le ranger chez le maître d'armes. Vide = l'élément de son attaque.
+@export var element: Element
 
 
 # Le nom précédé de son emoji : « 🔥 Boule de feu ».
+# L'élément du sort : celui qu'on a choisi, sinon le premier de son attaque (null s'il n'en a pas).
+func element_du_sort() -> Element:
+	if element != null:
+		return element
+	if attaque != null and not attaque.elements.is_empty():
+		return attaque.elements[0]
+	return null
+
+
 # Un sort offensif touche les ennemis (boule de feu, bourrasque...). Un sort
 # d'amélioration (Surcharge) n'a pas d'attaque : il pose un statut sur le joueur.
 func est_offensif() -> bool:

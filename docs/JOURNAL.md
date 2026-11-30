@@ -897,3 +897,20 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Une valeur à un seul endroit** : le soin est réglé dans `orbe_eau.gd` (`soin`), et toutes les
   orbes (tous les 5 coups d'eau, Ressac) utilisent la même scène : un seul nombre à changer.
+
+---
+
+## Étape 41 (jalon 5) : Les sorts rangés par élément chez le maître d'armes
+
+**Ce qu'on a fait**
+- Dans l'onglet « Sorts » du maître d'armes, les sorts sont rangés sous un titre par élément
+  (Feu, Vent, Foudre, Eau), de la couleur de l'élément.
+- La Surcharge (qui n'a pas d'attaque) est rangée dans la Foudre grâce à un nouveau réglage du sort,
+  « Element ».
+
+**Notions apprises**
+- **Regrouper une liste** : on parcourt les sorts ; pour chacun, on cherche le groupe de son élément,
+  on le crée s'il n'existe pas encore, puis on y ajoute le sort. Un groupe est un `Dictionary`
+  (`{"element": ..., "sorts": [...]}`).
+- **Découper une grosse fonction** : la fabrication d'un bouton de sort est maintenant dans sa propre
+  fonction (`_creer_bouton_sort`), plus facile à lire.

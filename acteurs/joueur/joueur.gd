@@ -251,6 +251,8 @@ func preparer_coup(coup: Coup, partie: int, numero: int) -> void:
 func notifier_ennemi_vaincu(ennemi: Node3D) -> void:
 	for objet in objets:
 		objet.quand_ennemi_vaincu(self, ennemi)
+	# Le sort aussi peut réagir (ex. la Surcharge niv. 2 se prolonge).
+	lanceur_sort.quand_ennemi_vaincu()
 
 
 func notifier_coup_porte(ennemi: Ennemi, coup: Coup) -> void:

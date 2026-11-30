@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Sort" format=3 uid="uid://btemqnaqecxlv"]
+
+[ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://0eu104qm0ktm" path="res://donnees/statuts/surcharge_2.tres" id="2_statut"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="3_foudre"]
+[ext_resource type="Resource" uid="uid://b5ha8rcblhrqu" path="res://donnees/sorts/surcharge_3.tres" id="4_suivant"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Surcharge"
+description = "La foudre parcourt ton corps : tu te déplaces 30 % et tu attaques 40 % plus vite pendant 5 s. Chaque ennemi vaincu prolonge l'effet de 1 s."
+couleur = Color(0.8, 0.7, 1, 1)
+statut_lanceur = ExtResource("2_statut")
+prolongation_par_victoire = 1.0
+element = ExtResource("3_foudre")
+recharge = 16.0
+icone = "🌩"
+niveau = 2
+niveau_suivant = ExtResource("4_suivant")
+description_amelioration = "Vitesse d'attaque +10 % de plus (+40 % en tout), et chaque ennemi vaincu dans cet état le prolonge de 1 s."

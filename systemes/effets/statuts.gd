@@ -265,6 +265,13 @@ func _infliger_degats(actif: StatutActif) -> void:
 			Objet.notifier_statut_agit(actif.source as Joueur, porteur as Ennemi, actif.statut, montant)
 
 
+# Prolonge un statut actif de quelques secondes (ex. la Surcharge, à chaque ennemi vaincu).
+func prolonger(tag: StringName, secondes: float) -> void:
+	var actif := actifs.get(tag) as StatutActif
+	if actif != null:
+		actif.temps_restant += secondes
+
+
 # Retire un statut tout de suite (ex. la Force, dépensée par une attaque).
 func retirer(tag: StringName) -> void:
 	_retirer(tag)

@@ -1207,3 +1207,17 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   préfère qu'on attende la fin du calcul pour ajouter de nouvelles zones de collision.
 - **Des réglages réutilisables** : « Projectiles En Orbite », « Eclats A L Impact », « Scene Zone Impact »
   sont des réglages d'attaque : une arme de jet pourrait s'en servir un jour, sans code.
+
+---
+
+## Étape 60 (jalon 5) : La Surcharge, niveaux 2 et 3
+
+**Ce qu'on a fait**
+- 🌩 **Niveau 2** : vitesse d'attaque +40 % (au lieu de 30), et chaque ennemi vaincu pendant l'effet le
+  **prolonge de 1 s** (« +1 s » s'affiche).
+- 🌩 **Niveau 3** : attaque +50 %, déplacement +40 %, et chaque ennemi vaincu le **prolonge de 2 s**.
+
+**Notions apprises**
+- **Un statut par niveau** : `surcharge_2.tres` et `surcharge_3.tres` ont la même étiquette (« tag »
+  `surcharge`) mais des vitesses différentes : relancer le sort remplace l'ancien effet.
+- **Prolonger un statut** : `Statuts.prolonger()` ajoute du temps à un effet déjà actif.

@@ -45,6 +45,17 @@ func equiper(nouveau_sort: Sort) -> void:
 	sort_change.emit(sort)
 
 
+# Un ennemi vient d'être vaincu par le joueur : un sort d'amélioration actif peut se
+# prolonger (ex. Surcharge niv. 2 : + 1 s par ennemi vaincu).
+func quand_ennemi_vaincu() -> void:
+	if sort == null or sort.statut_lanceur == null or sort.prolongation_par_victoire <= 0.0:
+		return
+	if joueur.statuts.a_le_statut(sort.statut_lanceur.tag):
+		joueur.statuts.prolonger(sort.statut_lanceur.tag, sort.prolongation_par_victoire)
+		var texte := "+%s s" % String.num(sort.prolongation_par_victoire, 1)
+		ChiffreDegats.afficher_texte(joueur, texte, sort.couleur)
+
+
 # Le sort a-t-il un niveau suivant ? (proposé aux niveaux 10 et 20 du joueur)
 func peut_ameliorer() -> bool:
 	return sort != null and sort.niveau_suivant != null

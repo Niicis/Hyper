@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://dawjvm46pgp65"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Surcharge"
+tag = &"surcharge"
+couleur = Color(0.8, 0.7, 1, 1)
+duree = 5.0
+degats_par_seconde = 0.0
+immobilise = false
+facteur_vitesse = 1.4
+facteur_vitesse_attaque = 1.5
+cumuls_max = 1

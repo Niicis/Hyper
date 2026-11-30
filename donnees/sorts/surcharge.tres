@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://cbxiq1twyeage" path="res://donnees/statuts/surcharge.tres" id="2_statut"]
 [ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="3_foudre"]
+[ext_resource type="Resource" uid="uid://btemqnaqecxlv" path="res://donnees/sorts/surcharge_2.tres" id="4_suivant"]
 
 [resource]
 script = ExtResource("1_script")
@@ -13,3 +14,4 @@ statut_lanceur = ExtResource("2_statut")
 element = ExtResource("3_foudre")
 recharge = 16.0
 icone = "🌩"
+niveau_suivant = ExtResource("4_suivant")

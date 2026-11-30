@@ -19,6 +19,9 @@ extends Resource
 @export var attaque: Attaque
 ## Sort d'amélioration : le statut posé sur le joueur qui lance le sort.
 @export var statut_lanceur: Statut
+## Sort d'amélioration : chaque ennemi vaincu pendant l'effet le prolonge de ce nombre de
+## secondes (ex. Surcharge niv. 2 : 1 s).
+@export var prolongation_par_victoire: float = 0.0
 ## Temps (s) avant de pouvoir relancer le sort (pour récupérer une utilisation).
 @export var recharge: float = 4.0
 ## Nombre d'utilisations d'affilée avant de devoir attendre ; elles reviennent une par une.

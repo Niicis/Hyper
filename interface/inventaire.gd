@@ -1,0 +1,126 @@
+# inventaire.gd
+# L'inventaire du menu Pause : deux onglets (un TabContainer).
+# - « Améliorations » : les éléments de chaque partie de l'arme, puis les améliorations
+#   choisies en montant de niveau ;
+# - « Objets » : les objets des coffres et du Shopper.
+# Le HUD appelle remplir(joueur) à chaque ouverture du menu Pause.
+class_name Inventaire
+extends TabContainer
+
+const COULEUR_SECTION: Color = Color(1, 0.85, 0.35)
+const COULEUR_TEXTE: Color = Color(0.9, 0.9, 0.95)
+const COULEUR_GRISEE: Color = Color(0.5, 0.5, 0.55)
+
+@onready var liste_ameliorations: VBoxContainer = $Ameliorations/Liste
+@onready var liste_objets: VBoxContainer = $Objets/Liste
+
+
+func _ready() -> void:
+	# Le titre de chaque onglet (par défaut, ce serait le nom du nœud, sans accent).
+	set_tab_title(0, "Améliorations")
+	set_tab_title(1, "Objets")
+
+
+# Remplit les deux onglets.
+# - Améliorations : d'abord les éléments de chaque partie de l'arme (combo, attaque
+#   chargée, spéciale), puis les améliorations prises en montant de niveau.
+# - Objets : ceux des coffres et du Shopper.
+# Dans l'ordre où on les a eus.
+func remplir(joueur: Joueur) -> void:
+	_vider_liste(liste_ameliorations)
+	_vider_liste(liste_objets)
+	if joueur == null:
+		return
+	_ajouter_titre(liste_ameliorations, "Ton arme : %s" % joueur.combat.arme.nom)
+	for partie in Arme.Partie.values():
+		_ajouter_ligne_arme(joueur, partie)
+	_ajouter_titre(liste_ameliorations, "Améliorations choisies")
+	var nombre_ameliorations := 0
+	var nombre_objets := 0
+	for bonus in joueur.bonus_obtenus:
+		# Le sort n'est pas listé : il est déjà affiché (bouton Sort ou haut de l'écran).
+		if bonus is BonusSort:
+			continue
+		# Une Amélioration est un Objet (elle utilise ses crochets), mais on la range
+		# avec les améliorations.
+		if bonus is Objet and not bonus is Amelioration:
+			_ajouter_entree(liste_objets, bonus, false)
+			nombre_objets += 1
+		else:
+			_ajouter_entree(liste_ameliorations, bonus, true)
+			nombre_ameliorations += 1
+	if nombre_ameliorations == 0:
+		_ajouter_message(liste_ameliorations, "Aucune pour l'instant : monte de niveau !")
+	if nombre_objets == 0:
+		_ajouter_message(
+			liste_objets, "Aucun objet pour l'instant : on en trouve dans les coffres et chez le Shopper."
+		)
+
+
+# Une partie de l'arme et ses éléments, ex. « Attaque chargée : Feu, Eau »
+# (dans la couleur du premier élément).
+func _ajouter_ligne_arme(joueur: Joueur, partie: Arme.Partie) -> void:
+	var elements := joueur.combat.arme.elements_de_la_partie(partie)
+	var noms := PackedStringArray()
+	for element in elements:
+		noms.append(element.nom)
+	var ligne := Label.new()
+	ligne.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ligne.add_theme_font_size_override("font_size", 17)
+	if noms.is_empty():
+		ligne.text = "%s : aucun élément" % Arme.NOMS_PARTIES[partie]
+		ligne.add_theme_color_override("font_color", COULEUR_GRISEE)
+	else:
+		ligne.text = "%s : %s" % [Arme.NOMS_PARTIES[partie], ", ".join(noms)]
+		ligne.add_theme_color_override("font_color", elements[0].couleur)
+	liste_ameliorations.add_child(ligne)
+
+
+func _ajouter_titre(liste: VBoxContainer, texte: String) -> void:
+	var titre := Label.new()
+	titre.text = texte
+	titre.add_theme_font_size_override("font_size", 20)
+	titre.add_theme_color_override("font_color", COULEUR_SECTION)
+	# Un peu d'espace au-dessus des titres (sauf le premier).
+	if liste.get_child_count() > 0:
+		var espace := Control.new()
+		espace.custom_minimum_size.y = 10
+		liste.add_child(espace)
+	liste.add_child(titre)
+
+
+func _vider_liste(liste: VBoxContainer) -> void:
+	for enfant in liste.get_children():
+		liste.remove_child(enfant)
+		enfant.queue_free()
+
+
+# Une ligne de l'inventaire : le nom (avec son emoji et sa couleur), puis la description.
+func _ajouter_entree(liste: VBoxContainer, bonus: Bonus, avec_categorie: bool) -> void:
+	var nom := Label.new()
+	nom.text = bonus.nom_avec_icone()
+	if avec_categorie:
+		nom.text += "   (%s)" % bonus.categorie()
+	nom.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nom.add_theme_font_size_override("font_size", 19)
+	nom.add_theme_color_override("font_color", bonus.couleur)
+	liste.add_child(nom)
+	var description := Label.new()
+	description.text = bonus.description.strip_edges()
+	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	description.add_theme_font_size_override("font_size", 15)
+	description.add_theme_color_override("font_color", COULEUR_TEXTE)
+	liste.add_child(description)
+	# Un petit espace avant la ligne suivante.
+	var espace := Control.new()
+	espace.custom_minimum_size.y = 8
+	liste.add_child(espace)
+
+
+func _ajouter_message(liste: VBoxContainer, texte: String) -> void:
+	var message := Label.new()
+	message.text = texte
+	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	message.add_theme_font_size_override("font_size", 16)
+	message.add_theme_color_override("font_color", COULEUR_GRISEE)
+	liste.add_child(message)

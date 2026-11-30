@@ -108,7 +108,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Les clics de souris des actions (Input Map) sont sur l'appareil 0 (`"device":0`) : les touchers créent
   de faux clics (appareil -1) qui ne doivent pas attaquer. Garder ce réglage pour tout nouveau clic.
 - Action `pause` (Échap, Start) : menu Pause du HUD, avec l'inventaire (`TabContainer` « Onglets » :
-  Améliorations / Objets, rempli par `Hud._remplir_inventaire()`) et le message du lieu (`MessageLieu`,
+  Améliorations / Objets, script `Inventaire`, `remplir(joueur)`) et le message du lieu (`MessageLieu`,
   caché en jeu, lu via le groupe `MessageLieu.GROUPE`). Réglages joueur : autoload `Options`
   (`user://options.cfg`).
 - Emojis (images des sorts et objets) : `Bonus.icone` / `Sort.icone`, affichés via `nom_avec_icone()`.
@@ -118,6 +118,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Améliorations de niveau : `Amelioration extends Objet` (carte « Amélioration », `element_requis`),
   dans `donnees/bonus/catalogue.tres` ; ex. `AmeliorationOrbeCoup`, `AmeliorationRoulade`. `Coup.partie`
   (rempli par `Joueur.preparer_coup`) dit de quelle partie du set vient un coup du joueur.
+- Niveaux de sort : `Sort.niveau` / `niveau_suivant` (un fichier par niveau, ex. `boule_de_feu_2.tres`),
+  `LanceurSort.sort_de_base`, `niveau_sort` (gardé au changement de sort), `ameliorer()`, `peut_ameliorer()` ;
+  proposés par le HUD aux niveaux 10 et 20 (`ModeChoix.SORT`). Inventaire du menu Pause : `interface/inventaire.gd`.
 - Sort à plusieurs utilisations : `Sort.utilisations` (`LanceurSort.charges` / `charges_max()`) ; objets :
   `LanceurSort.ajouter_utilisations()` (seulement si `Sort.est_offensif()`, ex. `ObjetUtilisationSort`).
 - Sort d'amélioration : `Sort.statut_lanceur` (attaque vide), posé sur le joueur. `Statut.facteur_vitesse`

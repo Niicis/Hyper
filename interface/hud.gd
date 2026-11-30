@@ -17,7 +17,8 @@ extends CanvasLayer
 # Les trois usages de l'écran de choix.
 # ELEMENT : la 1re étape d'une montée de niveau (choisir un élément) ; NIVEAU : la 2e
 # (choisir une amélioration de cet élément).
-enum ModeChoix { NIVEAU, TRESOR, BOUTIQUE, ELEMENT }
+# SORT : aux niveaux 10 et 20, l'amélioration du sort à la place du choix habituel.
+enum ModeChoix { NIVEAU, TRESOR, BOUTIQUE, ELEMENT, SORT }
 
 # Temps (s) entre la mort et l'apparition de l'écran (pour voir le personnage tomber).
 const DELAI_ECRAN_MORT: float = 1.2
@@ -25,6 +26,8 @@ const DELAI_ECRAN_MORT: float = 1.2
 const NOMBRE_DE_CHOIX: int = 3
 # Montée de niveau : nombre d'éléments proposés à la 1re étape.
 const NOMBRE_D_ELEMENTS: int = 2
+# Tous les combien de niveaux le sort peut s'améliorer (10 : aux niveaux 10 et 20).
+const NIVEAUX_PAR_AMELIORATION_SORT: int = 10
 # Relances (nouveau tirage des cartes, niveaux et trésors) permises pendant une partie.
 const RELANCES_PAR_PARTIE: int = 3
 # Temps (s) pendant lequel on ne peut pas encore choisir, à l'ouverture de l'écran de choix :
@@ -108,11 +111,7 @@ var temps_avant_choix: float = 0.0
 @onready var ecran_pause: Control = $EcranPause
 @onready var boite_pause: VBoxContainer = $EcranPause/Defilement/Centre/Panneau/Boite
 @onready var texte_lieu: Label = $EcranPause/Defilement/Centre/Panneau/Boite/TexteLieu
-@onready var onglets: TabContainer = $EcranPause/Defilement/Centre/Panneau/Boite/Onglets
-@onready var liste_ameliorations: VBoxContainer = \
-	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Ameliorations/Liste
-@onready var liste_objets: VBoxContainer = \
-	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Objets/Liste
+@onready var inventaire: Inventaire = $EcranPause/Defilement/Centre/Panneau/Boite/Onglets
 @onready var case_aide_visee: CheckButton = \
 	$EcranPause/Defilement/Centre/Panneau/Boite/CaseAideVisee
 @onready var bouton_reprendre: Button = \
@@ -133,9 +132,6 @@ func _ready() -> void:
 	bouton_reprendre.pressed.connect(fermer_pause)
 	case_aide_visee.toggled.connect(Options.definir_aide_visee)
 	commandes_tactiles.pause_demandee.connect(ouvrir_pause)
-	# Le titre de chaque onglet (par défaut, ce serait le nom du nœud, sans accent).
-	onglets.set_tab_title(0, "Améliorations")
-	onglets.set_tab_title(1, "Objets")
 	Progression.coup_debloque.connect(_quand_coup_debloque)
 	Progression.essence_changee.connect(_afficher_essence)
 	_afficher_essence(Progression.essence())
@@ -226,7 +222,7 @@ func _afficher_sort(sort: Sort) -> void:
 	if sort == null:
 		texte_sort.text = "Aucun sort"
 		return
-	var nom := sort.nom_avec_icone()
+	var nom := sort.nom_avec_niveau()
 	# Le nombre d'utilisations d'affilée (objets compris, ex. Parchemin d'écho).
 	var utilisations := joueur.lanceur_sort.charges_max()
 	if utilisations > 1:
@@ -280,6 +276,12 @@ func _proposer_niveau() -> void:
 	if catalogue == null:
 		return
 	var titre := "Niveau %d !" % joueur.experience.niveau
+	# Niveaux 10, 20 : l'amélioration du sort (s'il en a encore une), à la place du reste.
+	var niveau_du_sort := joueur.experience.niveau % NIVEAUX_PAR_AMELIORATION_SORT == 0
+	if niveau_du_sort and joueur.lanceur_sort.peut_ameliorer():
+		var aucun_bonus: Array[Bonus] = []
+		_afficher_choix(ModeChoix.SORT, titre, "Amélioration de ton sort", aucun_bonus)
+		return
 	var elements := _elements_proposables()
 	if elements.is_empty():
 		# Plus aucun élément à améliorer : les autres bonus (ex. Allonge), comme avant.
@@ -396,7 +398,7 @@ func _afficher_choix(
 	bouton_vendre.visible = mode != ModeChoix.BOUTIQUE
 	bouton_vendre.text = "Prendre de l'or à la place (+%d or)" % _or_de_vente()
 	# Relancer : pour les niveaux et les trésors (pas la boutique), tant qu'il en reste.
-	bouton_relancer.visible = mode != ModeChoix.BOUTIQUE
+	bouton_relancer.visible = mode != ModeChoix.BOUTIQUE and mode != ModeChoix.SORT
 	bouton_relancer.disabled = relances_restantes <= 0
 	if relances_restantes > 0:
 		bouton_relancer.text = "Relancer (%d restante%s)" % [
@@ -437,6 +439,10 @@ func _remplir_cartes() -> void:
 			var carte_element := _creer_carte_element(element)
 			cartes.add_child(carte_element)
 			carte_element.pressed.connect(_choisir_element.bind(element))
+	if mode_choix == ModeChoix.SORT:
+		var carte_sort := _creer_carte_sort(joueur.lanceur_sort.sort.niveau_suivant)
+		cartes.add_child(carte_sort)
+		carte_sort.pressed.connect(_choisir_amelioration_sort)
 	# (À l'étape de l'élément, offres_affichees est vide : rien de plus.)
 	for bonus in offres_affichees:
 		var carte := _creer_carte(bonus)
@@ -505,6 +511,27 @@ func _creer_carte_element(element: Element) -> Button:
 	]
 	_styliser_carte(carte, element.couleur)
 	return carte
+
+
+# La carte de l'amélioration du sort : son prochain niveau et ce qu'il apporte.
+func _creer_carte_sort(version: Sort) -> Button:
+	var carte := Button.new()
+	if Ecran.est_etroit():
+		carte.custom_minimum_size = Vector2(minf(440.0, Ecran.largeur() - 60.0), 130)
+	else:
+		carte.custom_minimum_size = Vector2(320, 190)
+	carte.text = "SORT — NIVEAU %d\n%s\n\n%s" % [
+		version.niveau, version.nom_avec_icone(), version.description_amelioration
+	]
+	_styliser_carte(carte, version.couleur)
+	return carte
+
+
+func _choisir_amelioration_sort() -> void:
+	if not _choix_possible():
+		return
+	joueur.lanceur_sort.ameliorer()
+	_fermer_choix()
 
 
 # L'apparence commune des cartes : texte de la couleur donnée, cadre de la même couleur.
@@ -706,7 +733,7 @@ func ouvrir_pause() -> void:
 	# set_pressed_no_signal : on coche la case sans déclencher « toggled ».
 	case_aide_visee.set_pressed_no_signal(Options.aide_visee)
 	_afficher_lieu()
-	_remplir_inventaire()
+	inventaire.remplir(joueur)
 	ecran_pause.visible = true
 	bouton_reprendre.grab_focus()
 
@@ -725,111 +752,6 @@ func _afficher_lieu() -> void:
 	var message := get_tree().get_first_node_in_group(MessageLieu.GROUPE) as Label
 	texte_lieu.text = message.text if message != null else ""
 	texte_lieu.visible = not texte_lieu.text.is_empty()
-
-
-# Remplit les deux onglets.
-# - Améliorations : d'abord les éléments de chaque partie de l'arme (combo, attaque
-#   chargée, spéciale), puis les améliorations prises en montant de niveau.
-# - Objets : ceux des coffres et du Shopper.
-# Dans l'ordre où on les a eus.
-func _remplir_inventaire() -> void:
-	_vider_liste(liste_ameliorations)
-	_vider_liste(liste_objets)
-	if joueur == null:
-		return
-	_ajouter_titre(liste_ameliorations, "Ton arme : %s" % joueur.combat.arme.nom)
-	for partie in Arme.Partie.values():
-		_ajouter_ligne_arme(partie)
-	_ajouter_titre(liste_ameliorations, "Améliorations choisies")
-	var nombre_ameliorations := 0
-	var nombre_objets := 0
-	for bonus in joueur.bonus_obtenus:
-		# Le sort n'est pas listé : il est déjà affiché (bouton Sort ou haut de l'écran).
-		if bonus is BonusSort:
-			continue
-		# Une Amélioration est un Objet (elle utilise ses crochets), mais on la range
-		# avec les améliorations.
-		if bonus is Objet and not bonus is Amelioration:
-			_ajouter_entree(liste_objets, bonus, false)
-			nombre_objets += 1
-		else:
-			_ajouter_entree(liste_ameliorations, bonus, true)
-			nombre_ameliorations += 1
-	if nombre_ameliorations == 0:
-		_ajouter_message(liste_ameliorations, "Aucune pour l'instant : monte de niveau !")
-	if nombre_objets == 0:
-		_ajouter_message(
-			liste_objets, "Aucun objet pour l'instant : on en trouve dans les coffres et chez le Shopper."
-		)
-
-
-# Une partie de l'arme et ses éléments, ex. « Attaque chargée : Feu, Eau »
-# (dans la couleur du premier élément).
-func _ajouter_ligne_arme(partie: Arme.Partie) -> void:
-	var elements := joueur.combat.arme.elements_de_la_partie(partie)
-	var noms := PackedStringArray()
-	for element in elements:
-		noms.append(element.nom)
-	var ligne := Label.new()
-	ligne.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	ligne.add_theme_font_size_override("font_size", 17)
-	if noms.is_empty():
-		ligne.text = "%s : aucun élément" % Arme.NOMS_PARTIES[partie]
-		ligne.add_theme_color_override("font_color", COULEUR_GRISEE)
-	else:
-		ligne.text = "%s : %s" % [Arme.NOMS_PARTIES[partie], ", ".join(noms)]
-		ligne.add_theme_color_override("font_color", elements[0].couleur)
-	liste_ameliorations.add_child(ligne)
-
-
-func _ajouter_titre(liste: VBoxContainer, texte: String) -> void:
-	var titre := Label.new()
-	titre.text = texte
-	titre.add_theme_font_size_override("font_size", 20)
-	titre.add_theme_color_override("font_color", COULEUR_SECTION)
-	# Un peu d'espace au-dessus des titres (sauf le premier).
-	if liste.get_child_count() > 0:
-		var espace := Control.new()
-		espace.custom_minimum_size.y = 10
-		liste.add_child(espace)
-	liste.add_child(titre)
-
-
-func _vider_liste(liste: VBoxContainer) -> void:
-	for enfant in liste.get_children():
-		liste.remove_child(enfant)
-		enfant.queue_free()
-
-
-# Une ligne de l'inventaire : le nom (avec son emoji et sa couleur), puis la description.
-func _ajouter_entree(liste: VBoxContainer, bonus: Bonus, avec_categorie: bool) -> void:
-	var nom := Label.new()
-	nom.text = bonus.nom_avec_icone()
-	if avec_categorie:
-		nom.text += "   (%s)" % bonus.categorie()
-	nom.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	nom.add_theme_font_size_override("font_size", 19)
-	nom.add_theme_color_override("font_color", bonus.couleur)
-	liste.add_child(nom)
-	var description := Label.new()
-	description.text = bonus.description.strip_edges()
-	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	description.add_theme_font_size_override("font_size", 15)
-	description.add_theme_color_override("font_color", COULEUR_TEXTE)
-	liste.add_child(description)
-	# Un petit espace avant la ligne suivante.
-	var espace := Control.new()
-	espace.custom_minimum_size.y = 8
-	liste.add_child(espace)
-
-
-func _ajouter_message(liste: VBoxContainer, texte: String) -> void:
-	var message := Label.new()
-	message.text = texte
-	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	message.add_theme_font_size_override("font_size", 16)
-	message.add_theme_color_override("font_color", COULEUR_GRISEE)
-	liste.add_child(message)
 
 
 # --- Tableau des statistiques -----------------------------------------------------

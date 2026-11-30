@@ -1172,3 +1172,21 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Mélanger en évitant** : on mélange (`shuffle()`), puis on range d'abord les cartes « nouvelles »
   et ensuite celles déjà vues : s'il n'y en a pas assez de nouvelles, on complète quand même.
 - **`assign()`** : remplir une liste typée (`Array[Bonus]`) avec le contenu d'une autre liste.
+
+---
+
+## Étape 58 (jalon 5) : Les niveaux de sort
+
+**Ce qu'on a fait**
+- Aux **niveaux 10 et 20**, la montée de niveau propose l'**amélioration de ton sort** (niveau 2, puis 3)
+  à la place du choix d'élément : une seule carte, qui dit ce que le niveau apporte.
+- Si tu changes de sort pendant la partie, le nouveau arrive **au même niveau**.
+- Au pupitre du bac à sable : « Améliorer le sort », pour tester sans monter jusqu'au niveau 10.
+- (Rangement) L'inventaire du menu Pause a maintenant son propre script, `interface/inventaire.gd` :
+  le script du HUD devenait trop long (plus de 1000 lignes).
+
+**Notions apprises**
+- **Une chaîne de ressources** : chaque niveau d'un sort est un fichier, qui pointe vers le suivant
+  (« Niveau Suivant »). Pour trouver le niveau 3, on suit la chaîne : niveau 1 → 2 → 3.
+- **Découper un script trop long** : quand un fichier grossit, on range une partie dans un autre script,
+  attaché à un nœud de la scène (ici, le nœud des onglets).

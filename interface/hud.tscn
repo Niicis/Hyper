@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dngyfo5ibk6lc" path="res://interface/hud.gd" id="1_hud"]
 [ext_resource type="Resource" uid="uid://o17jihswkb4c" path="res://donnees/bonus/catalogue.tres" id="2_catalogue"]
 [ext_resource type="Script" uid="uid://bquamv648e5w2" path="res://interface/commandes_tactiles.gd" id="3_commandes"]
+[ext_resource type="Script" uid="uid://c8y5qugs1i51" path="res://interface/inventaire.gd" id="20_inventaire"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fond"]
 bg_color = Color(0.08, 0.08, 0.1, 0.85)
@@ -409,6 +410,7 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Onglets" type="TabContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
+script = ExtResource("20_inventaire")
 layout_mode = 2
 theme_override_font_sizes/font_size = 19
 tab_alignment = 1

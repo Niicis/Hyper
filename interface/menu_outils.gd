@@ -86,6 +86,7 @@ func _construire(message: String) -> void:
 	var texte_invincible := "Invincible : %s" % ("oui" if invincible else "non")
 	_ajouter_bouton(boite_joueur, texte_invincible, _basculer_invincible)
 	_ajouter_bouton(boite_joueur, "Gagner un niveau", _gagner_niveau)
+	_ajouter_bouton(boite_joueur, "Améliorer le sort", _ameliorer_sort)
 	_ajouter_bouton(boite_joueur, "+100 or", _gagner_or)
 	_ajouter_bouton(boite_joueur, "Tout réinitialiser", _reinitialiser)
 	aide.text = message
@@ -160,6 +161,18 @@ func _monter_d_un_niveau() -> void:
 	var joueur := _joueur()
 	if joueur != null:
 		joueur.experience.gagner(joueur.experience.necessaire() - joueur.experience.actuelle)
+
+
+# Passe le sort au niveau suivant, sans attendre les niveaux 10 et 20 (pour tester).
+func _ameliorer_sort() -> void:
+	var joueur := _joueur()
+	if joueur == null:
+		return
+	if not joueur.lanceur_sort.peut_ameliorer():
+		_construire("Ce sort est déjà à son niveau le plus haut.")
+		return
+	joueur.lanceur_sort.ameliorer()
+	_construire("Sort amélioré : %s." % joueur.lanceur_sort.sort.nom_avec_niveau())
 
 
 func _gagner_or() -> void:

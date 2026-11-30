@@ -13,7 +13,11 @@ signal sort_change(sort: Sort)
 ## La liste des sorts (pour retrouver le sort de départ choisi).
 @export var catalogue: CatalogueSorts
 
+# Le sort en main (la version au niveau atteint), et son sort de base (niveau 1).
 var sort: Sort = null
+var sort_de_base: Sort = null
+# Le niveau du sort atteint pendant la partie (gardé si on change de sort).
+var niveau_sort: int = 1
 # Temps avant de récupérer la prochaine utilisation.
 var recharge_restante: float = 0.0
 # Les utilisations disponibles en ce moment.
@@ -33,7 +37,25 @@ func _ready() -> void:
 
 
 func equiper(nouveau_sort: Sort) -> void:
-	sort = nouveau_sort
+	sort_de_base = nouveau_sort
+	# Le nouveau sort arrive directement au niveau déjà atteint.
+	sort = nouveau_sort.version_au_niveau(niveau_sort) if nouveau_sort != null else null
+	recharge_restante = 0.0
+	charges = charges_max()
+	sort_change.emit(sort)
+
+
+# Le sort a-t-il un niveau suivant ? (proposé aux niveaux 10 et 20 du joueur)
+func peut_ameliorer() -> bool:
+	return sort != null and sort.niveau_suivant != null
+
+
+# Passe le sort au niveau suivant (ses utilisations sont toutes rendues).
+func ameliorer() -> void:
+	if not peut_ameliorer():
+		return
+	sort = sort.niveau_suivant
+	niveau_sort = sort.niveau
 	recharge_restante = 0.0
 	charges = charges_max()
 	sort_change.emit(sort)

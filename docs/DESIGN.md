@@ -227,6 +227,11 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
      cartes « Amélioration ») : il en choisit **1**. S'il en reste moins de 3, on complète avec les bonus
      sans élément (ex. Allonge).
   Quand plus aucun élément n'a de bonus, on revient à 3 bonus au hasard (ceux qui restent).
+- **Amélioration du sort** (étape 58) : aux **niveaux 10 et 20**, à la place du choix d'élément, une seule
+  carte « SORT — NIVEAU 2 » (puis 3) qui décrit ce que le niveau apporte (ou « Prendre de l'or à la place »).
+  Chaque niveau d'un sort est un fichier à part (`Sort.niveau`, `niveau_suivant`, `description_amelioration`).
+  Si l'on change de sort (trésor), le nouveau arrive **au même niveau** (choix du 30/11/2026). Au pupitre du
+  bac à sable : bouton « Améliorer le sort ».
 - **Relancer** (étape 57) : un petit bouton sous les cartes tire de nouvelles cartes (éléments, améliorations,
   ou trésors d'un coffre ; pas la boutique), en évitant celles qu'on vient de voir. **3 relances par partie**
   (le compteur est affiché sur le bouton ; il repart à 3 à chaque partie).

@@ -26,8 +26,31 @@ extends Resource
 ## Son élément, pour le ranger chez le maître d'armes. Vide = l'élément de son attaque.
 @export var element: Element
 
+@export_group("Niveaux")
+## Son niveau (1, 2 ou 3). Chaque niveau est un fichier à part (ex. boule_de_feu_2.tres).
+@export var niveau: int = 1
+## La version améliorée (le niveau suivant), proposée aux niveaux 10 et 20 du joueur.
+## Vide = c'est le niveau le plus haut.
+@export var niveau_suivant: Sort
+## Ce que ce niveau apporte (écrit sur la carte d'amélioration du sort).
+@export_multiline var description_amelioration: String = ""
 
-# Le nom précédé de son emoji : « 🔥 Boule de feu ».
+
+# La version de ce sort à ce niveau (en suivant les « niveau suivant »), sans dépasser le max.
+func version_au_niveau(niveau_voulu: int) -> Sort:
+	var version := self
+	while version.niveau < niveau_voulu and version.niveau_suivant != null:
+		version = version.niveau_suivant
+	return version
+
+
+# Le nom avec son emoji, et son niveau s'il dépasse 1 : « 🔥 Boule de feu niv. 2 ».
+func nom_avec_niveau() -> String:
+	if niveau <= 1:
+		return nom_avec_icone()
+	return "%s niv. %d" % [nom_avec_icone(), niveau]
+
+
 # L'élément du sort : celui qu'on a choisi, sinon le premier de son attaque (null s'il n'en a pas).
 func element_du_sort() -> Element:
 	if element != null:
@@ -43,5 +66,6 @@ func est_offensif() -> bool:
 	return attaque != null
 
 
+# Le nom précédé de son emoji : « 🔥 Boule de feu ».
 func nom_avec_icone() -> String:
 	return nom if icone.is_empty() else "%s %s" % [icone, nom]

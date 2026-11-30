@@ -25,6 +25,6 @@ func contenu_a_debloquer() -> Resource:
 	return sort
 
 
-# On ne propose pas le sort que le joueur a déjà.
+# On ne propose pas le sort que le joueur a déjà (quel que soit son niveau).
 func est_disponible(joueur: Joueur) -> bool:
-	return joueur.lanceur_sort.sort != sort
+	return joueur.lanceur_sort.sort_de_base != sort

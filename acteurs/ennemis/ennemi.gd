@@ -16,6 +16,8 @@ enum Etat { POURSUITE, PREPARATION, ACTIVE, RECUPERATION, ETOURDI, MORT }
 const GROUPE_CIBLES: StringName = &"joueur"
 const FREINAGE_RECUL: float = 20.0
 const COULEUR_ALERTE: Color = Color(1.0, 0.6, 0.1)
+# La couleur des PV qu'il se rend en volant de la vie (vampire).
+const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 
 @export var vitesse: float = 3.0
 @export var vitesse_rotation: float = 8.0
@@ -182,8 +184,15 @@ func _toucher_les_cibles() -> void:
 			continue
 		cibles_touchees.append(touche)
 		if touche.has_method("recevoir_coup"):
+			# Le joueur en roulade n'est pas vraiment touché : pas de vol de vie.
+			var touche_vraiment := true
+			if touche.has_method("peut_etre_touche"):
+				touche_vraiment = bool(touche.call("peut_etre_touche"))
 			var vers_touche := touche.global_position - global_position
-			touche.call("recevoir_coup", attaque_en_cours.creer_coup(self, vers_touche))
+			var coup := attaque_en_cours.creer_coup(self, vers_touche)
+			touche.call("recevoir_coup", coup)
+			if touche_vraiment and attaque_en_cours.vol_de_vie > 0.0:
+				voler_vie(coup.degats * attaque_en_cours.vol_de_vie)
 
 
 func _changer_etat(nouvel_etat: Etat) -> void:
@@ -255,6 +264,14 @@ func appliquer_element(element: Element, source: Node3D, nombre_cumuls: int = 1)
 	statuts.appliquer(element.statut, source, element, nombre_cumuls)
 	if source is Joueur:
 		Statistiques.noter_statut_pose(element)
+
+
+# Il se rend des PV en volant de la vie (ex. la morsure du vampire), affichés en rouge.
+func voler_vie(montant: float) -> void:
+	if etat == Etat.MORT or montant <= 0.0:
+		return
+	points_de_vie.soigner(montant)
+	ChiffreDegats.afficher_texte(self, "+%d" % roundi(montant), COULEUR_VOL_DE_VIE)
 
 
 # Il s'effondre d'un coup (ex. les squelettes, quand leur nécromancien est vaincu).

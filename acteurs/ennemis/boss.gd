@@ -157,6 +157,9 @@ func _debut_attaque_active() -> void:
 		depart_ruee = global_position
 	elif attaque_en_cours == attaque_invocation:
 		_invoquer()
+	elif attaque_en_cours.scene_projectile != null:
+		# Une attaque à distance (ex. les orbes de sang du vampire) : en éventail.
+		_tirer_projectiles()
 	elif attaque_en_cours.scene_posee != null:
 		var objet := attaque_en_cours.scene_posee.instantiate() as Node3D
 		# set() : l'onde de choc (comme un projectile) a besoin de son attaque et de son lanceur.
@@ -175,6 +178,21 @@ func _toucher_les_cibles() -> void:
 	if not attaque_en_cours.est_au_corps_a_corps():
 		return
 	super()
+
+
+# Lance les projectiles de l'attaque en cours, en éventail (réglages de l'Attaque :
+# « Nombre Projectiles », « Ecart Projectiles »).
+func _tirer_projectiles() -> void:
+	for direction in attaque_en_cours.directions_projectiles(direction_regard()):
+		var projectile := attaque_en_cours.scene_projectile.instantiate() as Projectile
+		projectile.attaque = attaque_en_cours
+		projectile.source = self
+		projectile.direction = direction
+		projectile.groupe_cibles = GROUPE_CIBLES
+		# Dans la salle (pas dans le boss) : il continue sa route même si le boss meurt.
+		get_parent().add_child(projectile)
+		projectile.global_position = global_position + Vector3(0.0, 1.3, 0.0) + direction * 1.0
+		projectile.reset_physics_interpolation()
 
 
 # Fait apparaître des créatures de chaque côté de lui.

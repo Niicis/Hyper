@@ -137,7 +137,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `scene_posee` `OndeDeChoc`, invocations dans le groupe `invocations`, `invocation_des_le_debut` ; course du loup
   `attaque_course` (cercle autour du centre de la salle) enchaînée avec `attaque_ruee` (bond en ligne
   droite, via `_changer_etat`)). Loup-garou =
-  `loup_garou.tscn` (scène héritée de `boss.tscn`). Zone en rectangle : `Attaque.largeur_rectangle`. `Hud.annoncer(texte)` pour un message.
+  `loup_garou.tscn` (scène héritée de `boss.tscn`). Vampire = `vampire.gd extends Boss` (nuée : `attaque_nuee`
+  enchaînée avec `attaque_frappe` via `_changer_etat`). Un boss tire des projectiles en éventail si son
+  attaque a `scene_projectile` ; `Attaque.vol_de_vie` + `Ennemi.voler_vie()` (aussi par les projectiles). Zone en rectangle : `Attaque.largeur_rectangle`. `Hud.annoncer(texte)` pour un message.
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
 - Après une grosse mise à jour (beaucoup de nouveaux `class_name`), rappeler de FERMER Godot avant le Pull

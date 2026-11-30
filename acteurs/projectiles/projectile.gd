@@ -109,7 +109,11 @@ func _est_une_cible(corps: Node3D) -> bool:
 # Envoie un coup à une cible, et prévient celui qui a tiré.
 func _toucher(cible: Node3D, sens: Vector3) -> void:
 	if cible.has_method("recevoir_coup"):
-		cible.call("recevoir_coup", _creer_coup(sens))
+		var coup := _creer_coup(sens)
+		cible.call("recevoir_coup", coup)
+		# Vol de vie (ex. les orbes de sang du vampire) : le tireur se soigne.
+		if attaque.vol_de_vie > 0.0 and is_instance_valid(source) and source.has_method("voler_vie"):
+			source.call("voler_vie", coup.degats * attaque.vol_de_vie)
 	if quand_cible_touchee.is_valid():
 		quand_cible_touchee.call(cible)
 

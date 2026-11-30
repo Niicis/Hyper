@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://cju1kb82nyxnl"]
+
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://byc70t6ahglgd" path="res://acteurs/ennemis/vampire.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
+[ext_resource type="PackedScene" uid="uid://di2wxdaybr0km" path="res://acteurs/projectiles/orbe_sang.tscn" id="4_orbe"]
+
+[sub_resource type="Resource" id="Attaque_morsure"]
+script = ExtResource("3_attaque")
+nom = "Morsure vampirique"
+degats = 30.0
+recul = 8.0
+portee = 2.2
+angle = 100.0
+duree_preparation = 0.8
+duree_active = 0.15
+duree_recuperation = 0.8
+avancee = 0.6
+facteur_deplacement = 0.0
+vol_de_vie = 1.0
+couleur = Color(0.9, 0.1, 0.2, 1)
+
+[sub_resource type="Resource" id="Attaque_orbes"]
+script = ExtResource("3_attaque")
+nom = "Orbes de sang"
+degats = 12.0
+recul = 4.0
+portee = 1.0
+angle = 40.0
+duree_preparation = 0.8
+duree_active = 0.1
+duree_recuperation = 0.7
+avancee = 0.0
+facteur_deplacement = 0.0
+vol_de_vie = 0.5
+scene_projectile = ExtResource("4_orbe")
+vitesse_projectile = 10.0
+portee_projectile = 16.0
+nombre_projectiles = 3
+ecart_projectiles = 40.0
+couleur = Color(0.8, 0.05, 0.15, 1)
+
+[sub_resource type="Resource" id="Attaque_nuee"]
+script = ExtResource("3_attaque")
+nom = "Nuée de chauves-souris"
+degats = 0.0
+recul = 0.0
+portee = 1.6
+angle = 360.0
+duree_preparation = 0.5
+duree_active = 2.0
+duree_recuperation = 0.0
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.5, 0.05, 0.15, 1)
+
+[sub_resource type="Resource" id="Attaque_frappe"]
+script = ExtResource("3_attaque")
+nom = "Griffes de la nuée"
+degats = 25.0
+recul = 10.0
+portee = 1.8
+angle = 120.0
+duree_preparation = 0.4
+duree_active = 0.15
+duree_recuperation = 0.8
+avancee = 0.4
+facteur_deplacement = 0.0
+couleur = Color(0.9, 0.1, 0.2, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vampire"]
+radius = 0.7
+height = 2.8
+
+[sub_resource type="StandardMaterial3D" id="Materiau_cape"]
+albedo_color = Color(0.45, 0.04, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cape"]
+material = SubResource("Materiau_cape")
+size = Vector3(1.4, 2.3, 0.08)
+
+[node name="Vampire" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+vitesse = 2.8
+couleur = Color(0.86, 0.84, 0.9, 1)
+or_donne = 70
+essence_donnee = 30
+experience_donnee = 180.0
+attaque_balayage = SubResource("Attaque_morsure")
+attaque_charge = SubResource("Attaque_orbes")
+distance_balayage = 2.6
+distance_charge_min = 5.0
+recharge_charge = 3.5
+nom_annonce = "Le Vampire"
+seuil_colere = 0.5
+acceleration_colere = 1.3
+couleur_colere = Color(0.75, 0.15, 0.2, 1)
+lueur_colere = Color(0.9, 0.05, 0.1, 0.6)
+attaque_onde = null
+attaque_invocation = null
+attaque_nuee = SubResource("Attaque_nuee")
+attaque_frappe = SubResource("Attaque_frappe")
+vitesse_nuee = 14.0
+distance_nuee_min = 4.0
+recharge_nuee = 7.0
+recharge_nuee_colere = 3.5
+nuees_d_affilee_colere = 2
+distance_reapparition = 1.8
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("CapsuleMesh_vampire")
+
+[node name="Cape" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0.55)
+mesh = SubResource("BoxMesh_cape")
+
+[node name="PointsDeVie" parent="."]
+maximum = 1000.0

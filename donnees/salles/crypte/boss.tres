@@ -2,13 +2,12 @@
 
 [ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://2mw0mcclh5p1" path="res://niveaux/salles/arene_boss.tscn" id="2_arene_boss"]
-[ext_resource type="PackedScene" uid="uid://rdvx46m4mgnv" path="res://acteurs/ennemis/loup_garou.tscn" id="e_boss"]
+[ext_resource type="PackedScene" uid="uid://cju1kb82nyxnl" path="res://acteurs/ennemis/vampire.tscn" id="e_boss"]
 
 [resource]
 script = ExtResource("1_script")
-nom = "Gardien de la Crypte"
-description = "Le maître de la Crypte
-(provisoire : le loup-garou)"
+nom = "Vampire"
+description = "Le seigneur de la Crypte"
 couleur = Color(0.7, 1, 0.7, 1)
 plans = Array[PackedScene]([ExtResource("2_arene_boss")])
 ennemis = Array[PackedScene]([ExtResource("e_boss")])

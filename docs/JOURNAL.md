@@ -1120,3 +1120,27 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   qui a posé ce malus.
 - **Ne pas écrire deux fois la même chose** : les deux crochets de la Sangsue appellent la même
   fonction `_soigner()`.
+
+---
+
+## Étape 55 (jalon 5) : Le Vampire, boss de la Crypte
+
+**Ce qu'on a fait**
+- Le **Vampire** (pâle, cape rouge sombre, 1000 PV) remplace le gardien provisoire de la Crypte :
+  - **Morsure vampirique** de près : il se soigne des dégâts qu'il t'inflige ;
+  - **Orbes de sang** de loin : 3 en éventail, chacune qui te touche le soigne un peu ;
+  - **Nuée de chauves-souris** : il disparaît en nuée (intangible), file vers toi, réapparaît derrière
+    ou à côté de toi et frappe presque aussitôt.
+- **Seconde phase** à 50 % : plus rapide, et il enchaîne **deux nuées de suite**, bien plus souvent.
+- Il est au pupitre du bac à sable.
+
+**Notions apprises**
+- **Le vol de vie** : un nouveau réglage d'attaque (« Vol De Vie ») ; quand l'attaque touche
+  vraiment (pas pendant ta roulade), l'ennemi se rend une part des dégâts. Les projectiles le font
+  aussi (les orbes).
+- **Hériter d'un héritier** : `Vampire` hérite de `Boss`, qui hérite d'`Ennemi`. Il garde tout
+  (colère, morsure, orbes) et n'ajoute que sa nuée.
+- **Enchaîner les phases** : comme la course du loup-garou, la nuée remplace la « récupération » par
+  la frappe, puis (énervé) la frappe par une deuxième nuée.
+- **Cacher un nœud** : `corps.visible = false` fait disparaître le corps pendant la nuée ; on montre à
+  la place 7 petites chauves-souris (des boîtes plates) qui tournent.

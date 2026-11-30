@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://di2wxdaybr0km"]
+
+[ext_resource type="PackedScene" uid="uid://cawxjxyfi8v16" path="res://acteurs/projectiles/projectile.tscn" id="1_base"]
+
+[sub_resource type="StandardMaterial3D" id="Materiau_sang"]
+albedo_color = Color(0.75, 0.05, 0.12, 1)
+emission_enabled = true
+emission = Color(0.8, 0.05, 0.1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_sang"]
+material = SubResource("Materiau_sang")
+radius = 0.26
+height = 0.52
+
+[node name="OrbeSang" instance=ExtResource("1_base")]
+
+[node name="Forme" parent="."]
+mesh = SubResource("SphereMesh_sang")

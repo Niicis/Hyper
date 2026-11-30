@@ -43,6 +43,9 @@ const RAYON_CIBLE: float = 0.4
 ## Si coché : le coup détruit les projectiles adverses qui sont dans sa zone
 ## (ex. la Bourrasque dissipe les flèches).
 @export var annule_projectiles: bool = false
+## Vol de vie : part des dégâts infligés rendue en PV au lanceur (1 = autant que les dégâts ;
+## ex. la morsure du vampire). Pour les ennemis.
+@export var vol_de_vie: float = 0.0
 
 @export_group("Mouvement")
 ## Distance parcourue en avant pendant le coup (0 = sur place).

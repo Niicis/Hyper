@@ -262,7 +262,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
      noirs, tombeaux de pierre pâle verdâtre, ciel violet et brume verte, lumière de lune verdâtre) :
      une fontaine, 6 salles et le **Gardien de la Crypte**. Pas d'élément Ombre pour l'instant (choix du
      30/11/2026). Ennemis **de la Crypte** depuis l'étape 52 (corbeaux, spectres, nécromanciens) ;
-     boss **provisoire** (le loup-garou comme gardien) en attendant le **Vampire** (choisi le 30/11/2026).
+     son boss est le **Vampire** (étape 55).
   Le joueur garde tout d'un monde à l'autre (niveau, objets, or, sort).
   Les ennemis sont plus solides dans les mondes suivants (étape 39, `Monde.multiplicateur_vie_ennemis`) :
   **PV × 1,5** dans le Glacier, **× 2** dans la Crypte. Pas les boss (PV réglés à la main), mais bien les
@@ -350,6 +350,21 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   - puis il **bondit en ligne droite** à travers l'arène, jusqu'au côté opposé (16 m en **0,35 s**), après
     **0,7 s** pendant lesquelles la ligne s'affiche au sol : **45 dégâts** et très gros recul sur toute
     la ligne (environ 2,5 m de large). Il faut sortir de la ligne sur le côté.
+
+### Boss de la Crypte : le Vampire (étape 55)
+- Pâle, avec une cape rouge sombre ; **1000 PV**, rapporte 180 d'expérience, 70 or et **30 Essence**.
+  Comme les autres boss : pas interrompu par les coups, presque pas repoussé.
+- Trois attaques (choisies le 30/11/2026) :
+  - **Morsure vampirique** (joueur proche, 2,6 m) : 30 dégâts ; **il se soigne d'autant** (vol de vie).
+  - **Orbes de sang** (joueur à 5 m ou plus, toutes les 3,5 s) : **3 orbes en éventail** (12 dégâts
+    chacune) ; chaque orbe qui touche **le soigne de 6 PV**.
+  - **Nuée de chauves-souris** (joueur à 4 m ou plus, toutes les 7 s) : il se ramasse 0,5 s, puis devient
+    une **nuée** (corps invisible, **intangible**) qui file vers le joueur (14 m/s, 2 s au plus) et
+    **réapparaît derrière ou à côté de lui** (1,8 m) ; il frappe aussitôt (« Griffes de la nuée »,
+    25 dégâts, 0,4 s pour esquiver).
+- **Seconde phase** à 50 % (« Le Vampire s'énerve ! ») : rouge sombre avec une lueur rouge, **30 % plus
+  rapide**, et ses **téléportations** : une nuée toutes les **3,5 s**, et **deux nuées de suite** à
+  chaque fois (nuée, frappe, nuée, frappe).
 
 ### Ennemis
 | Ennemi | PV | Comportement |

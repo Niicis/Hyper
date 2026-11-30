@@ -1253,3 +1253,19 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Agir sur tout un groupe** : au bout des 3 s, on prend tous les nœuds du groupe « orbes » et on
   appelle `exploser()` sur chacun.
 - **Trier avec sa propre règle** : `sort_custom(_plus_proche)` range les ennemis du plus proche au plus loin.
+
+---
+
+## Étape 63 (jalon 5) : Des sous-onglets par élément chez le maître d'armes
+
+**Ce qu'on a fait**
+- Dans l'onglet « Sorts » du maître d'armes, une rangée de **sous-onglets** (🔥 Feu, 💨 Vent,
+  ⚡ Foudre, 💧 Eau) : on ne voit que les sorts de l'élément choisi. À l'ouverture, c'est l'onglet de
+  ton sort de départ.
+
+**Notions apprises**
+- **Un bouton qui reste enfoncé** : `toggle_mode = true` et `button_pressed = true` pour l'onglet ouvert.
+- **`HFlowContainer`** : une rangée qui passe à la ligne toute seule quand l'écran est trop étroit
+  (pratique sur téléphone).
+- **Retenir un choix** : `element_affiche` garde l'onglet ouvert ; quand on choisit un sort, la liste
+  est reconstruite et reste sur le même onglet.

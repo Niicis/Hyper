@@ -38,6 +38,9 @@ var combo_edite: Array = []
 var emplacement_choisi: int = 0
 # La largeur du contenu, adaptée à l'écran.
 var largeur_contenu: float = LARGEUR_MAX
+# Onglet « Sorts » : le sous-onglet ouvert (l'élément dont on voit les sorts ; null = « Autres »).
+var element_affiche: Element = null
+var sous_onglet_choisi: bool = false
 
 @onready var boite: VBoxContainer = $Defilement/Centre/Panneau/Boite
 @onready var bouton_onglet_armes: Button = $Defilement/Centre/Panneau/Boite/Onglets/BoutonArmes
@@ -283,32 +286,73 @@ func _rafraichir(message: String) -> void:
 
 # --- Onglet « Sorts » ------------------------------------------------------------------
 
-# Une ligne par sort : son nom, ce qu'il fait, ses chiffres. Cliquer le choisit
-# comme sort de départ. Les sorts sont rangés par élément (Feu, Vent, Foudre, Eau...),
-# sous un titre de la couleur de l'élément.
+# Les sorts sont rangés par élément, dans des sous-onglets (🔥 Feu, 💨 Vent, ⚡ Foudre,
+# 💧 Eau...) : on ne voit que les sorts de l'onglet ouvert. Une ligne par sort : son nom,
+# ce qu'il fait, ses chiffres. Cliquer le choisit comme sort de départ.
 func _rafraichir_sorts(message: String) -> void:
 	_vider(boite_sorts)
+	aide.text = message
 	if catalogue_sorts == null:
 		return
 	var depart := Progression.sort_de_depart(catalogue_sorts)
-	var bouton_choisi: Button = null
-	for groupe in _sorts_par_element():
-		var element := groupe["element"] as Element
-		var titre_section := Label.new()
-		titre_section.text = element.nom if element != null else "Autres sorts"
-		titre_section.add_theme_font_size_override("font_size", 20)
-		titre_section.add_theme_color_override(
-			"font_color", element.couleur if element != null else COULEUR_CHOISIE
-		)
-		boite_sorts.add_child(titre_section)
-		for sort: Sort in groupe["sorts"]:
-			var bouton := _creer_bouton_sort(sort, depart)
-			boite_sorts.add_child(bouton)
-			if sort == depart:
-				bouton_choisi = bouton
-	aide.text = message
-	if bouton_choisi != null:
-		bouton_choisi.grab_focus.call_deferred()
+	var groupes := _sorts_par_element()
+	if groupes.is_empty():
+		return
+	# La première fois : l'onglet de l'élément du sort de départ.
+	if not sous_onglet_choisi:
+		sous_onglet_choisi = true
+		element_affiche = depart.element_du_sort() if depart != null else null
+	var groupe_affiche: Dictionary = groupes[0]
+	for groupe in groupes:
+		if groupe["element"] == element_affiche:
+			groupe_affiche = groupe
+	element_affiche = groupe_affiche["element"] as Element
+	# La rangée des sous-onglets (elle passe à la ligne sur un écran étroit).
+	var rangee := HFlowContainer.new()
+	rangee.add_theme_constant_override("h_separation", 8)
+	rangee.add_theme_constant_override("v_separation", 8)
+	boite_sorts.add_child(rangee)
+	var bouton_a_selectionner: Button = null
+	for groupe in groupes:
+		var bouton_onglet := _creer_sous_onglet(groupe["element"] as Element)
+		rangee.add_child(bouton_onglet)
+		if groupe == groupe_affiche:
+			bouton_a_selectionner = bouton_onglet
+	# Les sorts de l'onglet ouvert.
+	for sort: Sort in groupe_affiche["sorts"]:
+		var bouton := _creer_bouton_sort(sort, depart)
+		boite_sorts.add_child(bouton)
+		if sort == depart:
+			bouton_a_selectionner = bouton
+	if bouton_a_selectionner != null:
+		bouton_a_selectionner.grab_focus.call_deferred()
+
+
+# Un sous-onglet : le nom de l'élément (avec son emoji), enfoncé et coloré s'il est ouvert.
+func _creer_sous_onglet(element: Element) -> Button:
+	var bouton := Button.new()
+	bouton.text = element.nom_avec_icone() if element != null else "Autres"
+	bouton.custom_minimum_size = Vector2(110, 44)
+	bouton.add_theme_font_size_override("font_size", 18)
+	# toggle_mode : le bouton peut rester « enfoncé » (celui de l'onglet ouvert).
+	bouton.toggle_mode = true
+	bouton.button_pressed = element == element_affiche
+	var couleur := COULEUR_CHOISIE
+	if element != null:
+		couleur = element.couleur
+	if element != element_affiche:
+		couleur = COULEUR_VERROUILLE
+	bouton.add_theme_color_override("font_color", couleur)
+	bouton.add_theme_color_override("font_pressed_color", couleur)
+	bouton.add_theme_color_override("font_focus_color", couleur)
+	bouton.pressed.connect(_ouvrir_sous_onglet.bind(element))
+	return bouton
+
+
+func _ouvrir_sous_onglet(element: Element) -> void:
+	element_affiche = element
+	# call_deferred : on ne recrée pas les boutons pendant que l'un d'eux signale le clic.
+	_rafraichir_sorts.call_deferred(aide.text)
 
 
 # Les sorts du catalogue rangés par élément, dans l'ordre où les éléments apparaissent :

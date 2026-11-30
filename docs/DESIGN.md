@@ -107,8 +107,9 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - **Un seul sort à la fois**, lancé avec **L**, la **molette** ou **RB**, puis un temps de recharge.
   Il ne part pas pendant qu'un coup d'épée frappe, ni en roulade, ni étourdi ; il coupe la fin d'une attaque.
 - Le **sort de départ** se choisit chez le **maître d'armes** (onglet « Sorts », choix sauvegardé).
-  Les sorts y sont **rangés par élément** (étape 41) : un titre par élément (Feu, Vent, Foudre, Eau...),
-  de sa couleur. L'élément d'un sort = `Sort.element`, sinon celui de son attaque (Surcharge : Foudre).
+  Les sorts y sont **rangés par élément** dans des **sous-onglets** (étape 63 ; des titres à l'étape 41) :
+  🔥 Feu, 💨 Vent, ⚡ Foudre, 💧 Eau... ; on ne voit que les sorts de l'onglet ouvert (au départ, celui de
+  l'élément du sort de départ). L'élément d'un sort = `Sort.element`, sinon celui de son attaque (Surcharge : Foudre).
   Cet onglet recense tous les sorts : ce qu'ils font et leurs chiffres.
 - En partie, un sort se trouve dans un **trésor** (il remplace le sort actuel).
 | Sort | Effet | Recharge |

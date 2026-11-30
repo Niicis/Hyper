@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AmeliorationRoulade" format=3 uid="uid://by1dcgtpbq0hh"]
+
+[ext_resource type="Script" uid="uid://bqq3bbx1u5ih0" path="res://systemes/objets/amelioration_roulade.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="2_foudre"]
+
+[resource]
+script = ExtResource("1_script")
+facteur_recharge = 0.7
+element_pose = ExtResource("2_foudre")
+portee = 10.0
+element_requis = ExtResource("2_foudre")
+nom = "Pas de l'éclair"
+description = "Ta roulade revient 30 % plus vite, et chaque roulade pose une charge de foudre sur l'ennemi le plus proche.
+Demande la foudre."
+couleur = Color(0.7, 0.6, 1, 1)
+icone = "✨"

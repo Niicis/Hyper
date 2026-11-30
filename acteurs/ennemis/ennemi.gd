@@ -210,9 +210,10 @@ func recevoir_coup(coup: Coup) -> void:
 				(coup.source as Joueur).noter_coup_element(element, self)
 		if immunise:
 			ChiffreDegats.afficher_texte(self, "Immunisé", Color(0.8, 0.8, 0.85))
-		# Les objets du joueur peuvent réagir au coup (ex. l'arc électrique).
-		if coup.source is Joueur:
-			(coup.source as Joueur).notifier_coup_porte(self, coup)
+	# Les objets du joueur peuvent réagir au coup (ex. l'arc électrique, le ressac),
+	# même si ce coup vient de nous vaincre.
+	if coup.source is Joueur:
+		(coup.source as Joueur).notifier_coup_porte(self, coup)
 
 
 # Pose un élément sans coup ni dégâts (ex. une traînée de feu au sol),

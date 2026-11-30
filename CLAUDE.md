@@ -105,6 +105,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   La police `interface/polices/emoji.ttf` (ajoutée en secours par `Ecran`) n'en contient qu'une sélection :
   un nouvel emoji doit y être ajouté (voir `interface/polices/LISEZMOI.md`). Jamais de U+FE0F.
   Le `.ttf.import` créé par l'éditeur doit être committé.
+- Améliorations de niveau : `Amelioration extends Objet` (carte « Amélioration », `element_requis`),
+  dans `donnees/bonus/catalogue.tres` ; ex. `AmeliorationOrbeCoup`, `AmeliorationRoulade`. `Coup.partie`
+  (rempli par `Joueur.preparer_coup`) dit de quelle partie du set vient un coup du joueur.
 - Sort d'amélioration : `Sort.statut_lanceur` (attaque vide), posé sur le joueur. `Statut.facteur_vitesse`
   peut dépasser 1 ; `Statut.facteur_vitesse_attaque` accélère les phases des coups du joueur.
   Roulade : `charges` / `charges_max` (objet `ObjetRouladeSupplementaire`).

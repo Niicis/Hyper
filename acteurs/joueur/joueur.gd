@@ -206,12 +206,13 @@ func noter_coup_element(element: Element, cible: Node3D) -> void:
 	var nombre: int = coups_par_element.get(element, 0) + 1
 	if nombre >= element.coups_par_orbe:
 		nombre = 0
-		_creer_orbe(element, cible)
+		creer_orbe(element.scene_orbe, cible)
 	coups_par_element[element] = nombre
 
 
-func _creer_orbe(element: Element, cible: Node3D) -> void:
-	var orbe := element.scene_orbe.instantiate() as Node3D
+# Fait apparaître une orbe (d'eau...) entre l'ennemi « cible » et le joueur.
+func creer_orbe(scene_orbe: PackedScene, cible: Node3D) -> void:
+	var orbe := scene_orbe.instantiate() as Node3D
 	orbe.set("lanceur", self)
 	var vers_joueur := global_position - cible.global_position
 	vers_joueur.y = 0.0
@@ -240,6 +241,7 @@ func depenser_or(montant: int) -> bool:
 
 # Juste avant qu'un de nos coups parte : les objets peuvent le modifier.
 func preparer_coup(coup: Coup, partie: int, numero: int) -> void:
+	coup.partie = partie
 	for objet in objets:
 		objet.modifier_coup(self, coup, partie, numero)
 

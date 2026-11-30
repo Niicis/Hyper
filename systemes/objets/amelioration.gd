@@ -1,0 +1,26 @@
+# amelioration.gd
+# Une amélioration de niveau : un effet passif, comme un objet, mais proposé sur les
+# cartes de niveau (pas dans les coffres ni chez le Shopper). Elle peut exiger un élément :
+# elle n'est proposée que si le joueur a déjà cet élément sur une partie de son arme
+# (ex. le Ressac demande l'eau).
+class_name Amelioration
+extends Objet
+
+## L'élément qu'il faut déjà avoir sur son arme (vide = aucun).
+@export var element_requis: Element
+
+
+func categorie() -> String:
+	return "Amélioration"
+
+
+func est_disponible(joueur: Joueur) -> bool:
+	# super() : d'abord la règle de tout objet (on ne l'a pas déjà).
+	if not super(joueur):
+		return false
+	if element_requis == null:
+		return true
+	for partie in Arme.Partie.values():
+		if element_requis in joueur.combat.arme.elements_de_la_partie(partie):
+			return true
+	return false

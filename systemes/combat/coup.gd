@@ -17,6 +17,9 @@ var degats: float = 0.0
 var recul: float = 0.0
 ## Sens du coup (de l'attaquant vers la cible), pour le recul.
 var direction: Vector3 = Vector3.ZERO
+## Pour un coup du joueur : la partie du set (Arme.Partie : combo, chargée, spéciale) ;
+## -1 sinon (sort, orbe, coup d'un ennemi...).
+var partie: int = -1
 ## Les éléments transportés : chacun pose son statut sur la cible.
 var elements: Array[Element] = []
 ## Cumuls posés en plus, par élément (objets élémentaires) : { Element -> nombre }.

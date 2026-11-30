@@ -193,9 +193,14 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - Ou bien il **vend** l'amélioration : bouton « Prendre de l'or à la place », qui rapporte
   **10 or × le niveau atteint** (niveau 2 : 20 or ; niveau 5 : 50 or). Les bonus non pris peuvent
   revenir aux niveaux suivants.
-- Pour l'instant, les bonus sont uniquement des **éléments sur une partie du set d'attaques**
-  (combo, attaque chargée ou attaque spéciale) : 3 éléments × 3 parties = 9 bonus. Un bonus déjà pris
-  n'est plus proposé.
+- Les bonus sont des **éléments sur une partie du set d'attaques** (combo, attaque chargée ou attaque
+  spéciale), et des **améliorations** (carte « AMÉLIORATION ») proposées seulement si le joueur a déjà
+  l'élément demandé sur son arme (étape 24) :
+  | Amélioration | Demande | Effet |
+  |---|---|---|
+  | 🌊 Ressac | l'eau | Chaque ennemi touché par l'**attaque chargée** laisse une **orbe d'eau** |
+  | ✨ Pas de l'éclair | la foudre | La roulade revient **30 % plus vite** ; chaque roulade pose **1 charge de foudre** sur l'ennemi le plus proche (10 m) |
+  Un bonus déjà pris n'est plus proposé.
 - **Tout repart à zéro à chaque partie** (niveau 1, aucun élément).
 
 ### Éléments

@@ -40,7 +40,8 @@ func quand_ennemi_vaincu(_joueur: Joueur, _ennemi: Node3D) -> void:
 
 
 # Juste après qu'un coup du joueur (épée, sort, projectile) a touché un ennemi
-# encore vivant (ses statuts, y compris ceux posés par ce coup, sont déjà là).
+# (ses statuts, y compris ceux posés par ce coup, sont déjà là ; s'il vient d'être
+# vaincu par ce coup, il n'en a plus). « coup.partie » dit de quelle partie du set il vient.
 func quand_coup_porte(_joueur: Joueur, _ennemi: Ennemi, _coup: Coup) -> void:
 	pass
 

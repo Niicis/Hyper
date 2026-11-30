@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AmeliorationOrbeCoup" format=3 uid="uid://dwv2lcxb6vsd5"]
+
+[ext_resource type="Script" uid="uid://ddrws410m6dds" path="res://systemes/objets/amelioration_orbe_coup.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="2_eau"]
+[ext_resource type="PackedScene" uid="uid://dy36imphh7umq" path="res://acteurs/effets/orbe_eau.tscn" id="3_orbe"]
+
+[resource]
+script = ExtResource("1_script")
+partie = 1
+scene_orbe = ExtResource("3_orbe")
+element_requis = ExtResource("2_eau")
+nom = "Ressac"
+description = "Chaque ennemi touché par ton attaque chargée laisse une orbe d'eau (elle te soigne si tu la ramasses, ou blesse l'ennemi qui la touche).
+Demande l'eau."
+couleur = Color(0.3, 0.6, 1, 1)
+icone = "🌊"

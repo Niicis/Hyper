@@ -128,7 +128,7 @@ func _donner(bonus: Bonus) -> void:
 	if joueur == null:
 		return
 	if not bonus.est_disponible(joueur):
-		_construire("Tu as déjà : %s." % bonus.nom)
+		_construire("Pas disponible : %s (déjà obtenu, ou il manque l'élément nécessaire)." % bonus.nom)
 		return
 	joueur.appliquer_bonus(bonus)
 	_construire("Obtenu : %s." % bonus.nom)

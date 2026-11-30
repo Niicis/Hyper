@@ -598,3 +598,24 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   (`vers_cible.dot(droite)`). C'est un outil de base des jeux 3D.
 - **Hériter d'une scène qui hérite déjà** : le loup-garou reprend le mini-boss (lui-même un ennemi) ;
   seules ses attaques, ses chiffres et son apparence changent.
+
+---
+
+## Étape 24 (jalon 5) : Glacier plus lisible et améliorations de niveau
+
+**Ce qu'on a fait**
+- Le Glacier, trop blanc, a de nouvelles couleurs :
+  - sol gris-bleu, murs bleu sombre, piliers de glace pâle ;
+  - des monstres bien visibles : loup gris clair, golem cyan, esprit mauve.
+- Deux **améliorations** sur les cartes de niveau, proposées seulement si on a l'élément :
+  - 🌊 **Ressac** (eau) : l'attaque chargée laisse une orbe d'eau par ennemi touché ;
+  - ✨ **Pas de l'éclair** (foudre) : roulade 30 % plus rapide, et une charge de foudre sur l'ennemi
+    le plus proche à chaque roulade.
+
+**Notions apprises**
+- **Le contraste** : pour bien voir un personnage, sa couleur doit trancher avec le sol (clair sur
+  sombre, ou saturé sur terne). Un décor tout clair « mange » les monstres clairs.
+- **Une condition pour proposer un bonus** : `est_disponible()` d'une amélioration vérifie que
+  l'élément demandé est déjà sur l'arme.
+- **Étiqueter un coup** : `coup.partie` dit s'il vient du combo, de l'attaque chargée ou de la
+  spéciale ; un objet peut alors ne réagir qu'à l'attaque chargée.

@@ -30,6 +30,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   (shurikens, traînée de feu) ; les « +1 » verts peuvent être nombreux à l'écran.
 - **Eau** : dégâts des gouttes (6), soin (8) et dégâts (12) des orbes, 5 cumuls, une orbe tous les
   5 coups ; les gouttes peuvent se cogner aux piliers.
+- **Améliorations de niveau** (Ressac, Pas de l'éclair) : à équilibrer ; en imaginer pour le feu et le vent.
 - **Vendre un niveau** (10 or × niveau) : prix à équilibrer avec ceux du Shopper.
 - **Plus de 6 niveaux** dans une partie : une fois les 6 bonus pris, les niveaux suivants ne proposent plus rien.
 

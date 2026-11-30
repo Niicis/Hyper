@@ -59,6 +59,9 @@ var temps_flash: float = 0.0
 var cibles_touchees: Array[Node3D] = []
 # Le dernier à nous avoir fait des dégâts (il gagnera l'expérience).
 var dernier_attaquant: Node3D = null
+# Les points de vie des créatures qu'il invoque (boss, nécromancien) sont multipliés par ce
+# nombre (réglé par la salle, selon le monde).
+var multiplicateur_vie_invocations: float = 1.0
 var materiau := StandardMaterial3D.new()
 
 @onready var points_de_vie: PointsDeVie = $PointsDeVie
@@ -252,6 +255,12 @@ func appliquer_element(element: Element, source: Node3D, nombre_cumuls: int = 1)
 	statuts.appliquer(element.statut, source, element, nombre_cumuls)
 	if source is Joueur:
 		Statistiques.noter_statut_pose(element)
+
+
+# Il s'effondre d'un coup (ex. les squelettes, quand leur nécromancien est vaincu).
+func s_effondrer() -> void:
+	if etat != Etat.MORT:
+		points_de_vie.subir_degats(points_de_vie.actuels)
 
 
 # Repoussé sans dégâts (ex. la roulade tempête).

@@ -93,8 +93,6 @@ var sens_course: float = 1.0
 # Le temps de course tiré au hasard, et le temps avant le prochain essai de demi-tour.
 var duree_course_tiree: float = 0.0
 var temps_avant_demi_tour: float = 0.0
-# Les points de vie des créatures invoquées sont multipliés par ce nombre (réglé par la salle).
-var multiplicateur_vie_invocations: float = 1.0
 # La ruée : d'où il part, et dans quelle direction (vers le centre, puis au-delà).
 var depart_ruee: Vector3 = Vector3.ZERO
 var direction_ruee: Vector3 = Vector3.FORWARD

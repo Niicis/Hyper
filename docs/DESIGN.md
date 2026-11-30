@@ -373,6 +373,8 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 |---|---|---|---|
 | **Corbeau** (violet, ailes, vole à 1,5 m) | 20 | Vole vite (6,5 m/s) ; à 5 m, il **s'immobilise** 0,6 s (couloir annoncé au sol), puis **pique** de 5,5 m (10 dégâts) ; il met ensuite **2 s** avant de repartir. | 2 |
 | **Spectre** (bleu pâle, transparent, flotte) | 35 | Lent (2,8 m/s) ; **traverse les murs et les piliers**. Pendant la préparation de sa griffe (0,8 s, 14 dégâts), il est **intangible** : les coups et projectiles le traversent (« Intangible »). Il faut frapper juste après son attaque. À moitié repoussé. | 2 |
+| **Nécromancien** (robe vert pâle) | 40 | N'attaque pas lui-même : **garde ses distances** (fuit à moins de 5 m, se rapproche au-delà de 9 m) et **relève des squelettes** (cercle vert pendant 1,4 s, toutes les 6 s, **2 au plus** à lui). Vaincu, **ses squelettes s'effondrent**. | 3 |
+| **Squelette** (couleur d'os ; seulement relevé par le nécromancien) | 22 | Comme l'ennemi de base : coup d'épée (9 dégâts). PV renforcés comme ceux du monde ; pas d'Essence. | 0 |
 - Le joueur peut porter des statuts : étourdi, il ne peut plus bouger, attaquer ni rouler.
 - Avant de frapper, un ennemi **s'allume** et sa zone d'attaque apparaît au sol : le joueur peut esquiver.
 - Pour le prototype, chaque coup reçu **interrompt** l'ennemi (étourdissement court). À rééquilibrer

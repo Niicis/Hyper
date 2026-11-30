@@ -92,10 +92,9 @@ func _faire_apparaitre(scene: PackedScene, position_apparition: Vector3) -> Enne
 	var ennemi := scene.instantiate() as Ennemi
 	ennemi.experience_donnee *= type.multiplicateur_experience
 	# Plus de points de vie dans les mondes suivants ; un boss garde les siens, mais
-	# renforce les créatures qu'il invoque.
-	if ennemi is Boss:
-		(ennemi as Boss).multiplicateur_vie_invocations = multiplicateur_vie
-	else:
+	# les créatures invoquées (par un boss ou un nécromancien) sont renforcées.
+	ennemi.multiplicateur_vie_invocations = multiplicateur_vie
+	if not ennemi is Boss:
 		ennemi.renforcer_vie(multiplicateur_vie)
 	add_child(ennemi)
 	ennemi.global_position = position_apparition

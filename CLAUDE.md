@@ -49,6 +49,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Les ennemis héritent de `Ennemi` et remplacent ses « crochets » : `_poursuivre()`, `_choisir_attaque()`,
   `_debut_attaque_active()`, `_toucher_les_cibles()`. Variantes d'un même ennemi = scènes héritées
   (ex. `elementaire_feu.tscn`). `TypeSalle.ennemis` : liste tirée au hasard (répéter = plus fréquent).
+  Ennemi « fantôme » : `traverse_les_obstacles`, `intangible_pendant_preparation`, `opacite` (Spectre) ;
+  `Ennemi.peut_etre_touche()`, `s_effondrer()`, `multiplicateur_vie_invocations` (boss et `Necromancien`).
 - Objets (`Objet extends Bonus`) : crochets `modifier_coup`, `quand_ennemi_vaincu`, `debut_roulade`,
   `pendant_roulade` ; le joueur les appelle (`Joueur.preparer_coup()` pour TOUT coup du joueur : épée,
   sort, projectile). Sorts (`Sort` = Attaque + recharge) lancés par `LanceurSort` ; trésor de sort =

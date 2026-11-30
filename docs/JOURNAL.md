@@ -1061,3 +1061,22 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   l'autoriser (`transparency`).
 - **Des réglages réutilisables** : « Traverse Les Obstacles », « Intangible Pendant Preparation » et
   « Opacite » sont dans l'ennemi de base : un autre fantôme pourra s'en servir sans code.
+
+---
+
+## Étape 51 (jalon 5) : Le Nécromancien (Crypte)
+
+**Ce qu'on a fait**
+- Le **Nécromancien** (robe vert pâle) : il ne frappe pas. Il **garde ses distances** (il recule
+  quand tu t'approches) et **relève des squelettes** (un cercle vert s'affiche pendant qu'il les
+  appelle), 2 au plus à la fois. Quand il est vaincu, **ses squelettes s'effondrent** : vise-le en premier !
+- Le **Squelette** (couleur d'os) : un ennemi simple, à l'épée, relevé par le nécromancien.
+- Les deux sont au pupitre du bac à sable.
+
+**Notions apprises**
+- **Remplacer `_poursuivre()`** : au lieu de foncer sur le joueur, le nécromancien choisit selon la
+  distance : reculer (vecteur opposé, `-vers_cible`), s'approcher, ou rester sur place.
+- **Un groupe à son nom** : `get_instance_id()` donne un numéro unique à chaque nœud ; le groupe
+  « squelettes_1234 » contient seulement SES squelettes, pour les compter et les faire s'effondrer.
+- **Changer le script dans une scène héritée** : `necromancien.tscn` hérite de l'ennemi de base mais
+  utilise `necromancien.gd` (qui hérite lui-même d'`Ennemi`).

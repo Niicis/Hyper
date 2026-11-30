@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Surcharge"
-description = "La foudre parcourt ton corps : tu te déplaces et tu attaques 30 % plus vite pendant 10 s."
+description = "La foudre parcourt ton corps : tu te déplaces et tu attaques 30 % plus vite pendant 5 s."
 couleur = Color(0.8, 0.7, 1, 1)
 statut_lanceur = ExtResource("2_statut")
-recharge = 20.0
+recharge = 12.0
 icone = "🌩"

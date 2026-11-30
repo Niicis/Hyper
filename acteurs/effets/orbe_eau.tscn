@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dt72qok4l4bcm" path="res://acteurs/effets/orbe_eau.gd" id="1_script"]
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Resource" uid="uid://buj0dewi051yc" path="res://donnees/statuts/mouille.tres" id="3_mouille"]
 
 [sub_resource type="Resource" id="Attaque_orbe"]
 script = ExtResource("2_attaque")
@@ -29,6 +30,7 @@ height = 0.7
 [node name="OrbeEau" type="Area3D"]
 script = ExtResource("1_script")
 attaque = SubResource("Attaque_orbe")
+statut_eclats = ExtResource("3_mouille")
 
 [node name="Zone" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

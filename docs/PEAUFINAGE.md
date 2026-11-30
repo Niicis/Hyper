@@ -46,6 +46,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Menu du maître d'armes** : simple et fonctionnel ; à embellir (adapté aux écrans étroits à l'étape 13).
 
 ## Sorts, objets, or
+- **Niveaux des sorts** (étapes 58 à 62) : tous à équilibrer en jeu (boules en orbite, éclats de la boule de
+  feu niv. 3, échos de la Bourrasque, orbes du Torrent : beaucoup d'orbes et de gouttes possibles). L'explosion
+  des orbes du Torrent niv. 3 se déclenche 3 s après le DERNIER lancer.
+- **Relancer** : 3 par partie ; une relance peut redonner les mêmes cartes s'il n'y en a pas d'autres.
 - **Équilibrage** : dégâts et recharges des sorts, effets et prix des objets (doublés à l'étape 39 :
   60 à 100 or), or lâché par les ennemis, chance d'apparition du Shopper (30 %), fréquence des salles au trésor.
 - **PV des ennemis selon le monde** (× 1,5 Glacier, × 2 Crypte ; boss exclus) : à équilibrer avec la

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="Sort" format=3 uid="uid://rpfoyaudks5c"]
+
+[ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="1_sort"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="4_eau"]
+[ext_resource type="PackedScene" uid="uid://bvb4hc871urx3" path="res://acteurs/projectiles/jet_eau.tscn" id="5_jet"]
+[ext_resource type="PackedScene" uid="uid://dy36imphh7umq" path="res://acteurs/effets/orbe_eau.tscn" id="6_orbe"]
+[ext_resource type="Resource" uid="uid://d0d61sbs8ijaf" path="res://donnees/sorts/torrent_3.tres" id="7_suivant"]
+
+[sub_resource type="Resource" id="Resource_attaque"]
+script = ExtResource("2_attaque")
+nom = "Torrent"
+degats = 10.0
+recul = 5.0
+portee = 0.6
+angle = 40.0
+duree_preparation = 0.0
+duree_active = 0.1
+duree_recuperation = 0.0
+elements = Array[ExtResource("3_element")]([ExtResource("4_eau")])
+cumuls_en_plus = 1
+facteur_deplacement = 1.0
+scene_projectile = ExtResource("5_jet")
+vitesse_projectile = 18.0
+portee_projectile = 14.0
+couleur = Color(0.3, 0.6, 1, 1)
+
+[resource]
+script = ExtResource("1_sort")
+nom = "Torrent"
+description = "Un jet d'eau qui pose 2 cumuls de Mouillé. Une orbe d'eau apparaît derrière toi, et 2 à côté de l'ennemi touché. 2 utilisations d'affilée."
+couleur = Color(0.3, 0.6, 1, 1)
+attaque = SubResource("Resource_attaque")
+scene_orbe = ExtResource("6_orbe")
+orbes_derriere = 1
+orbes_autour_cible = 2
+recharge = 4.0
+utilisations = 2
+icone = "💧"
+niveau = 2
+niveau_suivant = ExtResource("7_suivant")
+description_amelioration = "Le jet pose 2 cumuls de Mouillé au lieu d'1. Une orbe d'eau apparaît derrière toi, et 2 à côté de l'ennemi touché."

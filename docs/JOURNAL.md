@@ -1236,3 +1236,20 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Un compte à rebours qui se répète** : `echos_restants` et `temps_avant_echo` ; à chaque fois que le
   temps tombe à 0, on frappe, on retire un écho et on relance le compte à rebours.
 - **Une fonction pour ne pas se répéter** : `_frapper_zone()` sert au sort ET à ses échos.
+
+---
+
+## Étape 62 (jalon 5) : Le Torrent, niveaux 2 et 3
+
+**Ce qu'on a fait**
+- 💧 **Niveau 2** : le jet pose **2 cumuls** de Mouillé ; une orbe d'eau apparaît **derrière toi** au
+  lancer, et **2 à côté** de l'ennemi touché.
+- 💧 **Niveau 3** : **4 cumuls** ; 1 orbe derrière toi, **3 autour** de l'ennemi ; et **3 s après le
+  lancer, toutes les orbes d'eau explosent**, chacune en 3 gouttes qui filent vers les ennemis.
+
+**Notions apprises**
+- **Prévenir quand un projectile touche** : le projectile appelle la fonction qu'on lui a donnée
+  (`quand_cible_touchee`, un `Callable`) ; le lanceur de sorts s'en sert pour poser les orbes.
+- **Agir sur tout un groupe** : au bout des 3 s, on prend tous les nœuds du groupe « orbes » et on
+  appelle `exploser()` sur chacun.
+- **Trier avec sa propre règle** : `sort_custom(_plus_proche)` range les ennemis du plus proche au plus loin.

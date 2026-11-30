@@ -21,6 +21,8 @@ const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 @export var delai_armement: float = 1.0
 ## Sa taille à l'apparition (1 = sa taille normale, atteinte quand elle devient active).
 @export var taille_depart: float = 0.4
+## Pour son explosion (Torrent niv. 3) : le statut dont elle lance les gouttes (le Mouillé).
+@export var statut_eclats: Statut
 
 # Le joueur qui l'a créée (les ennemis blessés lui rapportent l'expérience...).
 var lanceur: Node3D = null
@@ -66,3 +68,34 @@ func _blesser(ennemi: Ennemi) -> void:
 		var source: Node3D = lanceur if is_instance_valid(lanceur) else null
 		ennemi.recevoir_coup(attaque.creer_coup(source, ennemi.global_position - global_position))
 	queue_free()
+
+
+# Elle explose (Torrent niv. 3) : « nombre » gouttes partent vers les ennemis les plus proches,
+# puis elle disparaît.
+func exploser(nombre: int) -> void:
+	var ok := statut_eclats != null and statut_eclats.scene_eclatement != null
+	if not ok or statut_eclats.attaque_eclatement == null:
+		queue_free()
+		return
+	var ennemis := get_tree().get_nodes_in_group(&"ennemis")
+	# Du plus proche au plus lointain.
+	ennemis.sort_custom(_plus_proche)
+	for i in nombre:
+		var goutte := statut_eclats.scene_eclatement.instantiate() as ProjectileChercheur
+		goutte.attaque = statut_eclats.attaque_eclatement
+		goutte.source = lanceur if is_instance_valid(lanceur) else null
+		goutte.groupe_cibles = &"ennemis"
+		goutte.delai = statut_eclats.delai_eclatement
+		if not ennemis.is_empty():
+			goutte.cible = ennemis[i % ennemis.size()] as Node3D
+		get_parent().add_child(goutte)
+		var angle := TAU * i / float(nombre)
+		goutte.global_position = global_position + Vector3(cos(angle) * 0.5, 1.0, sin(angle) * 0.5)
+		goutte.reset_physics_interpolation()
+	queue_free()
+
+
+func _plus_proche(a: Node, b: Node) -> bool:
+	var distance_a := (a as Node3D).global_position.distance_to(global_position)
+	var distance_b := (b as Node3D).global_position.distance_to(global_position)
+	return distance_a < distance_b

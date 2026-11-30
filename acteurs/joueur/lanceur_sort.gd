@@ -29,6 +29,8 @@ var temps_visuel: float = 0.0
 # Les échos du sort (Bourrasque niv. 2 et 3) : combien il en reste, et dans combien de temps.
 var echos_restants: int = 0
 var temps_avant_echo: float = 0.0
+# Torrent niv. 3 : le temps avant que toutes les orbes d'eau explosent (0 = rien de prévu).
+var temps_avant_explosion_orbes: float = 0.0
 
 @onready var joueur: Joueur = get_parent() as Joueur
 @onready var visuel_arc: VisuelArc = $VisuelArc
@@ -119,6 +121,7 @@ func _physics_process(delta: float) -> void:
 		if temps_visuel <= 0.0:
 			visuel_arc.cacher()
 	_mettre_a_jour_echos(delta)
+	_mettre_a_jour_explosion_orbes(delta)
 	if sort != null and Input.is_action_just_pressed("sort") and peut_lancer():
 		lancer()
 
@@ -156,6 +159,9 @@ func lancer() -> void:
 		projectile.multiplicateur_degats = multiplicateur
 		joueur.get_parent().add_child(projectile)
 		projectile.global_position = joueur.global_position + Vector3(0.0, 1.1, 0.0) + direction * 0.7
+		# Torrent niv. 2 et 3 : des orbes autour de l'ennemi touché.
+		if sort.orbes_autour_cible > 0 and sort.scene_orbe != null:
+			projectile.quand_cible_touchee = _quand_sort_touche
 		# Boule de feu niv. 2 : des boules en plus qui tournent autour.
 		projectile.creer_satellites()
 	else:
@@ -165,6 +171,48 @@ func lancer() -> void:
 		if sort.echos > 0 and sort.attaque_echo != null:
 			echos_restants = sort.echos
 			temps_avant_echo = sort.intervalle_echos
+	_apres_lancer(direction)
+
+
+# Après tout lancer offensif : les orbes derrière le joueur, et l'explosion prévue des orbes.
+func _apres_lancer(direction: Vector3) -> void:
+	if sort.scene_orbe != null:
+		for i in sort.orbes_derriere:
+			_poser_orbe(joueur.global_position - direction * (1.6 + 0.9 * i))
+	if sort.explosion_orbes_apres > 0.0:
+		temps_avant_explosion_orbes = sort.explosion_orbes_apres
+
+
+# Le projectile du sort a touché un ennemi : des orbes d'eau tout autour de lui.
+func _quand_sort_touche(cible: Node3D) -> void:
+	if not cible is Ennemi or sort == null or sort.scene_orbe == null:
+		return
+	var nombre := sort.orbes_autour_cible
+	for i in nombre:
+		var angle := TAU * i / float(nombre)
+		_poser_orbe(cible.global_position + Vector3(cos(angle), 0.0, sin(angle)) * 1.6)
+
+
+# Une orbe d'eau à cette position (au sol). Ajoutée « en différé » : on est peut-être au
+# milieu d'un calcul de collisions (quand le projectile touche).
+func _poser_orbe(position_orbe: Vector3) -> void:
+	var salle := joueur.get_parent()
+	var orbe := sort.scene_orbe.instantiate() as Node3D
+	orbe.set("lanceur", joueur)
+	orbe.position = salle.to_local(Vector3(position_orbe.x, 0.0, position_orbe.z))
+	salle.add_child.call_deferred(orbe)
+
+
+# Torrent niv. 3 : quand le temps est écoulé, toutes les orbes d'eau explosent en gouttes.
+func _mettre_a_jour_explosion_orbes(delta: float) -> void:
+	if temps_avant_explosion_orbes <= 0.0:
+		return
+	temps_avant_explosion_orbes -= delta
+	if temps_avant_explosion_orbes > 0.0 or sort == null:
+		return
+	for noeud in get_tree().get_nodes_in_group(&"orbes"):
+		if noeud.has_method("exploser"):
+			noeud.call("exploser", sort.projectiles_par_orbe)
 
 
 # Touche tout ce qui est dans la zone de l'attaque, devant le joueur, et montre la zone.

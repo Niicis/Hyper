@@ -20,10 +20,20 @@ extends Resource
 ## Sort d'amélioration : le statut posé sur le joueur qui lance le sort.
 @export var statut_lanceur: Statut
 ## Sort de zone : après le sort, des « échos » frappent encore devant le joueur, un toutes les
-## « Intervalle Echos » secondes (ex. Bourrasque niv. 2 : 2 échos, 1 par seconde), avec « Attaque Echo ».
+## « Intervalle Echos » secondes (ex. Bourrasque niv. 2 : 2 échos, 1 par seconde),
+## avec « Attaque Echo ».
 @export var echos: int = 0
 @export var intervalle_echos: float = 1.0
 @export var attaque_echo: Attaque
+## Orbes d'eau posées par le sort (ex. Torrent niv. 2) : derrière le lanceur au lancer, et autour
+## de l'ennemi touché.
+@export var scene_orbe: PackedScene
+@export var orbes_derriere: int = 0
+@export var orbes_autour_cible: int = 0
+## Torrent niv. 3 : ce nombre de secondes après le lancer, toutes les orbes d'eau explosent,
+## chacune en « Projectiles Par Orbe » gouttes (0 = jamais).
+@export var explosion_orbes_apres: float = 0.0
+@export var projectiles_par_orbe: int = 3
 ## Sort d'amélioration : chaque ennemi vaincu pendant l'effet le prolonge de ce nombre de
 ## secondes (ex. Surcharge niv. 2 : 1 s).
 @export var prolongation_par_victoire: float = 0.0

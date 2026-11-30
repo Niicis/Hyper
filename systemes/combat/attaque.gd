@@ -40,6 +40,8 @@ const RAYON_CIBLE: float = 0.4
 ## Les éléments portés par cette attaque : chacun pose son statut sur la cible touchée.
 ## Les bonus de niveau en ajoutent pendant la partie.
 @export var elements: Array[Element] = []
+## Cumuls en plus posés par chaque élément de l'attaque (ex. Torrent niv. 2 : 1, soit 2 cumuls).
+@export var cumuls_en_plus: int = 0
 ## Si coché : le coup détruit les projectiles adverses qui sont dans sa zone
 ## (ex. la Bourrasque dissipe les flèches).
 @export var annule_projectiles: bool = false
@@ -198,4 +200,7 @@ func creer_coup(lanceur: Node3D, direction: Vector3) -> Coup:
 		coup.recul += element.recul_bonus
 	coup.direction = direction
 	coup.elements = elements.duplicate()
+	if cumuls_en_plus > 0:
+		for element in elements:
+			coup.cumuls_bonus[element] = cumuls_en_plus
 	return coup

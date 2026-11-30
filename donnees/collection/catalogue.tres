@@ -23,6 +23,7 @@
 [ext_resource type="Resource" uid="uid://dh8u8ty628jut" path="res://donnees/objets/lentille_du_mage.tres" id="82_lentille"]
 [ext_resource type="Resource" uid="uid://bv8prtsh1lcgb" path="res://donnees/objets/fiole_d_averse.tres" id="83_fiole"]
 [ext_resource type="Resource" uid="uid://dbdyn388uf4cr" path="res://donnees/objets/gantelets_de_force.tres" id="84_gantelets"]
+[ext_resource type="Resource" uid="uid://bhb73sam83jdr" path="res://donnees/objets/baguette_vorace.tres" id="85_baguette"]
 
 [sub_resource type="Resource" id="Deblocage_jet"]
 script = ExtResource("2_deblocage")
@@ -130,6 +131,11 @@ script = ExtResource("2_deblocage")
 contenu = ExtResource("84_gantelets")
 prix = 35
 
+[sub_resource type="Resource" id="Deblocage_baguette"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("85_baguette")
+prix = 40
+
 [resource]
 script = ExtResource("1_script")
-deblocages = Array[ExtResource("2_deblocage")]([SubResource("Deblocage_jet"), SubResource("Deblocage_bourrasque"), SubResource("Deblocage_coupe_du_vainqueur"), SubResource("Deblocage_oeil_du_cyclone"), SubResource("Deblocage_roulade_tempete"), SubResource("Deblocage_braises_tenaces"), SubResource("Deblocage_conducteur"), SubResource("Deblocage_bottes_de_braise"), SubResource("Deblocage_lame_ardente"), SubResource("Deblocage_braise_contagieuse"), SubResource("Deblocage_arc_electrique"), SubResource("Deblocage_surcharge"), SubResource("Deblocage_plume_du_vent"), SubResource("Deblocage_sangsue"), SubResource("Deblocage_torrent"), SubResource("Deblocage_sablier"), SubResource("Deblocage_amulette"), SubResource("Deblocage_parchemin"), SubResource("Deblocage_lentille"), SubResource("Deblocage_fiole"), SubResource("Deblocage_gantelets")])
+deblocages = Array[ExtResource("2_deblocage")]([SubResource("Deblocage_jet"), SubResource("Deblocage_bourrasque"), SubResource("Deblocage_coupe_du_vainqueur"), SubResource("Deblocage_oeil_du_cyclone"), SubResource("Deblocage_roulade_tempete"), SubResource("Deblocage_braises_tenaces"), SubResource("Deblocage_conducteur"), SubResource("Deblocage_bottes_de_braise"), SubResource("Deblocage_lame_ardente"), SubResource("Deblocage_braise_contagieuse"), SubResource("Deblocage_arc_electrique"), SubResource("Deblocage_surcharge"), SubResource("Deblocage_plume_du_vent"), SubResource("Deblocage_sangsue"), SubResource("Deblocage_torrent"), SubResource("Deblocage_sablier"), SubResource("Deblocage_amulette"), SubResource("Deblocage_parchemin"), SubResource("Deblocage_lentille"), SubResource("Deblocage_fiole"), SubResource("Deblocage_gantelets"), SubResource("Deblocage_baguette")])

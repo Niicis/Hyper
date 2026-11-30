@@ -135,6 +135,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | 🧿 Amulette des marées | Élémentaire | 2 cumuls de **Mouillé** par coup d'eau au lieu d'1 (les ennemis éclatent deux fois plus vite) | 90 |
 | 🧪 Fiole d'averse | Effet déclenché | Quand une **attaque ou un sort** touche un ennemi **déjà mouillé** (avant le coup), **1 goutte d'eau** jaillit de lui vers l'ennemi le plus proche (6 dégâts ; sur lui-même s'il est seul). Les gouttes ne déclenchent rien (pas de réaction en chaîne) | 90 |
 | 🔮 Lentille du mage | Projectiles | Les **projectiles des sorts et des éléments** (boule de feu, torrent, gouttes d'eau du Mouillé...) font **+50 % de dégâts**. Pas ceux de l'arme (shurikens, kunai, pièges de l'arme de jet) | 90 |
+| 🪄 Baguette vorace | Sort | Chaque ennemi que le joueur **achève** lui rend **1 utilisation de son sort** (sans dépasser le maximum ; si toutes sont là, la recharge s'arrête) | 90 |
 | 📜 Parchemin d'écho | Sort | Les **sorts offensifs** ont **une utilisation de plus** (Torrent : 3 ; boule de feu, bourrasque : 2). Sans effet sur un sort d'amélioration (Surcharge) ; proposé seulement si le sort actuel est offensif | 90 |
 | 🌀 Œil du cyclone | Élémentaire | Vent : recul +50 % | 60 |
 | 👢 Bottes de braise | Roulade | La roulade laisse une traînée de feu | 100 |
@@ -168,6 +169,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Lentille du mage | 35 |
   | Fiole d'averse | 35 |
   | Gantelets de force | 35 |
+  | Baguette vorace | 40 |
   | Sort Surcharge | 40 |
 - **Au départ** : l'épée et le sort Boule de feu seulement, **aucun objet**. Les bonus d'éléments
   (cartes de niveau) restent tous disponibles.

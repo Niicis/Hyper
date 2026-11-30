@@ -933,3 +933,16 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   jusqu'à ce qu'ils touchent.
 - **Une fonction « static »** : `Objet.multiplicateur_attaque_lancee(joueur)` s'appelle sur la
   classe elle-même, sans avoir besoin d'un objet précis.
+
+---
+
+## Étape 43 (jalon 5) : La Baguette vorace
+
+**Ce qu'on a fait**
+- 🪄 **Baguette vorace** (objet, à débloquer : 40 Essence ; 90 or chez le Shopper) : chaque
+  ennemi que tu achèves te rend **1 utilisation de ton sort** (sans dépasser le maximum).
+
+**Notions apprises**
+- **Brancher un objet sur un crochet existant** : il suffit de remplacer `quand_ennemi_vaincu()`,
+  que le joueur appelle déjà pour tous ses objets. Le lanceur de sorts a juste reçu une petite
+  fonction, `recuperer_utilisations()`.

@@ -49,6 +49,17 @@ func charges_max() -> int:
 	return nombre
 
 
+# Rend des utilisations du sort tout de suite, sans dépasser le maximum
+# (ex. la Baguette vorace : 1 par ennemi vaincu).
+func recuperer_utilisations(nombre: int) -> void:
+	if sort == null:
+		return
+	charges = mini(charges + nombre, charges_max())
+	# Toutes les utilisations sont là : plus de recharge en cours.
+	if charges >= charges_max():
+		recharge_restante = 0.0
+
+
 # Un objet donne des utilisations en plus : elles sont disponibles tout de suite.
 func ajouter_utilisations(nombre: int) -> void:
 	utilisations_en_plus += nombre

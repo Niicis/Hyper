@@ -118,16 +118,6 @@ theme_override_font_sizes/font_size = 22
 text = "Essence : 0"
 vertical_alignment = 1
 
-[node name="TexteArme" type="Label" parent="."]
-offset_left = 16.0
-offset_top = 120.0
-offset_right = 456.0
-offset_bottom = 200.0
-theme_override_colors/font_color = Color(0.92, 0.9, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 15
-
 [node name="Aide" type="Label" parent="."]
 anchors_preset = 2
 anchor_top = 1.0
@@ -370,24 +360,31 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="Centre" type="CenterContainer" parent="EcranPause"]
+[node name="Defilement" type="ScrollContainer" parent="EcranPause"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
 
-[node name="Panneau" type="PanelContainer" parent="EcranPause/Centre"]
+[node name="Centre" type="CenterContainer" parent="EcranPause/Defilement"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Panneau" type="PanelContainer" parent="EcranPause/Defilement/Centre"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panneau")
 
-[node name="Boite" type="VBoxContainer" parent="EcranPause/Centre/Panneau"]
+[node name="Boite" type="VBoxContainer" parent="EcranPause/Defilement/Centre/Panneau"]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Titre" type="Label" parent="EcranPause/Centre/Panneau/Boite"]
+[node name="Titre" type="Label" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -396,20 +393,49 @@ theme_override_font_sizes/font_size = 44
 text = "Pause"
 horizontal_alignment = 1
 
-[node name="CaseAideVisee" type="CheckButton" parent="EcranPause/Centre/Panneau/Boite"]
+[node name="Onglets" type="TabContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+tab_alignment = 1
+current_tab = 0
+
+[node name="Ameliorations" type="ScrollContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets"]
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 0
+
+[node name="Liste" type="VBoxContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Ameliorations"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Objets" type="ScrollContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets"]
+visible = false
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 1
+
+[node name="Liste" type="VBoxContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Objets"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="CaseAideVisee" type="CheckButton" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 button_pressed = true
 text = "Aide à la visée (tactile)"
 
-[node name="ExplicationAideVisee" type="Label" parent="EcranPause/Centre/Panneau/Boite"]
+[node name="ExplicationAideVisee" type="Label" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
 theme_override_font_sizes/font_size = 15
 text = "Au doigt : si tu attaques ou lances ton sort sans diriger le joystick, ton personnage se tourne vers l'ennemi le plus proche."
 autowrap_mode = 3
 
-[node name="BoutonReprendre" type="Button" parent="EcranPause/Centre/Panneau/Boite"]
+[node name="BoutonReprendre" type="Button" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
 custom_minimum_size = Vector2(240, 52)
 layout_mode = 2
 size_flags_horizontal = 4

@@ -99,7 +99,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `texte_action()` (déjà fourni par `Interactif`). Aide à la visée : `Joueur.viser_ennemi_proche()`.
 - Les clics de souris des actions (Input Map) sont sur l'appareil 0 (`"device":0`) : les touchers créent
   de faux clics (appareil -1) qui ne doivent pas attaquer. Garder ce réglage pour tout nouveau clic.
-- Action `pause` (Échap, Start) : menu Pause du HUD. Réglages joueur : autoload `Options`
+- Action `pause` (Échap, Start) : menu Pause du HUD, avec l'inventaire (`TabContainer` « Onglets » :
+  Améliorations / Objets, rempli par `Hud._remplir_inventaire()`). Réglages joueur : autoload `Options`
   (`user://options.cfg`).
 - Emojis (images des sorts et objets) : `Bonus.icone` / `Sort.icone`, affichés via `nom_avec_icone()`.
   La police `interface/polices/emoji.ttf` (ajoutée en secours par `Ecran`) n'en contient qu'une sélection :

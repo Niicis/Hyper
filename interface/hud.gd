@@ -41,6 +41,9 @@ const ESSENCE_COFFRE_VIDE: int = 10
 const MARGE_ANNONCE_LARGE: float = 340.0
 const HAUT_ANNONCE_LARGE: float = 90.0
 const HAUT_ANNONCE_ETROIT: float = 340.0
+# Largeur du menu Pause, au plus ; et la place prise par les marges (panneau + écran).
+const LARGEUR_PAUSE_MAX: float = 520.0
+const MARGES_PAUSE: float = 92.0
 
 ## La liste des bonus proposés quand on monte de niveau.
 @export var catalogue: CatalogueBonus
@@ -63,7 +66,6 @@ var temps_avant_choix: float = 0.0
 @onready var texte_niveau: Label = $BarreExperience/TexteNiveau
 @onready var texte_or: Label = $TexteOr
 @onready var texte_essence: Label = $TexteEssence
-@onready var texte_arme: Label = $TexteArme
 @onready var aide: Label = $Aide
 @onready var conteneur_sort: VBoxContainer = $Sort
 @onready var texte_sort: Label = $Sort/TexteSort
@@ -85,8 +87,16 @@ var temps_avant_choix: float = 0.0
 	$EcranFin/Defilement/Centre/Boite/Panneau/Colonnes/Droite
 @onready var bouton_hub: Button = $EcranFin/Defilement/Centre/Boite/BoutonHub
 @onready var ecran_pause: Control = $EcranPause
-@onready var case_aide_visee: CheckButton = $EcranPause/Centre/Panneau/Boite/CaseAideVisee
-@onready var bouton_reprendre: Button = $EcranPause/Centre/Panneau/Boite/BoutonReprendre
+@onready var boite_pause: VBoxContainer = $EcranPause/Defilement/Centre/Panneau/Boite
+@onready var onglets: TabContainer = $EcranPause/Defilement/Centre/Panneau/Boite/Onglets
+@onready var liste_ameliorations: VBoxContainer = \
+	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Ameliorations/Liste
+@onready var liste_objets: VBoxContainer = \
+	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Objets/Liste
+@onready var case_aide_visee: CheckButton = \
+	$EcranPause/Defilement/Centre/Panneau/Boite/CaseAideVisee
+@onready var bouton_reprendre: Button = \
+	$EcranPause/Defilement/Centre/Panneau/Boite/BoutonReprendre
 
 
 func _ready() -> void:
@@ -102,6 +112,9 @@ func _ready() -> void:
 	bouton_reprendre.pressed.connect(fermer_pause)
 	case_aide_visee.toggled.connect(Options.definir_aide_visee)
 	commandes_tactiles.pause_demandee.connect(ouvrir_pause)
+	# Le titre de chaque onglet (par défaut, ce serait le nom du nœud, sans accent).
+	onglets.set_tab_title(0, "Améliorations")
+	onglets.set_tab_title(1, "Objets")
 	Progression.coup_debloque.connect(_quand_coup_debloque)
 	Progression.essence_changee.connect(_afficher_essence)
 	_afficher_essence(Progression.essence())
@@ -129,8 +142,6 @@ func _brancher_joueur() -> void:
 	_afficher_experience(experience.actuelle, experience.necessaire(), experience.niveau)
 	joueur.or_change.connect(_afficher_or)
 	_afficher_or(joueur.or_possede)
-	joueur.bonus_ajoute.connect(_afficher_arme)
-	_afficher_arme()
 	joueur.lanceur_sort.sort_change.connect(_afficher_sort)
 	_afficher_sort(joueur.lanceur_sort.sort)
 
@@ -151,6 +162,8 @@ func _adapter_a_l_ecran() -> void:
 	cartes.vertical = etroit
 	colonnes.vertical = etroit
 	titre_niveau.add_theme_font_size_override("font_size", 44 if etroit else 60)
+	# Le menu Pause (et son inventaire) prend la largeur de l'écran, sans dépasser.
+	boite_pause.custom_minimum_size.x = minf(LARGEUR_PAUSE_MAX, Ecran.largeur() - MARGES_PAUSE)
 	if ecran_niveau.visible:
 		_remplir_cartes()
 
@@ -200,22 +213,6 @@ func _afficher_sort(sort: Sort) -> void:
 
 
 # Liste les éléments portés par chaque partie de l'arme, puis les objets.
-func _afficher_arme() -> void:
-	var lignes := PackedStringArray()
-	for partie in Arme.Partie.values():
-		var noms := PackedStringArray()
-		for element in joueur.combat.arme.elements_de_la_partie(partie):
-			noms.append(element.nom)
-		if not noms.is_empty():
-			lignes.append("%s : %s" % [Arme.NOMS_PARTIES[partie], ", ".join(noms)])
-	if not joueur.objets.is_empty():
-		var noms_objets := PackedStringArray()
-		for objet in joueur.objets:
-			noms_objets.append(objet.nom_avec_icone())
-		lignes.append("Objets : %s" % ", ".join(noms_objets))
-	texte_arme.text = "\n".join(lignes)
-
-
 # --- Annonces ------------------------------------------------------------------
 
 func _quand_coup_debloque(_arme: Arme, attaque: Attaque) -> void:
@@ -520,6 +517,7 @@ func ouvrir_pause() -> void:
 	get_tree().paused = true
 	# set_pressed_no_signal : on coche la case sans déclencher « toggled ».
 	case_aide_visee.set_pressed_no_signal(Options.aide_visee)
+	_remplir_inventaire()
 	ecran_pause.visible = true
 	bouton_reprendre.grab_focus()
 
@@ -528,6 +526,113 @@ func fermer_pause() -> void:
 	ecran_pause.visible = false
 	# À la fin de l'image : la touche utilisée pour fermer ne déclenche rien d'autre.
 	get_tree().set_deferred("paused", false)
+
+
+# --- Inventaire (dans le menu Pause) ---------------------------------------------
+
+# Remplit les deux onglets.
+# - Améliorations : d'abord les éléments de chaque partie de l'arme (combo, attaque
+#   chargée, spéciale), puis les améliorations prises en montant de niveau.
+# - Objets : ceux des coffres et du Shopper.
+# Dans l'ordre où on les a eus.
+func _remplir_inventaire() -> void:
+	_vider_liste(liste_ameliorations)
+	_vider_liste(liste_objets)
+	if joueur == null:
+		return
+	_ajouter_titre(liste_ameliorations, "Ton arme : %s" % joueur.combat.arme.nom)
+	for partie in Arme.Partie.values():
+		_ajouter_ligne_arme(partie)
+	_ajouter_titre(liste_ameliorations, "Améliorations choisies")
+	var nombre_ameliorations := 0
+	var nombre_objets := 0
+	for bonus in joueur.bonus_obtenus:
+		# Le sort n'est pas listé : il est déjà affiché (bouton Sort ou haut de l'écran).
+		if bonus is BonusSort:
+			continue
+		# Une Amélioration est un Objet (elle utilise ses crochets), mais on la range
+		# avec les améliorations.
+		if bonus is Objet and not bonus is Amelioration:
+			_ajouter_entree(liste_objets, bonus, false)
+			nombre_objets += 1
+		else:
+			_ajouter_entree(liste_ameliorations, bonus, true)
+			nombre_ameliorations += 1
+	if nombre_ameliorations == 0:
+		_ajouter_message(liste_ameliorations, "Aucune pour l'instant : monte de niveau !")
+	if nombre_objets == 0:
+		_ajouter_message(
+			liste_objets, "Aucun objet pour l'instant : on en trouve dans les coffres et chez le Shopper."
+		)
+
+
+# Une partie de l'arme et ses éléments, ex. « Attaque chargée : Feu, Eau »
+# (dans la couleur du premier élément).
+func _ajouter_ligne_arme(partie: Arme.Partie) -> void:
+	var elements := joueur.combat.arme.elements_de_la_partie(partie)
+	var noms := PackedStringArray()
+	for element in elements:
+		noms.append(element.nom)
+	var ligne := Label.new()
+	ligne.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ligne.add_theme_font_size_override("font_size", 17)
+	if noms.is_empty():
+		ligne.text = "%s : aucun élément" % Arme.NOMS_PARTIES[partie]
+		ligne.add_theme_color_override("font_color", COULEUR_GRISEE)
+	else:
+		ligne.text = "%s : %s" % [Arme.NOMS_PARTIES[partie], ", ".join(noms)]
+		ligne.add_theme_color_override("font_color", elements[0].couleur)
+	liste_ameliorations.add_child(ligne)
+
+
+func _ajouter_titre(liste: VBoxContainer, texte: String) -> void:
+	var titre := Label.new()
+	titre.text = texte
+	titre.add_theme_font_size_override("font_size", 20)
+	titre.add_theme_color_override("font_color", COULEUR_SECTION)
+	# Un peu d'espace au-dessus des titres (sauf le premier).
+	if liste.get_child_count() > 0:
+		var espace := Control.new()
+		espace.custom_minimum_size.y = 10
+		liste.add_child(espace)
+	liste.add_child(titre)
+
+
+func _vider_liste(liste: VBoxContainer) -> void:
+	for enfant in liste.get_children():
+		liste.remove_child(enfant)
+		enfant.queue_free()
+
+
+# Une ligne de l'inventaire : le nom (avec son emoji et sa couleur), puis la description.
+func _ajouter_entree(liste: VBoxContainer, bonus: Bonus, avec_categorie: bool) -> void:
+	var nom := Label.new()
+	nom.text = bonus.nom_avec_icone()
+	if avec_categorie:
+		nom.text += "   (%s)" % bonus.categorie()
+	nom.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nom.add_theme_font_size_override("font_size", 19)
+	nom.add_theme_color_override("font_color", bonus.couleur)
+	liste.add_child(nom)
+	var description := Label.new()
+	description.text = bonus.description.strip_edges()
+	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	description.add_theme_font_size_override("font_size", 15)
+	description.add_theme_color_override("font_color", COULEUR_TEXTE)
+	liste.add_child(description)
+	# Un petit espace avant la ligne suivante.
+	var espace := Control.new()
+	espace.custom_minimum_size.y = 8
+	liste.add_child(espace)
+
+
+func _ajouter_message(liste: VBoxContainer, texte: String) -> void:
+	var message := Label.new()
+	message.text = texte
+	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	message.add_theme_font_size_override("font_size", 16)
+	message.add_theme_color_override("font_color", COULEUR_GRISEE)
+	liste.add_child(message)
 
 
 # --- Tableau des statistiques -----------------------------------------------------

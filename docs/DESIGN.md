@@ -28,6 +28,14 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
   le personnage se tourne vers l'ennemi le plus proche (à moins de 7 m pour l'arme, 14 m pour le sort).
   Option « Aide à la visée (tactile) » dans le menu Pause, sauvegardée.
 - **Menu Pause** : Échap, Start, ou le bouton « II » en haut à droite au tactile.
+  Il contient l'**inventaire**, en deux onglets :
+  - **Améliorations** : les éléments de chaque partie de l'arme (combo, attaque chargée, spéciale),
+    puis les améliorations choisies en montant de niveau (éléments, cartes « Amélioration »),
+    avec leur description ;
+  - **Objets** : les objets des coffres et du Shopper, avec leur description.
+  Le sort n'y est pas : il est déjà affiché (bouton Sort, ou haut de l'écran).
+- Pour alléger l'écran de jeu, les éléments de l'arme et les objets ne sont **plus écrits en jeu** :
+  on les voit dans l'inventaire.
 - Les commandes tactiles s'affichent dès qu'on touche l'écran (et d'emblée sur téléphone ou tablette) ;
   le clavier, une vraie souris ou la manette les cachent. Au tactile, toute l'interface est plus grande.
 

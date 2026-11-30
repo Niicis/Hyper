@@ -665,3 +665,24 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   carte qu'à la fin de l'attente (`gui_release_focus()` l'enlève à l'ouverture).
 - **`modulate.a`** : l'opacité d'un élément d'interface (0 = invisible, 1 = opaque), pratique
   pour un fondu.
+
+---
+
+## Étape 28 (jalon 5) : L'inventaire dans le menu Pause
+
+**Ce qu'on a fait**
+- Le menu Pause contient un **inventaire** en deux onglets :
+  - **Améliorations** : les éléments de l'arme (combo, attaque chargée, spéciale), puis les
+    améliorations choisies en montant de niveau, avec leur description ;
+  - **Objets** : les objets trouvés dans les coffres ou achetés au Shopper.
+- L'écran de jeu est **allégé** : le texte en haut à gauche (éléments de l'arme, objets) est retiré,
+  puisqu'on le retrouve dans l'inventaire.
+
+**Notions apprises**
+- **`TabContainer`** : un nœud d'onglets de Godot. Chaque enfant devient un onglet ; on n'en voit
+  qu'un à la fois. Le titre d'un onglet est le nom du nœud, sauf si on le change avec
+  `set_tab_title()` (ici pour écrire « Améliorations » avec son accent).
+- **Une liste qui défile** : chaque onglet est un `ScrollContainer` (hauteur fixe) qui contient
+  une `VBoxContainer`. On fait glisser le doigt ou on utilise la molette pour voir la suite.
+- **Remplir une liste par le code** : `Label.new()` crée une étiquette, `add_child()` l'ajoute.
+  On vide la liste et on la remplit à chaque ouverture : elle est toujours à jour.

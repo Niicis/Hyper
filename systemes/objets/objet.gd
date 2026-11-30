@@ -45,6 +45,12 @@ func quand_coup_porte(_joueur: Joueur, _ennemi: Ennemi, _coup: Coup) -> void:
 	pass
 
 
+# Quand le joueur vient de poser un statut (un malus : brûlure, charge de foudre,
+# étourdissement...) sur un ennemi.
+func quand_statut_pose(_joueur: Joueur, _ennemi: Ennemi, _statut: Statut) -> void:
+	pass
+
+
 # Au début d'une roulade.
 func debut_roulade(_joueur: Joueur) -> void:
 	pass

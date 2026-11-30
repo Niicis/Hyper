@@ -15,6 +15,7 @@
 [ext_resource type="Resource" uid="uid://txjqf05ikin6" path="res://donnees/objets/arc_electrique.tres" id="31_arc_electrique"]
 [ext_resource type="Resource" uid="uid://clvlgqebs3i00" path="res://donnees/sorts/surcharge.tres" id="40_surcharge"]
 [ext_resource type="Resource" uid="uid://161iveift4rb" path="res://donnees/objets/plume_du_vent.tres" id="41_plume_du_vent"]
+[ext_resource type="Resource" uid="uid://bblce8lfbbg16" path="res://donnees/objets/sangsue.tres" id="50_sangsue"]
 
 [sub_resource type="Resource" id="Deblocage_jet"]
 script = ExtResource("2_deblocage")
@@ -82,6 +83,11 @@ script = ExtResource("2_deblocage")
 contenu = ExtResource("41_plume_du_vent")
 prix = 25
 
+[sub_resource type="Resource" id="Deblocage_sangsue"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("50_sangsue")
+prix = 30
+
 [resource]
 script = ExtResource("1_script")
-deblocages = Array[ExtResource("2_deblocage")]([SubResource("Deblocage_jet"), SubResource("Deblocage_bourrasque"), SubResource("Deblocage_coupe_du_vainqueur"), SubResource("Deblocage_oeil_du_cyclone"), SubResource("Deblocage_roulade_tempete"), SubResource("Deblocage_braises_tenaces"), SubResource("Deblocage_conducteur"), SubResource("Deblocage_bottes_de_braise"), SubResource("Deblocage_lame_ardente"), SubResource("Deblocage_braise_contagieuse"), SubResource("Deblocage_arc_electrique"), SubResource("Deblocage_surcharge"), SubResource("Deblocage_plume_du_vent")])
+deblocages = Array[ExtResource("2_deblocage")]([SubResource("Deblocage_jet"), SubResource("Deblocage_bourrasque"), SubResource("Deblocage_coupe_du_vainqueur"), SubResource("Deblocage_oeil_du_cyclone"), SubResource("Deblocage_roulade_tempete"), SubResource("Deblocage_braises_tenaces"), SubResource("Deblocage_conducteur"), SubResource("Deblocage_bottes_de_braise"), SubResource("Deblocage_lame_ardente"), SubResource("Deblocage_braise_contagieuse"), SubResource("Deblocage_arc_electrique"), SubResource("Deblocage_surcharge"), SubResource("Deblocage_plume_du_vent"), SubResource("Deblocage_sangsue")])

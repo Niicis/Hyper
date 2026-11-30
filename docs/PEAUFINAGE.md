@@ -26,6 +26,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   vagues des salles, fréquence des fontaines, soin (50 %), mini-boss (500 PV, dégâts, rythme).
 - **Surcharge** (+30 % vitesse et attaque, 5 s, recharge 12 s) et **Plume du vent** (+1 roulade) :
   à équilibrer.
+- **Sangsue** (1 PV par malus posé) : peut-être trop forte avec beaucoup de coups élémentaires
+  (shurikens, traînée de feu) ; les « +1 » verts peuvent être nombreux à l'écran.
 - **Vendre un niveau** (10 or × niveau) : prix à équilibrer avec ceux du Shopper.
 - **Plus de 6 niveaux** dans une partie : une fois les 6 bonus pris, les niveaux suivants ne proposent plus rien.
 

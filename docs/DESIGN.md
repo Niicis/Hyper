@@ -114,6 +114,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | 🏆 Coupe du vainqueur | Effet déclenché | Chaque ennemi vaincu rend 4 PV | 40 |
 | 🗡 Lame ardente | Effet déclenché | Le 3e coup du combo enflamme | 50 |
 | 🦠 Braise contagieuse | Effet déclenché | Un ennemi qui meurt passe ses brûlures à l'ennemi le plus proche (8 m) | 40 |
+| 🩸 Sangsue | Effet déclenché | Chaque malus posé sur un ennemi (brûlure, charge de foudre, étourdissement) rend **1 PV** | 45 |
 | ⚡ Arc électrique | Effet déclenché | Toucher un ennemi chargé de foudre : l'ennemi le plus proche de lui subit 1 dégât par charge (sans étourdir, sans réaction en chaîne) | 45 |
 | ⏳ Braises tenaces | Élémentaire | Brûlure +2 s | 35 |
 | 🔋 Conducteur | Élémentaire | 2 charges de foudre par coup au lieu d'1 | 45 |
@@ -140,6 +141,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Braise contagieuse | 25 |
   | Arc électrique | 30 |
   | Plume du vent | 25 |
+  | Sangsue | 30 |
   | Sort Surcharge | 40 |
 - **Au départ** : l'épée et le sort Boule de feu seulement, **aucun objet**. Les bonus d'éléments
   (cartes de niveau) restent tous disponibles.

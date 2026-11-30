@@ -47,6 +47,10 @@ func appliquer(
 ) -> void:
 	if statut == null:
 		return
+	# Un malus posé par le joueur sur un ennemi : ses objets peuvent réagir (ex. la Sangsue).
+	var porteur := get_parent()
+	if is_instance_valid(source) and source is Joueur and porteur is Ennemi:
+		(source as Joueur).notifier_statut_pose(porteur as Ennemi, statut)
 	var actif := actifs.get(statut.tag) as StatutActif
 	if actif == null:
 		actif = StatutActif.new()

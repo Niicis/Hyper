@@ -511,3 +511,18 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   Le système de statuts (durée, texte au-dessus de la tête, couleur) sert donc aussi aux bonus.
 - **Accélérer le temps d'une action** : les coups vont plus vite en faisant avancer leur chronomètre
   plus vite (`temps_dans_etat += delta × vitesse d'attaque`).
+
+---
+
+## Étape 19 (jalon 5) : La Sangsue
+
+**Ce qu'on a fait**
+- 🩸 **Sangsue** (objet, à débloquer chez la Collectionneuse) : chaque malus posé sur un ennemi
+  (brûlure, charge de foudre, étourdissement) rend 1 PV.
+
+**Notions apprises**
+- **Prévenir au bon endroit** : tous les statuts passent par `Statuts.appliquer()`. C'est donc là
+  qu'on prévient les objets du joueur (nouveau crochet `quand_statut_pose`), quelle que soit l'origine
+  du malus (coup d'épée, projectile, sort, traînée de feu, braise contagieuse...).
+- **`is_instance_valid()`** : vérifie qu'un nœud existe encore avant de s'en servir (le joueur qui a
+  posé le statut a pu disparaître entre-temps).

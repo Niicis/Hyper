@@ -229,6 +229,11 @@ func notifier_coup_porte(ennemi: Ennemi, coup: Coup) -> void:
 		objet.quand_coup_porte(self, ennemi, coup)
 
 
+func notifier_statut_pose(ennemi: Ennemi, statut: Statut) -> void:
+	for objet in objets:
+		objet.quand_statut_pose(self, ennemi, statut)
+
+
 # Rend des points de vie au joueur. Les soins des fontaines ne comptent pas
 # dans les statistiques (« soins reçus hors fontaine »).
 func soigner(montant: float, depuis_fontaine: bool = false) -> void:

@@ -1269,3 +1269,15 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   (pratique sur téléphone).
 - **Retenir un choix** : `element_affiche` garde l'onglet ouvert ; quand on choisit un sort, la liste
   est reconstruite et reste sur le même onglet.
+
+---
+
+## Étape 64 (jalon 5) : La Force, un cumul à la fois
+
+**Ce qu'on a fait**
+- 🧤 Gantelets de force : chaque attaque ne dépense plus **qu'un seul cumul** de Force (+30 %).
+  Avec 3 cumuls, tes 3 attaques suivantes sont renforcées (au lieu d'une seule très forte).
+
+**Notions apprises**
+- **Retirer une partie des cumuls** : `Statuts.retirer_cumuls(tag, 1)` enlève un cumul ; le statut ne
+  disparaît que quand il n'en reste plus.

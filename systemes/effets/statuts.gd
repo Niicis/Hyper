@@ -272,6 +272,18 @@ func prolonger(tag: StringName, secondes: float) -> void:
 		actif.temps_restant += secondes
 
 
+# Retire quelques cumuls d'un statut (ex. 1 cumul de Force, dépensé par une attaque) ;
+# s'il n'en reste plus, le statut disparaît.
+func retirer_cumuls(tag: StringName, nombre: int) -> void:
+	var actif := actifs.get(tag) as StatutActif
+	if actif == null:
+		return
+	actif.cumuls -= nombre
+	if actif.cumuls <= 0:
+		_retirer(tag)
+	_mettre_a_jour_textes()
+
+
 # Retire un statut tout de suite (ex. la Force, dépensée par une attaque).
 func retirer(tag: StringName) -> void:
 	_retirer(tag)

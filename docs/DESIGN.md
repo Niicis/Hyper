@@ -127,7 +127,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | 🏆 Coupe du vainqueur | Effet déclenché | Chaque ennemi vaincu rend 4 PV | 80 |
 | 🗡 Lame ardente | Effet déclenché | Le 3e coup du combo enflamme | 100 |
 | 🦠 Braise contagieuse | Effet déclenché | Un ennemi qui meurt passe ses brûlures à l'ennemi le plus proche (8 m) | 80 |
-| 🩸 Sangsue | Effet déclenché | Chaque malus posé sur un ennemi (brûlure, charge de foudre, étourdissement) rend **1 PV** | 90 |
+| 🩸 Sangsue | Effet déclenché | Chaque malus posé sur un ennemi (brûlure, charge de foudre, étourdissement) rend **1 PV**, et (étape 54) **chaque dégât qu'un malus inflige ensuite** (chaque seconde de brûlure) rend aussi **1 PV** | 90 |
 | ⚡ Arc électrique | Effet déclenché | Toucher un ennemi chargé de foudre : l'ennemi le plus proche de lui subit 1 dégât par charge (sans étourdir, sans réaction en chaîne) | 90 |
 | ⏳ Braises tenaces | Élémentaire | Brûlure +2 s | 70 |
 | ⌛ Sablier ensorcelé | Élémentaire | Les malus posés sur les ennemis (brûlure, charges de foudre, étourdissement, mouillé) **durent deux fois plus longtemps** | 100 |

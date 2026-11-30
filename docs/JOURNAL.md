@@ -1105,3 +1105,18 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Une constante pour chaque réglage** : `NOMBRE_D_ELEMENTS` (2) est séparée de `NOMBRE_DE_CHOIX` (3) :
   on peut changer l'une sans toucher à l'autre.
+
+---
+
+## Étape 54 (jalon 5) : La Sangsue boit aussi la brûlure
+
+**Ce qu'on a fait**
+- La 🩸 **Sangsue** rend toujours 1 PV par malus posé sur un ennemi, et maintenant **aussi 1 PV
+  chaque fois qu'un malus lui inflige des dégâts** : chaque seconde de brûlure soigne.
+
+**Notions apprises**
+- **Un crochet de plus** : `quand_statut_agit()` est appelé à chaque petit coup d'un malus (la
+  brûlure tape une fois par seconde). Le composant Statuts de l'ennemi prévient les objets du joueur
+  qui a posé ce malus.
+- **Ne pas écrire deux fois la même chose** : les deux crochets de la Sangsue appellent la même
+  fonction `_soigner()`.

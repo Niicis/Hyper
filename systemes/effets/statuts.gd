@@ -260,6 +260,9 @@ func _infliger_degats(actif: StatutActif) -> void:
 		if actif.source is Joueur:
 			Statistiques.noter_degats_element(actif.element, montant)
 		porteur.call("subir_degats_statut", montant, actif.statut, actif.source)
+		# Un malus du joueur qui agit sur un ennemi : ses objets peuvent réagir (ex. la Sangsue).
+		if is_instance_valid(actif.source) and actif.source is Joueur and porteur is Ennemi:
+			Objet.notifier_statut_agit(actif.source as Joueur, porteur as Ennemi, actif.statut, montant)
 
 
 # Retire un statut tout de suite (ex. la Force, dépensée par une attaque).

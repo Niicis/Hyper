@@ -124,7 +124,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   peut dépasser 1 ; `Statut.facteur_vitesse_attaque` accélère les phases des coups du joueur.
   Roulade : `charges` / `charges_max` (objet `ObjetRouladeSupplementaire`).
 - Objets : crochets `quand_coup_porte(joueur, ennemi, coup)` (après un coup du joueur sur un ennemi vivant)
-  et `quand_statut_pose(joueur, ennemi, statut)` (appelé par `Statuts.appliquer`) ;
+  et `quand_statut_pose(joueur, ennemi, statut)` (appelé par `Statuts.appliquer`), `quand_statut_agit(joueur,
+  ennemi, statut, degats)` (chaque dégât d'un malus du joueur, via `Objet.notifier_statut_agit()`) ;
   `quand_ennemi_vaincu` est appelé AVANT que les statuts de l'ennemi soient effacés. Outil
   `Objet.ennemi_le_plus_proche()`. Crochet `quand_attaque_lancee(joueur, par_sort) -> float` (multiplicateur de dégâts
   de toute l'attaque ou du sort qui part, via `Objet.multiplicateur_attaque_lancee()`, transmis aux

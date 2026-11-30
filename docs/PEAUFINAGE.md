@@ -26,7 +26,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   vagues des salles, fréquence des fontaines, soin (50 %), mini-boss (500 PV, dégâts, rythme).
 - **Surcharge** (+30 % vitesse et attaque, 5 s, recharge 12 s) et **Plume du vent** (+1 roulade) :
   à équilibrer.
-- **Sangsue** (1 PV par malus posé) : peut-être trop forte avec beaucoup de coups élémentaires
+- **Sangsue** (1 PV par malus posé, et 1 PV par seconde de brûlure depuis l'étape 54) : peut-être trop forte avec beaucoup de coups élémentaires ou d'ennemis en feu
   (shurikens, traînée de feu) ; les « +1 » verts peuvent être nombreux à l'écran.
 - **Eau** : dégâts des gouttes (6), soin (4, divisé par deux à l'étape 40) et dégâts (12) des orbes, 5 cumuls, une orbe tous les
   5 coups ; les gouttes peuvent se cogner aux piliers.

@@ -52,6 +52,12 @@ func quand_statut_pose(_joueur: Joueur, _ennemi: Ennemi, _statut: Statut) -> voi
 	pass
 
 
+# Quand un malus posé par le joueur « agit » sur un ennemi : il lui inflige des dégâts dans
+# le temps (ex. chaque petit coup de la brûlure). « degats » : les dégâts de ce coup-là.
+func quand_statut_agit(_joueur: Joueur, _ennemi: Ennemi, _statut: Statut, _degats: float) -> void:
+	pass
+
+
 # Quand le joueur lance une attaque (arme) ou un sort offensif (« par_sort » vrai) : l'objet
 # peut renforcer TOUS les coups de cette attaque, projectiles compris. Renvoie un
 # multiplicateur de dégâts (1 = rien ; 1,9 = + 90 %). Ex. les Gantelets de force.
@@ -80,6 +86,15 @@ static func multiplicateur_attaque_lancee(joueur: Joueur, par_sort: bool) -> flo
 	for objet in joueur.objets:
 		multiplicateur *= objet.quand_attaque_lancee(joueur, par_sort)
 	return multiplicateur
+
+
+# Un malus du joueur vient d'infliger des dégâts à un ennemi : on prévient ses objets.
+# (Appelé par le composant Statuts de l'ennemi.)
+static func notifier_statut_agit(
+	joueur: Joueur, ennemi: Ennemi, statut: Statut, degats: float
+) -> void:
+	for objet in joueur.objets:
+		objet.quand_statut_agit(joueur, ennemi, statut, degats)
 
 
 # L'ennemi le plus proche de « depuis » (sans compter « exclu »), à moins de « portee » mètres.

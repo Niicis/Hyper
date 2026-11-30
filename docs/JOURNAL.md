@@ -1294,3 +1294,15 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Régler un ennemi au moment de le créer** : avant de l'ajouter à la salle, on change ses réglages
   (`experience_donnee = 0`) : cet exemplaire-là seulement, pas la scène d'origine.
+
+---
+
+## Étape 66 (jalon 5) : Une brûlure moins forte
+
+**Ce qu'on a fait**
+- La **brûlure** fait **3 dégâts par seconde et par cumul** (au lieu de 5) : à 10 cumuls, 30 par
+  seconde au lieu de 50.
+
+**Notions apprises**
+- **Équilibrer avec un seul nombre** : « Degats Par Seconde » du fichier `donnees/statuts/brulure.tres`
+  est multiplié par le nombre de cumuls (réglage « Degats Par Cumul »).

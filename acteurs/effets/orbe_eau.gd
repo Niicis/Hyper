@@ -11,8 +11,8 @@ extends Area3D
 
 const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 
-## Points de vie rendus au joueur qui la ramasse.
-@export var soin: float = 8.0
+## Points de vie rendus au joueur qui la ramasse (8 avant l'étape 40).
+@export var soin: float = 4.0
 ## Le coup reçu par l'ennemi qui la touche.
 @export var attaque: Attaque
 ## Temps (s) avant qu'elle s'évapore.

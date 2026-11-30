@@ -886,3 +886,14 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Régler avant d'ajouter à la scène** : la salle multiplie le maximum de PV d'un ennemi AVANT de
   l'ajouter (`add_child`). Quand il arrive dans la scène, son composant PointsDeVie se remplit au
   nouveau maximum (dans son `_ready()`).
+
+---
+
+## Étape 40 (jalon 5) : Orbes d'eau moins généreuses
+
+**Ce qu'on a fait**
+- Une orbe d'eau ramassée rend **4 PV** au lieu de 8.
+
+**Notions apprises**
+- **Une valeur à un seul endroit** : le soin est réglé dans `orbe_eau.gd` (`soin`), et toutes les
+  orbes (tous les 5 coups d'eau, Ressac) utilisent la même scène : un seul nombre à changer.

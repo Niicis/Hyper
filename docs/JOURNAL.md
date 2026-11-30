@@ -526,3 +526,21 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   du malus (coup d'épée, projectile, sort, traînée de feu, braise contagieuse...).
 - **`is_instance_valid()`** : vérifie qu'un nœud existe encore avant de s'en servir (le joueur qui a
   posé le statut a pu disparaître entre-temps).
+
+---
+
+## Étape 20 (jalon 5) : Deux mondes, les Ruines et le Glacier
+
+**Ce qu'on a fait**
+- Une partie traverse maintenant **deux mondes** : les Ruines (6 salles et le mini-boss), puis le
+  **Glacier** (une fontaine, 6 salles et son boss). Le mini-boss vaincu, un portail mène au Glacier.
+- Le Glacier a son décor : sol et murs de glace, ciel froid, lumière bleutée.
+
+**Notions apprises**
+- **Une ressource qui décrit un monde** (`Monde`) : ses types de salle, son boss, ses couleurs.
+  La partie lit ces données ; un 3e monde = un nouveau fichier `.tres` dans `donnees/mondes/`.
+- **Réutiliser les plans de salle** : le Glacier utilise les mêmes plans que les Ruines, mais remplace
+  leurs matériaux (`material_override`) sur les nœuds Sol, Murs et Obstacles.
+- **`find_children()`** : trouver tous les nœuds d'un type sous un nœud (ici, toutes les formes).
+- **Changer l'ambiance** : on remplace l'`Environment` du `WorldEnvironment` (le ciel, la lumière
+  ambiante) et la couleur du soleil.

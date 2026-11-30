@@ -492,10 +492,11 @@ func _remplir_tableau() -> void:
 	# Colonne de gauche : résumé, combat, records.
 	_ajouter_section(colonne_gauche, "Résumé")
 	_ajouter_ligne(colonne_gauche, "Durée", _formater_duree(Statistiques.duree))
-	var salle := "%d / %d" % [Statistiques.salle_atteinte, Statistiques.nombre_salles]
+	# Ex. « Glacier · salle 3 / 6 », ou « Glacier · boss ».
+	var salle := "salle %d / %d" % [Statistiques.salle_atteinte, Statistiques.nombre_salles]
 	if Statistiques.boss_atteint:
-		salle = "Mini-boss"
-	_ajouter_ligne(colonne_gauche, "Salle atteinte", salle)
+		salle = "boss"
+	_ajouter_ligne(colonne_gauche, "Atteint", "%s · %s" % [Statistiques.monde_atteint, salle])
 	_ajouter_ligne(colonne_gauche, "Niveau atteint", str(joueur.experience.niveau))
 	_ajouter_ligne(colonne_gauche, "Ennemis vaincus", str(Statistiques.ennemis_vaincus))
 	_ajouter_ligne(colonne_gauche, "Or gagné", str(Statistiques.or_gagne))

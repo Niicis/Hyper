@@ -1,22 +1,17 @@
 # partie.gd
-# Le chef d'orchestre d'une partie (une « run ») :
-# - la partie commence par une salle de combat ;
+# Le chef d'orchestre d'une partie (une « run »). Elle traverse plusieurs MONDES
+# (les Ruines, puis le Glacier...), décrits par des fichiers Monde (donnees/mondes/) :
+# - chaque monde commence par sa première salle (combat, fontaine...) ;
 # - quand une salle est terminée, 2 portes s'ouvrent, chacune annonçant le type
-#   de la salle suivante (combat, combat difficile, fontaine de soin) ;
-# - après le nombre de salles prévu, une seule porte mène au mini-boss ;
-# - le mini-boss vaincu, c'est la victoire.
-# Le joueur, la caméra et le HUD restent les mêmes d'une salle à l'autre :
-# seul le décor change. Ainsi, le niveau, l'expérience et les bonus suivent le joueur.
+#   de la salle suivante (combat, combat difficile, fontaine de soin, trésor) ;
+# - après le nombre de salles prévu, une seule porte mène au boss du monde ;
+# - le boss vaincu, un portail mène au monde suivant ; après le dernier monde, c'est la victoire.
+# Le joueur, la caméra et le HUD restent les mêmes d'une salle (et d'un monde) à l'autre :
+# seul le décor change. Ainsi, le niveau, l'expérience, l'or et les objets suivent le joueur.
 extends Node3D
 
-## Nombre de salles avant le mini-boss.
-@export var nombre_salles: int = 6
-## Le type de la toute première salle (pas de choix au départ).
-@export var type_premiere_salle: TypeSalle
-## Les types de salle qui peuvent être proposés derrière les portes.
-@export var types_au_choix: Array[TypeSalle] = []
-## Le type de la salle finale.
-@export var type_boss: TypeSalle
+## Les mondes de la partie, dans l'ordre.
+@export var mondes: Array[Monde] = []
 ## La scène du portail utilisé comme porte.
 @export var scene_portail: PackedScene
 ## Le coffre des salles au trésor.
@@ -35,8 +30,13 @@ extends Node3D
 @export var hud: Hud
 @export var conteneur_salle: Node3D
 @export var message: Label
+@export var environnement: WorldEnvironment
+@export var soleil: DirectionalLight3D
 
-# Numéro de la salle actuelle (1 = la première).
+# Le monde actuel et sa place dans la liste (0 = le premier).
+var index_monde: int = 0
+var monde: Monde = null
+# Numéro de la salle actuelle dans ce monde (1 = la première).
 var numero_salle: int = 0
 var salle_actuelle: Salle = null
 var type_actuel: TypeSalle = null
@@ -47,15 +47,28 @@ var hasard := RandomNumberGenerator.new()
 func _ready() -> void:
 	hasard.randomize()
 	Jeu.en_partie = true
-	Statistiques.commencer(nombre_salles)
+	Statistiques.commencer(mondes[0].nombre_salles)
 	# On attend que toute la scène soit prête avant de construire la première salle.
-	_entrer_dans_salle.call_deferred(type_premiere_salle)
+	_entrer_dans_monde.call_deferred(0)
+
+
+# Entre dans un monde : son décor (ciel, lumière), puis sa première salle.
+func _entrer_dans_monde(index: int) -> void:
+	index_monde = index
+	monde = mondes[index]
+	numero_salle = 0
+	Statistiques.noter_monde(monde.nom, monde.nombre_salles)
+	if monde.environnement != null and environnement != null:
+		environnement.environment = monde.environnement
+	if soleil != null:
+		soleil.light_color = monde.couleur_lumiere
+	_entrer_dans_salle(monde.type_premiere_salle)
 
 
 func _entrer_dans_salle(type: TypeSalle) -> void:
 	numero_salle += 1
 	type_actuel = type
-	Statistiques.noter_salle(numero_salle, type == type_boss)
+	Statistiques.noter_salle(numero_salle, type == monde.type_boss)
 	# 1. On retire l'ancienne salle (avec ses portes), et les pièges posés par le joueur.
 	for ancienne in conteneur_salle.get_children():
 		conteneur_salle.remove_child(ancienne)
@@ -66,6 +79,8 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	var plan: PackedScene = type.plans[hasard.randi_range(0, type.plans.size() - 1)]
 	salle_actuelle = plan.instantiate() as Salle
 	salle_actuelle.type = type
+	# Les couleurs du monde (le Glacier : sol et murs de glace...).
+	monde.habiller(salle_actuelle)
 	conteneur_salle.add_child(salle_actuelle)
 	salle_actuelle.vague_lancee.connect(_quand_vague_lancee)
 	salle_actuelle.terminee.connect(_quand_salle_terminee)
@@ -80,9 +95,9 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 
 
 func _titre_salle() -> String:
-	if type_actuel == type_boss:
-		return "Mini-boss !"
-	return "Salle %d / %d : %s" % [numero_salle, nombre_salles, type_actuel.nom]
+	if type_actuel == monde.type_boss:
+		return "%s : %s !" % [monde.nom, type_actuel.nom]
+	return "%s · salle %d / %d : %s" % [monde.nom, numero_salle, monde.nombre_salles, type_actuel.nom]
 
 
 func _quand_vague_lancee(numero: int, total: int) -> void:
@@ -90,17 +105,20 @@ func _quand_vague_lancee(numero: int, total: int) -> void:
 
 
 func _quand_salle_terminee() -> void:
-	if type_actuel == type_boss:
-		_afficher("Victoire !   Prime : +%d Essence" % prime_victoire)
-		Progression.ajouter_essence(prime_victoire)
-		Statistiques.noter_prime_victoire(prime_victoire)
-		hud.afficher_victoire()
+	if type_actuel == monde.type_boss:
+		if index_monde < mondes.size() - 1:
+			_ouvrir_portail_monde_suivant()
+		else:
+			_afficher("Victoire !   Prime : +%d Essence" % prime_victoire)
+			Progression.ajouter_essence(prime_victoire)
+			Statistiques.noter_prime_victoire(prime_victoire)
+			hud.afficher_victoire()
 		return
 	# Quels types derrière les portes ?
 	var types: Array[TypeSalle] = []
-	if numero_salle >= nombre_salles:
-		types.append(type_boss)
-		_afficher("Salle terminée ! Le mini-boss t'attend.")
+	if numero_salle >= monde.nombre_salles:
+		types.append(monde.type_boss)
+		_afficher("Salle terminée ! %s t'attend." % monde.type_boss.nom)
 	else:
 		types = _tirer_types(2)
 		_afficher("Salle terminée ! Choisis ta prochaine salle.")
@@ -145,9 +163,31 @@ func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 		_afficher("Le Shopper est là ! Parle-lui pour acheter des objets.")
 
 
-# Tire « nombre » types différents parmi types_au_choix, selon leur poids.
+# Le boss d'un monde est vaincu (et ce n'est pas le dernier monde) : un portail
+# mène au monde suivant.
+func _ouvrir_portail_monde_suivant() -> void:
+	var suivant := mondes[index_monde + 1]
+	var texte := "%s est vaincu ! Le portail mène au monde suivant : %s."
+	_afficher(texte % [type_actuel.nom, suivant.nom])
+	var positions := salle_actuelle.positions_portes()
+	var porte := scene_portail.instantiate() as Portail
+	porte.destination = Portail.Destination.SALLE
+	porte.texte = "Vers : %s" % suivant.nom
+	porte.couleur = Color(0.6, 0.9, 1.0)
+	porte.delai_activation = 1.0
+	salle_actuelle.add_child(porte)
+	porte.global_position = positions[0] if not positions.is_empty() else Vector3(0.0, 0.0, -6.0)
+	porte.franchi.connect(_quand_portail_monde_franchi)
+
+
+func _quand_portail_monde_franchi() -> void:
+	# call_deferred : comme pour une porte (pas pendant le calcul de la physique).
+	_entrer_dans_monde.call_deferred(index_monde + 1)
+
+
+# Tire « nombre » types différents parmi ceux du monde, selon leur poids.
 func _tirer_types(nombre: int) -> Array[TypeSalle]:
-	var restants := types_au_choix.duplicate()
+	var restants := monde.types_au_choix.duplicate()
 	var tirage: Array[TypeSalle] = []
 	for i in nombre:
 		if restants.is_empty():

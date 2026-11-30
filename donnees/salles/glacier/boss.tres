@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TypeSalle" format=3 uid="uid://cteu0kunhckpq"]
+
+[ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://2mw0mcclh5p1" path="res://niveaux/salles/arene_boss.tscn" id="2_arene_boss"]
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="e_boss"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Gardien du Glacier"
+description = "Le maître des lieux"
+couleur = Color(0.6, 0.85, 1, 1)
+plans = Array[PackedScene]([ExtResource("2_arene_boss")])
+ennemis = Array[PackedScene]([ExtResource("e_boss")])
+vagues = Array[int]([1])
+multiplicateur_experience = 1.0
+poids = 0.0

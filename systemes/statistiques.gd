@@ -12,6 +12,9 @@ var partie_en_cours: bool = false
 ## Durée de la partie en secondes (les pauses ne comptent pas).
 var duree: float = 0.0
 var salle_atteinte: int = 0
+# Le monde atteint (son nom, et sa place : 1 = le premier).
+var monde_atteint: String = ""
+var numero_monde: int = 0
 var nombre_salles: int = 0
 var boss_atteint: bool = false
 var ennemis_vaincus: int = 0
@@ -46,6 +49,8 @@ func commencer(salles: int) -> void:
 	partie_en_cours = true
 	duree = 0.0
 	salle_atteinte = 0
+	monde_atteint = ""
+	numero_monde = 0
 	nombre_salles = salles
 	boss_atteint = false
 	ennemis_vaincus = 0
@@ -73,6 +78,17 @@ func terminer() -> void:
 func _process(delta: float) -> void:
 	if partie_en_cours:
 		duree += delta
+
+
+# On entre dans un nouveau monde (appelé par la partie).
+func noter_monde(nom: String, salles: int) -> void:
+	if not partie_en_cours:
+		return
+	monde_atteint = nom
+	numero_monde += 1
+	nombre_salles = salles
+	salle_atteinte = 0
+	boss_atteint = false
 
 
 func noter_salle(numero: int, est_boss: bool) -> void:

@@ -1,18 +1,15 @@
 [gd_scene format=3 uid="uid://js1153abbmgl"]
 
 [ext_resource type="Script" uid="uid://clvlpuqceqxlj" path="res://niveaux/partie.gd" id="1_partie"]
-[ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="2_type_salle"]
-[ext_resource type="Resource" uid="uid://dx1jhkynwsvw2" path="res://donnees/salles/combat.tres" id="3_combat"]
-[ext_resource type="Resource" uid="uid://63klwci1tv2d" path="res://donnees/salles/combat_difficile.tres" id="4_combat_difficile"]
-[ext_resource type="Resource" uid="uid://c21aaqqpa6lbl" path="res://donnees/salles/fontaine.tres" id="5_fontaine"]
-[ext_resource type="Resource" uid="uid://c5vj42ir4afdh" path="res://donnees/salles/mini_boss.tres" id="6_mini_boss"]
+[ext_resource type="Script" uid="uid://bguahbqs61wvt" path="res://systemes/partie/monde.gd" id="2_monde"]
+[ext_resource type="Resource" uid="uid://b6lkwjxpet8a" path="res://donnees/mondes/ruines.tres" id="3_ruines"]
+[ext_resource type="Resource" uid="uid://cawws6hxewv2s" path="res://donnees/mondes/glacier.tres" id="4_glacier"]
 [ext_resource type="PackedScene" uid="uid://bpn33u6vdh2vi" path="res://niveaux/commun/portail.tscn" id="7_portail"]
 [ext_resource type="PackedScene" uid="uid://xthw3jugjsl0" path="res://acteurs/joueur/joueur.tscn" id="8_joueur"]
 [ext_resource type="Script" uid="uid://bo6k4kl5kc5sy" path="res://niveaux/commun/camera_suiveuse.gd" id="9_camera"]
 [ext_resource type="PackedScene" uid="uid://bj8ky4wt5u0j2" path="res://interface/hud.tscn" id="10_hud"]
 [ext_resource type="PackedScene" uid="uid://cyertmumw0c0y" path="res://niveaux/commun/coffre.tscn" id="11_coffre"]
 [ext_resource type="PackedScene" uid="uid://ddc52gflr8k0o" path="res://acteurs/pnj/shopper.tscn" id="12_shopper"]
-[ext_resource type="Resource" uid="uid://wtln2am0bkcf" path="res://donnees/salles/tresor.tres" id="13_tresor"]
 [ext_resource type="Script" uid="uid://c5nt7i4w1he2m" path="res://interface/message_lieu.gd" id="90_message"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
@@ -30,12 +27,9 @@ sky = SubResource("Sky_ciel")
 ambient_light_source = 3
 tonemap_mode = 2
 
-[node name="Partie" type="Node3D" node_paths=PackedStringArray("joueur", "camera", "hud", "conteneur_salle", "message")]
+[node name="Partie" type="Node3D" node_paths=PackedStringArray("joueur", "camera", "hud", "conteneur_salle", "message", "environnement", "soleil")]
 script = ExtResource("1_partie")
-nombre_salles = 6
-type_premiere_salle = ExtResource("3_combat")
-types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine"), ExtResource("13_tresor")])
-type_boss = ExtResource("6_mini_boss")
+mondes = Array[ExtResource("2_monde")]([ExtResource("3_ruines"), ExtResource("4_glacier")])
 scene_portail = ExtResource("7_portail")
 scene_coffre = ExtResource("11_coffre")
 scene_shopper = ExtResource("12_shopper")
@@ -45,6 +39,8 @@ camera = NodePath("Camera")
 hud = NodePath("Hud")
 conteneur_salle = NodePath("SalleActuelle")
 message = NodePath("Interface/Message")
+environnement = NodePath("Environnement")
+soleil = NodePath("Soleil")
 
 [node name="Environnement" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_partie")

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Monde" format=3 uid="uid://b6lkwjxpet8a"]
+
+[ext_resource type="Script" uid="uid://bguahbqs61wvt" path="res://systemes/partie/monde.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="2_type_salle"]
+[ext_resource type="Resource" uid="uid://dx1jhkynwsvw2" path="res://donnees/salles/combat.tres" id="3_combat"]
+[ext_resource type="Resource" uid="uid://63klwci1tv2d" path="res://donnees/salles/combat_difficile.tres" id="4_combat_difficile"]
+[ext_resource type="Resource" uid="uid://c21aaqqpa6lbl" path="res://donnees/salles/fontaine.tres" id="5_fontaine"]
+[ext_resource type="Resource" uid="uid://wtln2am0bkcf" path="res://donnees/salles/tresor.tres" id="6_tresor"]
+[ext_resource type="Resource" uid="uid://c5vj42ir4afdh" path="res://donnees/salles/mini_boss.tres" id="7_boss"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Les Ruines"
+nombre_salles = 6
+type_premiere_salle = ExtResource("3_combat")
+types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine"), ExtResource("6_tresor")])
+type_boss = ExtResource("7_boss")

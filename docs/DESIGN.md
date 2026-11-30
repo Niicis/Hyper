@@ -207,7 +207,13 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - **Réaction feu + foudre : aucune pour l'instant**, reportée au peaufinage (`docs/PEAUFINAGE.md`).
 
 ### Déroulement d'une partie
-- Depuis le hub, le portail lance une partie. **6 salles**, puis le **mini-boss**.
+- Depuis le hub, le portail lance une partie, qui traverse **deux mondes** (étape 20) :
+  1. **Les Ruines** : 6 salles, puis le **mini-boss** ;
+  2. le mini-boss vaincu, un **portail** mène au **Glacier** (sol et murs de glace, ciel froid) :
+     on y arrive dans une **fontaine de soin**, puis 6 salles (fontaine comprise) et le **boss du Glacier**.
+  Le joueur garde tout entre les deux mondes (niveau, objets, or, sort). La **victoire** (et sa prime
+  d'Essence) arrive quand le boss du dernier monde est vaincu.
+- Mondes : `donnees/mondes/*.tres` (salles, boss, matériaux du décor, ciel, lumière).
 - La 1re salle est un combat. Ensuite, quand une salle est terminée, **2 portes** s'ouvrent : chacune
   annonce le type de la salle suivante, le joueur choisit sa route. Après la 6e salle, une seule
   porte mène au mini-boss.
@@ -221,7 +227,8 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - Une fontaine compte comme une des 6 salles : c'est un choix entre se soigner et gagner de l'expérience.
 - Les salles de combat utilisent l'un des 3 plans (piliers, couloirs, salle ouverte), tiré au hasard.
 - Le joueur garde sa vie, son niveau et ses bonus d'une salle à l'autre ; tout repart à zéro au hub.
-- Mini-boss vaincu : écran **« Victoire ! »** puis retour au hub.
+- Boss du dernier monde vaincu : écran **« Victoire ! »** puis retour au hub. Le tableau de fin indique
+  le monde et la salle atteints (« Le Glacier · salle 3 / 6 »).
 
 ### Fin de partie : le tableau de statistiques
 Affiché après la mort **et** après la victoire, avant le retour au hub.

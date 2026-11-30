@@ -79,6 +79,8 @@ func _debut_attaque_active() -> void:
 		var squelette := scene_squelette.instantiate() as Ennemi
 		# Comme les créatures des boss : pas d'Essence (on pourrait en gagner sans fin).
 		squelette.essence_donnee = 0
+		# Ni expérience (étape 65).
+		squelette.experience_donnee = 0.0
 		squelette.renforcer_vie(multiplicateur_vie_invocations)
 		squelette.add_to_group(groupe_squelettes)
 		get_parent().add_child(squelette)

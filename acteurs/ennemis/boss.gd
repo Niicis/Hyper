@@ -208,6 +208,8 @@ func _invoquer() -> void:
 		# Les créatures invoquées ne rapportent pas d'Essence (sinon on pourrait en
 		# gagner sans fin en faisant durer le combat).
 		creature.essence_donnee = 0
+		# Ni expérience (étape 65) : faire durer le combat ne fait pas monter de niveau.
+		creature.experience_donnee = 0.0
 		creature.add_to_group(&"invocations")
 		get_parent().add_child(creature)
 		# Une à droite, une à gauche, puis de nouveau à droite un peu plus loin...

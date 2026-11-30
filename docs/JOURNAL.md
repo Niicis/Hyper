@@ -1281,3 +1281,16 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Retirer une partie des cumuls** : `Statuts.retirer_cumuls(tag, 1)` enlève un cumul ; le statut ne
   disparaît que quand il n'en reste plus.
+
+---
+
+## Étape 65 (jalon 5) : Pas d'expérience pour les créatures invoquées
+
+**Ce qu'on a fait**
+- Les créatures **invoquées** (loups du loup-garou et du Loup alpha, créatures du mini-boss des Ruines,
+  squelettes du nécromancien) ne donnent plus **d'expérience** (elles ne donnaient déjà pas d'Essence).
+  On ne peut plus monter de niveau en faisant durer un combat de boss.
+
+**Notions apprises**
+- **Régler un ennemi au moment de le créer** : avant de l'ajouter à la salle, on change ses réglages
+  (`experience_donnee = 0`) : cet exemplaire-là seulement, pas la scène d'origine.

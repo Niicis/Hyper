@@ -300,6 +300,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - Une fontaine compte comme une des 6 salles : c'est un choix entre se soigner et gagner de l'expérience.
 - Les salles de combat utilisent l'un des 3 plans (piliers, couloirs, salle ouverte), tiré au hasard.
 - Le joueur garde sa vie, son niveau et ses bonus d'une salle à l'autre ; tout repart à zéro au hub.
+- Les **créatures invoquées** (par un boss ou un nécromancien) ne donnent **ni Essence ni expérience** (étape 65).
 - Boss du dernier monde vaincu : écran **« Victoire ! »** puis retour au hub. Le tableau de fin indique
   le monde et la salle atteints (« Le Glacier · salle 3 / 6 »).
 
@@ -356,7 +357,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   - **Morsure** (joueur proche) : un **rectangle** large de 5 m et profond de 2,2 m devant lui, **35 dégâts** ;
   - **Souffle de givre** (joueur plus loin, toutes les 5 s) : un cône de 70° sur 7 m, 15 dégâts et Gelure ;
   - **Appel de la meute** (toutes les 14 s, dès le début du combat) : 2 **loups des glaces** apparaissent
-    (4 au plus en même temps ; sans Essence).
+    (4 au plus en même temps ; sans Essence ni expérience).
 - **Seconde phase** (étape 37), à **50 % de sa vie**, comme le premier boss : annonce « Le loup-garou
   s'énerve ! », pelage **noir aux reflets rouges** (lueur), **40 % plus rapide** (déplacement et attaques ;
   25 % avant l'étape 39), il rappelle aussitôt sa meute (**3 loups** à la fois une fois énervé, au lieu de 2),

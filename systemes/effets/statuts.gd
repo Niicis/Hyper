@@ -60,7 +60,7 @@ func appliquer(
 		actifs[statut.tag] = actif
 	actif.source = source
 	actif.element = element
-	actif.temps_restant = statut.duree + duree_en_plus
+	actif.temps_restant = (statut.duree + duree_en_plus) * _facteur_duree(source)
 	actif.cumuls = mini(actif.cumuls + maxi(nombre_cumuls, 1), cumuls_max_de(statut))
 	# Maximum de cumuls atteint : les cumuls disparaissent et déclenchent un autre statut.
 	if statut.statut_au_max != null and actif.cumuls >= cumuls_max_de(statut):
@@ -73,6 +73,14 @@ func appliquer(
 		_eclater(actif)
 		_retirer(statut.tag)
 	_mettre_a_jour_textes()
+
+
+# Les malus posés par le joueur sur un ennemi peuvent durer plus longtemps
+# (objet Sablier ensorcelé : × 2). Les autres statuts gardent leur durée normale.
+func _facteur_duree(source: Node3D) -> float:
+	if is_instance_valid(source) and source is Joueur and get_parent() is Ennemi:
+		return (source as Joueur).facteur_duree_statuts
+	return 1.0
 
 
 # Le nombre de cumuls maximum de ce statut SUR CE personnage (qui peut être plus résistant).

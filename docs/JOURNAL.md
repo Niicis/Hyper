@@ -619,3 +619,16 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   l'élément demandé est déjà sur l'arme.
 - **Étiqueter un coup** : `coup.partie` dit s'il vient du combo, de l'attaque chargée ou de la
   spéciale ; un objet peut alors ne réagir qu'à l'attaque chargée.
+
+---
+
+## Étape 25 (jalon 5) : Le Sablier ensorcelé
+
+**Ce qu'on a fait**
+- ⌛ **Sablier ensorcelé** (objet, à débloquer chez la Collectionneuse) : les malus que le joueur pose
+  sur les ennemis durent deux fois plus longtemps.
+
+**Notions apprises**
+- **Un seul endroit pour une règle commune** : toutes les durées de statuts sont calculées dans
+  `Statuts.appliquer()`. On y multiplie la durée par `facteur_duree_statuts` du joueur (1 au départ,
+  2 avec le Sablier). Coups, sorts, traînées de feu, éclairs de roulade : tout en profite.

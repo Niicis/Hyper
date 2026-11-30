@@ -45,6 +45,8 @@ var bonus_obtenus: Array[Bonus] = []
 var objets: Array[Objet] = []
 # Les coups élémentaires comptés pour les orbes : { élément -> nombre }.
 var coups_par_element: Dictionary = {}
+# Multiplie la durée des malus que le joueur pose sur les ennemis (objet Sablier ensorcelé).
+var facteur_duree_statuts: float = 1.0
 # L'or de la partie (il repart à zéro à chaque partie).
 var or_possede: int = 0
 # Vitesse due à un coup reçu ; elle diminue toute seule.

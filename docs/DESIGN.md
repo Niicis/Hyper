@@ -118,6 +118,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | 🩸 Sangsue | Effet déclenché | Chaque malus posé sur un ennemi (brûlure, charge de foudre, étourdissement) rend **1 PV** | 45 |
 | ⚡ Arc électrique | Effet déclenché | Toucher un ennemi chargé de foudre : l'ennemi le plus proche de lui subit 1 dégât par charge (sans étourdir, sans réaction en chaîne) | 45 |
 | ⏳ Braises tenaces | Élémentaire | Brûlure +2 s | 35 |
+| ⌛ Sablier ensorcelé | Élémentaire | Les malus posés sur les ennemis (brûlure, charges de foudre, étourdissement, mouillé) **durent deux fois plus longtemps** | 50 |
 | 🔋 Conducteur | Élémentaire | 2 charges de foudre par coup au lieu d'1 | 45 |
 | 🌀 Œil du cyclone | Élémentaire | Vent : recul +50 % | 30 |
 | 👢 Bottes de braise | Roulade | La roulade laisse une traînée de feu | 50 |
@@ -144,6 +145,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Plume du vent | 25 |
   | Sangsue | 30 |
   | Sort Torrent | 35 |
+  | Sablier ensorcelé | 35 |
   | Sort Surcharge | 40 |
 - **Au départ** : l'épée et le sort Boule de feu seulement, **aucun objet**. Les bonus d'éléments
   (cartes de niveau) restent tous disponibles.

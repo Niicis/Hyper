@@ -17,7 +17,8 @@
 [ext_resource type="Resource" uid="uid://161iveift4rb" path="res://donnees/objets/plume_du_vent.tres" id="41_plume_du_vent"]
 [ext_resource type="Resource" uid="uid://bblce8lfbbg16" path="res://donnees/objets/sangsue.tres" id="50_sangsue"]
 [ext_resource type="Resource" uid="uid://1a1bppa388gn" path="res://donnees/bonus/sort_torrent.tres" id="60_sort_torrent"]
+[ext_resource type="Resource" uid="uid://bbr7uptn5p0cg" path="res://donnees/objets/sablier_ensorcele.tres" id="70_sablier"]
 
 [resource]
 script = ExtResource("1_script")
-bonus = Array[ExtResource("2_bonus")]([ExtResource("3_bonus"), ExtResource("4_bonus"), ExtResource("5_bonus"), ExtResource("6_bonus"), ExtResource("7_bonus"), ExtResource("8_bonus"), ExtResource("9_bonus"), ExtResource("10_bonus"), ExtResource("11_bonus"), ExtResource("30_braise_contagieuse"), ExtResource("31_arc_electrique"), ExtResource("40_sort_surcharge"), ExtResource("41_plume_du_vent"), ExtResource("50_sangsue"), ExtResource("60_sort_torrent")])
+bonus = Array[ExtResource("2_bonus")]([ExtResource("3_bonus"), ExtResource("4_bonus"), ExtResource("5_bonus"), ExtResource("6_bonus"), ExtResource("7_bonus"), ExtResource("8_bonus"), ExtResource("9_bonus"), ExtResource("10_bonus"), ExtResource("11_bonus"), ExtResource("30_braise_contagieuse"), ExtResource("31_arc_electrique"), ExtResource("40_sort_surcharge"), ExtResource("41_plume_du_vent"), ExtResource("50_sangsue"), ExtResource("60_sort_torrent"), ExtResource("70_sablier")])

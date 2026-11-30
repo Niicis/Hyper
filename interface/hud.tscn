@@ -255,6 +255,14 @@ layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 1
 
+[node name="BoutonRelancer" type="Button" parent="EcranNiveau/Defilement/Centre/Boite"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.7, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Relancer"
+
 [node name="BoutonVendre" type="Button" parent="EcranNiveau/Defilement/Centre/Boite"]
 custom_minimum_size = Vector2(220, 52)
 layout_mode = 2

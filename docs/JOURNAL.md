@@ -1156,3 +1156,19 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Régler sans coder** : la recharge est dans le fichier du sort (`donnees/sorts/surcharge.tres`),
   la durée des orbes dans le réglage « Duree De Vie » de leur script.
+
+---
+
+## Étape 57 (jalon 5) : Relancer les cartes
+
+**Ce qu'on a fait**
+- Un petit bouton **« Relancer »** sous les cartes, quand tu montes de niveau (aux deux étapes) et quand
+  tu ouvres un coffre : il tire de nouvelles cartes, en évitant celles que tu viens de voir.
+- **3 relances par partie** : le bouton affiche combien il en reste (« Relancer (2 restantes) »).
+
+**Notions apprises**
+- **Retenir ce qui est affiché** : pour relancer, il faut savoir quel élément est choisi
+  (`element_choisi`) ou quel coffre est ouvert (`catalogue_tresor_actuel`).
+- **Mélanger en évitant** : on mélange (`shuffle()`), puis on range d'abord les cartes « nouvelles »
+  et ensuite celles déjà vues : s'il n'y en a pas assez de nouvelles, on complète quand même.
+- **`assign()`** : remplir une liste typée (`Array[Bonus]`) avec le contenu d'une autre liste.

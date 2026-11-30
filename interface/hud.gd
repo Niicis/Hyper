@@ -25,6 +25,8 @@ const DELAI_ECRAN_MORT: float = 1.2
 const NOMBRE_DE_CHOIX: int = 3
 # Montée de niveau : nombre d'éléments proposés à la 1re étape.
 const NOMBRE_D_ELEMENTS: int = 2
+# Relances (nouveau tirage des cartes, niveaux et trésors) permises pendant une partie.
+const RELANCES_PAR_PARTIE: int = 3
 # Temps (s) pendant lequel on ne peut pas encore choisir, à l'ouverture de l'écran de choix :
 # un coup d'attaque donné juste avant (en tapant vite) ne prend pas une carte par erreur.
 const DELAI_AVANT_CHOIX: float = 0.7
@@ -67,6 +69,12 @@ var mode_choix: ModeChoix = ModeChoix.NIVEAU
 var offres_affichees: Array[Bonus] = []
 # Les éléments proposés (1re étape de la montée de niveau).
 var elements_affiches: Array[Element] = []
+# L'élément choisi à la 1re étape (pour relancer les améliorations de cet élément) ; null sinon.
+var element_choisi: Element = null
+# Le catalogue du coffre ouvert (pour relancer les trésors).
+var catalogue_tresor_actuel: CatalogueBonus = null
+# Relances qu'il reste (le HUD est recréé à chaque partie : on repart à 3).
+var relances_restantes: int = RELANCES_PAR_PARTIE
 # Temps restant avant de pouvoir choisir (0 = on peut choisir).
 var temps_avant_choix: float = 0.0
 
@@ -87,6 +95,7 @@ var temps_avant_choix: float = 0.0
 @onready var cartes: BoxContainer = $EcranNiveau/Defilement/Centre/Boite/Cartes
 @onready var bouton_partir: Button = $EcranNiveau/Defilement/Centre/Boite/BoutonPartir
 @onready var bouton_vendre: Button = $EcranNiveau/Defilement/Centre/Boite/BoutonVendre
+@onready var bouton_relancer: Button = $EcranNiveau/Defilement/Centre/Boite/BoutonRelancer
 @onready var annonce: Label = $Annonce
 @onready var ecran_fin: Control = $EcranFin
 @onready var titre_fin: Label = $EcranFin/Defilement/Centre/Boite/Titre
@@ -120,6 +129,7 @@ func _ready() -> void:
 	bouton_hub.pressed.connect(_quand_bouton_hub_appuye)
 	bouton_partir.pressed.connect(_partir_boutique)
 	bouton_vendre.pressed.connect(_prendre_or)
+	bouton_relancer.pressed.connect(_relancer)
 	bouton_reprendre.pressed.connect(fermer_pause)
 	case_aide_visee.toggled.connect(Options.definir_aide_visee)
 	commandes_tactiles.pause_demandee.connect(ouvrir_pause)
@@ -277,6 +287,7 @@ func _proposer_niveau() -> void:
 		if offres.is_empty():
 			# Plus aucun bonus disponible : on ne bloque pas le jeu.
 			return
+		element_choisi = null
 		_afficher_choix(ModeChoix.NIVEAU, titre, "Choisis un bonus", offres)
 		return
 	elements.shuffle()
@@ -306,8 +317,9 @@ func _element_du_bonus(bonus: Bonus) -> Element:
 
 
 # Jusqu'à 3 bonus de cet élément, tirés au hasard. S'il en manque, on complète avec les
-# bonus qui n'ont pas d'élément (ex. Allonge).
-func _bonus_de_l_element(element: Element) -> Array[Bonus]:
+# bonus qui n'ont pas d'élément (ex. Allonge). « a_eviter » : ceux qu'on préfère ne pas
+# reproposer (une relance).
+func _bonus_de_l_element(element: Element, a_eviter: Array = []) -> Array[Bonus]:
 	var de_l_element: Array[Bonus] = []
 	var sans_element: Array[Bonus] = []
 	for bonus in catalogue.disponibles_pour(joueur.bonus_obtenus, joueur):
@@ -316,8 +328,8 @@ func _bonus_de_l_element(element: Element) -> Array[Bonus]:
 			de_l_element.append(bonus)
 		elif son_element == null:
 			sans_element.append(bonus)
-	de_l_element.shuffle()
-	sans_element.shuffle()
+	_melanger_en_evitant(de_l_element, a_eviter)
+	_melanger_en_evitant(sans_element, a_eviter)
 	var offres := de_l_element.slice(0, NOMBRE_DE_CHOIX)
 	for bonus in sans_element:
 		if offres.size() >= NOMBRE_DE_CHOIX:
@@ -335,6 +347,7 @@ func _choisir_element(element: Element) -> void:
 
 
 func _afficher_bonus_de_l_element(element: Element) -> void:
+	element_choisi = element
 	var offres := _bonus_de_l_element(element)
 	if offres.is_empty():
 		_fermer_choix()
@@ -348,6 +361,7 @@ func ouvrir_tresor(catalogue_tresor: CatalogueBonus) -> void:
 	if joueur == null or choix_en_cours:
 		return
 	var aucun: Array[Bonus] = []
+	catalogue_tresor_actuel = catalogue_tresor
 	var offres := catalogue_tresor.tirer(NOMBRE_DE_CHOIX, aucun, joueur)
 	if offres.is_empty():
 		# Aucun trésor à proposer (rien de débloqué, ou tout est déjà à toi) :
@@ -381,6 +395,15 @@ func _afficher_choix(
 	# Montée de niveau ou coffre : on peut prendre de l'or au lieu du bonus ou du trésor.
 	bouton_vendre.visible = mode != ModeChoix.BOUTIQUE
 	bouton_vendre.text = "Prendre de l'or à la place (+%d or)" % _or_de_vente()
+	# Relancer : pour les niveaux et les trésors (pas la boutique), tant qu'il en reste.
+	bouton_relancer.visible = mode != ModeChoix.BOUTIQUE
+	bouton_relancer.disabled = relances_restantes <= 0
+	if relances_restantes > 0:
+		bouton_relancer.text = "Relancer (%d restante%s)" % [
+			relances_restantes, "s" if relances_restantes > 1 else ""
+		]
+	else:
+		bouton_relancer.text = "Plus de relance"
 	# On ne peut pas choisir tout de suite (voir DELAI_AVANT_CHOIX). Aucun bouton n'a
 	# le focus pendant ce temps : Espace ou A ne choisissent rien non plus.
 	temps_avant_choix = DELAI_AVANT_CHOIX
@@ -398,7 +421,7 @@ func _choix_possible() -> bool:
 func _montrer_attente_choix() -> void:
 	var avancement := 1.0 - temps_avant_choix / DELAI_AVANT_CHOIX
 	var opacite := lerpf(OPACITE_CARTES_DEPART, 1.0, avancement)
-	for controle: Control in [cartes, bouton_vendre, bouton_partir]:
+	for controle: Control in [cartes, bouton_vendre, bouton_partir, bouton_relancer]:
 		controle.modulate.a = opacite
 
 
@@ -543,6 +566,55 @@ func _choisir_bonus(bonus: Bonus) -> void:
 		return
 	joueur.appliquer_bonus(bonus)
 	_fermer_choix()
+
+
+# « Relancer » : un nouveau tirage des cartes affichées (3 relances par partie).
+func _relancer() -> void:
+	if not _choix_possible() or relances_restantes <= 0:
+		return
+	relances_restantes -= 1
+	# call_deferred : on ne remplace pas les cartes pendant que le bouton signale le clic.
+	_effectuer_relance.call_deferred()
+
+
+# On tire de nouvelles cartes, en évitant autant que possible celles qu'on vient de voir.
+func _effectuer_relance() -> void:
+	var titre := titre_niveau.text
+	var sous_titre := sous_titre_choix.text
+	match mode_choix:
+		ModeChoix.ELEMENT:
+			var elements := _elements_proposables()
+			_melanger_en_evitant(elements, elements_affiches)
+			elements_affiches = elements.slice(0, NOMBRE_D_ELEMENTS)
+			var aucun: Array[Bonus] = []
+			_afficher_choix(ModeChoix.ELEMENT, titre, sous_titre, aucun)
+		ModeChoix.NIVEAU:
+			var offres: Array[Bonus] = []
+			if element_choisi != null:
+				offres = _bonus_de_l_element(element_choisi, offres_affichees)
+			else:
+				offres = catalogue.disponibles_pour(joueur.bonus_obtenus, joueur)
+				_melanger_en_evitant(offres, offres_affichees)
+				offres = offres.slice(0, NOMBRE_DE_CHOIX)
+			_afficher_choix(ModeChoix.NIVEAU, titre, sous_titre, offres)
+		ModeChoix.TRESOR:
+			var aucun: Array[Bonus] = []
+			var tresors := catalogue_tresor_actuel.disponibles_pour(aucun, joueur)
+			_melanger_en_evitant(tresors, offres_affichees)
+			_afficher_choix(ModeChoix.TRESOR, titre, sous_titre, tresors.slice(0, NOMBRE_DE_CHOIX))
+
+
+# Mélange la liste au hasard, puis met en premier ceux qui ne sont pas dans « a_eviter ».
+func _melanger_en_evitant(liste: Array, a_eviter: Array) -> void:
+	liste.shuffle()
+	var nouveaux: Array = []
+	var deja_vus: Array = []
+	for element in liste:
+		if element in a_eviter:
+			deja_vus.append(element)
+		else:
+			nouveaux.append(element)
+	liste.assign(nouveaux + deja_vus)
 
 
 # « Partir » (boutique) : on referme, si l'attente du début est passée.

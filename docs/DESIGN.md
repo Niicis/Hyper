@@ -227,6 +227,9 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
      cartes « Amélioration ») : il en choisit **1**. S'il en reste moins de 3, on complète avec les bonus
      sans élément (ex. Allonge).
   Quand plus aucun élément n'a de bonus, on revient à 3 bonus au hasard (ceux qui restent).
+- **Relancer** (étape 57) : un petit bouton sous les cartes tire de nouvelles cartes (éléments, améliorations,
+  ou trésors d'un coffre ; pas la boutique), en évitant celles qu'on vient de voir. **3 relances par partie**
+  (le compteur est affiché sur le bouton ; il repart à 3 à chaque partie).
 - Ou bien il **vend** l'amélioration (aux deux étapes) : bouton « Prendre de l'or à la place », qui rapporte
   **10 or × le niveau atteint** (niveau 2 : 20 or ; niveau 5 : 50 or). Les bonus non pris peuvent
   revenir aux niveaux suivants.

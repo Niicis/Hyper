@@ -34,8 +34,10 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
     avec leur description ;
   - **Objets** : les objets des coffres et du Shopper, avec leur description.
   Le sort n'y est pas : il est déjà affiché (bouton Sort, ou haut de l'écran).
-- Pour alléger l'écran de jeu, les éléments de l'arme et les objets ne sont **plus écrits en jeu** :
-  on les voit dans l'inventaire.
+  En haut, sous « Pause » : le **message du lieu** (« Salle 3 / 6 : Combat (vague 1 / 2) »,
+  « Salle terminée ! Choisis ta prochaine salle. », l'accueil du hub...).
+- Pour alléger l'écran de jeu, les éléments de l'arme, les objets et le message du lieu ne sont
+  **plus écrits en jeu** : on les voit dans le menu Pause.
 - Les commandes tactiles s'affichent dès qu'on touche l'écran (et d'emblée sur téléphone ou tablette) ;
   le clavier, une vraie souris ou la manette les cachent. Au tactile, toute l'interface est plus grande.
 

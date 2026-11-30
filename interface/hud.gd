@@ -90,6 +90,7 @@ var temps_avant_choix: float = 0.0
 @onready var bouton_hub: Button = $EcranFin/Defilement/Centre/Boite/BoutonHub
 @onready var ecran_pause: Control = $EcranPause
 @onready var boite_pause: VBoxContainer = $EcranPause/Defilement/Centre/Panneau/Boite
+@onready var texte_lieu: Label = $EcranPause/Defilement/Centre/Panneau/Boite/TexteLieu
 @onready var onglets: TabContainer = $EcranPause/Defilement/Centre/Panneau/Boite/Onglets
 @onready var liste_ameliorations: VBoxContainer = \
 	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Ameliorations/Liste
@@ -521,6 +522,7 @@ func ouvrir_pause() -> void:
 	get_tree().paused = true
 	# set_pressed_no_signal : on coche la case sans déclencher « toggled ».
 	case_aide_visee.set_pressed_no_signal(Options.aide_visee)
+	_afficher_lieu()
 	_remplir_inventaire()
 	ecran_pause.visible = true
 	bouton_reprendre.grab_focus()
@@ -533,6 +535,14 @@ func fermer_pause() -> void:
 
 
 # --- Inventaire (dans le menu Pause) ---------------------------------------------
+
+# Sous le titre « Pause » : le message du lieu (salle, vague, ce qu'il faut faire).
+# Il n'est plus affiché pendant le jeu (voir message_lieu.gd).
+func _afficher_lieu() -> void:
+	var message := get_tree().get_first_node_in_group(MessageLieu.GROUPE) as Label
+	texte_lieu.text = message.text if message != null else ""
+	texte_lieu.visible = not texte_lieu.text.is_empty()
+
 
 # Remplit les deux onglets.
 # - Améliorations : d'abord les éléments de chaque partie de l'arme (combo, attaque

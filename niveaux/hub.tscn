@@ -142,6 +142,7 @@ cible = NodePath("../Joueur")
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="Message" type="Label" parent="Interface"]
+visible = false
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20

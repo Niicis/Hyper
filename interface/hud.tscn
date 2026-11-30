@@ -393,6 +393,13 @@ theme_override_font_sizes/font_size = 44
 text = "Pause"
 horizontal_alignment = 1
 
+[node name="TexteLieu" type="Label" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="Onglets" type="TabContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 19

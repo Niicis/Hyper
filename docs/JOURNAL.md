@@ -717,3 +717,18 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   héritent de `Projectile`, y entrent aussi grâce à `super()`.
 - **Réutiliser une zone** : on se sert de la même fonction `trouver_cibles()` que pour toucher
   les ennemis, mais sur le groupe des projectiles. On ne garde que ceux qui visent le joueur.
+
+---
+
+## Étape 31 (jalon 5) : Le message du lieu passe dans le menu Pause
+
+**Ce qu'on a fait**
+- Le texte en haut de l'écran (« Salle 3 / 6 : Combat (vague 1 / 2) », « Salle terminée ! »,
+  l'accueil du hub et de la salle d'essai) n'est **plus affiché en jeu**.
+- On le retrouve en haut du **menu Pause**, sous le titre, au-dessus de l'inventaire.
+
+**Notions apprises**
+- **Séparer l'information de son affichage** : le Label du message existe toujours et reçoit
+  toujours son texte (de l'éditeur ou de `partie.gd`), mais il est caché (`visible = false`).
+  Le HUD le retrouve grâce à un groupe (`get_first_node_in_group()`) et recopie son texte
+  dans le menu Pause. Ainsi, `partie.gd` n'a pas eu besoin de changer.

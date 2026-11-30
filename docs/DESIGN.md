@@ -176,6 +176,8 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   dans **toutes les salles sauf celle du mini-boss**. Il propose 3 objets ; on peut en acheter plusieurs.
 - **Salle au trésor** : un type de salle derrière les portes, avec des ennemis (2 vagues). Une fois
   vaincus, un **coffre** apparaît : on choisit **1 trésor parmi 3** (sorts et objets).
+  Ou bien on prend de l'or à la place : bouton « Prendre de l'or à la place », **10 or × le niveau
+  du joueur** (comme pour les niveaux).
 
 ### Salle d'essai (bac à sable)
 - Reliée au hub par un portail (« Salle d'essai »), elle sert à tester sans contrainte.

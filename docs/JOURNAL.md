@@ -686,3 +686,16 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   une `VBoxContainer`. On fait glisser le doigt ou on utilise la molette pour voir la suite.
 - **Remplir une liste par le code** : `Label.new()` crée une étiquette, `add_child()` l'ajoute.
   On vide la liste et on la remplit à chaque ouverture : elle est toujours à jour.
+
+---
+
+## Étape 29 (jalon 5) : De l'or au lieu d'un trésor
+
+**Ce qu'on a fait**
+- Quand on ouvre un coffre, le bouton « Prendre de l'or à la place » apparaît aussi (comme pour
+  les niveaux) : **10 or × le niveau du joueur**, au lieu d'un des 3 trésors.
+
+**Notions apprises**
+- **Réutiliser un bouton** : l'écran de choix est le même pour les niveaux, les coffres et la
+  boutique. On montre simplement le bouton dans un mode de plus (`visible = ... or ...`), et la
+  fonction `_or_de_vente()` choisit le bon réglage selon le mode.

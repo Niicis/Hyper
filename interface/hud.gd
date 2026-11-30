@@ -34,6 +34,8 @@ const COULEUR_GRISEE: Color = Color(0.5, 0.5, 0.55)
 const COULEUR_ESSENCE: Color = Color(0.45, 0.85, 1.0)
 # Or gagné en « vendant » le bonus d'un niveau : 10 × le niveau atteint.
 const OR_PAR_NIVEAU_VENDU: int = 10
+# Or gagné en « vendant » le trésor d'un coffre : 10 × le niveau du joueur.
+const OR_PAR_NIVEAU_TRESOR: int = 10
 # Essence donnée par un coffre qui n'a aucun trésor à proposer.
 const ESSENCE_COFFRE_VIDE: int = 10
 # Place de l'annonce : sur un écran large, entre la vie et le bord droit ;
@@ -108,7 +110,7 @@ func _ready() -> void:
 	ecran_pause.visible = false
 	bouton_hub.pressed.connect(_quand_bouton_hub_appuye)
 	bouton_partir.pressed.connect(_partir_boutique)
-	bouton_vendre.pressed.connect(_vendre_niveau)
+	bouton_vendre.pressed.connect(_prendre_or)
 	bouton_reprendre.pressed.connect(fermer_pause)
 	case_aide_visee.toggled.connect(Options.definir_aide_visee)
 	commandes_tactiles.pause_demandee.connect(ouvrir_pause)
@@ -295,8 +297,8 @@ func _afficher_choix(
 	sous_titre_choix.text = sous_titre
 	# La boutique a un bouton « Partir » : on peut acheter plusieurs objets, ou aucun.
 	bouton_partir.visible = mode == ModeChoix.BOUTIQUE
-	# Montée de niveau : on peut prendre de l'or au lieu d'un bonus.
-	bouton_vendre.visible = mode == ModeChoix.NIVEAU
+	# Montée de niveau ou coffre : on peut prendre de l'or au lieu du bonus ou du trésor.
+	bouton_vendre.visible = mode == ModeChoix.NIVEAU or mode == ModeChoix.TRESOR
 	bouton_vendre.text = "Prendre de l'or à la place (+%d or)" % _or_de_vente()
 	# On ne peut pas choisir tout de suite (voir DELAI_AVANT_CHOIX). Aucun bouton n'a
 	# le focus pendant ce temps : Espace ou A ne choisissent rien non plus.
@@ -395,16 +397,18 @@ func _creer_carte(bonus: Bonus) -> Button:
 	return carte
 
 
-# L'or rapporté en vendant le bonus de ce niveau.
+# L'or rapporté en vendant le bonus de ce niveau, ou le trésor de ce coffre.
 func _or_de_vente() -> int:
 	if joueur == null:
 		return 0
-	return OR_PAR_NIVEAU_VENDU * joueur.experience.niveau
+	var or_par_niveau := OR_PAR_NIVEAU_TRESOR if mode_choix == ModeChoix.TRESOR \
+		else OR_PAR_NIVEAU_VENDU
+	return or_par_niveau * joueur.experience.niveau
 
 
-# « Prendre de l'or à la place » : pas de bonus pour ce niveau, mais de l'or.
-# Les bonus proposés ne sont pas pris : ils pourront revenir aux niveaux suivants.
-func _vendre_niveau() -> void:
+# « Prendre de l'or à la place » : pas de bonus pour ce niveau (ou pas de trésor pour
+# ce coffre), mais de l'or. Ce qui était proposé n'est pas pris : ça pourra revenir plus tard.
+func _prendre_or() -> void:
 	if not _choix_possible():
 		return
 	var montant := _or_de_vente()

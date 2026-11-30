@@ -73,8 +73,9 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	for ancienne in conteneur_salle.get_children():
 		conteneur_salle.remove_child(ancienne)
 		ancienne.queue_free()
-	# call_group : appelle queue_free() sur chaque nœud du groupe « pieges ».
+	# call_group : appelle queue_free() sur chaque nœud du groupe « pieges » (et « orbes »).
 	get_tree().call_group(&"pieges", "queue_free")
+	get_tree().call_group(&"orbes", "queue_free")
 	# 2. On fabrique la nouvelle à partir d'un des plans possibles, tiré au hasard.
 	var plan: PackedScene = type.plans[hasard.randi_range(0, type.plans.size() - 1)]
 	salle_actuelle = plan.instantiate() as Salle

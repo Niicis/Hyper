@@ -103,6 +103,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 |---|---|---|
 | 🔥 **Boule de feu** | Projectile qui explose à l'impact : 20 dégâts et brûlure dans un rayon de 2,5 m | 4 s |
 | 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : 8 dégâts et très fort recul | 5 s |
+| 💧 **Torrent** | Jet d'eau : 10 dégâts et **Mouillé** | 4 s |
 | 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 5 s** (le personnage prend une teinte violette) | 12 s |
 - **Images** : chaque sort et chaque objet a un **emoji** (cartes, menus, bouton tactile du sort).
 
@@ -142,6 +143,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Arc électrique | 30 |
   | Plume du vent | 25 |
   | Sangsue | 30 |
+  | Sort Torrent | 35 |
   | Sort Surcharge | 40 |
 - **Au départ** : l'épée et le sort Boule de feu seulement, **aucun objet**. Les bonus d'éléments
   (cartes de niveau) restent tous disponibles.
@@ -200,6 +202,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | Élément | Effet sur la cible touchée |
 |---|---|
 | **Feu** | **Brûlure** : chaque coup ajoute **1 cumul (10 au plus)** ; **5 dégâts par seconde par cumul** (3 cumuls = 15/s, 10 cumuls = 50/s), pendant 3 s (un nouveau coup relance les 3 s ; tous les cumuls partent ensemble à la fin). Le mini-boss aussi est limité à 10 cumuls. |
+| **Eau** (étape 21) | **Mouillé** : 1 cumul par coup (**5 au plus**, s'efface après 4 s sans coup). À **5 cumuls**, ou quand un ennemi mouillé **meurt**, il lâche **une goutte par cumul** : elles flottent 0,5 s puis foncent sur les ennemis les plus proches (6 dégâts chacune ; sur lui-même s'il est seul). **Tous les 5 coups d'eau**, une **orbe d'eau** apparaît entre l'ennemi touché et le joueur : le joueur qui la ramasse regagne **8 PV**, l'ennemi qui la touche subit **12 dégâts** (elle s'évapore après 10 s). |
 | **Vent** | **Gros recul** : chaque coup repousse l'ennemi bien plus loin (+10 de recul). Pas de statut. |
 | **Foudre** | **1 charge de foudre** par coup. À **5 charges**, la cible est **étourdie 1 s** (elle ne bouge plus et n'attaque plus) et les charges disparaissent. Les charges s'effacent après 4 s sans nouveau coup. |
 - Les éléments, les statuts et les bonus sont des fichiers de données (`donnees/elements/`,

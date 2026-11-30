@@ -80,6 +80,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Chaîne des synergies : `Attaque.elements` -> `Coup.elements` -> la cible (composant `Statuts`)
   applique `Element.statut`. Un statut peut en déclencher un autre au maximum de cumuls.
   Nouvel élément = `donnees/elements/*.tres` + son statut + ses bonus ajoutés à `donnees/bonus/catalogue.tres`.
+- Éclatement : `Statut.scene_eclatement` (+ `attaque_eclatement`, `delai_eclatement`) : au max de cumuls
+  ou à la mort (`Statuts.eclater_tout()`), un `ProjectileChercheur` par cumul. Orbes : `Element.scene_orbe`
+  + `coups_par_orbe`, comptés par `Joueur.noter_coup_element()` (groupe `orbes`, retiré au changement de salle).
 - Dégâts dans le temps : le porteur du composant `Statuts` doit avoir `subir_degats_statut(montant, statut, source)`.
 - Version web : `export_presets.cfg` (préréglage « Web », sans threads) + workflow
   `.github/workflows/version_web.yml` (image `barichello/godot-ci:4.7.2`, GitHub Pages). Le web utilise le

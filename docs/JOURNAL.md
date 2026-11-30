@@ -544,3 +544,23 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **`find_children()`** : trouver tous les nœuds d'un type sous un nœud (ici, toutes les formes).
 - **Changer l'ambiance** : on remplace l'`Environment` du `WorldEnvironment` (le ciel, la lumière
   ambiante) et la couleur du soleil.
+
+---
+
+## Étape 21 (jalon 5) : L'élément Eau
+
+**Ce qu'on a fait**
+- L'élément **Eau** et ses 3 bonus de niveau :
+  - un coup d'eau rend l'ennemi **Mouillé** (5 cumuls au plus) ;
+  - à 5 cumuls, ou à sa mort, il lâche une **goutte par cumul**, qui fonce sur les ennemis proches ;
+  - tous les 5 coups d'eau, une **orbe d'eau** apparaît : elle soigne le joueur qui la ramasse, ou
+    blesse l'ennemi qui la touche.
+- Le sort 💧 **Torrent** (jet d'eau), à débloquer chez la Collectionneuse.
+
+**Notions apprises**
+- **Un projectile qui suit sa cible** (`ProjectileChercheur extends Projectile`) : à chaque instant,
+  il recalcule sa direction vers la cible (`direction_to`).
+- **Trier une liste** avec sa propre règle : `sort_custom()` (les ennemis du plus proche au plus loin).
+- **Des données qui décrivent un comportement** : « éclater » est un réglage du statut (scène des
+  gouttes, leurs dégâts, le délai) ; « faire des orbes » est un réglage de l'élément. Un futur élément
+  pourra les réutiliser sans nouveau code.

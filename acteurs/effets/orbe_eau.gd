@@ -1,0 +1,60 @@
+# orbe_eau.gd
+# Une orbe d'eau posée au sol (élément Eau : elle apparaît tous les 5 coups d'eau).
+# - Le joueur qui la ramasse est soigné.
+# - Un ennemi qui la touche est blessé.
+# Dans les deux cas, elle disparaît. Sinon, elle s'évapore au bout de quelques secondes,
+# ou quand on change de salle (groupe « orbes »).
+class_name OrbeEau
+extends Area3D
+
+const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
+
+## Points de vie rendus au joueur qui la ramasse.
+@export var soin: float = 8.0
+## Le coup reçu par l'ennemi qui la touche.
+@export var attaque: Attaque
+## Temps (s) avant qu'elle s'évapore.
+@export var duree_de_vie: float = 10.0
+## Temps (s) avant qu'elle soit active (juste après son apparition).
+@export var delai_armement: float = 0.4
+
+# Le joueur qui l'a créée (les ennemis blessés lui rapportent l'expérience...).
+var lanceur: Node3D = null
+var temps: float = 0.0
+
+@onready var forme: Node3D = $Forme
+
+
+func _ready() -> void:
+	add_to_group(&"orbes")
+
+
+func _physics_process(delta: float) -> void:
+	temps += delta
+	# Elle flotte doucement de haut en bas.
+	forme.position.y = 0.6 + sin(temps * 3.0) * 0.1
+	if temps >= duree_de_vie:
+		queue_free()
+		return
+	if temps < delai_armement:
+		return
+	for corps in get_overlapping_bodies():
+		if corps is Joueur and not (corps as Joueur).est_mort:
+			_soigner(corps as Joueur)
+			return
+		if corps is Ennemi and corps.is_in_group(&"ennemis"):
+			_blesser(corps as Ennemi)
+			return
+
+
+func _soigner(joueur: Joueur) -> void:
+	joueur.soigner(soin)
+	ChiffreDegats.afficher(joueur, soin, COULEUR_SOIN)
+	queue_free()
+
+
+func _blesser(ennemi: Ennemi) -> void:
+	if attaque != null:
+		var source: Node3D = lanceur if is_instance_valid(lanceur) else null
+		ennemi.recevoir_coup(attaque.creer_coup(source, ennemi.global_position - global_position))
+	queue_free()

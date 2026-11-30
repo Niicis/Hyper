@@ -68,6 +68,10 @@ func appliquer(
 		if source is Joueur:
 			Statistiques.noter_declenchement(element)
 		appliquer(statut.statut_au_max, source, element)
+	# Ou bien le statut « éclate » (mouillé : des gouttes partent vers les ennemis proches).
+	elif statut.scene_eclatement != null and actif.cumuls >= cumuls_max_de(statut):
+		_eclater(actif)
+		_retirer(statut.tag)
 	_mettre_a_jour_textes()
 
 
@@ -136,6 +140,63 @@ func couleur_dominante() -> Color:
 			return actif.statut.couleur
 		couleur = actif.statut.couleur
 	return couleur
+
+
+# À la mort du porteur : les statuts qui savent éclater éclatent (avec leurs cumuls).
+func eclater_tout() -> void:
+	for valeur in actifs.values():
+		var actif := valeur as StatutActif
+		if actif.statut.scene_eclatement != null and actif.cumuls > 0:
+			_eclater(actif)
+
+
+# Un projectile par cumul, autour du porteur ; après un court délai, chacun part vers
+# l'un des ennemis les plus proches (le 1er vers le plus proche, le 2e vers le suivant...).
+func _eclater(actif: StatutActif) -> void:
+	var porteur := get_parent() as Node3D
+	var statut := actif.statut
+	if porteur == null or statut.attaque_eclatement == null:
+		return
+	var groupe := &"ennemis" if porteur is Ennemi else &"joueur"
+	var cibles := _les_plus_proches(porteur, groupe)
+	# Personne d'autre : les gouttes retombent sur le porteur lui-même (s'il est encore là).
+	if cibles.is_empty() and porteur.is_in_group(groupe):
+		cibles.append(porteur)
+	var source: Node3D = actif.source if is_instance_valid(actif.source) else null
+	for i in actif.cumuls:
+		var projectile := statut.scene_eclatement.instantiate() as ProjectileChercheur
+		projectile.attaque = statut.attaque_eclatement
+		projectile.source = source
+		projectile.groupe_cibles = groupe
+		projectile.delai = statut.delai_eclatement
+		projectile.ignore = porteur
+		if not cibles.is_empty():
+			projectile.cible = cibles[i % cibles.size()]
+			if projectile.cible == porteur:
+				projectile.ignore = null
+		porteur.get_parent().add_child(projectile)
+		# En cercle au-dessus du porteur.
+		var angle := TAU * i / float(actif.cumuls)
+		var autour := Vector3(cos(angle) * 0.8, 1.6, sin(angle) * 0.8)
+		projectile.global_position = porteur.global_position + autour
+		projectile.reset_physics_interpolation()
+
+
+# Les autres membres du groupe, du plus proche au plus lointain.
+func _les_plus_proches(porteur: Node3D, groupe: StringName) -> Array[Node3D]:
+	var liste: Array[Node3D] = []
+	for noeud in get_tree().get_nodes_in_group(groupe):
+		var autre := noeud as Node3D
+		if autre != null and autre != porteur:
+			liste.append(autre)
+	# sort_custom : trier avec notre propre règle (ici, la distance au porteur).
+	liste.sort_custom(_plus_proche.bind(porteur.global_position))
+	return liste
+
+
+# Vrai si « a » est plus près du « centre » que « b » (règle de tri).
+func _plus_proche(a: Node3D, b: Node3D, centre: Vector3) -> bool:
+	return a.global_position.distance_to(centre) < b.global_position.distance_to(centre)
 
 
 # Retire tous les statuts (par exemple à la mort du personnage).

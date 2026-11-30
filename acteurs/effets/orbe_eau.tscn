@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dy36imphh7umq"]
+
+[ext_resource type="Script" uid="uid://dt72qok4l4bcm" path="res://acteurs/effets/orbe_eau.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+
+[sub_resource type="Resource" id="Attaque_orbe"]
+script = ExtResource("2_attaque")
+nom = "Orbe d'eau"
+degats = 12.0
+recul = 4.0
+couleur = Color(0.3, 0.6, 1, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_zone"]
+height = 2.0
+radius = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_orbe"]
+transparency = 1
+albedo_color = Color(0.35, 0.7, 1, 0.75)
+emission_enabled = true
+emission = Color(0.25, 0.55, 1, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_orbe"]
+material = SubResource("StandardMaterial3D_orbe")
+radius = 0.35
+height = 0.7
+
+[node name="OrbeEau" type="Area3D"]
+script = ExtResource("1_script")
+attaque = SubResource("Attaque_orbe")
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_zone")
+
+[node name="Forme" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_orbe")

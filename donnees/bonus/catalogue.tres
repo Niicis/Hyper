@@ -11,7 +11,10 @@
 [ext_resource type="Resource" uid="uid://bnfpb5td2m2xx" path="res://donnees/bonus/vent_combo.tres" id="9_vent_combo"]
 [ext_resource type="Resource" uid="uid://cysdy722gqiwj" path="res://donnees/bonus/vent_chargee.tres" id="10_vent_chargee"]
 [ext_resource type="Resource" uid="uid://uxmhi3obwq" path="res://donnees/bonus/vent_speciale.tres" id="11_vent_speciale"]
+[ext_resource type="Resource" uid="uid://ctxryam8ihml0" path="res://donnees/bonus/eau_combo.tres" id="12_eau_combo"]
+[ext_resource type="Resource" uid="uid://bvs0h08b34yec" path="res://donnees/bonus/eau_chargee.tres" id="13_eau_chargee"]
+[ext_resource type="Resource" uid="uid://ch0fij2xd0ies" path="res://donnees/bonus/eau_speciale.tres" id="14_eau_speciale"]
 
 [resource]
 script = ExtResource("1_script")
-bonus = Array[ExtResource("2_bonus")]([ExtResource("3_feu_combo"), ExtResource("4_feu_chargee"), ExtResource("5_feu_speciale"), ExtResource("6_foudre_combo"), ExtResource("7_foudre_chargee"), ExtResource("8_foudre_speciale"), ExtResource("9_vent_combo"), ExtResource("10_vent_chargee"), ExtResource("11_vent_speciale")])
+bonus = Array[ExtResource("2_bonus")]([ExtResource("3_feu_combo"), ExtResource("4_feu_chargee"), ExtResource("5_feu_speciale"), ExtResource("6_foudre_combo"), ExtResource("7_foudre_chargee"), ExtResource("8_foudre_speciale"), ExtResource("9_vent_combo"), ExtResource("10_vent_chargee"), ExtResource("11_vent_speciale"), ExtResource("12_eau_combo"), ExtResource("13_eau_chargee"), ExtResource("14_eau_speciale")])

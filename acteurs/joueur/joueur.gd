@@ -43,6 +43,8 @@ var invincible: bool = false
 var bonus_obtenus: Array[Bonus] = []
 # Les objets possédés pendant cette partie.
 var objets: Array[Objet] = []
+# Les coups élémentaires comptés pour les orbes : { élément -> nombre }.
+var coups_par_element: Dictionary = {}
 # L'or de la partie (il repart à zéro à chaque partie).
 var or_possede: int = 0
 # Vitesse due à un coup reçu ; elle diminue toute seule.
@@ -194,6 +196,29 @@ func gagner_or(montant: int) -> void:
 	or_possede += montant
 	Statistiques.noter_or(montant)
 	or_change.emit(or_possede)
+
+
+# Compte les coups d'un élément qui touchent : tous les « coups_par_orbe » coups,
+# une orbe de cet élément apparaît entre l'ennemi touché et le joueur (l'eau).
+func noter_coup_element(element: Element, cible: Node3D) -> void:
+	if element.scene_orbe == null:
+		return
+	var nombre: int = coups_par_element.get(element, 0) + 1
+	if nombre >= element.coups_par_orbe:
+		nombre = 0
+		_creer_orbe(element, cible)
+	coups_par_element[element] = nombre
+
+
+func _creer_orbe(element: Element, cible: Node3D) -> void:
+	var orbe := element.scene_orbe.instantiate() as Node3D
+	orbe.set("lanceur", self)
+	var vers_joueur := global_position - cible.global_position
+	vers_joueur.y = 0.0
+	var ecart := minf(1.5, vers_joueur.length() * 0.5)
+	var position_orbe := cible.global_position + vers_joueur.normalized() * ecart
+	cible.get_parent().add_child(orbe)
+	orbe.global_position = Vector3(position_orbe.x, 0.0, position_orbe.z)
 
 
 # L'Essence est permanente : elle va tout de suite dans la progression (sauvegardée).

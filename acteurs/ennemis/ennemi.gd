@@ -206,6 +206,8 @@ func recevoir_coup(coup: Coup) -> void:
 			statuts.appliquer(element.statut, coup.source, element, cumuls, duree_en_plus)
 			if coup.source is Joueur:
 				Statistiques.noter_statut_pose(element)
+				# Certains éléments font apparaître une orbe tous les quelques coups (l'eau).
+				(coup.source as Joueur).noter_coup_element(element, self)
 		if immunise:
 			ChiffreDegats.afficher_texte(self, "Immunisé", Color(0.8, 0.8, 0.85))
 		# Les objets du joueur peuvent réagir au coup (ex. l'arc électrique).
@@ -258,6 +260,8 @@ func _mourir() -> void:
 		if Jeu.en_partie:
 			GoutteEssence.repandre(self, joueur, essence_donnee)
 		joueur.notifier_ennemi_vaincu(self)
+	# Les statuts qui savent éclater (mouillé) éclatent avant de disparaître.
+	statuts.eclater_tout()
 	statuts.vider()
 	# set_deferred : on désactive la collision un peu plus tard, au bon moment pour la physique.
 	collision.set_deferred("disabled", true)

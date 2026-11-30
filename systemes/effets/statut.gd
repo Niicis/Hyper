@@ -31,3 +31,13 @@ extends Resource
 ## Si coché : les dégâts par seconde sont multipliés par le nombre de cumuls
 ## (ex. brûlure à 5/s : 3 cumuls = 15 dégâts par seconde).
 @export var degats_par_cumul: bool = false
+
+@export_group("Éclatement")
+## Si renseigné : au maximum de cumuls, ou quand son porteur meurt, le statut « éclate » :
+## un projectile par cumul (cette scène), lancé vers les ennemis les plus proches.
+## Ex. « Mouillé » : des gouttes d'eau.
+@export var scene_eclatement: PackedScene
+## Ce que font ces projectiles (dégâts, vitesse, portée).
+@export var attaque_eclatement: Attaque
+## Temps (s) pendant lequel les projectiles flottent avant de partir.
+@export var delai_eclatement: float = 0.5

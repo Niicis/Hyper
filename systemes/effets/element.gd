@@ -14,3 +14,10 @@ extends Resource
 @export var statut: Statut
 ## Recul ajouté à chaque coup (le vent repousse les ennemis bien plus loin).
 @export var recul_bonus: float = 0.0
+
+@export_group("Orbes")
+## Si renseigné : tous les « Coups Par Orbe » coups de cet élément qui touchent, une orbe
+## apparaît près de l'ennemi touché (ex. l'eau : une orbe qui soigne le joueur qui la
+## ramasse, ou blesse l'ennemi qui la touche).
+@export var scene_orbe: PackedScene
+@export var coups_par_orbe: int = 5

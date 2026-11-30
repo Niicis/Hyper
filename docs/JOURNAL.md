@@ -994,3 +994,15 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Placer des objets côte à côte** : le coffre n° i est décalé de `(i - (nombre - 1) / 2) × 3` m :
   pour 2 coffres, -1,5 m et +1,5 m, bien centrés.
+
+---
+
+## Étape 47 (jalon 5) : Pas de Shopper dans la première salle
+
+**Ce qu'on a fait**
+- Le Shopper ne vient plus jamais à la fin de la **toute première salle** de la partie (premier monde,
+  salle 1) : on n'a pas encore d'or à dépenser.
+
+**Notions apprises**
+- **Une condition de plus** : `index_monde == 0 and numero_salle == 1` dit « première salle du premier
+  monde » ; on l'ajoute au tirage du Shopper avec `and not premiere_salle`.

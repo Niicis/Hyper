@@ -188,7 +188,8 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   ou ÉLÉMENT.
 - Chaque ennemi vaincu lâche de l'**or** (5 ; élémentaires 8 ; mini-boss 40), qui vole vers le joueur
   et est ramassé automatiquement. L'or appartient à la partie (remis à zéro au hub).
-- Le **Shopper** (PNJ marchand) apparaît **au hasard** (30 % de chance) quand une salle est terminée,
+- Le **Shopper** (PNJ marchand) apparaît **au hasard** (30 % de chance ; **jamais dans la toute première
+  salle** de la partie, étape 47) quand une salle est terminée,
   dans **toutes les salles sauf celle du mini-boss**. Il propose 3 objets ; on peut en acheter plusieurs.
 - **Salle au trésor** : un type de salle derrière les portes, avec des ennemis (2 vagues). Une fois
   vaincus, un **coffre** apparaît : on choisit **1 trésor parmi 3** (sorts et objets).

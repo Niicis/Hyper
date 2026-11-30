@@ -203,7 +203,9 @@ func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 			_afficher("Salle terminée ! Ouvre les %d coffres, puis choisis ta prochaine salle." % nombre)
 		else:
 			_afficher("Salle terminée ! Ouvre le coffre, puis choisis ta prochaine salle.")
-	if scene_shopper != null and hasard.randf() < chance_boutique:
+	# Pas de Shopper dans la toute première salle de la partie (on n'a encore rien gagné).
+	var premiere_salle := index_monde == 0 and numero_salle == 1
+	if scene_shopper != null and not premiere_salle and hasard.randf() < chance_boutique:
 		var shopper := scene_shopper.instantiate() as Node3D
 		# Rien à vendre (aucun objet débloqué chez la Collectionneuse) : il ne vient pas.
 		var a_vendre: bool = shopper.call("a_quelque_chose_a_vendre", joueur)

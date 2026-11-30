@@ -103,6 +103,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 |---|---|---|
 | 🔥 **Boule de feu** | Projectile qui explose à l'impact : 20 dégâts et brûlure dans un rayon de 2,5 m | 4 s |
 | 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : 8 dégâts et très fort recul | 5 s |
+| 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 10 s** (le personnage prend une teinte violette) | 20 s |
 - **Images** : chaque sort et chaque objet a un **emoji** (cartes, menus, bouton tactile du sort).
 
 ### Objets
@@ -119,6 +120,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | 🌀 Œil du cyclone | Élémentaire | Vent : recul +50 % | 30 |
 | 👢 Bottes de braise | Roulade | La roulade laisse une traînée de feu | 50 |
 | 🌪 Roulade tempête | Roulade | La roulade repousse les ennemis traversés | 40 |
+| 🪶 Plume du vent | Roulade | **1 roulade de plus d'affilée** (2 roulades, puis elles reviennent une par une) | 45 |
 
 ### Progression entre les parties : l'Essence et la Collectionneuse (étape 15)
 - **L'Essence** est la monnaie **permanente**. Elle est lâchée par les ennemis vaincus **pendant une
@@ -137,6 +139,8 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Bottes de braise, Lame ardente | 30 |
   | Braise contagieuse | 25 |
   | Arc électrique | 30 |
+  | Plume du vent | 25 |
+  | Sort Surcharge | 40 |
 - **Au départ** : l'épée et le sort Boule de feu seulement, **aucun objet**. Les bonus d'éléments
   (cartes de niveau) restent tous disponibles.
 - Ce qui n'est pas débloqué n'apparaît ni dans les coffres ni chez le Shopper, et ne peut pas être

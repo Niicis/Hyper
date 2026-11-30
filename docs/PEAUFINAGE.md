@@ -24,6 +24,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   par niveau, brûlure (5/s par cumul, 10 cumuls au plus, pendant 3 s : très forte, et le joueur
   peut lui aussi cumuler la brûlure des élémentaires de feu), foudre (5 charges, 1 s d'étourdissement, 4 s avant effacement),
   vagues des salles, fréquence des fontaines, soin (50 %), mini-boss (500 PV, dégâts, rythme).
+- **Surcharge** (+30 % vitesse et attaque, 10 s, recharge 20 s) et **Plume du vent** (+1 roulade) :
+  à équilibrer.
 - **Vendre un niveau** (10 or × niveau) : prix à équilibrer avec ceux du Shopper.
 - **Plus de 6 niveaux** dans une partie : une fois les 6 bonus pris, les niveaux suivants ne proposent plus rien.
 

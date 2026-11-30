@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Sort" format=3 uid="uid://clvlgqebs3i00"]
+
+[ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://cbxiq1twyeage" path="res://donnees/statuts/surcharge.tres" id="2_statut"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Surcharge"
+description = "La foudre parcourt ton corps : tu te déplaces et tu attaques 30 % plus vite pendant 10 s."
+couleur = Color(0.8, 0.7, 1, 1)
+statut_lanceur = ExtResource("2_statut")
+recharge = 20.0
+icone = "🌩"

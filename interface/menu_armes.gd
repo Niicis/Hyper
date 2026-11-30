@@ -327,6 +327,17 @@ func _choisir_sort_de_depart(sort: Sort) -> void:
 func _decrire_sort(sort: Sort) -> String:
 	var attaque := sort.attaque
 	var morceaux := PackedStringArray()
+	if attaque == null:
+		# Sort d'amélioration : on décrit son statut.
+		var statut := sort.statut_lanceur
+		if statut != null:
+			if statut.facteur_vitesse != 1.0:
+				morceaux.append("déplacement %s" % _pourcentage(statut.facteur_vitesse))
+			if statut.facteur_vitesse_attaque != 1.0:
+				morceaux.append("attaque %s" % _pourcentage(statut.facteur_vitesse_attaque))
+			morceaux.append("pendant %s s" % _nombre(statut.duree))
+		morceaux.append("recharge %s s" % _nombre(sort.recharge))
+		return " · ".join(morceaux)
 	morceaux.append("%d dégâts" % roundi(attaque.degats))
 	if attaque.scene_projectile != null and attaque.rayon_explosion > 0.0:
 		morceaux.append("explosion de %s m" % _nombre(attaque.rayon_explosion))
@@ -338,6 +349,12 @@ func _decrire_sort(sort: Sort) -> String:
 		morceaux.append(element.nom)
 	morceaux.append("recharge %s s" % _nombre(sort.recharge))
 	return " · ".join(morceaux)
+
+
+# 1.3 -> « +30 % » ; 0.5 -> « -50 % ».
+func _pourcentage(facteur: float) -> String:
+	var ecart := roundi((facteur - 1.0) * 100.0)
+	return ("+%d %%" if ecart >= 0 else "%d %%") % ecart
 
 
 # 2.5 -> « 2,5 » ; 4.0 -> « 4 ».

@@ -3,6 +3,8 @@
 # puis un temps de recharge. Le joueur a un seul sort à la fois.
 # L'effet du sort est décrit par une Attaque : une zone devant soi (comme un coup
 # d'épée), ou un projectile si l'attaque a une « Scene Projectile ».
+# Un sort d'amélioration (ex. Surcharge) n'a pas d'attaque : il pose un statut
+# sur le joueur lui-même (« Statut Lanceur »), par exemple plus de vitesse.
 # Ajouter un sort = créer un fichier .tres dans donnees/sorts/.
 class_name Sort
 extends Resource
@@ -13,8 +15,10 @@ extends Resource
 @export var couleur: Color = Color(1, 1, 1)
 ## Son « image » : un emoji (ex. 🔥), qui doit faire partie de la police des emojis.
 @export var icone: String = ""
-## L'effet du sort (dégâts, zone, éléments, projectile...).
+## L'effet du sort (dégâts, zone, éléments, projectile...). Vide pour un sort d'amélioration.
 @export var attaque: Attaque
+## Sort d'amélioration : le statut posé sur le joueur qui lance le sort.
+@export var statut_lanceur: Statut
 ## Temps (s) avant de pouvoir relancer le sort.
 @export var recharge: float = 4.0
 

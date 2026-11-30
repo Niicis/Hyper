@@ -13,6 +13,8 @@
 [ext_resource type="Resource" uid="uid://ba15j5r0o80mp" path="res://donnees/objets/lame_ardente.tres" id="11_lame_ardente"]
 [ext_resource type="Resource" uid="uid://dfbnat5sj66fb" path="res://donnees/objets/braise_contagieuse.tres" id="30_braise_contagieuse"]
 [ext_resource type="Resource" uid="uid://txjqf05ikin6" path="res://donnees/objets/arc_electrique.tres" id="31_arc_electrique"]
+[ext_resource type="Resource" uid="uid://clvlgqebs3i00" path="res://donnees/sorts/surcharge.tres" id="40_surcharge"]
+[ext_resource type="Resource" uid="uid://161iveift4rb" path="res://donnees/objets/plume_du_vent.tres" id="41_plume_du_vent"]
 
 [sub_resource type="Resource" id="Deblocage_jet"]
 script = ExtResource("2_deblocage")
@@ -70,6 +72,16 @@ script = ExtResource("2_deblocage")
 contenu = ExtResource("31_arc_electrique")
 prix = 30
 
+[sub_resource type="Resource" id="Deblocage_surcharge"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("40_surcharge")
+prix = 40
+
+[sub_resource type="Resource" id="Deblocage_plume_du_vent"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("41_plume_du_vent")
+prix = 25
+
 [resource]
 script = ExtResource("1_script")
-deblocages = Array[ExtResource("2_deblocage")]([SubResource("Deblocage_jet"), SubResource("Deblocage_bourrasque"), SubResource("Deblocage_coupe_du_vainqueur"), SubResource("Deblocage_oeil_du_cyclone"), SubResource("Deblocage_roulade_tempete"), SubResource("Deblocage_braises_tenaces"), SubResource("Deblocage_conducteur"), SubResource("Deblocage_bottes_de_braise"), SubResource("Deblocage_lame_ardente"), SubResource("Deblocage_braise_contagieuse"), SubResource("Deblocage_arc_electrique")])
+deblocages = Array[ExtResource("2_deblocage")]([SubResource("Deblocage_jet"), SubResource("Deblocage_bourrasque"), SubResource("Deblocage_coupe_du_vainqueur"), SubResource("Deblocage_oeil_du_cyclone"), SubResource("Deblocage_roulade_tempete"), SubResource("Deblocage_braises_tenaces"), SubResource("Deblocage_conducteur"), SubResource("Deblocage_bottes_de_braise"), SubResource("Deblocage_lame_ardente"), SubResource("Deblocage_braise_contagieuse"), SubResource("Deblocage_arc_electrique"), SubResource("Deblocage_surcharge"), SubResource("Deblocage_plume_du_vent")])

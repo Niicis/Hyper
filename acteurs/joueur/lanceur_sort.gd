@@ -49,7 +49,14 @@ func peut_lancer() -> bool:
 func lancer() -> void:
 	# Le sort coupe la fin d'une attaque d'épée (comme la roulade).
 	joueur.combat.interrompre()
+	recharge_restante = sort.recharge
+	# Sort d'amélioration : un statut sur le joueur lui-même.
+	if sort.statut_lanceur != null:
+		joueur.statuts.appliquer(sort.statut_lanceur, joueur)
+		ChiffreDegats.afficher_texte(joueur, sort.statut_lanceur.nom, sort.couleur)
 	var attaque := sort.attaque
+	if attaque == null:
+		return
 	var direction := joueur.direction_regard()
 	if attaque.scene_projectile != null:
 		# Sort à projectile (boule de feu...).
@@ -69,7 +76,6 @@ func lancer() -> void:
 				cible.call("recevoir_coup", coup)
 		visuel_arc.montrer(attaque, 0.5)
 		temps_visuel = 0.3
-	recharge_restante = sort.recharge
 
 
 # De 0 (vient d'être lancé) à 1 (prêt), pour l'affichage de la recharge.

@@ -287,6 +287,7 @@ func _draw() -> void:
 			_dessiner_bouton(bouton)
 	if joueur == null:
 		return
+	_dessiner_charges_roulade()
 	# Les recharges : celle de l'attaque spéciale et celle du sort.
 	_dessiner_recharge(
 		bouton_speciale, 1.0 - joueur.combat.progression_recharge_speciale(),
@@ -344,6 +345,23 @@ func _dessiner_recharge(bouton: BoutonTactile, reste: float, secondes: float) ->
 		points.append(centre + Vector2.from_angle(angle) * bouton.rayon)
 	draw_colored_polygon(points, COULEUR_RECHARGE)
 	_ecrire(_texte_secondes(secondes), centre, 24, COULEUR_TEXTE)
+
+
+# Avec plusieurs roulades d'affilée (Plume du vent...) : un petit rond par roulade
+# sous le bouton, plein si elle est disponible.
+func _dessiner_charges_roulade() -> void:
+	var roulade := joueur.roulade
+	if roulade.charges_max <= 1:
+		return
+	var ecart := 16.0
+	var depart_x := bouton_roulade.centre.x - ecart * (roulade.charges_max - 1) / 2.0
+	var y := bouton_roulade.centre.y + bouton_roulade.rayon + 12.0
+	for i in roulade.charges_max:
+		var point := Vector2(depart_x + ecart * i, y)
+		if i < roulade.charges:
+			draw_circle(point, 5.0, bouton_roulade.couleur)
+		else:
+			draw_arc(point, 5.0, 0.0, TAU, 16, bouton_roulade.couleur, 2.0)
 
 
 # 3.4 s -> « 4 » ; sous une seconde : 0.6 s -> « 0,6 ».

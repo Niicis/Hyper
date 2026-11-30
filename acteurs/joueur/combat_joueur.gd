@@ -149,7 +149,7 @@ func _lire_commandes(delta: float) -> void:
 			demande_suivante = true
 
 	if en_charge:
-		charge += delta
+		charge += delta * joueur.statuts.facteur_vitesse_attaque()
 		if not Input.is_action_pressed("attaque"):
 			# Le bouton vient d'être relâché.
 			en_charge = false
@@ -226,7 +226,9 @@ func _avancer_attaque(delta: float) -> void:
 	if etat == Etat.LIBRE:
 		temps_depuis_attaque += delta
 		return
-	temps_dans_etat += delta
+	# Une vitesse d'attaque plus grande (sort Surcharge...) fait passer les phases plus vite.
+	var vitesse_attaque := joueur.statuts.facteur_vitesse_attaque()
+	temps_dans_etat += delta * vitesse_attaque
 	var attaque := attaque_en_cours
 	match etat:
 		Etat.PREPARATION:
@@ -242,7 +244,8 @@ func _avancer_attaque(delta: float) -> void:
 		Etat.ACTIVE:
 			if attaque.avancee > 0.0:
 				# Vitesse = distance / temps : on parcourt « avancee » mètres pendant le coup.
-				var vitesse_elan := attaque.avancee / maxf(attaque.duree_active, 0.01)
+				# (× vitesse d'attaque : le coup va plus vite mais parcourt la même distance.)
+				var vitesse_elan := attaque.avancee / maxf(attaque.duree_active, 0.01) * vitesse_attaque
 				joueur.elan = joueur.direction_regard() * vitesse_elan
 			if attaque.est_au_corps_a_corps():
 				_toucher_les_cibles()

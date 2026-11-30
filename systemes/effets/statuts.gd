@@ -105,12 +105,21 @@ func _source_immobilisation() -> Node3D:
 	return null
 
 
-# Multiplicateur de vitesse : le produit de tous les ralentissements.
+# Multiplicateur de vitesse : le produit de tous les ralentissements (et accélérations).
 func facteur_vitesse() -> float:
 	var facteur := 1.0
 	for valeur in actifs.values():
 		var actif := valeur as StatutActif
 		facteur *= actif.statut.facteur_vitesse
+	return facteur
+
+
+# Multiplicateur de vitesse d'attaque : le produit de tous les statuts (1 = normale).
+func facteur_vitesse_attaque() -> float:
+	var facteur := 1.0
+	for valeur in actifs.values():
+		var actif := valeur as StatutActif
+		facteur *= actif.statut.facteur_vitesse_attaque
 	return facteur
 
 

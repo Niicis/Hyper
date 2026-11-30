@@ -18,8 +18,10 @@ extends Resource
 @export var degats_par_seconde: float = 0.0
 ## Si vrai, la cible ne peut plus bouger ni attaquer.
 @export var immobilise: bool = false
-## Vitesse de la cible : 1 = normale, 0,5 = moitié moins vite.
-@export_range(0.0, 1.0) var facteur_vitesse: float = 1.0
+## Vitesse de déplacement : 1 = normale, 0,5 = moitié moins vite, 1,3 = 30 % plus vite.
+@export_range(0.0, 3.0) var facteur_vitesse: float = 1.0
+## Vitesse d'attaque (joueur) : 1 = normale, 1,3 = coups 30 % plus rapides.
+@export_range(0.1, 3.0) var facteur_vitesse_attaque: float = 1.0
 
 @export_group("Cumuls")
 ## Nombre maximum de cumuls (« stacks »). 1 = pas de cumul.

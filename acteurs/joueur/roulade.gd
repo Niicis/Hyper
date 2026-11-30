@@ -3,6 +3,8 @@
 # (ou droit devant si on ne touche à rien). Pendant presque toute la
 # roulade, le joueur est invulnérable : c'est la réponse aux attaques
 # annoncées des ennemis. Ensuite, il faut attendre un peu avant de recommencer.
+# Le joueur a des « charges » de roulade : 1 au départ (des objets en ajoutent).
+# Chaque roulade en utilise une ; elles reviennent une par une, toutes les « recharge » secondes.
 class_name Roulade
 extends Node
 
@@ -10,14 +12,18 @@ extends Node
 @export var distance: float = 4.0
 ## Durée de la roulade, en secondes.
 @export var duree: float = 0.35
-## Temps d'attente (s) après une roulade avant de pouvoir en refaire une.
+## Temps (s) pour récupérer une roulade après l'avoir utilisée.
 @export var recharge: float = 0.8
+## Nombre de roulades possibles d'affilée (les objets peuvent en ajouter).
+@export var charges_max: int = 1
 ## Part de la roulade (depuis le début) pendant laquelle on est invulnérable.
 @export_range(0.0, 1.0) var part_invulnerable: float = 0.8
 
 var en_cours: bool = false
 var temps: float = 0.0
 var recharge_restante: float = 0.0
+# Les roulades disponibles en ce moment.
+var charges: int = 1
 var direction: Vector3 = Vector3.ZERO
 # Les ennemis déjà touchés par un effet de cette roulade (objets de roulade).
 var deja_touches: Array[Node3D] = []
@@ -25,8 +31,17 @@ var deja_touches: Array[Node3D] = []
 @onready var joueur: Joueur = get_parent() as Joueur
 
 
+func _ready() -> void:
+	charges = charges_max
+
+
 func _physics_process(delta: float) -> void:
-	recharge_restante = maxf(recharge_restante - delta, 0.0)
+	# Hors roulade, les charges utilisées reviennent une par une.
+	if not en_cours and charges < charges_max:
+		recharge_restante -= delta
+		if recharge_restante <= 0.0:
+			charges += 1
+			recharge_restante = recharge if charges < charges_max else 0.0
 	if en_cours:
 		_avancer(delta)
 	elif Input.is_action_just_pressed("esquive") and peut_rouler():
@@ -36,7 +51,7 @@ func _physics_process(delta: float) -> void:
 func peut_rouler() -> bool:
 	# Pas pendant qu'un coup part : seulement libre, ou en fin d'attaque.
 	return (
-		recharge_restante <= 0.0
+		charges > 0
 		and not joueur.est_mort
 		and not joueur.statuts.est_immobilise()
 		and joueur.combat.peut_etre_interrompu()
@@ -46,6 +61,7 @@ func peut_rouler() -> bool:
 func _commencer() -> void:
 	# La roulade annule la fin de l'attaque en cours (c'est plus réactif).
 	joueur.combat.interrompre()
+	charges -= 1
 	direction = joueur.direction_commandes()
 	if direction.length() < 0.1:
 		direction = joueur.direction_regard()
@@ -85,4 +101,6 @@ func arreter() -> void:
 	joueur.peut_tourner = true
 	joueur.facteur_vitesse = 1.0
 	joueur.corps.rotation.x = 0.0
-	recharge_restante = recharge
+	# Le compte à rebours pour récupérer la roulade commence (s'il ne tourne pas déjà).
+	if recharge_restante <= 0.0:
+		recharge_restante = recharge

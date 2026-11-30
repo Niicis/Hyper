@@ -490,3 +490,24 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Une exception bien placée** : la résistance du mini-boss (« il faut 4 fois plus de cumuls ») ne vaut
   que pour les statuts qui en déclenchent un autre (foudre → étourdi), sinon il aurait pu cumuler
   40 brûlures.
+
+---
+
+## Étape 18 (jalon 5) : Plume du vent et sort Surcharge
+
+**Ce qu'on a fait**
+- 🪶 **Plume du vent** (objet) : une roulade de plus d'affilée. Au tactile, de petits ronds sous le
+  bouton Roulade montrent les roulades disponibles.
+- 🌩 **Surcharge** (sort de foudre) : +30 % de vitesse de déplacement et d'attaque pendant 10 s,
+  recharge 20 s.
+- Les deux sont à débloquer chez la Collectionneuse.
+
+**Notions apprises**
+- **Des « charges »** : au lieu d'un simple temps d'attente, la roulade a un nombre de charges.
+  Chaque roulade en utilise une, et elles reviennent une par une. Un objet n'a qu'à augmenter
+  `charges_max`.
+- **Un sort qui agit sur soi** : le sort pose un **statut** sur le joueur (comme la brûlure sur un
+  ennemi), mais un statut « positif » : sa vitesse est multipliée par 1,3 au lieu d'être réduite.
+  Le système de statuts (durée, texte au-dessus de la tête, couleur) sert donc aussi aux bonus.
+- **Accélérer le temps d'une action** : les coups vont plus vite en faisant avancer leur chronomètre
+  plus vite (`temps_dans_etat += delta × vitesse d'attaque`).

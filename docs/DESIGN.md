@@ -179,6 +179,9 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - Chaque ennemi vaincu rapporte **10 points d'expérience** à celui qui l'a terminé (dégâts de brûlure compris).
 - Niveau 2 à 20 points, puis 40, 60… de plus à chaque niveau (environ 6 niveaux par partie).
 - À chaque niveau, le jeu se met en pause et propose **3 bonus tirés au hasard** : le joueur en choisit **1**.
+- Ou bien il **vend** l'amélioration : bouton « Prendre de l'or à la place », qui rapporte
+  **10 or × le niveau atteint** (niveau 2 : 20 or ; niveau 5 : 50 or). Les bonus non pris peuvent
+  revenir aux niveaux suivants.
 - Pour l'instant, les bonus sont uniquement des **éléments sur une partie du set d'attaques**
   (combo, attaque chargée ou attaque spéciale) : 3 éléments × 3 parties = 9 bonus. Un bonus déjà pris
   n'est plus proposé.

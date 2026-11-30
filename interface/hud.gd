@@ -3,7 +3,8 @@
 # - en haut à gauche : vie, expérience, or, éléments de l'arme et objets ;
 # - en bas à gauche : l'aide des commandes ; en bas à droite : le sort et sa recharge
 #   (au tactile, ces deux-là sont remplacés par les commandes tactiles) ;
-# - l'écran de choix, qui sert à trois choses : choisir 1 bonus parmi 3 (niveau),
+# - l'écran de choix, qui sert à trois choses : choisir 1 bonus parmi 3 (niveau ;
+#   on peut aussi le « vendre » : prendre de l'or à la place),
 #   1 trésor parmi 3 (coffre), ou acheter des objets (boutique du Shopper) ;
 # - l'écran de fin de partie (« Tu es mort » ou « Victoire ! ») avec le tableau
 #   des statistiques et le bouton de retour au hub ;
@@ -26,6 +27,8 @@ const COULEUR_SECTION: Color = Color(1, 0.85, 0.35)
 const COULEUR_TEXTE: Color = Color(0.9, 0.9, 0.95)
 const COULEUR_GRISEE: Color = Color(0.5, 0.5, 0.55)
 const COULEUR_ESSENCE: Color = Color(0.45, 0.85, 1.0)
+# Or gagné en « vendant » le bonus d'un niveau : 10 × le niveau atteint.
+const OR_PAR_NIVEAU_VENDU: int = 10
 # Essence donnée par un coffre qui n'a aucun trésor à proposer.
 const ESSENCE_COFFRE_VIDE: int = 10
 # Place de l'annonce : sur un écran large, entre la vie et le bord droit ;
@@ -64,6 +67,7 @@ var offres_affichees: Array[Bonus] = []
 @onready var sous_titre_choix: Label = $EcranNiveau/Defilement/Centre/Boite/SousTitre
 @onready var cartes: BoxContainer = $EcranNiveau/Defilement/Centre/Boite/Cartes
 @onready var bouton_partir: Button = $EcranNiveau/Defilement/Centre/Boite/BoutonPartir
+@onready var bouton_vendre: Button = $EcranNiveau/Defilement/Centre/Boite/BoutonVendre
 @onready var annonce: Label = $Annonce
 @onready var ecran_fin: Control = $EcranFin
 @onready var titre_fin: Label = $EcranFin/Defilement/Centre/Boite/Titre
@@ -87,6 +91,7 @@ func _ready() -> void:
 	ecran_pause.visible = false
 	bouton_hub.pressed.connect(_quand_bouton_hub_appuye)
 	bouton_partir.pressed.connect(_fermer_choix)
+	bouton_vendre.pressed.connect(_vendre_niveau)
 	bouton_reprendre.pressed.connect(fermer_pause)
 	case_aide_visee.toggled.connect(Options.definir_aide_visee)
 	commandes_tactiles.pause_demandee.connect(ouvrir_pause)
@@ -277,6 +282,9 @@ func _afficher_choix(
 	sous_titre_choix.text = sous_titre
 	# La boutique a un bouton « Partir » : on peut acheter plusieurs objets, ou aucun.
 	bouton_partir.visible = mode == ModeChoix.BOUTIQUE
+	# Montée de niveau : on peut prendre de l'or au lieu d'un bonus.
+	bouton_vendre.visible = mode == ModeChoix.NIVEAU
+	bouton_vendre.text = "Prendre de l'or à la place (+%d or)" % _or_de_vente()
 	ecran_niveau.visible = true
 	_remplir_cartes()
 
@@ -350,6 +358,22 @@ func _creer_carte(bonus: Bonus) -> Button:
 	carte.add_theme_stylebox_override("focus", cadre_actif)
 	carte.add_theme_stylebox_override("pressed", cadre_actif)
 	return carte
+
+
+# L'or rapporté en vendant le bonus de ce niveau.
+func _or_de_vente() -> int:
+	if joueur == null:
+		return 0
+	return OR_PAR_NIVEAU_VENDU * joueur.experience.niveau
+
+
+# « Prendre de l'or à la place » : pas de bonus pour ce niveau, mais de l'or.
+# Les bonus proposés ne sont pas pris : ils pourront revenir aux niveaux suivants.
+func _vendre_niveau() -> void:
+	var montant := _or_de_vente()
+	joueur.gagner_or(montant)
+	ChiffreDegats.afficher_texte(joueur, "+%d or" % montant, PieceOr.COULEUR_OR)
+	_fermer_choix()
 
 
 func _choisir_bonus(bonus: Bonus) -> void:

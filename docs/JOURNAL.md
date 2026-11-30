@@ -446,3 +446,16 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Une fonction pour deux usages** : `_dessiner_recharge(bouton, reste, secondes)` dessine la recharge
   de n'importe quel bouton ; on l'appelle pour la Spéciale et pour le Sort.
 - **Arrondir** : `ceili(3.4)` donne 4 (arrondi au-dessus), pour afficher « 4 » tant qu'il reste plus de 3 s.
+
+---
+
+## Étape 17 (jalon 5) : Vendre une amélioration de niveau
+
+**Ce qu'on a fait**
+- À la montée de niveau, un bouton « Prendre de l'or à la place (+X or) » : on renonce au bonus et on
+  gagne 10 or × le niveau atteint.
+
+**Notions apprises**
+- **Ajouter une possibilité sans tout refaire** : un bouton de plus dans la scène (`BoutonVendre`),
+  affiché seulement dans le mode « niveau » de l'écran de choix (`visible = mode == ModeChoix.NIVEAU`),
+  et une petite fonction qui donne l'or puis ferme l'écran comme après un choix.

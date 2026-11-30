@@ -23,6 +23,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Équilibrage** des valeurs : dégâts et rythme de l'épée, points de vie, expérience par ennemi et
   par niveau, brûlure (5/s pendant 3 s), foudre (5 charges, 1 s d'étourdissement, 4 s avant effacement),
   vagues des salles, fréquence des fontaines, soin (50 %), mini-boss (500 PV, dégâts, rythme).
+- **Vendre un niveau** (10 or × niveau) : prix à équilibrer avec ceux du Shopper.
 - **Plus de 6 niveaux** dans une partie : une fois les 6 bonus pris, les niveaux suivants ne proposent plus rien.
 
 ## Maîtrise des armes

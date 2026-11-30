@@ -52,10 +52,10 @@ func quand_statut_pose(_joueur: Joueur, _ennemi: Ennemi, _statut: Statut) -> voi
 	pass
 
 
-# Quand le joueur lance une attaque (arme) ou un sort offensif : l'objet peut renforcer
-# TOUS les coups de cette attaque, projectiles compris. Renvoie un multiplicateur de
-# dégâts (1 = rien ; 1,9 = + 90 %). Ex. les Gantelets de force.
-func quand_attaque_lancee(_joueur: Joueur) -> float:
+# Quand le joueur lance une attaque (arme) ou un sort offensif (« par_sort » vrai) : l'objet
+# peut renforcer TOUS les coups de cette attaque, projectiles compris. Renvoie un
+# multiplicateur de dégâts (1 = rien ; 1,9 = + 90 %). Ex. les Gantelets de force.
+func quand_attaque_lancee(_joueur: Joueur, _par_sort: bool) -> float:
 	return 1.0
 
 
@@ -71,13 +71,14 @@ func pendant_roulade(_joueur: Joueur, _delta: float) -> void:
 
 # --- Outils pour les objets -------------------------------------------------------------
 
-# Le joueur lance une attaque ou un sort offensif : le multiplicateur de dégâts de tous
-# les coups de cette attaque, donné par ses objets (ex. la Force des Gantelets).
-# « static » : on l'appelle sur la classe, Objet.multiplicateur_attaque_lancee(joueur).
-static func multiplicateur_attaque_lancee(joueur: Joueur) -> float:
+# Le joueur lance une attaque (par_sort faux) ou un sort offensif (par_sort vrai) : le
+# multiplicateur de dégâts de tous les coups de cette attaque, donné par ses objets
+# (ex. la Force des Gantelets). « static » : on l'appelle sur la classe,
+# Objet.multiplicateur_attaque_lancee(joueur, false).
+static func multiplicateur_attaque_lancee(joueur: Joueur, par_sort: bool) -> float:
 	var multiplicateur := 1.0
 	for objet in joueur.objets:
-		multiplicateur *= objet.quand_attaque_lancee(joueur)
+		multiplicateur *= objet.quand_attaque_lancee(joueur, par_sort)
 	return multiplicateur
 
 

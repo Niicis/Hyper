@@ -106,7 +106,7 @@ func lancer() -> void:
 	if attaque == null:
 		return
 	# Les objets du joueur peuvent renforcer ce sort (ex. la Force).
-	var multiplicateur := Objet.multiplicateur_attaque_lancee(joueur)
+	var multiplicateur := Objet.multiplicateur_attaque_lancee(joueur, true)
 	var direction := joueur.direction_regard()
 	if attaque.scene_projectile != null:
 		# Sort à projectile (boule de feu...).

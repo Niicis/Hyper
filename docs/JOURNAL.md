@@ -969,3 +969,16 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   pas ; sans couleur, c'est le jaune habituel.
 - **Tester un événement rare** : dans Godot, ouvre `donnees/evenements/maison_de_monstres.tres`,
   mets « Chance » à 1 (toujours), teste, puis remets 0,1.
+
+---
+
+## Étape 45 (jalon 5) : La Force, seulement pour les attaques
+
+**Ce qu'on a fait**
+- Les **Gantelets de force** ne concernent plus que les **attaques de l'arme** (combo, attaque
+  chargée, spéciale). Un sort lancé ne dépense plus la Force : elle attend la prochaine attaque.
+
+**Notions apprises**
+- **Donner plus d'informations à un crochet** : `quand_attaque_lancee(joueur, par_sort)` dit
+  maintenant si c'est un sort. Chaque objet décide quoi en faire ; les Gantelets ont une case
+  « Aussi Les Sorts » (décochée) si on veut un jour un objet qui marche avec les deux.

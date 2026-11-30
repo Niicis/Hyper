@@ -7,8 +7,9 @@
 script = ExtResource("1_script")
 statut = ExtResource("2_force")
 bonus_par_cumul = 0.3
+aussi_les_sorts = false
 prix = 90
 nom = "Gantelets de force"
-description = "Chaque roulade te donne 1 cumul de Force (10 au plus, perdus 5 s après le dernier). Ta prochaine attaque ou ton prochain sort les dépense : +30 % de dégâts par cumul."
+description = "Chaque roulade te donne 1 cumul de Force (10 au plus, perdus 5 s après le dernier). Ta prochaine attaque (pas les sorts) les dépense : +30 % de dégâts par cumul."
 couleur = Color(1, 0.6, 0.2, 1)
 icone = "🧤"

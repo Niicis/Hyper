@@ -216,7 +216,7 @@ func _lancer(attaque: Attaque, enchainable: bool, partie: Arme.Partie) -> void:
 	demande_suivante = false
 	cibles_touchees.clear()
 	# Les objets du joueur peuvent renforcer toute cette attaque (ex. la Force).
-	multiplicateur_degats = Objet.multiplicateur_attaque_lancee(joueur)
+	multiplicateur_degats = Objet.multiplicateur_attaque_lancee(joueur, false)
 	joueur.facteur_vitesse = attaque.facteur_deplacement
 	_changer_etat(Etat.PREPARATION)
 

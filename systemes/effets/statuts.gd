@@ -72,6 +72,14 @@ func cumuls_max_de(statut: Statut) -> int:
 	return statut.cumuls_max * maxi(multiplicateur_cumuls, 1)
 
 
+# Le nombre de cumuls de ce statut en ce moment (0 s'il n'est pas actif).
+func cumuls_de(statut: Statut) -> int:
+	if statut == null:
+		return 0
+	var actif := actifs.get(statut.tag) as StatutActif
+	return actif.cumuls if actif != null else 0
+
+
 func a_le_statut(tag: StringName) -> bool:
 	return actifs.has(tag)
 

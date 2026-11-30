@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ObjetTransmissionStatut" format=3 uid="uid://dfbnat5sj66fb"]
+
+[ext_resource type="Script" uid="uid://f8c7lj1nabj0" path="res://systemes/objets/objet_transmission_statut.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="2_element"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_element")
+portee = 8.0
+prix = 40
+nom = "Braise contagieuse"
+description = "Quand un ennemi meurt, ses brûlures passent à l'ennemi le plus proche."
+couleur = Color(1, 0.5, 0.15, 1)
+icone = "🦠"

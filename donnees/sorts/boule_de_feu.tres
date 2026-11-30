@@ -33,3 +33,4 @@ description = "Lance une boule de feu qui explose à l'impact et enflamme tous l
 couleur = Color(1, 0.42, 0.12, 1)
 attaque = SubResource("Resource_attaque")
 recharge = 4.0
+icone = "🔥"

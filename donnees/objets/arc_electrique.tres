@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ObjetArcElementaire" format=3 uid="uid://txjqf05ikin6"]
+
+[ext_resource type="Script" uid="uid://byl7uqdsfqfvi" path="res://systemes/objets/objet_arc_elementaire.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="2_element"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_element")
+degats_par_cumul = 1.0
+portee = 8.0
+prix = 45
+nom = "Arc électrique"
+description = "Quand tu touches un ennemi chargé de foudre, l'ennemi le plus proche de lui subit 1 dégât par charge."
+couleur = Color(0.7, 0.6, 1, 1)
+icone = "⚡"

@@ -208,13 +208,17 @@ func recevoir_coup(coup: Coup) -> void:
 				Statistiques.noter_statut_pose(element)
 		if immunise:
 			ChiffreDegats.afficher_texte(self, "Immunisé", Color(0.8, 0.8, 0.85))
+		# Les objets du joueur peuvent réagir au coup (ex. l'arc électrique).
+		if coup.source is Joueur:
+			(coup.source as Joueur).notifier_coup_porte(self, coup)
 
 
-# Pose un élément sans coup ni dégâts (ex. une traînée de feu au sol).
-func appliquer_element(element: Element, source: Node3D) -> void:
+# Pose un élément sans coup ni dégâts (ex. une traînée de feu au sol),
+# avec un ou plusieurs cumuls.
+func appliquer_element(element: Element, source: Node3D, nombre_cumuls: int = 1) -> void:
 	if etat == Etat.MORT or element in immunites:
 		return
-	statuts.appliquer(element.statut, source, element)
+	statuts.appliquer(element.statut, source, element, nombre_cumuls)
 	if source is Joueur:
 		Statistiques.noter_statut_pose(element)
 
@@ -242,10 +246,10 @@ func _mourir() -> void:
 	# Il quitte le groupe « ennemis » : on ne peut plus le viser.
 	remove_from_group(&"ennemis")
 	visuel_arc.cacher()
-	statuts.vider()
 	Statistiques.noter_ennemi_vaincu()
 	# Celui qui l'a terminé gagne de l'expérience (si c'est le joueur).
-	# Il lâche aussi ses pièces d'or, et prévient le joueur (pour ses objets).
+	# Il lâche aussi ses pièces d'or, et prévient le joueur (pour ses objets) AVANT
+	# qu'on efface ses statuts : un objet peut s'en servir (ex. la braise contagieuse).
 	if is_instance_valid(dernier_attaquant) and dernier_attaquant is Joueur:
 		var joueur := dernier_attaquant as Joueur
 		joueur.experience.gagner(experience_donnee)
@@ -254,6 +258,7 @@ func _mourir() -> void:
 		if Jeu.en_partie:
 			GoutteEssence.repandre(self, joueur, essence_donnee)
 		joueur.notifier_ennemi_vaincu(self)
+	statuts.vider()
 	# set_deferred : on désactive la collision un peu plus tard, au bon moment pour la physique.
 	collision.set_deferred("disabled", true)
 	# Il rétrécit puis disparaît (queue_free supprime le nœud).

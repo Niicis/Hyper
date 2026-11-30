@@ -73,6 +73,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Apparition des ennemis** : ils apparaissent d'un coup, sans prévenir, parfois près du joueur.
 - **Archer** : il recule tout droit, même vers un mur ; il tire même si un pilier le sépare du joueur.
 - **Projectiles** : la flèche est une simple boule lumineuse.
+- **Mini-boss énervé** : équilibrage (seuil 50 %, +25 % de vitesse, dégâts et rythme de l'onde de choc,
+  fréquence et nombre d'invocations). Les créatures apparaissent d'un coup, sans effet.
+
+## Images
+- Les emojis servent d'images aux sorts et aux objets en attendant de vraies icônes. La police ne
+  contient qu'une sélection d'emojis (voir `interface/polices/LISEZMOI.md`).
 
 ## Ressenti (« game feel »)
 - Tremblement de l'écran, micro-pause à l'impact, flash, petits ralentis.

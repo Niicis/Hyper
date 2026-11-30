@@ -28,3 +28,4 @@ description = "Souffle un cône de vent devant toi qui repousse violemment les e
 couleur = Color(0.7, 1, 0.85, 1)
 attaque = SubResource("Resource_attaque")
 recharge = 5.0
+icone = "💨"

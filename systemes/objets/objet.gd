@@ -34,8 +34,14 @@ func modifier_coup(_joueur: Joueur, _coup: Coup, _partie: int, _numero: int) -> 
 	pass
 
 
-# Quand le joueur vient de vaincre un ennemi.
+# Quand le joueur vient de vaincre un ennemi (ses statuts sont encore là).
 func quand_ennemi_vaincu(_joueur: Joueur, _ennemi: Node3D) -> void:
+	pass
+
+
+# Juste après qu'un coup du joueur (épée, sort, projectile) a touché un ennemi
+# encore vivant (ses statuts, y compris ceux posés par ce coup, sont déjà là).
+func quand_coup_porte(_joueur: Joueur, _ennemi: Ennemi, _coup: Coup) -> void:
 	pass
 
 
@@ -47,3 +53,21 @@ func debut_roulade(_joueur: Joueur) -> void:
 # À chaque pas de physique pendant une roulade.
 func pendant_roulade(_joueur: Joueur, _delta: float) -> void:
 	pass
+
+
+# --- Outils pour les objets -------------------------------------------------------------
+
+# L'ennemi le plus proche de « depuis » (sans compter « exclu »), à moins de « portee » mètres.
+func ennemi_le_plus_proche(depuis: Node3D, portee: float, exclu: Node3D = null) -> Ennemi:
+	var meilleur: Ennemi = null
+	var distance_min := portee
+	for noeud in depuis.get_tree().get_nodes_in_group(&"ennemis"):
+		var ennemi := noeud as Ennemi
+		if ennemi == null or ennemi == exclu or ennemi == depuis:
+			continue
+		var ecart := ennemi.global_position - depuis.global_position
+		ecart.y = 0.0
+		if ecart.length() < distance_min:
+			distance_min = ecart.length()
+			meilleur = ennemi
+	return meilleur

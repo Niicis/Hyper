@@ -1,9 +1,13 @@
 # boss.gd
 # Le mini-boss de fin de partie. Il « hérite » de l'ennemi de base
 # (extends Ennemi) : il poursuit, prépare, frappe, porte des statuts... comme lui.
-# Ce qui change, c'est qu'il a DEUX attaques et qu'il choisit selon la distance :
+# Ce qui change, c'est qu'il a plusieurs attaques et qu'il choisit selon la distance :
 # - proche : un balayage circulaire tout autour de lui ;
 # - loin : une charge en ligne droite (avec un temps de recharge entre deux charges).
+# À la moitié de sa vie, il S'ÉNERVE : il devient rouge, va et frappe plus vite,
+# et gagne deux attaques :
+# - l'onde de choc : un anneau qui s'élargit autour de lui (à éviter) ;
+# - l'invocation : il fait apparaître des créatures du bestiaire.
 # Le reste de sa différence est dans sa scène (boss.tscn) : plus grand, beaucoup
 # de points de vie, pas interrompu par les coups, et 4 fois plus de cumuls
 # nécessaires pour l'étourdir (réglage « Multiplicateur Cumuls » de ses Statuts).
@@ -21,20 +25,143 @@ extends Ennemi
 ## Temps (s) minimum entre deux charges.
 @export var recharge_charge: float = 4.0
 
+@export_group("Colère (à la moitié de sa vie)")
+## Part de sa vie en dessous de laquelle il s'énerve (0,5 = la moitié).
+@export_range(0.0, 1.0) var seuil_colere: float = 0.5
+## Une fois énervé, il se déplace et attaque ce nombre de fois plus vite (1,25 = 25 % plus vite).
+@export var acceleration_colere: float = 1.25
+## Sa couleur une fois énervé.
+@export var couleur_colere: Color = Color(0.9, 0.12, 0.08)
+## L'onde de choc (une Attaque qui pose la scène onde_de_choc.tscn).
+@export var attaque_onde: Attaque
+## Il lance l'onde quand le joueur est à moins de cette distance.
+@export var distance_onde: float = 7.0
+@export var recharge_onde: float = 7.0
+## L'invocation (une Attaque sans dégâts : sa préparation montre un cercle au sol).
+@export var attaque_invocation: Attaque
+## Les créatures qu'il peut invoquer (tirées au hasard).
+@export var creatures: Array[PackedScene] = []
+@export var nombre_invocations: int = 2
+@export var recharge_invocation: float = 12.0
+## Au plus ce nombre de créatures invoquées en même temps.
+@export var invocations_max: int = 4
+
 var temps_avant_charge: float = 2.0
+var en_colere: bool = false
+var temps_avant_onde: float = 0.0
+var temps_avant_invocation: float = 0.0
+
+
+func _ready() -> void:
+	super()
+	points_de_vie.points_changes.connect(_quand_points_changent)
 
 
 func _physics_process(delta: float) -> void:
 	temps_avant_charge = maxf(temps_avant_charge - delta, 0.0)
+	temps_avant_onde = maxf(temps_avant_onde - delta, 0.0)
+	temps_avant_invocation = maxf(temps_avant_invocation - delta, 0.0)
 	# super() : on exécute ensuite tout le comportement normal de l'ennemi.
 	super(delta)
 
 
 # On remplace le choix d'attaque de l'ennemi de base.
 func _choisir_attaque(distance: float) -> Attaque:
+	if en_colere:
+		if _peut_invoquer():
+			temps_avant_invocation = recharge_invocation
+			return attaque_invocation
+		if attaque_onde != null and distance <= distance_onde and temps_avant_onde <= 0.0:
+			temps_avant_onde = recharge_onde
+			return attaque_onde
 	if attaque_balayage != null and distance <= distance_balayage:
 		return attaque_balayage
 	if attaque_charge != null and distance >= distance_charge_min and temps_avant_charge <= 0.0:
 		temps_avant_charge = recharge_charge
 		return attaque_charge
 	return null
+
+
+func _peut_invoquer() -> bool:
+	if attaque_invocation == null or creatures.is_empty() or temps_avant_invocation > 0.0:
+		return false
+	# Les créatures invoquées sont dans le groupe « invocations » : un nœud qui
+	# disparaît quitte ses groupes tout seul, le compte est donc toujours juste.
+	return get_tree().get_nodes_in_group(&"invocations").size() < invocations_max
+
+
+# Au moment où l'attaque part : l'onde est posée, ou les créatures apparaissent.
+func _debut_attaque_active() -> void:
+	if attaque_en_cours == attaque_invocation:
+		_invoquer()
+	elif attaque_en_cours.scene_posee != null:
+		var objet := attaque_en_cours.scene_posee.instantiate() as Node3D
+		# set() : l'onde de choc (comme un projectile) a besoin de son attaque et de son lanceur.
+		objet.set("attaque", attaque_en_cours)
+		objet.set("source", self)
+		objet.set("groupe_cibles", GROUPE_CIBLES)
+		get_parent().add_child(objet)
+		objet.global_position = global_position
+
+
+# Le balayage et la charge touchent au corps à corps ; l'onde et l'invocation, non.
+func _toucher_les_cibles() -> void:
+	if attaque_en_cours == attaque_invocation or not attaque_en_cours.est_au_corps_a_corps():
+		return
+	super()
+
+
+# Fait apparaître des créatures de chaque côté de lui.
+func _invoquer() -> void:
+	var cote := global_transform.basis.x.normalized()
+	for i in nombre_invocations:
+		var scene: PackedScene = creatures.pick_random()
+		var creature := scene.instantiate() as Ennemi
+		# Les créatures invoquées ne rapportent pas d'Essence (sinon on pourrait en
+		# gagner sans fin en faisant durer le combat).
+		creature.essence_donnee = 0
+		creature.add_to_group(&"invocations")
+		get_parent().add_child(creature)
+		# Une à droite, une à gauche, puis de nouveau à droite un peu plus loin...
+		var sens := 1.0 if i % 2 == 0 else -1.0
+		var distance := 2.5 + 1.0 * floorf(i / 2.0)
+		creature.global_position = global_position + cote * sens * distance
+		creature.reset_physics_interpolation()
+	ChiffreDegats.afficher_texte(self, "Invocation !", Color(0.75, 0.45, 1.0))
+
+
+# Ses points de vie changent : passe-t-il sous la moitié ?
+func _quand_points_changent(actuels: float, maximum: float) -> void:
+	if not en_colere and actuels > 0.0 and actuels <= maximum * seuil_colere:
+		_s_enerver()
+
+
+func _s_enerver() -> void:
+	en_colere = true
+	couleur = couleur_colere
+	vitesse *= acceleration_colere
+	recharge_charge /= acceleration_colere
+	# Ses attaques deviennent plus rapides : on travaille sur des copies (les fichiers
+	# d'origine ne changent pas, et la prochaine partie le retrouvera calme).
+	attaque_balayage = _accelerer(attaque_balayage)
+	attaque_charge = _accelerer(attaque_charge)
+	attaque_onde = _accelerer(attaque_onde)
+	# Il invoque presque tout de suite, pour montrer qu'il s'est énervé.
+	temps_avant_invocation = 1.0
+	temps_avant_onde = 3.0
+	ChiffreDegats.afficher_texte(self, "ÉNERVÉ !", couleur_colere)
+	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
+	if hud != null:
+		hud.annoncer("Le mini-boss s'énerve !")
+
+
+# Une copie de l'attaque, avec des durées plus courtes. La distance d'une charge
+# reste la même : elle est simplement parcourue plus vite.
+func _accelerer(attaque_origine: Attaque) -> Attaque:
+	if attaque_origine == null:
+		return null
+	var copie := attaque_origine.copier()
+	copie.duree_preparation /= acceleration_colere
+	copie.duree_active /= acceleration_colere
+	copie.duree_recuperation /= acceleration_colere
+	return copie

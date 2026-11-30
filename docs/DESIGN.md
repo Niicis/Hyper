@@ -97,21 +97,24 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - En partie, un sort se trouve dans un **trésor** (il remplace le sort actuel).
 | Sort | Effet | Recharge |
 |---|---|---|
-| **Boule de feu** | Projectile qui explose à l'impact : 20 dégâts et brûlure dans un rayon de 2,5 m | 4 s |
-| **Bourrasque** | Cône de vent de 5 m devant soi (70°) : 8 dégâts et très fort recul | 5 s |
+| 🔥 **Boule de feu** | Projectile qui explose à l'impact : 20 dégâts et brûlure dans un rayon de 2,5 m | 4 s |
+| 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : 8 dégâts et très fort recul | 5 s |
+- **Images** : chaque sort et chaque objet a un **emoji** (cartes, menus, bouton tactile du sort).
 
 ### Objets
 - Passifs, gardés jusqu'à la fin de la partie (tout repart à zéro au hub). Un objet ne se possède qu'une fois.
 - On les trouve dans les **trésors** et chez le **Shopper**.
 | Objet | Catégorie | Effet | Prix |
 |---|---|---|---|
-| Coupe du vainqueur | Effet déclenché | Chaque ennemi vaincu rend 4 PV | 40 |
-| Lame ardente | Effet déclenché | Le 3e coup du combo enflamme | 50 |
-| Braises tenaces | Élémentaire | Brûlure +2 s | 35 |
-| Conducteur | Élémentaire | 2 charges de foudre par coup au lieu d'1 | 45 |
-| Œil du cyclone | Élémentaire | Vent : recul +50 % | 30 |
-| Bottes de braise | Roulade | La roulade laisse une traînée de feu | 50 |
-| Roulade tempête | Roulade | La roulade repousse les ennemis traversés | 40 |
+| 🏆 Coupe du vainqueur | Effet déclenché | Chaque ennemi vaincu rend 4 PV | 40 |
+| 🗡 Lame ardente | Effet déclenché | Le 3e coup du combo enflamme | 50 |
+| 🦠 Braise contagieuse | Effet déclenché | Un ennemi qui meurt passe ses brûlures à l'ennemi le plus proche (8 m) | 40 |
+| ⚡ Arc électrique | Effet déclenché | Toucher un ennemi chargé de foudre : l'ennemi le plus proche de lui subit 1 dégât par charge (sans étourdir, sans réaction en chaîne) | 45 |
+| ⏳ Braises tenaces | Élémentaire | Brûlure +2 s | 35 |
+| 🔋 Conducteur | Élémentaire | 2 charges de foudre par coup au lieu d'1 | 45 |
+| 🌀 Œil du cyclone | Élémentaire | Vent : recul +50 % | 30 |
+| 👢 Bottes de braise | Roulade | La roulade laisse une traînée de feu | 50 |
+| 🌪 Roulade tempête | Roulade | La roulade repousse les ennemis traversés | 40 |
 
 ### Progression entre les parties : l'Essence et la Collectionneuse (étape 15)
 - **L'Essence** est la monnaie **permanente**. Elle est lâchée par les ennemis vaincus **pendant une
@@ -128,6 +131,8 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Œil du cyclone, Roulade tempête | 20 |
   | Braises tenaces, Conducteur | 25 |
   | Bottes de braise, Lame ardente | 30 |
+  | Braise contagieuse | 25 |
+  | Arc électrique | 30 |
 - **Au départ** : l'épée et le sort Boule de feu seulement, **aucun objet**. Les bonus d'éléments
   (cartes de niveau) restent tous disponibles.
 - Ce qui n'est pas débloqué n'apparaît ni dans les coffres ni chez le Shopper, et ne peut pas être
@@ -224,6 +229,13 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   - **Balayage** circulaire (20 dégâts) quand le joueur est proche ;
   - **Charge** en ligne droite sur 9 m (25 dégâts) quand le joueur est loin, au plus une toutes les 4 s.
     Pendant la préparation, le couloir de la charge s'affiche au sol.
+- **Il s'énerve à la moitié de sa vie** (étape 16) : il devient rouge, un message s'affiche, il se
+  déplace et attaque **25 % plus vite**, et gagne deux attaques :
+  - **Onde de choc** (joueur à moins de 7 m, toutes les 7 s) : un anneau rouge s'élargit autour de lui
+    jusqu'à 9 m (18 dégâts au passage) ; on l'évite en s'éloignant ou en roulant à travers ;
+  - **Invocation** (toutes les 12 s) : un cercle violet au sol, puis **2 créatures au hasard** du
+    bestiaire (soldat, archer, élémentaires) apparaissent à ses côtés ; au plus 4 en même temps.
+    Elles ne rapportent pas d'Essence ; il faut aussi les vaincre pour gagner.
 
 ### Ennemis
 | Ennemi | PV | Comportement |

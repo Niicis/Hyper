@@ -8,6 +8,8 @@
 # - la taille de l'interface : au tactile, tout est affiché plus gros.
 # Quand l'un de ces réglages change, le signal « disposition_changee » prévient
 # l'interface et la caméra, qui se réorganisent.
+# Il ajoute aussi la police des emojis (icônes des sorts et des objets) à la police
+# par défaut : sans elle, la version web afficherait des carrés vides.
 extends Node
 
 signal disposition_changee
@@ -18,6 +20,7 @@ const COTE_COURT_CLASSIQUE: int = 720
 const COTE_COURT_TACTILE: int = 540
 # En dessous de cette largeur (en pixels d'interface), les menus passent sur une colonne.
 const LARGEUR_ETROITE: float = 900.0
+const POLICE_EMOJIS: String = "res://interface/polices/emoji.ttf"
 
 var tactile: bool = false
 var portrait: bool = false
@@ -26,10 +29,24 @@ var portrait: bool = false
 func _ready() -> void:
 	# Toujours actif, même quand le jeu est en pause (menus).
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_ajouter_police_emojis()
 	tactile = _appareil_tactile()
 	# La fenêtre change de taille (on tourne le téléphone, on agrandit la fenêtre...).
 	get_tree().root.size_changed.connect(_mettre_a_jour)
 	_mettre_a_jour()
+
+
+# Une « police de secours » : quand la police par défaut n'a pas un caractère
+# (un emoji), Godot le cherche dans ses polices de secours.
+func _ajouter_police_emojis() -> void:
+	var emojis := load(POLICE_EMOJIS) as Font
+	var police := ThemeDB.fallback_font
+	if emojis == null or police == null:
+		return
+	var secours := police.fallbacks
+	if not emojis in secours:
+		secours.append(emojis)
+		police.fallbacks = secours
 
 
 # Au démarrage : sommes-nous sur un téléphone ou une tablette tactile ?

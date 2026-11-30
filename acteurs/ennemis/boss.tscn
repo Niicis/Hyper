@@ -5,6 +5,11 @@
 [ext_resource type="Script" uid="uid://betovc181nhig" path="res://systemes/combat/points_de_vie.gd" id="3_pv"]
 [ext_resource type="Script" uid="uid://okemkbuib6av" path="res://systemes/combat/visuel_arc.gd" id="4_arc"]
 [ext_resource type="Script" uid="uid://bd1ebadx521gg" path="res://systemes/effets/statuts.gd" id="5_statuts"]
+[ext_resource type="PackedScene" uid="uid://coaeytff0cuhy" path="res://acteurs/effets/onde_de_choc.tscn" id="6_onde"]
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="7_ennemi"]
+[ext_resource type="PackedScene" uid="uid://dq0layryd854b" path="res://acteurs/ennemis/archer.tscn" id="8_archer"]
+[ext_resource type="PackedScene" uid="uid://db2b04g6s6t33" path="res://acteurs/ennemis/elementaire_feu.tscn" id="9_elementaire_feu"]
+[ext_resource type="PackedScene" uid="uid://dh8skbscq4kj3" path="res://acteurs/ennemis/elementaire_foudre.tscn" id="10_elementaire_foudre"]
 
 [sub_resource type="Resource" id="Resource_balayage"]
 script = ExtResource("2_attaque")
@@ -34,6 +39,37 @@ duree_recuperation = 1.0
 avancee = 9.0
 facteur_deplacement = 0.0
 couleur = Color(1, 0.25, 0.1, 1)
+balayage_inverse = false
+
+[sub_resource type="Resource" id="Resource_onde"]
+script = ExtResource("2_attaque")
+nom = "Onde de choc"
+degats = 18.0
+recul = 9.0
+portee = 9.0
+angle = 360.0
+duree_preparation = 1.0
+duree_active = 0.15
+duree_recuperation = 0.9
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.15, 0.1, 1)
+balayage_inverse = false
+scene_posee = ExtResource("6_onde")
+
+[sub_resource type="Resource" id="Resource_invocation"]
+script = ExtResource("2_attaque")
+nom = "Invocation"
+degats = 0.0
+recul = 0.0
+portee = 2.5
+angle = 360.0
+duree_preparation = 1.2
+duree_active = 0.1
+duree_recuperation = 0.6
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.7, 0.35, 1, 1)
 balayage_inverse = false
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
@@ -67,6 +103,9 @@ interrompu_par_les_coups = false
 resistance_recul = 0.85
 attaque_balayage = SubResource("Resource_balayage")
 attaque_charge = SubResource("Resource_charge")
+attaque_onde = SubResource("Resource_onde")
+attaque_invocation = SubResource("Resource_invocation")
+creatures = Array[PackedScene]([ExtResource("7_ennemi"), ExtResource("8_archer"), ExtResource("9_elementaire_feu"), ExtResource("10_elementaire_foudre")])
 distance_balayage = 3.2
 distance_charge_min = 5.5
 recharge_charge = 4.0

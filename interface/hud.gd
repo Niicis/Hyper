@@ -174,7 +174,7 @@ func _afficher_sort(sort: Sort) -> void:
 	if sort == null:
 		texte_sort.text = "Aucun sort"
 		return
-	texte_sort.text = "Sort : %s   (L, molette ou RB)" % sort.nom
+	texte_sort.text = "Sort : %s   (L, molette ou RB)" % sort.nom_avec_icone()
 	texte_sort.add_theme_color_override("font_color", sort.couleur)
 
 
@@ -190,7 +190,7 @@ func _afficher_arme() -> void:
 	if not joueur.objets.is_empty():
 		var noms_objets := PackedStringArray()
 		for objet in joueur.objets:
-			noms_objets.append(objet.nom)
+			noms_objets.append(objet.nom_avec_icone())
 		lignes.append("Objets : %s" % ", ".join(noms_objets))
 	texte_arme.text = "\n".join(lignes)
 
@@ -200,6 +200,11 @@ func _afficher_arme() -> void:
 func _quand_coup_debloque(_arme: Arme, attaque: Attaque) -> void:
 	var texte := "Nouveau coup débloqué : %s !" % attaque.nom
 	_annoncer(texte + "\nÉquipe-le chez le maître d'armes, dans le hub.")
+
+
+# Pour les autres nœuds du jeu (ex. le mini-boss qui s'énerve).
+func annoncer(texte: String) -> void:
+	_annoncer(texte)
 
 
 # Affiche un message en haut de l'écran pendant quelques secondes, puis l'efface.
@@ -307,9 +312,11 @@ func _creer_carte(bonus: Bonus) -> Button:
 	else:
 		carte.custom_minimum_size = Vector2(280, 190)
 	# En haut, la catégorie en majuscules (SORT, OBJET, ÉLÉMENT), puis le nom et la description.
-	var texte := "%s\n%s\n\n%s" % [bonus.categorie().to_upper(), bonus.nom, bonus.description]
+	var texte := "%s\n%s\n\n%s" % [
+		bonus.categorie().to_upper(), bonus.nom_avec_icone(), bonus.description
+	]
 	if bonus is BonusSort and joueur.lanceur_sort.sort != null:
-		texte += "\n(remplace : %s)" % joueur.lanceur_sort.sort.nom
+		texte += "\n(remplace : %s)" % joueur.lanceur_sort.sort.nom_avec_icone()
 	if mode_choix == ModeChoix.BOUTIQUE:
 		var prix := (bonus as Objet).prix if bonus is Objet else 0
 		if not bonus.est_disponible(joueur):
@@ -507,7 +514,7 @@ func _remplir_tableau() -> void:
 	if joueur.bonus_obtenus.is_empty():
 		_ajouter_ligne(colonne_droite, "Aucun", "")
 	for bonus in joueur.bonus_obtenus:
-		_ajouter_ligne(colonne_droite, bonus.nom, "", bonus.couleur)
+		_ajouter_ligne(colonne_droite, bonus.nom_avec_icone(), "", bonus.couleur)
 
 
 # Les éléments apportés par les bonus choisis (chacun une seule fois).

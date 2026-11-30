@@ -11,6 +11,8 @@
 [ext_resource type="Resource" uid="uid://bi5y8j1xmslwy" path="res://donnees/objets/conducteur.tres" id="9_conducteur"]
 [ext_resource type="Resource" uid="uid://b57l6g7dsm1j4" path="res://donnees/objets/bottes_de_braise.tres" id="10_bottes_de_braise"]
 [ext_resource type="Resource" uid="uid://ba15j5r0o80mp" path="res://donnees/objets/lame_ardente.tres" id="11_lame_ardente"]
+[ext_resource type="Resource" uid="uid://dfbnat5sj66fb" path="res://donnees/objets/braise_contagieuse.tres" id="30_braise_contagieuse"]
+[ext_resource type="Resource" uid="uid://txjqf05ikin6" path="res://donnees/objets/arc_electrique.tres" id="31_arc_electrique"]
 
 [sub_resource type="Resource" id="Deblocage_jet"]
 script = ExtResource("2_deblocage")
@@ -57,6 +59,17 @@ script = ExtResource("2_deblocage")
 contenu = ExtResource("11_lame_ardente")
 prix = 30
 
+
+[sub_resource type="Resource" id="Deblocage_braise_contagieuse"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("30_braise_contagieuse")
+prix = 25
+
+[sub_resource type="Resource" id="Deblocage_arc_electrique"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("31_arc_electrique")
+prix = 30
+
 [resource]
 script = ExtResource("1_script")
-deblocages = Array[ExtResource("2_deblocage")]([SubResource("Deblocage_jet"), SubResource("Deblocage_bourrasque"), SubResource("Deblocage_coupe_du_vainqueur"), SubResource("Deblocage_oeil_du_cyclone"), SubResource("Deblocage_roulade_tempete"), SubResource("Deblocage_braises_tenaces"), SubResource("Deblocage_conducteur"), SubResource("Deblocage_bottes_de_braise"), SubResource("Deblocage_lame_ardente")])
+deblocages = Array[ExtResource("2_deblocage")]([SubResource("Deblocage_jet"), SubResource("Deblocage_bourrasque"), SubResource("Deblocage_coupe_du_vainqueur"), SubResource("Deblocage_oeil_du_cyclone"), SubResource("Deblocage_roulade_tempete"), SubResource("Deblocage_braises_tenaces"), SubResource("Deblocage_conducteur"), SubResource("Deblocage_bottes_de_braise"), SubResource("Deblocage_lame_ardente"), SubResource("Deblocage_braise_contagieuse"), SubResource("Deblocage_arc_electrique")])

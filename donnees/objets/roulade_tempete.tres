@@ -11,3 +11,4 @@ prix = 40
 nom = "Roulade tempête"
 description = "Ta roulade repousse les ennemis que tu traverses."
 couleur = Color(0.7, 1, 0.85, 1)
+icone = "🌪"

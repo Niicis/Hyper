@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://coaeytff0cuhy"]
+
+[ext_resource type="Script" uid="uid://dr2yu8ura6jx2" path="res://acteurs/effets/onde_de_choc.gd" id="1_onde"]
+
+[node name="OndeDeChoc" type="Node3D"]
+script = ExtResource("1_onde")
+
+[node name="Anneau" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.15, 0, 0, 0, 1, 0, 0.15, 0)
+cast_shadow = 0

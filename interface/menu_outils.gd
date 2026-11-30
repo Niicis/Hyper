@@ -76,10 +76,10 @@ func _construire(message: String) -> void:
 	_ajouter_bouton(boite_ennemis, "Vider la salle", _vider_la_salle)
 	if catalogue_elements != null:
 		for bonus in catalogue_elements.bonus:
-			_ajouter_bouton(boite_elements, bonus.nom, _donner.bind(bonus))
+			_ajouter_bouton(boite_elements, bonus.nom_avec_icone(), _donner.bind(bonus))
 	if catalogue_tresors != null:
 		for bonus in catalogue_tresors.bonus:
-			_ajouter_bouton(boite_tresors, bonus.nom, _donner.bind(bonus))
+			_ajouter_bouton(boite_tresors, bonus.nom_avec_icone(), _donner.bind(bonus))
 	var joueur := _joueur()
 	var invincible := joueur != null and joueur.invincible
 	_ajouter_bouton(boite_joueur, "Soigner", _soigner)

@@ -114,8 +114,10 @@ func _deblocages_de_la_section(section: String) -> Array[Deblocage]:
 func _creer_bouton(deblocage: Deblocage) -> Button:
 	var contenu := deblocage.contenu
 	# get() lit une propriété par son nom : armes, sorts et objets ont tous un « nom »
-	# et une « description ».
+	# et une « description ». Sorts et objets ont aussi un emoji (nom_avec_icone).
 	var nom: String = str(contenu.get("nom"))
+	if contenu.has_method("nom_avec_icone"):
+		nom = str(contenu.call("nom_avec_icone"))
 	var description: String = str(contenu.get("description"))
 	var bouton := Button.new()
 	bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT

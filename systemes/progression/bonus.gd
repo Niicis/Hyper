@@ -9,11 +9,25 @@ extends Resource
 @export var nom: String = "Bonus"
 @export_multiline var description: String = ""
 @export var couleur: Color = Color(1, 1, 1)
+## Son « image » : un emoji (ex. 🏆). Il doit faire partie de la police des emojis
+## (voir interface/polices/LISEZMOI.md).
+@export var icone: String = ""
 
 
 # Applique le bonus au joueur. Les classes filles remplacent cette fonction.
 func appliquer(_joueur: Joueur) -> void:
 	push_warning("Le bonus « %s » ne fait rien : appliquer() n'est pas défini." % nom)
+
+
+# L'emoji affiché (un trésor de sort reprend celui de son sort).
+func icone_affichee() -> String:
+	return icone
+
+
+# Le nom précédé de son emoji : « 🏆 Coupe du vainqueur ».
+func nom_avec_icone() -> String:
+	var image := icone_affichee()
+	return nom if image.is_empty() else "%s %s" % [image, nom]
 
 
 # Ce qu'il faut avoir débloqué chez la Collectionneuse pour que ce bonus soit proposé

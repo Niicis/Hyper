@@ -97,6 +97,14 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   de faux clics (appareil -1) qui ne doivent pas attaquer. Garder ce réglage pour tout nouveau clic.
 - Action `pause` (Échap, Start) : menu Pause du HUD. Réglages joueur : autoload `Options`
   (`user://options.cfg`).
+- Emojis (images des sorts et objets) : `Bonus.icone` / `Sort.icone`, affichés via `nom_avec_icone()`.
+  La police `interface/polices/emoji.ttf` (ajoutée en secours par `Ecran`) n'en contient qu'une sélection :
+  un nouvel emoji doit y être ajouté (voir `interface/polices/LISEZMOI.md`). Jamais de U+FE0F.
+  Le `.ttf.import` créé par l'éditeur doit être committé.
+- Objets : crochet `quand_coup_porte(joueur, ennemi, coup)` (après un coup du joueur sur un ennemi vivant) ;
+  `quand_ennemi_vaincu` est appelé AVANT que les statuts de l'ennemi soient effacés. Outil
+  `Objet.ennemi_le_plus_proche()`. Mini-boss : `Boss` (colère à 50 %, onde de choc = `scene_posee`
+  `OndeDeChoc`, invocations dans le groupe `invocations`). `Hud.annoncer(texte)` pour un message.
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
 - Après une grosse mise à jour (beaucoup de nouveaux `class_name`), rappeler de FERMER Godot avant le Pull

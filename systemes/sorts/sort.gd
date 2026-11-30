@@ -11,7 +11,14 @@ extends Resource
 ## Ce que fait le sort, en une ou deux phrases (affiché chez le maître d'armes).
 @export_multiline var description: String = ""
 @export var couleur: Color = Color(1, 1, 1)
+## Son « image » : un emoji (ex. 🔥), qui doit faire partie de la police des emojis.
+@export var icone: String = ""
 ## L'effet du sort (dégâts, zone, éléments, projectile...).
 @export var attaque: Attaque
 ## Temps (s) avant de pouvoir relancer le sort.
 @export var recharge: float = 4.0
+
+
+# Le nom précédé de son emoji : « 🔥 Boule de feu ».
+func nom_avec_icone() -> String:
+	return nom if icone.is_empty() else "%s %s" % [icone, nom]

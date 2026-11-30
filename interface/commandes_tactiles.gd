@@ -140,7 +140,10 @@ func _mettre_a_jour_boutons() -> void:
 		bouton.centre = coin + bouton.decalage
 	bouton_sort.visible = joueur != null and joueur.lanceur_sort.sort != null
 	if bouton_sort.visible:
-		bouton_sort.couleur = joueur.lanceur_sort.sort.couleur
+		var sort := joueur.lanceur_sort.sort
+		bouton_sort.couleur = sort.couleur
+		# Son emoji sur le bouton (sinon le mot « Sort »).
+		bouton_sort.texte = sort.icone if not sort.icone.is_empty() else "Sort"
 	# Le bouton pour interagir n'apparaît qu'à côté de quelque chose (coffre, PNJ...).
 	var interaction := _interaction_proche()
 	bouton_interagir.visible = interaction != null
@@ -301,6 +304,9 @@ func _dessiner_bouton(bouton: BoutonTactile) -> void:
 	bord.a = 0.9
 	draw_arc(bouton.centre, bouton.rayon, 0.0, TAU, 48, bord, 3.0)
 	var taille_texte := 22 if bouton.rayon >= 60.0 else 17
+	# L'emoji du sort : plus gros.
+	if bouton == bouton_sort and bouton.texte != "Sort":
+		taille_texte = 34
 	_ecrire(bouton.texte, bouton.centre, taille_texte, COULEUR_TEXTE)
 
 

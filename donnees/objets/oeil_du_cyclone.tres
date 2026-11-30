@@ -13,3 +13,4 @@ prix = 30
 nom = "Œil du cyclone"
 description = "Ton vent repousse 50 % plus loin."
 couleur = Color(0.7, 1, 0.85, 1)
+icone = "🌀"

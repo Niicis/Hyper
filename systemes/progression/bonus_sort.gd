@@ -14,6 +14,12 @@ func categorie() -> String:
 	return "Sort"
 
 
+func icone_affichee() -> String:
+	if not icone.is_empty() or sort == null:
+		return icone
+	return sort.icone
+
+
 # C'est le sort qui se débloque chez la Collectionneuse.
 func contenu_a_debloquer() -> Resource:
 	return sort

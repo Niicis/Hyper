@@ -224,6 +224,11 @@ func notifier_ennemi_vaincu(ennemi: Node3D) -> void:
 		objet.quand_ennemi_vaincu(self, ennemi)
 
 
+func notifier_coup_porte(ennemi: Ennemi, coup: Coup) -> void:
+	for objet in objets:
+		objet.quand_coup_porte(self, ennemi, coup)
+
+
 # Rend des points de vie au joueur. Les soins des fontaines ne comptent pas
 # dans les statistiques (« soins reçus hors fontaine »).
 func soigner(montant: float, depuis_fontaine: bool = false) -> void:

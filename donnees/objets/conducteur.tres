@@ -13,3 +13,4 @@ prix = 45
 nom = "Conducteur"
 description = "Tes coups de foudre posent 2 charges au lieu d'1."
 couleur = Color(0.7, 0.6, 1, 1)
+icone = "🔋"

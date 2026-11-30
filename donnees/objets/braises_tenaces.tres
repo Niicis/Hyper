@@ -13,3 +13,4 @@ prix = 35
 nom = "Braises tenaces"
 description = "Tes brûlures durent 2 s de plus."
 couleur = Color(1, 0.42, 0.12, 1)
+icone = "⏳"

@@ -297,7 +297,7 @@ func _rafraichir_sorts(message: String) -> void:
 		bouton.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		bouton.custom_minimum_size = Vector2(largeur_contenu, 84)
 		bouton.add_theme_font_size_override("font_size", 16)
-		var titre := sort.nom
+		var titre := sort.nom_avec_icone()
 		if sort == depart:
 			titre += "   (sort de départ)"
 			bouton.add_theme_color_override("font_color", COULEUR_CHOISIE)

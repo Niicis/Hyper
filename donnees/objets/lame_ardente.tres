@@ -11,3 +11,4 @@ prix = 50
 nom = "Lame ardente"
 description = "Le 3e coup du combo enflamme les ennemis (brûlure)."
 couleur = Color(1, 0.42, 0.12, 1)
+icone = "🗡"

@@ -404,3 +404,32 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Lire une propriété par son nom** : `contenu.get("nom")` marche pour une arme, un sort ou un objet,
   sans savoir lequel des trois on a.
 - **`is`** : `contenu is Arme` vérifie de quelle sorte est une ressource (pour la ranger dans la bonne section).
+
+---
+
+## Étape 16 (jalon 5) : Nouveaux objets, mini-boss énervé, emojis
+
+**Ce qu'on a fait**
+- Deux objets :
+  - 🦠 **Braise contagieuse** : un ennemi qui meurt passe ses brûlures au plus proche ;
+  - ⚡ **Arc électrique** : toucher un ennemi chargé de foudre blesse son voisin, 1 dégât par charge.
+  Les deux sont à débloquer chez la Collectionneuse.
+- Le **mini-boss s'énerve** à la moitié de sa vie :
+  - il devient rouge et plus rapide ;
+  - il gagne une **onde de choc** et une **invocation** de 2 créatures.
+- Des **emojis** comme images des sorts et des objets, avec une police d'emojis embarquée (pour la version web).
+
+**Notions apprises**
+- **Un nouveau « crochet »** : `quand_coup_porte()`. L'ennemi touché prévient le joueur, qui prévient
+  ses objets. Un objet n'a qu'à remplacer ce crochet pour réagir à chaque coup.
+- **L'ordre compte** : l'ennemi qui meurt prévient maintenant les objets *avant* d'effacer ses statuts,
+  sinon la Braise contagieuse n'aurait plus rien à transmettre.
+- **Éviter les réactions en chaîne infinies** : l'arc électrique fait des dégâts « de statut »
+  (`subir_degats_statut`), qui ne redéclenchent pas les objets.
+- **Copier avant de modifier** : le mini-boss énervé accélère des *copies* de ses attaques
+  (`Attaque.copier()`), pour ne pas changer les fichiers de données.
+- **Compter avec un groupe** : les créatures invoquées sont dans le groupe « invocations ». Un nœud qui
+  disparaît quitte ses groupes tout seul : le compte est toujours juste.
+- **Police de secours** : quand la police n'a pas un caractère (un emoji), Godot le cherche dans ses
+  polices de secours (`fallbacks`). Dans un navigateur, Godot n'a pas accès aux emojis du système :
+  on embarque donc une petite police d'emojis.

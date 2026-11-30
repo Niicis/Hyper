@@ -50,19 +50,33 @@ avancee = 0.0
 facteur_deplacement = 0.0
 couleur = Color(0.6, 0.85, 1, 1)
 
-[sub_resource type="Resource" id="Attaque_bond"]
+[sub_resource type="Resource" id="Attaque_course"]
 script = ExtResource("2_attaque")
-nom = "Bond"
-degats = 30.0
-recul = 14.0
-portee = 2.5
-angle = 360.0
-duree_preparation = 1.1
-duree_active = 0.45
-duree_recuperation = 0.9
+nom = "Course"
+degats = 0.0
+recul = 0.0
+portee = 0.5
+angle = 10.0
+duree_preparation = 0.4
+duree_active = 4.0
+duree_recuperation = 0.0
 avancee = 0.0
 facteur_deplacement = 0.0
 couleur = Color(1, 0.25, 0.1, 1)
+
+[sub_resource type="Resource" id="Attaque_ruee"]
+script = ExtResource("2_attaque")
+nom = "Ruée"
+degats = 45.0
+recul = 16.0
+portee = 1.6
+angle = 100.0
+duree_preparation = 0.9
+duree_active = 0.5
+duree_recuperation = 1.0
+avancee = 16.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.2, 0.1, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_loup_garou"]
 radius = 1.05
@@ -91,10 +105,13 @@ nombre_invocations = 2
 recharge_invocation = 14.0
 invocations_max = 4
 invocation_des_le_debut = true
-attaque_bond = SubResource("Attaque_bond")
-distance_bond_min = 4.0
-recharge_bond = 6.0
-hauteur_bond = 3.0
+attaque_course = SubResource("Attaque_course")
+attaque_ruee = SubResource("Attaque_ruee")
+rayon_course = 8.0
+vitesse_course = 11.0
+duree_course_min = 1.5
+recharge_course = 9.0
+hauteur_ruee = 1.2
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)

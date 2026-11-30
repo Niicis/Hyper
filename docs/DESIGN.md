@@ -307,10 +307,13 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
     (4 au plus en même temps ; sans Essence).
 - **Seconde phase** (étape 37), à **50 % de sa vie**, comme le premier boss : annonce « Le loup-garou
   s'énerve ! », pelage **noir aux reflets rouges** (lueur), **25 % plus rapide** (déplacement et attaques),
-  il rappelle aussitôt sa meute, et il gagne le **Bond** :
-  - quand le joueur est à **4 m ou plus** (toutes les 6 s), un **cercle rouge** (2,5 m de rayon) apparaît
-    sous le joueur et se colore pendant **1,1 s** ; puis le loup-garou **saute** (0,45 s, en arc) et
-    retombe dedans : **30 dégâts** et gros recul. Le cercle reste où il est apparu : il faut en sortir.
+  il rappelle aussitôt sa meute, et il gagne la **course du loup** (étape 38, à la place du Bond de
+  l'étape 37), toutes les 9 s :
+  - il **court en cercle** autour de l'arène (8 m du centre, 11 m/s, par-dessus les obstacles), au moins
+    1,5 s et au plus 4 s : il s'arrête dès que le joueur est sur la ligne qui traverse l'arène ;
+  - puis il **bondit en ligne droite** à travers l'arène, jusqu'au côté opposé (16 m en 0,5 s), après
+    **0,9 s** pendant lesquelles la ligne s'affiche au sol : **45 dégâts** et très gros recul sur toute
+    la ligne (environ 2,5 m de large). Il faut sortir de la ligne sur le côté.
 
 ### Ennemis
 | Ennemi | PV | Comportement |

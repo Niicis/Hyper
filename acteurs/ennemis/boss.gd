@@ -8,13 +8,16 @@
 # frappe plus vite, et gagne des attaques (selon les réglages de sa scène) :
 # - l'onde de choc : un anneau qui s'élargit autour de lui (à éviter) ;
 # - l'invocation : il fait apparaître des créatures du bestiaire ;
-# - le bond : un cercle apparaît sous le joueur, puis le boss saute et retombe dedans
-#   (le loup-garou du Glacier).
+# - la course du loup (le loup-garou du Glacier) : il court en cercle autour de l'arène,
+#   puis bondit en ligne droite à travers elle, jusqu'au côté opposé (gros dégâts sur la ligne).
 # Le reste de sa différence est dans sa scène (boss.tscn) : plus grand, beaucoup
 # de points de vie, pas interrompu par les coups, et 4 fois plus de cumuls
 # nécessaires pour l'étourdir (réglage « Multiplicateur Cumuls » de ses Statuts).
 class_name Boss
 extends Ennemi
+
+# La course du loup : il bondit dès que le joueur est à moins de 1 m du bord de sa ligne.
+const MARGE_LIGNE_RUEE: float = 1.0
 
 ## Attaque utilisée quand le joueur est proche.
 @export var attaque_balayage: Attaque
@@ -53,25 +56,36 @@ extends Ennemi
 @export var invocation_des_le_debut: bool = false
 ## Au plus ce nombre de créatures invoquées en même temps.
 @export var invocations_max: int = 4
-## Le bond (une Attaque : sa « portée » est le rayon du cercle où il retombe, angle 360°).
-## Seulement une fois énervé.
-@export var attaque_bond: Attaque
-## Il bondit seulement si le joueur est au moins à cette distance.
-@export var distance_bond_min: float = 4.0
-@export var recharge_bond: float = 6.0
-## Hauteur du saut (m), pour l'effet visuel.
-@export var hauteur_bond: float = 3.0
+## La course en cercle (une Attaque sans dégâts ; sa « durée active » = la durée maximale
+## de la course). Seulement une fois énervé. Elle s'enchaîne avec la ruée.
+@export var attaque_course: Attaque
+## Le bond en ligne droite qui suit la course : sa zone (portée, angle) touche tout au long
+## de la ligne ; son « avancée » est la longueur du bond (le diamètre du cercle de course).
+@export var attaque_ruee: Attaque
+## Rayon (m) du cercle de course, autour du centre de la salle.
+@export var rayon_course: float = 8.0
+## Vitesse de course (m/s).
+@export var vitesse_course: float = 11.0
+## Il court au moins ce temps (s), puis bondit dès que le joueur est sur sa ligne.
+@export var duree_course_min: float = 1.5
+@export var recharge_course: float = 9.0
+## Hauteur du bond (m), pour l'effet visuel.
+@export var hauteur_ruee: float = 1.2
 
 var temps_avant_charge: float = 2.0
 var en_colere: bool = false
 var temps_avant_onde: float = 0.0
 var temps_avant_invocation: float = 0.0
-var temps_avant_bond: float = 0.0
-# Le bond : d'où il part, où il retombe, et le cercle affiché au sol.
-var depart_bond: Vector3 = Vector3.ZERO
-var point_bond: Vector3 = Vector3.ZERO
-var marque_bond: MeshInstance3D = null
-var materiau_marque: StandardMaterial3D = null
+var temps_avant_course: float = 0.0
+# La course : le centre du cercle, l'angle et la distance au centre en ce moment,
+# et le sens (1 ou -1).
+var centre_course: Vector3 = Vector3.ZERO
+var angle_course: float = 0.0
+var rayon_actuel: float = 0.0
+var sens_course: float = 1.0
+# La ruée : d'où il part, et dans quelle direction (vers le centre, puis au-delà).
+var depart_ruee: Vector3 = Vector3.ZERO
+var direction_ruee: Vector3 = Vector3.FORWARD
 # La hauteur normale de son corps (il monte pendant le bond).
 var hauteur_corps: float = 0.0
 
@@ -89,10 +103,10 @@ func _physics_process(delta: float) -> void:
 	temps_avant_charge = maxf(temps_avant_charge - delta, 0.0)
 	temps_avant_onde = maxf(temps_avant_onde - delta, 0.0)
 	temps_avant_invocation = maxf(temps_avant_invocation - delta, 0.0)
-	temps_avant_bond = maxf(temps_avant_bond - delta, 0.0)
+	temps_avant_course = maxf(temps_avant_course - delta, 0.0)
 	# super() : on exécute ensuite tout le comportement normal de l'ennemi.
 	super(delta)
-	_mettre_a_jour_bond()
+	_mettre_a_jour_course()
 
 
 # On remplace le choix d'attaque de l'ennemi de base.
@@ -104,10 +118,10 @@ func _choisir_attaque(distance: float) -> Attaque:
 		if attaque_onde != null and distance <= distance_onde and temps_avant_onde <= 0.0:
 			temps_avant_onde = recharge_onde
 			return attaque_onde
-		if _peut_bondir(distance):
-			temps_avant_bond = recharge_bond
-			_preparer_bond()
-			return attaque_bond
+		if _peut_courir():
+			temps_avant_course = recharge_course
+			_commencer_course()
+			return attaque_course
 	if attaque_balayage != null and distance <= distance_balayage:
 		return attaque_balayage
 	if attaque_charge != null and distance >= distance_charge_min and temps_avant_charge <= 0.0:
@@ -124,11 +138,13 @@ func _peut_invoquer() -> bool:
 	return get_tree().get_nodes_in_group(&"invocations").size() < invocations_max
 
 
-# Au moment où l'attaque part : le bond commence, l'onde est posée, ou les créatures apparaissent.
+# Au moment où l'attaque part : la ruée commence, l'onde est posée, ou les créatures apparaissent.
 func _debut_attaque_active() -> void:
-	if attaque_en_cours == attaque_bond:
-		# Le bond commence : on note d'où il part (voir _mettre_a_jour_bond).
-		depart_bond = global_position
+	if attaque_en_cours == attaque_course:
+		return
+	if attaque_en_cours == attaque_ruee:
+		# Le bond commence : on note d'où il part (voir _mettre_a_jour_course).
+		depart_ruee = global_position
 	elif attaque_en_cours == attaque_invocation:
 		_invoquer()
 	elif attaque_en_cours.scene_posee != null:
@@ -141,10 +157,10 @@ func _debut_attaque_active() -> void:
 		objet.global_position = global_position
 
 
-# Le balayage et la charge touchent au corps à corps ; l'onde et l'invocation, non.
-# Le bond ne touche qu'à l'atterrissage (voir _atterrir).
+# Le balayage, la charge et la ruée touchent au corps à corps ; l'onde, l'invocation
+# et la course, non.
 func _toucher_les_cibles() -> void:
-	if attaque_en_cours == attaque_invocation or attaque_en_cours == attaque_bond:
+	if attaque_en_cours == attaque_invocation or attaque_en_cours == attaque_course:
 		return
 	if not attaque_en_cours.est_au_corps_a_corps():
 		return
@@ -194,7 +210,7 @@ func _s_enerver() -> void:
 	# Il invoque presque tout de suite, pour montrer qu'il s'est énervé.
 	temps_avant_invocation = 1.0
 	temps_avant_onde = 3.0
-	temps_avant_bond = 2.0
+	temps_avant_course = 2.0
 	# Le texte « ÉNERVÉ ! » est écrit dans une couleur vive (la lueur, sinon sa couleur).
 	var couleur_texte := Color(lueur_colere, 1.0) if lueur_colere.a > 0.0 else couleur_colere
 	ChiffreDegats.afficher_texte(self, "ÉNERVÉ !", couleur_texte)
@@ -215,92 +231,130 @@ func _accelerer(attaque_origine: Attaque) -> Attaque:
 	return copie
 
 
-# --- Le bond (seconde phase du loup-garou) -------------------------------------
+# --- La course du loup (seconde phase du loup-garou) ----------------------------
 
-func _peut_bondir(distance: float) -> bool:
+
+func _peut_courir() -> bool:
 	return (
-		en_colere and attaque_bond != null and cible != null
-		and distance >= distance_bond_min and temps_avant_bond <= 0.0
+		en_colere and attaque_course != null and attaque_ruee != null and cible != null
+		and temps_avant_course <= 0.0
 	)
 
 
-# Le bond est choisi : le point d'arrivée est là où se trouve le joueur MAINTENANT
-# (il a le temps de s'en écarter), et un cercle s'affiche au sol à cet endroit.
-func _preparer_bond() -> void:
-	point_bond = Vector3(cible.global_position.x, global_position.y, cible.global_position.z)
-	_retirer_marque_bond()
-	var forme := CylinderMesh.new()
-	# Le cercle montre exactement la zone touchée (le joueur compte un peu plus large).
-	var rayon := attaque_bond.portee + Attaque.RAYON_CIBLE
-	forme.top_radius = rayon
-	forme.bottom_radius = rayon
-	forme.height = 0.04
-	materiau_marque = StandardMaterial3D.new()
-	materiau_marque.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	materiau_marque.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	materiau_marque.albedo_color = Color(attaque_bond.couleur, 0.15)
-	forme.material = materiau_marque
-	marque_bond = MeshInstance3D.new()
-	marque_bond.mesh = forme
-	marque_bond.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	get_parent().add_child(marque_bond)
-	marque_bond.global_position = point_bond + Vector3(0.0, 0.06, 0.0)
-	marque_bond.reset_physics_interpolation()
+# La course commence là où il est : il rejoint le cercle tout en tournant autour du centre.
+func _commencer_course() -> void:
+	# Le centre de la salle (là où se trouve le nœud qui le contient, au sol).
+	var salle := get_parent() as Node3D
+	var centre := salle.global_position if salle != null else Vector3.ZERO
+	centre_course = Vector3(centre.x, global_position.y, centre.z)
+	var depuis_centre := global_position - centre_course
+	angle_course = atan2(depuis_centre.z, depuis_centre.x)
+	rayon_actuel = Vector2(depuis_centre.x, depuis_centre.z).length()
+	# Il part au hasard dans un sens ou dans l'autre.
+	sens_course = 1.0 if randf() < 0.5 else -1.0
 
 
-# À chaque pas : le cercle se colore pendant la préparation, puis le boss vole en arc.
-func _mettre_a_jour_bond() -> void:
-	if attaque_bond == null or attaque_en_cours != attaque_bond:
-		_retirer_marque_bond()
-		return
-	match etat:
-		Etat.PREPARATION:
-			var duree := maxf(attaque_bond.duree_preparation, 0.01)
-			var avancement := clampf(temps_dans_etat / duree, 0.0, 1.0)
-			if materiau_marque != null:
-				materiau_marque.albedo_color.a = lerpf(0.15, 0.55, avancement)
-		Etat.ACTIVE:
+# À chaque pas : il court en cercle, puis, pendant la ruée, il vole en arc sur la ligne.
+func _mettre_a_jour_course() -> void:
+	if attaque_en_cours == attaque_course and attaque_course != null and etat == Etat.ACTIVE:
+		_courir_en_cercle()
+	elif attaque_en_cours == attaque_ruee and attaque_ruee != null:
+		if etat == Etat.PREPARATION:
+			_regarder_vers(direction_ruee)
+		elif etat == Etat.ACTIVE:
 			# t va de 0 (départ) à 1 (arrivée) ; sin(PI * t) monte puis redescend.
-			var t := clampf(temps_dans_etat / maxf(attaque_bond.duree_active, 0.01), 0.0, 1.0)
-			var au_sol := depart_bond.lerp(point_bond, t)
+			var t := clampf(temps_dans_etat / maxf(attaque_ruee.duree_active, 0.01), 0.0, 1.0)
+			var arrivee := depart_ruee + direction_ruee * attaque_ruee.avancee
+			var au_sol := depart_ruee.lerp(arrivee, t)
 			global_position = Vector3(au_sol.x, global_position.y, au_sol.z)
-			corps.position.y = hauteur_corps + sin(PI * t) * hauteur_bond
-		_:
-			_retirer_marque_bond()
+			corps.position.y = hauteur_corps + sin(PI * t) * hauteur_ruee
 
 
-func _retirer_marque_bond() -> void:
-	if is_instance_valid(marque_bond):
-		marque_bond.queue_free()
-	marque_bond = null
-	materiau_marque = null
+func _courir_en_cercle() -> void:
+	var delta := get_physics_process_delta_time()
+	# Il rejoint peu à peu le cercle, et avance le long du cercle.
+	rayon_actuel = move_toward(rayon_actuel, rayon_course, vitesse_course * delta)
+	angle_course += sens_course * vitesse_course / maxf(rayon_actuel, 1.0) * delta
+	var voulu := centre_course + Vector3(cos(angle_course), 0.0, sin(angle_course)) * rayon_actuel
+	var pas := voulu - global_position
+	pas.y = 0.0
+	if pas.length() > 0.01:
+		_regarder_vers(pas)
+	# On le place directement : il court par-dessus tout (comme un loup qui bondit).
+	global_position = Vector3(voulu.x, global_position.y, voulu.z)
+	# Assez couru, et le joueur est sur la ligne : il s'arrête et prépare sa ruée.
+	# (_changer_etat enchaîne la ruée au lieu de la récupération.)
+	var sur_le_cercle := absf(rayon_actuel - rayon_course) < 0.5
+	if temps_dans_etat >= duree_course_min and sur_le_cercle and _joueur_sur_la_ligne():
+		_changer_etat(Etat.RECUPERATION)
 
 
+# Le joueur est-il sur la ligne que la ruée va parcourir (du boss, à travers le centre) ?
+func _joueur_sur_la_ligne() -> bool:
+	if cible == null or attaque_ruee == null:
+		return false
+	var vers_centre := centre_course - global_position
+	vers_centre.y = 0.0
+	if vers_centre.length() < 0.1:
+		return false
+	var debut := Vector2(global_position.x, global_position.z)
+	var fin := debut + Vector2(vers_centre.x, vers_centre.z).normalized() * attaque_ruee.avancee
+	var joueur := Vector2(cible.global_position.x, cible.global_position.z)
+	# Le point de la ligne le plus proche du joueur (projection, limitée au segment).
+	var ligne := fin - debut
+	var t := clampf((joueur - debut).dot(ligne) / maxf(ligne.length_squared(), 0.001), 0.0, 1.0)
+	var plus_proche := debut + ligne * t
+	return joueur.distance_to(plus_proche) <= _demi_largeur_ruee() + MARGE_LIGNE_RUEE
 
-# Quand il quitte la phase « active » d'un bond, il retombe : dégâts dans le cercle.
+
+# La moitié de la largeur de la ligne touchée par la ruée.
+func _demi_largeur_ruee() -> float:
+	return attaque_ruee.portee * sin(deg_to_rad(minf(attaque_ruee.angle, 180.0)) / 2.0)
+
+
+# La course finie (temps écoulé, ou joueur sur la ligne) : il se tourne vers le centre
+# et prépare sa ruée (la ligne s'affiche au sol pendant la préparation).
+func _commencer_ruee() -> void:
+	attaque_en_cours = attaque_ruee
+	var vers_centre := centre_course - global_position
+	vers_centre.y = 0.0
+	direction_ruee = vers_centre.normalized() if vers_centre.length() > 0.1 else direction_regard()
+	_regarder_vers(direction_ruee)
+
+
+func _regarder_vers(direction: Vector3) -> void:
+	rotation.y = atan2(-direction.x, -direction.z)
+
+
+# Pendant la course et la ruée, il ne se tourne pas vers le joueur : il suit sa trajectoire.
+func _tourner_vers_cible(delta: float) -> void:
+	var trajectoire := attaque_en_cours != null and (
+		attaque_en_cours == attaque_course or attaque_en_cours == attaque_ruee
+	)
+	if trajectoire and (etat == Etat.PREPARATION or etat == Etat.ACTIVE):
+		return
+	super(delta)
+
+
 func _changer_etat(nouvel_etat: Etat) -> void:
-	var fin_de_bond := etat == Etat.ACTIVE and attaque_en_cours == attaque_bond \
-		and attaque_bond != null and nouvel_etat != Etat.ACTIVE
+	# Fin de la course : au lieu de récupérer, il enchaîne la ruée.
+	var fin_course := etat == Etat.ACTIVE and attaque_course != null \
+		and attaque_en_cours == attaque_course and nouvel_etat == Etat.RECUPERATION
+	if fin_course:
+		_commencer_ruee()
+		super(Etat.PREPARATION)
+		return
+	# Fin de la ruée (ou ruée coupée : étourdi, vaincu) : il retombe au sol.
+	var fin_ruee := etat == Etat.ACTIVE and attaque_ruee != null \
+		and attaque_en_cours == attaque_ruee and nouvel_etat != Etat.ACTIVE
 	super(nouvel_etat)
-	if fin_de_bond:
-		_atterrir(nouvel_etat != Etat.MORT)
+	if fin_ruee:
+		corps.position.y = hauteur_corps
 
 
-func _atterrir(avec_degats: bool) -> void:
-	global_position = Vector3(point_bond.x, global_position.y, point_bond.z)
-	corps.position.y = hauteur_corps
-	reset_physics_interpolation()
-	if avec_degats:
-		for touche in attaque_bond.trouver_cibles(self, direction_regard(), GROUPE_CIBLES):
-			if touche.has_method("recevoir_coup"):
-				var vers_touche := touche.global_position - global_position
-				touche.call("recevoir_coup", attaque_bond.creer_coup(self, vers_touche))
-	# Le cercle s'illumine un instant, puis s'efface.
-	if is_instance_valid(marque_bond) and materiau_marque != null:
-		var marque := marque_bond
-		materiau_marque.albedo_color.a = 0.8
-		var animation := marque.create_tween()
-		animation.tween_property(materiau_marque, "albedo_color:a", 0.0, 0.35)
-		animation.tween_callback(marque.queue_free)
-	marque_bond = null
-	materiau_marque = null
+# Pendant la course, pas de zone d'attaque au sol (elle ne touche pas).
+func _mettre_a_jour_visuel() -> void:
+	super()
+	if attaque_en_cours == attaque_course and attaque_course != null:
+		if etat == Etat.PREPARATION or etat == Etat.ACTIVE:
+			visuel_arc.cacher()

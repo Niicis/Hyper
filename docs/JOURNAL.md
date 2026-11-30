@@ -843,3 +843,25 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Un mouvement en arc** : `lerp()` fait glisser le boss du départ à l'arrivée, et `sin(PI * t)`
   (0, puis 1 au milieu, puis 0) fait monter puis redescendre son corps.
 - **Une lueur** (`emission`) : le matériau « émet » un peu de rouge, même dans l'ombre.
+
+---
+
+## Étape 38 (jalon 5) : La course du loup
+
+**Ce qu'on a fait**
+- Le Bond du loup-garou est remplacé par un vrai comportement de loup, dans sa seconde phase :
+  - il **court en cercle** autour de l'arène, très vite ;
+  - dès que le joueur se trouve sur la ligne qui traverse l'arène (ou au bout de 4 s), il s'arrête,
+    la ligne s'affiche au sol, puis il **bondit en ligne droite** jusqu'au côté opposé :
+    **45 dégâts** pour qui reste sur la ligne.
+
+**Notions apprises**
+- **Enchaîner deux attaques** : la course est une attaque (sans dégâts) dont la phase « active » est
+  la course. Quand elle se termine, au lieu de passer en récupération, le boss démarre la ruée
+  (on remplace `_changer_etat()` pour ça).
+- **Courir en cercle** : un point sur un cercle, c'est `centre + (cos(angle), 0, sin(angle)) × rayon`.
+  On augmente l'angle à chaque pas : le point tourne autour du centre.
+- **La distance à une ligne** : on « projette » la position du joueur sur la ligne (produit
+  scalaire, `dot`) pour trouver le point le plus proche, puis on mesure l'écart.
+- **Réutiliser l'affichage des charges** : la ligne au sol est dessinée par le même code que les
+  charges des autres boss (le « couloir » d'une attaque qui avance).

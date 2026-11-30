@@ -123,8 +123,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   sort ou élément, sinon arme ; ex. `ObjetDegatsProjectiles`). `Coup.par_sort` (sort du joueur),
   `Coup.statuts_avant` (tags des statuts de l'ennemi avant le coup) ; `Statuts.lancer_eclats()` fait
   jaillir des projectiles d'un statut (ex. `ObjetEclatsSurCoup`). Portée d'une partie du set :
-  `AmeliorationPortee`. Mini-boss : `Boss` (colère à 50 %, onde de choc = `scene_posee`
-  `OndeDeChoc`, invocations dans le groupe `invocations`, `invocation_des_le_debut`). Loup-garou =
+  `AmeliorationPortee`. Mini-boss : `Boss` (colère à 50 % = seconde phase, `nom_annonce`, `lueur_colere` ; onde de choc =
+  `scene_posee` `OndeDeChoc`, invocations dans le groupe `invocations`, `invocation_des_le_debut`, bond
+  `attaque_bond` : cercle sous le joueur puis saut en arc, dégâts à l'atterrissage). Loup-garou =
   `loup_garou.tscn` (scène héritée de `boss.tscn`). Zone en rectangle : `Attaque.largeur_rectangle`. `Hud.annoncer(texte)` pour un message.
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.

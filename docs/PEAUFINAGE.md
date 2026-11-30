@@ -83,6 +83,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Apparition des ennemis** : ils apparaissent d'un coup, sans prévenir, parfois près du joueur.
 - **Archer** : il recule tout droit, même vers un mur ; il tire même si un pilier le sépare du joueur.
 - **Projectiles** : la flèche est une simple boule lumineuse.
+- **Bond du loup-garou** (seconde phase) : 30 dégâts, cercle de 2,5 m, 1,1 s pour s'écarter, toutes les
+  6 s au-delà de 4 m ; il saute par-dessus les piliers (pas d'animation, la capsule monte en arc).
 - **Glacier** : équilibrage des loups, golems, esprits et du loup-garou (900 PV, morsure 35, appel de
   la meute toutes les 14 s). Ils gardent des formes simples (capsules, blocs).
 - **Mini-boss énervé** : équilibrage (seuil 50 %, +25 % de vitesse, dégâts et rythme de l'onde de choc,

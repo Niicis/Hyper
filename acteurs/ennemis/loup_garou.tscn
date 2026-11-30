@@ -50,6 +50,20 @@ avancee = 0.0
 facteur_deplacement = 0.0
 couleur = Color(0.6, 0.85, 1, 1)
 
+[sub_resource type="Resource" id="Attaque_bond"]
+script = ExtResource("2_attaque")
+nom = "Bond"
+degats = 30.0
+recul = 14.0
+portee = 2.5
+angle = 360.0
+duree_preparation = 1.1
+duree_active = 0.45
+duree_recuperation = 0.9
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.25, 0.1, 1)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_loup_garou"]
 radius = 1.05
 height = 3.4
@@ -66,7 +80,10 @@ attaque_charge = SubResource("Attaque_souffle")
 distance_balayage = 3.0
 distance_charge_min = 3.5
 recharge_charge = 5.0
-seuil_colere = 0.0
+nom_annonce = "Le loup-garou"
+seuil_colere = 0.5
+couleur_colere = Color(0.09, 0.04, 0.04, 1)
+lueur_colere = Color(0.85, 0.08, 0.05, 0.7)
 attaque_onde = null
 attaque_invocation = SubResource("Attaque_appel")
 creatures = Array[PackedScene]([ExtResource("5_loup")])
@@ -74,6 +91,10 @@ nombre_invocations = 2
 recharge_invocation = 14.0
 invocations_max = 4
 invocation_des_le_debut = true
+attaque_bond = SubResource("Attaque_bond")
+distance_bond_min = 4.0
+recharge_bond = 6.0
+hauteur_bond = 3.0
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)

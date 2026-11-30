@@ -824,3 +824,22 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **La récompense d'une bonne architecture** : ajouter un monde entier n'a demandé **aucune ligne
   de code**. Seulement des fichiers de données : le monde (`donnees/mondes/crypte.tres`), ses types
   de salle (`donnees/salles/crypte/`), et une ligne dans la liste « Mondes » de la partie.
+
+---
+
+## Étape 37 (jalon 5) : La seconde phase du loup-garou
+
+**Ce qu'on a fait**
+- À la moitié de sa vie, le **loup-garou s'énerve**, comme le premier boss : son pelage devient
+  **noir aux reflets rouges**, il va et frappe 25 % plus vite, rappelle sa meute, et gagne le **Bond**.
+- **Le Bond** : un cercle rouge apparaît sous le joueur et se colore ; 1,1 s plus tard, le loup-garou
+  saute en arc et retombe dedans (30 dégâts). Il faut sortir du cercle à temps.
+
+**Notions apprises**
+- **Réutiliser l'héritage** : le loup-garou est une scène héritée du boss (`boss.tscn`). La colère
+  existait déjà ; elle était seulement coupée (seuil à 0). Il a suffi de la régler dans sa scène.
+- **Remplacer une fonction et appeler `super()`** : le boss remplace `_changer_etat()` pour savoir
+  quand le saut se termine, puis appelle `super()` pour garder le comportement normal.
+- **Un mouvement en arc** : `lerp()` fait glisser le boss du départ à l'arrivée, et `sin(PI * t)`
+  (0, puis 1 au milieu, puis 0) fait monter puis redescendre son corps.
+- **Une lueur** (`emission`) : le matériau « émet » un peu de rouge, même dans l'ombre.

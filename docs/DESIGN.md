@@ -305,7 +305,12 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   - **Souffle de givre** (joueur plus loin, toutes les 5 s) : un cône de 70° sur 7 m, 15 dégâts et Gelure ;
   - **Appel de la meute** (toutes les 14 s, dès le début du combat) : 2 **loups des glaces** apparaissent
     (4 au plus en même temps ; sans Essence).
-- Il ne s'énerve pas (pas de seconde phase).
+- **Seconde phase** (étape 37), à **50 % de sa vie**, comme le premier boss : annonce « Le loup-garou
+  s'énerve ! », pelage **noir aux reflets rouges** (lueur), **25 % plus rapide** (déplacement et attaques),
+  il rappelle aussitôt sa meute, et il gagne le **Bond** :
+  - quand le joueur est à **4 m ou plus** (toutes les 6 s), un **cercle rouge** (2,5 m de rayon) apparaît
+    sous le joueur et se colore pendant **1,1 s** ; puis le loup-garou **saute** (0,45 s, en arc) et
+    retombe dedans : **30 dégâts** et gros recul. Le cercle reste où il est apparu : il faut en sortir.
 
 ### Ennemis
 | Ennemi | PV | Comportement |

@@ -12,6 +12,10 @@ extends Bonus
 @export var partie: Arme.Partie = Arme.Partie.COMBO
 
 
+func categorie() -> String:
+	return "Élément"
+
+
 func appliquer(joueur: Joueur) -> void:
 	for attaque in joueur.combat.arme.attaques_de_la_partie(partie):
 		if not element in attaque.elements:

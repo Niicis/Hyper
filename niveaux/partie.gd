@@ -66,7 +66,8 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	salle_actuelle.terminee.connect(_quand_salle_terminee)
 	# 3. On place le joueur à l'entrée, et la caméra le rejoint d'un coup.
 	joueur.global_position = salle_actuelle.point_depart.global_position
-	joueur.velocity = Vector3.ZERO
+	# Une roulade ou une attaque commencée dans l'ancienne salle ne continue pas ici.
+	joueur.arreter_actions()
 	joueur.rotation.y = 0.0
 	joueur.reset_physics_interpolation()
 	camera.recentrer()

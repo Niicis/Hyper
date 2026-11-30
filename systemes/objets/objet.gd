@@ -16,6 +16,10 @@ func appliquer(joueur: Joueur) -> void:
 	joueur.ajouter_objet(self)
 
 
+func categorie() -> String:
+	return "Objet"
+
+
 # Un objet ne se possède qu'une fois.
 func est_disponible(joueur: Joueur) -> bool:
 	return not self in joueur.objets

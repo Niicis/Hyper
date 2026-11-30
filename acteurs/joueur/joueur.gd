@@ -134,6 +134,16 @@ func direction_regard() -> Vector3:
 	return -global_transform.basis.z
 
 
+# Arrête net ce qui était en cours (roulade, attaque, recul après un coup reçu).
+# Appelée quand on change de salle : on repart proprement depuis l'entrée.
+func arreter_actions() -> void:
+	roulade.arreter()
+	combat.interrompre()
+	elan = Vector3.ZERO
+	recul = Vector3.ZERO
+	velocity = Vector3.ZERO
+
+
 # Aide à la visée (commandes tactiles) : le personnage se tourne d'un coup vers
 # l'ennemi le plus proche, s'il y en a un à moins de « portee » mètres.
 # Rien ne se passe pendant qu'un coup frappe ou qu'on roule (on ne peut pas tourner).

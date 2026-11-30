@@ -96,6 +96,8 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 | Roulade tempête | Roulade | La roulade repousse les ennemis traversés | 40 |
 
 ### Or, Shopper et trésors
+- Chaque carte de choix (niveau, trésor, boutique) indique sa **catégorie** en haut : SORT, OBJET
+  ou ÉLÉMENT.
 - Chaque ennemi vaincu lâche de l'**or** (5 ; élémentaires 8 ; mini-boss 40), qui vole vers le joueur
   et est ramassé automatiquement. L'or appartient à la partie (remis à zéro au hub).
 - Le **Shopper** (PNJ marchand) apparaît **au hasard** (30 % de chance) quand une salle est terminée,

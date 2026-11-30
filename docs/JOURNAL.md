@@ -332,3 +332,21 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Conteneurs qui s'adaptent** : un `BoxContainer` peut passer de « en ligne » à « en colonne »
   (`vertical = true`) ; un `ScrollContainer` fait défiler ce qui est trop grand.
 - **Caméra** : `keep_aspect` choisit si l'angle de vue (`fov`) règle la hauteur ou la largeur de l'image.
+
+---
+
+## Étape 13 bis : Retours du premier test sur iPhone
+
+**Ce qu'on a fait**
+- Les cartes de choix affichent leur **catégorie** (SORT, OBJET, ÉLÉMENT).
+- Correction : le personnage pouvait **partir tout seul dans une direction** après un portail.
+- En changeant de salle, une roulade ou une attaque commencée avant la porte s'arrête net.
+
+**Notions apprises**
+- **`_exit_tree()`** : appelée quand un nœud quitte le jeu (par exemple quand on change de scène).
+  Les appuis faits par le code avec `Input.action_press()` ne s'effacent pas tout seuls : les commandes
+  tactiles les relâchent donc en partant. Sinon, la direction tenue en franchissant un portail restait
+  « appuyée » dans la scène suivante.
+- **Remplacer une fonction dans une classe fille** : `Bonus.categorie()` renvoie « Bonus » ;
+  `BonusSort`, `Objet` et `BonusElement` la remplacent par « Sort », « Objet », « Élément ».
+  Le HUD appelle `bonus.categorie()` sans savoir de quelle sorte de bonus il s'agit.

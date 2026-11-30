@@ -16,6 +16,12 @@ func appliquer(_joueur: Joueur) -> void:
 	push_warning("Le bonus « %s » ne fait rien : appliquer() n'est pas défini." % nom)
 
 
+# La catégorie du bonus, écrite en haut des cartes de choix (« Sort », « Objet »...).
+# Les classes filles remplacent cette fonction.
+func categorie() -> String:
+	return "Bonus"
+
+
 # Peut-on proposer ce bonus au joueur ? (Un objet déjà possédé, ou le sort qu'il
 # a déjà, ne sont pas proposés.) Les classes filles peuvent remplacer cette fonction.
 func est_disponible(_joueur: Joueur) -> bool:

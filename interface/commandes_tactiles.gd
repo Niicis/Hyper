@@ -108,6 +108,14 @@ func _ready() -> void:
 	visible = false
 
 
+# Appelée quand ce nœud quitte le jeu (on change de scène : hub -> partie...).
+# Les appuis faits avec Input.action_press() ne s'effacent pas tout seuls : sans ça,
+# une direction tenue au moment de franchir un portail resterait « appuyée » dans la
+# scène suivante, et le personnage partirait tout seul dans ce sens.
+func _exit_tree() -> void:
+	_tout_relacher()
+
+
 func _process(_delta: float) -> void:
 	var actives := Ecran.tactile and not get_tree().paused
 	if not actives:

@@ -292,7 +292,8 @@ func _creer_carte(bonus: Bonus) -> Button:
 		carte.custom_minimum_size = Vector2(minf(440.0, Ecran.largeur() - 60.0), 130)
 	else:
 		carte.custom_minimum_size = Vector2(280, 190)
-	var texte := "%s\n\n%s" % [bonus.nom, bonus.description]
+	# En haut, la catégorie en majuscules (SORT, OBJET, ÉLÉMENT), puis le nom et la description.
+	var texte := "%s\n%s\n\n%s" % [bonus.categorie().to_upper(), bonus.nom, bonus.description]
 	if bonus is BonusSort and joueur.lanceur_sort.sort != null:
 		texte += "\n(remplace : %s)" % joueur.lanceur_sort.sort.nom
 	if mode_choix == ModeChoix.BOUTIQUE:

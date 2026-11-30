@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bqgmgunvqfkx6"]
+
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+
+[sub_resource type="Resource" id="Attaque_pique"]
+script = ExtResource("2_attaque")
+nom = "Piqué"
+degats = 10.0
+recul = 6.0
+portee = 1.2
+angle = 80.0
+duree_preparation = 0.6
+duree_active = 0.3
+duree_recuperation = 2.0
+avancee = 5.5
+facteur_deplacement = 0.0
+couleur = Color(0.75, 0.55, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_corbeau"]
+radius = 0.28
+height = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Materiau_ailes"]
+albedo_color = Color(0.3, 0.2, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ailes"]
+material = SubResource("Materiau_ailes")
+size = Vector3(1.3, 0.35, 0.05)
+
+[node name="Corbeau" instance=ExtResource("1_base")]
+vitesse = 6.5
+vitesse_rotation = 12.0
+distance_attaque = 5.0
+attaque = SubResource("Attaque_pique")
+couleur = Color(0.45, 0.32, 0.72, 1)
+experience_donnee = 10.0
+or_donne = 5
+essence_donnee = 2
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 1.5, 0)
+mesh = SubResource("CapsuleMesh_corbeau")
+
+[node name="Yeux" parent="Corps"]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, -0.38, -0.1)
+
+[node name="Ailes" type="MeshInstance3D" parent="Corps"]
+mesh = SubResource("BoxMesh_ailes")
+
+[node name="PointsDeVie" parent="."]
+maximum = 20.0

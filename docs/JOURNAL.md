@@ -1027,3 +1027,19 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **`slice(0, 3)`** : les 3 premiers éléments d'une liste (après l'avoir mélangée avec `shuffle()`).
 - **Ne pas recopier du code** : les deux sortes de cartes (bonus, élément) partagent leur apparence
   grâce à `_styliser_carte()`.
+
+---
+
+## Étape 49 (jalon 5) : Le Corbeau (Crypte)
+
+**Ce qu'on a fait**
+- Premier ennemi de la Crypte : le **Corbeau**, violet avec des ailes, qui vole à hauteur de tête.
+  Il arrive très vite, **s'immobilise** un instant (son couloir s'affiche au sol), **pique** sur toi,
+  puis reste **2 secondes** sans bouger avant de repartir : c'est le moment de le frapper.
+- Il est au pupitre du bac à sable.
+
+**Notions apprises**
+- **Un nouvel ennemi sans code** : une scène héritée de l'ennemi de base, avec une attaque qui fait
+  avancer (« Avancee » = le piqué) et une longue « Duree Recuperation » (les 2 s de repos).
+- **Changer la forme dans une scène héritée** : on remplace le maillage du nœud « Corps » et on lui
+  ajoute un enfant « Ailes » (une boîte plate).

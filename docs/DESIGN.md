@@ -367,6 +367,11 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 | **Golem de glace** (gros bloc cyan) | 120 | Lent, ni interrompu par les coups ni presque repoussé ; **frappe le sol** tout autour de lui (2,8 m) et pose la Gelure. | 3 |
 | **Esprit du blizzard** (mauve pâle, flottant) | 25 | Comme l'archer : garde ses distances et tire des **éclats de glace** qui posent la Gelure. | 2 |
 - Salles du Glacier : loups (souvent), esprits, golems (plus rares).
+
+**Ennemis de la Crypte** (étapes 49 à 52, choisis le 30/11/2026 ; PV avant le × 2 de la Crypte) :
+| Ennemi | PV | Comportement | Essence |
+|---|---|---|---|
+| **Corbeau** (violet, ailes, vole à 1,5 m) | 20 | Vole vite (6,5 m/s) ; à 5 m, il **s'immobilise** 0,6 s (couloir annoncé au sol), puis **pique** de 5,5 m (10 dégâts) ; il met ensuite **2 s** avant de repartir. | 2 |
 - Le joueur peut porter des statuts : étourdi, il ne peut plus bouger, attaquer ni rouler.
 - Avant de frapper, un ennemi **s'allume** et sa zone d'attaque apparaît au sol : le joueur peut esquiver.
 - Pour le prototype, chaque coup reçu **interrompt** l'ennemi (étourdissement court). À rééquilibrer

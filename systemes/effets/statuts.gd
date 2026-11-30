@@ -27,7 +27,9 @@ class StatutActif:
 	var etiquette: Label3D
 
 
-## Multiplie le nombre de cumuls nécessaires (ex. 4 : il faut 20 charges de foudre au lieu de 5).
+## Multiplie le nombre de cumuls nécessaires pour déclencher un autre statut
+## (ex. 4 : il faut 20 charges de foudre au lieu de 5 pour être étourdi).
+## Sans effet sur les cumuls qui ne déclenchent rien (la brûlure reste à 10 au plus).
 @export var multiplicateur_cumuls: int = 1
 ## Hauteur du premier texte au-dessus du personnage.
 @export var hauteur_textes: float = 2.3
@@ -69,6 +71,8 @@ func appliquer(
 func cumuls_max_de(statut: Statut) -> int:
 	if statut.cumuls_max <= 1:
 		return 1
+	if statut.statut_au_max == null:
+		return statut.cumuls_max
 	return statut.cumuls_max * maxi(multiplicateur_cumuls, 1)
 
 
@@ -154,6 +158,9 @@ func _infliger_degats(actif: StatutActif) -> void:
 	var porteur := get_parent()
 	if porteur.has_method("subir_degats_statut"):
 		var montant := actif.statut.degats_par_seconde * INTERVALLE_DEGATS
+		# Certains statuts (la brûlure) font plus mal à chaque cumul.
+		if actif.statut.degats_par_cumul:
+			montant *= actif.cumuls
 		if actif.source is Joueur:
 			Statistiques.noter_degats_element(actif.element, montant)
 		porteur.call("subir_degats_statut", montant, actif.statut, actif.source)

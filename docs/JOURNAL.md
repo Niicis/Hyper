@@ -474,3 +474,19 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   Le jeu paraît plus réactif, sans couper un coup au milieu.
 - **Une règle dans les données** : l'arme dit si sa spéciale peut couper le combo ; le code de combat
   est le même pour toutes les armes.
+
+---
+
+## Étape 17 ter : La brûlure se cumule
+
+**Ce qu'on a fait**
+- La brûlure se cumule jusqu'à **10 cumuls**, et ses dégâts sont multipliés par le nombre de cumuls
+  (5 dégâts par seconde par cumul).
+
+**Notions apprises**
+- **Changer une règle par les données** : deux réglages dans `donnees/statuts/brulure.tres`
+  (`cumuls_max = 10`, `degats_par_cumul = true`) ; le code ne fait que multiplier les dégâts par les
+  cumuls quand la case est cochée. Un futur statut (poison...) pourra faire pareil.
+- **Une exception bien placée** : la résistance du mini-boss (« il faut 4 fois plus de cumuls ») ne vaut
+  que pour les statuts qui en déclenchent un autre (foudre → étourdi), sinon il aurait pu cumuler
+  40 brûlures.

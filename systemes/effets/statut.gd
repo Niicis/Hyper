@@ -26,3 +26,6 @@ extends Resource
 @export var cumuls_max: int = 1
 ## Statut déclenché quand on atteint le maximum de cumuls (les cumuls disparaissent).
 @export var statut_au_max: Statut
+## Si coché : les dégâts par seconde sont multipliés par le nombre de cumuls
+## (ex. brûlure à 5/s : 3 cumuls = 15 dégâts par seconde).
+@export var degats_par_cumul: bool = false

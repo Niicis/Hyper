@@ -193,7 +193,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 ### Éléments
 | Élément | Effet sur la cible touchée |
 |---|---|
-| **Feu** | **Brûlure** : 5 dégâts par seconde pendant 3 s (un nouveau coup relance les 3 s). |
+| **Feu** | **Brûlure** : chaque coup ajoute **1 cumul (10 au plus)** ; **5 dégâts par seconde par cumul** (3 cumuls = 15/s, 10 cumuls = 50/s), pendant 3 s (un nouveau coup relance les 3 s ; tous les cumuls partent ensemble à la fin). Le mini-boss aussi est limité à 10 cumuls. |
 | **Vent** | **Gros recul** : chaque coup repousse l'ennemi bien plus loin (+10 de recul). Pas de statut. |
 | **Foudre** | **1 charge de foudre** par coup. À **5 charges**, la cible est **étourdie 1 s** (elle ne bouge plus et n'attaque plus) et les charges disparaissent. Les charges s'effacent après 4 s sans nouveau coup. |
 - Les éléments, les statuts et les bonus sont des fichiers de données (`donnees/elements/`,

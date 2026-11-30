@@ -347,6 +347,8 @@ func _decrire_sort(sort: Sort) -> String:
 		morceaux.append("portée %s m, arc %d°" % [_nombre(attaque.portee), roundi(attaque.angle)])
 	for element in attaque.elements:
 		morceaux.append(element.nom)
+	if attaque.annule_projectiles:
+		morceaux.append("dissipe les projectiles")
 	if sort.utilisations > 1:
 		morceaux.append("%d utilisations" % sort.utilisations)
 	morceaux.append("recharge %s s" % _nombre(sort.recharge))

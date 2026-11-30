@@ -276,6 +276,9 @@ func _terminer_attaque() -> void:
 
 func _toucher_les_cibles() -> void:
 	var direction := joueur.direction_regard()
+	# Une attaque qui dissipe les projectiles ennemis (réglage « Annule Projectiles »).
+	if attaque_en_cours.annule_projectiles:
+		attaque_en_cours.annuler_projectiles(joueur, direction, &"joueur")
 	for cible in attaque_en_cours.trouver_cibles(joueur, direction, GROUPE_CIBLES):
 		# Chaque cible n'est touchée qu'une fois par attaque.
 		if cible in cibles_touchees:

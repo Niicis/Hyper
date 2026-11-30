@@ -8,6 +8,9 @@
 class_name Projectile
 extends Area3D
 
+# Tous les projectiles sont dans ce groupe (la Bourrasque les y cherche pour les dissiper).
+const GROUPE: StringName = &"projectiles"
+
 ## Vitesse de rotation de la forme, en degrés par seconde (un shuriken qui tourne).
 @export var rotation_forme: float = 0.0
 
@@ -37,6 +40,7 @@ var deja_touches: Array[Node3D] = []
 
 
 func _ready() -> void:
+	add_to_group(GROUPE)
 	body_entered.connect(_quand_un_corps_entre)
 	# Le projectile « regarde » dans sa direction (un kunai vole pointe en avant).
 	if direction.length() > 0.01:
@@ -79,6 +83,14 @@ func _quand_un_corps_entre(corps: Node3D) -> void:
 		if attaque.rayon_explosion > 0.0:
 			_exploser()
 		queue_free()
+
+
+# Le projectile est soufflé (ex. par la Bourrasque) : il disparaît sans rien toucher
+# (et sans exploser).
+func dissiper(couleur: Color) -> void:
+	a_touche = true
+	ChiffreDegats.afficher_texte(self, "Dissipé", couleur)
+	queue_free()
 
 
 # Une cible qu'on peut toucher maintenant ? (Un joueur en roulade ne l'est pas.)

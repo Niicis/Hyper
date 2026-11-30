@@ -88,6 +88,9 @@ func lancer() -> void:
 		projectile.global_position = joueur.global_position + Vector3(0.0, 1.1, 0.0) + direction * 0.7
 	else:
 		# Sort de zone devant soi (bourrasque...) : touche tout ce qui est dans la zone.
+		# La Bourrasque dissipe aussi les projectiles ennemis (ceux qui visent le joueur).
+		if attaque.annule_projectiles:
+			attaque.annuler_projectiles(joueur, direction, &"joueur")
 		for cible in attaque.trouver_cibles(joueur, direction, &"ennemis"):
 			if cible.has_method("recevoir_coup"):
 				var coup := attaque.creer_coup(joueur, cible.global_position - joueur.global_position)

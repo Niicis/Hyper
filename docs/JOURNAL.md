@@ -699,3 +699,21 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Réutiliser un bouton** : l'écran de choix est le même pour les niveaux, les coffres et la
   boutique. On montre simplement le bouton dans un mode de plus (`visible = ... or ...`), et la
   fonction `_or_de_vente()` choisit le bon réglage selon le mode.
+
+---
+
+## Étape 30 (jalon 5) : La Bourrasque dissipe les projectiles
+
+**Ce qu'on a fait**
+- 💨 La **Bourrasque** détruit maintenant les **projectiles ennemis** (flèches de l'archer, éclats
+  de l'esprit du blizzard...) qui sont dans son cône de vent au moment où on la lance.
+  « Dissipé » s'affiche à leur place.
+- C'est un réglage d'attaque, « Annule Projectiles » : on pourra le cocher sur un autre sort ou
+  sur un coup d'arme (il marche aussi pour les coups d'arme du joueur).
+
+**Notions apprises**
+- **Un groupe pour tout retrouver** : chaque projectile entre dans le groupe « projectiles » dès
+  sa création (`add_to_group()` dans son `_ready()`). Les pièges et projectiles chercheurs, qui
+  héritent de `Projectile`, y entrent aussi grâce à `super()`.
+- **Réutiliser une zone** : on se sert de la même fonction `trouver_cibles()` que pour toucher
+  les ennemis, mais sur le groupe des projectiles. On ne garde que ceux qui visent le joueur.

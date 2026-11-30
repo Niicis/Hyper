@@ -40,6 +40,9 @@ const RAYON_CIBLE: float = 0.4
 ## Les éléments portés par cette attaque : chacun pose son statut sur la cible touchée.
 ## Les bonus de niveau en ajoutent pendant la partie.
 @export var elements: Array[Element] = []
+## Si coché : le coup détruit les projectiles adverses qui sont dans sa zone
+## (ex. la Bourrasque dissipe les flèches).
+@export var annule_projectiles: bool = false
 
 @export_group("Mouvement")
 ## Distance parcourue en avant pendant le coup (0 = sur place).
@@ -120,6 +123,18 @@ func longueur_couloir() -> float:
 
 # Renvoie la liste des cibles (nœuds du groupe « groupe ») qui se trouvent
 # dans la zone de l'attaque, devant « lanceur » dans la direction donnée.
+# Détruit les projectiles qui visent « groupe_vise » (ex. « joueur » : ceux des ennemis)
+# et qui sont dans la zone de l'attaque. Renvoie le nombre de projectiles détruits.
+func annuler_projectiles(lanceur: Node3D, direction: Vector3, groupe_vise: StringName) -> int:
+	var nombre := 0
+	for noeud in trouver_cibles(lanceur, direction, Projectile.GROUPE):
+		var projectile := noeud as Projectile
+		if projectile != null and projectile.groupe_cibles == groupe_vise and not projectile.a_touche:
+			projectile.dissiper(couleur_affichee())
+			nombre += 1
+	return nombre
+
+
 func trouver_cibles(lanceur: Node3D, direction: Vector3, groupe: StringName) -> Array[Node3D]:
 	var resultat: Array[Node3D] = []
 	# On travaille « vu de dessus » : on ignore la hauteur (axe Y).

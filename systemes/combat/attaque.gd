@@ -24,6 +24,9 @@ const RAYON_CIBLE: float = 0.4
 @export var portee: float = 1.8
 ## Largeur de l'arc devant le personnage, en degrés (360 = tout autour).
 @export_range(0.0, 360.0) var angle: float = 90.0
+## Si plus grand que 0 : la zone est un RECTANGLE de cette largeur (m) devant le personnage,
+## profond de « portee » mètres (au lieu d'un arc). Ex. la morsure du loup-garou.
+@export var largeur_rectangle: float = 0.0
 
 @export_group("Rythme (en secondes)")
 ## L'élan avant le coup : c'est ce qui permet à l'adversaire de le voir venir.
@@ -121,12 +124,22 @@ func trouver_cibles(lanceur: Node3D, direction: Vector3, groupe: StringName) -> 
 	var resultat: Array[Node3D] = []
 	# On travaille « vu de dessus » : on ignore la hauteur (axe Y).
 	var devant := Vector3(direction.x, 0.0, direction.z).normalized()
+	# Le côté droit : perpendiculaire à « devant », à l'horizontale (pour le rectangle).
+	var droite := devant.cross(Vector3.UP)
 	for noeud in lanceur.get_tree().get_nodes_in_group(groupe):
 		var cible := noeud as Node3D
 		if cible == null or cible == lanceur:
 			continue
 		var vers_cible := cible.global_position - lanceur.global_position
 		vers_cible.y = 0.0
+		if largeur_rectangle > 0.0:
+			# Rectangle : assez devant (mais pas derrière), et pas trop sur le côté.
+			var en_avant := vers_cible.dot(devant)
+			var de_cote := absf(vers_cible.dot(droite))
+			var dedans := en_avant >= -RAYON_CIBLE and en_avant <= portee + RAYON_CIBLE
+			if dedans and de_cote <= largeur_rectangle / 2.0 + RAYON_CIBLE:
+				resultat.append(cible)
+			continue
 		var distance := vers_cible.length()
 		# Trop loin ?
 		if distance > portee + RAYON_CIBLE:

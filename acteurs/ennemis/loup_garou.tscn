@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://rdvx46m4mgnv"]
+
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
+[ext_resource type="Resource" uid="uid://ci2jt7pkjfnuu" path="res://donnees/elements/givre.tres" id="4_givre"]
+[ext_resource type="PackedScene" uid="uid://dlj54hnswvttj" path="res://acteurs/ennemis/loup_glaces.tscn" id="5_loup"]
+
+[sub_resource type="Resource" id="Attaque_morsure"]
+script = ExtResource("2_attaque")
+nom = "Morsure"
+degats = 35.0
+recul = 12.0
+portee = 2.2
+angle = 90.0
+largeur_rectangle = 5.0
+duree_preparation = 1.0
+duree_active = 0.15
+duree_recuperation = 0.8
+avancee = 0.5
+facteur_deplacement = 0.0
+couleur = Color(1, 0.2, 0.1, 1)
+
+[sub_resource type="Resource" id="Attaque_souffle"]
+script = ExtResource("2_attaque")
+nom = "Souffle de givre"
+degats = 15.0
+recul = 6.0
+portee = 7.0
+angle = 70.0
+duree_preparation = 0.9
+duree_active = 0.3
+duree_recuperation = 0.8
+elements = Array[ExtResource("3_element")]([ExtResource("4_givre")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.6, 0.85, 1, 1)
+
+[sub_resource type="Resource" id="Attaque_appel"]
+script = ExtResource("2_attaque")
+nom = "Appel de la meute"
+degats = 0.0
+recul = 0.0
+portee = 2.5
+angle = 360.0
+duree_preparation = 1.2
+duree_active = 0.1
+duree_recuperation = 0.6
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.6, 0.85, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_loup_garou"]
+radius = 1.05
+height = 3.4
+
+[node name="LoupGarou" instance=ExtResource("1_base")]
+vitesse = 2.6
+vitesse_rotation = 4.5
+couleur = Color(0.42, 0.34, 0.27, 1)
+or_donne = 60
+essence_donnee = 25
+experience_donnee = 150.0
+attaque_balayage = SubResource("Attaque_morsure")
+attaque_charge = SubResource("Attaque_souffle")
+distance_balayage = 3.0
+distance_charge_min = 3.5
+recharge_charge = 5.0
+seuil_colere = 0.0
+attaque_onde = null
+attaque_invocation = SubResource("Attaque_appel")
+creatures = Array[PackedScene]([ExtResource("5_loup")])
+nombre_invocations = 2
+recharge_invocation = 14.0
+invocations_max = 4
+invocation_des_le_debut = true
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("CapsuleMesh_loup_garou")
+
+[node name="PointsDeVie" parent="."]
+maximum = 900.0

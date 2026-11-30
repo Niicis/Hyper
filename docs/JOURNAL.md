@@ -583,3 +583,18 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   l'attaque, la couleur, la forme du corps, les points de vie. Le comportement vient du script parent.
 - **Réutiliser les systèmes** : le bond du loup est une attaque avec « avancée » (comme la charge du
   mini-boss) ; la Gelure est un statut qui ralentit (comme ceux du joueur), posé par un élément.
+
+---
+
+## Étape 23 (jalon 5) : Le loup-garou, boss du Glacier
+
+**Ce qu'on a fait**
+- Le **loup-garou** : morsure en rectangle, souffle de givre, appel de la meute (2 loups des glaces).
+- Les attaques peuvent maintenant toucher une zone **en rectangle** (et l'afficher au sol).
+
+**Notions apprises**
+- **Produit scalaire** (`dot`) : pour savoir si une cible est dans le rectangle, on mesure de combien
+  elle est « devant » le loup-garou (`vers_cible.dot(devant)`) et « sur le côté »
+  (`vers_cible.dot(droite)`). C'est un outil de base des jeux 3D.
+- **Hériter d'une scène qui hérite déjà** : le loup-garou reprend le mini-boss (lui-même un ennemi) ;
+  seules ses attaques, ses chiffres et son apparence changent.

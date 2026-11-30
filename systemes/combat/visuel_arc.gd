@@ -29,9 +29,15 @@ func _ready() -> void:
 # avec_couloir : ajoute le couloir que l'attaque va parcourir (charge) ou tirer (projectile).
 func montrer(attaque: Attaque, opacite: float, avec_couloir: bool = false) -> void:
 	var couloir := attaque.longueur_couloir() if avec_couloir else 0.0
-	var cle := Vector3(attaque.portee, attaque.angle, couloir)
+	# La clé : de quoi reconnaître une forme déjà fabriquée (arc ou rectangle).
+	var cle: Variant = Vector3(attaque.portee, attaque.angle, couloir)
+	if attaque.largeur_rectangle > 0.0:
+		cle = Vector4(attaque.largeur_rectangle, attaque.portee, couloir, -1.0)
 	if not formes_en_memoire.has(cle):
-		formes_en_memoire[cle] = _fabriquer_forme(attaque.portee, attaque.angle, couloir)
+		if attaque.largeur_rectangle > 0.0:
+			formes_en_memoire[cle] = _fabriquer_rectangle(attaque.largeur_rectangle, attaque.portee)
+		else:
+			formes_en_memoire[cle] = _fabriquer_forme(attaque.portee, attaque.angle, couloir)
 	mesh = formes_en_memoire[cle]
 	var couleur := attaque.couleur_affichee()
 	couleur.a = opacite
@@ -66,6 +72,22 @@ func _fabriquer_forme(rayon: float, angle_degres: float, longueur_couloir: float
 		sommets.append(decalage)
 		sommets.append(decalage + Vector3(-sin(a1), 0.0, -cos(a1)) * rayon)
 		sommets.append(decalage + Vector3(-sin(a2), 0.0, -cos(a2)) * rayon)
+	var tableaux := []
+	tableaux.resize(Mesh.ARRAY_MAX)
+	tableaux[Mesh.ARRAY_VERTEX] = sommets
+	var forme := ArrayMesh.new()
+	forme.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, tableaux)
+	return forme
+
+
+# Un rectangle plat devant le personnage (axe -Z) : « largeur » mètres de large,
+# « profondeur » mètres de long.
+func _fabriquer_rectangle(largeur: float, profondeur: float) -> ArrayMesh:
+	var demi := largeur / 2.0
+	var sommets := PackedVector3Array([
+		Vector3(-demi, 0.0, 0.0), Vector3(demi, 0.0, 0.0), Vector3(demi, 0.0, -profondeur),
+		Vector3(-demi, 0.0, 0.0), Vector3(demi, 0.0, -profondeur), Vector3(-demi, 0.0, -profondeur),
+	])
 	var tableaux := []
 	tableaux.resize(Mesh.ARRAY_MAX)
 	tableaux[Mesh.ARRAY_VERTEX] = sommets

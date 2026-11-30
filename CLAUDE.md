@@ -112,7 +112,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   et `quand_statut_pose(joueur, ennemi, statut)` (appelé par `Statuts.appliquer`) ;
   `quand_ennemi_vaincu` est appelé AVANT que les statuts de l'ennemi soient effacés. Outil
   `Objet.ennemi_le_plus_proche()`. Mini-boss : `Boss` (colère à 50 %, onde de choc = `scene_posee`
-  `OndeDeChoc`, invocations dans le groupe `invocations`). `Hud.annoncer(texte)` pour un message.
+  `OndeDeChoc`, invocations dans le groupe `invocations`, `invocation_des_le_debut`). Loup-garou =
+  `loup_garou.tscn` (scène héritée de `boss.tscn`). Zone en rectangle : `Attaque.largeur_rectangle`. `Hud.annoncer(texte)` pour un message.
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
 - Après une grosse mise à jour (beaucoup de nouveaux `class_name`), rappeler de FERMER Godot avant le Pull

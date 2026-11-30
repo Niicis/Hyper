@@ -260,6 +260,17 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
     bestiaire (soldat, archer, élémentaires) apparaissent à ses côtés ; au plus 4 en même temps.
     Elles ne rapportent pas d'Essence ; il faut aussi les vaincre pour gagner.
 
+### Boss du Glacier : le loup-garou (étape 23)
+- Énorme et velu (brun-gris), **900 PV**, rapporte 150 d'expérience, 60 or et **25 Essence**.
+  Comme le mini-boss : pas interrompu par les coups, presque pas repoussé, 4 fois plus de cumuls
+  pour l'étourdir.
+- Trois attaques, annoncées au sol :
+  - **Morsure** (joueur proche) : un **rectangle** large de 5 m et profond de 2,2 m devant lui, **35 dégâts** ;
+  - **Souffle de givre** (joueur plus loin, toutes les 5 s) : un cône de 70° sur 7 m, 15 dégâts et Gelure ;
+  - **Appel de la meute** (toutes les 14 s, dès le début du combat) : 2 **loups des glaces** apparaissent
+    (4 au plus en même temps ; sans Essence).
+- Il ne s'énerve pas (pas de seconde phase).
+
 ### Ennemis
 | Ennemi | PV | Comportement |
 |---|---|---|

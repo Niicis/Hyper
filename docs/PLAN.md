@@ -60,7 +60,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 
 ## Jalon 5 : Contenu et progression
 - Boss, 2 ou 3 biomes, davantage d'ennemis, de sorts et d'objets.
-  (Étape 20 : deux mondes, les Ruines puis le Glacier.)
+  (Étapes 20 à 23 : deux mondes, les Ruines puis le Glacier ; l'élément Eau et le sort Torrent ;
+  les ennemis du Glacier ; le loup-garou, boss du Glacier.)
   (Étape 16 : 2 nouveaux objets, le mini-boss s'énerve, des emojis pour les sorts et objets.)
 - ~~Progression entre les parties : l'Essence (monnaie permanente) et la Collectionneuse (débloquer
   armes, sorts et objets).~~ (étape 15)

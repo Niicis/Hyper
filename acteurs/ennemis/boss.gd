@@ -43,6 +43,8 @@ extends Ennemi
 @export var creatures: Array[PackedScene] = []
 @export var nombre_invocations: int = 2
 @export var recharge_invocation: float = 12.0
+## Si coché : il peut invoquer dès le début du combat (sinon, seulement une fois énervé).
+@export var invocation_des_le_debut: bool = false
 ## Au plus ce nombre de créatures invoquées en même temps.
 @export var invocations_max: int = 4
 
@@ -55,6 +57,9 @@ var temps_avant_invocation: float = 0.0
 func _ready() -> void:
 	super()
 	points_de_vie.points_changes.connect(_quand_points_changent)
+	# Il laisse quelques secondes avant sa première invocation.
+	if invocation_des_le_debut:
+		temps_avant_invocation = 6.0
 
 
 func _physics_process(delta: float) -> void:
@@ -67,10 +72,10 @@ func _physics_process(delta: float) -> void:
 
 # On remplace le choix d'attaque de l'ennemi de base.
 func _choisir_attaque(distance: float) -> Attaque:
+	if (en_colere or invocation_des_le_debut) and _peut_invoquer():
+		temps_avant_invocation = recharge_invocation
+		return attaque_invocation
 	if en_colere:
-		if _peut_invoquer():
-			temps_avant_invocation = recharge_invocation
-			return attaque_invocation
 		if attaque_onde != null and distance <= distance_onde and temps_avant_onde <= 0.0:
 			temps_avant_onde = recharge_onde
 			return attaque_onde
@@ -127,7 +132,7 @@ func _invoquer() -> void:
 		var distance := 2.5 + 1.0 * floorf(i / 2.0)
 		creature.global_position = global_position + cote * sens * distance
 		creature.reset_physics_interpolation()
-	ChiffreDegats.afficher_texte(self, "Invocation !", Color(0.75, 0.45, 1.0))
+	ChiffreDegats.afficher_texte(self, "%s !" % attaque_invocation.nom, attaque_invocation.couleur)
 
 
 # Ses points de vie changent : passe-t-il sous la moitié ?

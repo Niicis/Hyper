@@ -158,6 +158,8 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - Liste et prix : `donnees/collection/catalogue.tres` (ce qui n'y est pas est gratuit).
 
 ### Or, Shopper et trésors
+- L'écran de choix (niveau, trésor, boutique) n'accepte un choix qu'**après 0,7 s** (les cartes
+  apparaissent en fondu) : on ne prend pas une carte par erreur en tapant vite pour attaquer.
 - Chaque carte de choix (niveau, trésor, boutique) indique sa **catégorie** en haut : SORT, OBJET
   ou ÉLÉMENT.
 - Chaque ennemi vaincu lâche de l'**or** (5 ; élémentaires 8 ; mini-boss 40), qui vole vers le joueur

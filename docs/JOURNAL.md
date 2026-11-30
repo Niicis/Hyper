@@ -648,3 +648,20 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Réutiliser une idée qui marche** : c'est exactement le système des roulades (Plume du vent).
   Même logique (`charges`, `charges_max`), et le même dessin de petits ronds, rangé dans une seule
   fonction `_dessiner_charges()` utilisée pour les deux boutons.
+
+---
+
+## Étape 27 (jalon 5) : Pas de choix de bonus par erreur
+
+**Ce qu'on a fait**
+- Quand l'écran de choix s'ouvre (montée de niveau, coffre, Shopper), on ne peut rien choisir
+  pendant **0,7 seconde** : les cartes apparaissent en fondu, puis deviennent utilisables.
+  Un appui donné en tapant vite pour attaquer ne prend donc plus une carte par erreur.
+
+**Notions apprises**
+- **Un compte à rebours pendant la pause** : le jeu est en pause, mais le HUD continue de tourner
+  (réglage « Process > Mode : Always »). Son `_process(delta)` fait donc avancer l'attente.
+- **Le focus** : c'est le bouton qui réagit à Espace ou au bouton A. On ne le donne à la première
+  carte qu'à la fin de l'attente (`gui_release_focus()` l'enlève à l'ouverture).
+- **`modulate.a`** : l'opacité d'un élément d'interface (0 = invisible, 1 = opaque), pratique
+  pour un fondu.

@@ -21,6 +21,11 @@ enum ModeChoix { NIVEAU, TRESOR, BOUTIQUE }
 const DELAI_ECRAN_MORT: float = 1.2
 # Nombre de bonus (ou de trésors) proposés à chaque fois.
 const NOMBRE_DE_CHOIX: int = 3
+# Temps (s) pendant lequel on ne peut pas encore choisir, à l'ouverture de l'écran de choix :
+# un coup d'attaque donné juste avant (en tapant vite) ne prend pas une carte par erreur.
+const DELAI_AVANT_CHOIX: float = 0.7
+# Pendant ce temps, les cartes apparaissent en fondu, à partir de cette opacité.
+const OPACITE_CARTES_DEPART: float = 0.25
 const COULEUR_MORT: Color = Color(0.95, 0.2, 0.2)
 const COULEUR_VICTOIRE: Color = Color(1, 0.85, 0.3)
 const COULEUR_SECTION: Color = Color(1, 0.85, 0.35)
@@ -49,6 +54,8 @@ var choix_en_cours: bool = false
 var mode_choix: ModeChoix = ModeChoix.NIVEAU
 # Les offres affichées (la boutique les réaffiche après chaque achat).
 var offres_affichees: Array[Bonus] = []
+# Temps restant avant de pouvoir choisir (0 = on peut choisir).
+var temps_avant_choix: float = 0.0
 
 @onready var barre_vie: ProgressBar = $BarreVie
 @onready var texte_vie: Label = $BarreVie/TexteVie
@@ -90,7 +97,7 @@ func _ready() -> void:
 	annonce.visible = false
 	ecran_pause.visible = false
 	bouton_hub.pressed.connect(_quand_bouton_hub_appuye)
-	bouton_partir.pressed.connect(_fermer_choix)
+	bouton_partir.pressed.connect(_partir_boutique)
 	bouton_vendre.pressed.connect(_vendre_niveau)
 	bouton_reprendre.pressed.connect(fermer_pause)
 	case_aide_visee.toggled.connect(Options.definir_aide_visee)
@@ -149,9 +156,15 @@ func _adapter_a_l_ecran() -> void:
 
 
 # La recharge du sort se lit à chaque image.
-func _process(_delta: float) -> void:
+# (Le HUD continue de tourner pendant la pause : l'attente de l'écran de choix avance.)
+func _process(delta: float) -> void:
 	if joueur != null and joueur.lanceur_sort.sort != null:
 		barre_sort.value = joueur.lanceur_sort.progression_recharge()
+	if temps_avant_choix > 0.0:
+		temps_avant_choix = maxf(temps_avant_choix - delta, 0.0)
+		_montrer_attente_choix()
+		if temps_avant_choix <= 0.0:
+			_donner_focus()
 
 
 func _afficher_vie(actuels: float, maximum: float) -> void:
@@ -288,8 +301,25 @@ func _afficher_choix(
 	# Montée de niveau : on peut prendre de l'or au lieu d'un bonus.
 	bouton_vendre.visible = mode == ModeChoix.NIVEAU
 	bouton_vendre.text = "Prendre de l'or à la place (+%d or)" % _or_de_vente()
+	# On ne peut pas choisir tout de suite (voir DELAI_AVANT_CHOIX). Aucun bouton n'a
+	# le focus pendant ce temps : Espace ou A ne choisissent rien non plus.
+	temps_avant_choix = DELAI_AVANT_CHOIX
+	get_viewport().gui_release_focus()
+	_montrer_attente_choix()
 	ecran_niveau.visible = true
 	_remplir_cartes()
+
+
+func _choix_possible() -> bool:
+	return temps_avant_choix <= 0.0
+
+
+# Les cartes et les boutons passent du transparent à l'opaque pendant l'attente.
+func _montrer_attente_choix() -> void:
+	var avancement := 1.0 - temps_avant_choix / DELAI_AVANT_CHOIX
+	var opacite := lerpf(OPACITE_CARTES_DEPART, 1.0, avancement)
+	for controle: Control in [cartes, bouton_vendre, bouton_partir]:
+		controle.modulate.a = opacite
 
 
 # (Re)crée une carte par offre.
@@ -299,19 +329,24 @@ func _remplir_cartes() -> void:
 		ancienne.queue_free()
 	if mode_choix == ModeChoix.BOUTIQUE:
 		sous_titre_choix.text = "Ton or : %d" % joueur.or_possede
-	var premiere: Control = null
 	for bonus in offres_affichees:
 		var carte := _creer_carte(bonus)
 		cartes.add_child(carte)
 		# bind() : quand on clique, _choisir_bonus recevra ce bonus-là.
 		carte.pressed.connect(_choisir_bonus.bind(bonus))
-		if premiere == null and not carte.disabled:
-			premiere = carte
-	if premiere == null and bouton_partir.visible:
-		premiere = bouton_partir
-	# La première carte reçoit le « focus » : on peut choisir au clavier ou à la manette.
-	if premiere != null:
-		premiere.grab_focus.call_deferred()
+	if _choix_possible():
+		_donner_focus()
+
+
+# La première carte possible reçoit le « focus » : on peut choisir au clavier ou à la manette.
+func _donner_focus() -> void:
+	for carte in cartes.get_children():
+		var bouton := carte as Button
+		if bouton != null and not bouton.disabled:
+			bouton.grab_focus.call_deferred()
+			return
+	if bouton_partir.visible:
+		bouton_partir.grab_focus.call_deferred()
 
 
 # Fabrique un bouton « carte » pour un bonus : son nom, sa description, sa couleur.
@@ -373,6 +408,8 @@ func _or_de_vente() -> int:
 # « Prendre de l'or à la place » : pas de bonus pour ce niveau, mais de l'or.
 # Les bonus proposés ne sont pas pris : ils pourront revenir aux niveaux suivants.
 func _vendre_niveau() -> void:
+	if not _choix_possible():
+		return
 	var montant := _or_de_vente()
 	joueur.gagner_or(montant)
 	ChiffreDegats.afficher_texte(joueur, "+%d or" % montant, PieceOr.COULEUR_OR)
@@ -380,6 +417,8 @@ func _vendre_niveau() -> void:
 
 
 func _choisir_bonus(bonus: Bonus) -> void:
+	if not _choix_possible():
+		return
 	if mode_choix == ModeChoix.BOUTIQUE:
 		# Achat : on paie, on reçoit l'objet, et la boutique reste ouverte.
 		var prix := (bonus as Objet).prix if bonus is Objet else 0
@@ -391,6 +430,12 @@ func _choisir_bonus(bonus: Bonus) -> void:
 		return
 	joueur.appliquer_bonus(bonus)
 	_fermer_choix()
+
+
+# « Partir » (boutique) : on referme, si l'attente du début est passée.
+func _partir_boutique() -> void:
+	if _choix_possible():
+		_fermer_choix()
 
 
 func _fermer_choix() -> void:

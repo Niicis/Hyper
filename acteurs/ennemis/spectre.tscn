@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dexkgg0tqarns"]
+
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+
+[sub_resource type="Resource" id="Attaque_griffe"]
+script = ExtResource("2_attaque")
+nom = "Griffe spectrale"
+degats = 14.0
+recul = 6.0
+portee = 1.5
+angle = 100.0
+duree_preparation = 0.8
+duree_active = 0.15
+duree_recuperation = 0.9
+avancee = 1.2
+facteur_deplacement = 0.0
+couleur = Color(0.6, 0.85, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_spectre"]
+radius = 0.42
+height = 1.5
+
+[node name="Spectre" instance=ExtResource("1_base")]
+vitesse = 2.8
+distance_attaque = 1.6
+attaque = SubResource("Attaque_griffe")
+couleur = Color(0.72, 0.9, 0.96, 1)
+experience_donnee = 12.0
+or_donne = 5
+essence_donnee = 2
+resistance_recul = 0.5
+traverse_les_obstacles = true
+intangible_pendant_preparation = true
+opacite = 0.65
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("CapsuleMesh_spectre")
+
+[node name="PointsDeVie" parent="."]
+maximum = 35.0

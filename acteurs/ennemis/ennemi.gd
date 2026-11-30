@@ -41,6 +41,14 @@ const COULEUR_ALERTE: Color = Color(1.0, 0.6, 0.1)
 ## Éléments sans effet sur lui : leurs statuts ne sont pas posés (« Immunisé »).
 @export var immunites: Array[Element] = []
 
+@export_group("Fantôme")
+## Si coché : il passe à travers les murs et les obstacles, et flotte (il ne tombe pas).
+@export var traverse_les_obstacles: bool = false
+## Si coché : pendant qu'il prépare son attaque, il est intangible (les coups le traversent).
+@export var intangible_pendant_preparation: bool = false
+## Son opacité : 1 = opaque ; 0,6 = un peu transparent, comme un spectre.
+@export_range(0.1, 1.0) var opacite: float = 1.0
+
 var etat: Etat = Etat.POURSUITE
 var temps_dans_etat: float = 0.0
 # L'attaque en train d'être préparée ou portée.
@@ -62,6 +70,12 @@ var materiau := StandardMaterial3D.new()
 
 func _ready() -> void:
 	corps.material_override = materiau
+	# Un fantôme ne touche rien (collision_mask = 0 : il ne « voit » aucun obstacle).
+	if traverse_les_obstacles:
+		collision_mask = 0
+	# Transparence possible (spectre) : le matériau doit l'autoriser.
+	if opacite < 1.0 or intangible_pendant_preparation:
+		materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	# On « branche » le signal « mort » des points de vie sur notre fonction _mourir.
 	points_de_vie.mort.connect(_mourir)
 
@@ -111,7 +125,8 @@ func _physics_process(delta: float) -> void:
 	velocity.x = vitesse_voulue.x + recul.x
 	velocity.z = vitesse_voulue.z + recul.z
 	recul = recul.move_toward(Vector3.ZERO, FREINAGE_RECUL * delta)
-	if not is_on_floor():
+	# La gravité (sauf pour un fantôme, qui flotte).
+	if not is_on_floor() and not traverse_les_obstacles:
 		velocity += get_gravity() * delta
 	move_and_slide()
 	_mettre_a_jour_visuel()
@@ -180,6 +195,10 @@ func direction_regard() -> Vector3:
 # Appelée par une attaque du joueur qui nous touche.
 func recevoir_coup(coup: Coup) -> void:
 	if etat == Etat.MORT:
+		return
+	# Intangible (un spectre qui prépare son attaque) : le coup le traverse.
+	if est_intangible():
+		ChiffreDegats.afficher_texte(self, "Intangible", Color(0.8, 0.9, 1.0))
 		return
 	# On note ses statuts d'avant le coup (ex. la Fiole d'averse : « déjà mouillé ? »).
 	coup.statuts_avant = statuts.tags_actifs()
@@ -302,4 +321,16 @@ func _mettre_a_jour_visuel() -> void:
 	# Blanc un court instant quand il est touché.
 	if temps_flash > 0.0:
 		couleur_affichee = Color.WHITE
+	# Transparent si c'est un spectre, et presque invisible quand il est intangible.
+	couleur_affichee.a = opacite * (0.25 if est_intangible() else 1.0)
 	materiau.albedo_color = couleur_affichee
+
+
+# Intangible en ce moment ? (un spectre, pendant qu'il prépare son attaque)
+func est_intangible() -> bool:
+	return intangible_pendant_preparation and etat == Etat.PREPARATION
+
+
+# Les projectiles demandent s'ils peuvent le toucher (pas mort, pas intangible).
+func peut_etre_touche() -> bool:
+	return etat != Etat.MORT and not est_intangible()

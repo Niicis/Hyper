@@ -372,6 +372,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 | Ennemi | PV | Comportement | Essence |
 |---|---|---|---|
 | **Corbeau** (violet, ailes, vole à 1,5 m) | 20 | Vole vite (6,5 m/s) ; à 5 m, il **s'immobilise** 0,6 s (couloir annoncé au sol), puis **pique** de 5,5 m (10 dégâts) ; il met ensuite **2 s** avant de repartir. | 2 |
+| **Spectre** (bleu pâle, transparent, flotte) | 35 | Lent (2,8 m/s) ; **traverse les murs et les piliers**. Pendant la préparation de sa griffe (0,8 s, 14 dégâts), il est **intangible** : les coups et projectiles le traversent (« Intangible »). Il faut frapper juste après son attaque. À moitié repoussé. | 2 |
 - Le joueur peut porter des statuts : étourdi, il ne peut plus bouger, attaquer ni rouler.
 - Avant de frapper, un ennemi **s'allume** et sa zone d'attaque apparaît au sol : le joueur peut esquiver.
 - Pour le prototype, chaque coup reçu **interrompt** l'ennemi (étourdissement court). À rééquilibrer

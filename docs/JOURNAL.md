@@ -1043,3 +1043,21 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   avancer (« Avancee » = le piqué) et une longue « Duree Recuperation » (les 2 s de repos).
 - **Changer la forme dans une scène héritée** : on remplace le maillage du nœud « Corps » et on lui
   ajoute un enfant « Ailes » (une boîte plate).
+
+---
+
+## Étape 50 (jalon 5) : Le Spectre (Crypte)
+
+**Ce qu'on a fait**
+- Le **Spectre** : un fantôme bleu pâle et transparent, qui flotte et **traverse les murs et les
+  piliers**. Quand il prépare sa griffe, il devient presque invisible et **intangible** : tes coups
+  le traversent (« Intangible »). Le bon moment pour frapper : juste après son attaque.
+- Il est au pupitre du bac à sable.
+
+**Notions apprises**
+- **Les couches de collision** : `collision_mask = 0` veut dire « je ne heurte rien » : le spectre
+  passe à travers tout. Sans sol sous lui, on lui retire aussi la gravité.
+- **La transparence** : l'alpha d'une couleur (0 = invisible, 1 = opaque) ; le matériau doit
+  l'autoriser (`transparency`).
+- **Des réglages réutilisables** : « Traverse Les Obstacles », « Intangible Pendant Preparation » et
+  « Opacite » sont dans l'ennemi de base : un autre fantôme pourra s'en servir sans code.

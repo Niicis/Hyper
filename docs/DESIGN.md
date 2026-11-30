@@ -130,6 +130,8 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | ⏳ Braises tenaces | Élémentaire | Brûlure +2 s | 35 |
 | ⌛ Sablier ensorcelé | Élémentaire | Les malus posés sur les ennemis (brûlure, charges de foudre, étourdissement, mouillé) **durent deux fois plus longtemps** | 50 |
 | 🔋 Conducteur | Élémentaire | 2 charges de foudre par coup au lieu d'1 | 45 |
+| 🧿 Amulette des marées | Élémentaire | 2 cumuls de **Mouillé** par coup d'eau au lieu d'1 (les ennemis éclatent deux fois plus vite) | 45 |
+| 📜 Parchemin d'écho | Sort | Les **sorts offensifs** ont **une utilisation de plus** (Torrent : 3 ; boule de feu, bourrasque : 2). Sans effet sur un sort d'amélioration (Surcharge) ; proposé seulement si le sort actuel est offensif | 45 |
 | 🌀 Œil du cyclone | Élémentaire | Vent : recul +50 % | 30 |
 | 👢 Bottes de braise | Roulade | La roulade laisse une traînée de feu | 50 |
 | 🌪 Roulade tempête | Roulade | La roulade repousse les ennemis traversés | 40 |
@@ -156,6 +158,8 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Sangsue | 30 |
   | Sort Torrent | 35 |
   | Sablier ensorcelé | 35 |
+  | Amulette des marées | 30 |
+  | Parchemin d'écho | 40 |
   | Sort Surcharge | 40 |
 - **Au départ** : l'épée et le sort Boule de feu seulement, **aucun objet**. Les bonus d'éléments
   (cartes de niveau) restent tous disponibles.

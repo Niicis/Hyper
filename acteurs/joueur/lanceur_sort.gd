@@ -18,6 +18,8 @@ var sort: Sort = null
 var recharge_restante: float = 0.0
 # Les utilisations disponibles en ce moment.
 var charges: int = 0
+# Utilisations ajoutées par des objets (Parchemin d'écho) aux sorts offensifs.
+var utilisations_en_plus: int = 0
 # Temps restant d'affichage de la zone du sort au sol.
 var temps_visuel: float = 0.0
 
@@ -37,9 +39,25 @@ func equiper(nouveau_sort: Sort) -> void:
 	sort_change.emit(sort)
 
 
-# Le nombre d'utilisations du sort (0 sans sort).
+# Le nombre d'utilisations du sort (0 sans sort), objets compris.
 func charges_max() -> int:
-	return maxi(sort.utilisations, 1) if sort != null else 0
+	if sort == null:
+		return 0
+	var nombre := maxi(sort.utilisations, 1)
+	if sort.est_offensif():
+		nombre += utilisations_en_plus
+	return nombre
+
+
+# Un objet donne des utilisations en plus : elles sont disponibles tout de suite.
+func ajouter_utilisations(nombre: int) -> void:
+	utilisations_en_plus += nombre
+	if sort != null and sort.est_offensif():
+		charges = mini(charges + nombre, charges_max())
+		if charges >= charges_max():
+			recharge_restante = 0.0
+	# Le HUD réaffiche le sort (avec son nombre d'utilisations).
+	sort_change.emit(sort)
 
 
 func _physics_process(delta: float) -> void:

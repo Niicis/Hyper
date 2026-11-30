@@ -209,13 +209,14 @@ func _afficher_sort(sort: Sort) -> void:
 		texte_sort.text = "Aucun sort"
 		return
 	var nom := sort.nom_avec_icone()
-	if sort.utilisations > 1:
-		nom += " ×%d" % sort.utilisations
+	# Le nombre d'utilisations d'affilée (objets compris, ex. Parchemin d'écho).
+	var utilisations := joueur.lanceur_sort.charges_max()
+	if utilisations > 1:
+		nom += " ×%d" % utilisations
 	texte_sort.text = "Sort : %s   (L, molette ou RB)" % nom
 	texte_sort.add_theme_color_override("font_color", sort.couleur)
 
 
-# Liste les éléments portés par chaque partie de l'arme, puis les objets.
 # --- Annonces ------------------------------------------------------------------
 
 func _quand_coup_debloque(_arme: Arme, attaque: Attaque) -> void:

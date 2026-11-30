@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ObjetElementaire" format=3 uid="uid://mxfrkj12rqp3"]
+
+[ext_resource type="Script" uid="uid://d1x1hy1jd7fby" path="res://systemes/objets/objet_elementaire.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="3_element"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("3_element")
+cumuls_en_plus = 1
+duree_en_plus = 0.0
+multiplicateur_recul = 1.0
+prix = 45
+nom = "Amulette des marées"
+description = "Tes coups d'eau posent 2 cumuls de Mouillé au lieu d'1 : les ennemis éclatent deux fois plus vite."
+couleur = Color(0.35, 0.65, 1, 1)
+icone = "🧿"

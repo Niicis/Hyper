@@ -26,5 +26,11 @@ extends Resource
 
 
 # Le nom précédé de son emoji : « 🔥 Boule de feu ».
+# Un sort offensif touche les ennemis (boule de feu, bourrasque...). Un sort
+# d'amélioration (Surcharge) n'a pas d'attaque : il pose un statut sur le joueur.
+func est_offensif() -> bool:
+	return attaque != null
+
+
 func nom_avec_icone() -> String:
 	return nom if icone.is_empty() else "%s %s" % [icone, nom]

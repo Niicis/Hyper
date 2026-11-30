@@ -747,3 +747,24 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   `t = temps / delai_armement` fait passer la taille de 0,4 à 1 pendant la seconde d'attente.
 - **`scale`** : la taille d'un nœud 3D (`Vector3.ONE` = taille normale). On ne grossit que la
   forme visible, pas la zone de contact.
+
+---
+
+## Étape 33 (jalon 5) : Amulette des marées et Parchemin d'écho
+
+**Ce qu'on a fait**
+- 🧿 **Amulette des marées** : tes coups d'eau posent **2 cumuls de Mouillé** au lieu d'1. Les
+  ennemis atteignent les 5 cumuls (et éclatent en gouttes) deux fois plus vite.
+- 📜 **Parchemin d'écho** : tes **sorts offensifs** ont **une utilisation de plus** (le Torrent
+  passe à 3, la boule de feu et la bourrasque à 2). Il ne fait rien sur un sort d'amélioration
+  (Surcharge), donc il n'est proposé que si ton sort actuel est offensif.
+- Les deux sont à débloquer chez la Collectionneuse (30 et 40 Essence), puis apparaissent dans les
+  coffres et chez le Shopper (45 or).
+
+**Notions apprises**
+- **Data-driven, pour de vrai** : l'Amulette n'a demandé **aucune ligne de code**. C'est un
+  `ObjetElementaire` (le même script que le Conducteur) réglé sur l'eau avec « +1 cumul ».
+  Un nouveau fichier `.tres`, et c'est tout.
+- **Un bonus qui suit le joueur** : le Parchemin ne change pas le fichier du sort. Il ajoute
+  `utilisations_en_plus` au lanceur de sorts ; si on change de sort, le bonus vaut aussi pour
+  le nouveau (s'il est offensif).

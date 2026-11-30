@@ -111,7 +111,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Améliorations de niveau : `Amelioration extends Objet` (carte « Amélioration », `element_requis`),
   dans `donnees/bonus/catalogue.tres` ; ex. `AmeliorationOrbeCoup`, `AmeliorationRoulade`. `Coup.partie`
   (rempli par `Joueur.preparer_coup`) dit de quelle partie du set vient un coup du joueur.
-- Sort à plusieurs utilisations : `Sort.utilisations` (`LanceurSort.charges` / `charges_max()`).
+- Sort à plusieurs utilisations : `Sort.utilisations` (`LanceurSort.charges` / `charges_max()`) ; objets :
+  `LanceurSort.ajouter_utilisations()` (seulement si `Sort.est_offensif()`, ex. `ObjetUtilisationSort`).
 - Sort d'amélioration : `Sort.statut_lanceur` (attaque vide), posé sur le joueur. `Statut.facteur_vitesse`
   peut dépasser 1 ; `Statut.facteur_vitesse_attaque` accélère les phases des coups du joueur.
   Roulade : `charges` / `charges_max` (objet `ObjetRouladeSupplementaire`).

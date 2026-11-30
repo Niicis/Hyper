@@ -23,6 +23,8 @@ enum ModeChoix { NIVEAU, TRESOR, BOUTIQUE, ELEMENT }
 const DELAI_ECRAN_MORT: float = 1.2
 # Nombre de bonus (ou de trésors) proposés à chaque fois.
 const NOMBRE_DE_CHOIX: int = 3
+# Montée de niveau : nombre d'éléments proposés à la 1re étape.
+const NOMBRE_D_ELEMENTS: int = 2
 # Temps (s) pendant lequel on ne peut pas encore choisir, à l'ouverture de l'écran de choix :
 # un coup d'attaque donné juste avant (en tapant vite) ne prend pas une carte par erreur.
 const DELAI_AVANT_CHOIX: float = 0.7
@@ -261,7 +263,7 @@ func _quand_niveau_gagne(_niveau: int) -> void:
 
 
 # Une montée de niveau se fait en deux étapes :
-# 1. choisir un élément parmi 3 tirés au hasard (ceux qui ont encore des bonus à prendre) ;
+# 1. choisir un élément parmi 2 tirés au hasard (ceux qui ont encore des bonus à prendre) ;
 # 2. choisir 1 amélioration parmi 3 de cet élément (voir _choisir_element).
 func _proposer_niveau() -> void:
 	niveaux_en_attente -= 1
@@ -278,7 +280,7 @@ func _proposer_niveau() -> void:
 		_afficher_choix(ModeChoix.NIVEAU, titre, "Choisis un bonus", offres)
 		return
 	elements.shuffle()
-	elements_affiches = elements.slice(0, NOMBRE_DE_CHOIX)
+	elements_affiches = elements.slice(0, NOMBRE_D_ELEMENTS)
 	var aucun: Array[Bonus] = []
 	_afficher_choix(ModeChoix.ELEMENT, titre, "Choisis un élément", aucun)
 

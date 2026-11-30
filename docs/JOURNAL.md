@@ -1093,3 +1093,15 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **La fréquence par répétition** : dans la liste des ennemis d'un type de salle, le corbeau est écrit
   3 fois, le spectre 2 fois, le nécromancien 1 fois : il y a 3 chances sur 6 de tirer un corbeau.
+
+---
+
+## Étape 53 (jalon 5) : 2 éléments à la montée de niveau
+
+**Ce qu'on a fait**
+- À la 1re étape de la montée de niveau, le jeu propose maintenant **2 éléments** (au lieu de 3).
+  La 2e étape propose toujours 3 améliorations de l'élément choisi.
+
+**Notions apprises**
+- **Une constante pour chaque réglage** : `NOMBRE_D_ELEMENTS` (2) est séparée de `NOMBRE_DE_CHOIX` (3) :
+  on peut changer l'une sans toucher à l'autre.

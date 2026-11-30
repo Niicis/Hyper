@@ -221,7 +221,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - Chaque ennemi vaincu rapporte **10 points d'expérience** à celui qui l'a terminé (dégâts de brûlure compris).
 - Niveau 2 à 20 points, puis 40, 60… de plus à chaque niveau (environ 6 niveaux par partie).
 - À chaque niveau, le jeu se met en pause. Depuis l'étape 48, le choix se fait **en deux étapes** :
-  1. **3 éléments tirés au hasard** (parmi ceux qui ont encore des bonus à prendre), chacun sur une carte
+  1. **2 éléments tirés au hasard** (3 avant l'étape 53 ; parmi ceux qui ont encore des bonus à prendre), chacun sur une carte
      (emoji, nom, ce qu'il fait, nombre d'améliorations possibles) : le joueur en choisit **1** ;
   2. **3 bonus de cet élément** tirés au hasard (ses bonus de combo / attaque chargée / spéciale, et ses
      cartes « Amélioration ») : il en choisit **1**. S'il en reste moins de 3, on complète avec les bonus

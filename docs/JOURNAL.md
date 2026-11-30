@@ -807,3 +807,20 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   ne compte pas : il faut qu'il soit déjà mouillé.
 - **Ne pas recopier du code** : les gouttes de l'éclatement et celles de la Fiole sont créées
   par la même fonction, `Statuts.lancer_eclats()`.
+
+---
+
+## Étape 36 (jalon 5) : Le 3e monde, la Crypte
+
+**Ce qu'on a fait**
+- Une partie traverse maintenant **trois mondes** : les Ruines, le Glacier, puis **la Crypte**.
+  Le loup-garou vaincu, un portail mène à la Crypte : une fontaine, 6 salles, puis son gardien.
+- Le décor de la Crypte : sol de pierre sombre, murs presque noirs, tombeaux de pierre pâle,
+  ciel violet avec une brume verte, lumière de lune verdâtre.
+- Pour l'instant, ses ennemis et son boss sont **provisoires** (ennemis des deux autres mondes,
+  et le loup-garou comme gardien) : les vrais arrivent aux étapes suivantes.
+
+**Notions apprises**
+- **La récompense d'une bonne architecture** : ajouter un monde entier n'a demandé **aucune ligne
+  de code**. Seulement des fichiers de données : le monde (`donnees/mondes/crypte.tres`), ses types
+  de salle (`donnees/salles/crypte/`), et une ligne dans la liste « Mondes » de la partie.

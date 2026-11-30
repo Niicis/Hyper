@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="Monde" format=3 uid="uid://rb4du7qqdibw"]
+
+[ext_resource type="Script" uid="uid://bguahbqs61wvt" path="res://systemes/partie/monde.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="2_type_salle"]
+[ext_resource type="Resource" uid="uid://j0ks6hcd67jm" path="res://donnees/salles/crypte/combat.tres" id="3_combat"]
+[ext_resource type="Resource" uid="uid://cn7ynt3crn651" path="res://donnees/salles/crypte/combat_difficile.tres" id="4_combat_difficile"]
+[ext_resource type="Resource" uid="uid://c21aaqqpa6lbl" path="res://donnees/salles/fontaine.tres" id="5_fontaine"]
+[ext_resource type="Resource" uid="uid://jn57tfgrggts" path="res://donnees/salles/crypte/tresor.tres" id="6_tresor"]
+[ext_resource type="Resource" uid="uid://b27fgclgpgym" path="res://donnees/salles/crypte/boss.tres" id="7_boss"]
+
+[sub_resource type="StandardMaterial3D" id="Materiau_sol"]
+albedo_color = Color(0.3, 0.28, 0.32, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Materiau_murs"]
+albedo_color = Color(0.17, 0.15, 0.21, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Materiau_obstacles"]
+albedo_color = Color(0.52, 0.55, 0.47, 1)
+roughness = 0.8
+
+[sub_resource type="ProceduralSkyMaterial" id="Ciel_crypte"]
+sky_top_color = Color(0.2, 0.17, 0.3, 1)
+sky_horizon_color = Color(0.42, 0.48, 0.42, 1)
+ground_bottom_color = Color(0.1, 0.09, 0.12, 1)
+ground_horizon_color = Color(0.42, 0.48, 0.42, 1)
+
+[sub_resource type="Sky" id="Sky_crypte"]
+sky_material = SubResource("Ciel_crypte")
+
+[sub_resource type="Environment" id="Environnement_crypte"]
+background_mode = 2
+sky = SubResource("Sky_crypte")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[resource]
+script = ExtResource("1_script")
+nom = "La Crypte"
+nombre_salles = 6
+type_premiere_salle = ExtResource("5_fontaine")
+types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine"), ExtResource("6_tresor")])
+type_boss = ExtResource("7_boss")
+materiau_sol = SubResource("Materiau_sol")
+materiau_murs = SubResource("Materiau_murs")
+materiau_obstacles = SubResource("Materiau_obstacles")
+environnement = SubResource("Environnement_crypte")
+couleur_lumiere = Color(0.85, 0.95, 0.85, 1)

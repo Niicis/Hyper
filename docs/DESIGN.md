@@ -240,12 +240,17 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - **Réaction feu + foudre : aucune pour l'instant**, reportée au peaufinage (`docs/PEAUFINAGE.md`).
 
 ### Déroulement d'une partie
-- Depuis le hub, le portail lance une partie, qui traverse **deux mondes** (étape 20) :
+- Depuis le hub, le portail lance une partie, qui traverse **trois mondes** (étapes 20 et 36) :
   1. **Les Ruines** : 6 salles, puis le **mini-boss** ;
   2. le mini-boss vaincu, un **portail** mène au **Glacier** (sol gris-bleu, murs bleu sombre, piliers
      de glace pâle, ciel froid ; couleurs choisies pour bien voir la salle et les monstres) :
-     on y arrive dans une **fontaine de soin**, puis 6 salles (fontaine comprise) et le **boss du Glacier**.
-  Le joueur garde tout entre les deux mondes (niveau, objets, or, sort). La **victoire** (et sa prime
+     on y arrive dans une **fontaine de soin**, puis 6 salles (fontaine comprise) et le **boss du Glacier** ;
+  3. le loup-garou vaincu, un portail mène à **la Crypte** (étape 36 : sol de pierre sombre, murs presque
+     noirs, tombeaux de pierre pâle verdâtre, ciel violet et brume verte, lumière de lune verdâtre) :
+     une fontaine, 6 salles et le **Gardien de la Crypte**. Pas d'élément Ombre pour l'instant (choix du
+     30/11/2026). Ennemis et boss **provisoires** à l'étape 36 (ennemis des Ruines et du Glacier ;
+     le loup-garou comme gardien), remplacés aux étapes suivantes.
+  Le joueur garde tout d'un monde à l'autre (niveau, objets, or, sort). La **victoire** (et sa prime
   d'Essence) arrive quand le boss du dernier monde est vaincu.
 - Mondes : `donnees/mondes/*.tres` (salles, boss, matériaux du décor, ciel, lumière).
 - La 1re salle est un combat. Ensuite, quand une salle est terminée, **2 portes** s'ouvrent : chacune

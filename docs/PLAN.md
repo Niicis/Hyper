@@ -62,6 +62,11 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - Boss, 2 ou 3 biomes, davantage d'ennemis, de sorts et d'objets.
   (Étapes 20 à 23 : deux mondes, les Ruines puis le Glacier ; l'élément Eau et le sort Torrent ;
   les ennemis du Glacier ; le loup-garou, boss du Glacier.)
+  3e monde, **la Crypte** (sans nouvel élément pour l'instant) :
+  - ~~la structure en trois mondes et le décor de la Crypte~~ (étape 36) ;
+  - les ennemis de la Crypte ;
+  - le boss de la Crypte ;
+  - des bonus de niveau simples (PV, dégâts, vitesse), pour qu'une longue partie propose toujours des cartes.
   (Étape 16 : 2 nouveaux objets, le mini-boss s'énerve, des emojis pour les sorts et objets.)
 - ~~Progression entre les parties : l'Essence (monnaie permanente) et la Collectionneuse (débloquer
   armes, sorts et objets).~~ (étape 15)

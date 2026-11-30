@@ -732,3 +732,18 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   toujours son texte (de l'éditeur ou de `partie.gd`), mais il est caché (`visible = false`).
   Le HUD le retrouve grâce à un groupe (`get_first_node_in_group()`) et recopie son texte
   dans le menu Pause. Ainsi, `partie.gd` n'a pas eu besoin de changer.
+
+---
+
+## Étape 32 (jalon 5) : Les orbes d'eau s'activent après 1 seconde
+
+**Ce qu'on a fait**
+- Une orbe d'eau n'est **active qu'une seconde après son apparition** (avant : 0,4 s). Pendant
+  cette seconde, elle grossit : petite = pas encore prête. Ensuite, elle soigne le joueur ou
+  blesse l'ennemi qui la touche, comme avant.
+
+**Notions apprises**
+- **`lerpf(a, b, t)`** : une valeur entre `a` et `b` selon `t` (0 = `a`, 1 = `b`). Ici,
+  `t = temps / delai_armement` fait passer la taille de 0,4 à 1 pendant la seconde d'attente.
+- **`scale`** : la taille d'un nœud 3D (`Vector3.ONE` = taille normale). On ne grossit que la
+  forme visible, pas la zone de contact.

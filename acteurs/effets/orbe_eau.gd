@@ -4,6 +4,8 @@
 # - Un ennemi qui la touche est blessé.
 # Dans les deux cas, elle disparaît. Sinon, elle s'évapore au bout de quelques secondes,
 # ou quand on change de salle (groupe « orbes »).
+# Elle n'est active qu'une seconde après son apparition : pendant ce temps, elle grossit
+# (elle est encore petite = on ne peut pas encore la prendre).
 class_name OrbeEau
 extends Area3D
 
@@ -16,7 +18,9 @@ const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 ## Temps (s) avant qu'elle s'évapore.
 @export var duree_de_vie: float = 10.0
 ## Temps (s) avant qu'elle soit active (juste après son apparition).
-@export var delai_armement: float = 0.4
+@export var delai_armement: float = 1.0
+## Sa taille à l'apparition (1 = sa taille normale, atteinte quand elle devient active).
+@export var taille_depart: float = 0.4
 
 # Le joueur qui l'a créée (les ennemis blessés lui rapportent l'expérience...).
 var lanceur: Node3D = null
@@ -27,6 +31,7 @@ var temps: float = 0.0
 
 func _ready() -> void:
 	add_to_group(&"orbes")
+	forme.scale = Vector3.ONE * taille_depart
 
 
 func _physics_process(delta: float) -> void:
@@ -37,7 +42,10 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 		return
 	if temps < delai_armement:
+		# Pas encore active : elle grossit jusqu'à sa taille normale.
+		forme.scale = Vector3.ONE * lerpf(taille_depart, 1.0, temps / delai_armement)
 		return
+	forme.scale = Vector3.ONE
 	for corps in get_overlapping_bodies():
 		if corps is Joueur and not (corps as Joueur).est_mort:
 			_soigner(corps as Joueur)

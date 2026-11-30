@@ -130,6 +130,7 @@ func _creer_coup(sens: Vector3) -> Coup:
 	# Le tireur a peut-être été vaincu entre-temps.
 	var tireur: Node3D = source if is_instance_valid(source) else null
 	var coup := attaque.creer_coup(tireur, sens)
+	coup.par_projectile = true
 	if tireur is Joueur:
 		(tireur as Joueur).preparer_coup(coup, partie, numero)
 	return coup

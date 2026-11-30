@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ObjetDegatsProjectiles" format=3 uid="uid://dh8u8ty628jut"]
+
+[ext_resource type="Script" uid="uid://d4j5iecvmphfm" path="res://systemes/objets/objet_degats_projectiles.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+multiplicateur = 1.5
+aussi_ceux_de_l_arme = false
+prix = 45
+nom = "Lentille du mage"
+description = "Les projectiles de tes sorts et de tes éléments (boule de feu, torrent, gouttes d'eau...) font 50 % de dégâts en plus. Sans effet sur les projectiles de ton arme (arme de jet)."
+couleur = Color(0.8, 0.55, 1, 1)
+icone = "🔮"

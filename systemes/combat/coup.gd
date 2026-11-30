@@ -20,6 +20,8 @@ var direction: Vector3 = Vector3.ZERO
 ## Pour un coup du joueur : la partie du set (Arme.Partie : combo, chargée, spéciale) ;
 ## -1 sinon (sort, orbe, coup d'un ennemi...).
 var partie: int = -1
+## Vrai si le coup vient d'un projectile (boule de feu, shuriken, goutte d'eau...).
+var par_projectile: bool = false
 ## Les éléments transportés : chacun pose son statut sur la cible.
 var elements: Array[Element] = []
 ## Cumuls posés en plus, par élément (objets élémentaires) : { Element -> nombre }.

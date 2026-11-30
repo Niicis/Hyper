@@ -131,6 +131,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | ⌛ Sablier ensorcelé | Élémentaire | Les malus posés sur les ennemis (brûlure, charges de foudre, étourdissement, mouillé) **durent deux fois plus longtemps** | 50 |
 | 🔋 Conducteur | Élémentaire | 2 charges de foudre par coup au lieu d'1 | 45 |
 | 🧿 Amulette des marées | Élémentaire | 2 cumuls de **Mouillé** par coup d'eau au lieu d'1 (les ennemis éclatent deux fois plus vite) | 45 |
+| 🔮 Lentille du mage | Projectiles | Les **projectiles des sorts et des éléments** (boule de feu, torrent, gouttes d'eau du Mouillé...) font **+50 % de dégâts**. Pas ceux de l'arme (shurikens, kunai, pièges de l'arme de jet) | 45 |
 | 📜 Parchemin d'écho | Sort | Les **sorts offensifs** ont **une utilisation de plus** (Torrent : 3 ; boule de feu, bourrasque : 2). Sans effet sur un sort d'amélioration (Surcharge) ; proposé seulement si le sort actuel est offensif | 45 |
 | 🌀 Œil du cyclone | Élémentaire | Vent : recul +50 % | 30 |
 | 👢 Bottes de braise | Roulade | La roulade laisse une traînée de feu | 50 |
@@ -160,6 +161,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Sablier ensorcelé | 35 |
   | Amulette des marées | 30 |
   | Parchemin d'écho | 40 |
+  | Lentille du mage | 35 |
   | Sort Surcharge | 40 |
 - **Au départ** : l'épée et le sort Boule de feu seulement, **aucun objet**. Les bonus d'éléments
   (cartes de niveau) restent tous disponibles.

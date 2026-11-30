@@ -768,3 +768,20 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Un bonus qui suit le joueur** : le Parchemin ne change pas le fichier du sort. Il ajoute
   `utilisations_en_plus` au lanceur de sorts ; si on change de sort, le bonus vaut aussi pour
   le nouveau (s'il est offensif).
+
+---
+
+## Étape 34 (jalon 5) : La Lentille du mage
+
+**Ce qu'on a fait**
+- 🔮 **Lentille du mage** (objet, à débloquer : 35 Essence ; 45 or chez le Shopper) : les
+  projectiles des **sorts** (boule de feu, torrent) et des **éléments** (gouttes d'eau du Mouillé)
+  font **50 % de dégâts en plus**. Les projectiles de l'arme (shurikens, kunai, pièges de l'arme
+  de jet) ne changent pas.
+
+**Notions apprises**
+- **Étiqueter un coup** : un `Coup` sait maintenant s'il vient d'un projectile (`par_projectile`,
+  rempli par le projectile lui-même). Avec `partie` (-1 = sort ou élément, 0 ou plus = un coup
+  de l'arme), l'objet sait exactement quels coups renforcer.
+- **Un réglage pour plus tard** : la case « Aussi Ceux De L Arme » permettrait de faire un autre
+  objet qui renforce TOUS les projectiles, sans écrire de code.

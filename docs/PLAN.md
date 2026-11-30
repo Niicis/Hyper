@@ -45,6 +45,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - Reportés au peaufinage (`docs/PEAUFINAGE.md`) : les réactions entre éléments et le terrain réactif.
 - **C'est fini quand** on ajoute un nouvel élément, un nouvel ennemi ou un nouvel objet en créant des
   fichiers de données, sans réécrire le code existant.
+  **Atteint** après l'étape 14 (arme de jet validée en jeu).
 
 ## Jalon 4 : Contrôles et premiers tests sur appareil
 - ~~Version web automatique, publiée sur GitHub Pages à chaque mise à jour, pour jouer dans Safari

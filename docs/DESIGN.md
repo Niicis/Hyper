@@ -284,7 +284,10 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   Le joueur garde tout d'un monde à l'autre (niveau, objets, or, sort).
   Les ennemis sont plus solides dans les mondes suivants (étape 39, `Monde.multiplicateur_vie_ennemis`) :
   **PV × 1,5** dans le Glacier, **× 2** dans la Crypte. Pas les boss (PV réglés à la main), mais bien les
-  créatures qu'ils invoquent. La **victoire** (et sa prime
+  créatures qu'ils invoquent.
+  En plus, la **difficulté monte à chaque salle** de la partie (étape 67, réglages de la partie) :
+  **+3 % de PV** par salle déjà traversée (en plus du monde ; ex. 20e salle : × 1,6), et **+1 ennemi par
+  vague toutes les 5 salles** (0 au début, +1 dans le Glacier, jusqu'à +4). Pas dans la salle du boss. La **victoire** (et sa prime
   d'Essence) arrive quand le boss du dernier monde est vaincu.
 - Mondes : `donnees/mondes/*.tres` (salles, boss, matériaux du décor, ciel, lumière).
 - La 1re salle est un combat. Ensuite, quand une salle est terminée, **2 portes** s'ouvrent : chacune

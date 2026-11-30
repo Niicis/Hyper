@@ -25,6 +25,8 @@ signal terminee
 var type: TypeSalle = null
 # Les points de vie des ennemis sont multipliés par ce nombre (réglé par la partie, selon le monde).
 var multiplicateur_vie: float = 1.0
+# Ennemis en plus dans chaque vague (la difficulté monte pendant la partie ; réglé par la partie).
+var ennemis_en_plus_par_vague: int = 0
 # Un événement de salle (ex. la maison de monstres), tiré par la partie ; null = aucun.
 var evenement: EvenementSalle = null
 # Le mini-boss qui apparaît après la dernière vague (null = aucun), et s'il est déjà là.
@@ -62,7 +64,7 @@ func positions_portes() -> Array[Vector3]:
 
 
 func _lancer_vague() -> void:
-	var nombre := type.vagues[vagues_lancees]
+	var nombre := type.vagues[vagues_lancees] + ennemis_en_plus_par_vague
 	# Un événement peut augmenter le nombre d'ennemis (maison de monstres : × 2).
 	if evenement != null:
 		nombre = roundi(nombre * evenement.multiplicateur_vagues)

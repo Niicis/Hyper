@@ -1306,3 +1306,19 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Équilibrer avec un seul nombre** : « Degats Par Seconde » du fichier `donnees/statuts/brulure.tres`
   est multiplié par le nombre de cumuls (réglage « Degats Par Cumul »).
+
+---
+
+## Étape 67 (jalon 5) : La difficulté monte pendant la partie
+
+**Ce qu'on a fait**
+- À chaque salle traversée, les ennemis deviennent un peu plus solides : **+3 % de PV par salle**
+  (en plus du bonus de chaque monde).
+- Les vagues grossissent : **un ennemi de plus par vague toutes les 5 salles**.
+- Les boss ne changent pas.
+
+**Notions apprises**
+- **Un compteur pour toute la partie** : `salles_traversees` compte les salles de tous les mondes ;
+  `numero_salle`, lui, repart à 1 dans chaque monde.
+- **Arrondir vers le bas** : `floori(7 / 5.0)` donne 1 (une division « à virgule », puis on garde la
+  partie entière).

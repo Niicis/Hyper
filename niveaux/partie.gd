@@ -23,6 +23,14 @@ extends Node3D
 
 ## Essence donnée en plus quand on gagne la partie (mini-boss vaincu).
 @export var prime_victoire: int = 25
+@export_group("Difficulté qui monte pendant la partie")
+## Les PV des ennemis augmentent de ce pourcentage (0,03 = 3 %) pour chaque salle déjà traversée
+## depuis le début de la partie (en plus du multiplicateur du monde). Pas les boss.
+@export var bonus_vie_par_salle: float = 0.03
+## Un ennemi de plus par vague toutes les « N » salles traversées (0 = jamais). Pas chez les boss.
+@export var salles_par_ennemi_en_plus: int = 5
+@export_group("")
+
 ## Les événements de salle possibles (ex. la maison de monstres), tirés en entrant dans
 ## une salle de combat (pas celle du boss, ni la fontaine).
 @export var evenements: Array[EvenementSalle] = []
@@ -41,6 +49,8 @@ var index_monde: int = 0
 var monde: Monde = null
 # Numéro de la salle actuelle dans ce monde (1 = la première).
 var numero_salle: int = 0
+# Les salles déjà traversées depuis le début de la partie (tous mondes confondus).
+var salles_traversees: int = 0
 var salle_actuelle: Salle = null
 var type_actuel: TypeSalle = null
 # L'événement de la salle actuelle (maison de monstres...), ou null.
@@ -85,8 +95,15 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	var plan: PackedScene = type.plans[hasard.randi_range(0, type.plans.size() - 1)]
 	salle_actuelle = plan.instantiate() as Salle
 	salle_actuelle.type = type
-	# Les ennemis des mondes suivants sont plus solides.
-	salle_actuelle.multiplicateur_vie = monde.multiplicateur_vie_ennemis
+	# Les ennemis des mondes suivants sont plus solides, et la difficulté monte à chaque salle
+	# traversée : plus de PV, et des vagues plus nombreuses (pas chez les boss).
+	var progression := salles_traversees
+	salles_traversees += 1
+	salle_actuelle.multiplicateur_vie = monde.multiplicateur_vie_ennemis \
+		* (1.0 + bonus_vie_par_salle * progression)
+	if type != monde.type_boss and salles_par_ennemi_en_plus > 0:
+		# floori : on arrondit vers le bas (0 à 4 salles : 0 ; 5 à 9 : 1...).
+		salle_actuelle.ennemis_en_plus_par_vague = floori(progression / float(salles_par_ennemi_en_plus))
 	# Un événement de salle ? (une maison de monstres, une fois sur dix...)
 	evenement_actuel = _tirer_evenement(type)
 	salle_actuelle.evenement = evenement_actuel

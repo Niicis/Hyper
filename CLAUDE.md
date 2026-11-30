@@ -41,7 +41,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Une partie = `niveaux/partie.tscn` (garde Joueur, Camera, Hud) ; `partie.gd` remplace le plan de salle
   enfant de `SalleActuelle`. Elle enchaîne des MONDES (`Monde`, `donnees/mondes/*.tres` : salles, boss,
   matériaux appliqués aux nœuds Sol/Murs/Obstacles des plans, ciel, lumière, `multiplicateur_vie_ennemis`
-  appliqué par la salle via `Ennemi.renforcer_vie()` avant `add_child`, sauf aux boss). Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
+  appliqué par la salle via `Ennemi.renforcer_vie()` avant `add_child`, sauf aux boss ; difficulté qui monte
+  à chaque salle : `Partie.bonus_vie_par_salle`, `salles_par_ennemi_en_plus` → `Salle.ennemis_en_plus_par_vague`). Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
   PointDepart / PointsApparition / PointsPortes). Types de salle : `donnees/salles/*.tres` (`TypeSalle`).
   Événements de salle : `EvenementSalle` (`donnees/evenements/`, liste `evenements` de la partie), tirés
   par `partie._tirer_evenement()` ; `Salle.evenement` (vagues × n), `Salle.mini_boss` = `Monde.mini_boss`

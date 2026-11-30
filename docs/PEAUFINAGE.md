@@ -52,6 +52,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Relancer** : 3 par partie ; une relance peut redonner les mêmes cartes s'il n'y en a pas d'autres.
 - **Équilibrage** : dégâts et recharges des sorts, effets et prix des objets (doublés à l'étape 39 :
   60 à 100 or), or lâché par les ennemis, chance d'apparition du Shopper (30 %), fréquence des salles au trésor.
+- **Difficulté qui monte pendant la partie** (étape 67) : +3 % de PV par salle, +1 ennemi par vague
+  toutes les 5 salles ; avec une maison de monstres (vagues × 2), cela peut faire beaucoup d'ennemis.
 - **PV des ennemis selon le monde** (× 1,5 Glacier, × 2 Crypte ; boss exclus) : à équilibrer avec la
   puissance du joueur à ce moment-là.
 - Les descriptions des trésors « Sort : ... » répètent les chiffres du sort : à générer automatiquement.

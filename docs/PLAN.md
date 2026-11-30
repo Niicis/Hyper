@@ -51,8 +51,10 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - ~~Clavier + souris, manette, écran tactile (joystick virtuel + boutons).~~ (étape 13)
 - ~~Interface lisible sur petit écran (téléphone tenu debout), menu pause, premier réglage
   (aide à la visée).~~ (étape 13)
-- Premier export sur ton téléphone : Android directement, iPhone/iPad via Xcode (Mac obligatoire).
+- Premier export natif sur téléphone : **reporté** (pas de Mac pour Xcode, pas de téléphone Android
+  pour l'instant). On teste avec la version web ; l'application native viendra avec la publication.
 - **C'est fini quand** la même partie se joue confortablement sur ordinateur et sur téléphone.
+  **Atteint** : validé sur iPhone (version web) après l'étape 13 bis.
 
 ## Jalon 5 : Contenu et progression
 - Boss, 2 ou 3 biomes, davantage d'ennemis, de sorts et d'objets.

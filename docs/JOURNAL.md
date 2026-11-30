@@ -459,3 +459,18 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Ajouter une possibilité sans tout refaire** : un bouton de plus dans la scène (`BoutonVendre`),
   affiché seulement dans le mode « niveau » de l'écran de choix (`visible = mode == ModeChoix.NIVEAU`),
   et une petite fonction qui donne l'or puis ferme l'écran comme après un choix.
+
+---
+
+## Étape 17 bis : L'estoc coupe le combo de l'épée
+
+**Ce qu'on a fait**
+- L'attaque spéciale de l'épée (l'estoc) peut maintenant partir pendant ou juste après un coup du combo,
+  sans attendre la fin du combo. Réglage par arme : `speciale_coupe_combo` (coché pour l'épée).
+
+**Notions apprises**
+- **Mémoriser un appui (« tampon »)** : un appui sur « Spéciale » pendant que le coup frappe est
+  retenu (`demande_speciale`), puis exécuté dès que c'est permis (au début de la récupération du coup).
+  Le jeu paraît plus réactif, sans couper un coup au milieu.
+- **Une règle dans les données** : l'arme dit si sa spéciale peut couper le combo ; le code de combat
+  est le même pour toutes les armes.

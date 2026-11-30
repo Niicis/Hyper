@@ -50,6 +50,9 @@ var temps_depuis_attaque: float = 0.0
 var peut_enchainer: bool = false
 # Vrai si le joueur a appuyé sur « attaque » pendant une attaque (on s'en souvient).
 var demande_suivante: bool = false
+# Vrai si le joueur a appuyé sur « attaque_speciale » pendant un coup du combo
+# (armes dont la spéciale coupe le combo, comme l'épée) : elle partira dès que possible.
+var demande_speciale: bool = false
 var en_charge: bool = false
 var charge: float = 0.0
 var recharge_speciale: float = 0.0
@@ -123,14 +126,14 @@ func _physics_process(delta: float) -> void:
 
 
 func _lire_commandes(delta: float) -> void:
-	# Attaque spéciale : seulement hors attaque, et si la recharge est finie.
+	# Attaque spéciale : hors attaque, ou pendant un coup du combo si l'arme le permet
+	# (elle part alors dès que ce coup a frappé), et si la recharge est finie.
 	if Input.is_action_just_pressed("attaque_speciale"):
-		if etat == Etat.LIBRE and recharge_speciale <= 0.0 and arme.attaque_speciale != null:
-			en_charge = false
-			index_combo = 0
-			recharge_speciale = arme.recharge_speciale
-			_lancer(arme.attaque_speciale, false, Arme.Partie.SPECIALE)
+		if _speciale_possible_maintenant():
+			_lancer_speciale()
 			return
+		if _peut_couper_le_combo():
+			demande_speciale = true
 
 	if Input.is_action_just_pressed("attaque"):
 		if etat == Etat.LIBRE:
@@ -155,6 +158,38 @@ func _lire_commandes(delta: float) -> void:
 				_lancer(arme.attaque_chargee, false, Arme.Partie.CHARGEE)
 			else:
 				_lancer_coup_du_combo()
+
+
+func _speciale_prete() -> bool:
+	return recharge_speciale <= 0.0 and arme.attaque_speciale != null
+
+
+# Vrai si l'attaque en cours est un coup du combo que la spéciale a le droit de couper.
+func _peut_couper_le_combo() -> bool:
+	return (
+		arme.speciale_coupe_combo and _speciale_prete()
+		and etat != Etat.LIBRE and partie_en_cours == Arme.Partie.COMBO
+	)
+
+
+# Hors attaque ; ou, pour une arme qui le permet, pendant la récupération d'un coup du combo
+# (le coup a déjà frappé : on peut le couper sans rien perdre).
+func _speciale_possible_maintenant() -> bool:
+	if not _speciale_prete():
+		return false
+	return etat == Etat.LIBRE or (_peut_couper_le_combo() and etat == Etat.RECUPERATION)
+
+
+func _lancer_speciale() -> void:
+	en_charge = false
+	demande_suivante = false
+	demande_speciale = false
+	index_combo = 0
+	recharge_speciale = arme.recharge_speciale
+	# Si un coup du combo se terminait, on le coupe net (comme la roulade).
+	joueur.elan = Vector3.ZERO
+	joueur.peut_tourner = true
+	_lancer(arme.attaque_speciale, false, Arme.Partie.SPECIALE)
 
 
 func _lancer_coup_du_combo() -> void:
@@ -216,13 +251,17 @@ func _avancer_attaque(delta: float) -> void:
 				joueur.peut_tourner = true
 				_changer_etat(Etat.RECUPERATION)
 		Etat.RECUPERATION:
-			if demande_suivante and peut_enchainer:
+			# La spéciale demandée pendant le coup part tout de suite (avant la suite du combo).
+			if demande_speciale and _speciale_possible_maintenant():
+				_lancer_speciale()
+			elif demande_suivante and peut_enchainer:
 				_lancer_coup_du_combo()
 			elif temps_dans_etat >= attaque.duree_recuperation:
 				_terminer_attaque()
 
 
 func _terminer_attaque() -> void:
+	demande_speciale = false
 	_changer_etat(Etat.LIBRE)
 	attaque_en_cours = null
 	joueur.facteur_vitesse = 1.0
@@ -366,6 +405,7 @@ func peut_etre_interrompu() -> bool:
 func interrompre() -> void:
 	en_charge = false
 	demande_suivante = false
+	demande_speciale = false
 	joueur.elan = Vector3.ZERO
 	joueur.peut_tourner = true
 	if etat != Etat.LIBRE:

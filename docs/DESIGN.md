@@ -53,6 +53,9 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 | Chargée | Tourbillon | 30 | Coup circulaire tout autour du personnage |
 | Spéciale | Estoc | 25 | Bond de 4 m vers l'avant, recharge 2,5 s |
 
+L'estoc peut **couper le combo** : appuyé pendant un coup du combo, il part dès que ce coup a frappé ;
+appuyé juste après, il coupe la fin du coup (réglage « Spéciale coupe combo » de l'arme).
+
 ### Deuxième arme : l'arme de jet (`donnees/armes/jet.tres`)
 Une arme à distance : shurikens et kunai lancés dans la direction où l'on regarde.
 | Partie | Attaque | Dégâts | Description |

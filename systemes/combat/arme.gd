@@ -48,6 +48,9 @@ const NOMS_PARTIES: Dictionary = {
 @export var attaque_speciale: Attaque
 ## Temps (s) avant de pouvoir réutiliser l'attaque spéciale.
 @export var recharge_speciale: float = 2.5
+## Si coché : l'attaque spéciale peut couper un coup du combo. Appuyée pendant un coup,
+## elle part dès que ce coup a frappé (au lieu d'attendre la fin du combo).
+@export var speciale_coupe_combo: bool = false
 
 @export_group("Apparence")
 ## Taille de l'arme tenue en main (largeur, épaisseur, longueur), en mètres.

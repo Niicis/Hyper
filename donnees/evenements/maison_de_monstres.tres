@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EvenementSalle" format=3 uid="uid://cijimx6q6dxh3"]
 
 [ext_resource type="Script" uid="uid://skdfmk2e1nnd" path="res://systemes/partie/evenement_salle.gd" id="1_script"]
-[ext_resource type="PackedScene" uid="uid://b51oj87dma53p" path="res://niveaux/commun/coffre_statistique.tscn" id="2_coffre"]
+[ext_resource type="PackedScene" uid="uid://cyertmumw0c0y" path="res://niveaux/commun/coffre.tscn" id="2_coffre"]
 
 [resource]
 script = ExtResource("1_script")

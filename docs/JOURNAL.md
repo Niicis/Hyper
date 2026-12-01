@@ -1829,3 +1829,15 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   corps intangible), on note sa vie avant `super(coup)`, puis on compare.
 - **Une attaque « sans fin »** : la durée active du festin est très longue (999 s) ; c'est le code qui
   l'arrête (vie pleine, ou coup reçu) en passant à la récupération.
+
+---
+
+## Étape 99 : La maison de monstres donne un trésor
+
+**Ce qu'on a fait**
+- À la fin d'une **maison de monstres** (hors salle au trésor), c'est maintenant un **coffre au trésor** qui
+  apparaît, à la place du coffre de statistique. Dans une salle au trésor : toujours 2 coffres au trésor.
+
+**Notions apprises**
+- **Changer une récompense sans toucher au code** : il suffit de changer la scène choisie dans le fichier de
+  l'événement (`maison_de_monstres.tres`, réglage « Coffre Sans Tresor »).

@@ -250,7 +250,7 @@ func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 			_afficher("Salle terminée ! Ouvre le coffre, puis choisis ta prochaine salle.")
 	elif evenement_actuel != null and evenement_actuel.coffre_sans_tresor != null:
 		# Une maison de monstres ailleurs que dans une salle au trésor : son coffre à elle
-		# (le coffre de statistique).
+		# (un coffre au trésor depuis l'étape 99 ; avant, le coffre de statistique).
 		var coffre := evenement_actuel.coffre_sans_tresor.instantiate() as Node3D
 		salle_actuelle.add_child(coffre)
 		coffre.global_position = milieu + Vector3(0.0, 0.0, 3.5)

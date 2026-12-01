@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" uid="uid://mwdxr2xv2s4a" path="res://acteurs/ennemis/squelette.tscn" id="18_ennemi"]
 [ext_resource type="PackedScene" uid="uid://cu4f7b2a78ub8" path="res://acteurs/ennemis/necromancien.tscn" id="19_ennemi"]
 [ext_resource type="PackedScene" uid="uid://cju1kb82nyxnl" path="res://acteurs/ennemis/vampire.tscn" id="20_ennemi"]
+[ext_resource type="PackedScene" uid="uid://cyertmumw0c0y" path="res://niveaux/commun/coffre.tscn" id="21_coffre"]
+[ext_resource type="PackedScene" uid="uid://b51oj87dma53p" path="res://niveaux/commun/coffre_statistique.tscn" id="22_coffre"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panneau"]
 content_margin_left = 24.0
@@ -45,6 +47,7 @@ script = ExtResource("1_menu")
 ennemis = Array[PackedScene]([ExtResource("4_ennemi"), ExtResource("5_ennemi"), ExtResource("6_ennemi"), ExtResource("7_ennemi"), ExtResource("8_ennemi"), ExtResource("9_ennemi"), ExtResource("10_ennemi"), ExtResource("11_ennemi"), ExtResource("12_ennemi"), ExtResource("13_ennemi"), ExtResource("14_ennemi"), ExtResource("15_ennemi"), ExtResource("16_ennemi"), ExtResource("17_ennemi"), ExtResource("18_ennemi"), ExtResource("19_ennemi"), ExtResource("20_ennemi")])
 catalogue_elements = ExtResource("2_elements")
 catalogue_tresors = ExtResource("3_tresors")
+coffres = Array[PackedScene]([ExtResource("21_coffre"), ExtResource("22_coffre")])
 
 [node name="Fond" type="ColorRect" parent="."]
 anchors_preset = 15

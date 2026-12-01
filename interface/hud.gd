@@ -395,7 +395,12 @@ func _afficher_bonus_generaux() -> void:
 
 
 # Appelée par un coffre : choisir 1 trésor parmi 3 (sorts et objets).
-func ouvrir_tresor(catalogue_tresor: CatalogueBonus) -> void:
+# « titre » et « sous_titre » : ceux du coffre (ex. le coffre de statistique).
+func ouvrir_tresor(
+	catalogue_tresor: CatalogueBonus,
+	titre: String = "Trésor !",
+	sous_titre: String = "Choisis un trésor"
+) -> void:
 	if joueur == null or choix_en_cours:
 		return
 	var aucun: Array[Bonus] = []
@@ -408,7 +413,7 @@ func ouvrir_tresor(catalogue_tresor: CatalogueBonus) -> void:
 		var texte := "Aucun trésor débloqué dans ce coffre : +%d Essence à la place."
 		_annoncer(texte % ESSENCE_COFFRE_VIDE)
 		return
-	_afficher_choix(ModeChoix.TRESOR, "Trésor !", "Choisis un trésor", offres)
+	_afficher_choix(ModeChoix.TRESOR, titre, sous_titre, offres)
 
 
 # Appelée par le Shopper : ses objets, à acheter avec de l'or.

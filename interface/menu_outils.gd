@@ -2,7 +2,8 @@
 # Le menu du pupitre de la salle d'essai : des outils pour tester rapidement.
 # - faire apparaître n'importe quel ennemi, ou vider la salle ;
 # - obtenir n'importe quel bonus d'élément, sort ou objet ;
-# - se soigner, devenir invincible, gagner un niveau, gagner de l'or, tout réinitialiser.
+# - se soigner, devenir invincible, gagner un niveau, gagner de l'or, poser un coffre,
+#   tout réinitialiser.
 # Les listes viennent des catalogues : un nouvel ennemi, sort ou objet ajouté
 # à ces listes apparaît automatiquement ici.
 # Sur un écran étroit, le menu est moins large (les boutons passent à la ligne)
@@ -22,6 +23,8 @@ const MARGES: float = 80.0
 @export var catalogue_tresors: CatalogueBonus
 ## Où apparaissent les ennemis.
 @export var point_apparition: Node3D
+## Les coffres qu'on peut poser (coffre au trésor, coffre de statistique).
+@export var coffres: Array[PackedScene] = []
 
 @onready var boite: VBoxContainer = $Defilement/Centre/Panneau/Boite
 @onready var boite_ennemis: HFlowContainer = $Defilement/Centre/Panneau/Boite/Ennemis
@@ -88,6 +91,9 @@ func _construire(message: String) -> void:
 	_ajouter_bouton(boite_joueur, "Gagner un niveau", _gagner_niveau)
 	_ajouter_bouton(boite_joueur, "Améliorer le sort", _ameliorer_sort)
 	_ajouter_bouton(boite_joueur, "+100 or", _gagner_or)
+	for scene in coffres:
+		var nom_coffre := "Poser : %s" % _nom_de_scene(scene)
+		_ajouter_bouton(boite_joueur, nom_coffre, _poser_coffre.bind(scene))
 	_ajouter_bouton(boite_joueur, "Tout réinitialiser", _reinitialiser)
 	aide.text = message
 
@@ -173,6 +179,15 @@ func _ameliorer_sort() -> void:
 		return
 	joueur.lanceur_sort.ameliorer()
 	_construire("Sort amélioré : %s." % joueur.lanceur_sort.sort.nom_avec_niveau())
+
+
+# Pose un coffre près du point d'apparition des ennemis (pour tester son ouverture).
+func _poser_coffre(scene: PackedScene) -> void:
+	var coffre := scene.instantiate() as Node3D
+	get_tree().current_scene.add_child(coffre)
+	var depart := point_apparition.global_position if point_apparition != null else Vector3.ZERO
+	coffre.global_position = depart + Vector3(randf_range(-2.0, 2.0), 0.0, 2.0)
+	_construire("Coffre posé. (Ferme le menu, puis ouvre-le avec E ou B.)")
 
 
 func _gagner_or() -> void:

@@ -20,3 +20,6 @@ extends Resource
 @export var avec_mini_boss: bool = true
 ## Coffres en plus à la fin, si la salle en a déjà un (salle au trésor).
 @export var coffres_en_plus: int = 1
+## Le coffre posé à la fin si la salle n'est PAS une salle au trésor (ex. le coffre de
+## statistique, niveaux/commun/coffre_statistique.tscn) ; vide = aucun.
+@export var coffre_sans_tresor: PackedScene

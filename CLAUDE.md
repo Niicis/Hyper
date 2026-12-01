@@ -45,7 +45,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   à chaque salle : `Partie.bonus_vie_par_salle`, `salles_par_ennemi_en_plus` → `Salle.ennemis_en_plus_par_vague`). Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
   PointDepart / PointsApparition / PointsPortes). Types de salle : `donnees/salles/*.tres` (`TypeSalle`).
   Événements de salle : `EvenementSalle` (`donnees/evenements/`, liste `evenements` de la partie), tirés
-  par `partie._tirer_evenement()` ; `Salle.evenement` (vagues × n), `Salle.mini_boss` = `Monde.mini_boss`
+  par `partie._tirer_evenement()` ; `EvenementSalle.coffre_sans_tresor` (coffre de statistique,
+  `niveaux/commun/coffre_statistique.tscn` = coffre hérité, catalogue `catalogue_statistique.tres`,
+  `titre`/`sous_titre` passés à `Hud.ouvrir_tresor`) ; `Salle.evenement` (vagues × n), `Salle.mini_boss` = `Monde.mini_boss`
   après la dernière vague (signal `mini_boss_apparu`). `Hud.annoncer(texte, couleur)`.
 - Les ennemis héritent de `Ennemi` et remplacent ses « crochets » : `_poursuivre()`, `_choisir_attaque()`,
   `_debut_attaque_active()`, `_toucher_les_cibles()`. Variantes d'un même ennemi = scènes héritées

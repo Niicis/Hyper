@@ -328,6 +328,10 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - Chaque vague a **deux fois plus d'ennemis**. Après la dernière vague, le **mini-boss du monde** surgit
   (au point d'apparition le plus éloigné du joueur, annoncé en rouge) ; la salle est finie quand il est vaincu.
 - Dans une **salle au trésor**, une maison de monstres donne **2 coffres** à la fin (étape 46).
+- Ailleurs, elle donne un **coffre de statistique** (étape 75, choix du 01/12/2026) : un coffre gris et doré,
+  « Statistique », qui propose **3 bonus généraux** (Vigueur, Puissance, Agilité, Concentration) : on en
+  choisit 1 (ou de l'or, ou une relance, comme un coffre au trésor). Dans une salle au trésor, pas de coffre de
+  statistique : les 2 coffres au trésor restent.
 - Mini-boss des maisons de monstres (scènes héritées de `boss.tscn`, 2 fois plus de cumuls pour
   l'étourdir, PV réglés à la main) :
 

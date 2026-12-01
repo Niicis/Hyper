@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CatalogueBonus" format=3 uid="uid://dua22upbuxpb3"]
+
+[ext_resource type="Script" uid="uid://b0bmxadsulhpa" path="res://systemes/progression/catalogue_bonus.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://b7djisimqlxvb" path="res://systemes/progression/bonus.gd" id="2_bonus"]
+[ext_resource type="Resource" uid="uid://bxvcwjxj164tj" path="res://donnees/bonus/vigueur.tres" id="3_vigueur"]
+[ext_resource type="Resource" uid="uid://b6bceyhk50s6s" path="res://donnees/bonus/puissance.tres" id="4_puissance"]
+[ext_resource type="Resource" uid="uid://btsjiqd2tmpnr" path="res://donnees/bonus/agilite.tres" id="5_agilite"]
+[ext_resource type="Resource" uid="uid://csv72dsjjuwfn" path="res://donnees/bonus/concentration.tres" id="6_concentration"]
+
+[resource]
+script = ExtResource("1_script")
+bonus = Array[ExtResource("2_bonus")]([ExtResource("3_vigueur"), ExtResource("4_puissance"), ExtResource("5_agilite"), ExtResource("6_concentration")])

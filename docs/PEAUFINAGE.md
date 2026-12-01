@@ -96,8 +96,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Crypte** : équilibrage des corbeaux (piqué 10, 2 s de repos), spectres (intangibles 0,8 s),
   nécromanciens (fuite à 5 m, 2 squelettes) : chiffres gardés le 01/12/2026. Depuis l'étape 74, spectres et
   corbeaux restent dans la salle, et le corbeau passe au-dessus des piliers.
-- **Maison de monstres** : chance (1/10), vagues × 2, récompenses (pas de bonus particulier à part
-  l'expérience et l'or en plus) ; mini-boss à équilibrer (Champion 300 PV, Loup alpha 380, Colosse 500).
+- **Maison de monstres** : chance (1/10), vagues × 2 ; récompense : un coffre de statistique depuis
+  l'étape 75 (2 coffres au trésor dans une salle au trésor) ; mini-boss à équilibrer (chiffres gardés le 01/12/2026).
   Pour la tester : mettre « Chance » à 1 dans `donnees/evenements/maison_de_monstres.tres`.
 - **Étourdissement à chaque coup** : pour le prototype, chaque coup interrompt l'ennemi. À revoir
   (certains ennemis pourraient résister, sinon le joueur peut les « bloquer » en frappant sans arrêt).

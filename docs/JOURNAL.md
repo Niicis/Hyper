@@ -1441,3 +1441,21 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   et lit la taille de sa forme de collision (`BoxShape3D.size`). Une fonction `static` s'appelle sur la
   classe elle-même (`Salle.limites_du_sol(...)`), sans avoir besoin d'une salle précise.
 - **`Rect2`** : un rectangle en 2D (ici x et z vus de dessus) ; `grow(-0.6)` le rétrécit de 0,6 de chaque côté.
+
+---
+
+## Étape 75 (peaufinage n° 41) : Le coffre de statistique
+
+**Ce qu'on a fait**
+- À la fin d'une **maison de monstres**, un **coffre de statistique** apparaît (gris, au couvercle doré,
+  étiquette « Statistique »). En l'ouvrant, on choisit 1 bonus parmi 3 bonus généraux : Vigueur,
+  Puissance, Agilité ou Concentration (ou de l'or, ou une relance).
+- Dans une **salle au trésor**, rien ne change : la maison de monstres y donne toujours 2 coffres au trésor.
+- Au pupitre du bac à sable : deux boutons « Poser : Coffre » et « Poser : Coffre statistique ».
+
+**Notions apprises**
+- **Une scène héritée** : `coffre_statistique.tscn` reprend tout `coffre.tscn` (forme, ouverture,
+  interaction) et ne change que quelques réglages : le catalogue, les couleurs, l'étiquette, le titre.
+  Si on améliore le coffre, le coffre de statistique en profite aussi.
+- **Des paramètres par défaut** : `ouvrir_tresor(catalogue, titre = "Trésor !", ...)` : sans titre
+  précisé, l'écran garde « Trésor ! » ; le coffre de statistique donne le sien.

@@ -15,7 +15,7 @@ enum Etape { ACCUEIL, REVANCHE, COMBAT, FINI }
 # quitte ou double), ou une manche DOUBLE (gagnée : 2 trésors ; perdue : 3 mini-boss).
 enum Enjeu { PREMIERE, DOUBLE }
 
-const COUPS: PackedStringArray = PackedStringArray(["Pierre", "Feuille", "Ciseaux"])
+const COUPS: Array[String] = ["Pierre", "Feuille", "Ciseaux"]
 const COULEUR_COMBAT: Color = Color(1.0, 0.2, 0.15)
 const COULEUR_GAIN: Color = Color(1.0, 0.85, 0.35)
 
@@ -71,7 +71,7 @@ func _quand_revanche(choix: int) -> void:
 
 # « avant » : un texte affiché avant la question (le résultat d'une égalité...).
 func _proposer_coup(avant: String) -> void:
-	_montrer("Pierre, feuille, ciseaux", avant + "Que joues-tu ?", COUPS, _jouer)
+	_montrer("Pierre, feuille, ciseaux", avant + "Que joues-tu ?", PackedStringArray(COUPS), _jouer)
 
 
 func _jouer(coup_joueur: int) -> void:

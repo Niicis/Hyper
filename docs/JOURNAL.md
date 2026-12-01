@@ -1989,3 +1989,7 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   (« modulo ») qui fait « tourner » Pierre → Feuille → Ciseaux → Pierre.
 - **Compter les vaincus** : chaque mini-boss prévient le Parieur à sa mort (signal `mort`) ; à zéro, les
   portes reviennent.
+
+**Correction (étape 109)** : la version web refusait le script du Parieur : une constante (`const`) ne peut
+pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit maintenant une liste typée,
+`const COUPS: Array[String] = ["Pierre", "Feuille", "Ciseaux"]`, convertie au moment de s'en servir.

@@ -42,6 +42,9 @@ const RAYON_CIBLE: float = 0.4
 @export var elements: Array[Element] = []
 ## Cumuls en plus posés par chaque élément de l'attaque (ex. Torrent niv. 2 : 1, soit 2 cumuls).
 @export var cumuls_en_plus: int = 0
+## Si coché : quand le coup part, chacun de ses éléments qui a une « Scene Zone » la laisse au sol,
+## autour du lanceur (ex. le Tourbillon de feu laisse une zone qui brûle).
+@export var laisse_zone_element: bool = false
 ## Si coché : le coup détruit les projectiles adverses qui sont dans sa zone
 ## (ex. la Bourrasque dissipe les flèches).
 @export var annule_projectiles: bool = false

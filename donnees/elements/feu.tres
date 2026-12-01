@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://nq58lw2g6byx" path="res://donnees/statuts/brulure.tres" id="2_statut"]
+[ext_resource type="PackedScene" uid="uid://dgnkxfk6l720d" path="res://acteurs/effets/zone_feu_large.tscn" id="9_zone"]
 
 [resource]
 script = ExtResource("1_script")
@@ -10,3 +11,4 @@ couleur = Color(1, 0.42, 0.12, 1)
 icone = "🔥"
 description = "Brûlure : des dégâts chaque seconde, plus forts à chaque coup (jusqu'à 10 cumuls)."
 statut = ExtResource("2_statut")
+scene_zone = ExtResource("9_zone")

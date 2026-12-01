@@ -58,6 +58,7 @@ duree_active = 0.35
 duree_recuperation = 0.5
 avancee = 0.0
 facteur_deplacement = 0.0
+laisse_zone_element = true
 couleur = Color(1, 0.55, 0.1, 1)
 balayage_inverse = false
 

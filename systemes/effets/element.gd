@@ -18,6 +18,9 @@ extends Resource
 @export var statut: Statut
 ## Recul ajouté à chaque coup (le vent repousse les ennemis bien plus loin).
 @export var recul_bonus: float = 0.0
+## La zone que laisse au sol une attaque « qui laisse une zone » quand elle porte cet élément
+## (ex. le feu : une zone qui brûle les ennemis ; voir Attaque.laisse_zone_element).
+@export var scene_zone: PackedScene
 
 @export_group("Orbes")
 ## Si renseigné : tous les « Coups Par Orbe » coups de cet élément qui touchent, une orbe

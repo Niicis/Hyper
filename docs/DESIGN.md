@@ -60,7 +60,7 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 | Combo 1 | Taille | 10 | Coup en arc de gauche à droite |
 | Combo 2 | Revers | 10 | Le même, de droite à gauche |
 | Combo 3 | Coup puissant | 20 | Arc plus large, fort recul, plus lent |
-| Chargée | Tourbillon | 30 | Coup circulaire tout autour du personnage |
+| Chargée | Tourbillon | 30 | Coup circulaire tout autour du personnage. **Avec le feu** (étape 68), il laisse au sol une **zone de feu** (2,6 m, 3 s) qui brûle les ennemis dessus |
 | Spéciale | Estoc | 25 | Bond de 4 m vers l'avant, recharge 2,5 s |
 
 L'estoc peut **couper le combo** : appuyé pendant un coup du combo, il part dès que ce coup a frappé ;

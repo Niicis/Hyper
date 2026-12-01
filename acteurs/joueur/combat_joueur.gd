@@ -243,6 +243,9 @@ func _avancer_attaque(delta: float) -> void:
 				# Une attaque à distance part une seule fois, au début du coup.
 				if attaque.scene_projectile != null:
 					_lancer_projectiles(attaque)
+				# Le Tourbillon de feu (et toute attaque réglée ainsi) laisse une zone au sol.
+				if attaque.laisse_zone_element:
+					_laisser_zones(attaque)
 				if attaque.scene_posee != null:
 					_poser_objet(attaque)
 		Etat.ACTIVE:
@@ -316,6 +319,19 @@ func _lancer_projectiles(attaque: Attaque) -> void:
 		joueur.get_parent().add_child(projectile)
 		projectile.global_position = depart + direction * DISTANCE_TIR
 		projectile.reset_physics_interpolation()
+
+
+# Laisse au sol, autour du joueur, la zone de chaque élément de l'attaque qui en a une
+# (ex. le feu : une zone qui brûle les ennemis qui s'y trouvent).
+func _laisser_zones(attaque: Attaque) -> void:
+	for element in attaque.elements:
+		if element.scene_zone == null:
+			continue
+		var zone := element.scene_zone.instantiate() as ZoneElement
+		zone.element = element
+		zone.source = joueur
+		joueur.get_parent().add_child(zone)
+		zone.global_position = Vector3(joueur.global_position.x, 0.02, joueur.global_position.z)
 
 
 # Pose l'objet de l'attaque (un piège...) aux pieds du joueur.

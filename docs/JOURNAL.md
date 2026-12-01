@@ -1322,3 +1322,16 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   `numero_salle`, lui, repart à 1 dans chaque monde.
 - **Arrondir vers le bas** : `floori(7 / 5.0)` donne 1 (une division « à virgule », puis on garde la
   partie entière).
+
+---
+
+## Étape 68 (jalon 5) : Le Tourbillon de feu
+
+**Ce qu'on a fait**
+- Quand le **Tourbillon** (l'attaque chargée de l'épée) porte le **feu**, il laisse au sol une **zone de
+  feu** (de la taille du tourbillon, pendant 3 s) qui brûle les ennemis qui s'y trouvent.
+
+**Notions apprises**
+- **Deux réglages qui se rencontrent** : le feu a une « zone au sol » (`Element.scene_zone`), et le
+  Tourbillon est une attaque « qui laisse une zone » (`Attaque.laisse_zone_element`). Ensemble : une zone
+  de feu. Avec un autre élément qui aurait une zone (une flaque d'eau ?), ça marcherait tout seul.

@@ -47,7 +47,7 @@ degats = 0.0
 recul = 0.0
 portee = 1.6
 angle = 360.0
-duree_preparation = 0.5
+duree_preparation = 0.35
 duree_active = 2.0
 duree_recuperation = 0.0
 avancee = 0.0
@@ -67,6 +67,26 @@ duree_recuperation = 0.8
 avancee = 0.4
 facteur_deplacement = 0.0
 couleur = Color(0.9, 0.1, 0.2, 1)
+
+[sub_resource type="Resource" id="Attaque_vagues"]
+script = ExtResource("3_attaque")
+nom = "Pluie de sang"
+degats = 10.0
+recul = 3.0
+portee = 1.0
+angle = 70.0
+duree_preparation = 0.9
+duree_active = 1.0
+duree_recuperation = 0.8
+avancee = 0.0
+facteur_deplacement = 0.0
+vol_de_vie = 0.3
+scene_projectile = ExtResource("4_orbe")
+vitesse_projectile = 11.0
+portee_projectile = 18.0
+nombre_projectiles = 5
+ecart_projectiles = 70.0
+couleur = Color(0.8, 0.05, 0.15, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_vampire"]
 radius = 0.7
@@ -100,12 +120,17 @@ attaque_onde = null
 attaque_invocation = null
 attaque_nuee = SubResource("Attaque_nuee")
 attaque_frappe = SubResource("Attaque_frappe")
-vitesse_nuee = 14.0
+vitesse_nuee = 22.0
 distance_nuee_min = 4.0
 recharge_nuee = 7.0
 recharge_nuee_colere = 3.5
 nuees_d_affilee_colere = 2
 distance_reapparition = 1.8
+attaque_vagues = SubResource("Attaque_vagues")
+nombre_vagues = 3
+intervalle_vagues = 0.4
+distance_vagues_min = 6.0
+recharge_vagues = 6.0
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)

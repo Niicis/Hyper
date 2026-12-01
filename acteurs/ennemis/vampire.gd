@@ -6,8 +6,8 @@
 #   1. il se ramasse un instant (préparation) ;
 #   2. il devient une nuée (son corps disparaît, il est intangible) et file vers le joueur ;
 #   3. il réapparaît juste derrière ou à côté du joueur, et frappe presque aussitôt.
-# Seconde phase (à la moitié de sa vie) : plus rapide, et des nuées bien plus fréquentes,
-# deux de suite à chaque fois.
+# Seconde phase (à la moitié de sa vie) : plus rapide, des nuées bien plus fréquentes (deux de
+# suite à chaque fois), et la PLUIE DE SANG : de loin, plusieurs vagues d'orbes de sang.
 class_name Vampire
 extends Boss
 
@@ -27,7 +27,22 @@ extends Boss
 ## Il réapparaît à cette distance du joueur.
 @export var distance_reapparition: float = 1.8
 
+@export_group("Pluie de sang (seulement une fois énervé)")
+## Une attaque à distance (des projectiles en éventail), lancée en plusieurs vagues de suite.
+## Sa « durée active » doit couvrir toutes les vagues.
+@export var attaque_vagues: Attaque
+@export var nombre_vagues: int = 3
+## Temps (s) entre deux vagues.
+@export var intervalle_vagues: float = 0.4
+## Il ne la lance que si le joueur est au moins à cette distance.
+@export var distance_vagues_min: float = 6.0
+@export var recharge_vagues: float = 6.0
+
 var temps_avant_nuee: float = 3.0
+var temps_avant_vagues: float = 2.0
+# Pendant la pluie de sang : les vagues déjà tirées, et le temps avant la prochaine.
+var vagues_tirees: int = 0
+var temps_avant_vague: float = 0.0
 # Les nuées qu'il lui reste à enchaîner, et le côté du joueur où il va réapparaître.
 var nuees_restantes: int = 0
 var direction_reapparition: Vector3 = Vector3.BACK
@@ -42,12 +57,18 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	temps_avant_nuee = maxf(temps_avant_nuee - delta, 0.0)
+	temps_avant_vagues = maxf(temps_avant_vagues - delta, 0.0)
 	super(delta)
 	_mettre_a_jour_nuee(delta)
+	_mettre_a_jour_vagues(delta)
 
 
 # La nuée passe avant ses autres attaques (quand elle est prête et le joueur assez loin).
 func _choisir_attaque(distance: float) -> Attaque:
+	# Énervé, et le joueur est loin : la pluie de sang.
+	if _peut_lancer_vagues(distance):
+		temps_avant_vagues = recharge_vagues
+		return attaque_vagues
 	if _peut_lancer_nuee(distance):
 		temps_avant_nuee = recharge_nuee_colere if en_colere else recharge_nuee
 		nuees_restantes = nuees_d_affilee_colere if en_colere else 1
@@ -60,6 +81,13 @@ func _peut_lancer_nuee(distance: float) -> bool:
 	return (
 		attaque_nuee != null and attaque_frappe != null and cible != null
 		and temps_avant_nuee <= 0.0 and distance >= distance_nuee_min
+	)
+
+
+func _peut_lancer_vagues(distance: float) -> bool:
+	return (
+		en_colere and attaque_vagues != null and cible != null
+		and temps_avant_vagues <= 0.0 and distance >= distance_vagues_min
 	)
 
 
@@ -81,7 +109,30 @@ func _debut_attaque_active() -> void:
 		corps.visible = false
 		nuee_visuelle.visible = true
 		return
+	if attaque_en_cours == attaque_vagues and attaque_vagues != null:
+		# La pluie de sang commence : les vagues partent une à une (voir _mettre_a_jour_vagues).
+		vagues_tirees = 0
+		temps_avant_vague = 0.0
+		return
 	super()
+
+
+# Pendant la pluie de sang : une vague toutes les « intervalle » secondes. Il vise de nouveau
+# le joueur à chaque vague, et décale un peu l'éventail une vague sur deux (pour boucher les trous).
+func _mettre_a_jour_vagues(delta: float) -> void:
+	if attaque_en_cours != attaque_vagues or attaque_vagues == null or etat != Etat.ACTIVE:
+		return
+	temps_avant_vague -= delta
+	if temps_avant_vague > 0.0 or vagues_tirees >= nombre_vagues:
+		return
+	if cible != null:
+		_regarder_vers(cible.global_position - global_position)
+	if vagues_tirees % 2 == 1 and attaque_vagues.nombre_projectiles > 1:
+		var demi_ecart := attaque_vagues.ecart_projectiles / (attaque_vagues.nombre_projectiles - 1) / 2.0
+		rotation.y += deg_to_rad(demi_ecart)
+	_tirer_projectiles()
+	vagues_tirees += 1
+	temps_avant_vague = intervalle_vagues
 
 
 # À chaque pas, pendant le vol : la nuée file vers le point de réapparition (qui suit le joueur).

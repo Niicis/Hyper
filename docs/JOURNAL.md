@@ -1365,3 +1365,19 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Régler beaucoup de fichiers d'un coup** : la vitesse et les PV de chaque boss sont des réglages de
   leur scène (« Vitesse » du nœud racine, « Maximum » de PointsDeVie).
+
+---
+
+## Étape 71 (jalon 5) : Le Vampire plus rapide, et sa Pluie de sang
+
+**Ce qu'on a fait**
+- La **nuée** du Vampire est bien plus rapide (22 m/s au lieu de 14) et part plus vite.
+- Une fois énervé, il a une nouvelle attaque, la **Pluie de sang** : de loin, **3 vagues de 5 orbes de
+  sang** en éventail, à 0,4 s d'intervalle. Il vise de nouveau à chaque vague, et l'éventail se décale
+  une vague sur deux : il faut bouger, ou rouler au bon moment.
+
+**Notions apprises**
+- **Plusieurs tirs dans une seule attaque** : la phase « active » dure 1 s ; pendant ce temps, un petit
+  compte à rebours lance une vague toutes les 0,4 s (`vagues_tirees`, `temps_avant_vague`).
+- **Décaler un éventail** : tourner le boss d'un demi-écart entre deux projectiles (`rotation.y`), une
+  vague sur deux, place les orbes dans les trous de la vague précédente.

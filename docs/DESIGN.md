@@ -384,13 +384,17 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   - **Morsure vampirique** (joueur proche, 2,6 m) : 30 dégâts ; **il se soigne d'autant** (vol de vie).
   - **Orbes de sang** (joueur à 5 m ou plus, toutes les 3,5 s) : **3 orbes en éventail** (12 dégâts
     chacune) ; chaque orbe qui touche **le soigne de 6 PV**.
-  - **Nuée de chauves-souris** (joueur à 4 m ou plus, toutes les 7 s) : il se ramasse 0,5 s, puis devient
-    une **nuée** (corps invisible, **intangible**) qui file vers le joueur (14 m/s, 2 s au plus) et
+  - **Nuée de chauves-souris** (joueur à 4 m ou plus, toutes les 7 s) : il se ramasse **0,35 s**, puis devient
+    une **nuée** (corps invisible, **intangible**) qui file vers le joueur (**22 m/s** depuis l'étape 71 ; 2 s au plus) et
     **réapparaît derrière ou à côté de lui** (1,8 m) ; il frappe aussitôt (« Griffes de la nuée »,
     25 dégâts, 0,4 s pour esquiver).
 - **Seconde phase** à 50 % (« Le Vampire s'énerve ! ») : rouge sombre avec une lueur rouge, **30 % plus
   rapide**, et ses **téléportations** : une nuée toutes les **3,5 s**, et **deux nuées de suite** à
   chaque fois (nuée, frappe, nuée, frappe).
+  Et (étape 71) la **Pluie de sang** : si le joueur est à **6 m ou plus** (toutes les 6 s), après 0,9 s de
+  préparation (couloir au sol), **3 vagues de 5 orbes de sang** en éventail (70°), à 0,4 s d'intervalle ;
+  il vise de nouveau à chaque vague et décale l'éventail une vague sur deux. 10 dégâts par orbe ; chacune
+  qui touche le soigne de 3 PV.
 
 ### Ennemis
 | Ennemi | PV | Comportement |

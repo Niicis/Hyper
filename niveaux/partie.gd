@@ -24,11 +24,11 @@ extends Node3D
 ## Essence donnée en plus quand on gagne la partie (mini-boss vaincu).
 @export var prime_victoire: int = 25
 @export_group("Difficulté qui monte pendant la partie")
-## Les PV des ennemis augmentent de ce pourcentage (0,03 = 3 %) pour chaque salle déjà traversée
+## Les PV des ennemis augmentent de ce pourcentage (0,05 = 5 %) pour chaque salle déjà traversée
 ## depuis le début de la partie (en plus du multiplicateur du monde). Pas les boss.
-@export var bonus_vie_par_salle: float = 0.03
+@export var bonus_vie_par_salle: float = 0.05
 ## Un ennemi de plus par vague toutes les « N » salles traversées (0 = jamais). Pas chez les boss.
-@export var salles_par_ennemi_en_plus: int = 5
+@export var salles_par_ennemi_en_plus: int = 4
 @export_group("")
 
 ## Les événements de salle possibles (ex. la maison de monstres), tirés en entrant dans

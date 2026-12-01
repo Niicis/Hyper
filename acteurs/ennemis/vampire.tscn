@@ -81,7 +81,7 @@ size = Vector3(1.4, 2.3, 0.08)
 
 [node name="Vampire" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
-vitesse = 2.8
+vitesse = 3.5
 couleur = Color(0.86, 0.84, 0.9, 1)
 or_donne = 70
 essence_donnee = 30
@@ -116,4 +116,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0.55)
 mesh = SubResource("BoxMesh_cape")
 
 [node name="PointsDeVie" parent="."]
-maximum = 1000.0
+maximum = 1500.0

@@ -7,7 +7,7 @@ radius = 0.8
 height = 2.7
 
 [node name="ChampionRuines" instance=ExtResource("1_base")]
-vitesse = 2.6
+vitesse = 3.25
 couleur = Color(0.62, 0.47, 0.27, 1)
 or_donne = 25
 essence_donnee = 6
@@ -22,7 +22,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
 mesh = SubResource("CapsuleMesh_champion")
 
 [node name="PointsDeVie" parent="."]
-maximum = 300.0
+maximum = 450.0
 
 [node name="Statuts" parent="."]
 multiplicateur_cumuls = 2

@@ -1351,3 +1351,17 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Empêcher un effet de se répéter trop vite** : `Time.get_ticks_msec()` donne l'heure du jeu en
   millisecondes ; l'Écaille retient l'heure de son dernier soin et attend 0,5 s avant le suivant
   (même si plusieurs zones se chevauchent).
+
+---
+
+## Étape 70 (jalon 5) : Une partie plus difficile, des boss plus coriaces
+
+**Ce qu'on a fait**
+- La difficulté monte plus vite : **+5 % de PV par salle** traversée (au lieu de 3 %), et **un ennemi
+  de plus par vague toutes les 4 salles** (au lieu de 5).
+- Les **boss et mini-boss** ont **50 % de PV en plus** (ex. loup-garou 1350, Vampire 1500) et se
+  déplacent **environ 25 % plus vite**.
+
+**Notions apprises**
+- **Régler beaucoup de fichiers d'un coup** : la vitesse et les PV de chaque boss sont des réglages de
+  leur scène (« Vitesse » du nœud racine, « Maximum » de PointsDeVie).

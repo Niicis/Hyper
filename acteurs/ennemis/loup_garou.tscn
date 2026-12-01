@@ -83,7 +83,7 @@ radius = 1.05
 height = 3.4
 
 [node name="LoupGarou" instance=ExtResource("1_base")]
-vitesse = 2.6
+vitesse = 3.25
 vitesse_rotation = 4.5
 couleur = Color(0.42, 0.34, 0.27, 1)
 or_donne = 60
@@ -122,4 +122,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 mesh = SubResource("CapsuleMesh_loup_garou")
 
 [node name="PointsDeVie" parent="."]
-maximum = 900.0
+maximum = 1350.0

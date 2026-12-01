@@ -93,7 +93,7 @@ size = Vector3(1, 0.2, 0.3)
 
 [node name="Boss" type="CharacterBody3D" groups=["ennemis"]]
 script = ExtResource("1_boss")
-vitesse = 2.2
+vitesse = 2.75
 vitesse_rotation = 4.0
 couleur = Color(0.45, 0.12, 0.55, 1)
 or_donne = 40
@@ -124,7 +124,7 @@ mesh = SubResource("BoxMesh_yeux")
 
 [node name="PointsDeVie" type="Node" parent="."]
 script = ExtResource("3_pv")
-maximum = 500.0
+maximum = 750.0
 
 [node name="VisuelArc" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)

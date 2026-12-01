@@ -100,6 +100,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - « Soins reçus (hors fontaine) » vaut toujours 0 tant qu'il n'existe pas d'autre source de soin.
 
 ## Combat et ennemis
+- **Vampire, seconde phase** (étape 98) : nuée à 32 m/s, Appel des corbeaux (5, intangible 3 s), Festin
+  (20 PV/s jusqu'à la vie pleine) : à équilibrer ; le festin peut durer longtemps si le joueur ne le frappe pas.
 - **M le Maudit** (étape 88) : équilibrage (1000 PV × monde et difficulté : jusqu'à 4000 dans la Crypte ;
   zones 20, rayon 5 toutes les 0,25 s, boules 12 ; recharges 7 / 8 / 9 s ; chance 1/20). Forme simple (capsule).
   Le rayon est arrêté par les piliers : on peut s'en servir pour se cacher.

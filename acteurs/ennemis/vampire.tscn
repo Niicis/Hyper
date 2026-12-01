@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://byc70t6ahglgd" path="res://acteurs/ennemis/vampire.gd" id="2_script"]
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
 [ext_resource type="PackedScene" uid="uid://di2wxdaybr0km" path="res://acteurs/projectiles/orbe_sang.tscn" id="4_orbe"]
+[ext_resource type="PackedScene" uid="uid://bqgmgunvqfkx6" path="res://acteurs/ennemis/corbeau.tscn" id="5_corbeau"]
 
 [sub_resource type="Resource" id="Attaque_morsure"]
 script = ExtResource("3_attaque")
@@ -47,7 +48,7 @@ degats = 0.0
 recul = 0.0
 portee = 1.6
 angle = 360.0
-duree_preparation = 0.35
+duree_preparation = 0.25
 duree_active = 2.0
 duree_recuperation = 0.0
 avancee = 0.0
@@ -88,6 +89,29 @@ nombre_projectiles = 5
 ecart_projectiles = 70.0
 couleur = Color(0.8, 0.05, 0.15, 1)
 
+[sub_resource type="Resource" id="Attaque_appel"]
+script = ExtResource("3_attaque")
+nom = "Appel des corbeaux"
+degats = 0.0
+portee = 2.0
+angle = 360.0
+duree_preparation = 0.8
+duree_active = 0.2
+duree_recuperation = 0.6
+avancee = 0.0
+couleur = Color(0.55, 0.3, 0.8, 1)
+
+[sub_resource type="Resource" id="Attaque_festin"]
+script = ExtResource("3_attaque")
+nom = "Festin de sang"
+degats = 0.0
+portee = 1.0
+duree_preparation = 0.3
+duree_active = 999.0
+duree_recuperation = 0.6
+avancee = 0.0
+couleur = Color(0.95, 0.15, 0.25, 1)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_vampire"]
 radius = 0.7
 height = 2.8
@@ -117,10 +141,15 @@ acceleration_colere = 1.3
 couleur_colere = Color(0.75, 0.15, 0.2, 1)
 lueur_colere = Color(0.9, 0.05, 0.1, 0.6)
 attaque_onde = null
-attaque_invocation = null
+attaque_invocation = SubResource("Attaque_appel")
+creatures = Array[PackedScene]([ExtResource("5_corbeau")])
+nombre_invocations = 5
+nombre_invocations_colere = 5
+recharge_invocation = 14.0
+invocations_max = 1
 attaque_nuee = SubResource("Attaque_nuee")
 attaque_frappe = SubResource("Attaque_frappe")
-vitesse_nuee = 22.0
+vitesse_nuee = 32.0
 distance_nuee_min = 4.0
 recharge_nuee = 7.0
 recharge_nuee_colere = 3.5
@@ -131,6 +160,11 @@ nombre_vagues = 3
 intervalle_vagues = 0.4
 distance_vagues_min = 6.0
 recharge_vagues = 6.0
+duree_intangible_invocation = 3.0
+attaque_festin = SubResource("Attaque_festin")
+regeneration_par_seconde = 20.0
+perte_min_festin = 0.15
+recharge_festin = 10.0
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)

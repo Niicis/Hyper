@@ -1808,3 +1808,24 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Une confirmation simple** : le texte du bouton change au premier appui ; le second appui (quand le texte
   est celui de la confirmation) déclenche l'abandon. Le texte est remis à zéro à chaque ouverture du menu.
 - **Réutiliser l'écran de fin** : `_afficher_fin(titre, couleur)` sert pour la mort, la victoire, et l'abandon.
+
+---
+
+## Étape 98 : Le Vampire appelle ses corbeaux et festoie
+
+**Ce qu'on a fait**
+- La **nuée** du Vampire est encore plus rapide (32 m/s au lieu de 22) et part plus vite (0,25 s).
+- Une fois énervé, deux nouveaux pouvoirs :
+  - l'**Appel des corbeaux** : il devient **intangible 3 s** (presque transparent) et fait venir **5 corbeaux** ;
+    il les rappelle quand il n'en reste plus ;
+  - le **Festin de sang** : blessé, il se **téléporte à côté d'un de ses corbeaux** et **se régénère de
+    20 PV par seconde**, jusqu'à ce que sa vie soit pleine... ou qu'un de tes coups le touche (« Festin
+    interrompu ! »).
+
+**Notions apprises**
+- **Réutiliser l'invocation des boss** : les corbeaux passent par les réglages « Invocation » du boss
+  (créatures, nombre, recharge). Le Vampire remplace seulement `_invoquer()` pour devenir intangible après.
+- **Comparer avant et après** : pour savoir si un coup a vraiment blessé le Vampire (et pas traversé un
+  corps intangible), on note sa vie avant `super(coup)`, puis on compare.
+- **Une attaque « sans fin »** : la durée active du festin est très longue (999 s) ; c'est le code qui
+  l'arrête (vie pleine, ou coup reçu) en passant à la récupération.

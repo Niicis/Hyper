@@ -450,8 +450,8 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   - **Morsure vampirique** (joueur proche, 2,6 m) : 30 dégâts ; **il se soigne d'autant** (vol de vie).
   - **Orbes de sang** (joueur à 5 m ou plus, toutes les 3,5 s) : **3 orbes en éventail** (12 dégâts
     chacune) ; chaque orbe qui touche **le soigne de 6 PV**.
-  - **Nuée de chauves-souris** (joueur à 4 m ou plus, toutes les 7 s) : il se ramasse **0,35 s**, puis devient
-    une **nuée** (corps invisible, **intangible** ; 12 chauves-souris qui tournoient en battant des ailes, étape 73) qui file vers le joueur (**22 m/s** depuis l'étape 71 ; 2 s au plus) et
+  - **Nuée de chauves-souris** (joueur à 4 m ou plus, toutes les 7 s) : il se ramasse **0,25 s** (0,35 avant l'étape 98), puis devient
+    une **nuée** (corps invisible, **intangible** ; 12 chauves-souris qui tournoient en battant des ailes, étape 73) qui file vers le joueur (**32 m/s** depuis l'étape 98, 22 avant ; 2 s au plus) et
     **réapparaît derrière ou à côté de lui** (1,8 m) ; il frappe aussitôt (« Griffes de la nuée »,
     25 dégâts, 0,4 s pour esquiver).
 - **Seconde phase** à 50 % (« Le Vampire s'énerve ! ») : rouge sombre avec une lueur rouge, **30 % plus
@@ -461,6 +461,15 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   préparation (couloir au sol), **3 vagues de 5 orbes de sang** en éventail (70°), à 0,4 s d'intervalle ;
   il vise de nouveau à chaque vague et décale l'éventail une vague sur deux. 10 dégâts par orbe ; chacune
   qui touche le soigne de 3 PV.
+  Et (étape 98, choix du 01/12/2026) :
+  - l'**Appel des corbeaux** : après 0,8 s, il devient **intangible 3 s** (presque transparent) et fait
+    venir **5 corbeaux** (ceux de la Crypte) autour de lui. Il les rappelle (toutes les 14 s au plus) quand
+    il n'en reste **plus aucun**. Il le lance juste après s'être énervé.
+  - le **Festin de sang** : s'il a perdu au moins 15 % de sa vie (toutes les 10 s au plus), il se
+    **téléporte à côté d'un de ses corbeaux** et **se régénère de 20 PV par seconde**. Il ne s'arrête que
+    quand sa **vie est pleine**, ou quand un **coup du joueur lui fait des dégâts** (« Festin interrompu ! » ;
+    la brûlure dans le temps ne suffit pas, mais un étourdissement l'arrête aussi).
+- Vaincu, ses corbeaux s'effondrent avec lui (étape 93).
 
 ### Ennemis
 Les PV ci-dessous sont ceux de l'étape 84 (tous les PV des monstres doublés le 01/12/2026, boss compris).

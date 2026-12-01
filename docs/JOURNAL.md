@@ -1689,3 +1689,15 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   1 seconde (le temps de voir M tomber), puis elle continue : le coffre, puis les portes.
 - **Réutiliser plutôt que copier** : l'ouverture des portes est devenue une fonction (`_ouvrir_portes()`),
   appelée à la fin de la salle ET après la victoire contre M.
+
+---
+
+## Étape 89 : Une Boule de feu plus forte, mais plus lente à revenir
+
+**Ce qu'on a fait**
+- La **Boule de feu** fait **+50 % de dégâts** (30 au lieu de 20 ; éclats du niveau 3 : 12 au lieu de 8),
+  mais sa **recharge passe à 12 s** (au lieu de 4), à ses 3 niveaux.
+
+**Notions apprises**
+- **Un fichier par niveau de sort** : il faut changer les trois (`boule_de_feu.tres`, `_2`, `_3`), et la
+  description du trésor de sort qui répète les chiffres.

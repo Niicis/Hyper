@@ -7,5 +7,5 @@
 script = ExtResource("1_script")
 sort = ExtResource("2_sort")
 nom = "Sort : Boule de feu"
-description = "Une boule de feu qui explose et enflamme les ennemis autour (20 dégâts, recharge 4 s)."
+description = "Une boule de feu qui explose et enflamme les ennemis autour (30 dégâts, recharge 12 s)."
 couleur = Color(1, 0.42, 0.12, 1)

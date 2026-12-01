@@ -125,7 +125,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - En partie, un sort se trouve dans un **trésor** (il remplace le sort actuel).
 | Sort | Effet | Recharge |
 |---|---|---|
-| 🔥 **Boule de feu** | Projectile qui explose à l'impact : 20 dégâts et brûlure dans un rayon de 2,5 m | 4 s |
+| 🔥 **Boule de feu** | Projectile qui explose à l'impact : **30 dégâts** (20 avant l'étape 89) et brûlure dans un rayon de 2,5 m | **12 s** (4 avant l'étape 89) |
 | 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : 8 dégâts et très fort recul. **Dissipe les projectiles ennemis** présents dans le cône | 5 s |
 | 💧 **Torrent** | Jet d'eau : 10 dégâts et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | 4 s |
 | 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 5 s** (le personnage prend une teinte violette) | 16 s (12 avant l'étape 56) |
@@ -135,7 +135,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 
   | Sort | Niveau 2 | Niveau 3 |
   |---|---|---|
-  | 🔥 Boule de feu | **2 boules en plus tournent** autour de la première (1,1 m) | En plus : **explosion plus grande** (3,5 m au lieu de 2,5), **zone de feu** au sol (3 s), et chaque boule **se divise en 3 éclats** (8 dégâts, petite explosion) qui s'éloignent de la cible (ils ne se divisent pas) |
+  | 🔥 Boule de feu | **2 boules en plus tournent** autour de la première (1,1 m) | En plus : **explosion plus grande** (3,5 m au lieu de 2,5), **zone de feu** au sol (3 s), et chaque boule **se divise en 3 éclats** (12 dégâts depuis l'étape 89, petite explosion) qui s'éloignent de la cible (ils ne se divisent pas) |
   | 🌩 Surcharge | Vitesse d'attaque **+40 %** (au lieu de 30) ; chaque ennemi vaincu pendant l'effet le **prolonge de 1 s** | Attaque **+50 %**, déplacement **+40 %** ; chaque ennemi vaincu le **prolonge de 2 s** |
   | 💨 Bourrasque | Vent sur **180°**, **200 %** des dégâts (16) ; puis le vent **souffle encore 2 fois** (1 par seconde, devant le joueur, 100 % = 8 dégâts, dissipe aussi les projectiles) | Vent sur **160°**, **300 %** (24) ; puis **3 souffles** (1 par seconde, 200 % = 16) |
   | 💧 Torrent | **2 cumuls** de Mouillé par jet ; **1 orbe d'eau derrière** le joueur au lancer, et **2 à côté de l'ennemi touché** | **4 cumuls** ; 1 orbe derrière, **3 autour** de l'ennemi touché ; **3 s après chaque lancer, toutes les orbes d'eau explosent**, chacune en **3 gouttes** (6 dégâts) vers les ennemis les plus proches |

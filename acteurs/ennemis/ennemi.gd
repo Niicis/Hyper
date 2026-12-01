@@ -18,6 +18,9 @@ const FREINAGE_RECUL: float = 20.0
 const COULEUR_ALERTE: Color = Color(1.0, 0.6, 0.1)
 # Distance gardée avec les murs par un ennemi qui les traverse (fantôme, corbeau).
 const MARGE_MURS: float = 0.6
+# Un coup du joueur avec au moins ce recul (ou un élément qui déplace, comme le vent)
+# « déplace » l'ennemi (voir Objet.quand_ennemi_deplace).
+const RECUL_DEPLACEMENT: float = 14.0
 # Calcul de chemin : le chemin est recalculé tous les INTERVALLE_CHEMIN secondes ; un point
 # du chemin est « atteint » à moins de DISTANCE_POINT_ATTEINT mètres.
 const INTERVALLE_CHEMIN: float = 0.25
@@ -477,6 +480,20 @@ func recevoir_coup(coup: Coup) -> void:
 	# même si ce coup vient de nous vaincre.
 	if coup.source is Joueur:
 		(coup.source as Joueur).notifier_coup_porte(self, coup)
+		if _coup_deplace(coup):
+			Objet.notifier_ennemi_deplace(coup.source as Joueur, self)
+
+
+# Ce coup le déplace-t-il ? Un élément qui repousse ou attire (le vent), ou un très gros recul.
+func _coup_deplace(coup: Coup) -> bool:
+	if etat == Etat.MORT:
+		return false
+	if absf(coup.recul) >= RECUL_DEPLACEMENT:
+		return true
+	for element in coup.elements:
+		if element.recul_bonus > 0.0 or element.attraction_combo > 0.0:
+			return true
+	return false
 
 
 # Multiplie ses points de vie (ex. × 1,5 dans le Glacier). À appeler AVANT de l'ajouter
@@ -511,9 +528,12 @@ func s_effondrer() -> void:
 
 
 # Repoussé sans dégâts (ex. la roulade tempête).
-func repousser(vitesse_recul: Vector3) -> void:
+# « source » : qui le pousse (le joueur : ses objets en sont prévenus).
+func repousser(vitesse_recul: Vector3, source: Node3D = null) -> void:
 	if etat != Etat.MORT:
 		recul = vitesse_recul * (1.0 - resistance_recul)
+		if source is Joueur:
+			Objet.notifier_ennemi_deplace(source as Joueur, self)
 
 
 # Appelée par le composant Statuts pour les dégâts dans le temps (brûlure...).

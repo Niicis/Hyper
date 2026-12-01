@@ -32,4 +32,4 @@ func pendant_roulade(joueur: Joueur, _delta: float) -> void:
 		ecart.y = 0.0
 		if ecart.length() <= rayon:
 			joueur.roulade.deja_touches.append(ennemi)
-			ennemi.repousser(ecart.normalized() * force)
+			ennemi.repousser(ecart.normalized() * force, joueur)

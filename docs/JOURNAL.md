@@ -1894,3 +1894,19 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Où appliquer un bonus** : les coups directs passent par `Joueur.preparer_coup()` (on y reconnaît un sort
   avec `par_sort`, et un effet d'élément avec `partie = -1`) ; les dégâts dans le temps passent par le
   composant Statuts de l'ennemi (`_infliger_degats`).
+
+---
+
+## Étape 104 : Éclat de rage et Aimant brutal
+
+**Ce qu'on a fait**
+- **💥 Éclat de rage** (90 or ; 35 Essence) : chaque fois que tu **étourdis** un ennemi, tu gagnes **1 cumul
+  de Fureur** (+15 % de vitesse de déplacement et d'attaque par cumul, 10 au plus, -1 toutes les 3 s).
+- **🧲 Aimant brutal** (90 or ; 35 Essence) : chaque ennemi que tu **déplaces** (repoussé ou attiré par le
+  vent, la Bourrasque, la Roulade tempête, ou un coup très fort) subit **20 dégâts**.
+
+**Notions apprises**
+- **Un même statut pour tous** : la Fureur du loup-garou sert aussi au joueur ; le composant Statuts du joueur
+  applique déjà les vitesses de ses statuts.
+- **Un nouveau crochet** : `quand_ennemi_deplace`. Le coup de 20 dégâts n'a ni recul ni élément : il ne
+  « déplace » pas, donc il ne relance pas l'objet (pas de boucle sans fin).

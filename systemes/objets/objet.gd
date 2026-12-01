@@ -58,6 +58,12 @@ func quand_statut_agit(_joueur: Joueur, _ennemi: Ennemi, _statut: Statut, _degat
 	pass
 
 
+# Quand un ennemi vient d'être DÉPLACÉ par le joueur : repoussé ou attiré par le vent
+# (combo, Bourrasque...), poussé par la Roulade tempête, ou par un coup très fort.
+func quand_ennemi_deplace(_joueur: Joueur, _ennemi: Ennemi) -> void:
+	pass
+
+
 # Quand le joueur reçoit un soin (« montant » : les PV rendus). Appelé par Joueur.soigner().
 func quand_soigne(_joueur: Joueur, _montant: float) -> void:
 	pass
@@ -106,6 +112,12 @@ static func notifier_statut_agit(
 ) -> void:
 	for objet in joueur.objets:
 		objet.quand_statut_agit(joueur, ennemi, statut, degats)
+
+
+# Un ennemi vient d'être déplacé par le joueur : on prévient ses objets.
+static func notifier_ennemi_deplace(joueur: Joueur, ennemi: Ennemi) -> void:
+	for objet in joueur.objets:
+		objet.quand_ennemi_deplace(joueur, ennemi)
 
 
 # Le joueur est dans une zone de cet élément : on prévient ses objets.

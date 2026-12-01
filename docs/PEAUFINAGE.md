@@ -42,6 +42,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Améliorations de niveau** (Ressac, Pas de l'éclair) : à équilibrer ; en imaginer pour le feu et le vent.
 - **Marteau sonnant / Chandelle infernale** (étape 96) : étourdissement × 2 (× 4 avec le Sablier : très long) ;
   brûlure jusqu'à 20 cumuls (100 dégâts par seconde au maximum ?) : à surveiller.
+- **Éclat de rage / Aimant brutal** (étape 104) : Fureur du joueur par étourdissement ; 20 dégâts par
+  déplacement (avec le combo du vent, chaque coup déplace : beaucoup de dégâts ?) : à surveiller.
 - **Sablier ensorcelé** (malus × 2) : l'étourdissement de la foudre passe à 2 s, à surveiller.
 - **Vendre un niveau** (10 or × niveau) : prix à équilibrer avec ceux du Shopper.
 - **Montée de niveau en deux étapes** (étape 48) : 2 éléments proposés (sur 4, depuis l'étape 53) ; les bonus sans élément

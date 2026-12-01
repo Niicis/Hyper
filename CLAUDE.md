@@ -143,6 +143,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Sort d'amélioration : `Sort.statut_lanceur` (attaque vide), posé sur le joueur. `Statut.facteur_vitesse`
   peut dépasser 1 ; `Statut.facteur_vitesse_attaque` accélère les phases des coups du joueur.
   Roulade : `charges` / `charges_max` (objet `ObjetRouladeSupplementaire`).
+- Objets : crochet `quand_ennemi_deplace(joueur, ennemi)` (via `Objet.notifier_ennemi_deplace()`, appelé par
+  `Ennemi.recevoir_coup` si le coup déplace, et par `Ennemi.repousser(vitesse, source)`) ; `quand_soigne`.
+  Statuts : `Statut.element_des_coups` (Surcharge → foudre, lu par `Joueur.preparer_coup`),
+  `perte_cumul_intervalle` (Fureur), `Joueur.facteur_degats_indirects` (sorts, partie -1, dégâts dans le temps).
 - Objets : crochets `quand_coup_porte(joueur, ennemi, coup)` (après un coup du joueur sur un ennemi vivant)
   et `quand_statut_pose(joueur, ennemi, statut)` (appelé par `Statuts.appliquer`), `quand_statut_agit(joueur,
   ennemi, statut, degats)` (chaque dégât d'un malus du joueur, via `Objet.notifier_statut_agit()`) ;

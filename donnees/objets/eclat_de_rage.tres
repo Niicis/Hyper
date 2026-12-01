@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ObjetStatutSurEtourdissement" format=3 uid="uid://bt31xl07h4lh2"]
+
+[ext_resource type="Script" uid="uid://busgoqxpj6q6k" path="res://systemes/objets/objet_statut_sur_etourdissement.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://b3xxxbt204i2h" path="res://donnees/statuts/fureur.tres" id="2_fureur"]
+
+[resource]
+script = ExtResource("1_script")
+statut_gagne = ExtResource("2_fureur")
+prix = 90
+nom = "Éclat de rage"
+description = "Chaque fois que tu étourdis un ennemi, tu gagnes 1 cumul de Fureur : +15 % de vitesse de déplacement et d'attaque par cumul (10 au plus ; tu en perds 1 toutes les 3 s)."
+couleur = Color(1, 0.45, 0.2, 1)
+icone = "💥"

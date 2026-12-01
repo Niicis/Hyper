@@ -30,6 +30,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   vagues des salles, fréquence des fontaines, soin (50 %), mini-boss (500 PV, dégâts, rythme).
 - **Surcharge** (+30 % vitesse et attaque, 5 s, recharge 12 s) et **Plume du vent** (+1 roulade) :
   à équilibrer.
+- **Source vive** (étape 85) : une goutte par soin, 0,3 s au moins entre deux gouttes. Avec la Sangsue ou
+  beaucoup d'orbes, ça peut faire beaucoup de gouttes : à surveiller.
 - **Sangsue** (1 PV par malus posé, et 1 PV par seconde de brûlure depuis l'étape 54) : peut-être trop forte avec beaucoup de coups élémentaires ou d'ennemis en feu
   (shurikens, traînée de feu) ; les « +1 » verts peuvent être nombreux à l'écran.
 - **Eau** : dégâts des gouttes (6), soin (2 : divisé par deux aux étapes 40 et 83) et dégâts (12) des orbes, 5 cumuls, une orbe tous les

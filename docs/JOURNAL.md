@@ -1612,3 +1612,18 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Les scènes héritées** : l'élémentaire de feu et celui de foudre ne changent pas les PV de
   l'élémentaire de base : en doublant la base (`elementaire.tscn`), on les double aussi.
+
+---
+
+## Étape 85 : L'objet Source vive
+
+**Ce qu'on a fait**
+- Nouvel objet **💙 Source vive** (90 or ; 35 Essence chez la Collectionneuse) : chaque fois que tu es
+  **soigné**, une **goutte d'eau** jaillit de toi et file vers l'ennemi le plus proche (6 dégâts).
+- Pour ne pas créer des dizaines de gouttes (Sangsue...), il faut au moins 0,3 s entre deux gouttes.
+
+**Notions apprises**
+- **Un nouveau crochet** : `quand_soigne(joueur, montant)` dans `Objet`. Le joueur l'appelle pour chacun
+  de ses objets dans `soigner()` (par où passent tous les soins). Les autres objets n'en font rien.
+- **`call_deferred`** : un soin arrive souvent pendant le calcul des collisions (une orbe ramassée) ;
+  on lance la goutte juste après, quand Godot permet d'ajouter un objet qui détecte les collisions.

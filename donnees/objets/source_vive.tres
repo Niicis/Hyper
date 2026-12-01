@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ObjetGoutteSoin" format=3 uid="uid://de0y8ngl1x17n"]
+
+[ext_resource type="Script" uid="uid://b23ak5oy32ykf" path="res://systemes/objets/objet_goutte_soin.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://buj0dewi051yc" path="res://donnees/statuts/mouille.tres" id="2_mouille"]
+
+[resource]
+script = ExtResource("1_script")
+statut = ExtResource("2_mouille")
+portee = 15.0
+intervalle_min = 0.3
+prix = 90
+nom = "Source vive"
+description = "Chaque fois que tu es soigné, une goutte d'eau jaillit de toi et file vers l'ennemi le plus proche (6 dégâts)."
+couleur = Color(0.4, 0.75, 1, 1)
+icone = "💙"

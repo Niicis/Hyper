@@ -158,6 +158,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | 🔮 Lentille du mage | Projectiles | Les **projectiles des sorts et des éléments** (boule de feu, torrent, gouttes d'eau du Mouillé...) font **+50 % de dégâts**. Pas ceux de l'arme (shurikens, kunai, pièges de l'arme de jet) | 90 |
 | 🐉 Écaille de dragon | Zone | Dans une **zone de feu** (Tourbillon de feu, Bottes de braise, Boule de feu niv. 3), le joueur regagne **1 PV toutes les 0,5 s** (une seule fois même dans plusieurs zones) | 90 |
 | 🌋 Cœur de volcan | Zone | Dans une **zone de feu**, les **coups de feu** du joueur font **+20 % de dégâts** (pas la brûlure dans le temps) | 90 |
+| 💙 Source vive (étape 85) | Effet déclenché | À **chaque soin reçu** (orbe, Sangsue, Coupe, Vigueur...), une **goutte d'eau** jaillit du joueur et file vers l'ennemi le plus proche (6 dégâts ; 15 m au plus ; une goutte toutes les 0,3 s au plus) | 90 |
 | 🪄 Baguette vorace | Sort | Chaque ennemi que le joueur **achève** lui rend **1 utilisation de son sort** (sans dépasser le maximum ; si toutes sont là, la recharge s'arrête) | 90 |
 | 📜 Parchemin d'écho | Sort | Les **sorts offensifs** ont **une utilisation de plus** (Torrent : 3 ; boule de feu, bourrasque : 2). Sans effet sur un sort d'amélioration (Surcharge) ; proposé seulement si le sort actuel est offensif | 90 |
 | 🌀 Œil du cyclone | Élémentaire | Vent : recul +50 % | 60 |
@@ -193,7 +194,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Fiole d'averse | 35 |
   | Gantelets de force | 35 |
   | Baguette vorace | 40 |
-  | Écaille de dragon, Cœur de volcan | 35 |
+  | Écaille de dragon, Cœur de volcan, Source vive | 35 |
   | Sort Surcharge | 40 |
 - **Au départ** : l'épée et le sort Boule de feu seulement, **aucun objet**. Les bonus d'éléments
   (cartes de niveau) restent tous disponibles.

@@ -58,6 +58,11 @@ func quand_statut_agit(_joueur: Joueur, _ennemi: Ennemi, _statut: Statut, _degat
 	pass
 
 
+# Quand le joueur reçoit un soin (« montant » : les PV rendus). Appelé par Joueur.soigner().
+func quand_soigne(_joueur: Joueur, _montant: float) -> void:
+	pass
+
+
 # Quand le joueur se tient dans une zone au sol (ex. une zone de feu) ; appelé à chaque
 # effet de la zone (environ toutes les 0,5 s).
 func quand_dans_une_zone(_joueur: Joueur, _element: Element) -> void:

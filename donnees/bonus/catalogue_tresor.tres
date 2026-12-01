@@ -26,7 +26,8 @@
 [ext_resource type="Resource" uid="uid://bhb73sam83jdr" path="res://donnees/objets/baguette_vorace.tres" id="85_baguette"]
 [ext_resource type="Resource" uid="uid://duyixpevfs0bc" path="res://donnees/objets/ecaille_de_dragon.tres" id="86_ecaille"]
 [ext_resource type="Resource" uid="uid://cmjjoyxdc7dbf" path="res://donnees/objets/coeur_de_volcan.tres" id="87_volcan"]
+[ext_resource type="Resource" uid="uid://de0y8ngl1x17n" path="res://donnees/objets/source_vive.tres" id="88_source"]
 
 [resource]
 script = ExtResource("1_script")
-bonus = Array[ExtResource("2_bonus")]([ExtResource("3_bonus"), ExtResource("4_bonus"), ExtResource("5_bonus"), ExtResource("6_bonus"), ExtResource("7_bonus"), ExtResource("8_bonus"), ExtResource("9_bonus"), ExtResource("10_bonus"), ExtResource("11_bonus"), ExtResource("30_braise_contagieuse"), ExtResource("31_arc_electrique"), ExtResource("40_sort_surcharge"), ExtResource("41_plume_du_vent"), ExtResource("50_sangsue"), ExtResource("60_sort_torrent"), ExtResource("70_sablier"), ExtResource("80_amulette"), ExtResource("81_parchemin"), ExtResource("82_lentille"), ExtResource("83_fiole"), ExtResource("84_gantelets"), ExtResource("85_baguette"), ExtResource("86_ecaille"), ExtResource("87_volcan")])
+bonus = Array[ExtResource("2_bonus")]([ExtResource("3_bonus"), ExtResource("4_bonus"), ExtResource("5_bonus"), ExtResource("6_bonus"), ExtResource("7_bonus"), ExtResource("8_bonus"), ExtResource("9_bonus"), ExtResource("10_bonus"), ExtResource("11_bonus"), ExtResource("30_braise_contagieuse"), ExtResource("31_arc_electrique"), ExtResource("40_sort_surcharge"), ExtResource("41_plume_du_vent"), ExtResource("50_sangsue"), ExtResource("60_sort_torrent"), ExtResource("70_sablier"), ExtResource("80_amulette"), ExtResource("81_parchemin"), ExtResource("82_lentille"), ExtResource("83_fiole"), ExtResource("84_gantelets"), ExtResource("85_baguette"), ExtResource("86_ecaille"), ExtResource("87_volcan"), ExtResource("88_source")])

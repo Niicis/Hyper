@@ -293,6 +293,9 @@ func soigner(montant: float, depuis_fontaine: bool = false) -> void:
 	points_de_vie.soigner(montant)
 	if not depuis_fontaine:
 		Statistiques.noter_soin(montant)
+	# Les objets peuvent réagir au soin (ex. la Source vive lance une goutte).
+	for objet in objets:
+		objet.quand_soigne(self, montant)
 
 
 # Appelée par une attaque ennemie qui nous touche.

@@ -33,4 +33,4 @@ essence_donnee = 0
 mesh = SubResource("CapsuleMesh_squelette")
 
 [node name="PointsDeVie" parent="."]
-maximum = 22.0
+maximum = 44.0

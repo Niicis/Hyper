@@ -58,6 +58,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   60 à 100 or), or lâché par les ennemis, chance d'apparition du Shopper (30 %), fréquence des salles au trésor.
 - **Difficulté qui monte pendant la partie** (étapes 67 et 70) : +5 % de PV par salle, +1 ennemi par vague
   toutes les 4 salles ; boss et mini-boss × 1,5 PV et 25 % plus rapides ; avec une maison de monstres (vagues × 2), cela peut faire beaucoup d'ennemis.
+- **PV de tous les monstres doublés** (étape 84, boss compris : loup-garou 2700, Vampire 3000) : à surveiller,
+  avec la difficulté qui monte pendant la partie (+5 % par salle) et le multiplicateur du monde.
 - **PV des ennemis selon le monde** (× 1,5 Glacier, × 2 Crypte ; boss exclus) : à équilibrer avec la
   puissance du joueur à ce moment-là.
 - Les descriptions des trésors « Sort : ... » répètent les chiffres du sort : à générer automatiquement.

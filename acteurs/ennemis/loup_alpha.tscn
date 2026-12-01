@@ -78,7 +78,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 mesh = SubResource("CapsuleMesh_alpha")
 
 [node name="PointsDeVie" parent="."]
-maximum = 570.0
+maximum = 1140.0
 
 [node name="Statuts" parent="."]
 multiplicateur_cumuls = 2

@@ -369,6 +369,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 - La « graine » de partie est abandonnée.
 
 ### Mini-boss
+- **PV doublés à l'étape 84** (champion 900, loup alpha 1140, colosse 1500, loup-garou 2700, Vampire 3000) ; les chiffres plus bas peuvent être ceux d'avant.
 - (Étape 70) Tous les boss et mini-boss ont **50 % de PV en plus** et se déplacent **environ 25 % plus vite**.
 - Plus grand, **750 points de vie** (500 avant l'étape 70), rapporte 100 points d'expérience.
 - **Pas interrompu par les coups** et presque pas repoussé.
@@ -386,6 +387,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
     Elles ne rapportent pas d'Essence ; il faut aussi les vaincre pour gagner.
 
 ### Boss du Glacier : le loup-garou (étape 23)
+- **PV doublés à l'étape 84** (champion 900, loup alpha 1140, colosse 1500, loup-garou 2700, Vampire 3000) ; les chiffres plus bas peuvent être ceux d'avant.
 - Énorme et velu (brun-gris), **1350 PV** (900 avant l'étape 70), rapporte 150 d'expérience, 60 or et **25 Essence**.
   Comme le mini-boss : pas interrompu par les coups, presque pas repoussé, 4 fois plus de cumuls
   pour l'étourdir.
@@ -410,6 +412,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
     l'horizontale** ; en retombant il s'**écrase** un instant puis reprend sa forme.
 
 ### Boss de la Crypte : le Vampire (étape 55)
+- **PV doublés à l'étape 84** (champion 900, loup alpha 1140, colosse 1500, loup-garou 2700, Vampire 3000) ; les chiffres plus bas peuvent être ceux d'avant.
 - Pâle, avec une cape rouge sombre ; **1500 PV** (1000 avant l'étape 70), rapporte 180 d'expérience, 70 or et **30 Essence**.
   Comme les autres boss : pas interrompu par les coups, presque pas repoussé.
 - Trois attaques (choisies le 30/11/2026) :
@@ -429,12 +432,13 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   qui touche le soigne de 3 PV.
 
 ### Ennemis
+Les PV ci-dessous sont ceux de l'étape 84 (tous les PV des monstres doublés le 01/12/2026, boss compris).
 | Ennemi | PV | Comportement |
 |---|---|---|
-| **Ennemi de base** (rouge) | 40 | Fonce sur le joueur, coup de griffes annoncé au sol. |
-| **Archer** (vert, fin) | 25 | Garde ses distances (recule sous 4,5 m **sans foncer dans un mur**, s'approche au-delà de 9 m **ou s'il ne te voit pas**). Tire une flèche (tige, pointe rouge, plumes) annoncée par une ligne rouge au sol, **seulement s'il te voit** (étape 79). Murs et piliers arrêtent les flèches ; une roulade les traverse. |
-| **Élémentaire de feu / de foudre** (couleur de l'élément, brillant) | 50 | Corps à corps. **Immunisé** contre son élément (« Immunisé » s'affiche). Ses coups posent son élément **sur le joueur** (brûlure, ou charges de foudre puis étourdi). |
-| **Mini-boss** | 750 | Voir plus bas. |
+| **Ennemi de base** (rouge) | 80 | Fonce sur le joueur, coup de griffes annoncé au sol. |
+| **Archer** (vert, fin) | 50 | Garde ses distances (recule sous 4,5 m **sans foncer dans un mur**, s'approche au-delà de 9 m **ou s'il ne te voit pas**). Tire une flèche (tige, pointe rouge, plumes) annoncée par une ligne rouge au sol, **seulement s'il te voit** (étape 79). Murs et piliers arrêtent les flèches ; une roulade les traverse. |
+| **Élémentaire de feu / de foudre** (couleur de l'élément, brillant) | 100 | Corps à corps. **Immunisé** contre son élément (« Immunisé » s'affiche). Ses coups posent son élément **sur le joueur** (brûlure, ou charges de foudre puis étourdi). |
+| **Mini-boss** | 1500 | Voir plus bas. |
 - Les salles de combat mélangent les ennemis au hasard (l'ennemi de base reste le plus fréquent).
 
 **Ennemis du Glacier** (étape 22) ; leur givre pose la **Gelure** sur le joueur (60 % de vitesse pendant 2 s) :

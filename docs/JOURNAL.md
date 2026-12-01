@@ -1600,3 +1600,15 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **La valeur par défaut d'un script** : la scène de l'orbe ne change pas « Soin » ; c'est donc la valeur
   écrite dans le script (`@export var soin: float = 2.0`) qui compte pour toutes les orbes.
+
+---
+
+## Étape 84 : Des monstres deux fois plus solides
+
+**Ce qu'on a fait**
+- Les **points de vie de tous les monstres** sont doublés, boss et mini-boss compris (ex. archer 50,
+  golem 240, loup-garou 2700, Vampire 3000). Le reste (multiplicateur du monde, +5 % par salle) s'y ajoute.
+
+**Notions apprises**
+- **Les scènes héritées** : l'élémentaire de feu et celui de foudre ne changent pas les PV de
+  l'élémentaire de base : en doublant la base (`elementaire.tscn`), on les double aussi.

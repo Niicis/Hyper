@@ -34,4 +34,4 @@ essence_donnee = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 
 [node name="PointsDeVie" parent="."]
-maximum = 25.0
+maximum = 50.0

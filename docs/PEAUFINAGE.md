@@ -111,8 +111,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   les autres projectiles ennemis (orbes) restent des boules.
 - **Course du loup-garou** (seconde phase) : cercle de 8 m à 12 m/s (1 à 3 s tirées au hasard, demi-tours
   au hasard, 4 s au plus), puis ruée de 16 m en 0,35 s : 45 dégâts, 0,7 s pour s'écarter, toutes les 9 s ;
-  +40 % de vitesse une fois énervé, 3 loups par appel. Il passe à travers les obstacles et le joueur
-  (pas d'animation : la capsule glisse et monte en arc). Centre du cercle = centre de la salle.
+  +40 % de vitesse une fois énervé, 3 loups par appel (chiffres gardés le 01/12/2026). Il passe à travers
+  les obstacles et le joueur. Animation simple depuis l'étape 80 (penché au galop, tassé avant le bond, étiré
+  pendant, écrasé en retombant) ; à remplacer par un vrai modèle animé. Centre du cercle = centre de la salle.
 - **Glacier** : équilibrage des loups, golems, esprits et du loup-garou (900 PV, morsure 35, appel de
   la meute toutes les 14 s). Ils gardent des formes simples (capsules, blocs).
 - **Mini-boss énervé** : équilibrage (seuil 50 %, +25 % de vitesse, dégâts et rythme de l'onde de choc,

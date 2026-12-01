@@ -1531,3 +1531,20 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Tester une direction sur la carte de navigation** : `map_get_closest_point()` donne le point
   de la carte le plus proche. S'il est loin du point voulu, c'est qu'il y a un mur ou un pilier.
 - **Essayer plusieurs directions dans l'ordre** : tout droit, puis 45°, 90°, 135° d'un côté et de l'autre.
+
+---
+
+## Étape 80 (peaufinage n° 47) : Le loup-garou bondit vraiment
+
+**Ce qu'on a fait**
+- Pendant sa course en cercle, le loup-garou court **penché en avant, par petits bonds** (un galop).
+- Avant la ruée, il se **ramasse** : tassé et penché, prêt à bondir. Pendant le bond, il s'**étire
+  presque à l'horizontale** ; en retombant, il s'**écrase** un instant puis reprend sa forme.
+- Les chiffres (vitesse, dégâts, rythme) ne changent pas.
+
+**Notions apprises**
+- **Animer avec des formes simples** : sans modèle 3D, on change seulement la capsule du corps :
+  son inclinaison (`rotation.x`), sa forme (`scale` : plus large et moins haute = tassée) et sa
+  hauteur (`position.y`, avec `absf(sin(...))` pour des petits bonds réguliers).
+- **Revenir à la normale une seule fois** : la variable `corps_anime` retient qu'on a changé l'allure
+  du corps ; quand la course ou la ruée se termine, `_redresser_corps()` remet tout en place.

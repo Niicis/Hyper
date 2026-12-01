@@ -391,6 +391,9 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   - puis il **bondit en ligne droite** à travers l'arène, jusqu'au côté opposé (16 m en **0,35 s**), après
     **0,7 s** pendant lesquelles la ligne s'affiche au sol : **45 dégâts** et très gros recul sur toute
     la ligne (environ 2,5 m de large). Il faut sortir de la ligne sur le côté.
+  - son allure (étape 80, formes simples) : il court **penché en avant, par petits bonds** ; avant la ruée
+    il se **ramasse** (tassé, de plus en plus penché) ; pendant le bond il s'**étire presque à
+    l'horizontale** ; en retombant il s'**écrase** un instant puis reprend sa forme.
 
 ### Boss de la Crypte : le Vampire (étape 55)
 - Pâle, avec une cape rouge sombre ; **1500 PV** (1000 avant l'étape 70), rapporte 180 d'expérience, 70 or et **30 Essence**.

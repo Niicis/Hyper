@@ -70,6 +70,8 @@ const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 @export_range(0.1, 1.0) var opacite: float = 1.0
 
 var etat: Etat = Etat.POURSUITE
+# La taille normale du corps (notée au départ, avant l'apparition qui le fait grandir).
+var echelle_corps: Vector3 = Vector3.ONE
 # Temps restant avant la fin de son apparition (voir duree_apparition) ; 0 = il est arrivé.
 var temps_apparition: float = 0.0
 var temps_dans_etat: float = 0.0
@@ -103,6 +105,7 @@ var materiau := StandardMaterial3D.new()
 
 
 func _ready() -> void:
+	echelle_corps = corps.scale
 	corps.material_override = materiau
 	# Un fantôme ne touche rien (collision_mask = 0 : il ne « voit » aucun obstacle).
 	if traverse_les_obstacles:
@@ -120,7 +123,7 @@ func _ready() -> void:
 func _commencer_apparition() -> void:
 	temps_apparition = duree_apparition
 	add_child(CercleApparition.creer(couleur.lightened(0.25), duree_apparition))
-	var echelle := corps.scale
+	var echelle := echelle_corps
 	corps.scale = echelle * 0.05
 	var animation := create_tween()
 	animation.tween_interval(duree_apparition * 0.35)

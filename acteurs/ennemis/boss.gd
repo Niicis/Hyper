@@ -98,6 +98,8 @@ var depart_ruee: Vector3 = Vector3.ZERO
 var direction_ruee: Vector3 = Vector3.FORWARD
 # La hauteur normale de son corps (il monte pendant le bond).
 var hauteur_corps: float = 0.0
+# Vrai pendant que la course ou la ruée change l'allure du corps (penché, tassé, étiré).
+var corps_anime: bool = false
 
 
 func _ready() -> void:
@@ -304,6 +306,51 @@ func _mettre_a_jour_course() -> void:
 			var au_sol := depart_ruee.lerp(arrivee, t)
 			global_position = Vector3(au_sol.x, global_position.y, au_sol.z)
 			corps.position.y = hauteur_corps + sin(PI * t) * hauteur_ruee
+	_animer_corps()
+
+
+# L'allure du loup pendant la course et la ruée (des formes simples : il penche, se tasse,
+# s'étire). La capsule du corps tourne autour de son axe X : un angle négatif la penche
+# vers l'avant (vers là où il regarde).
+func _animer_corps() -> void:
+	var dans_la_course := attaque_en_cours == attaque_course and attaque_course != null \
+		and etat == Etat.ACTIVE
+	var dans_la_ruee := attaque_en_cours == attaque_ruee and attaque_ruee != null \
+		and (etat == Etat.PREPARATION or etat == Etat.ACTIVE)
+	if not dans_la_course and not dans_la_ruee:
+		return
+	corps_anime = true
+	var penche := -0.35
+	var forme := Vector3.ONE
+	if dans_la_course:
+		# Il court penché en avant, par petits bonds (un galop).
+		corps.position.y = hauteur_corps + absf(sin(temps_dans_etat * 14.0)) * 0.25
+	elif etat == Etat.PREPARATION:
+		# Il se ramasse : de plus en plus tassé et penché, prêt à bondir.
+		var t := clampf(temps_dans_etat / maxf(attaque_ruee.duree_preparation, 0.01), 0.0, 1.0)
+		corps.position.y = hauteur_corps
+		penche = -0.35 - 0.25 * t
+		forme = Vector3(1.0 + 0.2 * t, 1.0 - 0.3 * t, 1.0 + 0.2 * t)
+	else:
+		# Pendant le bond : étiré, presque à l'horizontale, comme un loup qui saute.
+		penche = -1.1
+		forme = Vector3(0.85, 1.2, 0.85)
+	corps.rotation.x = penche
+	corps.scale = echelle_corps * forme
+
+
+# Fin de la course ou de la ruée : il se redresse. En retombant d'une ruée, il s'écrase
+# un peu puis reprend sa forme (un petit Tween).
+func _redresser_corps(apres_ruee: bool) -> void:
+	if not corps_anime:
+		return
+	corps_anime = false
+	corps.rotation.x = 0.0
+	corps.position.y = hauteur_corps
+	corps.scale = echelle_corps
+	if apres_ruee:
+		corps.scale = echelle_corps * Vector3(1.25, 0.7, 1.25)
+		create_tween().tween_property(corps, "scale", echelle_corps, 0.25)
 
 
 func _courir_en_cercle() -> void:
@@ -391,7 +438,9 @@ func _changer_etat(nouvel_etat: Etat) -> void:
 		and attaque_en_cours == attaque_ruee and nouvel_etat != Etat.ACTIVE
 	super(nouvel_etat)
 	if fin_ruee:
-		corps.position.y = hauteur_corps
+		_redresser_corps(true)
+	elif nouvel_etat != Etat.PREPARATION and nouvel_etat != Etat.ACTIVE:
+		_redresser_corps(false)
 
 
 # Pendant la course, pas de zone d'attaque au sol (elle ne touche pas).

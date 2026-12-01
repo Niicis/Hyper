@@ -228,6 +228,15 @@ func _invoquer() -> void:
 	ChiffreDegats.afficher_texte(self, "%s !" % attaque_invocation.nom, attaque_invocation.couleur)
 
 
+# Vaincu : toutes les créatures qu'il a invoquées s'effondrent avec lui.
+func _mourir() -> void:
+	super()
+	for noeud in get_tree().get_nodes_in_group(&"invocations"):
+		var creature := noeud as Ennemi
+		if creature != null:
+			creature.s_effondrer()
+
+
 # Une de ses créatures est vaincue : il gagne un cumul de fureur.
 func _quand_invocation_meurt() -> void:
 	if etat == Etat.MORT or statut_fureur == null:

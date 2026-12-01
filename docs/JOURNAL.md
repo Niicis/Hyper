@@ -1738,3 +1738,16 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Déplacer une action au bon moment** : la zone n'est plus posée quand le coup part, mais au moment où
   il touche sa première cible (quand la liste `cibles_touchees` est encore vide).
+
+---
+
+## Étape 93 : Les invocations tombent avec leur boss
+
+**Ce qu'on a fait**
+- Quand un boss ou un mini-boss est vaincu, **toutes les créatures qu'il a invoquées s'effondrent** en même
+  temps que lui (loups du loup-garou, créatures du mini-boss, corbeaux du Vampire...).
+
+**Notions apprises**
+- **Compléter un comportement hérité** : `Boss._mourir()` appelle d'abord `super()` (la mort habituelle d'un
+  ennemi), puis fait s'effondrer chaque nœud du groupe « invocations ». Le nécromancien faisait déjà pareil
+  avec ses squelettes.

@@ -1854,3 +1854,15 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Une case pour ranger** : `dans_general`, cochée dans `allonge.tres`, et une fonction `est_general()` que
   le HUD utilise pour trier les bonus (les bonus généraux répondent toujours « oui »).
+
+---
+
+## Étape 101 : La Fureur retombe
+
+**Ce qu'on a fait**
+- La **Fureur** (+15 % de vitesse et d'attaque par cumul, 10 au plus) **perd 1 cumul toutes les 3 secondes**.
+  Le loup-garou, qui gagne un cumul à chaque loup vaincu, se calme donc peu à peu.
+
+**Notions apprises**
+- **Un statut qui s'use** : un nouveau réglage, `perte_cumul_intervalle` (3 s pour la Fureur). Chaque statut
+  actif garde son propre compte à rebours ; à zéro cumul, il disparaît.

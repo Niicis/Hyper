@@ -14,3 +14,4 @@ facteur_vitesse = 1.15
 facteur_vitesse_attaque = 1.15
 cumuls_max = 10
 vitesse_par_cumul = true
+perte_cumul_intervalle = 3.0

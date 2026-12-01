@@ -24,6 +24,8 @@ class StatutActif:
 	var temps_restant: float = 0.0
 	var cumuls: int = 0
 	var temps_avant_degats: float = 0.0
+	# Temps avant de perdre un cumul (statuts qui s'usent, voir Statut.perte_cumul_intervalle).
+	var temps_avant_perte: float = 0.0
 	var etiquette: Label3D
 
 
@@ -56,6 +58,7 @@ func appliquer(
 		actif = StatutActif.new()
 		actif.statut = statut
 		actif.temps_avant_degats = INTERVALLE_DEGATS
+		actif.temps_avant_perte = statut.perte_cumul_intervalle
 		actif.etiquette = _creer_etiquette(statut.couleur)
 		actifs[statut.tag] = actif
 	actif.source = source
@@ -277,9 +280,22 @@ func _physics_process(delta: float) -> void:
 			if actif.temps_avant_degats <= 0.0:
 				actif.temps_avant_degats += INTERVALLE_DEGATS
 				_infliger_degats(actif)
-		if actif.temps_restant <= 0.0:
+		if actif.temps_restant <= 0.0 or _perd_un_cumul(actif, delta):
 			_retirer(tag)
 	_mettre_a_jour_textes()
+
+
+# Un statut qui s'use (la Fureur) perd 1 cumul toutes les « perte_cumul_intervalle »
+# secondes. Renvoie vrai quand il n'en reste plus (le statut doit alors disparaître).
+func _perd_un_cumul(actif: StatutActif, delta: float) -> bool:
+	var intervalle := actif.statut.perte_cumul_intervalle
+	if intervalle <= 0.0:
+		return false
+	actif.temps_avant_perte -= delta
+	if actif.temps_avant_perte <= 0.0:
+		actif.temps_avant_perte += intervalle
+		actif.cumuls -= 1
+	return actif.cumuls <= 0
 
 
 func _infliger_degats(actif: StatutActif) -> void:

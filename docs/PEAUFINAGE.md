@@ -131,7 +131,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   +40 % de vitesse une fois énervé, 3 loups par appel (chiffres gardés le 01/12/2026). Il passe à travers
   les obstacles et le joueur. Animation simple depuis l'étape 80 (penché au galop, tassé avant le bond, étiré
   pendant, écrasé en retombant) ; à remplacer par un vrai modèle animé. Centre du cercle = centre de la salle.
-- **Fureur du loup-garou** (étape 86) : +15 % par loup vaincu, 10 cumuls au plus (+150 %) : peut devenir
+- **Fureur du loup-garou** (étape 86) : +15 % par loup vaincu, 10 cumuls au plus (+150 %), -1 cumul toutes les 3 s (étape 101) : peut devenir
   très dur si on tue tous ses loups ; à surveiller.
 - **Glacier** : équilibrage des loups, golems, esprits et du loup-garou (900 PV, morsure 35, appel de
   la meute toutes les 14 s) : chiffres gardés le 01/12/2026. Ils gardent des formes simples (capsules, blocs).

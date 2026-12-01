@@ -36,6 +36,8 @@ extends Resource
 ## Si coché : les facteurs de vitesse (déplacement, attaque) s'ajoutent à chaque cumul
 ## (ex. 1,15 : +15 % par cumul ; 4 cumuls = +60 %). Ex. la Fureur du loup-garou.
 @export var vitesse_par_cumul: bool = false
+## Toutes les N secondes, il perd 1 cumul (0 = jamais). Ex. la Fureur : 1 cumul toutes les 3 s.
+@export var perte_cumul_intervalle: float = 0.0
 
 @export_group("Éclatement")
 ## Si renseigné : au maximum de cumuls, ou quand son porteur meurt, le statut « éclate » :

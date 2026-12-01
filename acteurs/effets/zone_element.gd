@@ -4,6 +4,9 @@
 class_name ZoneElement
 extends Area3D
 
+# Toutes les zones sont dans ce groupe (pour savoir si le joueur se tient dans une zone de feu).
+const GROUPE: StringName = &"zones_element"
+
 ## Durée de vie de la zone, en secondes.
 @export var duree: float = 2.0
 ## Temps (s) entre deux applications de l'élément sur les ennemis présents.
@@ -18,9 +21,11 @@ var temps_avant_effet: float = 0.0
 var materiau := StandardMaterial3D.new()
 
 @onready var forme: MeshInstance3D = $Forme
+@onready var collision: CollisionShape3D = $Collision
 
 
 func _ready() -> void:
+	add_to_group(GROUPE)
 	temps_restant = duree
 	materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -35,10 +40,40 @@ func _physics_process(delta: float) -> void:
 	if temps_avant_effet <= 0.0:
 		temps_avant_effet = intervalle
 		_appliquer_aux_ennemis()
+		_prevenir_le_joueur()
 	# La zone pâlit pendant sa dernière demi-seconde.
 	materiau.albedo_color.a = 0.45 * clampf(temps_restant / 0.5, 0.0, 1.0)
 	if temps_restant <= 0.0:
 		queue_free()
+
+
+# Le rayon de la zone (celui de sa forme de collision, un cylindre).
+func rayon() -> float:
+	var cylindre := collision.shape as CylinderShape3D
+	return cylindre.radius if cylindre != null else 0.8
+
+
+# Ce point est-il dans la zone ? (vu de dessus : on ignore la hauteur)
+func contient(point: Vector3) -> bool:
+	var ecart := point - global_position
+	ecart.y = 0.0
+	return ecart.length() <= rayon()
+
+
+# Le joueur se tient-il dans une zone de cet élément (ex. une zone de feu) ?
+static func joueur_dans_zone(joueur: Node3D, element_voulu: Element) -> bool:
+	for noeud in joueur.get_tree().get_nodes_in_group(GROUPE):
+		var zone := noeud as ZoneElement
+		if zone != null and zone.element == element_voulu and zone.contient(joueur.global_position):
+			return true
+	return false
+
+
+# Le joueur est dans la zone : ses objets peuvent réagir (ex. l'Écaille de dragon soigne).
+func _prevenir_le_joueur() -> void:
+	var joueur := get_tree().get_first_node_in_group(&"joueur") as Joueur
+	if joueur != null and contient(joueur.global_position):
+		Objet.notifier_joueur_dans_zone(joueur, element)
 
 
 func _appliquer_aux_ennemis() -> void:

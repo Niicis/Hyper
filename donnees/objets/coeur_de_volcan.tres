@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ObjetDegatsZone" format=3 uid="uid://cmjjoyxdc7dbf"]
+
+[ext_resource type="Script" uid="uid://bqajk5h2xq6ij" path="res://systemes/objets/objet_degats_zone.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="2_feu"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_feu")
+multiplicateur = 1.2
+prix = 90
+nom = "Cœur de volcan"
+description = "Tant que tu te tiens dans une zone de feu, tes coups de feu font 20 % de dégâts en plus."
+couleur = Color(1, 0.35, 0.1, 1)
+icone = "🌋"

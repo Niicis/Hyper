@@ -58,6 +58,12 @@ func quand_statut_agit(_joueur: Joueur, _ennemi: Ennemi, _statut: Statut, _degat
 	pass
 
 
+# Quand le joueur se tient dans une zone au sol (ex. une zone de feu) ; appelé à chaque
+# effet de la zone (environ toutes les 0,5 s).
+func quand_dans_une_zone(_joueur: Joueur, _element: Element) -> void:
+	pass
+
+
 # Quand le joueur lance une attaque (arme) ou un sort offensif (« par_sort » vrai) : l'objet
 # peut renforcer TOUS les coups de cette attaque, projectiles compris. Renvoie un
 # multiplicateur de dégâts (1 = rien ; 1,9 = + 90 %). Ex. les Gantelets de force.
@@ -95,6 +101,12 @@ static func notifier_statut_agit(
 ) -> void:
 	for objet in joueur.objets:
 		objet.quand_statut_agit(joueur, ennemi, statut, degats)
+
+
+# Le joueur est dans une zone de cet élément : on prévient ses objets.
+static func notifier_joueur_dans_zone(joueur: Joueur, element: Element) -> void:
+	for objet in joueur.objets:
+		objet.quand_dans_une_zone(joueur, element)
 
 
 # L'ennemi le plus proche de « depuis » (sans compter « exclu »), à moins de « portee » mètres.

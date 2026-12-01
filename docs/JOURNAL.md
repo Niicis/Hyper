@@ -1335,3 +1335,19 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Deux réglages qui se rencontrent** : le feu a une « zone au sol » (`Element.scene_zone`), et le
   Tourbillon est une attaque « qui laisse une zone » (`Attaque.laisse_zone_element`). Ensemble : une zone
   de feu. Avec un autre élément qui aurait une zone (une flaque d'eau ?), ça marcherait tout seul.
+
+---
+
+## Étape 69 (jalon 5) : Deux objets pour les zones de feu
+
+**Ce qu'on a fait**
+- 🐉 **Écaille de dragon** : dans une zone de feu, tu regagnes **1 PV toutes les 0,5 s**.
+- 🌋 **Cœur de volcan** : dans une zone de feu, tes **coups de feu** font **+20 % de dégâts**.
+- Les deux sont à débloquer chez la Collectionneuse (35 Essence), puis 90 or chez le Shopper.
+
+**Notions apprises**
+- **Être « dans » un cercle** : la distance (vue de dessus) entre le joueur et le centre de la zone
+  est plus petite que son rayon.
+- **Empêcher un effet de se répéter trop vite** : `Time.get_ticks_msec()` donne l'heure du jeu en
+  millisecondes ; l'Écaille retient l'heure de son dernier soin et attend 0,5 s avant le suivant
+  (même si plusieurs zones se chevauchent).

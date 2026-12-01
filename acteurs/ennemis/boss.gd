@@ -58,6 +58,9 @@ const MARGE_LIGNE_RUEE: float = 1.0
 @export var invocation_des_le_debut: bool = false
 ## Au plus ce nombre de créatures invoquées en même temps.
 @export var invocations_max: int = 4
+## Le statut qu'il gagne (1 cumul) chaque fois qu'une de ses créatures est vaincue ;
+## vide = rien. Ex. la Fureur du loup-garou (+15 % de vitesse et d'attaque par cumul).
+@export var statut_fureur: Statut
 ## La course en cercle (une Attaque sans dégâts ; sa « durée active » = la durée maximale
 ## de la course). Seulement une fois énervé. Elle s'enchaîne avec la ruée.
 @export var attaque_course: Attaque
@@ -214,12 +217,23 @@ func _invoquer() -> void:
 		creature.experience_donnee = 0.0
 		creature.add_to_group(&"invocations")
 		get_parent().add_child(creature)
+		# Sa mort le mettra en fureur (s'il a une fureur).
+		if statut_fureur != null:
+			creature.points_de_vie.mort.connect(_quand_invocation_meurt)
 		# Une à droite, une à gauche, puis de nouveau à droite un peu plus loin...
 		var sens := 1.0 if i % 2 == 0 else -1.0
 		var distance := 2.5 + 1.0 * floorf(i / 2.0)
 		creature.global_position = global_position + cote * sens * distance
 		creature.reset_physics_interpolation()
 	ChiffreDegats.afficher_texte(self, "%s !" % attaque_invocation.nom, attaque_invocation.couleur)
+
+
+# Une de ses créatures est vaincue : il gagne un cumul de fureur.
+func _quand_invocation_meurt() -> void:
+	if etat == Etat.MORT or statut_fureur == null:
+		return
+	statuts.appliquer(statut_fureur, self)
+	ChiffreDegats.afficher_texte(self, "%s !" % statut_fureur.nom, statut_fureur.couleur)
 
 
 # Ses points de vie changent : passe-t-il sous la moitié ?
@@ -362,8 +376,10 @@ func _courir_en_cercle() -> void:
 		if randf() < chance_demi_tour:
 			sens_course = -sens_course
 	# Il rejoint peu à peu le cercle, et avance le long du cercle.
-	rayon_actuel = move_toward(rayon_actuel, rayon_course, vitesse_course * delta)
-	angle_course += sens_course * vitesse_course / maxf(rayon_actuel, 1.0) * delta
+	# Ses statuts changent aussi la vitesse de sa course (la Fureur l'accélère, le givre le ralentit).
+	var vitesse := vitesse_course * statuts.facteur_vitesse()
+	rayon_actuel = move_toward(rayon_actuel, rayon_course, vitesse * delta)
+	angle_course += sens_course * vitesse / maxf(rayon_actuel, 1.0) * delta
 	var voulu := centre_course + Vector3(cos(angle_course), 0.0, sin(angle_course)) * rayon_actuel
 	var pas := voulu - global_position
 	pas.y = 0.0

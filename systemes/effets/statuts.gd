@@ -126,7 +126,7 @@ func facteur_vitesse() -> float:
 	var facteur := 1.0
 	for valeur in actifs.values():
 		var actif := valeur as StatutActif
-		facteur *= actif.statut.facteur_vitesse
+		facteur *= _selon_cumuls(actif.statut.facteur_vitesse, actif)
 	return facteur
 
 
@@ -135,8 +135,16 @@ func facteur_vitesse_attaque() -> float:
 	var facteur := 1.0
 	for valeur in actifs.values():
 		var actif := valeur as StatutActif
-		facteur *= actif.statut.facteur_vitesse_attaque
+		facteur *= _selon_cumuls(actif.statut.facteur_vitesse_attaque, actif)
 	return facteur
+
+
+# Un facteur de vitesse, compté une fois par cumul si le statut le demande
+# (« vitesse_par_cumul ») : 1,15 avec 3 cumuls donne 1 + 0,15 × 3 = 1,45.
+func _selon_cumuls(facteur: float, actif: StatutActif) -> float:
+	if not actif.statut.vitesse_par_cumul:
+		return facteur
+	return 1.0 + (facteur - 1.0) * actif.cumuls
 
 
 # La couleur du statut le plus important (transparente s'il n'y en a aucun).

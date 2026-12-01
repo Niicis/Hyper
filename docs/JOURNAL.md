@@ -1627,3 +1627,21 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   de ses objets dans `soigner()` (par où passent tous les soins). Les autres objets n'en font rien.
 - **`call_deferred`** : un soin arrive souvent pendant le calcul des collisions (une orbe ramassée) ;
   on lance la goutte juste après, quand Godot permet d'ajouter un objet qui détecte les collisions.
+
+---
+
+## Étape 86 : La Fureur du loup-garou
+
+**Ce qu'on a fait**
+- Chaque fois qu'un des loups invoqués par le loup-garou est vaincu, il gagne **1 cumul de Fureur** :
+  **+15 % de vitesse de déplacement et d'attaque** par cumul, **10 cumuls au plus** (+150 %),
+  jusqu'à la fin du combat. Il prend une teinte rouge et affiche « Fureur ! ».
+
+**Notions apprises**
+- **Un statut sur un ennemi, posé par lui-même** : la Fureur est un `Statut` comme la brûlure
+  (`donnees/statuts/fureur.tres`), avec 10 cumuls et une très longue durée.
+- **Un réglage de plus, utile à tous** : `vitesse_par_cumul` compte les facteurs de vitesse une fois par
+  cumul (1 + 0,15 × cumuls). Et les ennemis suivent maintenant `facteur_vitesse_attaque` : leurs phases
+  d'attaque (préparation, coup, récupération) passent plus vite.
+- **Écouter la mort d'un autre** : en invoquant un loup, le boss branche le signal `mort` des points de
+  vie du loup sur sa propre fonction `_quand_invocation_meurt()`.

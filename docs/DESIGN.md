@@ -408,6 +408,10 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   - puis il **bondit en ligne droite** à travers l'arène, jusqu'au côté opposé (16 m en **0,35 s**), après
     **0,7 s** pendant lesquelles la ligne s'affiche au sol : **45 dégâts** et très gros recul sur toute
     la ligne (environ 2,5 m de large). Il faut sortir de la ligne sur le côté.
+  - **Fureur** (étape 86, choix du 01/12/2026) : chaque fois qu'un de ses loups est vaincu, il gagne
+    **1 cumul de Fureur** : **+15 % de vitesse de déplacement et d'attaque** par cumul (**10 au plus**,
+    soit +150 %), jusqu'à la fin du combat. Il rougit et affiche « Fureur ! ». À double tranchant :
+    tuer ses loups le rend plus dangereux.
   - son allure (étape 80, formes simples) : il court **penché en avant, par petits bonds** ; avant la ruée
     il se **ramasse** (tassé, de plus en plus penché) ; pendant le bond il s'**étire presque à
     l'horizontale** ; en retombant il s'**écrase** un instant puis reprend sa forme.

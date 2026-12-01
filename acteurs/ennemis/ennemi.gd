@@ -142,7 +142,8 @@ func _physics_process(delta: float) -> void:
 		temps_apparition -= delta
 		_mettre_a_jour_visuel()
 		return
-	temps_dans_etat += delta
+	# Les phases d'une attaque passent plus vite si un statut accélère ses attaques (Fureur).
+	temps_dans_etat += delta * _rythme_attaque()
 	temps_flash = maxf(temps_flash - delta, 0.0)
 	# On oublie la cible si elle a disparu ou n'est plus visable (joueur mort).
 	if cible != null and (not is_instance_valid(cible) or not cible.is_in_group(GROUPE_CIBLES)):
@@ -170,7 +171,8 @@ func _physics_process(delta: float) -> void:
 				_debut_attaque_active()
 		Etat.ACTIVE:
 			var duree := maxf(attaque_en_cours.duree_active, 0.01)
-			vitesse_voulue = direction_regard() * (attaque_en_cours.avancee / duree)
+			# (Plus rapide si ses attaques sont accélérées : il parcourt la même distance.)
+			vitesse_voulue = direction_regard() * (attaque_en_cours.avancee / duree) 				* _rythme_attaque()
 			_toucher_les_cibles()
 			if temps_dans_etat >= attaque_en_cours.duree_active:
 				_changer_etat(Etat.RECUPERATION)
@@ -191,6 +193,14 @@ func _physics_process(delta: float) -> void:
 	if traverse_les_obstacles:
 		_rester_dans_la_salle()
 	_mettre_a_jour_visuel()
+
+
+# La vitesse des phases d'attaque (préparation, coup, récupération) : 1 = normale ; un statut
+# peut l'accélérer (« facteur_vitesse_attaque », ex. la Fureur du loup-garou : +15 % par cumul).
+func _rythme_attaque() -> float:
+	if etat == Etat.PREPARATION or etat == Etat.ACTIVE or etat == Etat.RECUPERATION:
+		return statuts.facteur_vitesse_attaque()
+	return 1.0
 
 
 # Un ennemi qui traverse les murs (fantôme, corbeau) ne doit pas sortir de la salle,

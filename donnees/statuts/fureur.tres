@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://b3xxxbt204i2h"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Fureur"
+tag = &"fureur"
+couleur = Color(1, 0.35, 0.12, 1)
+duree = 900.0
+degats_par_seconde = 0.0
+immobilise = false
+facteur_vitesse = 1.15
+facteur_vitesse_attaque = 1.15
+cumuls_max = 10
+vitesse_par_cumul = true

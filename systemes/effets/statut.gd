@@ -31,6 +31,9 @@ extends Resource
 ## Si coché : les dégâts par seconde sont multipliés par le nombre de cumuls
 ## (ex. brûlure à 5/s : 3 cumuls = 15 dégâts par seconde).
 @export var degats_par_cumul: bool = false
+## Si coché : les facteurs de vitesse (déplacement, attaque) s'ajoutent à chaque cumul
+## (ex. 1,15 : +15 % par cumul ; 4 cumuls = +60 %). Ex. la Fureur du loup-garou.
+@export var vitesse_par_cumul: bool = false
 
 @export_group("Éclatement")
 ## Si renseigné : au maximum de cumuls, ou quand son porteur meurt, le statut « éclate » :

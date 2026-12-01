@@ -147,7 +147,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   on garde les emojis pour l'instant ; les vraies icônes viendront avec le style graphique (modèles 3D).
 
 ## Ressenti (« game feel »)
-- Fait à l'étape 81 (tremblement, micro-pause, flash blanc, ralenti de fin de salle). À régler à l'usage :
+- Fait à l'étape 81, réglé à l'étape 106 (micro-pause et tremblement selon les dégâts : seuils 12 / 100 ;
+  chiffres plus grands pour les gros coups). À régler à l'usage :
   durées des micro-pauses (0,03 / 0,07 / 0,06 s), force du tremblement, ralenti (30 % pendant 0,9 s).
   Plus tard : des sons d'impact, des particules (étincelles, poussière).
 

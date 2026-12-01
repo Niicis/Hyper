@@ -5,17 +5,31 @@ class_name ChiffreDegats
 extends Label3D
 
 const DUREE: float = 0.8
+# Taille du texte : normale jusqu'à DEGATS_NORMAUX, puis de plus en plus grande, jusqu'à
+# TAILLE_MAX fois plus grande pour DEGATS_ENORMES ou plus (les gros coups se voient).
+const TAILLE_POLICE: int = 48
+const DEGATS_NORMAUX: float = 20.0
+const DEGATS_ENORMES: float = 150.0
+const TAILLE_MAX: float = 2.2
+
+var taille_police: int = TAILLE_POLICE
 
 
 # « static » : on appelle cette fonction sur la classe elle-même, sans avoir
 # besoin d'un chiffre déjà existant : ChiffreDegats.afficher(ennemi, 10, Color.WHITE)
+# Plus le montant est gros, plus le chiffre est grand (dégâts faits ou reçus).
 static func afficher(cible: Node3D, montant: float, couleur: Color) -> void:
-	afficher_texte(cible, str(roundi(montant)), couleur)
+	var avancement := clampf((montant - DEGATS_NORMAUX) / (DEGATS_ENORMES - DEGATS_NORMAUX), 0.0, 1.0)
+	var taille := roundi(TAILLE_POLICE * lerpf(1.0, TAILLE_MAX, avancement))
+	afficher_texte(cible, str(roundi(montant)), couleur, taille)
 
 
 # Même chose avec un texte quelconque (par exemple « Immunisé »).
-static func afficher_texte(cible: Node3D, texte: String, couleur: Color) -> void:
+static func afficher_texte(
+	cible: Node3D, texte: String, couleur: Color, taille: int = TAILLE_POLICE
+) -> void:
 	var chiffre := ChiffreDegats.new()
+	chiffre.taille_police = taille
 	chiffre.text = texte
 	chiffre.modulate = couleur
 	# top_level : le chiffre ne suit pas les mouvements de son parent.
@@ -32,8 +46,9 @@ static func afficher_texte(cible: Node3D, texte: String, couleur: Color) -> void
 func _ready() -> void:
 	billboard = BaseMaterial3D.BILLBOARD_ENABLED  # toujours tourné vers la caméra
 	no_depth_test = true  # visible même derrière un mur
-	font_size = 48
-	outline_size = 10
+	font_size = taille_police
+	# Le contour grandit avec le texte.
+	outline_size = roundi(10.0 * taille_police / TAILLE_POLICE)
 	pixel_size = 0.01
 	# Il est animé hors du rythme de la physique : on ne le lisse pas.
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF

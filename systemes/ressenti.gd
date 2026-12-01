@@ -10,13 +10,20 @@ extends Node
 
 # Pendant une micro-pause, le jeu va 20 fois moins vite (presque figé).
 const ECHELLE_MICRO_PAUSE: float = 0.05
-# Durées (s) des micro-pauses.
-const MICRO_PAUSE_PETIT_COUP: float = 0.03
-const MICRO_PAUSE_GROS_COUP: float = 0.07
-const MICRO_PAUSE_JOUEUR_TOUCHE: float = 0.06
-# Force des tremblements (0 à 1).
-const TREMBLEMENT_GROS_COUP: float = 0.3
-const TREMBLEMENT_JOUEUR_TOUCHE: float = 0.45
+# Depuis l'étape 106, la micro-pause et le tremblement dépendent des DÉGÂTS du coup :
+# rien en dessous du seuil, puis de plus en plus fort jusqu'aux dégâts « très gros ».
+# Coups du joueur sur un ennemi :
+const DEGATS_SEUIL: float = 12.0
+const DEGATS_TRES_GROS: float = 100.0
+const MICRO_PAUSE_MAX: float = 0.07
+const TREMBLEMENT_MAX: float = 0.35
+# Coups reçus par le joueur :
+const DEGATS_RECUS_SEUIL: float = 5.0
+const DEGATS_RECUS_TRES_GROS: float = 45.0
+const MICRO_PAUSE_RECUE_MAX: float = 0.06
+const TREMBLEMENT_RECU_MAX: float = 0.45
+# Pas deux micro-pauses à moins de 0,12 s d'écart (coups multiples, projectiles...).
+const INTERVALLE_MICRO_PAUSES: int = 120
 const TREMBLEMENT_EXPLOSION: float = 0.2
 # Le ralenti de fin de salle : le jeu à 30 % de sa vitesse pendant 0,9 s.
 const FACTEUR_RALENTI_FINAL: float = 0.3
@@ -29,6 +36,7 @@ var fin_micro_pause: int = 0
 var fin_ralenti: int = 0
 var facteur_ralenti: float = 1.0
 var dernier_coup_recu: int = -100000
+var derniere_micro_pause: int = -100000
 
 
 func _ready() -> void:
@@ -40,25 +48,40 @@ func _process(_delta: float) -> void:
 	_appliquer()
 
 
-# Un coup du joueur touche un ennemi : un gros coup fige le jeu un peu plus longtemps et
-# secoue l'écran ; un petit coup au corps à corps fige à peine ; projectiles et sorts : rien
-# (ils touchent trop souvent).
+# Un coup du joueur touche un ennemi : plus il fait de dégâts, plus le jeu se fige et plus
+# l'écran tremble (rien pour les petits coups).
 func quand_coup_porte(coup: Coup) -> void:
-	if coup.interrompt:
-		micro_pause(MICRO_PAUSE_GROS_COUP)
-		secouer(TREMBLEMENT_GROS_COUP)
-	elif not coup.par_projectile and not coup.par_sort:
-		micro_pause(MICRO_PAUSE_PETIT_COUP)
+	var force := _force_selon_degats(coup.degats, DEGATS_SEUIL, DEGATS_TRES_GROS)
+	if force <= 0.0:
+		return
+	_micro_pause_espacee(MICRO_PAUSE_MAX * force)
+	secouer(TREMBLEMENT_MAX * force)
 
 
-# Le joueur est touché.
-func quand_joueur_touche() -> void:
+# Le joueur est touché : pareil, selon les dégâts reçus.
+func quand_joueur_touche(degats: float) -> void:
 	var maintenant := Time.get_ticks_msec()
 	if maintenant - dernier_coup_recu < INTERVALLE_JOUEUR_TOUCHE:
 		return
 	dernier_coup_recu = maintenant
-	micro_pause(MICRO_PAUSE_JOUEUR_TOUCHE)
-	secouer(TREMBLEMENT_JOUEUR_TOUCHE)
+	var force := _force_selon_degats(degats, DEGATS_RECUS_SEUIL, DEGATS_RECUS_TRES_GROS)
+	if force <= 0.0:
+		return
+	_micro_pause_espacee(MICRO_PAUSE_RECUE_MAX * force)
+	secouer(TREMBLEMENT_RECU_MAX * force)
+
+
+# De 0 (dégâts sous le seuil) à 1 (dégâts très gros ou plus).
+func _force_selon_degats(degats: float, seuil: float, tres_gros: float) -> float:
+	return clampf((degats - seuil) / (tres_gros - seuil), 0.0, 1.0)
+
+
+func _micro_pause_espacee(duree: float) -> void:
+	var maintenant := Time.get_ticks_msec()
+	if maintenant - derniere_micro_pause < INTERVALLE_MICRO_PAUSES:
+		return
+	derniere_micro_pause = maintenant
+	micro_pause(duree)
 
 
 # Une explosion (boule de feu, kunai explosif...).

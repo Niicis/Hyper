@@ -13,9 +13,12 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 
 ### Ressenti des coups (étape 81, choix du 01/12/2026)
 Autoload `Ressenti` (`systemes/ressenti.gd`) :
-- **Micro-pause** : le jeu presque figé (5 % de sa vitesse) **0,03 s** à chaque coup au corps à corps du joueur,
-  **0,07 s** pour un gros coup (attaque chargée, spéciale, dernier coup du combo), **0,06 s** quand le joueur est
-  touché. Pas pour les projectiles ni les sorts (ils touchent trop souvent).
+- **Micro-pause** (réglée à l'étape 106 : plus discrète, et selon les **dégâts du coup**) : le jeu presque
+  figé (5 % de sa vitesse). Coups du joueur : rien en dessous de **12 dégâts**, puis de plus en plus long,
+  jusqu'à **0,07 s** pour **100 dégâts** ou plus. Coups reçus : rien sous 5 dégâts, jusqu'à 0,06 s pour 45.
+  Pas deux micro-pauses à moins de 0,12 s. Le tremblement suit la même règle.
+- **Chiffres des dégâts** (étape 106) : plus le coup est gros, plus le chiffre est **grand** (taille normale
+  jusqu'à 20, jusqu'à 2,2 fois plus grand pour 150 ou plus), pour les dégâts faits comme reçus.
 - **Tremblement de l'écran** : aux gros coups, quand le joueur est touché (plus fort) et aux explosions.
   Option « Tremblement de l'écran » dans le menu Pause (cochée par défaut, sauvegardée).
 - **Flash blanc** : un ennemi touché devient blanc 0,12 s, avec un voile blanc lumineux par-dessus.

@@ -1923,3 +1923,17 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Passer une information de la partie au boss** : la partie dit à la salle « tu es la salle du boss »
   (`salle_du_boss`), et la salle le dit au boss qu'elle fait apparaître (`fin_de_salle_a_sa_mort`).
+
+---
+
+## Étape 106 : Des ralentis selon les dégâts, des gros chiffres pour les gros coups
+
+**Ce qu'on a fait**
+- Les **micro-pauses** (le jeu qui se fige un instant) sont plus discrètes : rien pour les petits coups, et
+  de plus en plus longues avec les **dégâts du coup** (jusqu'à 0,07 s pour 100 dégâts). Pareil pour les
+  coups reçus et pour le tremblement de l'écran.
+- Les **chiffres de dégâts** grandissent avec les dégâts : un coup de 150 s'affiche 2,2 fois plus grand.
+
+**Notions apprises**
+- **Une règle « proportionnelle »** : `(dégâts - seuil) / (très gros - seuil)`, bornée entre 0 et 1, donne
+  une « force » qui multiplie la durée de la pause, le tremblement ou la taille du texte.

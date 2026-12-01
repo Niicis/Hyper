@@ -359,7 +359,7 @@ func recevoir_coup(coup: Coup) -> void:
 	ChiffreDegats.afficher(self, coup.degats, COULEUR_BLESSE)
 	temps_flash = 0.15
 	# Le coup se sent : micro-pause et tremblement de l'écran (voir Ressenti).
-	Ressenti.quand_joueur_touche()
+	Ressenti.quand_joueur_touche(coup.degats)
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
 	recul = sens * coup.recul
 	# Les éléments du coup (élémentaires) posent leur statut sur nous.

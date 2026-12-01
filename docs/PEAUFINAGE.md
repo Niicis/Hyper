@@ -101,8 +101,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   Pour la tester : mettre « Chance » à 1 dans `donnees/evenements/maison_de_monstres.tres`.
 - **Interruption des ennemis** : depuis l'étape 76, seuls les gros coups (chargée, spéciale, dernier coup du
   combo) interrompent. À surveiller : les ennemis sont-ils devenus trop dangereux au corps à corps ?
-- **Déplacement des ennemis** : ils foncent tout droit et peuvent rester coincés derrière un pilier
-  (il faudra un vrai calcul de chemin).
+- **Déplacement des ennemis** : calcul de chemin depuis l'étape 77 (ils contournent les piliers). Les gros
+  ennemis (boss) peuvent encore frotter les coins : la carte est calculée pour un ennemi de 0,5 m de rayon.
 - **Apparition des ennemis** : ils apparaissent d'un coup, sans prévenir, parfois près du joueur.
 - **Archer** : il recule tout droit, même vers un mur ; il tire même si un pilier le sépare du joueur.
 - **Projectiles** : la flèche est une simple boule lumineuse.

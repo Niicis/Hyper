@@ -18,6 +18,10 @@ const FREINAGE_RECUL: float = 20.0
 const COULEUR_ALERTE: Color = Color(1.0, 0.6, 0.1)
 # Distance gardée avec les murs par un ennemi qui les traverse (fantôme, corbeau).
 const MARGE_MURS: float = 0.6
+# Calcul de chemin : le chemin est recalculé tous les INTERVALLE_CHEMIN secondes ; un point
+# du chemin est « atteint » à moins de DISTANCE_POINT_ATTEINT mètres.
+const INTERVALLE_CHEMIN: float = 0.25
+const DISTANCE_POINT_ATTEINT: float = 0.4
 # La couleur des PV qu'il se rend en volant de la vie (vampire).
 const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 
@@ -72,6 +76,11 @@ var multiplicateur_vie_invocations: float = 1.0
 # cherché une seule fois, au premier pas.
 var limites_salle: Rect2 = Rect2()
 var limites_cherchees: bool = false
+# Calcul de chemin (voir direction_vers) : les points à suivre, le prochain point visé,
+# et le temps avant de recalculer le chemin.
+var chemin: PackedVector3Array = PackedVector3Array()
+var index_chemin: int = 0
+var temps_avant_chemin: float = 0.0
 var materiau := StandardMaterial3D.new()
 
 @onready var points_de_vie: PointsDeVie = $PointsDeVie
@@ -172,7 +181,44 @@ func _poursuivre(delta: float) -> Vector3:
 		attaque_en_cours = choix
 		_changer_etat(Etat.PREPARATION)
 		return Vector3.ZERO
-	return vers_cible.normalized() * vitesse
+	return direction_vers(cible.global_position, delta) * vitesse
+
+
+# La direction (à plat, de longueur 1) à prendre pour aller vers « point » en contournant
+# les obstacles. Elle suit un chemin calculé sur la carte de navigation de la salle
+# (CarteNavigation), recalculé régulièrement car le joueur bouge. Sans carte (ou pour un
+# ennemi qui traverse les obstacles), on va tout droit.
+func direction_vers(point: Vector3, delta: float) -> Vector3:
+	var tout_droit := point - global_position
+	tout_droit.y = 0.0
+	if traverse_les_obstacles:
+		return tout_droit.normalized()
+	temps_avant_chemin -= delta
+	if temps_avant_chemin <= 0.0:
+		temps_avant_chemin = INTERVALLE_CHEMIN
+		_calculer_chemin(point)
+	# On vise le prochain point du chemin pas encore atteint.
+	while index_chemin < chemin.size():
+		var vers_point := chemin[index_chemin] - global_position
+		vers_point.y = 0.0
+		if vers_point.length() > DISTANCE_POINT_ATTEINT:
+			return vers_point.normalized()
+		index_chemin += 1
+	return tout_droit.normalized()
+
+
+# Demande au serveur de navigation le chemin le plus court jusqu'à « point ».
+# (Vide si la salle n'a pas de carte : on ira alors tout droit.)
+func _calculer_chemin(point: Vector3) -> void:
+	chemin = PackedVector3Array()
+	index_chemin = 0
+	var carte := get_world_3d().navigation_map
+	# La carte n'a encore jamais été mise à jour (tout début de la salle) : on attend.
+	if NavigationServer3D.map_get_iteration_id(carte) == 0:
+		return
+	chemin = NavigationServer3D.map_get_path(carte, global_position, point, true)
+	# Le premier point du chemin est l'endroit où l'on est déjà.
+	index_chemin = 1
 
 
 # Quelle attaque lancer, à cette distance du joueur ? (null = aucune, on continue d'avancer)

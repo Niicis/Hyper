@@ -36,6 +36,12 @@ var vagues_lancees: int = 0
 var est_terminee: bool = false
 
 
+func _ready() -> void:
+	# La carte de navigation de la salle : les ennemis s'en servent pour contourner
+	# les obstacles (voir carte_navigation.gd).
+	add_child(CarteNavigation.new())
+
+
 # « _delta » commence par « _ » : c'est la convention pour dire
 # qu'on reçoit cette valeur mais qu'on ne s'en sert pas.
 func _physics_process(_delta: float) -> void:

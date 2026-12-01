@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dqqfgxuxc1fqk" path="res://interface/menu_outils.tscn" id="6_menu"]
 [ext_resource type="PackedScene" uid="uid://dwh2sp260oimq" path="res://acteurs/pnj/interaction.tscn" id="7_interaction"]
 [ext_resource type="Script" uid="uid://c5nt7i4w1he2m" path="res://interface/message_lieu.gd" id="90_message"]
+[ext_resource type="Script" uid="uid://dxyuryntfwai5" path="res://niveaux/commun/carte_navigation.gd" id="91_navigation"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -187,5 +188,8 @@ text = "Salle d'essai : utilise le pupitre pour faire apparaître des ennemis
 et obtenir n'importe quel bonus, sort ou objet. Rien n'y compte pour ta progression."
 horizontal_alignment = 1
 script = ExtResource("90_message")
+
+[node name="CarteNavigation" type="NavigationRegion3D" parent="."]
+script = ExtResource("91_navigation")
 
 [connection signal="interagi" from="Pupitre/Interaction" to="MenuOutils" method="ouvrir"]

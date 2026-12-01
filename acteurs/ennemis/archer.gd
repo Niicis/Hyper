@@ -39,7 +39,7 @@ func _poursuivre(delta: float) -> Vector3:
 	if distance < distance_min:
 		return -vers_cible.normalized() * vitesse  # il recule
 	if distance > distance_max:
-		return vers_cible.normalized() * vitesse  # il s'approche
+		return direction_vers(cible.global_position, delta) * vitesse  # il s'approche
 	return Vector3.ZERO  # bonne distance : il attend de pouvoir tirer
 
 

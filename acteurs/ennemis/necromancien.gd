@@ -51,7 +51,7 @@ func _poursuivre(delta: float) -> Vector3:
 		# Trop près : il recule (en continuant de regarder le joueur).
 		return -vers_cible.normalized() * vitesse
 	if distance > distance_ideale:
-		return vers_cible.normalized() * vitesse
+		return direction_vers(cible.global_position, delta) * vitesse
 	return Vector3.ZERO
 
 

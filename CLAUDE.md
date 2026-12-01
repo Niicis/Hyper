@@ -49,6 +49,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `niveaux/commun/coffre_statistique.tscn` = coffre hérité, catalogue `catalogue_statistique.tres`,
   `titre`/`sous_titre` passés à `Hud.ouvrir_tresor`) ; `Salle.evenement` (vagues × n), `Salle.mini_boss` = `Monde.mini_boss`
   après la dernière vague (signal `mini_boss_apparu`). `Hud.annoncer(texte, couleur)`.
+- Calcul de chemin : `CarteNavigation extends NavigationRegion3D` (`niveaux/commun/`), ajoutée par
+  `Salle._ready()` (et posée dans le bac à sable), calculée depuis les StaticBody3D du lieu ;
+  `Ennemi.direction_vers(point, delta)` (à utiliser pour tout déplacement vers un point).
 - Les ennemis héritent de `Ennemi` et remplacent ses « crochets » : `_poursuivre()`, `_choisir_attaque()`,
   `_debut_attaque_active()`, `_toucher_les_cibles()`. Variantes d'un même ennemi = scènes héritées
   (ex. `elementaire_feu.tscn`). `TypeSalle.ennemis` : liste tirée au hasard (répéter = plus fréquent).

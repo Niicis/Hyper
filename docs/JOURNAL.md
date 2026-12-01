@@ -1474,3 +1474,22 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Une information de plus dans le message** : le `Coup` porte maintenant `interrompt` (vrai ou faux).
   Le joueur le remplit dans `preparer_coup()` (par où passent tous ses coups), et l'ennemi le lit dans
   `recevoir_coup()`. Les deux scripts ne se connaissent pas : ils se parlent par le coup.
+
+---
+
+## Étape 77 (peaufinage n° 43) : Les ennemis contournent les piliers
+
+**Ce qu'on a fait**
+- Avant, les ennemis fonçaient tout droit vers toi et restaient coincés derrière un pilier.
+- Maintenant, chaque salle (et le bac à sable) calcule à son arrivée une **carte de navigation** : la
+  surface où l'on peut marcher, sans les murs ni les piliers. Les ennemis y cherchent le **chemin le plus
+  court** jusqu'à toi et le suivent ; il est recalculé 4 fois par seconde, puisque tu bouges.
+- Spectres et corbeaux (qui traversent ou survolent les obstacles) vont toujours tout droit.
+
+**Notions apprises**
+- **La navigation de Godot** : une `NavigationRegion3D` contient un `NavigationMesh` (la surface où l'on
+  peut marcher). On le « cuit » (bake) à partir des formes de collision des StaticBody3D, en gardant une
+  marge de 0,5 m (le rayon d'un ennemi) autour des obstacles.
+- **Demander un chemin** : `NavigationServer3D.map_get_path(carte, départ, arrivée, true)` renvoie la liste
+  des points à suivre. L'ennemi vise le prochain point ; une fois à moins de 0,4 m, il passe au suivant.
+- **Ne pas tout recalculer à chaque image** : le chemin est gardé 0,25 s avant d'être recalculé.

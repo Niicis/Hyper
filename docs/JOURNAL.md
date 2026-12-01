@@ -1765,3 +1765,16 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   négative, il part dans l'autre sens : vers le joueur.
 - **Un réglage de l'élément** (`attraction_combo` dans `vent.tres`), lu par le joueur dans `preparer_coup()`,
   APRÈS les objets (pour qu'un objet de vent ne vienne pas l'annuler).
+
+---
+
+## Étape 95 : La Roulade tempête va deux fois plus loin
+
+**Ce qu'on a fait**
+- Avec l'objet **Roulade tempête**, la roulade parcourt **8 m au lieu de 4**. Elle dure aussi un peu plus
+  longtemps (0,49 s au lieu de 0,35), pour ne pas devenir trop rapide à suivre des yeux.
+
+**Notions apprises**
+- **Un objet qui change une caractéristique** : en le prenant (`appliquer()`), il multiplie la `distance` et
+  la `duree` du composant Roulade du joueur. Comme le joueur est recréé à chaque partie, l'effet ne dure que
+  la partie.

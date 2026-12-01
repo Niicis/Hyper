@@ -1,6 +1,7 @@
 # objet_roulade_repousse.gd
 # Objet de roulade : les ennemis que le joueur traverse en roulant sont repoussés
-# sur les côtés (une seule fois chacun par roulade).
+# sur les côtés (une seule fois chacun par roulade). La roulade peut aussi aller plus loin
+# (ex. la « Roulade tempête » : 2 fois plus loin, depuis l'étape 95).
 class_name ObjetRouladeRepousse
 extends Objet
 
@@ -8,6 +9,18 @@ extends Objet
 @export var force: float = 12.0
 ## Distance (m) à laquelle un ennemi est repoussé.
 @export var rayon: float = 1.6
+## La distance de la roulade est multipliée par ce nombre (1 = inchangée).
+@export var multiplicateur_distance: float = 1.0
+## La durée de la roulade est multipliée par ce nombre : en roulant un peu plus longtemps,
+## elle ne va pas trop vite (1 = inchangée).
+@export var multiplicateur_duree: float = 1.0
+
+
+func appliquer(joueur: Joueur) -> void:
+	# super() : d'abord ce que fait tout objet (il rejoint la liste des objets du joueur).
+	super(joueur)
+	joueur.roulade.distance *= multiplicateur_distance
+	joueur.roulade.duree *= multiplicateur_duree
 
 
 func pendant_roulade(joueur: Joueur, _delta: float) -> void:

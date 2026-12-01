@@ -165,7 +165,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | 📜 Parchemin d'écho | Sort | Les **sorts offensifs** ont **une utilisation de plus** (Torrent : 3 ; boule de feu, bourrasque : 2). Sans effet sur un sort d'amélioration (Surcharge) ; proposé seulement si le sort actuel est offensif | 90 |
 | 🌀 Œil du cyclone | Élémentaire | Vent : recul +50 % | 60 |
 | 👢 Bottes de braise | Roulade | La roulade laisse une traînée de feu | 100 |
-| 🌪 Roulade tempête | Roulade | La roulade repousse les ennemis traversés | 80 |
+| 🌪 Roulade tempête | Roulade | La roulade va **2 fois plus loin** (8 m, en 0,49 s au lieu de 0,35 : étape 95) et repousse les ennemis traversés | 80 |
 | 🧤 Gantelets de force | Roulade | Chaque roulade donne **1 cumul de Force** (10 au plus, perdus 5 s après le dernier gagné, affichés « Force 3/10 » au-dessus du joueur). **Chaque attaque de l'arme** (combo, chargée ou spéciale ; **pas les sorts**, étape 45) en dépense **un seul** (étape 64 ; avant : tous) : **+30 % de dégâts** sur tous ses coups (projectiles compris) | 90 |
 | 🪶 Plume du vent | Roulade | **1 roulade de plus d'affilée** (2 roulades, puis elles reviennent une par une) | 90 |
 

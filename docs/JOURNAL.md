@@ -1589,3 +1589,14 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   `body_exited` quand il en sort. En écoutant les deux, on sait si le joueur est resté dessus.
 - **Un compteur qui se remplit** : `temps_dessus` augmente à chaque pas ; l'anneau grandit avec
   `scale` (de 0 à 1) ; à 1 seconde, la porte s'ouvre.
+
+---
+
+## Étape 83 : Les orbes d'eau soignent deux fois moins
+
+**Ce qu'on a fait**
+- Une orbe d'eau ramassée rend maintenant **2 PV** (au lieu de 4).
+
+**Notions apprises**
+- **La valeur par défaut d'un script** : la scène de l'orbe ne change pas « Soin » ; c'est donc la valeur
+  écrite dans le script (`@export var soin: float = 2.0`) qui compte pour toutes les orbes.

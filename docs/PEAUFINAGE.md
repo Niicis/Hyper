@@ -32,7 +32,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   à équilibrer.
 - **Sangsue** (1 PV par malus posé, et 1 PV par seconde de brûlure depuis l'étape 54) : peut-être trop forte avec beaucoup de coups élémentaires ou d'ennemis en feu
   (shurikens, traînée de feu) ; les « +1 » verts peuvent être nombreux à l'écran.
-- **Eau** : dégâts des gouttes (6), soin (4, divisé par deux à l'étape 40) et dégâts (12) des orbes, 5 cumuls, une orbe tous les
+- **Eau** : dégâts des gouttes (6), soin (2 : divisé par deux aux étapes 40 et 83) et dégâts (12) des orbes, 5 cumuls, une orbe tous les
   5 coups ; les gouttes peuvent se cogner aux piliers.
 - **Améliorations de niveau** (Ressac, Pas de l'éclair) : à équilibrer ; en imaginer pour le feu et le vent.
 - **Sablier ensorcelé** (malus × 2) : l'étourdissement de la foudre passe à 2 s, à surveiller.

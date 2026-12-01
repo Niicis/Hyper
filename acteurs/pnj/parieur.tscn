@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://defe0gqjua1xx"]
+
+[ext_resource type="Script" uid="uid://cjrqy00kme87m" path="res://acteurs/pnj/parieur.gd" id="1_parieur"]
+[ext_resource type="PackedScene" uid="uid://dwh2sp260oimq" path="res://acteurs/pnj/interaction.tscn" id="2_interaction"]
+[ext_resource type="PackedScene" uid="uid://bktymbgaij2al" path="res://acteurs/ennemis/champion_ruines.tscn" id="3_champion"]
+[ext_resource type="PackedScene" uid="uid://blodxgethph8p" path="res://acteurs/ennemis/loup_alpha.tscn" id="4_loup_alpha"]
+[ext_resource type="PackedScene" uid="uid://bhxl1m40m2exh" path="res://acteurs/ennemis/colosse_os.tscn" id="5_colosse"]
+[ext_resource type="PackedScene" uid="uid://cyertmumw0c0y" path="res://niveaux/commun/coffre.tscn" id="6_coffre"]
+[ext_resource type="PackedScene" uid="uid://cujh15ywjnu4i" path="res://interface/boite_dialogue.tscn" id="7_dialogue"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_corps"]
+albedo_color = Color(0.5, 0.15, 0.45, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_corps"]
+material = SubResource("StandardMaterial3D_corps")
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chapeau"]
+albedo_color = Color(0.12, 0.1, 0.12, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_chapeau"]
+material = SubResource("StandardMaterial3D_chapeau")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bord"]
+material = SubResource("StandardMaterial3D_chapeau")
+top_radius = 0.55
+bottom_radius = 0.55
+height = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_de"]
+albedo_color = Color(1, 0.85, 0.35, 1)
+emission_enabled = true
+emission = Color(1, 0.8, 0.3, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_de"]
+material = SubResource("StandardMaterial3D_de")
+size = Vector3(0.25, 0.25, 0.25)
+
+[node name="Parieur" type="StaticBody3D"]
+script = ExtResource("1_parieur")
+mini_boss = Array[PackedScene]([ExtResource("3_champion"), ExtResource("4_loup_alpha"), ExtResource("5_colosse")])
+scene_coffre = ExtResource("6_coffre")
+scene_dialogue = ExtResource("7_dialogue")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_corps")
+
+[node name="Corps" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_corps")
+
+[node name="Chapeau" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+mesh = SubResource("CylinderMesh_chapeau")
+
+[node name="BordChapeau" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("CylinderMesh_bord")
+
+[node name="De" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, 0.45, 1.0, 0.35)
+mesh = SubResource("BoxMesh_de")
+
+[node name="Nom" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.75, 0.95, 1)
+text = "Le Parieur"
+font_size = 36
+outline_size = 8
+
+[node name="Interaction" parent="." instance=ExtResource("2_interaction")]
+texte_invite = "E ou B : parier"

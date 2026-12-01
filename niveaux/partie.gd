@@ -81,6 +81,8 @@ var hasard := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	# Le groupe « partie » : un personnage de la salle (le Parieur) peut nous trouver.
+	add_to_group(&"partie")
 	hasard.randomize()
 	Jeu.en_partie = true
 	Statistiques.commencer(mondes[0].nombre_salles)
@@ -139,6 +141,13 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	salle_actuelle.vague_lancee.connect(_quand_vague_lancee)
 	salle_actuelle.mini_boss_apparu.connect(_quand_mini_boss_apparu)
 	salle_actuelle.terminee.connect(_quand_salle_terminee)
+	# Un personnage au milieu de la salle (ex. le Parieur).
+	if type.scene_pnj != null:
+		var pnj := type.scene_pnj.instantiate() as Node3D
+		salle_actuelle.add_child(pnj)
+		var sol := Salle.limites_du_sol(salle_actuelle.point_depart, 0.0)
+		var centre := sol.get_center() if sol.has_area() else Vector2.ZERO
+		pnj.global_position = Vector3(centre.x, 0.0, centre.y)
 	# 3. On place le joueur à l'entrée, et la caméra le rejoint d'un coup.
 	joueur.global_position = salle_actuelle.point_depart.global_position
 	# Une roulade ou une attaque commencée dans l'ancienne salle ne continue pas ici.
@@ -209,7 +218,7 @@ func _quand_salle_terminee() -> void:
 		_afficher("Salle terminée ! Choisis ta prochaine salle.")
 	_placer_tresor_et_boutique(salle_actuelle.positions_portes())
 	types_portes = types
-	_ouvrir_portes()
+	ouvrir_portes()
 
 
 # Les salles spéciales (coffre-fort de Midas, Parieur) remplacent parfois une porte, chacune
@@ -224,8 +233,17 @@ func _ajouter_salles_speciales(types: Array[TypeSalle]) -> void:
 			place -= 1
 
 
+# Les portes de la salle disparaissent (M le Maudit, combat du Parieur...).
+# ouvrir_portes() les fait revenir, avec les mêmes choix.
+func retirer_portes() -> void:
+	for porte in portes:
+		if is_instance_valid(porte):
+			porte.queue_free()
+	portes.clear()
+
+
 # On ouvre une porte par type (types_portes), aux repères prévus dans le plan de la salle.
-func _ouvrir_portes() -> void:
+func ouvrir_portes() -> void:
 	portes.clear()
 	var types := types_portes
 	var positions := salle_actuelle.positions_portes()
@@ -356,10 +374,7 @@ func _le_maudit_surgit() -> bool:
 # Les portes disparaissent, l'annonce s'affiche en grand et en rouge, et M surgit loin du
 # joueur. Ses PV suivent ceux des ennemis de la salle (monde, difficulté qui monte).
 func _lancer_maudit() -> void:
-	for porte in portes:
-		if is_instance_valid(porte):
-			porte.queue_free()
-	portes.clear()
+	retirer_portes()
 	hud.annoncer("« M le Maudit » vous attaque !", COULEUR_MAUDIT, TAILLE_ANNONCE_MAUDIT)
 	_afficher("%s  —  M le Maudit surgit !" % _titre_salle())
 	maudit = scene_maudit.instantiate() as Ennemi
@@ -386,7 +401,7 @@ func _quand_maudit_vaincu() -> void:
 		var coffre := scene_coffre.instantiate() as Node3D
 		salle_actuelle.add_child(coffre)
 		coffre.global_position = Vector3(lieu.x, 0.0, lieu.z)
-	_ouvrir_portes()
+	ouvrir_portes()
 	_afficher("M le Maudit est vaincu ! Ouvre son coffre, puis choisis ta prochaine salle.")
 
 

@@ -1968,3 +1968,24 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   « Chance Speciale » (0,05). Après le tirage habituel des portes, chaque salle spéciale tente sa chance.
 - **Une scène héritée de plus** : `coffre_midas.tscn` reprend le coffre, avec « Tout Proposer » coché et une
   boîte de dialogue au lieu de l'écran des 3 cartes.
+
+---
+
+## Étape 109 : La salle du Parieur
+
+**Ce qu'on a fait**
+- Une nouvelle **salle spéciale** (une fois sur vingt derrière une porte) : **le Parieur** te propose une
+  partie de **pierre-feuille-ciseaux**.
+  - Tu gagnes : **1 trésor**, ou **quitte ou double** (2 trésors... ou 3 mini-boss).
+  - Il gagne : **2 mini-boss** surgissent ; vaincus, il propose une **revanche** (2 trésors ou 3 mini-boss),
+    ou tu pars sans rien. Les 3 mini-boss vaincus rapportent aussi 2 trésors.
+- Pendant les combats, les portes disparaissent, puis reviennent.
+
+**Notions apprises**
+- **Une machine à états** : le Parieur retient où on en est (`Etape` : accueil, combat, revanche, fini) et
+  ce qui se joue (`Enjeu` : première manche ou quitte ou double). Chaque bouton de la boîte de dialogue
+  appelle la fonction de l'étape suivante.
+- **Qui gagne ?** `(joueur - parieur + 3) % 3` vaut 1 quand le joueur gagne : c'est le reste de la division
+  (« modulo ») qui fait « tourner » Pierre → Feuille → Ciseaux → Pierre.
+- **Compter les vaincus** : chaque mini-boss prévient le Parieur à sa mort (signal `mort`) ; à zéro, les
+  portes reviennent.

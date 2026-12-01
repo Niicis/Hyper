@@ -54,6 +54,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `ZoneMaudite`, élément `malediction.tres` → statut `anti_soin.tres` (`Statut.bloque_soins`,
   `Statuts.bloque_les_soins()`) ; `Joueur.soigner()` renvoie vrai si le soin a eu lieu (n'afficher le
   « +PV » que dans ce cas) ; `Salle.point_loin_de()`.
+- Salles spéciales : `TypeSalle.chance_speciale` + liste `Partie.types_speciaux` (`_ajouter_salles_speciales`) :
+  coffre-fort de Midas (`nombre_coffres`, `coffre_en_plus` = `coffre_midas.tscn`, coffre avec `tout_proposer`),
+  Parieur (`scene_pnj` posé au centre du sol ; `acteurs/pnj/parieur.gd`). `TypeSalle.multiplicateur_or`
+  (Combat doré). Partie dans le groupe `partie` : `retirer_portes()` / `ouvrir_portes()`.
+  Boîte de dialogue réutilisable : `interface/boite_dialogue.tscn` (`BoiteDialogue.montrer(titre, message,
+  choix, rappel)`). `Salle.points_loin_de(position, nombre)`.
 - Calcul de chemin : `CarteNavigation extends NavigationRegion3D` (`niveaux/commun/`), ajoutée par
   `Salle._ready()` (et posée dans le bac à sable), calculée depuis les StaticBody3D du lieu ;
   `Ennemi.direction_vers(point, delta)` (à utiliser pour tout déplacement vers un point) ;

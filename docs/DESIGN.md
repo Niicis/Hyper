@@ -392,6 +392,19 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   (les mêmes choix qu'avant).
 - Pour le tester : bac à sable (pupitre → Maudit), ou « Chance Maudit » à 1 dans `niveaux/partie.tscn`.
 
+### La salle du Parieur (étape 109, choix du 01/12/2026)
+- **Salle spéciale** : **1 chance sur 20** de remplacer une porte (jamais celle du boss). Pas d'ennemis au départ ;
+  au milieu, **le Parieur** (capsule violette, chapeau noir, un dé doré). Les portes sont ouvertes : on peut partir.
+- Il propose une partie de **pierre-feuille-ciseaux** (Pierre bat Ciseaux, Ciseaux bat Feuille, Feuille bat
+  Pierre ; égalité : on rejoue) :
+  - **le joueur gagne** : il prend **1 trésor**, ou tente le **quitte ou double** : il rejoue ; gagné :
+    **2 trésors** ; perdu : **3 mini-boss** surgissent (vaincus : **2 trésors**) ;
+  - **le Parieur gagne** : **2 mini-boss** surgissent. Une fois vaincus, le Parieur propose une **revanche**
+    (gagnée : **2 trésors** ; perdue : **3 mini-boss**, puis 2 trésors) ou de **partir sans rien**.
+- Les mini-boss sont tirés au hasard parmi le Champion des Ruines, le Loup alpha et le Colosse d'os (sans
+  doublon). Pendant leur combat, les **portes disparaissent** ; elles reviennent une fois tous vaincus.
+- Pour le tester : bac à sable, pupitre → « Poser : Parieur ».
+
 ### Fin de partie : le tableau de statistiques
 Affiché après la mort **et** après la victoire, avant le retour au hub.
 - **Résumé** : durée (les pauses ne comptent pas), salle atteinte, niveau atteint, ennemis vaincus.

@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://b3y72hnsdy5ov" path="res://acteurs/ennemis/maudit.tscn" id="15_maudit"]
 [ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="16_type_salle"]
 [ext_resource type="Resource" uid="uid://cirbqdjrieut5" path="res://donnees/salles/coffre_midas.tres" id="17_midas"]
+[ext_resource type="Resource" uid="uid://dcqauhlxhstvy" path="res://donnees/salles/parieur.tres" id="18_parieur"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -41,7 +42,7 @@ scene_coffre = ExtResource("11_coffre")
 scene_shopper = ExtResource("12_shopper")
 evenements = Array[ExtResource("13_evenement")]([ExtResource("14_maison")])
 scene_maudit = ExtResource("15_maudit")
-types_speciaux = Array[ExtResource("16_type_salle")]([ExtResource("17_midas")])
+types_speciaux = Array[ExtResource("16_type_salle")]([ExtResource("17_midas"), ExtResource("18_parieur")])
 chance_boutique = 0.3
 joueur = NodePath("Joueur")
 camera = NodePath("Camera")

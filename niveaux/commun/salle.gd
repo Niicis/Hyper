@@ -164,6 +164,24 @@ func _lancer_mini_boss() -> void:
 	mini_boss_apparu.emit(ennemi)
 
 
+# Les « nombre » points d'apparition les plus éloignés de « position_evitee » (s'il y en a moins,
+# on reprend les premiers). Ex. les mini-boss du Parieur.
+func points_loin_de(position_evitee: Vector3, nombre: int) -> Array[Vector3]:
+	var candidats: Array[Vector3] = []
+	if points_apparition != null:
+		for repere in points_apparition.get_children():
+			candidats.append((repere as Node3D).global_position)
+	if candidats.is_empty():
+		candidats.append(point_loin_de(position_evitee))
+	# sort_custom : on trie du plus loin au plus proche.
+	candidats.sort_custom(func(a: Vector3, b: Vector3) -> bool:
+		return a.distance_to(position_evitee) > b.distance_to(position_evitee))
+	var choisis: Array[Vector3] = []
+	for i in nombre:
+		choisis.append(candidats[i % candidats.size()])
+	return choisis
+
+
 # Le point d'apparition le plus éloigné de « position_evitee ». S'il n'y en a aucun (la
 # fontaine), le coin du sol le plus éloigné, à 2 m des murs.
 func point_loin_de(position_evitee: Vector3) -> Vector3:

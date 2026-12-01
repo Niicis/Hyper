@@ -36,7 +36,8 @@ const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 @export var essence_donnee: int = 1
 
 @export_group("Résistance")
-## Si vrai, chaque coup reçu interrompt son attaque et l'étourdit un instant.
+## Si vrai, les gros coups du joueur (attaque chargée, spéciale, dernier coup du combo)
+## interrompent son attaque et l'étourdissent un instant.
 @export var interrompu_par_les_coups: bool = true
 ## Durée (s) pendant laquelle il est sonné après avoir reçu un coup.
 @export var duree_etourdissement: float = 0.35
@@ -242,8 +243,8 @@ func recevoir_coup(coup: Coup) -> void:
 	temps_flash = 0.12
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
 	recul = sens * coup.recul * (1.0 - resistance_recul)
-	# Le coup interrompt son attaque et l'étourdit un court instant (sauf s'il résiste).
-	if interrompu_par_les_coups:
+	# Un gros coup interrompt son attaque et l'étourdit un court instant (sauf s'il résiste).
+	if interrompu_par_les_coups and coup.interrompt:
 		_changer_etat(Etat.ETOURDI)
 	# Si ses points de vie tombent à 0, le signal « mort » appelle _mourir().
 	points_de_vie.subir_degats(coup.degats)

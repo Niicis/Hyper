@@ -252,10 +252,20 @@ func depenser_or(montant: int) -> bool:
 # Juste avant qu'un de nos coups parte : les objets peuvent le modifier.
 func preparer_coup(coup: Coup, partie: int, numero: int) -> void:
 	coup.partie = partie
+	coup.interrompt = _est_un_gros_coup(partie, numero)
 	# Les bonus généraux « dégâts » comptent pour tous nos coups.
 	coup.degats *= facteur_degats
 	for objet in objets:
 		objet.modifier_coup(self, coup, partie, numero)
+
+
+# Seuls les gros coups interrompent l'attaque d'un ennemi : l'attaque chargée, la spéciale
+# et le dernier coup du combo. Les autres coups (premiers coups du combo, sorts, orbes...)
+# font leurs dégâts sans l'interrompre : on ne peut plus le « bloquer » en frappant sans arrêt.
+func _est_un_gros_coup(partie: int, numero: int) -> bool:
+	if partie == Arme.Partie.CHARGEE or partie == Arme.Partie.SPECIALE:
+		return true
+	return partie == Arme.Partie.COMBO and numero >= combat.arme.combo.size()
 
 
 func notifier_ennemi_vaincu(ennemi: Node3D) -> void:

@@ -1459,3 +1459,18 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   Si on améliore le coffre, le coffre de statistique en profite aussi.
 - **Des paramètres par défaut** : `ouvrir_tresor(catalogue, titre = "Trésor !", ...)` : sans titre
   précisé, l'écran garde « Trésor ! » ; le coffre de statistique donne le sien.
+
+---
+
+## Étape 76 (peaufinage n° 42) : Seuls les gros coups interrompent les ennemis
+
+**Ce qu'on a fait**
+- Avant, chaque coup interrompait l'ennemi : en frappant sans arrêt, on pouvait l'empêcher d'attaquer.
+- Maintenant, seuls les **gros coups** l'interrompent : l'**attaque chargée**, la **spéciale** et le
+  **dernier coup du combo**. Les autres coups (premiers coups du combo, sorts, orbes, gouttes) font leurs
+  dégâts, mais l'ennemi continue son attaque : il faut esquiver.
+
+**Notions apprises**
+- **Une information de plus dans le message** : le `Coup` porte maintenant `interrompt` (vrai ou faux).
+  Le joueur le remplit dans `preparer_coup()` (par où passent tous ses coups), et l'ennemi le lit dans
+  `recevoir_coup()`. Les deux scripts ne se connaissent pas : ils se parlent par le coup.

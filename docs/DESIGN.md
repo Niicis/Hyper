@@ -438,8 +438,11 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 - Salles de la Crypte (étape 52) : corbeaux (souvent), spectres, nécromanciens (plus rares).
 - Le joueur peut porter des statuts : étourdi, il ne peut plus bouger, attaquer ni rouler.
 - Avant de frapper, un ennemi **s'allume** et sa zone d'attaque apparaît au sol : le joueur peut esquiver.
-- Pour le prototype, chaque coup reçu **interrompt** l'ennemi (étourdissement court). À rééquilibrer
-  plus tard (certains ennemis pourraient résister).
+- Depuis l'étape 76 (choix du 01/12/2026), seuls les **gros coups** du joueur **interrompent** l'ennemi
+  (étourdissement court) : l'**attaque chargée**, la **spéciale** et le **dernier coup du combo** (pour
+  l'arme de jet : le 3e lancer). Les premiers coups du combo, les sorts, les orbes et les gouttes font leurs
+  dégâts sans l'interrompre. Les boss et le golem ne sont jamais interrompus ; l'étourdissement de la
+  foudre marche toujours.
 
 ---
 

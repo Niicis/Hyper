@@ -99,8 +99,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Maison de monstres** : chance (1/10), vagues × 2 ; récompense : un coffre de statistique depuis
   l'étape 75 (2 coffres au trésor dans une salle au trésor) ; mini-boss à équilibrer (chiffres gardés le 01/12/2026).
   Pour la tester : mettre « Chance » à 1 dans `donnees/evenements/maison_de_monstres.tres`.
-- **Étourdissement à chaque coup** : pour le prototype, chaque coup interrompt l'ennemi. À revoir
-  (certains ennemis pourraient résister, sinon le joueur peut les « bloquer » en frappant sans arrêt).
+- **Interruption des ennemis** : depuis l'étape 76, seuls les gros coups (chargée, spéciale, dernier coup du
+  combo) interrompent. À surveiller : les ennemis sont-ils devenus trop dangereux au corps à corps ?
 - **Déplacement des ennemis** : ils foncent tout droit et peuvent rester coincés derrière un pilier
   (il faudra un vrai calcul de chemin).
 - **Apparition des ennemis** : ils apparaissent d'un coup, sans prévenir, parfois près du joueur.

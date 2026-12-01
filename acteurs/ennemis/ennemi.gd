@@ -50,6 +50,12 @@ const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 ## Éléments sans effet sur lui : leurs statuts ne sont pas posés (« Immunisé »).
 @export var immunites: Array[Element] = []
 
+@export_group("Apparition")
+## Temps (s) pendant lequel il « sort de terre » à son arrivée : un cercle au sol l'annonce et
+## il grandit ; pendant ce temps, il ne bouge pas, n'attaque pas et ne peut pas être touché.
+## 0 = il apparaît d'un coup.
+@export var duree_apparition: float = 0.9
+
 @export_group("Fantôme")
 ## Si coché : il passe à travers les obstacles (ou au-dessus) et flotte (il ne tombe pas) :
 ## un fantôme (spectre), ou une créature qui vole (corbeau). Il reste quand même dans la salle.
@@ -60,6 +66,8 @@ const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 @export_range(0.1, 1.0) var opacite: float = 1.0
 
 var etat: Etat = Etat.POURSUITE
+# Temps restant avant la fin de son apparition (voir duree_apparition) ; 0 = il est arrivé.
+var temps_apparition: float = 0.0
 var temps_dans_etat: float = 0.0
 # L'attaque en train d'être préparée ou portée.
 var attaque_en_cours: Attaque = null
@@ -100,10 +108,30 @@ func _ready() -> void:
 		materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	# On « branche » le signal « mort » des points de vie sur notre fonction _mourir.
 	points_de_vie.mort.connect(_mourir)
+	if duree_apparition > 0.0:
+		_commencer_apparition()
+
+
+# Il sort de terre : un cercle de sa couleur au sol, et son corps grandit (après un instant).
+func _commencer_apparition() -> void:
+	temps_apparition = duree_apparition
+	add_child(CercleApparition.creer(couleur.lightened(0.25), duree_apparition))
+	var echelle := corps.scale
+	corps.scale = echelle * 0.05
+	var animation := create_tween()
+	animation.tween_interval(duree_apparition * 0.35)
+	# TRANS_BACK : il grandit un peu trop, puis revient à sa taille (un petit « pop »).
+	animation.tween_property(corps, "scale", echelle, duree_apparition * 0.65) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _physics_process(delta: float) -> void:
 	if etat == Etat.MORT:
+		return
+	# Il apparaît encore : il ne fait rien d'autre.
+	if temps_apparition > 0.0:
+		temps_apparition -= delta
+		_mettre_a_jour_visuel()
 		return
 	temps_dans_etat += delta
 	temps_flash = maxf(temps_flash - delta, 0.0)
@@ -274,7 +302,7 @@ func direction_regard() -> Vector3:
 
 # Appelée par une attaque du joueur qui nous touche.
 func recevoir_coup(coup: Coup) -> void:
-	if etat == Etat.MORT:
+	if etat == Etat.MORT or temps_apparition > 0.0:
 		return
 	# Intangible (un spectre qui prépare son attaque) : le coup le traverse.
 	if est_intangible():
@@ -427,4 +455,4 @@ func est_intangible() -> bool:
 
 # Les projectiles demandent s'ils peuvent le toucher (pas mort, pas intangible).
 func peut_etre_touche() -> bool:
-	return etat != Etat.MORT and not est_intangible()
+	return etat != Etat.MORT and not est_intangible() and temps_apparition <= 0.0

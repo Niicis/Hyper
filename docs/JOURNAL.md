@@ -1493,3 +1493,22 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Demander un chemin** : `NavigationServer3D.map_get_path(carte, départ, arrivée, true)` renvoie la liste
   des points à suivre. L'ennemi vise le prochain point ; une fois à moins de 0,4 m, il passe au suivant.
 - **Ne pas tout recalculer à chaque image** : le chemin est gardé 0,25 s avant d'être recalculé.
+
+---
+
+## Étape 78 (peaufinage n° 44 et 49) : Les ennemis sortent de terre
+
+**Ce qu'on a fait**
+- Avant, les ennemis apparaissaient d'un coup, sans prévenir, parfois juste à côté de toi.
+- Maintenant, chaque ennemi **sort de terre** en 0,9 s : un **cercle de sa couleur** se resserre au sol,
+  puis son corps grandit avec un petit « pop ». Pendant ce temps, il ne bouge pas, n'attaque pas et ne
+  peut pas être touché.
+- Les vagues apparaissent aux points d'apparition situés à **au moins 5 m** de toi (s'il y en a).
+- Les **créatures invoquées** (loups, squelettes...) et les boss ont le même effet.
+
+**Notions apprises**
+- **Un état de plus, sans toucher aux autres** : tant que `temps_apparition` est positif, l'ennemi
+  s'arrête au début de `_physics_process()` (« return ») : son comportement habituel ne s'exécute pas.
+- **Un Tween** anime une propriété toute seule : ici la taille du corps (`scale`), après une attente
+  (`tween_interval`). `TRANS_BACK` fait dépasser un peu la taille finale avant d'y revenir.
+- **Un effet qui se détruit tout seul** : le cercle compte son temps et appelle `queue_free()` à la fin.

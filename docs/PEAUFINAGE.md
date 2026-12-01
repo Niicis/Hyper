@@ -103,7 +103,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   combo) interrompent. À surveiller : les ennemis sont-ils devenus trop dangereux au corps à corps ?
 - **Déplacement des ennemis** : calcul de chemin depuis l'étape 77 (ils contournent les piliers). Les gros
   ennemis (boss) peuvent encore frotter les coins : la carte est calculée pour un ennemi de 0,5 m de rayon.
-- **Apparition des ennemis** : ils apparaissent d'un coup, sans prévenir, parfois près du joueur.
+- **Apparition des ennemis** : annoncée depuis l'étape 78 (cercle au sol, 0,9 s, pas à moins de 5 m du
+  joueur s'il y a d'autres points). Durée à régler (`Ennemi.duree_apparition`).
 - **Archer** : il recule tout droit, même vers un mur ; il tire même si un pilier le sépare du joueur.
 - **Projectiles** : la flèche est une simple boule lumineuse.
 - **Course du loup-garou** (seconde phase) : cercle de 8 m à 12 m/s (1 à 3 s tirées au hasard, demi-tours
@@ -113,7 +114,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Glacier** : équilibrage des loups, golems, esprits et du loup-garou (900 PV, morsure 35, appel de
   la meute toutes les 14 s). Ils gardent des formes simples (capsules, blocs).
 - **Mini-boss énervé** : équilibrage (seuil 50 %, +25 % de vitesse, dégâts et rythme de l'onde de choc,
-  fréquence et nombre d'invocations). Les créatures apparaissent d'un coup, sans effet.
+  fréquence et nombre d'invocations) : chiffres gardés le 01/12/2026. Les créatures invoquées sortent de
+  terre avec un cercle depuis l'étape 78.
 
 ## Images
 - Les emojis servent d'images aux sorts et aux objets en attendant de vraies icônes. La police ne

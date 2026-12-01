@@ -14,6 +14,9 @@ signal vague_lancee(numero: int, total: int)
 signal mini_boss_apparu(mini_boss: Ennemi)
 signal terminee
 
+# Les ennemis n'apparaissent pas à moins de cette distance du joueur (s'il y a d'autres points).
+const DISTANCE_APPARITION_MIN: float = 5.0
+
 ## Où le joueur arrive dans la salle.
 @export var point_depart: Marker3D
 ## Le nœud dont les enfants (des Marker3D) indiquent où les ennemis apparaissent.
@@ -98,7 +101,7 @@ func _lancer_vague() -> void:
 		push_warning("Salle : il manque les ennemis (type de salle) ou les points d'apparition.")
 		return
 	# On mélange les points d'apparition pour varier d'une vague à l'autre.
-	var points := points_apparition.get_children()
+	var points := _points_loin_du_joueur()
 	points.shuffle()
 	for i in nombre:
 		var point := points[i % points.size()] as Node3D
@@ -110,6 +113,20 @@ func _lancer_vague() -> void:
 		if i >= points.size():
 			decalage = Vector3(randf_range(-1.0, 1.0), 0.0, randf_range(-1.0, 1.0))
 		_faire_apparaitre(scene, point.global_position + decalage)
+
+
+# Les points d'apparition à au moins DISTANCE_APPARITION_MIN du joueur (tous, s'il n'y en a aucun).
+func _points_loin_du_joueur() -> Array[Node]:
+	var points := points_apparition.get_children()
+	var joueur := get_tree().get_first_node_in_group(&"joueur") as Node3D
+	if joueur == null:
+		return points
+	var loin: Array[Node] = []
+	for point in points:
+		var distance := (point as Node3D).global_position.distance_to(joueur.global_position)
+		if distance >= DISTANCE_APPARITION_MIN:
+			loin.append(point)
+	return loin if not loin.is_empty() else points
 
 
 # Fabrique un ennemi de cette scène et le place à cette position.

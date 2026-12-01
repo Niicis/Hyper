@@ -438,6 +438,10 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 - Salles de la Crypte (étape 52) : corbeaux (souvent), spectres, nécromanciens (plus rares).
 - Le joueur peut porter des statuts : étourdi, il ne peut plus bouger, attaquer ni rouler.
 - Avant de frapper, un ennemi **s'allume** et sa zone d'attaque apparaît au sol : le joueur peut esquiver.
+- **Apparition** (étape 78) : chaque ennemi (vagues, mini-boss, boss, créatures invoquées) « sort de terre »
+  en **0,9 s** : un cercle de sa couleur se resserre au sol et son corps grandit. Pendant ce temps, il ne
+  bouge pas, n'attaque pas et ne peut pas être touché. Les vagues apparaissent aux points situés à
+  **au moins 5 m** du joueur (s'il y en a).
 - **Calcul de chemin** (étape 77) : chaque salle calcule à son arrivée la surface où l'on peut marcher
   (`CarteNavigation`) ; les ennemis qui marchent suivent un chemin qui contourne les piliers (recalculé
   4 fois par seconde). Spectres et corbeaux, qui passent à travers ou au-dessus, vont tout droit.

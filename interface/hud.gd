@@ -352,7 +352,7 @@ func _bonus_de_l_element(element: Element, a_eviter: Array = []) -> Array[Bonus]
 		var son_element := _element_du_bonus(bonus)
 		if son_element == element:
 			de_l_element.append(bonus)
-		elif son_element == null and not bonus is BonusGeneral:
+		elif son_element == null and not bonus.est_general():
 			sans_element.append(bonus)
 	_melanger_en_evitant(de_l_element, a_eviter)
 	_melanger_en_evitant(sans_element, a_eviter)
@@ -387,7 +387,7 @@ func _afficher_bonus_de_l_element(element: Element) -> void:
 func _bonus_generaux(a_eviter: Array = []) -> Array[Bonus]:
 	var generaux: Array[Bonus] = []
 	for bonus in catalogue.disponibles_pour(joueur.bonus_obtenus, joueur):
-		if bonus is BonusGeneral:
+		if bonus.est_general():
 			generaux.append(bonus)
 	_melanger_en_evitant(generaux, a_eviter)
 	return generaux.slice(0, NOMBRE_DE_CHOIX)
@@ -579,7 +579,7 @@ func _creer_carte_generale() -> Button:
 	else:
 		carte.custom_minimum_size = Vector2(280, 190)
 	carte.text = "BONUS SIMPLES\n%s Général\n\n%s\n\n%s" % [
-		ICONE_GENERAL, "Vie, dégâts, vitesse ou recharge.", "Cumulables sans limite"
+		ICONE_GENERAL, "Vie, dégâts, vitesse, recharge, portée...", "Souvent cumulables"
 	]
 	_styliser_carte(carte, COULEUR_GENERAL)
 	return carte

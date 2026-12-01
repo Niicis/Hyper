@@ -288,7 +288,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   |---|---|---|
   | 🌊 Ressac | l'eau | Chaque ennemi touché par l'**attaque chargée** laisse une **orbe d'eau** |
   | ✨ Pas de l'éclair | la foudre | La roulade revient **30 % plus vite** ; chaque roulade pose **1 charge de foudre** sur l'ennemi le plus proche (10 m) |
-  | 🎯 Allonge | rien | L'**attaque chargée** porte **50 % plus loin** (zone plus grande au corps à corps, projectiles qui vont plus loin) |
+  | 🎯 Allonge | rien | L'**attaque chargée** porte **50 % plus loin** (zone plus grande au corps à corps, projectiles qui vont plus loin). Depuis l'étape 100, elle est **derrière la carte « Général »** (une seule fois) |
   Un bonus déjà pris n'est plus proposé.
 - **Tout repart à zéro à chaque partie** (niveau 1, aucun élément).
 

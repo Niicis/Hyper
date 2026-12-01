@@ -1841,3 +1841,16 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Changer une récompense sans toucher au code** : il suffit de changer la scène choisie dans le fichier de
   l'événement (`maison_de_monstres.tres`, réglage « Coffre Sans Tresor »).
+
+---
+
+## Étape 100 : L'Allonge rejoint les bonus généraux
+
+**Ce qu'on a fait**
+- L'amélioration **🎯 Allonge** (attaque chargée 50 % plus loin) est maintenant proposée derrière la carte
+  **« Général »** de la montée de niveau, avec Vigueur, Puissance, Agilité et Concentration. Elle ne se
+  prend qu'une fois (elle n'est pas cumulable).
+
+**Notions apprises**
+- **Une case pour ranger** : `dans_general`, cochée dans `allonge.tres`, et une fonction `est_general()` que
+  le HUD utilise pour trier les bonus (les bonus généraux répondent toujours « oui »).

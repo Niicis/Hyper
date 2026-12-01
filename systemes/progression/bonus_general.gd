@@ -34,3 +34,7 @@ func categorie() -> String:
 
 func est_cumulable() -> bool:
 	return true
+
+
+func est_general() -> bool:
+	return true

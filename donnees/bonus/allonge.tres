@@ -10,3 +10,4 @@ nom = "Allonge"
 description = "Ton attaque chargée porte 50 % plus loin (zone plus grande, ou projectiles qui vont plus loin)."
 couleur = Color(1, 0.8, 0.45, 1)
 icone = "🎯"
+dans_general = true

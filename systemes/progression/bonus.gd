@@ -12,6 +12,9 @@ extends Resource
 ## Son « image » : un emoji (ex. 🏆). Il doit faire partie de la police des emojis
 ## (voir interface/polices/LISEZMOI.md).
 @export var icone: String = ""
+## Si coché : ce bonus de niveau est rangé derrière la carte « Général » (avec les bonus
+## simples), et non avec un élément. Ex. l'amélioration Allonge.
+@export var dans_general: bool = false
 
 
 # Applique le bonus au joueur. Les classes filles remplacent cette fonction.
@@ -40,6 +43,12 @@ func contenu_a_debloquer() -> Resource:
 # Les classes filles remplacent cette fonction.
 func categorie() -> String:
 	return "Bonus"
+
+
+# Ce bonus est-il proposé derrière la carte « Général » de la montée de niveau ?
+# (Les bonus généraux : toujours ; les autres : si « dans_general » est coché.)
+func est_general() -> bool:
+	return dans_general
 
 
 # Peut-on prendre ce bonus plusieurs fois pendant une partie ? Non, en général ;

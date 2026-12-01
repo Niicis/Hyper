@@ -48,6 +48,11 @@ var objets: Array[Objet] = []
 var coups_par_element: Dictionary = {}
 # Multiplie la durée des malus que le joueur pose sur les ennemis (objet Sablier ensorcelé).
 var facteur_duree_statuts: float = 1.0
+# Multiplie en plus la durée des étourdissements (statuts qui immobilisent ; Marteau sonnant).
+var facteur_duree_etourdissements: float = 1.0
+# Multiplie le maximum de cumuls de certains malus : { tag du statut -> multiplicateur }
+# (ex. { &"brulure": 2 } avec la Chandelle infernale).
+var multiplicateurs_cumuls: Dictionary = {}
 # Bonus généraux de la montée de niveau (BonusGeneral), cumulés pendant la partie :
 # les dégâts de tous nos coups sont multipliés par facteur_degats (1,16 = +16 %),
 # la vitesse de marche augmente de bonus_vitesse (0,12 = +12 %),

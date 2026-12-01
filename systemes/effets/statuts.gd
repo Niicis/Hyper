@@ -60,27 +60,43 @@ func appliquer(
 		actifs[statut.tag] = actif
 	actif.source = source
 	actif.element = element
-	actif.temps_restant = (statut.duree + duree_en_plus) * _facteur_duree(source)
-	actif.cumuls = mini(actif.cumuls + maxi(nombre_cumuls, 1), cumuls_max_de(statut))
+	actif.temps_restant = (statut.duree + duree_en_plus) * _facteur_duree(source, statut)
+	var maximum := _cumuls_max_pour(statut, source)
+	actif.cumuls = mini(actif.cumuls + maxi(nombre_cumuls, 1), maximum)
 	# Maximum de cumuls atteint : les cumuls disparaissent et déclenchent un autre statut.
-	if statut.statut_au_max != null and actif.cumuls >= cumuls_max_de(statut):
+	if statut.statut_au_max != null and actif.cumuls >= maximum:
 		_retirer(statut.tag)
 		if source is Joueur:
 			Statistiques.noter_declenchement(element)
 		appliquer(statut.statut_au_max, source, element)
 	# Ou bien le statut « éclate » (mouillé : des gouttes partent vers les ennemis proches).
-	elif statut.scene_eclatement != null and actif.cumuls >= cumuls_max_de(statut):
+	elif statut.scene_eclatement != null and actif.cumuls >= maximum:
 		_eclater(actif)
 		_retirer(statut.tag)
 	_mettre_a_jour_textes()
 
 
 # Les malus posés par le joueur sur un ennemi peuvent durer plus longtemps
-# (objet Sablier ensorcelé : × 2). Les autres statuts gardent leur durée normale.
-func _facteur_duree(source: Node3D) -> float:
+# (objet Sablier ensorcelé : × 2 ; et les étourdissements, objet Marteau sonnant : × 2).
+# Les autres statuts gardent leur durée normale.
+func _facteur_duree(source: Node3D, statut: Statut) -> float:
+	if not (is_instance_valid(source) and source is Joueur and get_parent() is Ennemi):
+		return 1.0
+	var joueur := source as Joueur
+	var facteur := joueur.facteur_duree_statuts
+	if statut.immobilise:
+		facteur *= joueur.facteur_duree_etourdissements
+	return facteur
+
+
+# Le maximum de cumuls de ce statut, posé par cette source : un objet du joueur peut
+# l'augmenter (ex. la Chandelle infernale : brûlure × 2).
+func _cumuls_max_pour(statut: Statut, source: Node3D) -> int:
+	var maximum := cumuls_max_de(statut)
 	if is_instance_valid(source) and source is Joueur and get_parent() is Ennemi:
-		return (source as Joueur).facteur_duree_statuts
-	return 1.0
+		var multiplicateurs := (source as Joueur).multiplicateurs_cumuls
+		maximum *= int(multiplicateurs.get(statut.tag, 1))
+	return maximum
 
 
 # Le nombre de cumuls maximum de ce statut SUR CE personnage (qui peut être plus résistant).
@@ -335,7 +351,7 @@ func _mettre_a_jour_textes() -> void:
 		var actif := valeur as StatutActif
 		var texte := actif.statut.nom
 		if actif.statut.cumuls_max > 1:
-			texte += " %d/%d" % [actif.cumuls, cumuls_max_de(actif.statut)]
+			texte += " %d/%d" % [actif.cumuls, _cumuls_max_pour(actif.statut, actif.source)]
 		actif.etiquette.text = texte
 		actif.etiquette.position = Vector3(0.0, hauteur_textes + ECART_TEXTES * rang, 0.0)
 		rang += 1

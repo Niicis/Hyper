@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ObjetDureeStatuts" format=3 uid="uid://dkm6io12xpy8v"]
+
+[ext_resource type="Script" uid="uid://co136emvk0r6x" path="res://systemes/objets/objet_duree_statuts.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+multiplicateur = 2.0
+seulement_etourdissements = true
+prix = 90
+nom = "Marteau sonnant"
+description = "Les étourdissements que tu poses sur les ennemis durent deux fois plus longtemps (ex. la foudre : 2 s au lieu de 1)."
+couleur = Color(0.85, 0.85, 0.75, 1)
+icone = "🔨"

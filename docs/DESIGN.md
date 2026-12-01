@@ -160,6 +160,8 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | 🔮 Lentille du mage | Projectiles | Les **projectiles des sorts et des éléments** (boule de feu, torrent, gouttes d'eau du Mouillé...) font **+50 % de dégâts**. Pas ceux de l'arme (shurikens, kunai, pièges de l'arme de jet) | 90 |
 | 🐉 Écaille de dragon | Zone | Dans une **zone de feu** (Tourbillon de feu, Bottes de braise, Boule de feu niv. 3), le joueur regagne **1 PV toutes les 0,5 s** (une seule fois même dans plusieurs zones) | 90 |
 | 🌋 Cœur de volcan | Zone | Dans une **zone de feu**, les **coups de feu** du joueur font **+20 % de dégâts** (pas la brûlure dans le temps) | 90 |
+| 🔨 Marteau sonnant (étape 96) | Neutre | Les **étourdissements** que le joueur pose sur les ennemis durent **2 fois plus longtemps** (foudre : 2 s au lieu de 1 ; × 4 avec le Sablier) | 90 |
+| 🕯 Chandelle infernale (étape 96) | Feu | La **brûlure** que pose le joueur peut monter jusqu'à **20 cumuls** au lieu de 10 (2 fois plus de dégâts au maximum) | 90 |
 | 💙 Source vive (étape 85) | Effet déclenché | À **chaque soin reçu** (orbe, Sangsue, Coupe, Vigueur...), une **goutte d'eau** jaillit du joueur et file vers l'ennemi le plus proche (6 dégâts ; 15 m au plus ; une goutte toutes les 0,3 s au plus) | 90 |
 | 🪄 Baguette vorace | Sort | Chaque ennemi que le joueur **achève** retire de l'attente de son sort **30 % de la recharge totale** (ex. Boule de feu, 12 s : 3,6 s de moins ; depuis l'étape 90, avant : 1 utilisation rendue) | 90 |
 | 📜 Parchemin d'écho | Sort | Les **sorts offensifs** ont **une utilisation de plus** (Torrent : 3 ; boule de feu, bourrasque : 2). Sans effet sur un sort d'amélioration (Surcharge) ; proposé seulement si le sort actuel est offensif | 90 |
@@ -196,7 +198,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Fiole d'averse | 35 |
   | Gantelets de force | 35 |
   | Baguette vorace | 40 |
-  | Écaille de dragon, Cœur de volcan, Source vive | 35 |
+  | Écaille de dragon, Cœur de volcan, Source vive, Marteau sonnant, Chandelle infernale | 35 |
   | Sort Surcharge | 40 |
 - **Au départ** : l'épée et le sort Boule de feu seulement, **aucun objet**. Les bonus d'éléments
   (cartes de niveau) restent tous disponibles.

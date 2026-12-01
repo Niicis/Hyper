@@ -1778,3 +1778,19 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Un objet qui change une caractéristique** : en le prenant (`appliquer()`), il multiplie la `distance` et
   la `duree` du composant Roulade du joueur. Comme le joueur est recréé à chaque partie, l'effet ne dure que
   la partie.
+
+---
+
+## Étape 96 : Deux nouveaux objets, Marteau sonnant et Chandelle infernale
+
+**Ce qu'on a fait**
+- **🔨 Marteau sonnant** (90 or ; 35 Essence) : les **étourdissements** que tu poses sur les ennemis durent
+  **2 fois plus longtemps** (la foudre : 2 s au lieu de 1).
+- **🕯 Chandelle infernale** (90 or ; 35 Essence) : la **brûlure** peut monter jusqu'à **20 cumuls** au lieu
+  de 10. L'étiquette au-dessus de l'ennemi affiche « Brûlure 15/20 ».
+
+**Notions apprises**
+- **Réutiliser un script d'objet** : le Marteau sonnant est un `ObjetDureeStatuts`, comme le Sablier, avec une
+  case de plus (« seulement les étourdissements »).
+- **Un dictionnaire** (`multiplicateurs_cumuls`) : il associe une clé (le tag du statut, `&"brulure"`) à une
+  valeur (× 2). Le composant Statuts de l'ennemi le lit quand le joueur pose un malus.

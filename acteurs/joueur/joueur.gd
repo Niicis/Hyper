@@ -47,6 +47,13 @@ var objets: Array[Objet] = []
 var coups_par_element: Dictionary = {}
 # Multiplie la durée des malus que le joueur pose sur les ennemis (objet Sablier ensorcelé).
 var facteur_duree_statuts: float = 1.0
+# Bonus généraux de la montée de niveau (BonusGeneral), cumulés pendant la partie :
+# les dégâts de tous nos coups sont multipliés par facteur_degats (1,16 = +16 %),
+# la vitesse de marche augmente de bonus_vitesse (0,12 = +12 %),
+# et les recharges (spéciale, sort) sont multipliées par facteur_recharge (0,85 = 15 % de moins).
+var facteur_degats: float = 1.0
+var bonus_vitesse: float = 0.0
+var facteur_recharge: float = 1.0
 # L'or de la partie (il repart à zéro à chaque partie).
 var or_possede: int = 0
 # Vitesse due à un coup reçu ; elle diminue toute seule.
@@ -80,7 +87,8 @@ func _physics_process(delta: float) -> void:
 
 	# 2. Vitesse horizontale = notre marche + l'élan (attaque, roulade) + le recul d'un coup reçu.
 	# Les statuts peuvent ralentir la marche.
-	var vitesse_marche := vitesse * facteur_vitesse * statuts.facteur_vitesse()
+	var vitesse_marche := vitesse * (1.0 + bonus_vitesse) * facteur_vitesse \
+		* statuts.facteur_vitesse()
 	velocity.x = direction.x * vitesse_marche + elan.x + recul.x
 	velocity.z = direction.z * vitesse_marche + elan.z + recul.z
 	# move_toward() rapproche le recul de zéro : il s'éteint en douceur.
@@ -244,6 +252,8 @@ func depenser_or(montant: int) -> bool:
 # Juste avant qu'un de nos coups parte : les objets peuvent le modifier.
 func preparer_coup(coup: Coup, partie: int, numero: int) -> void:
 	coup.partie = partie
+	# Les bonus généraux « dégâts » comptent pour tous nos coups.
+	coup.degats *= facteur_degats
 	for objet in objets:
 		objet.modifier_coup(self, coup, partie, numero)
 

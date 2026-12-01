@@ -66,7 +66,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - ~~la structure en trois mondes et le décor de la Crypte~~ (étape 36) ;
   - ~~les ennemis de la Crypte~~ (étapes 49 à 52 : corbeau, spectre, nécromancien et ses squelettes) ;
   - ~~le boss de la Crypte : le **Vampire**~~ (étape 55) ;
-  - des bonus de niveau simples (PV, dégâts, vitesse), pour qu'une longue partie propose toujours des cartes.
+  - ~~des bonus de niveau simples (PV, dégâts, vitesse, recharge), pour qu'une longue partie propose
+    toujours des cartes~~ (étape 72 : carte « Général », bonus cumulables).
+  - L'élément Ombre : **reporté au peaufinage** (décision du 01/12/2026).
   (Étape 16 : 2 nouveaux objets, le mini-boss s'énerve, des emojis pour les sorts et objets.)
 - ~~Progression entre les parties : l'Essence (monnaie permanente) et la Collectionneuse (débloquer
   armes, sorts et objets).~~ (étape 15)

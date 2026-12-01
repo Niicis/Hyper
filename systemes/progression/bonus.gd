@@ -42,6 +42,12 @@ func categorie() -> String:
 	return "Bonus"
 
 
+# Peut-on prendre ce bonus plusieurs fois pendant une partie ? Non, en général ;
+# les bonus « généraux » (BonusGeneral : vie, dégâts...) remplacent cette fonction.
+func est_cumulable() -> bool:
+	return false
+
+
 # Peut-on proposer ce bonus au joueur ? (Un objet déjà possédé, ou le sort qu'il
 # a déjà, ne sont pas proposés.) Les classes filles peuvent remplacer cette fonction.
 func est_disponible(_joueur: Joueur) -> bool:

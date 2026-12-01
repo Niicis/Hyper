@@ -14,12 +14,16 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Couleur d'une attaque à deux éléments** : si une partie du set porte le feu ET la foudre, la zone
   et la lame n'affichent que la couleur du dernier élément ajouté.
 
+- **Nouvel élément : l'Ombre** (prévu pour la Crypte, mis de côté le 01/12/2026) : son statut, ses
+  3 bonus (combo, attaque chargée, spéciale), ses améliorations, et un sort.
+
 - **Terrain réactif** : l'herbe que le feu brûle, les flaques que la foudre électrifie, la glace qui fait
   glisser… Reporté au peaufinage à l'étape 8 (jalon 3).
 
 ## Bonus et progression
-- **Autres sortes de bonus de niveau** (améliorations de PV, dégâts, vitesse, recharge ; soin) :
-  écartés à l'étape 5, à reconsidérer.
+- **Bonus généraux** (étape 72 : Vigueur +15 PV, Puissance +8 % dégâts, Agilité +6 % vitesse,
+  Concentration -8 % recharge, cumulables sans limite) : valeurs à équilibrer ; une vitesse très élevée
+  après beaucoup de prises ; peut-être d'autres bonus (soin, roulade…).
 - **Équilibrage** des valeurs : dégâts et rythme de l'épée, points de vie, expérience par ennemi et
   par niveau, brûlure (5/s par cumul, 10 cumuls au plus, pendant 3 s : très forte, et le joueur
   peut lui aussi cumuler la brûlure des élémentaires de feu), foudre (5 charges, 1 s d'étourdissement, 4 s avant effacement),
@@ -35,7 +39,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Vendre un niveau** (10 or × niveau) : prix à équilibrer avec ceux du Shopper.
 - **Montée de niveau en deux étapes** (étape 48) : 2 éléments proposés (sur 4, depuis l'étape 53) ; les bonus sans élément
   (Allonge) ne viennent qu'en complément. À revoir : nombre d'éléments, place des bonus généraux.
-- **Plus de 6 niveaux** dans une partie : une fois les 6 bonus pris, les niveaux suivants ne proposent plus rien.
+- **Plus de 6 niveaux** dans une partie : réglé à l'étape 72 (la carte « Général » est toujours proposée).
 
 ## Maîtrise des armes
 - **Seuils de déblocage** des coups (30, 80, 150, 250) volontairement rapides pour les tests : à ralentir.

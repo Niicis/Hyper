@@ -17,7 +17,11 @@
 [ext_resource type="Resource" uid="uid://dwv2lcxb6vsd5" path="res://donnees/bonus/ressac.tres" id="15_ressac"]
 [ext_resource type="Resource" uid="uid://by1dcgtpbq0hh" path="res://donnees/bonus/pas_de_l_eclair.tres" id="16_pas_de_l_eclair"]
 [ext_resource type="Resource" uid="uid://cfotwrl7631hw" path="res://donnees/bonus/allonge.tres" id="17_allonge"]
+[ext_resource type="Resource" uid="uid://bxvcwjxj164tj" path="res://donnees/bonus/vigueur.tres" id="18_vigueur"]
+[ext_resource type="Resource" uid="uid://b6bceyhk50s6s" path="res://donnees/bonus/puissance.tres" id="19_puissance"]
+[ext_resource type="Resource" uid="uid://btsjiqd2tmpnr" path="res://donnees/bonus/agilite.tres" id="20_agilite"]
+[ext_resource type="Resource" uid="uid://csv72dsjjuwfn" path="res://donnees/bonus/concentration.tres" id="21_concentration"]
 
 [resource]
 script = ExtResource("1_script")
-bonus = Array[ExtResource("2_bonus")]([ExtResource("3_feu_combo"), ExtResource("4_feu_chargee"), ExtResource("5_feu_speciale"), ExtResource("6_foudre_combo"), ExtResource("7_foudre_chargee"), ExtResource("8_foudre_speciale"), ExtResource("9_vent_combo"), ExtResource("10_vent_chargee"), ExtResource("11_vent_speciale"), ExtResource("12_eau_combo"), ExtResource("13_eau_chargee"), ExtResource("14_eau_speciale"), ExtResource("15_ressac"), ExtResource("16_pas_de_l_eclair"), ExtResource("17_allonge")])
+bonus = Array[ExtResource("2_bonus")]([ExtResource("3_feu_combo"), ExtResource("4_feu_chargee"), ExtResource("5_feu_speciale"), ExtResource("6_foudre_combo"), ExtResource("7_foudre_chargee"), ExtResource("8_foudre_speciale"), ExtResource("9_vent_combo"), ExtResource("10_vent_chargee"), ExtResource("11_vent_speciale"), ExtResource("12_eau_combo"), ExtResource("13_eau_chargee"), ExtResource("14_eau_speciale"), ExtResource("15_ressac"), ExtResource("16_pas_de_l_eclair"), ExtResource("17_allonge"), ExtResource("18_vigueur"), ExtResource("19_puissance"), ExtResource("20_agilite"), ExtResource("21_concentration")])

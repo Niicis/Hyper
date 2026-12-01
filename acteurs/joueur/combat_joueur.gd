@@ -187,7 +187,7 @@ func _lancer_speciale() -> void:
 	demande_suivante = false
 	demande_speciale = false
 	index_combo = 0
-	recharge_speciale = arme.recharge_speciale
+	recharge_speciale = _duree_recharge_speciale()
 	# Si un coup du combo se terminait, on le coupe net (comme la roulade).
 	joueur.elan = Vector3.ZERO
 	joueur.peut_tourner = true
@@ -369,7 +369,12 @@ func _quand_projectile_touche(cible: Node3D, lancer: Dictionary) -> void:
 func progression_recharge_speciale() -> float:
 	if arme == null or arme.recharge_speciale <= 0.0:
 		return 1.0
-	return 1.0 - recharge_speciale / arme.recharge_speciale
+	return clampf(1.0 - recharge_speciale / _duree_recharge_speciale(), 0.0, 1.0)
+
+
+# La recharge de la spéciale, raccourcie par les bonus généraux « recharge ».
+func _duree_recharge_speciale() -> float:
+	return arme.recharge_speciale * joueur.facteur_recharge
 
 
 # Distance de tir du combo (0 pour une arme de corps à corps) : sert à l'aide à la visée.

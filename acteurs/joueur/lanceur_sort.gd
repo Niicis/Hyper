@@ -115,7 +115,7 @@ func _physics_process(delta: float) -> void:
 		recharge_restante -= delta
 		if recharge_restante <= 0.0:
 			charges += 1
-			recharge_restante = sort.recharge if charges < charges_max() else 0.0
+			recharge_restante = _duree_recharge() if charges < charges_max() else 0.0
 	if temps_visuel > 0.0:
 		temps_visuel -= delta
 		if temps_visuel <= 0.0:
@@ -137,7 +137,7 @@ func lancer() -> void:
 	charges -= 1
 	# Le compte à rebours de la prochaine utilisation démarre (s'il ne tourne pas déjà).
 	if recharge_restante <= 0.0:
-		recharge_restante = sort.recharge
+		recharge_restante = _duree_recharge()
 	# Sort d'amélioration : un statut sur le joueur lui-même.
 	if sort.statut_lanceur != null:
 		joueur.statuts.appliquer(sort.statut_lanceur, joueur)
@@ -255,4 +255,9 @@ func _mettre_a_jour_echos(delta: float) -> void:
 func progression_recharge() -> float:
 	if sort == null or sort.recharge <= 0.0 or charges >= charges_max():
 		return 1.0
-	return 1.0 - recharge_restante / sort.recharge
+	return clampf(1.0 - recharge_restante / _duree_recharge(), 0.0, 1.0)
+
+
+# La recharge du sort, raccourcie par les bonus généraux « recharge ».
+func _duree_recharge() -> float:
+	return sort.recharge * joueur.facteur_recharge

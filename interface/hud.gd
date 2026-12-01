@@ -26,6 +26,9 @@ const DELAI_ECRAN_MORT: float = 1.2
 const NOMBRE_DE_CHOIX: int = 3
 # Montée de niveau : nombre d'éléments proposés à la 1re étape.
 const NOMBRE_D_ELEMENTS: int = 2
+# La carte « Général » (bonus simples et cumulables : vie, dégâts...), à côté des éléments.
+const ICONE_GENERAL: String = "⭐"
+const COULEUR_GENERAL: Color = Color(0.95, 0.88, 0.65)
 # Tous les combien de niveaux le sort peut s'améliorer (10 : aux niveaux 10 et 20).
 const NIVEAUX_PAR_AMELIORATION_SORT: int = 10
 # Relances (nouveau tirage des cartes, niveaux et trésors) permises pendant une partie.
@@ -74,6 +77,9 @@ var offres_affichees: Array[Bonus] = []
 var elements_affiches: Array[Element] = []
 # L'élément choisi à la 1re étape (pour relancer les améliorations de cet élément) ; null sinon.
 var element_choisi: Element = null
+# 1re étape : la carte « Général » est-elle proposée ? 2e étape : a-t-elle été choisie ?
+var general_propose: bool = false
+var general_choisi: bool = false
 # Le catalogue du coffre ouvert (pour relancer les trésors).
 var catalogue_tresor_actuel: CatalogueBonus = null
 # Relances qu'il reste (le HUD est recréé à chaque partie : on repart à 3).
@@ -269,12 +275,16 @@ func _quand_niveau_gagne(_niveau: int) -> void:
 
 
 # Une montée de niveau se fait en deux étapes :
-# 1. choisir un élément parmi 2 tirés au hasard (ceux qui ont encore des bonus à prendre) ;
-# 2. choisir 1 amélioration parmi 3 de cet élément (voir _choisir_element).
+# 1. choisir un élément parmi 2 tirés au hasard (ceux qui ont encore des bonus à prendre),
+#    ou la carte « Général » ;
+# 2. choisir 1 amélioration parmi 3 de cet élément (voir _choisir_element),
+#    ou 1 bonus général parmi 3 (voir _choisir_general).
 func _proposer_niveau() -> void:
 	niveaux_en_attente -= 1
 	if catalogue == null:
 		return
+	element_choisi = null
+	general_choisi = false
 	var titre := "Niveau %d !" % joueur.experience.niveau
 	# Niveaux 10, 20 : l'amélioration du sort (s'il en a encore une), à la place du reste.
 	var niveau_du_sort := joueur.experience.niveau % NIVEAUX_PAR_AMELIORATION_SORT == 0
@@ -294,6 +304,7 @@ func _proposer_niveau() -> void:
 		return
 	elements.shuffle()
 	elements_affiches = elements.slice(0, NOMBRE_D_ELEMENTS)
+	general_propose = not _bonus_generaux().is_empty()
 	var aucun: Array[Bonus] = []
 	_afficher_choix(ModeChoix.ELEMENT, titre, "Choisis un élément", aucun)
 
@@ -319,8 +330,8 @@ func _element_du_bonus(bonus: Bonus) -> Element:
 
 
 # Jusqu'à 3 bonus de cet élément, tirés au hasard. S'il en manque, on complète avec les
-# bonus qui n'ont pas d'élément (ex. Allonge). « a_eviter » : ceux qu'on préfère ne pas
-# reproposer (une relance).
+# bonus qui n'ont pas d'élément (ex. Allonge ; pas les bonus généraux, qui ont leur carte).
+# « a_eviter » : ceux qu'on préfère ne pas reproposer (une relance).
 func _bonus_de_l_element(element: Element, a_eviter: Array = []) -> Array[Bonus]:
 	var de_l_element: Array[Bonus] = []
 	var sans_element: Array[Bonus] = []
@@ -328,7 +339,7 @@ func _bonus_de_l_element(element: Element, a_eviter: Array = []) -> Array[Bonus]
 		var son_element := _element_du_bonus(bonus)
 		if son_element == element:
 			de_l_element.append(bonus)
-		elif son_element == null:
+		elif son_element == null and not bonus is BonusGeneral:
 			sans_element.append(bonus)
 	_melanger_en_evitant(de_l_element, a_eviter)
 	_melanger_en_evitant(sans_element, a_eviter)
@@ -350,12 +361,37 @@ func _choisir_element(element: Element) -> void:
 
 func _afficher_bonus_de_l_element(element: Element) -> void:
 	element_choisi = element
+	general_choisi = false
 	var offres := _bonus_de_l_element(element)
 	if offres.is_empty():
 		_fermer_choix()
 		return
 	var sous_titre := "Choisis une amélioration : %s" % element.nom_avec_icone()
 	_afficher_choix(ModeChoix.NIVEAU, titre_niveau.text, sous_titre, offres)
+
+
+# Jusqu'à 3 bonus généraux (vie, dégâts...), tirés au hasard ; « a_eviter » : voir plus haut.
+func _bonus_generaux(a_eviter: Array = []) -> Array[Bonus]:
+	var generaux: Array[Bonus] = []
+	for bonus in catalogue.disponibles_pour(joueur.bonus_obtenus, joueur):
+		if bonus is BonusGeneral:
+			generaux.append(bonus)
+	_melanger_en_evitant(generaux, a_eviter)
+	return generaux.slice(0, NOMBRE_DE_CHOIX)
+
+
+# 1re étape : la carte « Général » choisie : on propose 3 bonus généraux (2e étape).
+func _choisir_general() -> void:
+	if not _choix_possible():
+		return
+	_afficher_bonus_generaux.call_deferred()
+
+
+func _afficher_bonus_generaux() -> void:
+	element_choisi = null
+	general_choisi = true
+	var sous_titre := "Choisis une amélioration : %s Général" % ICONE_GENERAL
+	_afficher_choix(ModeChoix.NIVEAU, titre_niveau.text, sous_titre, _bonus_generaux())
 
 
 # Appelée par un coffre : choisir 1 trésor parmi 3 (sorts et objets).
@@ -439,6 +475,10 @@ func _remplir_cartes() -> void:
 			var carte_element := _creer_carte_element(element)
 			cartes.add_child(carte_element)
 			carte_element.pressed.connect(_choisir_element.bind(element))
+		if general_propose:
+			var carte_generale := _creer_carte_generale()
+			cartes.add_child(carte_generale)
+			carte_generale.pressed.connect(_choisir_general)
 	if mode_choix == ModeChoix.SORT:
 		var carte_sort := _creer_carte_sort(joueur.lanceur_sort.sort.niveau_suivant)
 		cartes.add_child(carte_sort)
@@ -510,6 +550,20 @@ func _creer_carte_element(element: Element) -> Button:
 		element.nom_avec_icone(), element.description, reste
 	]
 	_styliser_carte(carte, element.couleur)
+	return carte
+
+
+# La carte « Général » (1re étape de la montée de niveau), à côté des éléments.
+func _creer_carte_generale() -> Button:
+	var carte := Button.new()
+	if Ecran.est_etroit():
+		carte.custom_minimum_size = Vector2(minf(440.0, Ecran.largeur() - 60.0), 130)
+	else:
+		carte.custom_minimum_size = Vector2(280, 190)
+	carte.text = "BONUS SIMPLES\n%s Général\n\n%s\n\n%s" % [
+		ICONE_GENERAL, "Vie, dégâts, vitesse ou recharge.", "Cumulables sans limite"
+	]
+	_styliser_carte(carte, COULEUR_GENERAL)
 	return carte
 
 
@@ -617,7 +671,9 @@ func _effectuer_relance() -> void:
 			_afficher_choix(ModeChoix.ELEMENT, titre, sous_titre, aucun)
 		ModeChoix.NIVEAU:
 			var offres: Array[Bonus] = []
-			if element_choisi != null:
+			if general_choisi:
+				offres = _bonus_generaux(offres_affichees)
+			elif element_choisi != null:
 				offres = _bonus_de_l_element(element_choisi, offres_affichees)
 			else:
 				offres = catalogue.disponibles_pour(joueur.bonus_obtenus, joueur)
@@ -810,8 +866,17 @@ func _remplir_tableau() -> void:
 	_ajouter_section(colonne_droite, "Bonus, sorts et objets")
 	if joueur.bonus_obtenus.is_empty():
 		_ajouter_ligne(colonne_droite, "Aucun", "")
+	var deja_listes: Array[Bonus] = []
 	for bonus in joueur.bonus_obtenus:
-		_ajouter_ligne(colonne_droite, bonus.nom_avec_icone(), "", bonus.couleur)
+		if bonus in deja_listes:
+			continue
+		deja_listes.append(bonus)
+		# Un bonus pris plusieurs fois (bonus général) : « ❤ Vigueur ×3 ».
+		var nombre := joueur.bonus_obtenus.count(bonus)
+		var nom := bonus.nom_avec_icone()
+		if nombre > 1:
+			nom += " ×%d" % nombre
+		_ajouter_ligne(colonne_droite, nom, "", bonus.couleur)
 
 
 # Les éléments apportés par les bonus choisis (chacun une seule fois).

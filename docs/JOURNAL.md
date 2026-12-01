@@ -1381,3 +1381,27 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   compte à rebours lance une vague toutes les 0,4 s (`vagues_tirees`, `temps_avant_vague`).
 - **Décaler un éventail** : tourner le boss d'un demi-écart entre deux projectiles (`rotation.y`), une
   vague sur deux, place les orbes dans les trous de la vague précédente.
+
+---
+
+## Étape 72 (jalon 5) : Les bonus simples, toujours disponibles
+
+**Ce qu'on a fait**
+- À la montée de niveau, à côté des 2 éléments, une 3e carte **« ⭐ Général »** propose 3 bonus simples,
+  tirés parmi 4 : **❤ Vigueur** (+15 PV max et 15 PV soignés), **🗡 Puissance** (+8 % de dégâts à tous
+  tes coups), **👢 Agilité** (+6 % de vitesse), **⏳ Concentration** (recharge de la spéciale et du sort
+  8 % plus courte).
+- Ils sont **cumulables sans limite** : on peut reprendre le même autant de fois qu'on veut. L'inventaire
+  (menu Pause) et le tableau de fin de partie les affichent une fois, avec « ×2 », « ×3 »…
+- Une longue partie propose donc toujours des cartes. C'était le dernier point du jalon 5 ;
+  l'élément Ombre est mis de côté pour le peaufinage.
+
+**Notions apprises**
+- **Une nouvelle sorte de bonus = une classe fille** : `BonusGeneral extends Bonus` remplace
+  `appliquer()` (ce qu'il fait) et `est_cumulable()` (vrai : il peut revenir). Le catalogue
+  (`disponibles_pour`) ne retire plus des tirages un bonus déjà pris s'il est cumulable.
+- **Additionner ou multiplier** : les dégâts et la vitesse s'additionnent (+8 %, +16 %…), mais la recharge
+  se multiplie (× 0,92 à chaque prise) : ainsi elle diminue de moins en moins et ne tombe jamais à zéro.
+- **Un seul endroit pour tous les coups** : le bonus de dégâts est appliqué dans `Joueur.preparer_coup()`,
+  par où passent l'épée, les sorts et les projectiles.
+- **`Array.count(x)`** : compte combien de fois une valeur est dans une liste (pour afficher « ×3 »).

@@ -240,6 +240,17 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
      cartes « Amélioration ») : il en choisit **1**. S'il en reste moins de 3, on complète avec les bonus
      sans élément (ex. Allonge).
   Quand plus aucun élément n'a de bonus, on revient à 3 bonus au hasard (ceux qui restent).
+- **Bonus simples** (étape 72, choix du 01/12/2026) : à la 1re étape, à côté des 2 éléments, une 3e carte
+  **« ⭐ Général »** (toujours là) mène à 3 bonus généraux tirés parmi 4. Ils sont **cumulables sans
+  limite** (on peut reprendre le même autant de fois qu'on veut ; l'inventaire affiche « ×3 ») :
+  | Bonus | Effet (par prise) |
+  |---|---|
+  | ❤ Vigueur | **+15 PV max**, et soigne de 15 PV |
+  | 🗡 Puissance | **+8 % de dégâts** à tous les coups du joueur (arme, sort, projectiles) |
+  | 👢 Agilité | **+6 % de vitesse** de déplacement |
+  | ⏳ Concentration | recharge de la spéciale et du sort **8 % plus courte** (chaque prise réduit ce qui reste : 0,92 × 0,92…) |
+  Dégâts et vitesse s'additionnent (+8 %, +16 %, +24 %…). Ils ne complètent pas les cartes d'un élément :
+  ils ont leur propre carte. Une longue partie propose donc toujours quelque chose.
 - **Amélioration du sort** (étape 58) : aux **niveaux 10 et 20**, à la place du choix d'élément, une seule
   carte « SORT — NIVEAU 2 » (puis 3) qui décrit ce que le niveau apporte (ou « Prendre de l'or à la place »).
   Chaque niveau d'un sort est un fichier à part (`Sort.niveau`, `niveau_suivant`, `description_amelioration`).

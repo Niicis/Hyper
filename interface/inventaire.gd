@@ -37,17 +37,23 @@ func remplir(joueur: Joueur) -> void:
 	_ajouter_titre(liste_ameliorations, "Améliorations choisies")
 	var nombre_ameliorations := 0
 	var nombre_objets := 0
+	var deja_listes: Array[Bonus] = []
 	for bonus in joueur.bonus_obtenus:
+		# Un bonus pris plusieurs fois (bonus général) n'est listé qu'une fois, avec « ×n ».
+		if bonus in deja_listes:
+			continue
+		deja_listes.append(bonus)
+		var nombre := joueur.bonus_obtenus.count(bonus)
 		# Le sort n'est pas listé : il est déjà affiché (bouton Sort ou haut de l'écran).
 		if bonus is BonusSort:
 			continue
 		# Une Amélioration est un Objet (elle utilise ses crochets), mais on la range
 		# avec les améliorations.
 		if bonus is Objet and not bonus is Amelioration:
-			_ajouter_entree(liste_objets, bonus, false)
+			_ajouter_entree(liste_objets, bonus, false, nombre)
 			nombre_objets += 1
 		else:
-			_ajouter_entree(liste_ameliorations, bonus, true)
+			_ajouter_entree(liste_ameliorations, bonus, true, nombre)
 			nombre_ameliorations += 1
 	if nombre_ameliorations == 0:
 		_ajouter_message(liste_ameliorations, "Aucune pour l'instant : monte de niveau !")
@@ -96,9 +102,14 @@ func _vider_liste(liste: VBoxContainer) -> void:
 
 
 # Une ligne de l'inventaire : le nom (avec son emoji et sa couleur), puis la description.
-func _ajouter_entree(liste: VBoxContainer, bonus: Bonus, avec_categorie: bool) -> void:
+# « nombre » : combien de fois on l'a pris (« ×3 » si plus d'une fois).
+func _ajouter_entree(
+	liste: VBoxContainer, bonus: Bonus, avec_categorie: bool, nombre: int = 1
+) -> void:
 	var nom := Label.new()
 	nom.text = bonus.nom_avec_icone()
+	if nombre > 1:
+		nom.text += " ×%d" % nombre
 	if avec_categorie:
 		nom.text += "   (%s)" % bonus.categorie()
 	nom.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

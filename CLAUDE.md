@@ -116,6 +116,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   La police `interface/polices/emoji.ttf` (ajoutée en secours par `Ecran`) n'en contient qu'une sélection :
   un nouvel emoji doit y être ajouté (voir `interface/polices/LISEZMOI.md`). Jamais de U+FE0F.
   Le `.ttf.import` créé par l'éditeur doit être committé.
+- Bonus généraux : `BonusGeneral extends Bonus` (`vie_max`, `degats`, `vitesse`, `recharge`), carte
+  « Général » de la montée de niveau ; `Bonus.est_cumulable()` (repris sans limite) ; côté joueur
+  `facteur_degats` (dans `preparer_coup`), `bonus_vitesse`, `facteur_recharge` (spéciale et sort).
 - Améliorations de niveau : `Amelioration extends Objet` (carte « Amélioration », `element_requis`),
   dans `donnees/bonus/catalogue.tres` ; ex. `AmeliorationOrbeCoup`, `AmeliorationRoulade`. `Coup.partie`
   (rempli par `Joueur.preparer_coup`) dit de quelle partie du set vient un coup du joueur.

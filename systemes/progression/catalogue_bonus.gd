@@ -9,7 +9,8 @@ extends Resource
 
 
 # Tire au hasard « nombre » bonus différents, en évitant ceux de « exclus »
-# (ceux que le joueur a déjà pris pendant cette partie) et ceux qui ne sont
+# (ceux que le joueur a déjà pris pendant cette partie, sauf les bonus cumulables
+# qu'on peut reprendre) et ceux qui ne sont
 # pas disponibles pour ce joueur (objet déjà possédé, sort déjà équipé...), ni ceux
 # qui n'ont pas encore été débloqués chez la Collectionneuse.
 func tirer(nombre: int, exclus: Array[Bonus], joueur: Joueur = null) -> Array[Bonus]:
@@ -26,7 +27,9 @@ func tirer(nombre: int, exclus: Array[Bonus], joueur: Joueur = null) -> Array[Bo
 func disponibles_pour(exclus: Array[Bonus], joueur: Joueur = null) -> Array[Bonus]:
 	var disponibles: Array[Bonus] = []
 	for un_bonus in bonus:
-		if un_bonus == null or un_bonus in exclus:
+		if un_bonus == null:
+			continue
+		if un_bonus in exclus and not un_bonus.est_cumulable():
 			continue
 		if joueur != null and not un_bonus.est_disponible(joueur):
 			continue

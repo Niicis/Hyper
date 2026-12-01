@@ -243,9 +243,6 @@ func _avancer_attaque(delta: float) -> void:
 				# Une attaque à distance part une seule fois, au début du coup.
 				if attaque.scene_projectile != null:
 					_lancer_projectiles(attaque)
-				# Le Tourbillon de feu (et toute attaque réglée ainsi) laisse une zone au sol.
-				if attaque.laisse_zone_element:
-					_laisser_zones(attaque)
 				if attaque.scene_posee != null:
 					_poser_objet(attaque)
 		Etat.ACTIVE:
@@ -295,6 +292,10 @@ func _toucher_les_cibles() -> void:
 		if cibles_touchees.is_empty() and Jeu.en_partie and cible is Ennemi:
 			Progression.ajouter_utilisation(arme_originale)
 			Statistiques.noter_utilisation_arme()
+		# Le Tourbillon de feu (et toute attaque réglée ainsi) laisse une zone au sol,
+		# mais seulement s'il touche (au premier ennemi ou mannequin touché).
+		if cibles_touchees.is_empty() and attaque_en_cours.laisse_zone_element:
+			_laisser_zones(attaque_en_cours)
 		cibles_touchees.append(cible)
 		# Si la cible sait recevoir un coup, on le lui envoie (après passage par nos objets).
 		if cible.has_method("recevoir_coup"):

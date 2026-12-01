@@ -1726,3 +1726,15 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Un catalogue, c'est une liste** : retirer les sorts du fichier `catalogue_tresor.tres` suffit. Pour le
   bac à sable, un nouveau petit catalogue (`catalogue_sorts.tres`) les regroupe.
+
+---
+
+## Étape 92 : Le Tourbillon de feu ne laisse sa zone que s'il touche
+
+**Ce qu'on a fait**
+- Le **Tourbillon de feu** (attaque chargée de l'épée avec le feu) ne laisse plus sa zone de feu à chaque
+  fois : seulement s'il **touche au moins un ennemi** (ou un mannequin dans le bac à sable).
+
+**Notions apprises**
+- **Déplacer une action au bon moment** : la zone n'est plus posée quand le coup part, mais au moment où
+  il touche sa première cible (quand la liste `cibles_touchees` est encore vide).

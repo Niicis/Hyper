@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CatalogueBonus" format=3 uid="uid://dln8w78hltb7e"]
+
+[ext_resource type="Script" uid="uid://b0bmxadsulhpa" path="res://systemes/progression/catalogue_bonus.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://b7djisimqlxvb" path="res://systemes/progression/bonus.gd" id="2_bonus"]
+[ext_resource type="Resource" uid="uid://x66nc8wgqorh" path="res://donnees/bonus/sort_boule_de_feu.tres" id="3_bonus"]
+[ext_resource type="Resource" uid="uid://5at6gv4wa7x4" path="res://donnees/bonus/sort_bourrasque.tres" id="4_bonus"]
+[ext_resource type="Resource" uid="uid://mpwa02h2m5d5" path="res://donnees/bonus/sort_surcharge.tres" id="40_sort_surcharge"]
+[ext_resource type="Resource" uid="uid://1a1bppa388gn" path="res://donnees/bonus/sort_torrent.tres" id="60_sort_torrent"]
+
+[resource]
+script = ExtResource("1_script")
+bonus = Array[ExtResource("2_bonus")]([ExtResource("3_bonus"), ExtResource("4_bonus"), ExtResource("40_sort_surcharge"), ExtResource("60_sort_torrent")])

@@ -122,7 +122,9 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   🔥 Feu, 💨 Vent, ⚡ Foudre, 💧 Eau... ; on ne voit que les sorts de l'onglet ouvert (au départ, celui de
   l'élément du sort de départ). L'élément d'un sort = `Sort.element`, sinon celui de son attaque (Surcharge : Foudre).
   Cet onglet recense tous les sorts : ce qu'ils font et leurs chiffres.
-- En partie, un sort se trouve dans un **trésor** (il remplace le sort actuel).
+- Depuis l'étape 91 (01/12/2026), **on ne trouve plus de sort dans les trésors** : le sort est celui choisi
+  chez le maître d'armes pour toute la partie (avant : un trésor pouvait le remplacer). Au pupitre du bac à
+  sable, les sorts restent dans la liste pour les tester.
 | Sort | Effet | Recharge |
 |---|---|---|
 | 🔥 **Boule de feu** | Projectile qui explose à l'impact : **30 dégâts** (20 avant l'étape 89) et brûlure dans un rayon de 2,5 m | **12 s** (4 avant l'étape 89) |
@@ -217,7 +219,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   salle** de la partie, étape 47) quand une salle est terminée,
   dans **toutes les salles sauf celle du mini-boss**. Il propose 3 objets ; on peut en acheter plusieurs.
 - **Salle au trésor** : un type de salle derrière les portes, avec des ennemis (2 vagues). Une fois
-  vaincus, un **coffre** apparaît : on choisit **1 trésor parmi 3** (sorts et objets).
+  vaincus, un **coffre** apparaît : on choisit **1 trésor parmi 3** (des objets ; plus de sorts depuis l'étape 91).
   Ou bien on prend de l'or à la place : bouton « Prendre de l'or à la place », **10 or × le niveau
   du joueur** (comme pour les niveaux).
 
@@ -328,7 +330,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Combat | 2 vagues (2 puis 3 ennemis) | élevée |
   | Combat difficile | 3 vagues (3, 3, 4 ennemis), expérience ×1,5 | moyenne |
   | Fontaine de soin | pas de combat, rend 50 % des PV (une fois) | faible |
-  | Salle au trésor | 2 vagues, puis un coffre : 1 sort ou objet parmi 3 | faible |
+  | Salle au trésor | 2 vagues, puis un coffre : 1 objet parmi 3 | faible |
 - Une fontaine compte comme une des 6 salles : c'est un choix entre se soigner et gagner de l'expérience.
 - Les salles de combat utilisent l'un des 3 plans (piliers, couloirs, salle ouverte), tiré au hasard.
 - Le joueur garde sa vie, son niveau et ses bonus d'une salle à l'autre ; tout repart à zéro au hub.

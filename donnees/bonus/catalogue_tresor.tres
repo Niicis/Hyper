@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b0bmxadsulhpa" path="res://systemes/progression/catalogue_bonus.gd" id="1_script"]
 [ext_resource type="Script" uid="uid://b7djisimqlxvb" path="res://systemes/progression/bonus.gd" id="2_bonus"]
-[ext_resource type="Resource" uid="uid://x66nc8wgqorh" path="res://donnees/bonus/sort_boule_de_feu.tres" id="3_bonus"]
-[ext_resource type="Resource" uid="uid://5at6gv4wa7x4" path="res://donnees/bonus/sort_bourrasque.tres" id="4_bonus"]
 [ext_resource type="Resource" uid="uid://doh58a5aqk2tv" path="res://donnees/objets/coupe_du_vainqueur.tres" id="5_bonus"]
 [ext_resource type="Resource" uid="uid://ba15j5r0o80mp" path="res://donnees/objets/lame_ardente.tres" id="6_bonus"]
 [ext_resource type="Resource" uid="uid://babxiicnkj4no" path="res://donnees/objets/braises_tenaces.tres" id="7_bonus"]
@@ -13,10 +11,8 @@
 [ext_resource type="Resource" uid="uid://btuw1m0k1t0qc" path="res://donnees/objets/roulade_tempete.tres" id="11_bonus"]
 [ext_resource type="Resource" uid="uid://dfbnat5sj66fb" path="res://donnees/objets/braise_contagieuse.tres" id="30_braise_contagieuse"]
 [ext_resource type="Resource" uid="uid://txjqf05ikin6" path="res://donnees/objets/arc_electrique.tres" id="31_arc_electrique"]
-[ext_resource type="Resource" uid="uid://mpwa02h2m5d5" path="res://donnees/bonus/sort_surcharge.tres" id="40_sort_surcharge"]
 [ext_resource type="Resource" uid="uid://161iveift4rb" path="res://donnees/objets/plume_du_vent.tres" id="41_plume_du_vent"]
 [ext_resource type="Resource" uid="uid://bblce8lfbbg16" path="res://donnees/objets/sangsue.tres" id="50_sangsue"]
-[ext_resource type="Resource" uid="uid://1a1bppa388gn" path="res://donnees/bonus/sort_torrent.tres" id="60_sort_torrent"]
 [ext_resource type="Resource" uid="uid://bbr7uptn5p0cg" path="res://donnees/objets/sablier_ensorcele.tres" id="70_sablier"]
 [ext_resource type="Resource" uid="uid://mxfrkj12rqp3" path="res://donnees/objets/amulette_des_marees.tres" id="80_amulette"]
 [ext_resource type="Resource" uid="uid://cf45ipmjfqkti" path="res://donnees/objets/parchemin_d_echo.tres" id="81_parchemin"]
@@ -30,4 +26,4 @@
 
 [resource]
 script = ExtResource("1_script")
-bonus = Array[ExtResource("2_bonus")]([ExtResource("3_bonus"), ExtResource("4_bonus"), ExtResource("5_bonus"), ExtResource("6_bonus"), ExtResource("7_bonus"), ExtResource("8_bonus"), ExtResource("9_bonus"), ExtResource("10_bonus"), ExtResource("11_bonus"), ExtResource("30_braise_contagieuse"), ExtResource("31_arc_electrique"), ExtResource("40_sort_surcharge"), ExtResource("41_plume_du_vent"), ExtResource("50_sangsue"), ExtResource("60_sort_torrent"), ExtResource("70_sablier"), ExtResource("80_amulette"), ExtResource("81_parchemin"), ExtResource("82_lentille"), ExtResource("83_fiole"), ExtResource("84_gantelets"), ExtResource("85_baguette"), ExtResource("86_ecaille"), ExtResource("87_volcan"), ExtResource("88_source")])
+bonus = Array[ExtResource("2_bonus")]([ExtResource("5_bonus"), ExtResource("6_bonus"), ExtResource("7_bonus"), ExtResource("8_bonus"), ExtResource("9_bonus"), ExtResource("10_bonus"), ExtResource("11_bonus"), ExtResource("30_braise_contagieuse"), ExtResource("31_arc_electrique"), ExtResource("41_plume_du_vent"), ExtResource("50_sangsue"), ExtResource("70_sablier"), ExtResource("80_amulette"), ExtResource("81_parchemin"), ExtResource("82_lentille"), ExtResource("83_fiole"), ExtResource("84_gantelets"), ExtResource("85_baguette"), ExtResource("86_ecaille"), ExtResource("87_volcan"), ExtResource("88_source")])

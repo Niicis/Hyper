@@ -19,8 +19,10 @@ const MARGES: float = 80.0
 @export var ennemis: Array[PackedScene] = []
 ## Les bonus d'éléments (cartes de niveau).
 @export var catalogue_elements: CatalogueBonus
-## Les sorts et les objets (trésors).
+## Les objets (trésors).
 @export var catalogue_tresors: CatalogueBonus
+## Les sorts (on ne les trouve plus dans les trésors : ils sont listés ici pour les tester).
+@export var catalogue_sorts: CatalogueBonus
 ## Où apparaissent les ennemis.
 @export var point_apparition: Node3D
 ## Les coffres qu'on peut poser (coffre au trésor, coffre de statistique).
@@ -80,8 +82,10 @@ func _construire(message: String) -> void:
 	if catalogue_elements != null:
 		for bonus in catalogue_elements.bonus:
 			_ajouter_bouton(boite_elements, bonus.nom_avec_icone(), _donner.bind(bonus))
-	if catalogue_tresors != null:
-		for bonus in catalogue_tresors.bonus:
+	for catalogue: CatalogueBonus in [catalogue_sorts, catalogue_tresors]:
+		if catalogue == null:
+			continue
+		for bonus in catalogue.bonus:
 			_ajouter_bouton(boite_tresors, bonus.nom_avec_icone(), _donner.bind(bonus))
 	var joueur := _joueur()
 	var invincible := joueur != null and joueur.invincible

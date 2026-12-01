@@ -65,6 +65,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **PV des ennemis selon le monde** (× 1,5 Glacier, × 2 Crypte ; boss exclus) : à équilibrer avec la
   puissance du joueur à ce moment-là.
 - Les descriptions des trésors « Sort : ... » répètent les chiffres du sort : à générer automatiquement.
+  (Depuis l'étape 91, les sorts ne sont plus dans les trésors ; ces fichiers servent au pupitre du bac à sable.)
 - Si l'on change de salle pendant que des pièces volent vers le joueur, elles sont perdues.
 - Le coffre et le Shopper sont placés entre les portes : vérifier qu'ils ne gênent pas dans chaque salle.
 

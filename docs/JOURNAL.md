@@ -1713,3 +1713,16 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Faire évoluer un objet sans tout casser** : le script garde son ancien réglage (`utilisations`, mis à 0)
   et en gagne un nouveau (`reduction_recharge`). Un autre objet pourrait combiner les deux.
+
+---
+
+## Étape 91 : Plus de sorts dans les trésors
+
+**Ce qu'on a fait**
+- Les coffres ne proposent plus de **sorts**, seulement des **objets**. Ton sort est celui que tu as choisi
+  chez le maître d'armes, pour toute la partie.
+- Au pupitre du bac à sable, les 4 sorts restent dans la liste « trésors » pour pouvoir les tester.
+
+**Notions apprises**
+- **Un catalogue, c'est une liste** : retirer les sorts du fichier `catalogue_tresor.tres` suffit. Pour le
+  bac à sable, un nouveau petit catalogue (`catalogue_sorts.tres`) les regroupe.

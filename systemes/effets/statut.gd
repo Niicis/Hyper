@@ -20,6 +20,10 @@ extends Resource
 @export var immobilise: bool = false
 ## Si vrai, la cible ne peut plus être soignée (« Anti-soin », posé par M le Maudit).
 @export var bloque_soins: bool = false
+## Tant que ce statut dure, chaque coup du joueur qui le porte pose aussi cet élément
+## (ou des cumuls en plus s'il le pose déjà). Ex. la Surcharge : 1 charge de foudre en plus.
+@export var element_des_coups: Element
+@export var cumuls_element_des_coups: int = 1
 ## Vitesse de déplacement : 1 = normale, 0,5 = moitié moins vite, 1,3 = 30 % plus vite.
 @export_range(0.0, 3.0) var facteur_vitesse: float = 1.0
 ## Vitesse d'attaque (joueur) : 1 = normale, 1,3 = coups 30 % plus rapides.

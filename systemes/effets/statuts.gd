@@ -119,6 +119,18 @@ func cumuls_de(statut: Statut) -> int:
 	return actif.cumuls if actif != null else 0
 
 
+# Les éléments que les statuts actifs ajoutent aux coups du porteur (ex. la Surcharge :
+# la foudre) : { Element -> cumuls }.
+func elements_des_coups() -> Dictionary:
+	var elements := {}
+	for valeur in actifs.values():
+		var actif := valeur as StatutActif
+		var element := actif.statut.element_des_coups
+		if element != null:
+			elements[element] = elements.get(element, 0) + actif.statut.cumuls_element_des_coups
+	return elements
+
+
 # Un statut empêche-t-il les soins ? (« Anti-soin »)
 func bloque_les_soins() -> bool:
 	for valeur in actifs.values():

@@ -1866,3 +1866,15 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Un statut qui s'use** : un nouveau réglage, `perte_cumul_intervalle` (3 s pour la Fureur). Chaque statut
   actif garde son propre compte à rebours ; à zéro cumul, il disparaît.
+
+---
+
+## Étape 102 : La Surcharge électrise les coups
+
+**Ce qu'on a fait**
+- Pendant la **Surcharge**, chaque coup (arme, projectile, sort) pose **1 charge de foudre en plus** ; un coup
+  qui n'avait pas la foudre la pose (1 charge). À 5 charges, l'ennemi est étourdi.
+
+**Notions apprises**
+- **Un statut qui modifie les coups de son porteur** : le statut Surcharge a maintenant un « élément des
+  coups » (la foudre). Le joueur demande à ses statuts, dans `preparer_coup()`, quels éléments ajouter.

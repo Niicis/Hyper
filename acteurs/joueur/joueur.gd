@@ -265,7 +265,23 @@ func preparer_coup(coup: Coup, partie: int, numero: int) -> void:
 	coup.degats *= facteur_degats
 	for objet in objets:
 		objet.modifier_coup(self, coup, partie, numero)
+	_ajouter_elements_des_statuts(coup)
 	_appliquer_attraction(coup, partie, numero)
+
+
+# Un statut du joueur peut ajouter un élément à tous ses coups (la Surcharge : la foudre).
+# Si le coup porte déjà cet élément, il en pose des cumuls en plus.
+func _ajouter_elements_des_statuts(coup: Coup) -> void:
+	var en_plus := statuts.elements_des_coups()
+	for cle: Variant in en_plus:
+		var element := cle as Element
+		var cumuls: int = en_plus[element]
+		if element in coup.elements:
+			coup.cumuls_bonus[element] = int(coup.cumuls_bonus.get(element, 0)) + cumuls
+		else:
+			coup.elements.append(element)
+			if cumuls > 1:
+				coup.cumuls_bonus[element] = int(coup.cumuls_bonus.get(element, 0)) + cumuls - 1
 
 
 # Un élément qui attire sur le combo (le vent) : les coups avant le dernier rapprochent

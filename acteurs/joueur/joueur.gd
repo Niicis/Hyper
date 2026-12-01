@@ -58,6 +58,9 @@ var multiplicateurs_cumuls: Dictionary = {}
 # la vitesse de marche augmente de bonus_vitesse (0,12 = +12 %),
 # et les recharges (spéciale, sort) sont multipliées par facteur_recharge (0,85 = 15 % de moins).
 var facteur_degats: float = 1.0
+# Bonus général « Maîtrise élémentaire » : les sorts et les effets indirects des éléments
+# (brûlure, gouttes, orbes, éclats...) font plus de dégâts (1,15 = +15 %).
+var facteur_degats_indirects: float = 1.0
 var bonus_vitesse: float = 0.0
 var facteur_recharge: float = 1.0
 # L'or de la partie (il repart à zéro à chaque partie).
@@ -261,8 +264,11 @@ func depenser_or(montant: int) -> bool:
 func preparer_coup(coup: Coup, partie: int, numero: int) -> void:
 	coup.partie = partie
 	coup.interrompt = _est_un_gros_coup(partie, numero)
-	# Les bonus généraux « dégâts » comptent pour tous nos coups.
+	# Les bonus généraux « dégâts » comptent pour tous nos coups ; la « Maîtrise élémentaire »,
+	# pour les sorts et les coups qui ne viennent pas de l'arme (partie -1 : gouttes, orbes...).
 	coup.degats *= facteur_degats
+	if coup.par_sort or partie < 0:
+		coup.degats *= facteur_degats_indirects
 	for objet in objets:
 		objet.modifier_coup(self, coup, partie, numero)
 	_ajouter_elements_des_statuts(coup)

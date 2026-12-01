@@ -13,6 +13,9 @@ extends Bonus
 @export var degats: float = 0.0
 ## Vitesse de déplacement en plus (0.06 = +6 %).
 @export var vitesse: float = 0.0
+## Dégâts en plus pour les sorts et les effets « indirects » des éléments : brûlure et autres
+## dégâts dans le temps, gouttes, orbes, éclats... (0.15 = +15 %).
+@export var degats_indirects: float = 0.0
 ## Temps de recharge en moins pour la spéciale et le sort (0.08 = 8 % de moins).
 ## Chaque prise réduit le temps qui reste : la recharge ne tombe jamais à zéro.
 @export var recharge: float = 0.0
@@ -23,6 +26,7 @@ func appliquer(joueur: Joueur) -> void:
 		joueur.points_de_vie.maximum += vie_max
 		joueur.soigner(vie_max)
 	joueur.facteur_degats += degats
+	joueur.facteur_degats_indirects += degats_indirects
 	joueur.bonus_vitesse += vitesse
 	# Ex. deux prises de 8 % : 0,92 × 0,92 = 0,85 (15 % de recharge en moins).
 	joueur.facteur_recharge *= 1.0 - recharge

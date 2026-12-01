@@ -66,7 +66,11 @@ func _soigner(joueur: Joueur) -> void:
 func _blesser(ennemi: Ennemi) -> void:
 	if attaque != null:
 		var source: Node3D = lanceur if is_instance_valid(lanceur) else null
-		ennemi.recevoir_coup(attaque.creer_coup(source, ennemi.global_position - global_position))
+		var coup := attaque.creer_coup(source, ennemi.global_position - global_position)
+		# Un coup du joueur (partie -1 : ni l'arme ni un sort) : ses bonus et objets comptent.
+		if source is Joueur:
+			(source as Joueur).preparer_coup(coup, -1, 0)
+		ennemi.recevoir_coup(coup)
 	queue_free()
 
 

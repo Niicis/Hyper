@@ -268,6 +268,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | 🗡 Puissance | **+8 % de dégâts** à tous les coups du joueur (arme, sort, projectiles) |
   | 👢 Agilité | **+6 % de vitesse** de déplacement |
   | ⏳ Concentration | recharge de la spéciale et du sort **8 % plus courte** (chaque prise réduit ce qui reste : 0,92 × 0,92…) |
+  | 🌟 Maîtrise élémentaire (étape 103) | **+15 % de dégâts aux sorts** et aux **effets indirects des éléments** (brûlure et autres dégâts dans le temps, gouttes, orbes, éclats) |
   Dégâts et vitesse s'additionnent (+8 %, +16 %, +24 %…). Ils ne complètent pas les cartes d'un élément :
   ils ont leur propre carte. Une longue partie propose donc toujours quelque chose.
 - **Amélioration du sort** (étape 58) : aux **niveaux 10 et 20**, à la place du choix d'élément, une seule

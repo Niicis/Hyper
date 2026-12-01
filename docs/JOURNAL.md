@@ -1878,3 +1878,19 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Un statut qui modifie les coups de son porteur** : le statut Surcharge a maintenant un « élément des
   coups » (la foudre). Le joueur demande à ses statuts, dans `preparer_coup()`, quels éléments ajouter.
+
+---
+
+## Étape 103 : Le bonus Maîtrise élémentaire
+
+**Ce qu'on a fait**
+- Un 5e bonus simple derrière la carte « Général » (et dans le coffre de statistique) : **🌟 Maîtrise
+  élémentaire**, **+15 % de dégâts aux sorts** et aux **effets des éléments** (brûlure, gouttes, orbes,
+  éclats...). Cumulable sans limite.
+- Les orbes d'eau qui touchent un ennemi passent maintenant par `preparer_coup()` comme les autres coups du
+  joueur : les bonus de dégâts s'y appliquent aussi.
+
+**Notions apprises**
+- **Où appliquer un bonus** : les coups directs passent par `Joueur.preparer_coup()` (on y reconnaît un sort
+  avec `par_sort`, et un effet d'élément avec `partie = -1`) ; les dégâts dans le temps passent par le
+  composant Statuts de l'ennemi (`_infliger_degats`).

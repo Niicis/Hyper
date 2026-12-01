@@ -6,7 +6,8 @@
 [ext_resource type="Resource" uid="uid://b6bceyhk50s6s" path="res://donnees/bonus/puissance.tres" id="4_puissance"]
 [ext_resource type="Resource" uid="uid://btsjiqd2tmpnr" path="res://donnees/bonus/agilite.tres" id="5_agilite"]
 [ext_resource type="Resource" uid="uid://csv72dsjjuwfn" path="res://donnees/bonus/concentration.tres" id="6_concentration"]
+[ext_resource type="Resource" uid="uid://b6y3v2rfjws0k" path="res://donnees/bonus/maitrise_elementaire.tres" id="30_maitrise"]
 
 [resource]
 script = ExtResource("1_script")
-bonus = Array[ExtResource("2_bonus")]([ExtResource("3_vigueur"), ExtResource("4_puissance"), ExtResource("5_agilite"), ExtResource("6_concentration")])
+bonus = Array[ExtResource("2_bonus")]([ExtResource("3_vigueur"), ExtResource("4_puissance"), ExtResource("5_agilite"), ExtResource("6_concentration"), ExtResource("30_maitrise")])

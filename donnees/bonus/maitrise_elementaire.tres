@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BonusGeneral" format=3 uid="uid://b6y3v2rfjws0k"]
+
+[ext_resource type="Script" uid="uid://c01mjv1akydsi" path="res://systemes/progression/bonus_general.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+degats_indirects = 0.15
+nom = "Maîtrise élémentaire"
+description = "+15 % de dégâts à tes sorts et aux effets de tes éléments (brûlure, gouttes, orbes, éclats...). Cumulable : tu peux le reprendre autant de fois que tu veux."
+couleur = Color(0.95, 0.88, 0.65, 1)
+icone = "🌟"

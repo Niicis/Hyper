@@ -318,7 +318,9 @@ func _infliger_degats(actif: StatutActif) -> void:
 		# Certains statuts (la brûlure) font plus mal à chaque cumul.
 		if actif.statut.degats_par_cumul:
 			montant *= actif.cumuls
-		if actif.source is Joueur:
+		if is_instance_valid(actif.source) and actif.source is Joueur:
+			# Le bonus « Maîtrise élémentaire » renforce aussi les dégâts dans le temps.
+			montant *= (actif.source as Joueur).facteur_degats_indirects
 			Statistiques.noter_degats_element(actif.element, montant)
 		porteur.call("subir_degats_statut", montant, actif.statut, actif.source)
 		# Un malus du joueur qui agit sur un ennemi : ses objets peuvent réagir (ex. la Sangsue).

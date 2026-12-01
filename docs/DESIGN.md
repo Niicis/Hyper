@@ -11,6 +11,17 @@ Ce qu'on a décidé ensemble, et ce qui reste à décider. On le met à jour à 
 ### Caméra
 - Vue de dessus inclinée, **fixe** : elle ne tourne jamais, elle suit le personnage en douceur.
 
+### Ressenti des coups (étape 81, choix du 01/12/2026)
+Autoload `Ressenti` (`systemes/ressenti.gd`) :
+- **Micro-pause** : le jeu presque figé (5 % de sa vitesse) **0,03 s** à chaque coup au corps à corps du joueur,
+  **0,07 s** pour un gros coup (attaque chargée, spéciale, dernier coup du combo), **0,06 s** quand le joueur est
+  touché. Pas pour les projectiles ni les sorts (ils touchent trop souvent).
+- **Tremblement de l'écran** : aux gros coups, quand le joueur est touché (plus fort) et aux explosions.
+  Option « Tremblement de l'écran » dans le menu Pause (cochée par défaut, sauvegardée).
+- **Flash blanc** : un ennemi touché devient blanc 0,12 s, avec un voile blanc lumineux par-dessus.
+- **Ralenti final** : quand le dernier ennemi d'une salle tombe (vague finale, mini-boss, boss), le jeu passe
+  à **30 %** de sa vitesse pendant **0,9 s** (temps réel).
+
 ### Visée
 - Le personnage attaque **dans la direction où il regarde**, c'est-à-dire là où il marche.
 - Au tactile seulement : **aide à la visée** (voir ci-dessous), qu'on peut couper dans le menu Pause.

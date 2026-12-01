@@ -10,6 +10,8 @@ const CHEMIN: String = "user://options.cfg"
 # Au tactile : si on attaque sans diriger le joystick, le personnage se tourne
 # tout seul vers l'ennemi le plus proche.
 var aide_visee: bool = true
+# L'écran tremble un peu aux gros coups et quand on est touché (voir l'autoload Ressenti).
+var tremblement_ecran: bool = true
 
 
 func _ready() -> void:
@@ -22,15 +24,23 @@ func definir_aide_visee(active: bool) -> void:
 	options_changees.emit()
 
 
+func definir_tremblement_ecran(active: bool) -> void:
+	tremblement_ecran = active
+	sauvegarder()
+	options_changees.emit()
+
+
 func charger() -> void:
 	var fichier := ConfigFile.new()
 	if fichier.load(CHEMIN) != OK:
 		# Pas encore de fichier (premier lancement) : on garde les valeurs par défaut.
 		return
 	aide_visee = bool(fichier.get_value("commandes", "aide_visee", aide_visee))
+	tremblement_ecran = bool(fichier.get_value("affichage", "tremblement_ecran", tremblement_ecran))
 
 
 func sauvegarder() -> void:
 	var fichier := ConfigFile.new()
 	fichier.set_value("commandes", "aide_visee", aide_visee)
+	fichier.set_value("affichage", "tremblement_ecran", tremblement_ecran)
 	fichier.save(CHEMIN)

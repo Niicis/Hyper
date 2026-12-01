@@ -27,6 +27,12 @@ extends Camera3D
 ## Largeur du champ de vision, en degrés (plus grand = on voit plus large).
 @export_range(20.0, 120.0) var largeur_vue_portrait: float = 52.0
 
+@export_group("Tremblement")
+## Décalage maximal de l'image (en mètres) quand l'écran tremble le plus fort.
+@export var amplitude_tremblement: float = 0.35
+## Vitesse à laquelle le tremblement s'arrête (plus grand = plus court).
+@export var amortissement_tremblement: float = 2.5
+
 # Les réglages « paysage » de la scène, mémorisés au démarrage.
 var rotation_paysage: Vector3 = Vector3.ZERO
 var champ_paysage: float = 50.0
@@ -34,6 +40,8 @@ var champ_paysage: float = 50.0
 var decalage_actif: Vector3 = Vector3.ZERO
 # L'orientation déjà réglée : -1 = pas encore, 0 = paysage, 1 = portrait.
 var orientation_reglee: int = -1
+# Le tremblement en cours (0 = aucun, 1 = le plus fort) ; il diminue tout seul.
+var tremblement: float = 0.0
 
 
 # _ready() est appelée une seule fois, quand le nœud apparaît dans le jeu.
@@ -80,6 +88,26 @@ func recentrer() -> void:
 	global_position = cible.global_position + decalage_actif
 	# On prévient Godot que ce saut est voulu, pour qu'il ne l'adoucisse pas.
 	reset_physics_interpolation()
+
+
+# Fait trembler l'image (appelée par l'autoload Ressenti) ; les tremblements s'additionnent.
+func secouer(force: float) -> void:
+	tremblement = minf(tremblement + force, 1.0)
+
+
+# Chaque image : l'image est décalée au hasard (h_offset, v_offset : un décalage de la vue,
+# sans bouger la caméra elle-même). Le carré du tremblement rend les petits tremblements
+# très doux et les gros bien visibles.
+func _process(delta: float) -> void:
+	if tremblement <= 0.0:
+		return
+	# delta est ralenti par Engine.time_scale (micro-pause) : on compte en temps réel.
+	var vrai_delta := delta / maxf(Engine.time_scale, 0.01)
+	tremblement = maxf(tremblement - amortissement_tremblement * vrai_delta, 0.0)
+	# (À zéro, la force est nulle : l'image revient à sa place.)
+	var force := tremblement * tremblement * amplitude_tremblement
+	h_offset = randf_range(-1.0, 1.0) * force
+	v_offset = randf_range(-1.0, 1.0) * force
 
 
 # On suit la cible au même rythme que la physique, pour éviter les tremblements.

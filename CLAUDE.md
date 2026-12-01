@@ -155,6 +155,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `loup_garou.tscn` (scène héritée de `boss.tscn`). Vampire = `vampire.gd extends Boss` (nuée : `attaque_nuee`
   enchaînée avec `attaque_frappe` via `_changer_etat`). Un boss tire des projectiles en éventail si son
   attaque a `scene_projectile` ; `Attaque.vol_de_vie` + `Ennemi.voler_vie()` (aussi par les projectiles). Zone en rectangle : `Attaque.largeur_rectangle`. `Hud.annoncer(texte)` pour un message.
+- Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
+  `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
+  tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.
+  Flash blanc des ennemis : `corps.material_overlay`. Apparition : `Ennemi.duree_apparition` (cercle
+  `CercleApparition`), `Ennemi.echelle_corps` = taille normale du corps.
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
 - Après une grosse mise à jour (beaucoup de nouveaux `class_name`), rappeler de FERMER Godot avant le Pull

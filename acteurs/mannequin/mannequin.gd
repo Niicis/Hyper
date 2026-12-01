@@ -35,6 +35,8 @@ func _process(delta: float) -> void:
 func recevoir_coup(coup: Coup) -> void:
 	ChiffreDegats.afficher(self, coup.degats, Color(1.0, 0.9, 0.4))
 	temps_flash = 0.12
+	# Comme sur un ennemi : micro-pause (et tremblement pour un gros coup).
+	Ressenti.quand_coup_porte(coup)
 	total += coup.degats
 	temps_sans_coup = 0.0
 	# « %d » est remplacé par le nombre : "Total : 40".

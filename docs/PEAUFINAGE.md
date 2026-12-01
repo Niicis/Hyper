@@ -125,7 +125,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   contient qu'une sélection d'emojis (voir `interface/polices/LISEZMOI.md`).
 
 ## Ressenti (« game feel »)
-- Tremblement de l'écran, micro-pause à l'impact, flash, petits ralentis.
+- Fait à l'étape 81 (tremblement, micro-pause, flash blanc, ralenti de fin de salle). À régler à l'usage :
+  durées des micro-pauses (0,03 / 0,07 / 0,06 s), force du tremblement, ralenti (30 % pendant 0,9 s).
+  Plus tard : des sons d'impact, des particules (étincelles, poussière).
 
 ## Petits défauts connus
 - Si une porte s'ouvre juste sous le joueur, il faut en sortir puis y revenir pour l'utiliser

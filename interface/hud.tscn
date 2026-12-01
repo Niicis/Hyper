@@ -452,6 +452,12 @@ theme_override_font_sizes/font_size = 15
 text = "Au doigt : si tu attaques ou lances ton sort sans diriger le joystick, ton personnage se tourne vers l'ennemi le plus proche."
 autowrap_mode = 3
 
+[node name="CaseTremblement" type="CheckButton" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+button_pressed = true
+text = "Tremblement de l'écran"
+
 [node name="BoutonReprendre" type="Button" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
 custom_minimum_size = Vector2(240, 52)
 layout_mode = 2

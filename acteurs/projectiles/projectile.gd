@@ -217,6 +217,7 @@ func _creer_coup(sens: Vector3) -> Coup:
 
 # Un disque de la couleur de l'attaque, qui grandit puis s'efface.
 func _afficher_explosion() -> void:
+	Ressenti.quand_explosion()
 	var disque := MeshInstance3D.new()
 	var forme_disque := CylinderMesh.new()
 	forme_disque.top_radius = attaque.rayon_explosion

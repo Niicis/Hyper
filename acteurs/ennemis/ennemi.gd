@@ -96,6 +96,8 @@ var chemin: PackedVector3Array = PackedVector3Array()
 var index_chemin: int = 0
 var temps_avant_chemin: float = 0.0
 var materiau := StandardMaterial3D.new()
+# Le voile blanc posé sur le corps quand il est touché (flash), créé une seule fois.
+var materiau_flash: StandardMaterial3D = null
 
 @onready var points_de_vie: PointsDeVie = $PointsDeVie
 @onready var corps: MeshInstance3D = $Corps
@@ -372,6 +374,9 @@ func recevoir_coup(coup: Coup) -> void:
 		Statistiques.noter_coup_porte(coup)
 	ChiffreDegats.afficher(self, coup.degats, Color.WHITE)
 	temps_flash = 0.12
+	# Un coup du joueur : micro-pause (et tremblement pour un gros coup), voir Ressenti.
+	if coup.source is Joueur:
+		Ressenti.quand_coup_porte(coup)
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
 	recul = sens * coup.recul * (1.0 - resistance_recul)
 	# Un gros coup interrompt son attaque et l'étourdit un court instant (sauf s'il résiste).
@@ -497,12 +502,25 @@ func _mettre_a_jour_visuel() -> void:
 	var teinte := statuts.couleur_dominante()
 	if teinte.a > 0.0:
 		couleur_affichee = couleur_affichee.lerp(teinte, 0.5)
-	# Blanc un court instant quand il est touché.
+	# Blanc un court instant quand il est touché : sa couleur, plus un voile blanc
+	# lumineux par-dessus (material_overlay), qui marche même s'il brille déjà (boss énervé).
 	if temps_flash > 0.0:
 		couleur_affichee = Color.WHITE
+	corps.material_overlay = _materiau_flash() if temps_flash > 0.0 else null
 	# Transparent si c'est un spectre, et presque invisible quand il est intangible.
 	couleur_affichee.a = opacite * (0.25 if est_intangible() else 1.0)
 	materiau.albedo_color = couleur_affichee
+
+
+# Le voile blanc du flash : un matériau qui ne tient pas compte de la lumière (« unshaded »),
+# blanc et à moitié transparent.
+func _materiau_flash() -> StandardMaterial3D:
+	if materiau_flash == null:
+		materiau_flash = StandardMaterial3D.new()
+		materiau_flash.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		materiau_flash.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		materiau_flash.albedo_color = Color(1.0, 1.0, 1.0, 0.7)
+	return materiau_flash
 
 
 # Intangible en ce moment ? (un spectre, pendant qu'il prépare son attaque)

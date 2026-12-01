@@ -60,6 +60,10 @@ func _physics_process(_delta: float) -> void:
 		_lancer_mini_boss()
 	else:
 		est_terminee = true
+		# Le dernier ennemi est tombé : un instant au ralenti (voir Ressenti).
+		# (Pas dans une salle sans ennemis, comme la fontaine.)
+		if vagues_lancees > 0:
+			Ressenti.ralenti_final()
 		terminee.emit()
 
 

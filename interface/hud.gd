@@ -120,6 +120,8 @@ var temps_avant_choix: float = 0.0
 @onready var inventaire: Inventaire = $EcranPause/Defilement/Centre/Panneau/Boite/Onglets
 @onready var case_aide_visee: CheckButton = \
 	$EcranPause/Defilement/Centre/Panneau/Boite/CaseAideVisee
+@onready var case_tremblement: CheckButton = \
+	$EcranPause/Defilement/Centre/Panneau/Boite/CaseTremblement
 @onready var bouton_reprendre: Button = \
 	$EcranPause/Defilement/Centre/Panneau/Boite/BoutonReprendre
 
@@ -137,6 +139,7 @@ func _ready() -> void:
 	bouton_relancer.pressed.connect(_relancer)
 	bouton_reprendre.pressed.connect(fermer_pause)
 	case_aide_visee.toggled.connect(Options.definir_aide_visee)
+	case_tremblement.toggled.connect(Options.definir_tremblement_ecran)
 	commandes_tactiles.pause_demandee.connect(ouvrir_pause)
 	Progression.coup_debloque.connect(_quand_coup_debloque)
 	Progression.essence_changee.connect(_afficher_essence)
@@ -793,6 +796,7 @@ func ouvrir_pause() -> void:
 	get_tree().paused = true
 	# set_pressed_no_signal : on coche la case sans déclencher « toggled ».
 	case_aide_visee.set_pressed_no_signal(Options.aide_visee)
+	case_tremblement.set_pressed_no_signal(Options.tremblement_ecran)
 	_afficher_lieu()
 	inventaire.remplir(joueur)
 	ecran_pause.visible = true

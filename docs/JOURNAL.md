@@ -1548,3 +1548,25 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   hauteur (`position.y`, avec `absf(sin(...))` pour des petits bonds réguliers).
 - **Revenir à la normale une seule fois** : la variable `corps_anime` retient qu'on a changé l'allure
   du corps ; quand la course ou la ruée se termine, `_redresser_corps()` remet tout en place.
+
+---
+
+## Étape 81 (peaufinage n° 51) : Le ressenti des coups
+
+**Ce qu'on a fait**
+- **Micro-pause** : à chaque coup qui touche au corps à corps, le jeu se fige une fraction de seconde
+  (un peu plus pour un gros coup, et quand tu es touché). Ça donne du poids aux coups.
+- **Tremblement de l'écran** : aux gros coups, aux explosions et quand tu es touché. Une case
+  « Tremblement de l'écran » dans le menu Pause permet de le couper (le réglage est sauvegardé).
+- **Flash blanc** : un ennemi touché devient bien blanc un instant.
+- **Ralenti** : quand le dernier ennemi d'une salle tombe (ou un boss), un court ralenti.
+- Les mannequins du bac à sable ont aussi la micro-pause, pour tester.
+
+**Notions apprises**
+- **`Engine.time_scale`** règle la vitesse de tout le jeu (1 = normal, 0,3 = au ralenti). Un autoload
+  (`Ressenti`) décide de cette vitesse à chaque image, d'après la fin prévue de la micro-pause et du
+  ralenti, comptée en **temps réel** (`Time.get_ticks_msec()`), sinon le ralenti se ralentirait lui-même.
+- **`process_mode = ALWAYS`** : un nœud qui continue de tourner même quand le jeu est en pause.
+- **Trembler sans bouger la caméra** : `h_offset` et `v_offset` décalent seulement l'image ; le tremblement
+  diminue tout seul et on utilise son carré (doux quand il est petit, net quand il est fort).
+- **`material_overlay`** : un second matériau posé par-dessus le premier (ici un voile blanc).

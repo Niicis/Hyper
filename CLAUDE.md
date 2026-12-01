@@ -51,7 +51,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   après la dernière vague (signal `mini_boss_apparu`). `Hud.annoncer(texte, couleur)`.
 - Calcul de chemin : `CarteNavigation extends NavigationRegion3D` (`niveaux/commun/`), ajoutée par
   `Salle._ready()` (et posée dans le bac à sable), calculée depuis les StaticBody3D du lieu ;
-  `Ennemi.direction_vers(point, delta)` (à utiliser pour tout déplacement vers un point).
+  `Ennemi.direction_vers(point, delta)` (à utiliser pour tout déplacement vers un point) ;
+  `_direction_de_fuite()`, `_voit_la_cible()` / `_vue_degagee()` ; abri des tireurs : `Ennemi.duree_abri`,
+  `_commencer_abri()` (à appeler quand le tir part), `_vitesse_vers_abri()`, `temps_a_l_abri`.
 - Les ennemis héritent de `Ennemi` et remplacent ses « crochets » : `_poursuivre()`, `_choisir_attaque()`,
   `_debut_attaque_active()`, `_toucher_les_cibles()`. Variantes d'un même ennemi = scènes héritées
   (ex. `elementaire_feu.tscn`). `TypeSalle.ennemis` : liste tirée au hasard (répéter = plus fréquent).

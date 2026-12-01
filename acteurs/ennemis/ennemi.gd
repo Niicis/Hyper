@@ -60,6 +60,13 @@ const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 ## 0 = il apparaît d'un coup.
 @export var duree_apparition: float = 0.9
 
+@export_group("Abri (ennemis à distance)")
+## Après avoir tiré (ou invoqué), il court se cacher derrière un mur ou un pilier proche,
+## et y reste ce temps (s), avant de ressortir. 0 = il ne se cache jamais.
+@export var duree_abri: float = 0.0
+## Il cherche un abri à moins de cette distance (sinon, il ne se cache pas).
+@export var distance_abri: float = 6.5
+
 @export_group("Fantôme")
 ## Si coché : il passe à travers les obstacles (ou au-dessus) et flotte (il ne tombe pas) :
 ## un fantôme (spectre), ou une créature qui vole (corbeau). Il reste quand même dans la salle.
@@ -95,6 +102,9 @@ var limites_cherchees: bool = false
 var chemin: PackedVector3Array = PackedVector3Array()
 var index_chemin: int = 0
 var temps_avant_chemin: float = 0.0
+# L'abri choisi (Vector3.INF = aucun) et le temps qu'il doit encore y rester.
+var abri: Vector3 = Vector3.INF
+var temps_a_l_abri: float = 0.0
 var materiau := StandardMaterial3D.new()
 # Le voile blanc posé sur le corps quand il est touché (flash), créé une seule fois.
 var materiau_flash: StandardMaterial3D = null
@@ -144,6 +154,7 @@ func _physics_process(delta: float) -> void:
 		return
 	# Les phases d'une attaque passent plus vite si un statut accélère ses attaques (Fureur).
 	temps_dans_etat += delta * _rythme_attaque()
+	temps_a_l_abri = maxf(temps_a_l_abri - delta, 0.0)
 	temps_flash = maxf(temps_flash - delta, 0.0)
 	# On oublie la cible si elle a disparu ou n'est plus visable (joueur mort).
 	if cible != null and (not is_instance_valid(cible) or not cible.is_in_group(GROUPE_CIBLES)):
@@ -283,25 +294,76 @@ func _passage_libre(carte: RID, direction: Vector3) -> bool:
 	return ecart_a_plat < 0.25 and absf(proche.y - point.y) < 0.5
 
 
-# Le joueur est-il visible, sans mur ni pilier entre nous ? On lance un « rayon » invisible
-# à hauteur de poitrine ; les autres ennemis ne cachent pas la vue (on les ignore).
+# Le joueur est-il visible, sans mur ni pilier entre nous ?
 func _voit_la_cible() -> bool:
 	if cible == null:
 		return false
-	var depart := global_position + Vector3.UP
-	var arrivee := cible.global_position + Vector3.UP
+	return _vue_degagee(global_position + Vector3.UP, cible.global_position + Vector3.UP)
+
+
+# La vue est-elle dégagée entre ces deux points ? On lance un « rayon » invisible ; les
+# personnages (autres ennemis...) ne cachent pas la vue : on les ignore.
+func _vue_degagee(depart: Vector3, arrivee: Vector3) -> bool:
 	var ignores: Array[RID] = [get_rid()]
 	var espace := get_world_3d().direct_space_state
 	for essai in 4:
 		var requete := PhysicsRayQueryParameters3D.create(depart, arrivee, 1, ignores)
 		var resultat := espace.intersect_ray(requete)
-		if resultat.is_empty() or resultat["collider"] == cible:
+		if resultat.is_empty() or (cible != null and resultat["collider"] == cible):
 			return true
 		# Un mur, un pilier, un coffre... : la vue est bouchée.
 		if resultat["collider"] is StaticBody3D:
 			return false
 		ignores.append(resultat["rid"])
 	return true
+
+
+# Après un tir (ou une invocation) : il cherche un abri et s'y cache (voir duree_abri).
+# Les ennemis à distance appellent cette fonction quand leur coup part.
+func _commencer_abri() -> void:
+	if duree_abri <= 0.0:
+		return
+	abri = _chercher_abri()
+	temps_a_l_abri = duree_abri if abri != Vector3.INF else 0.0
+
+
+# Pendant qu'il se cache : la vitesse pour rejoindre son abri (ZERO s'il y est déjà).
+func _vitesse_vers_abri(delta: float) -> Vector3:
+	var vers_abri := abri - global_position
+	vers_abri.y = 0.0
+	if vers_abri.length() <= DISTANCE_POINT_ATTEINT:
+		return Vector3.ZERO
+	return direction_vers(abri, delta) * vitesse
+
+
+# Un abri : le point le plus proche (sur la carte de navigation, à moins de distance_abri)
+# d'où l'on ne voit pas la cible, parce qu'un mur ou un pilier est entre les deux, et pas
+# trop près d'elle. On essaie 16 directions et 4 distances. Vector3.INF s'il n'y en a aucun.
+func _chercher_abri() -> Vector3:
+	if cible == null:
+		return Vector3.INF
+	var carte := get_world_3d().navigation_map
+	if NavigationServer3D.map_get_regions(carte).is_empty():
+		return Vector3.INF
+	var meilleur := Vector3.INF
+	var meilleure_distance := INF
+	for i in 16:
+		var direction := Vector3.FORWARD.rotated(Vector3.UP, TAU * i / 16.0)
+		for etape in 4:
+			var distance := distance_abri * (etape + 1) / 4.0
+			var voulu := global_position + direction * distance
+			var point := NavigationServer3D.map_get_closest_point(carte, voulu)
+			# Le point voulu est dans un mur ou un pilier : on passe au suivant.
+			if Vector2(point.x - voulu.x, point.z - voulu.z).length() > 0.3:
+				continue
+			if point.distance_to(cible.global_position) < 3.0:
+				continue
+			if _vue_degagee(point + Vector3.UP, cible.global_position + Vector3.UP):
+				continue
+			if distance < meilleure_distance:
+				meilleure_distance = distance
+				meilleur = point
+	return meilleur
 
 
 # Demande au serveur de navigation le chemin le plus court jusqu'à « point ».

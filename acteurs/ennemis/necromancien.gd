@@ -47,6 +47,9 @@ func _poursuivre(delta: float) -> Vector3:
 		_changer_etat(Etat.PREPARATION)
 		return Vector3.ZERO
 	var distance := vers_cible.length()
+	if temps_a_l_abri > 0.0:
+		# Il vient de relever ses squelettes : il se cache derrière un obstacle.
+		return _vitesse_vers_abri(delta)
 	if distance < distance_fuite:
 		# Trop près : il recule (en continuant de regarder le joueur), sans foncer dans un mur.
 		return _direction_de_fuite(cible.global_position) * vitesse
@@ -88,6 +91,8 @@ func _debut_attaque_active() -> void:
 		squelette.global_position = global_position + cote * sens * 1.8
 		squelette.reset_physics_interpolation()
 	ChiffreDegats.afficher_texte(self, "Relève-toi !", attaque_invocation.couleur)
+	# Puis il va se mettre à l'abri (voir Ennemi._commencer_abri).
+	_commencer_abri()
 
 
 # Il ne frappe pas lui-même.

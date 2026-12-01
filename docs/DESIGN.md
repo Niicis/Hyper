@@ -450,18 +450,18 @@ Les PV ci-dessous sont ceux de l'étape 84 (tous les PV des monstres doublés le
 **Ennemis du Glacier** (étape 22) ; leur givre pose la **Gelure** sur le joueur (60 % de vitesse pendant 2 s) :
 | Ennemi | PV | Comportement | Essence |
 |---|---|---|---|
-| **Loup des glaces** (corps allongé, gris clair) | 30 | Rapide ; à 4,5 m, il **bondit** de 4 m vers le joueur (couloir annoncé au sol). | 2 |
-| **Golem de glace** (gros bloc cyan) | 120 | Lent, ni interrompu par les coups ni presque repoussé ; **frappe le sol** tout autour de lui (2,8 m) et pose la Gelure. | 3 |
-| **Esprit du blizzard** (mauve pâle, flottant) | 25 | Comme l'archer : garde ses distances et tire des **éclats de glace** qui posent la Gelure. | 2 |
+| **Loup des glaces** (corps allongé, gris clair) | 60 | Rapide ; à 4,5 m, il **bondit** de 4 m vers le joueur (couloir annoncé au sol). | 2 |
+| **Golem de glace** (gros bloc cyan) | 240 | Lent, ni interrompu par les coups ni presque repoussé ; **frappe le sol** tout autour de lui (2,8 m) et pose la Gelure. | 3 |
+| **Esprit du blizzard** (mauve pâle, flottant) | 50 | Comme l'archer : garde ses distances et tire des **éclats de glace** qui posent la Gelure. | 2 |
 - Salles du Glacier : loups (souvent), esprits, golems (plus rares).
 
 **Ennemis de la Crypte** (étapes 49 à 52, choisis le 30/11/2026 ; PV avant le × 2 de la Crypte) :
 | Ennemi | PV | Comportement | Essence |
 |---|---|---|---|
-| **Corbeau** (violet, ailes, vole à 1,5 m) | 20 | Vole vite (6,5 m/s), **au-dessus des piliers** (étape 74) ; à 5 m, il **s'immobilise** 0,6 s (couloir annoncé au sol), puis **pique** de 5,5 m (10 dégâts) ; il met ensuite **2 s** avant de repartir. | 2 |
-| **Spectre** (bleu pâle, transparent, flotte) | 35 | Lent (2,8 m/s) ; **traverse les murs et les piliers**, sans jamais sortir de la salle (étape 74). Pendant la préparation de sa griffe (0,8 s, 14 dégâts), il est **intangible** : les coups et projectiles le traversent (« Intangible »). Il faut frapper juste après son attaque. À moitié repoussé. | 2 |
-| **Nécromancien** (robe vert pâle) | 40 | N'attaque pas lui-même : **garde ses distances** (fuit à moins de 5 m, se rapproche au-delà de 9 m) et **relève des squelettes** (cercle vert pendant 1,4 s, toutes les 6 s, **2 au plus** à lui). Vaincu, **ses squelettes s'effondrent**. | 3 |
-| **Squelette** (couleur d'os ; seulement relevé par le nécromancien) | 22 | Comme l'ennemi de base : coup d'épée (9 dégâts). PV renforcés comme ceux du monde ; pas d'Essence. | 0 |
+| **Corbeau** (violet, ailes, vole à 1,5 m) | 40 | Vole vite (6,5 m/s), **au-dessus des piliers** (étape 74) ; à 5 m, il **s'immobilise** 0,6 s (couloir annoncé au sol), puis **pique** de 5,5 m (10 dégâts) ; il met ensuite **2 s** avant de repartir. | 2 |
+| **Spectre** (bleu pâle, transparent, flotte) | 70 | Lent (2,8 m/s) ; **traverse les murs et les piliers**, sans jamais sortir de la salle (étape 74). Pendant la préparation de sa griffe (0,8 s, 14 dégâts), il est **intangible** : les coups et projectiles le traversent (« Intangible »). Il faut frapper juste après son attaque. À moitié repoussé. | 2 |
+| **Nécromancien** (robe vert pâle) | 80 | N'attaque pas lui-même : **garde ses distances** (fuit à moins de 5 m, se rapproche au-delà de 9 m) et **relève des squelettes** (cercle vert pendant 1,4 s, toutes les 6 s, **2 au plus** à lui). Vaincu, **ses squelettes s'effondrent**. | 3 |
+| **Squelette** (couleur d'os ; seulement relevé par le nécromancien) | 44 | Comme l'ennemi de base : coup d'épée (9 dégâts). PV renforcés comme ceux du monde ; pas d'Essence. | 0 |
 - Salles de la Crypte (étape 52) : corbeaux (souvent), spectres, nécromanciens (plus rares).
 - Le joueur peut porter des statuts : étourdi, il ne peut plus bouger, attaquer ni rouler.
 - Avant de frapper, un ennemi **s'allume** et sa zone d'attaque apparaît au sol : le joueur peut esquiver.
@@ -469,6 +469,10 @@ Les PV ci-dessous sont ceux de l'étape 84 (tous les PV des monstres doublés le
   en **0,9 s** : un cercle de sa couleur se resserre au sol et son corps grandit. Pendant ce temps, il ne
   bouge pas, n'attaque pas et ne peut pas être touché. Les vagues apparaissent aux points situés à
   **au moins 5 m** du joueur (s'il y en a).
+- **Se mettre à l'abri** (étape 87) : après chaque tir, l'**archer** et l'**esprit du blizzard** courent se
+  cacher derrière le mur ou le pilier le plus proche (à moins de 6,5 m, d'où ils ne te voient plus, à plus de
+  3 m de toi) et y restent **2,5 s** ; le **nécromancien** fait de même après avoir relevé ses squelettes
+  (**3 s**). Sans abri possible, ils gardent leurs distances comme avant. Ils ressortent ensuite pour tirer.
 - **Calcul de chemin** (étape 77) : chaque salle calcule à son arrivée la surface où l'on peut marcher
   (`CarteNavigation`) ; les ennemis qui marchent suivent un chemin qui contourne les piliers (recalculé
   4 fois par seconde). Spectres et corbeaux, qui passent à travers ou au-dessus, vont tout droit.

@@ -1,7 +1,8 @@
 # archer.gd
 # Un archer : il garde ses distances. Trop près, il recule (sans foncer dans un mur) ;
 # trop loin, ou caché par un pilier, il s'approche ; à bonne distance et s'il te voit,
-# il vise (une ligne rouge s'affiche au sol) puis tire une flèche.
+# il vise (une ligne rouge s'affiche au sol) puis tire une flèche. Après chaque tir, il
+# court se cacher derrière un mur ou un pilier proche, puis ressort (voir duree_abri).
 # Fragile : il faut aller le chercher.
 # Il hérite de l'ennemi de base et ne remplace que sa façon de se déplacer,
 # de choisir son attaque et de frapper (tirer au lieu de toucher au corps à corps).
@@ -37,6 +38,9 @@ func _poursuivre(delta: float) -> Vector3:
 		attaque_en_cours = choix
 		_changer_etat(Etat.PREPARATION)
 		return Vector3.ZERO
+	if temps_a_l_abri > 0.0:
+		# Il vient de tirer : il se cache derrière un obstacle (voir Ennemi._commencer_abri).
+		return _vitesse_vers_abri(delta)
 	if distance < distance_min:
 		# Il recule, en évitant les murs et les piliers.
 		return _direction_de_fuite(cible.global_position) * vitesse
@@ -66,6 +70,8 @@ func _debut_attaque_active() -> void:
 	# On l'ajoute à la salle (pas à l'archer) : elle continue sa route s'il meurt.
 	get_parent().add_child(fleche)
 	fleche.global_position = global_position + Vector3(0.0, 1.1, 0.0) + direction_regard() * 0.6
+	# Puis il ira se mettre à l'abri.
+	_commencer_abri()
 
 
 # Pas de coup au corps à corps : c'est la flèche qui touche.

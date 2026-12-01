@@ -53,6 +53,7 @@ experience_donnee = 10.0
 distance_min = 4.5
 distance_max = 9.0
 recharge_tir = 1.5
+duree_abri = 2.5
 
 [node name="Collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)

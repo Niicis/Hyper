@@ -1645,3 +1645,22 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   d'attaque (préparation, coup, récupération) passent plus vite.
 - **Écouter la mort d'un autre** : en invoquant un loup, le boss branche le signal `mort` des points de
   vie du loup sur sa propre fonction `_quand_invocation_meurt()`.
+
+---
+
+## Étape 87 : Les tireurs se mettent à l'abri
+
+**Ce qu'on a fait**
+- Après chaque tir, l'**archer** et l'**esprit du blizzard** courent se cacher derrière le mur ou le pilier
+  le plus proche, y restent 2,5 s, puis ressortent pour tirer. Le **nécromancien** fait de même après avoir
+  relevé ses squelettes (3 s). S'il n'y a aucun abri près d'eux, ils gardent leurs distances comme avant.
+- Rappel : depuis l'étape 77, tous les ennemis qui marchent **contournent les murs et les piliers** pour
+  venir t'attaquer (calcul de chemin).
+- Le document de design affiche maintenant les PV doublés des ennemis du Glacier et de la Crypte.
+
+**Notions apprises**
+- **Chercher un abri** : on essaie 64 points autour de l'ennemi (16 directions × 4 distances). On garde
+  ceux qui sont sur la carte de navigation (pas dans un mur), pas trop près du joueur, et d'où un rayon
+  invisible vers le joueur est **bouché** par un mur ou un pilier. Le plus proche gagne.
+- **Partager une fonction** : `_vue_degagee(départ, arrivée)` sert à la fois à « est-ce que je vois le
+  joueur ? » et à « cet endroit est-il caché ? ».

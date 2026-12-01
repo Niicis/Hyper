@@ -30,6 +30,8 @@ var type: TypeSalle = null
 var multiplicateur_vie: float = 1.0
 # Ennemis en plus dans chaque vague (la difficulté monte pendant la partie ; réglé par la partie).
 var ennemis_en_plus_par_vague: int = 0
+# Vrai dans la salle du boss d'un monde (réglé par la partie) : sa mort termine la salle.
+var salle_du_boss: bool = false
 # Un événement de salle (ex. la maison de monstres), tiré par la partie ; null = aucun.
 var evenement: EvenementSalle = null
 # Le mini-boss qui apparaît après la dernière vague (null = aucun), et s'il est déjà là.
@@ -143,6 +145,8 @@ func _faire_apparaitre(scene: PackedScene, position_apparition: Vector3) -> Enne
 	ennemi.multiplicateur_vie_invocations = multiplicateur_vie
 	if not ennemi is Boss:
 		ennemi.renforcer_vie(multiplicateur_vie)
+	elif salle_du_boss:
+		(ennemi as Boss).fin_de_salle_a_sa_mort = true
 	add_child(ennemi)
 	ennemi.global_position = position_apparition
 	return ennemi

@@ -1910,3 +1910,16 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   applique déjà les vitesses de ses statuts.
 - **Un nouveau crochet** : `quand_ennemi_deplace`. Le coup de 20 dégâts n'a ni recul ni élément : il ne
   « déplace » pas, donc il ne relance pas l'objet (pas de boucle sans fin).
+
+---
+
+## Étape 105 : La mort du boss de monde termine la salle
+
+**Ce qu'on a fait**
+- Quand le **boss d'un monde** (loup-garou, Vampire...) tombe, **tous les ennemis encore présents**
+  s'effondrent avec lui : la salle est aussitôt terminée (portail vers le monde suivant, ou victoire).
+  (Les mini-boss, eux, ne font tomber que leurs propres invocations.)
+
+**Notions apprises**
+- **Passer une information de la partie au boss** : la partie dit à la salle « tu es la salle du boss »
+  (`salle_du_boss`), et la salle le dit au boss qu'elle fait apparaître (`fin_de_salle_a_sa_mort`).

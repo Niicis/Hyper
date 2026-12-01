@@ -115,6 +115,7 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	var plan: PackedScene = type.plans[hasard.randi_range(0, type.plans.size() - 1)]
 	salle_actuelle = plan.instantiate() as Salle
 	salle_actuelle.type = type
+	salle_actuelle.salle_du_boss = type == monde.type_boss
 	# Les ennemis des mondes suivants sont plus solides, et la difficulté monte à chaque salle
 	# traversée : plus de PV, et des vagues plus nombreuses (pas chez les boss).
 	var progression := salles_traversees

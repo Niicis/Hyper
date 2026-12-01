@@ -101,6 +101,9 @@ var depart_ruee: Vector3 = Vector3.ZERO
 var direction_ruee: Vector3 = Vector3.FORWARD
 # La hauteur normale de son corps (il monte pendant le bond).
 var hauteur_corps: float = 0.0
+# Boss d'un monde (réglé par la salle du boss) : sa mort termine la salle, tous les autres
+# ennemis s'effondrent avec lui.
+var fin_de_salle_a_sa_mort: bool = false
 # Vrai pendant que la course ou la ruée change l'allure du corps (penché, tassé, étiré).
 var corps_anime: bool = false
 
@@ -228,10 +231,12 @@ func _invoquer() -> void:
 	ChiffreDegats.afficher_texte(self, "%s !" % attaque_invocation.nom, attaque_invocation.couleur)
 
 
-# Vaincu : toutes les créatures qu'il a invoquées s'effondrent avec lui.
+# Vaincu : toutes les créatures qu'il a invoquées s'effondrent avec lui (et, pour un boss de
+# monde, tous les ennemis encore là : la salle est terminée).
 func _mourir() -> void:
 	super()
-	for noeud in get_tree().get_nodes_in_group(&"invocations"):
+	var groupe := &"ennemis" if fin_de_salle_a_sa_mort else &"invocations"
+	for noeud in get_tree().get_nodes_in_group(groupe):
 		var creature := noeud as Ennemi
 		if creature != null:
 			creature.s_effondrer()

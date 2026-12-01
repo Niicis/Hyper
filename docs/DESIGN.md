@@ -400,6 +400,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 
 ### Mini-boss
 - **Boss et mini-boss vaincus** (étape 93) : toutes les créatures qu'ils ont invoquées **s'effondrent avec eux**.
+  **Boss de monde** (étape 105) : sa mort **termine la salle** : tous les ennemis encore présents s'effondrent.
 - **PV doublés à l'étape 84** (champion 900, loup alpha 1140, colosse 1500, loup-garou 2700, Vampire 3000) ; les chiffres plus bas peuvent être ceux d'avant.
 - (Étape 70) Tous les boss et mini-boss ont **50 % de PV en plus** et se déplacent **environ 25 % plus vite**.
 - Plus grand, **750 points de vie** (500 avant l'étape 70), rapporte 100 points d'expérience.

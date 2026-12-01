@@ -98,6 +98,15 @@ func recuperer_utilisations(nombre: int) -> void:
 		recharge_restante = 0.0
 
 
+# Raccourcit l'attente de la prochaine utilisation d'une part du délai total
+# (ex. 0,3 : 30 % de la recharge en moins ; la Baguette vorace, à chaque ennemi vaincu).
+# Si l'attente tombe à zéro, l'utilisation revient au pas suivant.
+func raccourcir_recharge(part: float) -> void:
+	if sort == null or charges >= charges_max():
+		return
+	recharge_restante = maxf(recharge_restante - _duree_recharge() * part, 0.001)
+
+
 # Un objet donne des utilisations en plus : elles sont disponibles tout de suite.
 func ajouter_utilisations(nombre: int) -> void:
 	utilisations_en_plus += nombre

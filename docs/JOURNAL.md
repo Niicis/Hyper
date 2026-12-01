@@ -1701,3 +1701,15 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Un fichier par niveau de sort** : il faut changer les trois (`boule_de_feu.tres`, `_2`, `_3`), et la
   description du trésor de sort qui répète les chiffres.
+
+---
+
+## Étape 90 : La Baguette vorace raccourcit la recharge du sort
+
+**Ce qu'on a fait**
+- La **Baguette vorace** ne rend plus une utilisation : chaque ennemi que tu achèves retire de l'attente
+  de ton sort **30 % de sa recharge** (Boule de feu, 12 s de recharge : 3,6 s de moins par ennemi).
+
+**Notions apprises**
+- **Faire évoluer un objet sans tout casser** : le script garde son ancien réglage (`utilisations`, mis à 0)
+  et en gagne un nouveau (`reduction_recharge`). Un autre objet pourrait combiner les deux.

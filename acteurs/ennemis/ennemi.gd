@@ -22,6 +22,10 @@ const MARGE_MURS: float = 0.6
 # du chemin est « atteint » à moins de DISTANCE_POINT_ATTEINT mètres.
 const INTERVALLE_CHEMIN: float = 0.25
 const DISTANCE_POINT_ATTEINT: float = 0.4
+# Pour fuir : on vérifie qu'il y a de la place à cette distance devant soi.
+const DISTANCE_TEST_FUITE: float = 1.5
+# Les directions essayées pour fuir, en degrés autour de « tout droit à l'opposé ».
+const ANGLES_FUITE: Array[float] = [0.0, 45.0, -45.0, 90.0, -90.0, 135.0, -135.0]
 # La couleur des PV qu'il se rend en volant de la vie (vampire).
 const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 
@@ -233,6 +237,56 @@ func direction_vers(point: Vector3, delta: float) -> Vector3:
 			return vers_point.normalized()
 		index_chemin += 1
 	return tout_droit.normalized()
+
+
+# Une direction pour s'éloigner de « danger » sans foncer dans un mur : tout droit à
+# l'opposé si c'est libre, sinon de biais (45°, 90°, 135°, d'un côté puis de l'autre).
+# Vector3.ZERO s'il est coincé. (Sans carte de navigation : tout droit à l'opposé.)
+func _direction_de_fuite(danger: Vector3) -> Vector3:
+	var oppose := global_position - danger
+	oppose.y = 0.0
+	if oppose.length() < 0.01:
+		oppose = -direction_regard()
+	oppose = oppose.normalized()
+	var carte := get_world_3d().navigation_map
+	var sans_carte := NavigationServer3D.map_get_regions(carte).is_empty()
+	if sans_carte or NavigationServer3D.map_get_iteration_id(carte) == 0:
+		return oppose
+	for angle_degres in ANGLES_FUITE:
+		var essai := oppose.rotated(Vector3.UP, deg_to_rad(angle_degres))
+		if _passage_libre(carte, essai):
+			return essai
+	return Vector3.ZERO
+
+
+# Y a-t-il de la place dans cette direction ? On regarde si le point situé un peu plus loin
+# est sur la carte de navigation (sinon, c'est un mur ou un pilier).
+func _passage_libre(carte: RID, direction: Vector3) -> bool:
+	var point := global_position + direction * DISTANCE_TEST_FUITE
+	var proche := NavigationServer3D.map_get_closest_point(carte, point)
+	var ecart_a_plat := Vector2(proche.x - point.x, proche.z - point.z).length()
+	return ecart_a_plat < 0.25 and absf(proche.y - point.y) < 0.5
+
+
+# Le joueur est-il visible, sans mur ni pilier entre nous ? On lance un « rayon » invisible
+# à hauteur de poitrine ; les autres ennemis ne cachent pas la vue (on les ignore).
+func _voit_la_cible() -> bool:
+	if cible == null:
+		return false
+	var depart := global_position + Vector3.UP
+	var arrivee := cible.global_position + Vector3.UP
+	var ignores: Array[RID] = [get_rid()]
+	var espace := get_world_3d().direct_space_state
+	for essai in 4:
+		var requete := PhysicsRayQueryParameters3D.create(depart, arrivee, 1, ignores)
+		var resultat := espace.intersect_ray(requete)
+		if resultat.is_empty() or resultat["collider"] == cible:
+			return true
+		# Un mur, un pilier, un coffre... : la vue est bouchée.
+		if resultat["collider"] is StaticBody3D:
+			return false
+		ignores.append(resultat["rid"])
+	return true
 
 
 # Demande au serveur de navigation le chemin le plus court jusqu'à « point ».

@@ -415,7 +415,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 | Ennemi | PV | Comportement |
 |---|---|---|
 | **Ennemi de base** (rouge) | 40 | Fonce sur le joueur, coup de griffes annoncé au sol. |
-| **Archer** (vert, fin) | 25 | Garde ses distances (recule sous 4,5 m, s'approche au-delà de 9 m). Tire une flèche annoncée par une ligne rouge au sol. Murs et piliers arrêtent les flèches ; une roulade les traverse. |
+| **Archer** (vert, fin) | 25 | Garde ses distances (recule sous 4,5 m **sans foncer dans un mur**, s'approche au-delà de 9 m **ou s'il ne te voit pas**). Tire une flèche (tige, pointe rouge, plumes) annoncée par une ligne rouge au sol, **seulement s'il te voit** (étape 79). Murs et piliers arrêtent les flèches ; une roulade les traverse. |
 | **Élémentaire de feu / de foudre** (couleur de l'élément, brillant) | 50 | Corps à corps. **Immunisé** contre son élément (« Immunisé » s'affiche). Ses coups posent son élément **sur le joueur** (brûlure, ou charges de foudre puis étourdi). |
 | **Mini-boss** | 750 | Voir plus bas. |
 - Les salles de combat mélangent les ennemis au hasard (l'ennemi de base reste le plus fréquent).

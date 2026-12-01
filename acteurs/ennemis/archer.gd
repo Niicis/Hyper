@@ -1,7 +1,8 @@
 # archer.gd
-# Un archer : il garde ses distances. Trop près, il recule ; trop loin, il
-# s'approche ; à bonne distance, il vise (une ligne rouge s'affiche au sol)
-# puis tire une flèche. Fragile : il faut aller le chercher.
+# Un archer : il garde ses distances. Trop près, il recule (sans foncer dans un mur) ;
+# trop loin, ou caché par un pilier, il s'approche ; à bonne distance et s'il te voit,
+# il vise (une ligne rouge s'affiche au sol) puis tire une flèche.
+# Fragile : il faut aller le chercher.
 # Il hérite de l'ennemi de base et ne remplace que sa façon de se déplacer,
 # de choisir son attaque et de frapper (tirer au lieu de toucher au corps à corps).
 class_name Archer
@@ -37,16 +38,18 @@ func _poursuivre(delta: float) -> Vector3:
 		_changer_etat(Etat.PREPARATION)
 		return Vector3.ZERO
 	if distance < distance_min:
-		return -vers_cible.normalized() * vitesse  # il recule
-	if distance > distance_max:
-		return direction_vers(cible.global_position, delta) * vitesse  # il s'approche
+		# Il recule, en évitant les murs et les piliers.
+		return _direction_de_fuite(cible.global_position) * vitesse
+	if distance > distance_max or not _voit_la_cible():
+		# Trop loin, ou un pilier le cache : il s'approche en contournant les obstacles.
+		return direction_vers(cible.global_position, delta) * vitesse
 	return Vector3.ZERO  # bonne distance : il attend de pouvoir tirer
 
 
 # Il tire quand le joueur est à bonne distance et que son arc est prêt.
 func _choisir_attaque(distance: float) -> Attaque:
 	var bonne_distance := distance >= distance_min - 1.0 and distance <= distance_max + 1.0
-	if attaque != null and bonne_distance and temps_avant_tir <= 0.0:
+	if attaque != null and bonne_distance and temps_avant_tir <= 0.0 and _voit_la_cible():
 		return attaque
 	return null
 

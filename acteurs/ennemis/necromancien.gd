@@ -48,8 +48,8 @@ func _poursuivre(delta: float) -> Vector3:
 		return Vector3.ZERO
 	var distance := vers_cible.length()
 	if distance < distance_fuite:
-		# Trop près : il recule (en continuant de regarder le joueur).
-		return -vers_cible.normalized() * vitesse
+		# Trop près : il recule (en continuant de regarder le joueur), sans foncer dans un mur.
+		return _direction_de_fuite(cible.global_position) * vitesse
 	if distance > distance_ideale:
 		return direction_vers(cible.global_position, delta) * vitesse
 	return Vector3.ZERO

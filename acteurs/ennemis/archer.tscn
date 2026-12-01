@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://betovc181nhig" path="res://systemes/combat/points_de_vie.gd" id="3_pv"]
 [ext_resource type="Script" uid="uid://okemkbuib6av" path="res://systemes/combat/visuel_arc.gd" id="4_arc"]
 [ext_resource type="Script" uid="uid://bd1ebadx521gg" path="res://systemes/effets/statuts.gd" id="5_statuts"]
-[ext_resource type="PackedScene" uid="uid://cawxjxyfi8v16" path="res://acteurs/projectiles/projectile.tscn" id="6_projectile"]
+[ext_resource type="PackedScene" uid="uid://c7h7rfen65as3" path="res://acteurs/projectiles/fleche.tscn" id="6_projectile"]
 
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")

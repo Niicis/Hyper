@@ -105,8 +105,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   ennemis (boss) peuvent encore frotter les coins : la carte est calculée pour un ennemi de 0,5 m de rayon.
 - **Apparition des ennemis** : annoncée depuis l'étape 78 (cercle au sol, 0,9 s, pas à moins de 5 m du
   joueur s'il y a d'autres points). Durée à régler (`Ennemi.duree_apparition`).
-- **Archer** : il recule tout droit, même vers un mur ; il tire même si un pilier le sépare du joueur.
-- **Projectiles** : la flèche est une simple boule lumineuse.
+- **Archer** : depuis l'étape 79, il recule sans foncer dans un mur et ne tire que s'il voit le joueur.
+  Coincé dans un coin, il ne recule plus et attend (il ne tire pas si le joueur est trop près).
+- **Projectiles** : la flèche a une forme de flèche depuis l'étape 79 (tige, pointe rouge, plumes) ;
+  les autres projectiles ennemis (orbes) restent des boules.
 - **Course du loup-garou** (seconde phase) : cercle de 8 m à 12 m/s (1 à 3 s tirées au hasard, demi-tours
   au hasard, 4 s au plus), puis ruée de 16 m en 0,35 s : 45 dégâts, 0,7 s pour s'écarter, toutes les 9 s ;
   +40 % de vitesse une fois énervé, 3 loups par appel. Il passe à travers les obstacles et le joueur

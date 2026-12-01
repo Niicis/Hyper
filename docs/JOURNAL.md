@@ -1512,3 +1512,22 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Un Tween** anime une propriété toute seule : ici la taille du corps (`scale`), après une attente
   (`tween_interval`). `TRANS_BACK` fait dépasser un peu la taille finale avant d'y revenir.
 - **Un effet qui se détruit tout seul** : le cercle compte son temps et appelle `queue_free()` à la fin.
+
+---
+
+## Étape 79 (peaufinage n° 45 et 46) : Un archer plus malin, une vraie flèche
+
+**Ce qu'on a fait**
+- L'archer ne recule plus **dans un mur** : s'il n'a pas de place derrière lui, il part de biais.
+  Le nécromancien fuit de la même façon.
+- Il ne tire plus **à travers un pilier** : s'il ne te voit pas, il se déplace (en contournant
+  l'obstacle) jusqu'à te voir.
+- Sa flèche a enfin une **forme de flèche** : une tige en bois, une pointe rouge qui brille, des plumes.
+
+**Notions apprises**
+- **Un rayon invisible** (`PhysicsRayQueryParameters3D` + `intersect_ray`) : on demande au moteur
+  physique le premier objet rencontré entre deux points. Un StaticBody3D (mur, pilier) = la vue est
+  bouchée ; un autre ennemi est ignoré (on relance le rayon en l'excluant).
+- **Tester une direction sur la carte de navigation** : `map_get_closest_point()` donne le point
+  de la carte le plus proche. S'il est loin du point voulu, c'est qu'il y a un mur ou un pilier.
+- **Essayer plusieurs directions dans l'ordre** : tout droit, puis 45°, 90°, 135° d'un côté et de l'autre.

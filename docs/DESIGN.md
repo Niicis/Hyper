@@ -342,6 +342,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Combat difficile | 3 vagues (3, 3, 4 ennemis), expérience ×1,5 | moyenne |
   | Fontaine de soin | pas de combat, rend 50 % des PV (une fois) | faible |
   | Salle au trésor | 2 vagues, puis un coffre : 1 objet parmi 3 | faible |
+  | Combat doré (étape 107) | comme le combat difficile (plus d'ennemis, expérience × 1,5), mais les ennemis lâchent **2 fois plus d'or** | moyen (poids 2) |
 - Une fontaine compte comme une des 6 salles : c'est un choix entre se soigner et gagner de l'expérience.
 - Les salles de combat utilisent l'un des 3 plans (piliers, couloirs, salle ouverte), tiré au hasard.
 - Le joueur garde sa vie, son niveau et ses bonus d'une salle à l'autre ; tout repart à zéro au hub.

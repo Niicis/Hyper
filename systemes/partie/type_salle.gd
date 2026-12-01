@@ -24,6 +24,8 @@ extends Resource
 @export var multiplicateur_experience: float = 1.0
 ## Si vrai, un coffre (1 trésor parmi 3) apparaît quand les ennemis sont vaincus.
 @export var contient_tresor: bool = false
+## L'or lâché par les ennemis de cette salle est multiplié par ce nombre (ex. 2 : « Combat doré »).
+@export var multiplicateur_or: float = 1.0
 
 @export_group("Tirage")
 ## Chance relative d'être proposé derrière une porte (0 = jamais tiré au hasard).

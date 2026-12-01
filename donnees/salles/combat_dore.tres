@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="TypeSalle" format=3 uid="uid://djgby1qfqm0x"]
+
+[ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://2n63jamprw0d" path="res://niveaux/salles/arene_piliers.tscn" id="2_arene_piliers"]
+[ext_resource type="PackedScene" uid="uid://ddnmol3qlphny" path="res://niveaux/salles/arene_couloirs.tscn" id="3_arene_couloirs"]
+[ext_resource type="PackedScene" uid="uid://b62om7um6hvt3" path="res://niveaux/salles/arene_ouverte.tscn" id="4_arene_ouverte"]
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="e_ennemi"]
+[ext_resource type="PackedScene" uid="uid://dq0layryd854b" path="res://acteurs/ennemis/archer.tscn" id="e_archer"]
+[ext_resource type="PackedScene" uid="uid://db2b04g6s6t33" path="res://acteurs/ennemis/elementaire_feu.tscn" id="e_elem_feu"]
+[ext_resource type="PackedScene" uid="uid://dh8skbscq4kj3" path="res://acteurs/ennemis/elementaire_foudre.tscn" id="e_elem_foudre"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Combat doré"
+description = "Plus d'ennemis
+Expérience ×1,5, or × 2"
+couleur = Color(1, 0.82, 0.25, 1)
+plans = Array[PackedScene]([ExtResource("2_arene_piliers"), ExtResource("3_arene_couloirs"), ExtResource("4_arene_ouverte")])
+ennemis = Array[PackedScene]([ExtResource("e_ennemi"), ExtResource("e_ennemi"), ExtResource("e_archer"), ExtResource("e_archer"), ExtResource("e_elem_feu"), ExtResource("e_elem_foudre")])
+vagues = Array[int]([3, 3, 4])
+multiplicateur_experience = 1.5
+multiplicateur_or = 2.0
+poids = 2.0

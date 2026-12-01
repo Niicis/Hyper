@@ -140,6 +140,7 @@ func _faire_apparaitre(scene: PackedScene, position_apparition: Vector3) -> Enne
 	# instantiate() fabrique un nouvel exemplaire de la scène.
 	var ennemi := scene.instantiate() as Ennemi
 	ennemi.experience_donnee *= type.multiplicateur_experience
+	ennemi.or_donne = roundi(ennemi.or_donne * type.multiplicateur_or)
 	# Plus de points de vie dans les mondes suivants ; un boss garde les siens, mais
 	# les créatures invoquées (par un boss ou un nécromancien) sont renforcées.
 	ennemi.multiplicateur_vie_invocations = multiplicateur_vie

@@ -1937,3 +1937,16 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Notions apprises**
 - **Une règle « proportionnelle »** : `(dégâts - seuil) / (très gros - seuil)`, bornée entre 0 et 1, donne
   une « force » qui multiplie la durée de la pause, le tremblement ou la taille du texte.
+
+---
+
+## Étape 107 : Le Combat doré
+
+**Ce qu'on a fait**
+- Un nouveau type de salle dans les 3 mondes : le **Combat doré** (porte dorée). C'est un combat difficile
+  (plus d'ennemis, expérience × 1,5), mais ses ennemis lâchent **2 fois plus d'or**.
+
+**Notions apprises**
+- **Un type de salle = un fichier** : `combat_dore.tres` est une copie de `combat_difficile.tres` avec un
+  réglage de plus, `multiplicateur_or`, appliqué par la salle à chaque ennemi qu'elle fait apparaître. On
+  l'ajoute ensuite à la liste « Types Au Choix » de chaque monde.

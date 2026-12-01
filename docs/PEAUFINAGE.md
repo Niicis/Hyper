@@ -17,6 +17,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Nouvel élément : l'Ombre** (prévu pour la Crypte, mis de côté le 01/12/2026) : son statut, ses
   3 bonus (combo, attaque chargée, spéciale), ses améliorations, et un sort.
 
+- **Combo du vent** (étape 94) : force d'attraction (7, environ 1 m) à régler ; un ennemi attiré peut se
+  coller au joueur.
+
 - **Terrain réactif** : l'herbe que le feu brûle, les flaques que la foudre électrifie, la glace qui fait
   glisser… Reporté au peaufinage à l'étape 8 (jalon 3).
 

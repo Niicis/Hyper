@@ -9,3 +9,4 @@ couleur = Color(0.7, 1, 0.85, 1)
 icone = "💨"
 description = "Gros recul : chaque coup repousse l'ennemi bien plus loin."
 recul_bonus = 10.0
+attraction_combo = 7.0

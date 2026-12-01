@@ -18,6 +18,10 @@ extends Resource
 @export var statut: Statut
 ## Recul ajouté à chaque coup (le vent repousse les ennemis bien plus loin).
 @export var recul_bonus: float = 0.0
+## Sur le COMBO du joueur : les coups avant le dernier ATTIRENT la cible vers lui, avec cette
+## force, au lieu de la repousser ; le dernier coup la repousse (0 = rien de spécial).
+## Ex. le vent (étape 94) : deux coups qui rapprochent les ennemis, le troisième qui les chasse.
+@export var attraction_combo: float = 0.0
 ## La zone que laisse au sol une attaque « qui laisse une zone » quand elle porte cet élément
 ## (ex. le feu : une zone qui brûle les ennemis ; voir Attaque.laisse_zone_element).
 @export var scene_zone: PackedScene

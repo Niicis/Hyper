@@ -1751,3 +1751,17 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Compléter un comportement hérité** : `Boss._mourir()` appelle d'abord `super()` (la mort habituelle d'un
   ennemi), puis fait s'effondrer chaque nœud du groupe « invocations ». Le nécromancien faisait déjà pareil
   avec ses squelettes.
+
+---
+
+## Étape 94 : Le combo du vent attire, puis repousse
+
+**Ce qu'on a fait**
+- Avec le **vent sur le combo**, les **deux premiers coups attirent** les ennemis vers toi, et le **troisième
+  les repousse** loin (comme avant). On regroupe les ennemis, puis on les chasse d'un coup.
+
+**Notions apprises**
+- **Un recul négatif** : le recul pousse l'ennemi dans le sens du coup (du joueur vers lui). Avec une valeur
+  négative, il part dans l'autre sens : vers le joueur.
+- **Un réglage de l'élément** (`attraction_combo` dans `vent.tres`), lu par le joueur dans `preparer_coup()`,
+  APRÈS les objets (pour qu'un objet de vent ne vienne pas l'annuler).

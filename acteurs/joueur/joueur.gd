@@ -260,6 +260,18 @@ func preparer_coup(coup: Coup, partie: int, numero: int) -> void:
 	coup.degats *= facteur_degats
 	for objet in objets:
 		objet.modifier_coup(self, coup, partie, numero)
+	_appliquer_attraction(coup, partie, numero)
+
+
+# Un élément qui attire sur le combo (le vent) : les coups avant le dernier rapprochent
+# l'ennemi (un recul « à l'envers », vers le joueur) ; le dernier garde son gros recul.
+func _appliquer_attraction(coup: Coup, partie: int, numero: int) -> void:
+	if partie != Arme.Partie.COMBO or numero >= combat.arme.combo.size():
+		return
+	for element in coup.elements:
+		if element.attraction_combo > 0.0:
+			coup.recul = -element.attraction_combo
+			return
 
 
 # Seuls les gros coups interrompent l'attaque d'un ennemi : l'attaque chargée, la spéciale

@@ -1423,3 +1423,21 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **`sin()` pour un mouvement qui va et vient** : `sin(temps × vitesse + décalage)` oscille entre -1 et 1.
   Un décalage différent par chauve-souris évite qu'elles battent toutes des ailes en même temps.
 - **Fabriquer une forme par le code** (`MeshInstance3D` + `BoxMesh`) : aucun fichier à importer.
+
+---
+
+## Étape 74 (peaufinage n° 40) : Spectres et corbeaux restent dans la salle
+
+**Ce qu'on a fait**
+- Les **spectres** traversent toujours les murs et les piliers, mais ne peuvent plus **sortir de la salle**,
+  même repoussés par un coup.
+- Le **corbeau** vole vraiment : il passe **au-dessus des piliers** au lieu d'être arrêté par eux,
+  et reste lui aussi dans la salle.
+
+**Notions apprises**
+- **Borner une valeur** : `clampf(x, minimum, maximum)` ramène x entre les deux bornes. À chaque pas,
+  la position de l'ennemi est bornée au rectangle du sol de la salle (moins une marge de 0,6 m).
+- **Trouver le sol** : `Salle.limites_du_sol()` remonte les parents de l'ennemi jusqu'à un nœud « Sol »
+  et lit la taille de sa forme de collision (`BoxShape3D.size`). Une fonction `static` s'appelle sur la
+  classe elle-même (`Salle.limites_du_sol(...)`), sans avoir besoin d'une salle précise.
+- **`Rect2`** : un rectangle en 2D (ici x et z vus de dessus) ; `grow(-0.6)` le rétrécit de 0,6 de chaque côté.

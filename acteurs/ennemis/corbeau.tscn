@@ -37,6 +37,7 @@ couleur = Color(0.45, 0.32, 0.72, 1)
 experience_donnee = 10.0
 or_donne = 5
 essence_donnee = 2
+traverse_les_obstacles = true
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 1.5, 0)

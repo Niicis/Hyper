@@ -93,9 +93,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Vampire** : 1000 PV, vol de vie (morsure 30 → +30 PV, orbes +6), nuée toutes les 7 s (3,5 s et deux
   de suite une fois énervé) : à équilibrer (chiffres gardés le 01/12/2026, à revoir après d'autres parties).
   La nuée : 12 chauves-souris en formes simples depuis l'étape 73 (à remplacer par de vrais modèles).
-- **Crypte** : équilibrage des corbeaux (piqué 10, 2 s de repos), spectres (intangibles 0,8 s, traversent
-  les murs : ils peuvent être repoussés hors de la salle et revenir), nécromanciens (fuite à 5 m, 2 squelettes).
-  Le corbeau vole (affichage) mais est arrêté par les piliers comme les autres.
+- **Crypte** : équilibrage des corbeaux (piqué 10, 2 s de repos), spectres (intangibles 0,8 s),
+  nécromanciens (fuite à 5 m, 2 squelettes) : chiffres gardés le 01/12/2026. Depuis l'étape 74, spectres et
+  corbeaux restent dans la salle, et le corbeau passe au-dessus des piliers.
 - **Maison de monstres** : chance (1/10), vagues × 2, récompenses (pas de bonus particulier à part
   l'expérience et l'or en plus) ; mini-boss à équilibrer (Champion 300 PV, Loup alpha 380, Colosse 500).
   Pour la tester : mettre « Chance » à 1 dans `donnees/evenements/maison_de_monstres.tres`.

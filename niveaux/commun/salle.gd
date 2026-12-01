@@ -54,6 +54,24 @@ func _physics_process(_delta: float) -> void:
 		terminee.emit()
 
 
+# Le rectangle (vu de dessus : x et z) du sol du lieu qui contient « noeud », moins une
+# marge : là où l'on peut se tenir sans entrer dans un mur. On remonte les parents de
+# « noeud » jusqu'à trouver un nœud « Sol » avec sa forme de collision (une boîte) ;
+# ça marche dans les salles et dans le bac à sable. Rect2() (vide) si on ne trouve rien.
+# « static » : on l'appelle sur la classe (Salle.limites_du_sol(...)), sans salle précise.
+static func limites_du_sol(noeud: Node, marge: float) -> Rect2:
+	var lieu := noeud.get_parent()
+	while lieu != null:
+		var collision := lieu.get_node_or_null(^"Sol/Collision") as CollisionShape3D
+		if collision != null and collision.shape is BoxShape3D:
+			var taille := (collision.shape as BoxShape3D).size
+			var centre := collision.global_position
+			var coin := Vector2(centre.x - taille.x / 2.0, centre.z - taille.z / 2.0)
+			return Rect2(coin, Vector2(taille.x, taille.z)).grow(-marge)
+		lieu = lieu.get_parent()
+	return Rect2()
+
+
 # Les positions des portes (dans l'ordre des repères).
 func positions_portes() -> Array[Vector3]:
 	var positions: Array[Vector3] = []

@@ -16,6 +16,8 @@ enum Etat { POURSUITE, PREPARATION, ACTIVE, RECUPERATION, ETOURDI, MORT }
 const GROUPE_CIBLES: StringName = &"joueur"
 const FREINAGE_RECUL: float = 20.0
 const COULEUR_ALERTE: Color = Color(1.0, 0.6, 0.1)
+# Distance gardée avec les murs par un ennemi qui les traverse (fantôme, corbeau).
+const MARGE_MURS: float = 0.6
 # La couleur des PV qu'il se rend en volant de la vie (vampire).
 const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 
@@ -44,7 +46,8 @@ const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 @export var immunites: Array[Element] = []
 
 @export_group("Fantôme")
-## Si coché : il passe à travers les murs et les obstacles, et flotte (il ne tombe pas).
+## Si coché : il passe à travers les obstacles (ou au-dessus) et flotte (il ne tombe pas) :
+## un fantôme (spectre), ou une créature qui vole (corbeau). Il reste quand même dans la salle.
 @export var traverse_les_obstacles: bool = false
 ## Si coché : pendant qu'il prépare son attaque, il est intangible (les coups le traversent).
 @export var intangible_pendant_preparation: bool = false
@@ -64,6 +67,10 @@ var dernier_attaquant: Node3D = null
 # Les points de vie des créatures qu'il invoque (boss, nécromancien) sont multipliés par ce
 # nombre (réglé par la salle, selon le monde).
 var multiplicateur_vie_invocations: float = 1.0
+# Le sol de la salle (vu de dessus), pour y garder un ennemi qui traverse les murs ;
+# cherché une seule fois, au premier pas.
+var limites_salle: Rect2 = Rect2()
+var limites_cherchees: bool = false
 var materiau := StandardMaterial3D.new()
 
 @onready var points_de_vie: PointsDeVie = $PointsDeVie
@@ -134,7 +141,21 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor() and not traverse_les_obstacles:
 		velocity += get_gravity() * delta
 	move_and_slide()
+	if traverse_les_obstacles:
+		_rester_dans_la_salle()
 	_mettre_a_jour_visuel()
+
+
+# Un ennemi qui traverse les murs (fantôme, corbeau) ne doit pas sortir de la salle,
+# même repoussé par un coup : on le ramène à l'intérieur du sol (clampf : borner un nombre).
+func _rester_dans_la_salle() -> void:
+	if not limites_cherchees:
+		limites_cherchees = true
+		limites_salle = Salle.limites_du_sol(self, MARGE_MURS)
+	if not limites_salle.has_area():
+		return
+	global_position.x = clampf(global_position.x, limites_salle.position.x, limites_salle.end.x)
+	global_position.z = clampf(global_position.z, limites_salle.position.y, limites_salle.end.y)
 
 
 # Avance vers le joueur ; renvoie la vitesse voulue.

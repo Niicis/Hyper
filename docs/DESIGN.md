@@ -396,7 +396,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   - **Orbes de sang** (joueur à 5 m ou plus, toutes les 3,5 s) : **3 orbes en éventail** (12 dégâts
     chacune) ; chaque orbe qui touche **le soigne de 6 PV**.
   - **Nuée de chauves-souris** (joueur à 4 m ou plus, toutes les 7 s) : il se ramasse **0,35 s**, puis devient
-    une **nuée** (corps invisible, **intangible**) qui file vers le joueur (**22 m/s** depuis l'étape 71 ; 2 s au plus) et
+    une **nuée** (corps invisible, **intangible** ; 12 chauves-souris qui tournoient en battant des ailes, étape 73) qui file vers le joueur (**22 m/s** depuis l'étape 71 ; 2 s au plus) et
     **réapparaît derrière ou à côté de lui** (1,8 m) ; il frappe aussitôt (« Griffes de la nuée »,
     25 dégâts, 0,4 s pour esquiver).
 - **Seconde phase** à 50 % (« Le Vampire s'énerve ! ») : rouge sombre avec une lueur rouge, **30 % plus

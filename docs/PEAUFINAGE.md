@@ -91,7 +91,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 
 ## Combat et ennemis
 - **Vampire** : 1000 PV, vol de vie (morsure 30 → +30 PV, orbes +6), nuée toutes les 7 s (3,5 s et deux
-  de suite une fois énervé) : à équilibrer ; la nuée n'est qu'un petit cercle de « chauves-souris » carrées.
+  de suite une fois énervé) : à équilibrer (chiffres gardés le 01/12/2026, à revoir après d'autres parties).
+  La nuée : 12 chauves-souris en formes simples depuis l'étape 73 (à remplacer par de vrais modèles).
 - **Crypte** : équilibrage des corbeaux (piqué 10, 2 s de repos), spectres (intangibles 0,8 s, traversent
   les murs : ils peuvent être repoussés hors de la salle et revenir), nécromanciens (fuite à 5 m, 2 squelettes).
   Le corbeau vole (affichage) mais est arrêté par les piliers comme les autres.

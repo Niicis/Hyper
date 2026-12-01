@@ -1405,3 +1405,21 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Un seul endroit pour tous les coups** : le bonus de dégâts est appliqué dans `Joueur.preparer_coup()`,
   par où passent l'épée, les sorts et les projectiles.
 - **`Array.count(x)`** : compte combien de fois une valeur est dans une liste (pour afficher « ×3 »).
+
+---
+
+## Étape 73 (jalon 6, peaufinage n° 39) : De vraies chauves-souris pour la nuée du Vampire
+
+**Ce qu'on a fait**
+- On commence le **jalon 6** par les sujets de peaufinage 39 à 53. Pour l'équilibrage (Vampire, Crypte,
+  Glacier, loup-garou, mini-boss), on **garde les chiffres** : on les reverra après d'autres parties.
+- La nuée du Vampire n'est plus un cercle de boîtes : **12 chauves-souris** (un petit corps sombre, deux
+  yeux rouges qui brillent, deux ailes qui battent) tournoient autour de lui, à des hauteurs et des
+  vitesses différentes, certaines dans l'autre sens.
+
+**Notions apprises**
+- **Un pivot pour faire tourner une pièce** : chaque aile est accrochée à un nœud vide placé au bord du
+  corps. En tournant ce pivot, l'aile bat comme une charnière (au lieu de tourner sur son milieu).
+- **`sin()` pour un mouvement qui va et vient** : `sin(temps × vitesse + décalage)` oscille entre -1 et 1.
+  Un décalage différent par chauve-souris évite qu'elles battent toutes des ailes en même temps.
+- **Fabriquer une forme par le code** (`MeshInstance3D` + `BoxMesh`) : aucun fichier à importer.

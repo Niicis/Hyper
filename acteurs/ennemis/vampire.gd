@@ -46,8 +46,8 @@ var temps_avant_vague: float = 0.0
 # Les nuées qu'il lui reste à enchaîner, et le côté du joueur où il va réapparaître.
 var nuees_restantes: int = 0
 var direction_reapparition: Vector3 = Vector3.BACK
-# La nuée visible pendant le vol (quelques chauves-souris qui tournent).
-var nuee_visuelle: Node3D = null
+# La nuée visible pendant le vol (des chauves-souris qui tournoient, voir nuee_chauves_souris.gd).
+var nuee_visuelle: NueeChauvesSouris = null
 
 
 func _ready() -> void:
@@ -137,8 +137,6 @@ func _mettre_a_jour_vagues(delta: float) -> void:
 
 # À chaque pas, pendant le vol : la nuée file vers le point de réapparition (qui suit le joueur).
 func _mettre_a_jour_nuee(delta: float) -> void:
-	if nuee_visuelle.visible:
-		nuee_visuelle.rotate_y(8.0 * delta)
 	if attaque_en_cours != attaque_nuee or attaque_nuee == null or etat != Etat.ACTIVE:
 		return
 	if cible == null:
@@ -205,20 +203,8 @@ func _s_enerver() -> void:
 	temps_avant_nuee = 1.0
 
 
-# Quelques chauves-souris (des boîtes plates rouge sombre) en cercle autour de lui.
+# La nuée de chauves-souris, cachée tant qu'il ne vole pas.
 func _creer_nuee_visuelle() -> void:
-	nuee_visuelle = Node3D.new()
+	nuee_visuelle = NueeChauvesSouris.new()
 	add_child(nuee_visuelle)
-	var materiau_nuee := StandardMaterial3D.new()
-	materiau_nuee.albedo_color = Color(0.35, 0.05, 0.1)
-	var forme := BoxMesh.new()
-	forme.size = Vector3(0.45, 0.05, 0.2)
-	forme.material = materiau_nuee
-	for i in 7:
-		var chauve_souris := MeshInstance3D.new()
-		chauve_souris.mesh = forme
-		var angle := TAU * i / 7.0
-		chauve_souris.position = Vector3(cos(angle) * 0.7, 1.0 + 0.15 * (i % 3), sin(angle) * 0.7)
-		chauve_souris.rotation.y = -angle
-		nuee_visuelle.add_child(chauve_souris)
 	nuee_visuelle.visible = false

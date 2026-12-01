@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://skdfmk2e1nnd" path="res://systemes/partie/evenement_salle.gd" id="13_evenement"]
 [ext_resource type="Resource" uid="uid://cijimx6q6dxh3" path="res://donnees/evenements/maison_de_monstres.tres" id="14_maison"]
 [ext_resource type="PackedScene" uid="uid://b3y72hnsdy5ov" path="res://acteurs/ennemis/maudit.tscn" id="15_maudit"]
+[ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="16_type_salle"]
+[ext_resource type="Resource" uid="uid://cirbqdjrieut5" path="res://donnees/salles/coffre_midas.tres" id="17_midas"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -39,6 +41,7 @@ scene_coffre = ExtResource("11_coffre")
 scene_shopper = ExtResource("12_shopper")
 evenements = Array[ExtResource("13_evenement")]([ExtResource("14_maison")])
 scene_maudit = ExtResource("15_maudit")
+types_speciaux = Array[ExtResource("16_type_salle")]([ExtResource("17_midas")])
 chance_boutique = 0.3
 joueur = NodePath("Joueur")
 camera = NodePath("Camera")

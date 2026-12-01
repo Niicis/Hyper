@@ -38,6 +38,9 @@ const TAILLE_ANNONCE_MAUDIT: int = 40
 ## Les événements de salle possibles (ex. la maison de monstres), tirés en entrant dans
 ## une salle de combat (pas celle du boss, ni la fontaine).
 @export var evenements: Array[EvenementSalle] = []
+## Les salles spéciales (coffre-fort de Midas, Parieur...) : chacune remplace parfois une
+## porte, avec sa « Chance Speciale ».
+@export var types_speciaux: Array[TypeSalle] = []
 @export_group("M le Maudit (embuscade au départ d'une salle)")
 ## Le boss qui surgit parfois quand on touche une porte pour partir.
 @export var scene_maudit: PackedScene
@@ -202,10 +205,23 @@ func _quand_salle_terminee() -> void:
 		_afficher("Salle terminée ! %s t'attend." % monde.type_boss.nom)
 	else:
 		types = _tirer_types(2)
+		_ajouter_salles_speciales(types)
 		_afficher("Salle terminée ! Choisis ta prochaine salle.")
 	_placer_tresor_et_boutique(salle_actuelle.positions_portes())
 	types_portes = types
 	_ouvrir_portes()
+
+
+# Les salles spéciales (coffre-fort de Midas, Parieur) remplacent parfois une porte, chacune
+# avec sa chance (« Chance Speciale »). Ce n'est jamais la porte du boss (pas appelée alors).
+func _ajouter_salles_speciales(types: Array[TypeSalle]) -> void:
+	var place := types.size() - 1
+	for special in types_speciaux:
+		if place < 0:
+			return
+		if special != null and not special in types and hasard.randf() < special.chance_speciale:
+			types[place] = special
+			place -= 1
 
 
 # On ouvre une porte par type (types_portes), aux repères prévus dans le plan de la salle.
@@ -237,11 +253,17 @@ func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 	milieu /= positions_portes.size()
 	if type_actuel.contient_tresor and scene_coffre != null:
 		# Une maison de monstres dans une salle au trésor : un coffre de plus (côte à côte).
-		var nombre := 1
+		# Le coffre spécial de la salle (trésor de Midas) se met au bout de la rangée.
+		var nombre := type_actuel.nombre_coffres
 		if evenement_actuel != null:
 			nombre += evenement_actuel.coffres_en_plus
+		if type_actuel.coffre_en_plus != null:
+			nombre += 1
 		for i in nombre:
-			var coffre := scene_coffre.instantiate() as Node3D
+			var scene := scene_coffre
+			if i == nombre - 1 and type_actuel.coffre_en_plus != null:
+				scene = type_actuel.coffre_en_plus
+			var coffre := scene.instantiate() as Node3D
 			salle_actuelle.add_child(coffre)
 			var decalage_x := (i - (nombre - 1) / 2.0) * 3.0
 			coffre.global_position = milieu + Vector3(decalage_x, 0.0, 3.5)

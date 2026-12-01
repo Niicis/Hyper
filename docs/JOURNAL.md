@@ -1950,3 +1950,21 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Un type de salle = un fichier** : `combat_dore.tres` est une copie de `combat_difficile.tres` avec un
   réglage de plus, `multiplicateur_or`, appliqué par la salle à chaque ennemi qu'elle fait apparaître. On
   l'ajoute ensuite à la liste « Types Au Choix » de chaque monde.
+
+---
+
+## Étape 108 : Le coffre-fort de Midas
+
+**Ce qu'on a fait**
+- Une **salle spéciale** : le **Coffre-fort de Midas** (porte dorée). Une fois sur vingt, elle remplace une
+  des portes (jamais celle du boss). Pas de combat : **2 coffres au trésor**, et le **trésor de Midas**, un
+  coffre doré qui laisse choisir **n'importe quel objet** des trésors (pas encore possédé), dans une liste.
+- Une **boîte de dialogue** réutilisable (titre, message, boutons) : elle sert à cette liste, et servira au
+  Parieur.
+- Au pupitre du bac à sable : « Poser : Coffre midas ».
+
+**Notions apprises**
+- **Une salle spéciale par les données** : la partie a une liste « Types Speciaux » ; chaque type a sa
+  « Chance Speciale » (0,05). Après le tirage habituel des portes, chaque salle spéciale tente sa chance.
+- **Une scène héritée de plus** : `coffre_midas.tscn` reprend le coffre, avec « Tout Proposer » coché et une
+  boîte de dialogue au lieu de l'écran des 3 cartes.

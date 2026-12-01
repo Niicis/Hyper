@@ -26,7 +26,16 @@ extends Resource
 @export var contient_tresor: bool = false
 ## L'or lâché par les ennemis de cette salle est multiplié par ce nombre (ex. 2 : « Combat doré »).
 @export var multiplicateur_or: float = 1.0
+## Nombre de coffres au trésor (si « Contient Tresor » est coché).
+@export var nombre_coffres: int = 1
+## Un coffre spécial posé en plus, à la fin de la salle (ex. le trésor de Midas).
+@export var coffre_en_plus: PackedScene
+## Un personnage posé au milieu de la salle dès l'arrivée (ex. le Parieur).
+@export var scene_pnj: PackedScene
 
 @export_group("Tirage")
 ## Chance relative d'être proposé derrière une porte (0 = jamais tiré au hasard).
 @export var poids: float = 1.0
+## Salle SPÉCIALE (liste « Types Speciaux » de la partie) : au lieu d'être tirée au poids, elle
+## remplace une des portes avec cette chance (0,05 = une fois sur vingt). Jamais la porte du boss.
+@export_range(0.0, 1.0) var chance_speciale: float = 0.0

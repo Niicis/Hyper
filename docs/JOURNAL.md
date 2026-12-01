@@ -1570,3 +1570,22 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 - **Trembler sans bouger la caméra** : `h_offset` et `v_offset` décalent seulement l'image ; le tremblement
   diminue tout seul et on utilise son carré (doux quand il est petit, net quand il est fort).
 - **`material_overlay`** : un second matériau posé par-dessus le premier (ici un voile blanc).
+
+---
+
+## Étape 82 (peaufinage n° 52 et 53) : Des portes plus claires
+
+**Ce qu'on a fait**
+- Pendant sa première seconde, une porte reste **terne** (elle ne marche pas encore), puis elle
+  **s'illumine** peu à peu : on voit quand elle devient utilisable.
+- Si une porte s'ouvre **juste sous toi**, plus besoin d'en sortir et d'y revenir : reste **1 seconde**
+  dessus. Un anneau se remplit au sol et la porte affiche « reste dessus ». Si tu en sors, l'attente
+  s'annule (et tu pourras y revenir normalement).
+- Les sujets 48 (Glacier : chiffres gardés) et 50 (icônes : plus tard, avec le style graphique) sont
+  notés dans le peaufinage. Les sujets 39 à 53 sont tous traités.
+
+**Notions apprises**
+- **Entrer et sortir d'une zone** : une `Area3D` émet `body_entered` quand un corps y entre, et
+  `body_exited` quand il en sort. En écoutant les deux, on sait si le joueur est resté dessus.
+- **Un compteur qui se remplit** : `temps_dessus` augmente à chaque pas ; l'anneau grandit avec
+  `scale` (de 0 à 1) ; à 1 seconde, la porte s'ouvre.

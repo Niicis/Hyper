@@ -315,6 +315,9 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   **+1 ennemi par vague toutes les 4 salles** (5 avant l'étape 70 ; jusqu'à +5). Pas dans la salle du boss. La **victoire** (et sa prime
   d'Essence) arrive quand le boss du dernier monde est vaincu.
 - Mondes : `donnees/mondes/*.tres` (salles, boss, matériaux du décor, ciel, lumière).
+- **Portes** (étape 82) : une porte reste **terne** pendant sa 1re seconde (elle ne marche pas encore), puis
+  s'illumine. Si le joueur est déjà dessus quand elle s'allume, il doit y **rester 1 seconde** (un anneau
+  se remplit au sol, « reste dessus ») ; s'il en sort, il pourra y revenir normalement.
 - La 1re salle est un combat. Ensuite, quand une salle est terminée, **2 portes** s'ouvrent : chacune
   annonce le type de la salle suivante, le joueur choisit sa route. Après la 6e salle, une seule
   porte mène au mini-boss.

@@ -115,14 +115,15 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   les obstacles et le joueur. Animation simple depuis l'étape 80 (penché au galop, tassé avant le bond, étiré
   pendant, écrasé en retombant) ; à remplacer par un vrai modèle animé. Centre du cercle = centre de la salle.
 - **Glacier** : équilibrage des loups, golems, esprits et du loup-garou (900 PV, morsure 35, appel de
-  la meute toutes les 14 s). Ils gardent des formes simples (capsules, blocs).
+  la meute toutes les 14 s) : chiffres gardés le 01/12/2026. Ils gardent des formes simples (capsules, blocs).
 - **Mini-boss énervé** : équilibrage (seuil 50 %, +25 % de vitesse, dégâts et rythme de l'onde de choc,
   fréquence et nombre d'invocations) : chiffres gardés le 01/12/2026. Les créatures invoquées sortent de
   terre avec un cercle depuis l'étape 78.
 
 ## Images
 - Les emojis servent d'images aux sorts et aux objets en attendant de vraies icônes. La police ne
-  contient qu'une sélection d'emojis (voir `interface/polices/LISEZMOI.md`).
+  contient qu'une sélection d'emojis (voir `interface/polices/LISEZMOI.md`). Décision du 01/12/2026 :
+  on garde les emojis pour l'instant ; les vraies icônes viendront avec le style graphique (modèles 3D).
 
 ## Ressenti (« game feel »)
 - Fait à l'étape 81 (tremblement, micro-pause, flash blanc, ralenti de fin de salle). À régler à l'usage :
@@ -130,6 +131,5 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   Plus tard : des sons d'impact, des particules (étincelles, poussière).
 
 ## Petits défauts connus
-- Si une porte s'ouvre juste sous le joueur, il faut en sortir puis y revenir pour l'utiliser
-  (voulu, pour éviter de partir par accident ; on pourrait plutôt placer les portes loin du joueur).
-- Les portes ne montrent pas qu'elles sont encore inactives pendant la 1re seconde.
+- Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous
+  le joueur s'utilise en restant 1 s dessus (un anneau se remplit). Durée à régler à l'usage.

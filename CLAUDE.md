@@ -171,6 +171,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `CercleApparition`), `Ennemi.echelle_corps` = taille normale du corps.
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
+- `interface/hud.gd` approche la limite de 1000 lignes de gdlint : avant d'y ajouter beaucoup, en extraire
+  une partie dans un script à part (comme `inventaire.gd`).
 - Après une grosse mise à jour (beaucoup de nouveaux `class_name`), rappeler de FERMER Godot avant le Pull
   et de le rouvrir après : sinon Godot peut ne pas connaître les nouvelles classes au premier lancement.
 

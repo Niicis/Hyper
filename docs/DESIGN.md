@@ -39,6 +39,9 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
   le personnage se tourne vers l'ennemi le plus proche (à moins de 7 m pour l'arme, 14 m pour le sort).
   Option « Aide à la visée (tactile) » dans le menu Pause, sauvegardée.
 - **Menu Pause** : Échap, Start, ou le bouton « II » en haut à droite au tactile.
+  Pendant une partie, un bouton **« Abandonner la partie »** (étape 97) : au 1er appui il demande de confirmer
+  (« Sûr ? Appuie encore pour abandonner »), au 2e l'écran de fin « **Partie abandonnée** » s'affiche, avec
+  les statistiques, puis le retour au hub. L'Essence déjà gagnée est gardée.
   Il contient l'**inventaire**, en deux onglets :
   - **Améliorations** : les éléments de chaque partie de l'arme (combo, attaque chargée, spéciale),
     puis les améliorations choisies en montant de niveau (éléments, cartes « Amélioration »),

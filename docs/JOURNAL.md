@@ -1794,3 +1794,17 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   case de plus (« seulement les étourdissements »).
 - **Un dictionnaire** (`multiplicateurs_cumuls`) : il associe une clé (le tag du statut, `&"brulure"`) à une
   valeur (× 2). Le composant Statuts de l'ennemi le lit quand le joueur pose un malus.
+
+---
+
+## Étape 97 : Abandonner la partie
+
+**Ce qu'on a fait**
+- Dans le **menu Pause**, pendant une partie, un bouton **« Abandonner la partie »**. Au premier appui, il
+  demande de confirmer ; au second, l'écran de fin « **Partie abandonnée** » s'affiche avec les
+  statistiques, puis on revient au hub. L'Essence déjà gagnée est gardée.
+
+**Notions apprises**
+- **Une confirmation simple** : le texte du bouton change au premier appui ; le second appui (quand le texte
+  est celui de la confirmation) déclenche l'abandon. Le texte est remis à zéro à chaque ouverture du menu.
+- **Réutiliser l'écran de fin** : `_afficher_fin(titre, couleur)` sert pour la mort, la victoire, et l'abandon.

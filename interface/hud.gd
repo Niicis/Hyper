@@ -44,6 +44,9 @@ const COULEUR_SECTION: Color = Color(1, 0.85, 0.35)
 const COULEUR_TEXTE: Color = Color(0.9, 0.9, 0.95)
 const COULEUR_GRISEE: Color = Color(0.5, 0.5, 0.55)
 const COULEUR_ESSENCE: Color = Color(0.45, 0.85, 1.0)
+# Le bouton « abandonner » du menu Pause (il faut appuyer deux fois pour confirmer).
+const TEXTE_ABANDON: String = "Abandonner la partie"
+const TEXTE_ABANDON_CONFIRMER: String = "Sûr ? Appuie encore pour abandonner"
 # La couleur habituelle des annonces (jaune doré), et leur taille habituelle.
 const COULEUR_ANNONCE: Color = Color(1, 0.85, 0.35)
 const TAILLE_ANNONCE: int = 24
@@ -125,6 +128,8 @@ var temps_avant_choix: float = 0.0
 	$EcranPause/Defilement/Centre/Panneau/Boite/CaseTremblement
 @onready var bouton_reprendre: Button = \
 	$EcranPause/Defilement/Centre/Panneau/Boite/BoutonReprendre
+@onready var bouton_abandonner: Button = \
+	$EcranPause/Defilement/Centre/Panneau/Boite/BoutonAbandonner
 
 
 func _ready() -> void:
@@ -139,6 +144,7 @@ func _ready() -> void:
 	bouton_vendre.pressed.connect(_prendre_or)
 	bouton_relancer.pressed.connect(_relancer)
 	bouton_reprendre.pressed.connect(fermer_pause)
+	bouton_abandonner.pressed.connect(_abandonner)
 	case_aide_visee.toggled.connect(Options.definir_aide_visee)
 	case_tremblement.toggled.connect(Options.definir_tremblement_ecran)
 	commandes_tactiles.pause_demandee.connect(ouvrir_pause)
@@ -801,10 +807,23 @@ func ouvrir_pause() -> void:
 	# set_pressed_no_signal : on coche la case sans déclencher « toggled ».
 	case_aide_visee.set_pressed_no_signal(Options.aide_visee)
 	case_tremblement.set_pressed_no_signal(Options.tremblement_ecran)
+	# Abandonner : seulement pendant une partie (pas au hub ni dans le bac à sable).
+	bouton_abandonner.visible = Jeu.en_partie
+	bouton_abandonner.text = TEXTE_ABANDON
 	_afficher_lieu()
 	inventaire.remplir(joueur)
 	ecran_pause.visible = true
 	bouton_reprendre.grab_focus()
+
+
+# 1er appui : on demande de confirmer ; 2e appui : la partie s'arrête, avec l'écran de fin
+# (statistiques, puis retour au hub). L'Essence déjà gagnée est gardée.
+func _abandonner() -> void:
+	if bouton_abandonner.text != TEXTE_ABANDON_CONFIRMER:
+		bouton_abandonner.text = TEXTE_ABANDON_CONFIRMER
+		return
+	Statistiques.terminer()
+	_afficher_fin("Partie abandonnée", COULEUR_TEXTE)
 
 
 func fermer_pause() -> void:

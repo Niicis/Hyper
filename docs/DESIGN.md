@@ -433,6 +433,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 
 ### Ennemis
 Les PV ci-dessous sont ceux de l'étape 84 (tous les PV des monstres doublés le 01/12/2026, boss compris).
+
 | Ennemi | PV | Comportement |
 |---|---|---|
 | **Ennemi de base** (rouge) | 80 | Fonce sur le joueur, coup de griffes annoncé au sol. |

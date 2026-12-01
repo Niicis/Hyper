@@ -18,6 +18,8 @@ extends Resource
 @export var degats_par_seconde: float = 0.0
 ## Si vrai, la cible ne peut plus bouger ni attaquer.
 @export var immobilise: bool = false
+## Si vrai, la cible ne peut plus être soignée (« Anti-soin », posé par M le Maudit).
+@export var bloque_soins: bool = false
 ## Vitesse de déplacement : 1 = normale, 0,5 = moitié moins vite, 1,3 = 30 % plus vite.
 @export_range(0.0, 3.0) var facteur_vitesse: float = 1.0
 ## Vitesse d'attaque (joueur) : 1 = normale, 1,3 = coups 30 % plus rapides.

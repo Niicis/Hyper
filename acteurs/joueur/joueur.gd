@@ -19,6 +19,7 @@ signal bonus_ajoute
 # Vitesse à laquelle le recul (après un coup reçu) s'arrête.
 const FREINAGE_RECUL: float = 25.0
 const COULEUR_BLESSE: Color = Color(1.0, 0.35, 0.35)
+const COULEUR_ANTI_SOIN: Color = Color(0.75, 0.35, 1.0)
 
 ## Vitesse de déplacement, en mètres par seconde.
 @export var vitesse: float = 6.0
@@ -59,6 +60,8 @@ var or_possede: int = 0
 # Vitesse due à un coup reçu ; elle diminue toute seule.
 var recul: Vector3 = Vector3.ZERO
 var temps_flash: float = 0.0
+# Le dernier rappel « Anti-soin » affiché (millisecondes).
+var dernier_rappel_anti_soin: int = -100000
 var materiau := StandardMaterial3D.new()
 
 @onready var points_de_vie: PointsDeVie = $PointsDeVie
@@ -287,15 +290,25 @@ func notifier_statut_pose(ennemi: Ennemi, statut: Statut) -> void:
 
 # Rend des points de vie au joueur. Les soins des fontaines ne comptent pas
 # dans les statistiques (« soins reçus hors fontaine »).
-func soigner(montant: float, depuis_fontaine: bool = false) -> void:
+# Renvoie vrai si le soin a eu lieu (faux s'il est mort, ou sous « Anti-soin ») : celui qui
+# soigne n'affiche son « +PV » vert que dans ce cas.
+func soigner(montant: float, depuis_fontaine: bool = false) -> bool:
 	if est_mort:
-		return
+		return false
+	if statuts.bloque_les_soins():
+		# Un petit rappel (pas plus d'une fois par demi-seconde).
+		var maintenant := Time.get_ticks_msec()
+		if maintenant - dernier_rappel_anti_soin > 500:
+			dernier_rappel_anti_soin = maintenant
+			ChiffreDegats.afficher_texte(self, "Anti-soin", COULEUR_ANTI_SOIN)
+		return false
 	points_de_vie.soigner(montant)
 	if not depuis_fontaine:
 		Statistiques.noter_soin(montant)
 	# Les objets peuvent réagir au soin (ex. la Source vive lance une goutte).
 	for objet in objets:
 		objet.quand_soigne(self, montant)
+	return true
 
 
 # Appelée par une attaque ennemie qui nous touche.

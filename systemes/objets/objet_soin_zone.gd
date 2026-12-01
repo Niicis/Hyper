@@ -28,5 +28,5 @@ func quand_dans_une_zone(joueur: Joueur, element_zone: Element) -> void:
 	if joueur.points_de_vie.actuels >= joueur.points_de_vie.maximum:
 		return
 	dernier_soin_ms = maintenant
-	joueur.soigner(soin)
-	ChiffreDegats.afficher(joueur, soin, COULEUR_SOIN)
+	if joueur.soigner(soin):
+		ChiffreDegats.afficher(joueur, soin, COULEUR_SOIN)

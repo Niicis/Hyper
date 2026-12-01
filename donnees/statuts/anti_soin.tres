@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://c7k24o5ht5t8b"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Anti-soin"
+tag = &"anti_soin"
+couleur = Color(0.75, 0.35, 1, 1)
+duree = 4.0
+bloque_soins = true

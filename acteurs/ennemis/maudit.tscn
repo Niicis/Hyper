@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://b3y72hnsdy5ov"]
+
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://b7uw0rqlt7ft5" path="res://acteurs/ennemis/maudit.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="4_element"]
+[ext_resource type="Resource" uid="uid://d23qaemtpa5y8" path="res://donnees/elements/malediction.tres" id="5_malediction"]
+[ext_resource type="Resource" uid="uid://cqt0dd4q08qni" path="res://donnees/statuts/entrave.tres" id="6_entrave"]
+[ext_resource type="PackedScene" uid="uid://r0sy5sktcanu" path="res://acteurs/projectiles/boule_maudite.tscn" id="7_boule"]
+
+[sub_resource type="Resource" id="Attaque_zones"]
+script = ExtResource("3_attaque")
+nom = "Zones maudites"
+degats = 20.0
+recul = 4.0
+portee = 1.6
+angle = 360.0
+duree_preparation = 0.8
+duree_active = 0.1
+duree_recuperation = 0.8
+avancee = 0.0
+elements = Array[ExtResource("4_element")]([ExtResource("5_malediction")])
+couleur = Color(0.55, 0.2, 0.8, 1)
+
+[sub_resource type="Resource" id="Attaque_rayon"]
+script = ExtResource("3_attaque")
+nom = "Rayon maudit"
+degats = 5.0
+recul = 1.0
+portee = 14.0
+largeur_rectangle = 1.0
+duree_preparation = 1.0
+duree_active = 3.0
+duree_recuperation = 2.0
+avancee = 0.0
+elements = Array[ExtResource("4_element")]([ExtResource("5_malediction")])
+couleur = Color(0.7, 0.3, 1, 1)
+
+[sub_resource type="Resource" id="Attaque_teleportation"]
+script = ExtResource("3_attaque")
+nom = "Téléportations"
+degats = 0.0
+portee = 1.0
+duree_preparation = 0.5
+duree_active = 4.0
+duree_recuperation = 0.8
+avancee = 0.0
+couleur = Color(0.6, 0.3, 0.9, 1)
+
+[sub_resource type="Resource" id="Attaque_boule"]
+script = ExtResource("3_attaque")
+nom = "Boule maudite"
+degats = 12.0
+recul = 3.0
+scene_projectile = ExtResource("7_boule")
+vitesse_projectile = 13.0
+portee_projectile = 20.0
+elements = Array[ExtResource("4_element")]([ExtResource("5_malediction")])
+couleur = Color(0.6, 0.2, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_maudit"]
+radius = 0.7
+height = 2.8
+
+[node name="Maudit" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+vitesse = 3.0
+couleur = Color(0.3, 0.1, 0.4, 1)
+or_donne = 25
+essence_donnee = 6
+experience_donnee = 60.0
+attaque_balayage = null
+attaque_charge = null
+nom_annonce = "M le Maudit"
+seuil_colere = 0.0
+attaque_onde = null
+attaque_invocation = null
+attaque_zones = SubResource("Attaque_zones")
+statut_ralenti = ExtResource("6_entrave")
+attaque_rayon = SubResource("Attaque_rayon")
+attaque_teleportation = SubResource("Attaque_teleportation")
+attaque_boule = SubResource("Attaque_boule")
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("CapsuleMesh_maudit")
+
+[node name="PointsDeVie" parent="."]
+maximum = 1000.0

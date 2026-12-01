@@ -48,7 +48,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   par `partie._tirer_evenement()` ; `EvenementSalle.coffre_sans_tresor` (coffre de statistique,
   `niveaux/commun/coffre_statistique.tscn` = coffre hérité, catalogue `catalogue_statistique.tres`,
   `titre`/`sous_titre` passés à `Hud.ouvrir_tresor`) ; `Salle.evenement` (vagues × n), `Salle.mini_boss` = `Monde.mini_boss`
-  après la dernière vague (signal `mini_boss_apparu`). `Hud.annoncer(texte, couleur)`.
+  après la dernière vague (signal `mini_boss_apparu`). `Hud.annoncer(texte, couleur, taille)`.
+  M le Maudit : `partie._le_maudit_surgit()` au contact d'une porte (`chance_maudit`, `scene_maudit`),
+  `_ouvrir_portes()` / `types_portes` pour les rouvrir ; `Maudit extends Boss` (`acteurs/ennemis/maudit.gd`),
+  `ZoneMaudite`, élément `malediction.tres` → statut `anti_soin.tres` (`Statut.bloque_soins`,
+  `Statuts.bloque_les_soins()`) ; `Joueur.soigner()` renvoie vrai si le soin a eu lieu (n'afficher le
+  « +PV » que dans ce cas) ; `Salle.point_loin_de()`.
 - Calcul de chemin : `CarteNavigation extends NavigationRegion3D` (`niveaux/commun/`), ajoutée par
   `Salle._ready()` (et posée dans le bac à sable), calculée depuis les StaticBody3D du lieu ;
   `Ennemi.direction_vers(point, delta)` (à utiliser pour tout déplacement vers un point) ;

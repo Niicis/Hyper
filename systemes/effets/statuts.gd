@@ -100,6 +100,15 @@ func cumuls_de(statut: Statut) -> int:
 	return actif.cumuls if actif != null else 0
 
 
+# Un statut empêche-t-il les soins ? (« Anti-soin »)
+func bloque_les_soins() -> bool:
+	for valeur in actifs.values():
+		var actif := valeur as StatutActif
+		if actif.statut.bloque_soins:
+			return true
+	return false
+
+
 func a_le_statut(tag: StringName) -> bool:
 	return actifs.has(tag)
 

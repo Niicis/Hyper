@@ -154,13 +154,31 @@ func _lancer_mini_boss() -> void:
 	if points_apparition == null or points_apparition.get_child_count() == 0:
 		return
 	var joueur := get_tree().get_first_node_in_group(&"joueur") as Node3D
-	var meilleur := points_apparition.get_child(0) as Node3D
-	if joueur != null:
-		for repere in points_apparition.get_children():
-			var point := repere as Node3D
-			var plus_loin := point.global_position.distance_to(joueur.global_position) \
-				> meilleur.global_position.distance_to(joueur.global_position)
-			if plus_loin:
-				meilleur = point
-	var ennemi := _faire_apparaitre(mini_boss, meilleur.global_position)
+	var depart := joueur.global_position if joueur != null else Vector3.ZERO
+	var ennemi := _faire_apparaitre(mini_boss, point_loin_de(depart))
 	mini_boss_apparu.emit(ennemi)
+
+
+# Le point d'apparition le plus éloigné de « position_evitee ». S'il n'y en a aucun (la
+# fontaine), le coin du sol le plus éloigné, à 2 m des murs.
+func point_loin_de(position_evitee: Vector3) -> Vector3:
+	var candidats: Array[Vector3] = []
+	if points_apparition != null:
+		for repere in points_apparition.get_children():
+			candidats.append((repere as Node3D).global_position)
+	if candidats.is_empty() and point_depart != null:
+		var sol := Salle.limites_du_sol(point_depart, 2.0)
+		if sol.has_area():
+			var coins: Array[Vector2] = [
+				sol.position, sol.end,
+				Vector2(sol.end.x, sol.position.y), Vector2(sol.position.x, sol.end.y)
+			]
+			for coin in coins:
+				candidats.append(Vector3(coin.x, 0.0, coin.y))
+	var meilleur := global_position
+	var distance_max := -1.0
+	for point in candidats:
+		if point.distance_to(position_evitee) > distance_max:
+			distance_max = point.distance_to(position_evitee)
+			meilleur = point
+	return meilleur

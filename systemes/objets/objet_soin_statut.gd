@@ -31,5 +31,5 @@ func _soigner(joueur: Joueur, statut: Statut) -> void:
 	# Déjà au maximum de points de vie : rien à soigner (et pas de chiffre affiché).
 	if joueur.points_de_vie.actuels >= joueur.points_de_vie.maximum:
 		return
-	joueur.soigner(soin_par_statut)
-	ChiffreDegats.afficher(joueur, soin_par_statut, COULEUR_SOIN)
+	if joueur.soigner(soin_par_statut):
+		ChiffreDegats.afficher(joueur, soin_par_statut, COULEUR_SOIN)

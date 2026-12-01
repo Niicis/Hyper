@@ -1664,3 +1664,28 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
   invisible vers le joueur est **bouché** par un mur ou un pilier. Le plus proche gagne.
 - **Partager une fonction** : `_vue_degagee(départ, arrivée)` sert à la fois à « est-ce que je vois le
   joueur ? » et à « cet endroit est-il caché ? ».
+
+---
+
+## Étape 88 : M le Maudit
+
+**Ce qu'on a fait**
+- Une nouvelle **embuscade** : quand tu touches une porte pour quitter une salle (sauf celle du boss), il y a
+  **1 chance sur 20** que les portes disparaissent : « **« M le Maudit » vous attaque !** », en grand et en rouge.
+- **M le Maudit** est un boss violet sombre qui garde ses distances. Ses trois attaques :
+  - des **zones maudites** au sol, qui te **ralentissent** et **explosent** 3 s après leur apparition ;
+  - un **rayon** continu pendant 3 s, qui te suit lentement (les piliers l'arrêtent), puis 2 s de repos ;
+  - **2 à 5 téléportations** de suite, avec une **boule d'énergie** lancée sur toi à chaque fois.
+- Toutes ses attaques posent l'**Anti-soin** : aucun soin pendant 4 s (renouvelé à chaque coup).
+- Vaincu, il laisse un **coffre au trésor** et les portes reviennent.
+
+**Notions apprises**
+- **Un nouvel effet par les données** : l'Anti-soin est un `Statut` avec une nouvelle case `bloque_soins`.
+  Il est porté par un `Element` « Malédiction » : on l'ajoute aux « Elements » de chaque attaque de M, et
+  la chaîne habituelle (attaque → coup → statut) fait le reste.
+- **Une fonction qui répond** : `Joueur.soigner()` renvoie maintenant vrai ou faux (le soin a-t-il eu lieu ?).
+  Les orbes, les objets et la fontaine n'affichent leur « +PV » vert que si c'est vrai.
+- **Attendre dans une fonction** : `await get_tree().create_timer(1.0).timeout` met la fonction en pause
+  1 seconde (le temps de voir M tomber), puis elle continue : le coffre, puis les portes.
+- **Réutiliser plutôt que copier** : l'ouverture des portes est devenue une fonction (`_ouvrir_portes()`),
+  appelée à la fin de la salle ET après la victoire contre M.

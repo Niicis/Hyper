@@ -10,6 +10,10 @@
 # seul le décor change. Ainsi, le niveau, l'expérience, l'or et les objets suivent le joueur.
 extends Node3D
 
+# L'annonce de M le Maudit : en rouge, en grand.
+const COULEUR_MAUDIT: Color = Color(1.0, 0.15, 0.15)
+const TAILLE_ANNONCE_MAUDIT: int = 40
+
 ## Les mondes de la partie, dans l'ordre.
 @export var mondes: Array[Monde] = []
 ## La scène du portail utilisé comme porte.
@@ -34,6 +38,13 @@ extends Node3D
 ## Les événements de salle possibles (ex. la maison de monstres), tirés en entrant dans
 ## une salle de combat (pas celle du boss, ni la fontaine).
 @export var evenements: Array[EvenementSalle] = []
+@export_group("M le Maudit (embuscade au départ d'une salle)")
+## Le boss qui surgit parfois quand on touche une porte pour partir.
+@export var scene_maudit: PackedScene
+## Chance qu'il surgisse quand on touche une porte (0,05 = une fois sur vingt).
+## Jamais dans la salle du boss.
+@export_range(0.0, 1.0) var chance_maudit: float = 0.05
+@export_group("")
 
 @export_group("Nœuds de la scène")
 @export var joueur: Joueur
@@ -55,6 +66,13 @@ var salle_actuelle: Salle = null
 var type_actuel: TypeSalle = null
 # L'événement de la salle actuelle (maison de monstres...), ou null.
 var evenement_actuel: EvenementSalle = null
+# Les types de salle derrière les portes de la salle actuelle, et ces portes (pour les
+# rouvrir après M le Maudit).
+var types_portes: Array[TypeSalle] = []
+var portes: Array[Portail] = []
+# M le Maudit a-t-il déjà eu sa chance dans cette salle ? Et M lui-même (null sinon).
+var maudit_tente: bool = false
+var maudit: Ennemi = null
 # Le tirage au hasard des portes et des plans de salle.
 var hasard := RandomNumberGenerator.new()
 
@@ -83,6 +101,8 @@ func _entrer_dans_monde(index: int) -> void:
 func _entrer_dans_salle(type: TypeSalle) -> void:
 	numero_salle += 1
 	type_actuel = type
+	maudit_tente = false
+	portes.clear()
 	Statistiques.noter_salle(numero_salle, type == monde.type_boss)
 	# 1. On retire l'ancienne salle (avec ses portes), et les pièges posés par le joueur.
 	for ancienne in conteneur_salle.get_children():
@@ -182,9 +202,16 @@ func _quand_salle_terminee() -> void:
 	else:
 		types = _tirer_types(2)
 		_afficher("Salle terminée ! Choisis ta prochaine salle.")
-	# On ouvre une porte par type, aux repères prévus dans le plan de la salle.
+	_placer_tresor_et_boutique(salle_actuelle.positions_portes())
+	types_portes = types
+	_ouvrir_portes()
+
+
+# On ouvre une porte par type (types_portes), aux repères prévus dans le plan de la salle.
+func _ouvrir_portes() -> void:
+	portes.clear()
+	var types := types_portes
 	var positions := salle_actuelle.positions_portes()
-	_placer_tresor_et_boutique(positions)
 	for i in mini(types.size(), positions.size()):
 		var porte := scene_portail.instantiate() as Portail
 		porte.destination = Portail.Destination.SALLE
@@ -195,6 +222,7 @@ func _quand_salle_terminee() -> void:
 		porte.global_position = positions[i]
 		# bind() : chaque porte sait vers quel type de salle elle mène.
 		porte.franchi.connect(_quand_porte_franchie.bind(types[i]))
+		portes.append(porte)
 
 
 # Le coffre (salle au trésor) et, parfois, le Shopper, entre les portes et l'entrée.
@@ -281,9 +309,62 @@ func _tirer_types(nombre: int) -> Array[TypeSalle]:
 
 
 func _quand_porte_franchie(type: TypeSalle) -> void:
+	# Parfois, M le Maudit surgit au moment de partir.
+	if _le_maudit_surgit():
+		return
 	# call_deferred : on change de salle juste après, pas pendant le calcul de la physique
 	# (on ne retire pas une zone de détection au moment même où elle détecte quelque chose).
 	_entrer_dans_salle.call_deferred(type)
+
+
+# --- M le Maudit : l'embuscade au départ d'une salle -----------------------------------
+
+# Une seule chance par salle (chance_maudit), jamais dans la salle du boss.
+func _le_maudit_surgit() -> bool:
+	if maudit_tente or scene_maudit == null or type_actuel == monde.type_boss:
+		return false
+	maudit_tente = true
+	if hasard.randf() >= chance_maudit:
+		return false
+	_lancer_maudit.call_deferred()
+	return true
+
+
+# Les portes disparaissent, l'annonce s'affiche en grand et en rouge, et M surgit loin du
+# joueur. Ses PV suivent ceux des ennemis de la salle (monde, difficulté qui monte).
+func _lancer_maudit() -> void:
+	for porte in portes:
+		if is_instance_valid(porte):
+			porte.queue_free()
+	portes.clear()
+	hud.annoncer("« M le Maudit » vous attaque !", COULEUR_MAUDIT, TAILLE_ANNONCE_MAUDIT)
+	_afficher("%s  —  M le Maudit surgit !" % _titre_salle())
+	maudit = scene_maudit.instantiate() as Ennemi
+	maudit.renforcer_vie(salle_actuelle.multiplicateur_vie)
+	salle_actuelle.add_child(maudit)
+	maudit.global_position = salle_actuelle.point_loin_de(joueur.global_position)
+	maudit.reset_physics_interpolation()
+	maudit.points_de_vie.mort.connect(_quand_maudit_vaincu)
+
+
+# M est vaincu : un instant au ralenti, puis son coffre (là où il est tombé) et les portes.
+func _quand_maudit_vaincu() -> void:
+	var lieu := maudit.global_position
+	Ressenti.ralenti_final()
+	await get_tree().create_timer(1.0).timeout
+	if joueur.est_mort or not is_instance_valid(salle_actuelle):
+		return
+	if scene_coffre != null:
+		# Pas collé à un mur : on le garde à 1,5 m des bords du sol.
+		var sol := Salle.limites_du_sol(salle_actuelle.point_depart, 1.5)
+		if sol.has_area():
+			lieu.x = clampf(lieu.x, sol.position.x, sol.end.x)
+			lieu.z = clampf(lieu.z, sol.position.y, sol.end.y)
+		var coffre := scene_coffre.instantiate() as Node3D
+		salle_actuelle.add_child(coffre)
+		coffre.global_position = Vector3(lieu.x, 0.0, lieu.z)
+	_ouvrir_portes()
+	_afficher("M le Maudit est vaincu ! Ouvre son coffre, puis choisis ta prochaine salle.")
 
 
 func _afficher(texte: String) -> void:

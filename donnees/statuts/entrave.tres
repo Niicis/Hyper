@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://cqt0dd4q08qni"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Entrave"
+tag = &"entrave"
+couleur = Color(0.55, 0.25, 0.75, 1)
+duree = 0.3
+facteur_vitesse = 0.5

@@ -94,6 +94,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - « Soins reçus (hors fontaine) » vaut toujours 0 tant qu'il n'existe pas d'autre source de soin.
 
 ## Combat et ennemis
+- **M le Maudit** (étape 88) : équilibrage (1000 PV × monde et difficulté : jusqu'à 4000 dans la Crypte ;
+  zones 20, rayon 5 toutes les 0,25 s, boules 12 ; recharges 7 / 8 / 9 s ; chance 1/20). Forme simple (capsule).
+  Le rayon est arrêté par les piliers : on peut s'en servir pour se cacher.
 - **Vampire** : 1000 PV, vol de vie (morsure 30 → +30 PV, orbes +6), nuée toutes les 7 s (3,5 s et deux
   de suite une fois énervé) : à équilibrer (chiffres gardés le 01/12/2026, à revoir après d'autres parties).
   La nuée : 12 chauves-souris en formes simples depuis l'étape 73 (à remplacer par de vrais modèles).

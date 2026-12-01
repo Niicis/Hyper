@@ -21,11 +21,14 @@ const TREMBLEMENT_EXPLOSION: float = 0.2
 # Le ralenti de fin de salle : le jeu à 30 % de sa vitesse pendant 0,9 s.
 const FACTEUR_RALENTI_FINAL: float = 0.3
 const DUREE_RALENTI_FINAL: float = 0.9
+# Touché très souvent (un rayon qui frappe 4 fois par seconde) : au plus un effet tous les 0,4 s.
+const INTERVALLE_JOUEUR_TOUCHE: int = 400
 
 # Les moments (en millisecondes, temps réel) où la micro-pause et le ralenti s'arrêtent.
 var fin_micro_pause: int = 0
 var fin_ralenti: int = 0
 var facteur_ralenti: float = 1.0
+var dernier_coup_recu: int = -100000
 
 
 func _ready() -> void:
@@ -50,6 +53,10 @@ func quand_coup_porte(coup: Coup) -> void:
 
 # Le joueur est touché.
 func quand_joueur_touche() -> void:
+	var maintenant := Time.get_ticks_msec()
+	if maintenant - dernier_coup_recu < INTERVALLE_JOUEUR_TOUCHE:
+		return
+	dernier_coup_recu = maintenant
 	micro_pause(MICRO_PAUSE_JOUEUR_TOUCHE)
 	secouer(TREMBLEMENT_JOUEUR_TOUCHE)
 

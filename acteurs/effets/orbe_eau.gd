@@ -58,8 +58,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _soigner(joueur: Joueur) -> void:
-	joueur.soigner(soin)
-	ChiffreDegats.afficher(joueur, soin, COULEUR_SOIN)
+	if joueur.soigner(soin):
+		ChiffreDegats.afficher(joueur, soin, COULEUR_SOIN)
 	queue_free()
 
 

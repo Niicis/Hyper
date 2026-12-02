@@ -134,11 +134,16 @@ const RAYON_CIBLE: float = 0.4
 ## Sens du coup d'épée : de gauche à droite, ou l'inverse.
 @export var balayage_inverse: bool = false
 
+# Cumuls en plus pour un élément précis : { Element -> nombre }. Rempli pendant la partie
+# par les niveaux du combo (ex. Combo d'eau 2 : { eau -> 1 } sur le dernier coup).
+var cumuls_par_element: Dictionary = {}
+
 
 # Une copie indépendante de cette attaque (on peut la modifier sans toucher à l'original).
 func copier() -> Attaque:
 	var copie := duplicate() as Attaque
 	copie.elements = elements.duplicate()
+	copie.cumuls_par_element = cumuls_par_element.duplicate()
 	return copie
 
 
@@ -243,4 +248,10 @@ func creer_coup(lanceur: Node3D, direction: Vector3) -> Coup:
 	if cumuls_en_plus > 0:
 		for element in elements:
 			coup.cumuls_bonus[element] = cumuls_en_plus
+	# Cumuls en plus pour un seul élément (ex. Combo d'eau 2 : le dernier coup pose 2 Mouillé).
+	for cle: Variant in cumuls_par_element:
+		var element := cle as Element
+		if element in elements:
+			var avant: int = coup.cumuls_bonus.get(element, 0)
+			coup.cumuls_bonus[element] = avant + int(cumuls_par_element[element])
 	return coup

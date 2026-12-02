@@ -468,10 +468,12 @@ func _mettre_a_jour_visuel() -> void:
 	var progression_charge := 0.0
 	if en_charge:
 		progression_charge = clampf(charge / maxf(_duree_charge(), 0.01), 0.0, 1.0)
-	# Au repos, la lame prend la couleur de l'élément du combo (s'il y en a un).
+	# Au repos, la lame prend la couleur de l'élément du combo (s'il y en a un, même sur un
+	# seul de ses coups : le dernier élément ajouté).
 	var couleur_repos := arme.couleur_lame
-	if not arme.combo.is_empty() and not arme.combo[0].elements.is_empty():
-		couleur_repos = arme.couleur_lame.lerp(arme.combo[0].couleur_affichee(), 0.7)
+	var elements_combo := arme.elements_de_la_partie(Arme.Partie.COMBO)
+	if not elements_combo.is_empty():
+		couleur_repos = arme.couleur_lame.lerp(elements_combo.back().couleur, 0.7)
 	materiau_lame.albedo_color = couleur_repos.lerp(COULEUR_CHARGE, progression_charge)
 
 	# La zone au sol (seulement pour les coups au corps à corps) : celle de l'attaque

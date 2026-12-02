@@ -170,7 +170,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Prérequis des bonus de niveau : groupe « Prérequis » de `Bonus` (`bonus_requis` + `prises_requises`,
   `element_des_bonus_requis` + `nombre_bonus_element_requis`), vérifié par `Bonus.prerequis_remplis()`
   dans `CatalogueBonus.disponibles_pour()` ; `Bonus.element_du_bonus()` (remplacée par `BonusElement`,
-  `Amelioration`), `texte_prerequis()` (ligne « ✨ Débloqué par » des cartes).
+  `Amelioration`), `texte_prerequis()` (ligne « ✨ Débloqué par » des cartes). NIVEAU D'ÉLÉMENT =
+  `Bonus.niveau_element(joueur, element)` (static : cartes de l'élément prises), demandé par
+  `element_des_bonus_requis` + `nombre_bonus_element_requis`, affiché par `Inventaire`. Combo en 3 niveaux
+  (eau, feu, foudre : `*_combo.tres`, `_2`, `_3`) : `BonusElement.seulement_dernier_coup`,
+  `cumuls_en_plus_dernier_coup` → `Attaque.cumuls_par_element` (copié par `Attaque.copier()`).
+  `Arme.elements_de_la_partie()` = éléments de TOUS les coups de la partie.
 - Améliorations générales à effet (cochées `dans_general`, une fois) : `AmeliorationSecondSouffle`
   (signal `points_changes`, salle notée par `set_meta` sur le joueur ; groupe `Salle.GROUPE`),
   `AmeliorationStatutRoulade` (Élan : statut après la roulade), `AmeliorationRechargeVictoire`,

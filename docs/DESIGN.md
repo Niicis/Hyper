@@ -401,22 +401,36 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | ⚔ Épée de Damoclès | 🗡 Puissance × 10 |
   | 🎯 Allonge | 🗡 Puissance × 2 |
   | 🌟 Maîtrise élémentaire | ⏳ Concentration × 2 |
-  | 🌊 Ressac | Vague chargée |
-  | ✨ Pas de l'éclair | Estoc de foudre |
-  | 💎 Marée haute | 2 bonus d'eau (n'importe lesquels) |
-  | ☀ Fournaise | 2 bonus de feu |
-  | 💣 Combustion | Combo de feu |
-  | ⚗ Eau lourde | Spéciale d'eau |
-  | ⛓ Réaction en chaîne | Combo de foudre |
-  | 🕸 Champ électrique | Tourbillon de foudre |
+  | 🌊 Ressac | Vague chargée **+ 💧 Eau niveau 4** (étape 151) |
+  | ✨ Pas de l'éclair | Estoc de foudre **+ ⚡ Foudre niveau 4** (étape 151) |
+  | 💎 Marée haute | **💧 Eau niveau 5** (étape 151 ; avant : 2 bonus d'eau) |
+  | ☀ Fournaise | **🔥 Feu niveau 5** (étape 151 ; avant : 2 bonus de feu) |
+  | 💣 Combustion | Combo de feu 1 **+ 🔥 Feu niveau 4** (étape 151) |
+  | ⚗ Eau lourde | **💧 Eau niveau 8** (étape 151 ; avant : Spéciale d'eau) |
+  | ⛓ Réaction en chaîne | **⚡ Foudre niveau 8** (étape 151 ; avant : Combo de foudre) |
+  | 🕸 Champ électrique | Tourbillon de foudre **+ ⚡ Foudre niveau 6** (étape 151) |
   | 🪨 Collision | Tourbillon de vent |
   | 💨 Vent arrière | Combo de vent |
   | 🪓 Coupe-vent | Estoc de vent |
-  | 💜 Haute tension | 2 bonus de foudre |
+  | 💜 Haute tension | **⚡ Foudre niveau 5** (étape 151 ; avant : 2 bonus de foudre) |
+  | Combo d'eau / de feu / de foudre 2, puis 3 | le niveau d'avant du même combo |
   Sont disponibles dès le départ : Vigueur, Puissance, Agilité, Concentration, et les 3 bonus de base de
   chaque élément (combo, attaque chargée, spéciale). Deux sortes de prérequis (réglages `Bonus`, groupe
-  « Prérequis ») : un bonus précis pris N fois, ou N bonus d'un élément (souple : valable pour toutes les
-  armes futures).
+  « Prérequis ») : un bonus précis pris N fois, ou un **niveau d'élément** (souple : valable pour toutes
+  les armes futures).
+- **Niveau d'élément** (étape 151, demande du 02/12/2026) : chaque carte d'un élément prise pendant la
+  partie (bonus d'élément, chaque niveau du combo, amélioration, chaque prise de Marée haute...) augmente
+  de 1 le **niveau** de cet élément. Il est affiché dans le **menu Pause** (onglet Améliorations,
+  « Niveaux d'élément ») et débloque des améliorations (tableau ci-dessus). Le vent n'a pas encore de
+  seuils (« ne touche pas encore à l'élément vent »).
+- **Combo en 3 niveaux** (étape 151) pour l'**eau**, le **feu** et la **foudre** (pas encore le vent) :
+  | Niveau | Effet |
+  |---|---|
+  | Combo d'eau 1 (feu 1, foudre 1) | le **dernier coup** du combo (le 3e à l'épée, le 4e à l'arme de jet) pose **1 cumul** (Mouillé, Brûlure, charge de foudre) |
+  | Combo 2 (demande le 1) | le dernier coup pose **2 cumuls** |
+  | Combo 3 (demande le 2) | **chaque coup** du combo pose 1 cumul (le dernier en pose toujours **2** : un niveau n'enlève rien) |
+  Avant l'étape 151, une seule carte « Combo d'eau » mettait l'eau sur les 3 coups. Réglages
+  `BonusElement.seulement_dernier_coup` et `cumuls_en_plus_dernier_coup` (→ `Attaque.cumuls_par_element`).
 - **Tout repart à zéro à chaque partie** (niveau 1, aucun élément).
 
 ### Éléments

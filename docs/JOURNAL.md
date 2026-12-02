@@ -2696,3 +2696,30 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Des fonctions `static`** : `TableauFin.remplir(...)` s'appelle sur la classe, sans créer d'objet.
   C'est pratique pour ranger des outils dans un fichier à part.
 - **Se brancher sur la mort d'un ennemi précis** : `mini_boss.points_de_vie.mort.connect(...)`.
+
+## Étape 151 : niveaux d'élément, et un combo en 3 niveaux
+
+**Ce qu'on a fait**
+- **Niveau d'élément** : chaque carte d'un élément prise pendant la partie augmente de 1 son niveau
+  (Combo d'eau 1, 2, 3, Vague chargée, Ressac, chaque prise de Marée haute...). On le voit dans le
+  **menu Pause**, onglet Améliorations, rubrique « Niveaux d'élément ».
+- **Le combo d'eau, de feu et de foudre en 3 niveaux** :
+  - niveau 1 : le dernier coup du combo (le 3e à l'épée) pose 1 cumul ;
+  - niveau 2 : il en pose 2 ;
+  - niveau 3 : chaque coup du combo pose 1 cumul (le dernier toujours 2).
+- **Nouvelles conditions** des améliorations :
+  - eau : Ressac = Vague chargée + niveau 4, Marée haute = niveau 5, Eau lourde = niveau 8 ;
+  - feu : Combustion = Combo de feu 1 + niveau 4, Fournaise = niveau 5 ;
+  - foudre : Pas de l'éclair = Estoc de foudre + niveau 4, Haute tension = niveau 5,
+    Champ électrique = Tourbillon de foudre + niveau 6, Réaction en chaîne = niveau 8.
+  Le vent ne change pas encore.
+
+**Notions apprises**
+- **Un niveau = un fichier** : « Combo d'eau 2 » est un nouveau fichier `.tres` qui demande
+  « Combo d'eau 1 » (prérequis `bonus_requis`). Pas de nouveau code pour chaque niveau : seulement deux
+  réglages de `BonusElement` (`seulement_dernier_coup`, `cumuls_en_plus_dernier_coup`).
+- **Un dictionnaire par élément** : `Attaque.cumuls_par_element` dit « pour l'eau, 1 cumul en plus ». Une
+  attaque qui porte aussi le feu n'en profite pas pour le feu.
+- **`slice()`** : `liste.slice(n)` renvoie la liste à partir de la case n (ici, le dernier coup seul).
+- **Corriger une hypothèse cachée** : `Arme.elements_de_la_partie()` ne regardait que le 1er coup.
+  Maintenant qu'un élément peut n'être que sur le dernier, elle réunit ceux de tous les coups.

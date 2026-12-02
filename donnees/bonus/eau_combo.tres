@@ -7,6 +7,7 @@
 script = ExtResource("1_script")
 element = ExtResource("2_element")
 partie = 0
-nom = "Combo d'eau"
-description = "Les 3 coups du combo mouillent les ennemis (Mouillé)."
+seulement_dernier_coup = true
+nom = "Combo d'eau 1"
+description = "Le dernier coup du combo (le 3e à l'épée) mouille l'ennemi : 1 Mouillé."
 couleur = Color(0.3, 0.6, 1, 1)

@@ -90,10 +90,12 @@ func attaques_de_la_partie(partie: Partie) -> Array[Attaque]:
 	return resultat
 
 
-# Les éléments portés par une partie du set (ceux de sa première attaque).
+# Les éléments portés par une partie du set : ceux de TOUTES ses attaques (chacun une fois).
+# (Avec « Combo d'eau 1 », seul le dernier coup du combo porte l'eau : elle compte quand même.)
 func elements_de_la_partie(partie: Partie) -> Array[Element]:
-	var attaques := attaques_de_la_partie(partie)
-	if attaques.is_empty():
-		var aucun: Array[Element] = []
-		return aucun
-	return attaques[0].elements
+	var resultat: Array[Element] = []
+	for attaque in attaques_de_la_partie(partie):
+		for element in attaque.elements:
+			if not element in resultat:
+				resultat.append(element)
+	return resultat

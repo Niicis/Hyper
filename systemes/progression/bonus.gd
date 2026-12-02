@@ -22,10 +22,11 @@ extends Resource
 @export var bonus_requis: Bonus
 ## Combien de fois il faut avoir pris « bonus_requis » (ex. Souplesse : Agilité × 3).
 @export var prises_requises: int = 1
-## Ce bonus n'est proposé qu'après avoir pris des bonus de cet élément, peu importe
-## lesquels (vide = aucun). Ex. Fournaise demande 2 bonus de feu.
+## Ce bonus n'est proposé qu'à partir d'un certain NIVEAU de cet élément (vide = aucun).
+## Le niveau d'un élément = le nombre de cartes de cet élément prises pendant la partie
+## (bonus d'élément et améliorations ; voir niveau_element). Ex. Marée haute : Eau niveau 5.
 @export var element_des_bonus_requis: Element
-## Combien de bonus de cet élément il faut avoir pris.
+## Le niveau de cet élément qu'il faut avoir atteint.
 @export var nombre_bonus_element_requis: int = 0
 
 
@@ -82,16 +83,24 @@ func prerequis_remplis(joueur: Joueur) -> bool:
 	if bonus_requis != null and joueur.bonus_obtenus.count(bonus_requis) < prises_requises:
 		return false
 	if element_des_bonus_requis != null:
-		var nombre := 0
-		for pris in joueur.bonus_obtenus:
-			if pris.element_du_bonus() == element_des_bonus_requis:
-				nombre += 1
-		if nombre < nombre_bonus_element_requis:
+		if niveau_element(joueur, element_des_bonus_requis) < nombre_bonus_element_requis:
 			return false
 	return true
 
 
-# Le prérequis écrit pour le joueur (« 🏃 Agilité × 3 ») ; vide s'il n'y en a pas.
+# Le NIVEAU d'un élément pour le joueur : chaque carte de cet élément prise pendant la partie
+# (Combo d'eau 1, 2, 3, Vague chargée, Ressac, chaque prise de Marée haute...) ajoute 1.
+# Affiché dans le menu Pause. « static » : Bonus.niveau_element(joueur, eau).
+static func niveau_element(joueur: Joueur, element: Element) -> int:
+	var niveau := 0
+	for pris in joueur.bonus_obtenus:
+		if pris.element_du_bonus() == element:
+			niveau += 1
+	return niveau
+
+
+# Le prérequis écrit pour le joueur (« 👢 Agilité × 3 », « 💧 Eau niveau 5 ») ;
+# vide s'il n'y en a pas.
 func texte_prerequis() -> String:
 	var morceaux := PackedStringArray()
 	if bonus_requis != null:
@@ -100,9 +109,9 @@ func texte_prerequis() -> String:
 			texte += " × %d" % prises_requises
 		morceaux.append(texte)
 	if element_des_bonus_requis != null and nombre_bonus_element_requis > 0:
-		# « bonus » ne prend pas de « s » au pluriel.
+		# Ex. « 💧 Eau niveau 5 ».
 		var element := element_des_bonus_requis.nom_avec_icone()
-		morceaux.append("%d bonus %s" % [nombre_bonus_element_requis, element])
+		morceaux.append("%s niveau %d" % [element, nombre_bonus_element_requis])
 	return ", ".join(morceaux)
 
 

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BonusElement" format=3 uid="uid://cea5e4o7lrd4g"]
+
+[ext_resource type="Script" uid="uid://dfce7u5o8ggok" path="res://systemes/progression/bonus_element.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://b6158k0nkxml4" path="res://donnees/bonus/foudre_combo_2.tres" id="3_ref"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_ref")
+bonus_requis = ExtResource("3_ref")
+partie = 0
+nom = "Combo de foudre 3"
+description = "Chaque coup du combo pose 1 charge de foudre (le dernier en pose toujours 2)."
+couleur = Color(0.7, 0.6, 1, 1)

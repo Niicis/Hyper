@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BonusElement" format=3 uid="uid://ch3xfnxvfylaj"]
+
+[ext_resource type="Script" uid="uid://dfce7u5o8ggok" path="res://systemes/progression/bonus_element.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://ctxryam8ihml0" path="res://donnees/bonus/eau_combo.tres" id="3_ref"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_ref")
+bonus_requis = ExtResource("3_ref")
+partie = 0
+seulement_dernier_coup = true
+cumuls_en_plus_dernier_coup = 1
+nom = "Combo d'eau 2"
+description = "Le dernier coup du combo pose 2 Mouillé au lieu de 1."
+couleur = Color(0.3, 0.6, 1, 1)

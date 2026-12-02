@@ -1,7 +1,7 @@
 # inventaire.gd
 # L'inventaire du menu Pause : deux onglets (un TabContainer).
-# - « Améliorations » : les éléments de chaque partie de l'arme, puis les améliorations
-#   choisies en montant de niveau ;
+# - « Améliorations » : les éléments de chaque partie de l'arme, le niveau de chaque élément,
+#   puis les améliorations choisies en montant de niveau ;
 # - « Objets » : les objets des coffres et du Shopper.
 # Le HUD appelle remplir(joueur) à chaque ouverture du menu Pause.
 class_name Inventaire
@@ -40,6 +40,7 @@ func remplir(joueur: Joueur) -> void:
 	_ajouter_titre(liste_ameliorations, "Ton arme : %s" % joueur.combat.arme.nom)
 	for partie in Arme.Partie.values():
 		_ajouter_ligne_arme(joueur, partie)
+	_ajouter_niveaux_elements(joueur)
 	_ajouter_titre(liste_ameliorations, "Améliorations choisies")
 	var nombre_ameliorations := 0
 	var objets: Array[Bonus] = []
@@ -100,6 +101,27 @@ func _ajouter_ligne_arme(joueur: Joueur, partie: Arme.Partie) -> void:
 		ligne.text = "%s : %s" % [Arme.NOMS_PARTIES[partie], ", ".join(noms)]
 		ligne.add_theme_color_override("font_color", elements[0].couleur)
 	liste_ameliorations.add_child(ligne)
+
+
+# Le niveau de chaque élément pris (une carte de cet élément = +1), ex. « 💧 Eau : niveau 4 ».
+# Il débloque des améliorations (ex. Marée haute : Eau niveau 5).
+func _ajouter_niveaux_elements(joueur: Joueur) -> void:
+	var elements: Array[Element] = []
+	for bonus in joueur.bonus_obtenus:
+		var element := bonus.element_du_bonus()
+		if element != null and not element in elements:
+			elements.append(element)
+	if elements.is_empty():
+		return
+	_ajouter_titre(liste_ameliorations, "Niveaux d'élément")
+	for element in elements:
+		var ligne := Label.new()
+		ligne.add_theme_font_size_override("font_size", 17)
+		ligne.text = "%s : niveau %d" % [
+			element.nom_avec_icone(), Bonus.niveau_element(joueur, element)
+		]
+		ligne.add_theme_color_override("font_color", element.couleur)
+		liste_ameliorations.add_child(ligne)
 
 
 # L'onglet « Lexique » : les éléments (lus dans leurs fichiers), puis chaque entrée, rangée

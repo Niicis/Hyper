@@ -16,3 +16,5 @@ Demande l'eau."
 couleur = Color(0.3, 0.6, 1, 1)
 icone = "🌊"
 bonus_requis = ExtResource("9_requis")
+element_des_bonus_requis = ExtResource("2_eau")
+nombre_bonus_element_requis = 4

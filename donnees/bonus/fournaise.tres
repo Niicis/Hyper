@@ -14,4 +14,4 @@ description = "Ta brûlure fait 20 % de dégâts en plus. Jusqu'à 3 fois (+20 %
 couleur = Color(1, 0.55, 0.25, 1)
 icone = "☀"
 element_des_bonus_requis = ExtResource("2_element")
-nombre_bonus_element_requis = 2
+nombre_bonus_element_requis = 5

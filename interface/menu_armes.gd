@@ -256,7 +256,7 @@ func _rafraichir(message: String) -> void:
 			bouton_choisi = bouton
 
 	# Tous les coups de l'arme (sur 2 colonnes, ou 1 si l'écran est étroit ;
-	# 2 lignes de texte par coup).
+	# 2 lignes de texte par coup, 3 s'il a une description).
 	var largeur_coup := 350.0 if boite_coups.columns == 2 else largeur_contenu
 	_vider(boite_coups)
 	for coup in arme.coups:
@@ -269,6 +269,8 @@ func _rafraichir(message: String) -> void:
 			if coup.attaque in combo_edite:
 				bouton.text = "%s  (dans le combo)\n%s" % [coup.attaque.nom, _decrire(coup.attaque)]
 				bouton.add_theme_color_override("font_color", COULEUR_CHOISIE)
+			if coup.attaque.description != "":
+				bouton.text += "\n" + coup.attaque.description
 			bouton.pressed.connect(_placer_coup.bind(coup.attaque))
 		else:
 			bouton.text = "Verrouillé : %s\nDébloqué à %d utilisations" % [
@@ -447,7 +449,7 @@ func _nombre(valeur: float) -> String:
 	return ("%.1f" % valeur).replace(".", ",")
 
 
-# Ex. « 12 dégâts · portée 2,6 m · arc 35° », ou pour un lancer :
+# Ex. « 12 dégâts · portée 2,6 m · arc 35° », « 11 dégâts · ligne de 4 m », ou pour un lancer :
 # « 3 × 5 dégâts · tir 13 m », « 18 dégâts · tir 14 m · traverse ».
 func _decrire(attaque: Attaque) -> String:
 	if attaque.scene_projectile != null:
@@ -462,6 +464,8 @@ func _decrire(attaque: Attaque) -> String:
 		return texte
 	var portee := ("%.1f" % attaque.portee).replace(".", ",")
 	var degats := roundi(attaque.degats)
+	if attaque.largeur_rectangle > 0.0:
+		return "%d dégâts · ligne de %s m" % [degats, _nombre(attaque.portee)]
 	return "%d dégâts · portée %s m · arc %d°" % [degats, portee, roundi(attaque.angle)]
 
 

@@ -12,6 +12,9 @@ extends Resource
 const RAYON_CIBLE: float = 0.4
 
 @export var nom: String = "Attaque"
+## Ce que le coup a de spécial, en quelques mots (affiché chez le maître d'armes).
+## Ex. « Touche tous les ennemis alignés. » Vide = rien de spécial.
+@export var description: String = ""
 
 @export_group("Dégâts")
 ## Points de vie retirés à la cible.

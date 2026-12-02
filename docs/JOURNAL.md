@@ -2286,3 +2286,19 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   que les chemins qui correspondent à un coup débloqué : un fichier disparu est simplement ignoré. Une
   sauvegarde « Taille, Revers, Coup puissant » devient donc « Taille, Coup puissant ».
 - **`git rm`** : supprime un fichier ET dit à git de noter cette suppression dans le prochain commit.
+
+---
+
+## Étape 130 : Nouveau coup d'épée, la Percée
+
+**Ce qu'on a fait**
+- **Percée** (débloquée à **320 utilisations**) : un estoc en ligne droite, **4 m de long et 0,8 m de large**,
+  qui touche **tous les ennemis alignés**. 11 dégâts, un peu lent à partir.
+- Chez le maître d'armes, un coup qui a un effet spécial l'affiche en 3e ligne (« Touche tous les ennemis
+  alignés. »), et un coup en ligne affiche « 11 dégâts · ligne de 4 m ».
+
+**Notions apprises**
+- **Réutiliser un réglage existant** : la zone en rectangle (`largeur_rectangle`) servait déjà à la morsure
+  du loup-garou. La Percée n'a demandé **aucun nouveau code** de combat : juste un fichier
+  `donnees/armes/epee/percee.tres` et une ligne dans `epee.tres`. C'est l'intérêt des données (« data-driven »).
+- **Un nouveau champ de texte** : `Attaque.description` (vide pour les coups simples).

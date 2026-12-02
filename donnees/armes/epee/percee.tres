@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://ck0fcegprr3ls"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Percée"
+description = "Touche tous les ennemis alignés."
+degats = 11.0
+recul = 3.0
+portee = 4.0
+angle = 10.0
+largeur_rectangle = 0.8
+duree_preparation = 0.22
+duree_active = 0.12
+duree_recuperation = 0.35
+avancee = 0.4
+facteur_deplacement = 0.1
+couleur = Color(0.75, 0.9, 1, 1)
+balayage_inverse = false

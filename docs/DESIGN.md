@@ -112,6 +112,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Fente | 30 utilisations | estoc rapide, porte loin (2,6 m), arc étroit |
   | Moulinet | 80 | petit coup circulaire (360°), on peut bouger un peu |
   | Écrasement | 250 | lent mais 30 dégâts, gros recul |
+  | Percée | 320 | estoc en ligne droite (4 m × 0,8 m) : touche **tous les ennemis alignés**, 11 dégâts, assez lent |
   Seuils volontairement rapides pour tester ; à ralentir au peaufinage.
 - Le **niveau** d'une arme = 1 + le nombre de coups débloqués par l'utilisation.
 - Un **combo contient au plus 3 coups, tous différents**.

@@ -150,6 +150,7 @@ static func notifier_statut_agit(
 
 # Un ennemi vient d'être déplacé par le joueur : on prévient ses objets.
 static func notifier_ennemi_deplace(joueur: Joueur, ennemi: Ennemi) -> void:
+	Exploits.ajouter("ennemis_deplaces")
 	for objet in joueur.objets:
 		objet.quand_ennemi_deplace(joueur, ennemi)
 

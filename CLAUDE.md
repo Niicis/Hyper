@@ -100,7 +100,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Ne jamais renommer `Arme.identifiant` ni déplacer les fichiers de coups sans prévoir la sauvegarde.
 - Essence (monnaie PERMANENTE) : `Progression.essence()`, `ajouter_essence()`, signal `essence_changee` ;
   gagnée via `Joueur.gagner_essence()` (gouttes `GoutteEssence extends PieceOr`, seulement si
-  `Jeu.en_partie`). Déblocages chez la Collectionneuse : `donnees/collection/catalogue.tres`
+  `Jeu.en_partie`). Exploits : autoload `Exploits` (`systemes/progression/exploits.gd`, compteurs
+  permanents dans `user://exploits.cfg`, `Exploits.ajouter(compteur, montant)` seulement en partie,
+  `cle("poses_", element)`, `est_reussi()`, `nouveaux(marquer_vus)`, signaux `exploit_reussi` /
+  `nouveautes_changees`) ; `Exploit` (`donnees/exploits/*.tres`, `@export_enum` des compteurs : un
+  nouveau compteur = l'ajouter à cette liste ET l'appeler dans le jeu) ; `Deblocage.exploit` (vide =
+  achetable dès le départ ; sinon « ??? » chez la Collectionneuse). Déblocages chez la Collectionneuse : `donnees/collection/catalogue.tres`
   (`Deblocage` = contenu + prix ; absent = gratuit), `Progression.est_debloque_contenu()` (sauvé par
   chemin du fichier : ne pas déplacer ces fichiers), filtré dans `CatalogueBonus.tirer()` via
   `Bonus.contenu_a_debloquer()`, et dans `arme_choisie()` / `sort_de_depart()`.

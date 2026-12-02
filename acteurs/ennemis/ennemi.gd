@@ -589,6 +589,7 @@ func _mourir() -> void:
 	visuel_arc.cacher()
 	_effacer_ses_effets()
 	Statistiques.noter_ennemi_vaincu()
+	Exploits.noter_ennemi_vaincu(self)
 	# Celui qui l'a terminé gagne de l'expérience (si c'est le joueur).
 	# Il lâche aussi ses pièces d'or, et prévient le joueur (pour ses objets) AVANT
 	# qu'on efface ses statuts : un objet peut s'en servir (ex. la braise contagieuse).

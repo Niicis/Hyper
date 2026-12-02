@@ -144,6 +144,7 @@ func lancer() -> void:
 	# Le sort coupe la fin d'une attaque d'épée (comme la roulade).
 	joueur.combat.interrompre()
 	charges -= 1
+	Exploits.ajouter("sorts_lances")
 	# Le compte à rebours de la prochaine utilisation démarre (s'il ne tourne pas déjà).
 	if recharge_restante <= 0.0:
 		recharge_restante = _duree_recharge()

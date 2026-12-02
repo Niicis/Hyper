@@ -74,6 +74,11 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   (Étape 16 : 2 nouveaux objets, le mini-boss s'énerve, des emojis pour les sorts et objets.)
 - ~~Progression entre les parties : l'Essence (monnaie permanente) et la Collectionneuse (débloquer
   armes, sorts et objets).~~ (étape 15)
+- Progression à long terme (« grinding », demande du 02/12/2026) :
+  - ~~des améliorations de niveau qui se débloquent pendant la partie (prérequis)~~ (étape 143) ;
+  - ~~des exploits, additionnés d'une partie à l'autre, qui révèlent les achats de la
+    Collectionneuse~~ (étape 144) ;
+  - de nouvelles améliorations générales et élémentaires, compatibles avec toutes les armes (à décider).
 - Sauvegarde, statistiques, équilibrage.
 - **C'est fini quand** le jeu est « complet » et donne envie d'y revenir.
 

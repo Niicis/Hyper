@@ -33,15 +33,43 @@
 [ext_resource type="Resource" uid="uid://lmf8i5oitf5h" path="res://donnees/objets/aimant_brutal.tres" id="92_aimant"]
 [ext_resource type="Resource" uid="uid://414qd0kx6lsc" path="res://donnees/objets/anneau_des_marees.tres" id="93_anneau"]
 [ext_resource type="Resource" uid="uid://b4tkl5rtp5ytl" path="res://donnees/objets/baume_du_guerisseur.tres" id="94_baume"]
+[ext_resource type="Resource" uid="uid://dqm5w0pduwfxg" path="res://donnees/exploits/jet.tres" id="x_jet"]
+[ext_resource type="Resource" uid="uid://c8bs2otw1antk" path="res://donnees/exploits/bourrasque.tres" id="x_bourrasque"]
+[ext_resource type="Resource" uid="uid://bnvs6i8oua75l" path="res://donnees/exploits/surcharge.tres" id="x_surcharge"]
+[ext_resource type="Resource" uid="uid://bd2e0l6j23rvh" path="res://donnees/exploits/torrent.tres" id="x_torrent"]
+[ext_resource type="Resource" uid="uid://b7ewwdjj7plqy" path="res://donnees/exploits/lame_ardente.tres" id="x_lame_ardente"]
+[ext_resource type="Resource" uid="uid://bosf47uejggni" path="res://donnees/exploits/bottes_de_braise.tres" id="x_bottes_de_braise"]
+[ext_resource type="Resource" uid="uid://dhes7uhx8uwyf" path="res://donnees/exploits/braise_contagieuse.tres" id="x_braise_contagieuse"]
+[ext_resource type="Resource" uid="uid://dafjlxa1vfck6" path="res://donnees/exploits/chandelle_infernale.tres" id="x_chandelle_infernale"]
+[ext_resource type="Resource" uid="uid://o2nxvdj8mqp0" path="res://donnees/exploits/ecaille_de_dragon.tres" id="x_ecaille_de_dragon"]
+[ext_resource type="Resource" uid="uid://doh2q4dv20hkc" path="res://donnees/exploits/coeur_de_volcan.tres" id="x_coeur_de_volcan"]
+[ext_resource type="Resource" uid="uid://ik0mo0oyx05a" path="res://donnees/exploits/source_vive.tres" id="x_source_vive"]
+[ext_resource type="Resource" uid="uid://djwlj03bq0lr1" path="res://donnees/exploits/fiole_d_averse.tres" id="x_fiole_d_averse"]
+[ext_resource type="Resource" uid="uid://dwgfm2w5lb134" path="res://donnees/exploits/amulette_des_marees.tres" id="x_amulette_des_marees"]
+[ext_resource type="Resource" uid="uid://cvne524pb8ic0" path="res://donnees/exploits/anneau_des_marees.tres" id="x_anneau_des_marees"]
+[ext_resource type="Resource" uid="uid://dp42c0gkxoeuv" path="res://donnees/exploits/arc_electrique.tres" id="x_arc_electrique"]
+[ext_resource type="Resource" uid="uid://dsbpofout5250" path="res://donnees/exploits/marteau_sonnant.tres" id="x_marteau_sonnant"]
+[ext_resource type="Resource" uid="uid://b7pj83xwpu6jo" path="res://donnees/exploits/eclat_de_rage.tres" id="x_eclat_de_rage"]
+[ext_resource type="Resource" uid="uid://c2fjkk8lqfxds" path="res://donnees/exploits/plume_du_vent.tres" id="x_plume_du_vent"]
+[ext_resource type="Resource" uid="uid://d061hfbx3tiox" path="res://donnees/exploits/aimant_brutal.tres" id="x_aimant_brutal"]
+[ext_resource type="Resource" uid="uid://dmgfixqkrg82h" path="res://donnees/exploits/gantelets_de_force.tres" id="x_gantelets_de_force"]
+[ext_resource type="Resource" uid="uid://cwbnw6d43qn0u" path="res://donnees/exploits/sangsue.tres" id="x_sangsue"]
+[ext_resource type="Resource" uid="uid://du1uyruswp56b" path="res://donnees/exploits/sablier_ensorcele.tres" id="x_sablier_ensorcele"]
+[ext_resource type="Resource" uid="uid://vmww6njo4uxh" path="res://donnees/exploits/baume_du_guerisseur.tres" id="x_baume_du_guerisseur"]
+[ext_resource type="Resource" uid="uid://bytrri0ffxc5i" path="res://donnees/exploits/parchemin_d_echo.tres" id="x_parchemin_d_echo"]
+[ext_resource type="Resource" uid="uid://58v6myiav0a3" path="res://donnees/exploits/baguette_vorace.tres" id="x_baguette_vorace"]
+[ext_resource type="Resource" uid="uid://b4gst7t8yfu5a" path="res://donnees/exploits/lentille_du_mage.tres" id="x_lentille_du_mage"]
 
 [sub_resource type="Resource" id="Deblocage_jet"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("3_jet")
+exploit = ExtResource("x_jet")
 prix = 60
 
 [sub_resource type="Resource" id="Deblocage_bourrasque"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("4_bourrasque")
+exploit = ExtResource("x_bourrasque")
 prix = 30
 
 [sub_resource type="Resource" id="Deblocage_coupe_du_vainqueur"]
@@ -72,122 +100,146 @@ prix = 25
 [sub_resource type="Resource" id="Deblocage_bottes_de_braise"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("10_bottes_de_braise")
+exploit = ExtResource("x_bottes_de_braise")
 prix = 30
 
 [sub_resource type="Resource" id="Deblocage_lame_ardente"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("11_lame_ardente")
+exploit = ExtResource("x_lame_ardente")
 prix = 30
 
 
 [sub_resource type="Resource" id="Deblocage_braise_contagieuse"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("30_braise_contagieuse")
+exploit = ExtResource("x_braise_contagieuse")
 prix = 25
 
 [sub_resource type="Resource" id="Deblocage_arc_electrique"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("31_arc_electrique")
+exploit = ExtResource("x_arc_electrique")
 prix = 30
 
 [sub_resource type="Resource" id="Deblocage_surcharge"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("40_surcharge")
+exploit = ExtResource("x_surcharge")
 prix = 40
 
 [sub_resource type="Resource" id="Deblocage_plume_du_vent"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("41_plume_du_vent")
+exploit = ExtResource("x_plume_du_vent")
 prix = 25
 
 [sub_resource type="Resource" id="Deblocage_sangsue"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("50_sangsue")
+exploit = ExtResource("x_sangsue")
 prix = 30
 
 [sub_resource type="Resource" id="Deblocage_torrent"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("60_torrent")
+exploit = ExtResource("x_torrent")
 prix = 35
 
 [sub_resource type="Resource" id="Deblocage_sablier"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("70_sablier")
+exploit = ExtResource("x_sablier_ensorcele")
 prix = 35
 
 [sub_resource type="Resource" id="Deblocage_amulette"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("80_amulette")
+exploit = ExtResource("x_amulette_des_marees")
 prix = 30
 
 [sub_resource type="Resource" id="Deblocage_parchemin"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("81_parchemin")
+exploit = ExtResource("x_parchemin_d_echo")
 prix = 40
 
 [sub_resource type="Resource" id="Deblocage_lentille"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("82_lentille")
+exploit = ExtResource("x_lentille_du_mage")
 prix = 35
 
 [sub_resource type="Resource" id="Deblocage_fiole"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("83_fiole")
+exploit = ExtResource("x_fiole_d_averse")
 prix = 35
 
 [sub_resource type="Resource" id="Deblocage_gantelets"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("84_gantelets")
+exploit = ExtResource("x_gantelets_de_force")
 prix = 35
 
 [sub_resource type="Resource" id="Deblocage_baguette"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("85_baguette")
+exploit = ExtResource("x_baguette_vorace")
 prix = 40
 
 [sub_resource type="Resource" id="Deblocage_ecaille"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("86_ecaille")
+exploit = ExtResource("x_ecaille_de_dragon")
 prix = 35
 
 [sub_resource type="Resource" id="Deblocage_volcan"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("87_volcan")
+exploit = ExtResource("x_coeur_de_volcan")
 prix = 35
 
 [sub_resource type="Resource" id="Deblocage_source"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("88_source")
+exploit = ExtResource("x_source_vive")
 prix = 35
 
 [sub_resource type="Resource" id="Deblocage_marteau"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("89_marteau")
+exploit = ExtResource("x_marteau_sonnant")
 prix = 35
 
 [sub_resource type="Resource" id="Deblocage_chandelle"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("90_chandelle")
+exploit = ExtResource("x_chandelle_infernale")
 prix = 35
 
 [sub_resource type="Resource" id="Deblocage_rage"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("91_rage")
+exploit = ExtResource("x_eclat_de_rage")
 prix = 35
 
 [sub_resource type="Resource" id="Deblocage_aimant"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("92_aimant")
+exploit = ExtResource("x_aimant_brutal")
 prix = 35
 
 [sub_resource type="Resource" id="Deblocage_anneau"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("93_anneau")
+exploit = ExtResource("x_anneau_des_marees")
 prix = 35
 
 [sub_resource type="Resource" id="Deblocage_baume"]
 script = ExtResource("2_deblocage")
 contenu = ExtResource("94_baume")
+exploit = ExtResource("x_baume_du_guerisseur")
 prix = 35
 
 [resource]

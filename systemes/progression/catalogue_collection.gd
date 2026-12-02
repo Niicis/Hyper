@@ -8,6 +8,14 @@ extends Resource
 @export var deblocages: Array[Deblocage] = []
 
 
+# Ce que rend achetable cet exploit (une arme, un sort ou un objet), ou null.
+func contenu_de_l_exploit(exploit: Exploit) -> Resource:
+	for deblocage in deblocages:
+		if deblocage != null and deblocage.exploit == exploit:
+			return deblocage.contenu
+	return null
+
+
 # Le déblocage de ce contenu, ou null s'il n'est pas dans la liste (gratuit).
 func deblocage_de(contenu: Resource) -> Deblocage:
 	for deblocage in deblocages:

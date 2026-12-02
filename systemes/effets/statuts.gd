@@ -219,6 +219,8 @@ func eclater_tout() -> void:
 
 # Un projectile par cumul, autour du porteur (voir lancer_eclats).
 func _eclater(actif: StatutActif) -> void:
+	if actif.source is Joueur:
+		Exploits.ajouter(Exploits.cle("eclatements_", actif.element))
 	lancer_eclats(actif.statut, actif.source, actif.cumuls)
 
 

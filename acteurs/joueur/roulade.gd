@@ -77,6 +77,7 @@ func _commencer() -> void:
 	en_cours = true
 	temps = 0.0
 	deja_touches.clear()
+	Exploits.ajouter("roulades")
 	for objet in joueur.objets:
 		objet.debut_roulade(joueur)
 

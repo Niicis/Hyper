@@ -236,6 +236,9 @@ func debloquer(contenu: Resource) -> bool:
 	var prix := prix_deblocage(contenu)
 	if essence() < prix:
 		return false
+	# L'exploit demandé n'est pas encore réussi : pas d'achat.
+	if not Exploits.est_reussi(_deblocage_de(contenu).exploit):
+		return false
 	donnees.set_value("joueur", "essence", essence() - prix)
 	donnees.set_value("collection", contenu.resource_path, true)
 	sauvegarder()

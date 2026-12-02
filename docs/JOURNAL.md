@@ -2532,3 +2532,31 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Une fonction que chaque classe remplace** : `element_du_bonus()` renvoie `null` dans `Bonus` ;
   `BonusElement` la remplace pour donner l'élément qu'il pose, `Amelioration` celui qu'elle demande. Le HUD
   n'a plus besoin de tester lui-même chaque sorte de bonus.
+
+---
+
+## Étape 144 : Les exploits débloquent les achats de la Collectionneuse
+
+**Ce qu'on a fait**
+- La plupart des choses de la Collectionneuse demandent maintenant un **exploit**, réussi en jouant.
+  Exemple : **se soigner de 100 PV avec les orbes d'eau** rend **Source vive** achetable.
+- Tant que l'exploit n'est pas réussi, la chose est un **mystère** : « 🗝 ??? », avec l'exploit et ta
+  progression (« 🏆 Se soigner de 100 PV avec les orbes d'eau : 37 / 100 »).
+- Les exploits **s'additionnent d'une partie à l'autre**. Quand l'un d'eux est réussi : un bandeau
+  « 🏆 Exploit réussi ! » en haut à droite, un « ! » au-dessus de la Collectionneuse, et la chose révélée
+  est marquée ✨ dans son menu. Il faut ensuite l'acheter avec de l'Essence, comme avant.
+- 5 objets restent achetables dès le départ (les moins chers). Ce que tu avais déjà acheté reste à toi.
+
+**Notions apprises**
+- **Un nouvel autoload, `Exploits`** : il tient des compteurs (« roulades », « soins_orbes_eau »...)
+  dans un fichier à part, `user://exploits.cfg`. Pour ne pas écrire sur le téléphone à chaque roulade,
+  on ne sauvegarde qu'à chaque salle, en fin de partie, quand un exploit est réussi et quand le jeu se
+  ferme.
+- **Brancher sans tout réécrire** : la plupart des compteurs avancent depuis les fonctions
+  `Statistiques.noter_...()` qui existaient déjà ; quelques autres depuis la roulade, les orbes d'eau,
+  les zones de feu et le lanceur de sort.
+- **`@export_enum`** : le champ « compteur » d'un exploit est une **liste déroulante** dans l'Inspecteur.
+  Impossible de faire une faute de frappe dans son nom.
+- **Trier une liste avec sa propre règle** : `sort_custom()` range les choses de la Collectionneuse :
+  d'abord celles qu'on peut acheter, puis les mystères, puis celles déjà débloquées.
+

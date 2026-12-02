@@ -20,6 +20,7 @@ config/features=PackedStringArray("4.7", "Mobile")
 Jeu="*res://systemes/jeu.gd"
 Statistiques="*res://systemes/statistiques.gd"
 Progression="*res://systemes/progression/progression.gd"
+Exploits="*res://systemes/progression/exploits.gd"
 Ecran="*res://systemes/ecran.gd"
 Options="*res://systemes/options.gd"
 Ressenti="*res://systemes/ressenti.gd"

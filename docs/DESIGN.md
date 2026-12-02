@@ -241,6 +241,40 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - L'Essence possédée s'affiche en haut de l'écran, à côté de l'or ; « Essence gagnée » apparaît
   dans le tableau de fin de partie.
 - Liste et prix : `donnees/collection/catalogue.tres` (ce qui n'y est pas est gratuit).
+- **Les exploits** (étape 144, demande du 02/12/2026) : la plupart des choses de la Collectionneuse
+  demandent d'abord un **exploit**. Choix du 02/12/2026 : les exploits se **cumulent d'une partie à
+  l'autre** ; une fois réussi, la chose **s'achète toujours en Essence** ; avant, elle s'affiche en
+  **mystère « 🗝 ??? »** (nom caché) avec l'exploit et la progression (« 37 / 100 »). Un exploit réussi
+  affiche « 🏆 Exploit réussi ! » en haut à droite, la chose révélée est marquée ✨, et un « ! » flotte
+  au-dessus de la Collectionneuse jusqu'à la prochaine visite. Rien ne compte hors d'une partie (hub,
+  salle d'essai). Ce qui était déjà acheté reste acquis.
+  | Chose | Exploit |
+  |---|---|
+  | Coupe du vainqueur, Œil du cyclone, Roulade tempête, Braises tenaces, Conducteur | aucun (dès le départ) |
+  | Arme de jet (Kunai explosif) | vaincre un boss ou un mini-boss |
+  | Sort Bourrasque | repousser ou attirer 50 ennemis |
+  | Sort Surcharge | poser 100 charges de foudre |
+  | Sort Torrent | mouiller des ennemis 100 fois |
+  | Lame ardente | enflammer des ennemis 100 fois |
+  | Bottes de braise | faire 150 roulades |
+  | Braise contagieuse | vaincre 30 ennemis en train de brûler |
+  | Chandelle infernale | infliger 1000 dégâts de brûlure |
+  | Écaille de dragon / Cœur de volcan | rester 60 s / 180 s dans une zone de feu |
+  | Source vive | se soigner de 100 PV avec les orbes d'eau |
+  | Fiole d'averse | mouiller des ennemis 250 fois |
+  | Amulette des marées | faire éclater 30 ennemis mouillés |
+  | Anneau des marées | ramasser 50 orbes d'eau |
+  | Arc électrique | poser 250 charges de foudre |
+  | Marteau sonnant | étourdir 50 ennemis avec la foudre |
+  | Éclat de rage | garder des ennemis étourdis 120 s au total |
+  | Plume du vent / Gantelets de force | faire 300 / 600 roulades |
+  | Aimant brutal | repousser ou attirer 200 ennemis |
+  | Sangsue | poser 300 malus |
+  | Sablier ensorcelé | vaincre 300 ennemis |
+  | Baume du guérisseur | être soigné de 300 PV (sans les fontaines) |
+  | Parchemin d'écho / Baguette vorace | lancer 100 / 250 sorts |
+  | Lentille du mage | infliger 1500 dégâts avec les sorts |
+  Un fichier par exploit (`donnees/exploits/`) : texte, compteur, objectif, réglables dans l'Inspecteur.
 
 ### Le hub : le Voyageur D.D et Zango le Dozo (étape 115, 02/12/2026)
 - **Le voyageur D.D** (capsule brune, sac à dos) liste tous les objets des trésors : on peut en **retirer

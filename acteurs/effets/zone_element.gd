@@ -82,6 +82,8 @@ func _prevenir_le_joueur() -> void:
 	var joueur := get_tree().get_first_node_in_group(&"joueur") as Joueur
 	if joueur != null and contient(joueur.global_position):
 		Objet.notifier_joueur_dans_zone(joueur, element)
+		# Exploits : le temps passé dans une zone de cet élément (ex. « temps_zone_feu »).
+		Exploits.ajouter(Exploits.cle("temps_zone_", element), intervalle_joueur)
 
 
 func _appliquer_aux_ennemis() -> void:

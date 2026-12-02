@@ -5,18 +5,26 @@
 # être choisi chez le maître d'armes (arme, sort de départ).
 # La liste et les prix viennent du fichier donnees/collection/catalogue.tres
 # (via l'autoload Progression) : ajouter quelque chose à débloquer = l'y ajouter.
+# Une chose peut demander un exploit (Deblocage.exploit) : tant qu'il n'est pas réussi,
+# elle s'affiche « ??? » avec l'exploit et la progression (autoload Exploits).
 class_name MenuCollection
 extends CanvasLayer
 
 const COULEUR_SECTION: Color = Color(0.45, 0.85, 1.0)
 const COULEUR_DEBLOQUE: Color = Color(0.55, 0.9, 0.55)
 const COULEUR_TROP_CHER: Color = Color(0.55, 0.55, 0.6)
+const COULEUR_MYSTERE: Color = Color(0.75, 0.65, 0.95)
 # Largeur du contenu du menu, au plus ; et la place prise par les marges (panneau + écran).
 const LARGEUR_MAX: float = 720.0
 const MARGES: float = 88.0
-const TEXTE_AIDE: String = "Dépense ton Essence pour débloquer de nouvelles choses."
+const TEXTE_AIDE: String = (
+	"Dépense ton Essence pour débloquer de nouvelles choses. Les « ??? » demandent"
+	+ " d'abord un exploit, réussi en jouant (toutes parties confondues)."
+)
 
 var largeur_contenu: float = LARGEUR_MAX
+# Les exploits réussis depuis la dernière visite (chemins de leurs fichiers) : marqués ✨.
+var exploits_nouveaux := PackedStringArray()
 
 @onready var boite: VBoxContainer = $Defilement/Centre/Panneau/Boite
 @onready var texte_essence: Label = $Defilement/Centre/Panneau/Boite/TexteEssence
@@ -40,6 +48,8 @@ func ouvrir() -> void:
 	# Pause : le hub s'arrête, sauf ce menu (réglé sur « Process > Mode : Always »).
 	get_tree().paused = true
 	visible = true
+	# Les exploits réussis depuis la dernière visite : on les marque ✨, puis ils sont « vus ».
+	exploits_nouveaux = Exploits.nouveaux(true)
 	_rafraichir.call_deferred(TEXTE_AIDE)
 
 
@@ -107,7 +117,19 @@ func _deblocages_de_la_section(section: String) -> Array[Deblocage]:
 		)
 		if dans_la_section:
 			resultat.append(deblocage)
+	# D'abord ce qu'on peut acheter, puis les « ??? » (exploit à réussir), puis ce qui est débloqué.
+	# sort_custom range la liste avec notre règle de comparaison.
+	resultat.sort_custom(func(a: Deblocage, b: Deblocage) -> bool: return _rang(a) < _rang(b))
 	return resultat
+
+
+# 0 : achetable ; 1 : exploit à réussir ; 2 : déjà débloqué.
+func _rang(deblocage: Deblocage) -> int:
+	if Progression.est_debloque_contenu(deblocage.contenu):
+		return 2
+	if not Exploits.est_reussi(deblocage.exploit):
+		return 1
+	return 0
 
 
 # Un bouton par chose à débloquer : son nom, son prix (ou « débloqué »), sa description.
@@ -128,7 +150,20 @@ func _creer_bouton(deblocage: Deblocage) -> Button:
 		bouton.text = "%s   (débloqué)\n%s" % [nom, description]
 		bouton.disabled = true
 		bouton.add_theme_color_override("font_disabled_color", COULEUR_DEBLOQUE)
-	elif Progression.essence() < deblocage.prix:
+		return bouton
+	# Exploit pas encore réussi : la chose reste un mystère, on montre seulement l'exploit.
+	if not Exploits.est_reussi(deblocage.exploit):
+		var exploit := deblocage.exploit
+		bouton.text = "🗝 ???   (exploit à réussir)\n🏆 %s : %s" % [
+			exploit.texte_complet(), Exploits.texte_progression(exploit)
+		]
+		bouton.disabled = true
+		bouton.add_theme_color_override("font_disabled_color", COULEUR_MYSTERE)
+		return bouton
+	# Exploit tout juste réussi : marqué ✨.
+	if deblocage.exploit != null and deblocage.exploit.resource_path in exploits_nouveaux:
+		nom = "✨ " + nom
+	if Progression.essence() < deblocage.prix:
 		bouton.text = "%s   %d Essence (pas assez)\n%s" % [nom, deblocage.prix, description]
 		bouton.disabled = true
 		bouton.add_theme_color_override("font_disabled_color", COULEUR_TROP_CHER)

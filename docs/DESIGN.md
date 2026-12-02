@@ -379,13 +379,13 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   **1 chance sur 20** que **M le Maudit** surgisse : les portes **disparaissent** et « **« M le Maudit » vous
   attaque !** » s'affiche **en grand et en rouge**. Une seule chance par salle.
 - M (grande capsule violet sombre, qui luit) : **1000 PV** × le multiplicateur du monde et de la difficulté
-  qui monte ; rapporte l'or, l'expérience et l'Essence d'un mini-boss. Pas interrompu par les coups.
+  qui monte ; rapporte l'or et l'Essence d'un mini-boss, et **2 fois son expérience** (120, étape 110). Pas interrompu par les coups.
   Il garde ses distances (5 à 10 m) et choisit au hasard parmi ses attaques prêtes :
   | Attaque | Effet | Recharge |
   |---|---|---|
   | **Zones maudites** | 4 disques violets au sol (un sous le joueur, 3 au hasard), de 1,6 m de rayon : le joueur qui marche dessus est **ralenti de moitié** (Entrave) ; ils **explosent 3 s** après leur apparition (**20 dégâts** sur le joueur encore dessus) | 7 s |
   | **Rayon maudit** | après 1 s (couloir au sol), un **rayon continu pendant 3 s** (14 m, arrêté par les murs et les piliers), qui suit **lentement** le joueur (45°/s) : **5 dégâts toutes les 0,25 s** ; puis **2 s de repos** | 8 s |
-  | **Téléportations** | **2 à 5 fois de suite** (toutes les 0,6 s), il disparaît et réapparaît ailleurs dans la salle (4 à 12 m du joueur), et lance à chaque fois une **boule d'énergie** sur le joueur (**12 dégâts**) | 9 s |
+  | **Téléportations** | **2 à 8 fois de suite** (5 avant l'étape 110 ; toutes les 0,6 s), il disparaît et réapparaît ailleurs dans la salle (4 à 12 m du joueur), et lance à chaque fois une **boule d'énergie** sur le joueur (**12 dégâts**) | 9 s |
 - **Toutes ses attaques posent l'Anti-soin** (élément « Malédiction ») : **aucun soin pendant 4 s**, renouvelé à
   chaque coup reçu (orbes, objets, fontaine : « Anti-soin » s'affiche à la place du « +PV »).
 - Vaincu : un court ralenti, puis un **coffre au trésor** là où il est tombé, et **les portes reviennent**

@@ -42,7 +42,7 @@ nom = "Téléportations"
 degats = 0.0
 portee = 1.0
 duree_preparation = 0.5
-duree_active = 4.0
+duree_active = 5.5
 duree_recuperation = 0.8
 avancee = 0.0
 couleur = Color(0.6, 0.3, 0.9, 1)
@@ -68,7 +68,7 @@ vitesse = 3.0
 couleur = Color(0.3, 0.1, 0.4, 1)
 or_donne = 25
 essence_donnee = 6
-experience_donnee = 60.0
+experience_donnee = 120.0
 attaque_balayage = null
 attaque_charge = null
 nom_annonce = "M le Maudit"
@@ -80,6 +80,7 @@ statut_ralenti = ExtResource("6_entrave")
 attaque_rayon = SubResource("Attaque_rayon")
 attaque_teleportation = SubResource("Attaque_teleportation")
 attaque_boule = SubResource("Attaque_boule")
+teleportations_max = 8
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)

@@ -1993,3 +1993,15 @@ Une entrée par étape : ce qu'on a fait, et les notions apprises.
 **Correction (étape 109)** : la version web refusait le script du Parieur : une constante (`const`) ne peut
 pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit maintenant une liste typée,
 `const COUPS: Array[String] = ["Pierre", "Feuille", "Ciseaux"]`, convertie au moment de s'en servir.
+
+---
+
+## Étape 110 : M le Maudit, plus généreux et plus insaisissable
+
+**Ce qu'on a fait**
+- **M le Maudit** rapporte **2 fois plus d'expérience** (120 au lieu de 60).
+- Ses **téléportations** vont maintenant de **2 à 8** de suite (au lieu de 2 à 5).
+
+**Notions apprises**
+- **Penser aux durées liées** : 8 téléportations espacées de 0,6 s prennent 4,8 s ; la « durée active » de
+  l'attaque passe donc de 4 à 5,5 s pour qu'elles aient toutes le temps de partir.

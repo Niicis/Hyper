@@ -84,8 +84,8 @@ func _scenes_du_monde(monde: Monde) -> Array[PackedScene]:
 	if monde.type_boss != null:
 		for scene in monde.type_boss.ennemis:
 			_ajouter(scenes, scene)
-	for scene in scenes.duplicate():
-		var ennemi := scene.instantiate()
+	for scene: PackedScene in scenes.duplicate():
+		var ennemi: Node = scene.instantiate()
 		if ennemi is Boss:
 			for creature in (ennemi as Boss).creatures:
 				_ajouter(scenes, creature)

@@ -2093,3 +2093,7 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Des données plutôt que du code** : chaque explication est une petite ressource (`EntreeLexique` :
   catégorie, titre, emoji, texte) rangée dans `donnees/lexique.tres`. L'onglet se construit tout seul
   à partir de cette liste ; ajouter une explication, c'est ajouter une entrée.
+
+**Correction (étape 115)** : la version web refusait le script de Zango : en parcourant une copie de liste
+(`duplicate()`), Godot ne sait plus le type des éléments ; on l'écrit donc nous-mêmes
+(`for scene: PackedScene in ...`, `var ennemi: Node = ...`).

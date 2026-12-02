@@ -564,9 +564,8 @@ func _creer_carte_element(element: Element) -> Button:
 		if _element_du_bonus(bonus) == element:
 			nombre += 1
 	var reste := "1 amélioration possible" if nombre == 1 else "%d améliorations possibles" % nombre
-	carte.text = "ÉLÉMENT\n%s\n\n%s\n\n%s" % [
-		element.nom_avec_icone(), element.description, reste
-	]
+	# (Ce que fait l'élément est expliqué dans le Lexique du menu Pause.)
+	carte.text = "ÉLÉMENT\n%s\n\n%s" % [element.nom_avec_icone(), reste]
 	_styliser_carte(carte, element.couleur)
 	return carte
 

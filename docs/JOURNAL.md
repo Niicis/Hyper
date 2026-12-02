@@ -2005,3 +2005,17 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 **Notions apprises**
 - **Penser aux durées liées** : 8 téléportations espacées de 0,6 s prennent 4,8 s ; la « durée active » de
   l'attaque passe donc de 4 à 5,5 s pour qu'elles aient toutes le temps de partir.
+
+---
+
+## Étape 111 : Puissance pour l'arme seulement ; des cartes d'éléments plus courtes
+
+**Ce qu'on a fait**
+- Le bonus **🗡 Puissance** ne renforce plus que les **coups de l'arme** (corps à corps et arme de jet).
+  Les sorts et les effets des éléments ont leur propre bonus : la Maîtrise élémentaire.
+- À la montée de niveau, la carte d'un **élément** n'explique plus ce qu'il fait (nom et nombre
+  d'améliorations seulement) : l'explication sera dans le **Lexique** du menu Pause.
+
+**Notions apprises**
+- **« sinon »** (`else`) : un coup est soit un coup de l'arme (Puissance), soit un sort ou un effet
+  d'élément (Maîtrise élémentaire), jamais les deux.

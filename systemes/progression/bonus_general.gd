@@ -9,7 +9,8 @@ extends Bonus
 
 ## Points de vie maximum en plus (le joueur est aussi soigné d'autant).
 @export var vie_max: float = 0.0
-## Dégâts en plus pour tous les coups du joueur : arme, sort, projectiles (0.08 = +8 %).
+## Dégâts en plus pour les coups de l'arme (corps à corps et arme de jet ; pas les sorts ni les
+## effets des éléments) (0.08 = +8 %).
 @export var degats: float = 0.0
 ## Vitesse de déplacement en plus (0.06 = +6 %).
 @export var vitesse: float = 0.0

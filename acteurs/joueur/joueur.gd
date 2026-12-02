@@ -54,7 +54,7 @@ var facteur_duree_etourdissements: float = 1.0
 # (ex. { &"brulure": 2 } avec la Chandelle infernale).
 var multiplicateurs_cumuls: Dictionary = {}
 # Bonus généraux de la montée de niveau (BonusGeneral), cumulés pendant la partie :
-# les dégâts de tous nos coups sont multipliés par facteur_degats (1,16 = +16 %),
+# les dégâts des coups de l'arme sont multipliés par facteur_degats (1,16 = +16 %),
 # la vitesse de marche augmente de bonus_vitesse (0,12 = +12 %),
 # et les recharges (spéciale, sort) sont multipliées par facteur_recharge (0,85 = 15 % de moins).
 var facteur_degats: float = 1.0
@@ -264,11 +264,13 @@ func depenser_or(montant: int) -> bool:
 func preparer_coup(coup: Coup, partie: int, numero: int) -> void:
 	coup.partie = partie
 	coup.interrompt = _est_un_gros_coup(partie, numero)
-	# Les bonus généraux « dégâts » comptent pour tous nos coups ; la « Maîtrise élémentaire »,
-	# pour les sorts et les coups qui ne viennent pas de l'arme (partie -1 : gouttes, orbes...).
-	coup.degats *= facteur_degats
+	# Le bonus général « Puissance » compte pour les coups de l'ARME (corps à corps et arme de
+	# jet : partie 0 ou plus) ; la « Maîtrise élémentaire », pour les sorts et les coups qui ne
+	# viennent pas de l'arme (partie -1 : gouttes, orbes...).
 	if coup.par_sort or partie < 0:
 		coup.degats *= facteur_degats_indirects
+	else:
+		coup.degats *= facteur_degats
 	for objet in objets:
 		objet.modifier_coup(self, coup, partie, numero)
 	_ajouter_elements_des_statuts(coup)

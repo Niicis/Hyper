@@ -259,7 +259,8 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - Niveau 2 à 20 points, puis 40, 60… de plus à chaque niveau (environ 6 niveaux par partie).
 - À chaque niveau, le jeu se met en pause. Depuis l'étape 48, le choix se fait **en deux étapes** :
   1. **2 éléments tirés au hasard** (3 avant l'étape 53 ; parmi ceux qui ont encore des bonus à prendre), chacun sur une carte
-     (emoji, nom, ce qu'il fait, nombre d'améliorations possibles) : le joueur en choisit **1** ;
+     (emoji, nom, nombre d'améliorations possibles ; ce qu'il fait n'y est plus écrit depuis l'étape 111 :
+     c'est dans le Lexique du menu Pause) : le joueur en choisit **1** ;
   2. **3 bonus de cet élément** tirés au hasard (ses bonus de combo / attaque chargée / spéciale, et ses
      cartes « Amélioration ») : il en choisit **1**. S'il en reste moins de 3, on complète avec les bonus
      sans élément (ex. Allonge).
@@ -270,7 +271,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Bonus | Effet (par prise) |
   |---|---|
   | ❤ Vigueur | **+15 PV max**, et soigne de 15 PV |
-  | 🗡 Puissance | **+8 % de dégâts** à tous les coups du joueur (arme, sort, projectiles) |
+  | 🗡 Puissance | **+8 % de dégâts** aux coups de l'**arme** (corps à corps et arme de jet ; depuis l'étape 111, plus les sorts ni les effets des éléments) |
   | 👢 Agilité | **+6 % de vitesse** de déplacement |
   | ⏳ Concentration | recharge de la spéciale et du sort **8 % plus courte** (chaque prise réduit ce qui reste : 0,92 × 0,92…) |
   | 🌟 Maîtrise élémentaire (étape 103) | **+15 % de dégâts aux sorts** et aux **effets indirects des éléments** (brûlure et autres dégâts dans le temps, gouttes, orbes, éclats) |

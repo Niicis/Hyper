@@ -62,11 +62,16 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Niveaux des sorts** (étapes 58 à 62) : tous à équilibrer en jeu (boules en orbite, éclats de la boule de
   feu niv. 3, échos de la Bourrasque, orbes du Torrent : beaucoup d'orbes et de gouttes possibles). L'explosion
   des orbes du Torrent niv. 3 se déclenche 3 s après le DERNIER lancer.
+- **Familles d'objets** (étape 122) : classement à revoir avec la personne pour les cas douteux (Plume du
+  vent et Aimant brutal en Vent ; Éclat de rage, Baume du guérisseur et Lentille du mage en Neutre).
+- **Surcharge** (étape 127) : +10 % de la vitesse de déplacement en dégâts (dégâts × (1 + 0,1 × vitesse
+  relative)) : interprétation à confirmer, effet à régler.
 - **Relancer** : 3 par partie ; une relance peut redonner les mêmes cartes s'il n'y en a pas d'autres.
 - **Équilibrage** : dégâts et recharges des sorts, effets et prix des objets (doublés à l'étape 39 :
   60 à 100 or), or lâché par les ennemis, chance d'apparition du Shopper (30 %), fréquence des salles au trésor.
-- **Difficulté qui monte pendant la partie** (étapes 67 et 70) : +5 % de PV par salle, +1 ennemi par vague
-  toutes les 4 salles ; boss et mini-boss × 1,5 PV et 25 % plus rapides ; avec une maison de monstres (vagues × 2), cela peut faire beaucoup d'ennemis.
+- **Difficulté qui monte pendant la partie** (étapes 67, 70 et 124) : +5 % de PV et **+2 % de dégâts des
+  ennemis** par salle (étape 124 : +40 % vers la 20e salle), +1 ennemi par vague toutes les 4 salles ; PV de
+  tous les ennemis **+20 %** (étape 123) ; boss et mini-boss × 1,5 PV et 25 % plus rapides ; avec une maison de monstres (vagues × 2), cela peut faire beaucoup d'ennemis.
 - **PV de tous les monstres doublés** (étape 84, boss compris : loup-garou 2700, Vampire 3000) : à surveiller,
   avec la difficulté qui monte pendant la partie (+5 % par salle) et le multiplicateur du monde.
 - **PV des ennemis selon le monde** (× 1,5 Glacier, × 2 Crypte ; boss exclus) : à équilibrer avec la
@@ -133,8 +138,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   +40 % de vitesse une fois énervé, 3 loups par appel (chiffres gardés le 01/12/2026). Il passe à travers
   les obstacles et le joueur. Animation simple depuis l'étape 80 (penché au galop, tassé avant le bond, étiré
   pendant, écrasé en retombant) ; à remplacer par un vrai modèle animé. Centre du cercle = centre de la salle.
-- **Fureur du loup-garou** (étape 86) : +15 % par loup vaincu, 10 cumuls au plus (+150 %), -1 cumul toutes les 3 s (étape 101) : peut devenir
-  très dur si on tue tous ses loups ; à surveiller.
+- **Fureur du loup-garou** (étape 86) : +15 % par cumul, 10 cumuls au plus (+150 %), -1 cumul toutes les 3 s (étape 101),
+  3 s relancées à chaque gain et **2 cumuls par loup vaincu** (étape 126) : peut devenir très dur si on tue
+  tous ses loups ; à surveiller.
 - **Glacier** : équilibrage des loups, golems, esprits et du loup-garou (900 PV, morsure 35, appel de
   la meute toutes les 14 s) : chiffres gardés le 01/12/2026. Ils gardent des formes simples (capsules, blocs).
 - **Mini-boss énervé** : équilibrage (seuil 50 %, +25 % de vitesse, dégâts et rythme de l'onde de choc,

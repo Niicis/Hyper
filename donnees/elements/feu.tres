@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://nq58lw2g6byx" path="res://donnees/statuts/brulure.tres" id="2_statut"]
-[ext_resource type="PackedScene" uid="uid://dgnkxfk6l720d" path="res://acteurs/effets/zone_feu_large.tscn" id="9_zone"]
+[ext_resource type="PackedScene" uid="uid://bce1e4boi62e1" path="res://acteurs/effets/zone_feu_tourbillon.tscn" id="9_zone"]
 
 [resource]
 script = ExtResource("1_script")

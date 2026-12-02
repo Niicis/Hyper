@@ -10,7 +10,10 @@ const GROUPE: StringName = &"zones_element"
 ## Durée de vie de la zone, en secondes.
 @export var duree: float = 2.0
 ## Temps (s) entre deux applications de l'élément sur les ennemis présents.
+## (Ex. la zone du Tourbillon de feu : 2 s, pour une brûlure qui monte 4 fois moins vite.)
 @export var intervalle: float = 0.5
+## Temps (s) entre deux « le joueur est dans la zone » (objets : l'Écaille de dragon soigne).
+@export var intervalle_joueur: float = 0.5
 
 # Réglés par celui qui crée la zone, avant de l'ajouter.
 var element: Element
@@ -18,6 +21,7 @@ var source: Node3D
 
 var temps_restant: float = 0.0
 var temps_avant_effet: float = 0.0
+var temps_avant_joueur: float = 0.0
 var materiau := StandardMaterial3D.new()
 
 @onready var forme: MeshInstance3D = $Forme
@@ -37,9 +41,13 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	temps_restant -= delta
 	temps_avant_effet -= delta
+	temps_avant_joueur -= delta
+	# Deux comptes à rebours séparés : l'élément posé sur les ennemis, et le joueur prévenu.
 	if temps_avant_effet <= 0.0:
 		temps_avant_effet = intervalle
 		_appliquer_aux_ennemis()
+	if temps_avant_joueur <= 0.0:
+		temps_avant_joueur = intervalle_joueur
 		_prevenir_le_joueur()
 	# La zone pâlit pendant sa dernière demi-seconde.
 	materiau.albedo_color.a = 0.45 * clampf(temps_restant / 0.5, 0.0, 1.0)

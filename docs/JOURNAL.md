@@ -2437,3 +2437,21 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Un texte dans les données** : la phrase affichée au-dessus d'une porte est la `description` du type de
   salle (`donnees/salles/tresor.tres`, et ses copies du Glacier et de la Crypte). La changer ne demande
   aucun code.
+
+---
+
+## Étape 139 : La zone du Tourbillon de feu brûle 4 fois moins vite
+
+**Ce qu'on a fait**
+- La zone de feu laissée par l'**attaque chargée** (Tourbillon de feu) pose un cumul de brûlure
+  **toutes les 2 s** au lieu de toutes les 0,5 s. Les autres zones de feu (Boule de feu niv. 3, Bottes de
+  braise) ne changent pas.
+- L'**Écaille de dragon** soigne toujours toutes les 0,5 s dans cette zone.
+
+**Notions apprises**
+- **Une scène héritée pour une variante** : `zone_feu_tourbillon.tscn` reprend `zone_feu_large.tscn`
+  (même taille, même durée) et ne change qu'un réglage (`intervalle = 2.0`). L'élément Feu pointe
+  maintenant vers cette variante pour le Tourbillon.
+- **Deux comptes à rebours au lieu d'un** : la zone avait un seul minuteur, pour brûler les ennemis ET
+  prévenir le joueur (soin de l'Écaille). En le ralentissant, on aurait aussi ralenti le soin. On les a
+  donc séparés : `intervalle` (ennemis) et `intervalle_joueur` (joueur).

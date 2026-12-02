@@ -80,7 +80,7 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 | Combo 1 | Taille | 10 | Coup en arc de gauche à droite |
 | Combo 2 | Coup puissant | 20 | Arc plus large, fort recul, plus lent |
 | Combo 3 | (vide) | | À remplir chez le maître d'armes avec un coup débloqué |
-| Chargée | Tourbillon | 30 | Coup circulaire tout autour du personnage. **Avec le feu** (étape 68), il laisse au sol une **zone de feu** (2,6 m, 3 s) qui brûle les ennemis dessus, **seulement s'il touche au moins un ennemi** (étape 92) |
+| Chargée | Tourbillon | 30 | Coup circulaire tout autour du personnage. **Avec le feu** (étape 68), il laisse au sol une **zone de feu** (2,6 m, 3 s) qui brûle les ennemis dessus, **seulement s'il touche au moins un ennemi** (étape 92). Depuis l'étape 139, cette zone pose la brûlure **toutes les 2 s** (4 fois moins vite que les autres zones de feu) |
 | Spéciale | Estoc | 25 | Bond de 4 m vers l'avant, recharge 2,5 s |
 
 L'estoc peut **couper le combo** : appuyé pendant un coup du combo, il part dès que ce coup a frappé ;

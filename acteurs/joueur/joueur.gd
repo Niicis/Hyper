@@ -263,6 +263,7 @@ func depenser_or(montant: int) -> bool:
 # Juste avant qu'un de nos coups parte : les objets peuvent le modifier.
 func preparer_coup(coup: Coup, partie: int, numero: int) -> void:
 	coup.partie = partie
+	coup.numero = numero
 	coup.interrompt = _est_un_gros_coup(partie, numero)
 	# Le bonus général « Puissance » compte pour les coups de l'ARME (corps à corps et arme de
 	# jet : partie 0 ou plus) ; la « Maîtrise élémentaire », pour les sorts et les coups qui ne

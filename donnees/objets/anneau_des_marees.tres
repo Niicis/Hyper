@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ObjetEclatsDernierCoup" format=3 uid="uid://414qd0kx6lsc"]
+
+[ext_resource type="Script" uid="uid://c7ojw8kf4fqes" path="res://systemes/objets/objet_eclats_dernier_coup.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://buj0dewi051yc" path="res://donnees/statuts/mouille.tres" id="2_mouille"]
+
+[resource]
+script = ExtResource("1_script")
+statut = ExtResource("2_mouille")
+nombre = 3
+prix = 90
+nom = "Anneau des marées"
+description = "Quand le dernier coup de ton combo touche un ennemi, 3 gouttes d'eau jaillissent de lui et filent vers les ennemis les plus proches (6 dégâts chacune)."
+couleur = Color(0.45, 0.75, 1, 1)
+icone = "💍"

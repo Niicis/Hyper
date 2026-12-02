@@ -20,6 +20,8 @@ var direction: Vector3 = Vector3.ZERO
 ## Pour un coup du joueur : la partie du set (Arme.Partie : combo, chargée, spéciale) ;
 ## -1 sinon (sort, orbe, coup d'un ennemi...).
 var partie: int = -1
+## Pour un coup du combo : sa place (1, 2, 3...) ; 0 sinon.
+var numero: int = 0
 ## Si vrai, le coup interrompt l'attaque de l'ennemi touché (et l'étourdit un instant).
 ## Pour le joueur, seuls les gros coups le font (voir Joueur.preparer_coup).
 var interrompt: bool = true

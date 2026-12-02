@@ -2031,3 +2031,16 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 **Notions apprises**
 - **Retrouver ce qu'un ennemi a lancé** : chaque projectile ou effet retient sa « source ». À sa mort,
   l'ennemi parcourt les groupes (projectiles, effets des ennemis) et supprime ceux dont il est la source.
+
+---
+
+## Étape 113 : L'Anneau des marées
+
+**Ce qu'on a fait**
+- Nouvel objet **💍 Anneau des marées** (90 or ; 35 Essence) : quand le **dernier coup du combo** touche un
+  ennemi, **3 gouttes d'eau** jaillissent de lui (pour chaque ennemi touché) et filent vers les ennemis
+  les plus proches.
+
+**Notions apprises**
+- **Une information de plus sur le coup** : `Coup.numero` (sa place dans le combo), rempli par
+  `preparer_coup()`, pour que les objets sachent si c'est le dernier coup.

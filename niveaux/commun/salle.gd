@@ -28,6 +28,8 @@ const DISTANCE_APPARITION_MIN: float = 5.0
 var type: TypeSalle = null
 # Les points de vie des ennemis sont multipliés par ce nombre (réglé par la partie, selon le monde).
 var multiplicateur_vie: float = 1.0
+# Les dégâts des ennemis sont multipliés par ce nombre (réglé par la partie : la difficulté monte).
+var multiplicateur_degats: float = 1.0
 # Ennemis en plus dans chaque vague (la difficulté monte pendant la partie ; réglé par la partie).
 var ennemis_en_plus_par_vague: int = 0
 # Vrai dans la salle du boss d'un monde (réglé par la partie) : sa mort termine la salle.
@@ -144,6 +146,8 @@ func _faire_apparaitre(scene: PackedScene, position_apparition: Vector3) -> Enne
 	# Plus de points de vie dans les mondes suivants ; un boss garde les siens, mais
 	# les créatures invoquées (par un boss ou un nécromancien) sont renforcées.
 	ennemi.multiplicateur_vie_invocations = multiplicateur_vie
+	# Tous (boss compris) frappent un peu plus fort au fil de la partie.
+	ennemi.multiplicateur_degats = multiplicateur_degats
 	if not ennemi is Boss:
 		ennemi.renforcer_vie(multiplicateur_vie)
 	elif salle_du_boss:

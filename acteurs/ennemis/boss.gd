@@ -213,6 +213,7 @@ func _invoquer() -> void:
 		var scene: PackedScene = creatures.pick_random()
 		var creature := scene.instantiate() as Ennemi
 		creature.renforcer_vie(multiplicateur_vie_invocations)
+		creature.multiplicateur_degats = multiplicateur_degats
 		# Les créatures invoquées ne rapportent pas d'Essence (sinon on pourrait en
 		# gagner sans fin en faisant durer le combat).
 		creature.essence_donnee = 0

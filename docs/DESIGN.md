@@ -356,7 +356,10 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   créatures qu'ils invoquent.
   En plus, la **difficulté monte à chaque salle** de la partie (étape 67, réglages de la partie) :
   **+5 % de PV** par salle déjà traversée (3 % avant l'étape 70 ; en plus du monde ; ex. 20e salle : × 2), et
-  **+1 ennemi par vague toutes les 4 salles** (5 avant l'étape 70 ; jusqu'à +5). Pas dans la salle du boss. La **victoire** (et sa prime
+  **+1 ennemi par vague toutes les 4 salles** (5 avant l'étape 70 ; jusqu'à +5). Pas dans la salle du boss.
+  Depuis l'étape 124 (demande du 02/12/2026), les **dégâts des ennemis** montent aussi, très doucement :
+  **+2 % par salle déjà traversée** (boss, mini-boss, M le Maudit et créatures invoquées compris ; coups,
+  projectiles, zones et dégâts dans le temps ; ex. 1er boss +12 %, 20e salle +40 %). La **victoire** (et sa prime
   d'Essence) arrive quand le boss du dernier monde est vaincu.
 - Mondes : `donnees/mondes/*.tres` (salles, boss, matériaux du décor, ciel, lumière).
 - **Portes** (étape 82) : une porte reste **terne** pendant sa 1re seconde (elle ne marche pas encore), puis

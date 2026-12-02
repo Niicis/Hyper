@@ -85,6 +85,7 @@ func _debut_attaque_active() -> void:
 		# Ni expérience (étape 65).
 		squelette.experience_donnee = 0.0
 		squelette.renforcer_vie(multiplicateur_vie_invocations)
+		squelette.multiplicateur_degats = multiplicateur_degats
 		squelette.add_to_group(groupe_squelettes)
 		get_parent().add_child(squelette)
 		var sens := 1.0 if i % 2 == 0 else -1.0

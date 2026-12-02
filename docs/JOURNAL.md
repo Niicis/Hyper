@@ -2194,3 +2194,20 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Changer un réglage dans beaucoup de fichiers** : chaque ennemi a ses PV dans sa scène (nœud
   `PointsDeVie`, réglage `maximum`). Un petit programme les a tous multipliés par 1,2 d'un coup ;
   les scènes héritées (élémentaires de feu et de foudre) suivent leur scène de base.
+
+---
+
+## Étape 124 : Des ennemis qui frappent plus fort au fil de la partie
+
+**Ce qu'on a fait**
+- Les **dégâts des ennemis** montent de **+2 % par salle traversée** : à peine visible d'une salle à
+  l'autre, mais +12 % au premier boss et +40 % vers la 20e salle. Tous les ennemis sont concernés (boss,
+  mini-boss, M le Maudit, créatures invoquées), et tous leurs dégâts (coups, flèches, zones, brûlures...).
+- Le Lexique (« La difficulté ») et le bestiaire de Zango le disent.
+
+**Notions apprises**
+- **Un seul endroit pour appliquer une règle** : chaque ennemi garde son `multiplicateur_degats`, mais c'est
+  le **joueur** qui l'applique quand il est touché (`recevoir_coup`). Ainsi, toutes les attaques (épée,
+  flèche, onde de choc, zone maudite...) sont concernées sans modifier chacune d'elles.
+- **`is_instance_valid()`** : vérifie qu'un nœud existe encore (une brûlure peut durer après la mort de
+  l'ennemi qui l'a posée).

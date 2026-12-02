@@ -367,6 +367,8 @@ func soigner(montant: float, depuis_fontaine: bool = false) -> float:
 func recevoir_coup(coup: Coup) -> void:
 	if est_mort or invulnerable or invincible:
 		return
+	# Les ennemis frappent plus fort au fil de la partie (voir Partie.bonus_degats_par_salle).
+	coup.degats *= Joueur._multiplicateur_de(coup.source)
 	Statistiques.noter_degats_subis(coup.degats)
 	points_de_vie.subir_degats(coup.degats)
 	ChiffreDegats.afficher(self, coup.degats, COULEUR_BLESSE)
@@ -382,12 +384,21 @@ func recevoir_coup(coup: Coup) -> void:
 
 
 # Appelée par le composant Statuts pour les dégâts dans le temps (brûlure...).
-func subir_degats_statut(montant: float, statut: Statut, _source: Node3D) -> void:
+func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void:
 	if est_mort or invincible:
 		return
+	montant *= Joueur._multiplicateur_de(source)
 	Statistiques.noter_degats_subis(montant)
 	points_de_vie.subir_degats(montant)
 	ChiffreDegats.afficher(self, montant, statut.couleur)
+
+
+# Le multiplicateur de dégâts de celui qui nous frappe (1 si ce n'est pas un ennemi, ou s'il
+# a disparu entre-temps : is_instance_valid vérifie qu'il existe encore).
+static func _multiplicateur_de(source: Node3D) -> float:
+	if is_instance_valid(source) and source is Ennemi:
+		return (source as Ennemi).multiplicateur_degats
+	return 1.0
 
 
 # Appelée par le signal « mort » des points de vie.

@@ -31,6 +31,9 @@ const TAILLE_ANNONCE_MAUDIT: int = 40
 ## Les PV des ennemis augmentent de ce pourcentage (0,05 = 5 %) pour chaque salle déjà traversée
 ## depuis le début de la partie (en plus du multiplicateur du monde). Pas les boss.
 @export var bonus_vie_par_salle: float = 0.05
+## Les dégâts des ennemis augmentent de ce pourcentage (0,02 = 2 %) pour chaque salle déjà
+## traversée (boss compris) : une hausse très progressive (20e salle : +40 %).
+@export var bonus_degats_par_salle: float = 0.02
 ## Un ennemi de plus par vague toutes les « N » salles traversées (0 = jamais). Pas chez les boss.
 @export var salles_par_ennemi_en_plus: int = 4
 @export_group("")
@@ -122,11 +125,13 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	salle_actuelle.type = type
 	salle_actuelle.salle_du_boss = type == monde.type_boss
 	# Les ennemis des mondes suivants sont plus solides, et la difficulté monte à chaque salle
-	# traversée : plus de PV, et des vagues plus nombreuses (pas chez les boss).
+	# traversée : plus de PV, des vagues plus nombreuses (pas chez les boss), et des coups un peu
+	# plus forts (boss compris).
 	var progression := salles_traversees
 	salles_traversees += 1
 	salle_actuelle.multiplicateur_vie = monde.multiplicateur_vie_ennemis \
 		* (1.0 + bonus_vie_par_salle * progression)
+	salle_actuelle.multiplicateur_degats = 1.0 + bonus_degats_par_salle * progression
 	if type != monde.type_boss and salles_par_ennemi_en_plus > 0:
 		# floori : on arrondit vers le bas (0 à 4 salles : 0 ; 5 à 9 : 1...).
 		salle_actuelle.ennemis_en_plus_par_vague = floori(progression / float(salles_par_ennemi_en_plus))
@@ -379,6 +384,7 @@ func _lancer_maudit() -> void:
 	_afficher("%s  —  M le Maudit surgit !" % _titre_salle())
 	maudit = scene_maudit.instantiate() as Ennemi
 	maudit.renforcer_vie(salle_actuelle.multiplicateur_vie)
+	maudit.multiplicateur_degats = salle_actuelle.multiplicateur_degats
 	salle_actuelle.add_child(maudit)
 	maudit.global_position = salle_actuelle.point_loin_de(joueur.global_position)
 	maudit.reset_physics_interpolation()

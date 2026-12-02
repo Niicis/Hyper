@@ -48,7 +48,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "La difficulté"
 icone = ""
-texte = "Chaque salle traversée donne +5 % de PV aux ennemis, et un ennemi de plus par vague toutes les 4 salles. Les PV des ennemis sont aussi multipliés selon le monde (× 1,5 au Glacier, × 2 dans la Crypte)."
+texte = "Chaque salle traversée donne +5 % de PV aux ennemis et +2 % à leurs dégâts (boss compris), et un ennemi de plus par vague toutes les 4 salles. Les PV des ennemis sont aussi multipliés selon le monde (× 1,5 au Glacier, × 2 dans la Crypte)."
 
 [sub_resource type="Resource" id="Entree_6"]
 script = ExtResource("2_entree")

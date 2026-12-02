@@ -102,6 +102,10 @@ var dernier_attaquant: Node3D = null
 # Les points de vie des créatures qu'il invoque (boss, nécromancien) sont multipliés par ce
 # nombre (réglé par la salle, selon le monde).
 var multiplicateur_vie_invocations: float = 1.0
+# Ses dégâts sont multipliés par ce nombre : la difficulté qui monte au fil des salles (voir
+# Partie.bonus_degats_par_salle). Réglé par la salle (ou par qui le fait apparaître) avant de
+# l'ajouter au jeu ; ses invocations reçoivent le même. Appliqué par le joueur quand il est touché.
+var multiplicateur_degats: float = 1.0
 # Le sol de la salle (vu de dessus), pour y garder un ennemi qui traverse les murs ;
 # cherché une seule fois, au premier pas.
 var limites_salle: Rect2 = Rect2()

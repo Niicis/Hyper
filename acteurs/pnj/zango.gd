@@ -37,7 +37,8 @@ func _quand_monde_choisi(index: int) -> void:
 	if index < mondes.size():
 		var monde := mondes[index]
 		var note := "Les ennemis ordinaires ont %s fois leurs PV de base ici, puis +5 %% par salle " \
-			% String.num(monde.multiplicateur_vie_ennemis, 1) + "traversée. Boss : PV fixes."
+			% String.num(monde.multiplicateur_vie_ennemis, 1) + "traversée. Boss : PV fixes. " \
+			+ "Les dégâts de tous montent de 2 % par salle traversée."
 		_montrer_liste(monde.nom, _scenes_du_monde(monde), monde.multiplicateur_vie_ennemis, note)
 	elif index == mondes.size():
 		var note := "PV de base (× le multiplicateur du monde où il surgit). Les mini-boss des " \

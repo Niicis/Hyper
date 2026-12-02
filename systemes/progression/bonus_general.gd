@@ -1,6 +1,6 @@
 # bonus_general.gd
 # Un bonus « général » de montée de niveau : une amélioration simple du personnage
-# (vie, dégâts, vitesse, recharge), sans élément.
+# (vie, dégâts, vitesse, recharge, roulade), sans élément.
 # Contrairement aux autres bonus, on peut le prendre autant de fois qu'on veut :
 # chaque prise s'ajoute aux précédentes. On le trouve derrière la carte « Général »
 # de la 1re étape de la montée de niveau (voir hud.gd).
@@ -20,6 +20,9 @@ extends Bonus
 ## Temps de recharge en moins pour la spéciale et le sort (0.08 = 8 % de moins).
 ## Chaque prise réduit le temps qui reste : la recharge ne tombe jamais à zéro.
 @export var recharge: float = 0.0
+## Roulade plus rapide (0.2 = 20 % plus vite : même distance, en moins de temps).
+## Les prises s'additionnent : +20 %, +40 %...
+@export var rapidite_roulade: float = 0.0
 
 
 func appliquer(joueur: Joueur) -> void:
@@ -31,6 +34,7 @@ func appliquer(joueur: Joueur) -> void:
 	joueur.bonus_vitesse += vitesse
 	# Ex. deux prises de 8 % : 0,92 × 0,92 = 0,85 (15 % de recharge en moins).
 	joueur.facteur_recharge *= 1.0 - recharge
+	joueur.roulade.rapidite += rapidite_roulade
 
 
 func categorie() -> String:

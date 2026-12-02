@@ -289,6 +289,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | 🗡 Puissance | **+8 % de dégâts** aux coups de l'**arme** (corps à corps et arme de jet ; depuis l'étape 111, plus les sorts ni les effets des éléments) |
   | 👢 Agilité | **+6 % de vitesse** de déplacement |
   | ⏳ Concentration | recharge de la spéciale et du sort **8 % plus courte** (chaque prise réduit ce qui reste : 0,92 × 0,92…) |
+  | 🌿 Souplesse (étape 119) | roulade **20 % plus rapide** (même distance en moins de temps ; les prises s'additionnent : +20 %, +40 %…) |
   | 🌟 Maîtrise élémentaire (étape 103) | **+15 % de dégâts aux sorts** et aux **effets indirects des éléments** (brûlure et autres dégâts dans le temps, gouttes, orbes, éclats) |
   Dégâts et vitesse s'additionnent (+8 %, +16 %, +24 %…). Ils ne complètent pas les cartes d'un élément :
   ils ont leur propre carte. Une longue partie propose donc toujours quelque chose.

@@ -19,6 +19,10 @@ extends Node
 ## Part de la roulade (depuis le début) pendant laquelle on est invulnérable.
 @export_range(0.0, 1.0) var part_invulnerable: float = 0.8
 
+# Rapidité de la roulade (bonus général « Souplesse ») : 1,2 = 20 % plus rapide (même distance,
+# parcourue en moins de temps). Chaque prise ajoute 0,2 : 1,2 puis 1,4...
+var rapidite: float = 1.0
+
 var en_cours: bool = false
 var temps: float = 0.0
 var recharge_restante: float = 0.0
@@ -79,15 +83,16 @@ func _commencer() -> void:
 
 func _avancer(delta: float) -> void:
 	temps += delta
-	var progression := clampf(temps / maxf(duree, 0.01), 0.0, 1.0)
-	joueur.elan = direction * (distance / maxf(duree, 0.01))
+	var duree_reelle := maxf(duree / rapidite, 0.01)
+	var progression := clampf(temps / duree_reelle, 0.0, 1.0)
+	joueur.elan = direction * (distance / duree_reelle)
 	joueur.invulnerable = progression < part_invulnerable
 	# Animation : le corps fait un tour complet vers l'avant.
 	joueur.corps.rotation.x = -TAU * progression
 	# Les objets de roulade (traînée de feu...) agissent pendant qu'on roule.
 	for objet in joueur.objets:
 		objet.pendant_roulade(joueur, delta)
-	if temps >= duree:
+	if temps >= duree_reelle:
 		arreter()
 
 

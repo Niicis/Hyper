@@ -2125,3 +2125,16 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Une fonction qui renvoie plus qu'un oui/non** : `Joueur.soigner()` renvoyait « vrai » si le soin avait
   eu lieu. Elle renvoie maintenant **le nombre de PV rendus** (0 s'il n'a pas eu lieu). Ceux qui soignent
   affichent ce nombre : ils n'ont pas besoin de connaître le Baume pour afficher le bon chiffre.
+
+---
+
+## Étape 119 : La Souplesse
+
+**Ce qu'on a fait**
+- Nouveau bonus général **🌿 Souplesse** (carte « Général » et coffre de statistique) : la roulade est
+  **20 % plus rapide** : même distance, parcourue en moins de temps. Cumulable (+20 %, +40 %...).
+
+**Notions apprises**
+- **Diviser plutôt que modifier** : la roulade garde sa durée de base (`duree`) et une `rapidite`
+  (1,2 = 20 % plus vite). Sa vraie durée est `duree / rapidite`. Les objets qui changent la durée
+  (Roulade tempête) et ce bonus ne se gênent pas, dans n'importe quel ordre.

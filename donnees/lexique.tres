@@ -251,7 +251,7 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Les bonus généraux"
 icone = "⭐"
-texte = "Derrière la carte « Général » : Vigueur, Puissance (arme), Agilité, Concentration, Maîtrise élémentaire (sorts et effets des éléments) : cumulables sans limite. Et l'Allonge (une fois)."
+texte = "Derrière la carte « Général » : Vigueur, Puissance (arme), Agilité, Concentration, Maîtrise élémentaire (sorts et effets des éléments), Souplesse (roulade plus rapide) : cumulables sans limite. Et l'Allonge (une fois)."
 
 [sub_resource type="Resource" id="Entree_35"]
 script = ExtResource("2_entree")

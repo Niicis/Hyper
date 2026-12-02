@@ -20,6 +20,7 @@
 [ext_resource type="Resource" uid="uid://bxvcwjxj164tj" path="res://donnees/bonus/vigueur.tres" id="18_vigueur"]
 [ext_resource type="Resource" uid="uid://b6bceyhk50s6s" path="res://donnees/bonus/puissance.tres" id="19_puissance"]
 [ext_resource type="Resource" uid="uid://btsjiqd2tmpnr" path="res://donnees/bonus/agilite.tres" id="20_agilite"]
+[ext_resource type="Resource" uid="uid://berunxw7tqn5k" path="res://donnees/bonus/souplesse.tres" id="34_souplesse"]
 [ext_resource type="Resource" uid="uid://csv72dsjjuwfn" path="res://donnees/bonus/concentration.tres" id="21_concentration"]
 [ext_resource type="Resource" uid="uid://b6y3v2rfjws0k" path="res://donnees/bonus/maitrise_elementaire.tres" id="30_maitrise"]
 [ext_resource type="Resource" uid="uid://bono4l3w7dxgd" path="res://donnees/bonus/maree_haute.tres" id="31_maree"]
@@ -28,4 +29,4 @@
 
 [resource]
 script = ExtResource("1_script")
-bonus = Array[ExtResource("2_bonus")]([ExtResource("3_feu_combo"), ExtResource("4_feu_chargee"), ExtResource("5_feu_speciale"), ExtResource("6_foudre_combo"), ExtResource("7_foudre_chargee"), ExtResource("8_foudre_speciale"), ExtResource("9_vent_combo"), ExtResource("10_vent_chargee"), ExtResource("11_vent_speciale"), ExtResource("12_eau_combo"), ExtResource("13_eau_chargee"), ExtResource("14_eau_speciale"), ExtResource("15_ressac"), ExtResource("16_pas_de_l_eclair"), ExtResource("17_allonge"), ExtResource("18_vigueur"), ExtResource("19_puissance"), ExtResource("20_agilite"), ExtResource("21_concentration"), ExtResource("30_maitrise"), ExtResource("31_maree"), ExtResource("32_fournaise"), ExtResource("33_tension")])
+bonus = Array[ExtResource("2_bonus")]([ExtResource("3_feu_combo"), ExtResource("4_feu_chargee"), ExtResource("5_feu_speciale"), ExtResource("6_foudre_combo"), ExtResource("7_foudre_chargee"), ExtResource("8_foudre_speciale"), ExtResource("9_vent_combo"), ExtResource("10_vent_chargee"), ExtResource("11_vent_speciale"), ExtResource("12_eau_combo"), ExtResource("13_eau_chargee"), ExtResource("14_eau_speciale"), ExtResource("15_ressac"), ExtResource("16_pas_de_l_eclair"), ExtResource("17_allonge"), ExtResource("18_vigueur"), ExtResource("19_puissance"), ExtResource("20_agilite"), ExtResource("21_concentration"), ExtResource("30_maitrise"), ExtResource("31_maree"), ExtResource("32_fournaise"), ExtResource("33_tension"), ExtResource("34_souplesse")])

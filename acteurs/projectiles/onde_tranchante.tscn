@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cwflvy1orgfq7"]
+
+[ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_projectile"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_zone"]
+size = Vector3(1.6, 0.8, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onde"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.75, 0.9, 1, 0.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_centre"]
+material = SubResource("StandardMaterial3D_onde")
+size = Vector3(0.6, 0.06, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aile"]
+material = SubResource("StandardMaterial3D_onde")
+size = Vector3(0.5, 0.05, 0.12)
+
+[node name="OndeTranchante" type="Area3D"]
+script = ExtResource("1_projectile")
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_zone")
+
+[node name="Forme" type="Node3D" parent="."]
+
+[node name="Centre" type="MeshInstance3D" parent="Forme"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_centre")
+
+[node name="AileGauche" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(0.906, 0, -0.423, 0, 1, 0, 0.423, 0, 0.906, -0.55, 0, 0.12)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_aile")
+
+[node name="AileDroite" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(0.906, 0, 0.423, 0, 1, 0, -0.423, 0, 0.906, 0.55, 0, 0.12)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_aile")

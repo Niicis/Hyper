@@ -114,6 +114,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Écrasement | 250 | lent mais 30 dégâts, gros recul |
   | Percée | 320 | estoc en ligne droite (4 m × 0,8 m) : touche **tous les ennemis alignés**, 11 dégâts, assez lent |
   | Marque élémentaire | 400 | coup faible (5 dégâts) qui pose **2 cumuls de plus** de chaque élément du combo (sans élément, il est mauvais : c'est un choix) |
+  | Onde tranchante | 500 | la lame lance une **onde** qui traverse les ennemis sur 6 m (7 dégâts) ; elle porte les éléments du combo |
   Seuils volontairement rapides pour tester ; à ralentir au peaufinage.
 - Le **niveau** d'une arme = 1 + le nombre de coups débloqués par l'utilisation.
 - Un **combo contient au plus 3 coups, tous différents**.

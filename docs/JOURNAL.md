@@ -2317,3 +2317,21 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Encore un coup sans nouveau code** : le réglage `cumuls_en_plus` existait déjà (pour le Torrent niv. 2).
   `Attaque.creer_coup()` le recopie dans le coup, pour chaque élément de l'attaque ; l'ennemi touché
   pose alors 1 + 2 cumuls.
+
+---
+
+## Étape 132 : Nouveau coup d'épée, l'Onde tranchante
+
+**Ce qu'on a fait**
+- **Onde tranchante** (débloquée à **500 utilisations**) : la lame lance une **onde** en forme de croissant,
+  qui **traverse les ennemis** sur 6 m (7 dégâts chacun). Elle porte les éléments du combo : une épée de feu
+  enflamme à distance.
+- Nouvelle petite scène : `acteurs/projectiles/onde_tranchante.tscn` (3 plaques claires et transparentes).
+
+**Notions apprises**
+- **Une épée qui tire** : un coup d'épée peut lancer un projectile, comme l'arme de jet. Il suffit de
+  remplir `scene_projectile` dans le fichier du coup. Le code du combat sait déjà le faire.
+- **`Transform3D` dans une scène** : les 9 premiers nombres disent comment l'objet est tourné, les 3
+  derniers où il est placé. Les deux « ailes » sont tournées de 25° pour dessiner un croissant.
+- **La transparence** : `transparency = 1` (alpha) dans le matériau, et une couleur dont le 4e nombre
+  (0,75) dit l'opacité.

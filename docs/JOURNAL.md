@@ -2097,3 +2097,18 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 **Correction (étape 115)** : la version web refusait le script de Zango : en parcourant une copie de liste
 (`duplicate()`), Godot ne sait plus le type des éléments ; on l'écrit donc nous-mêmes
 (`for scene: PackedScene in ...`, `var ennemi: Node = ...`).
+
+---
+
+## Étape 117 : Zango répond
+
+**Ce qu'on a fait**
+- Zango ne répondait pas : la version web refusait son script (erreur de typage corrigée juste après
+  l'étape 116). Sans script, le personnage s'affiche avec son invite, mais rien n'écoute le bouton.
+- Il est aussi un peu déplacé : sa zone de discussion touchait celle du maître d'armes, et un appui
+  près des deux pouvait les déclencher ensemble.
+
+**Notions apprises**
+- **Un script refusé ne fait pas planter la scène** : le nœud est là, ses enfants aussi (l'invite
+  « E ou B : parler » s'affiche), mais son code ne tourne pas. Quand un personnage « ne répond pas »,
+  il faut d'abord chercher une erreur de script dans le journal (log) du jeu.

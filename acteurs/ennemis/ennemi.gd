@@ -16,6 +16,9 @@ enum Etat { POURSUITE, PREPARATION, ACTIVE, RECUPERATION, ETOURDI, MORT }
 const GROUPE_CIBLES: StringName = &"joueur"
 const FREINAGE_RECUL: float = 20.0
 const COULEUR_ALERTE: Color = Color(1.0, 0.6, 0.1)
+# Le groupe des effets au sol posés par les ennemis (zones de M le Maudit, ondes de choc...) :
+# chacun a une propriété « source » (qui l'a posé).
+const GROUPE_EFFETS: StringName = &"effets_ennemis"
 # Distance gardée avec les murs par un ennemi qui les traverse (fantôme, corbeau).
 const MARGE_MURS: float = 0.6
 # Un coup du joueur avec au moins ce recul (ou un élément qui déplace, comme le vent)
@@ -496,6 +499,15 @@ func _coup_deplace(coup: Coup) -> bool:
 	return false
 
 
+# Ses projectiles encore en vol et ses effets au sol (zones, ondes de choc) disparaissent
+# avec lui (choix du 02/12/2026).
+func _effacer_ses_effets() -> void:
+	for groupe: StringName in [Projectile.GROUPE, GROUPE_EFFETS]:
+		for noeud in get_tree().get_nodes_in_group(groupe):
+			if noeud.get("source") == self:
+				noeud.queue_free()
+
+
 # Multiplie ses points de vie (ex. × 1,5 dans le Glacier). À appeler AVANT de l'ajouter
 # à la salle : ses points de vie actuels sont alors remplis au nouveau maximum.
 func renforcer_vie(facteur: float) -> void:
@@ -553,6 +565,7 @@ func _mourir() -> void:
 	# Il quitte le groupe « ennemis » : on ne peut plus le viser.
 	remove_from_group(&"ennemis")
 	visuel_arc.cacher()
+	_effacer_ses_effets()
 	Statistiques.noter_ennemi_vaincu()
 	# Celui qui l'a terminé gagne de l'expérience (si c'est le joueur).
 	# Il lâche aussi ses pièces d'or, et prévient le joueur (pour ses objets) AVANT

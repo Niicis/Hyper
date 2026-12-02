@@ -32,6 +32,8 @@ var disque: MeshInstance3D = null
 
 
 func _ready() -> void:
+	# Elle disparaît si celui qui l'a posée meurt (voir Ennemi._effacer_ses_effets).
+	add_to_group(Ennemi.GROUPE_EFFETS)
 	for materiau: StandardMaterial3D in [materiau_disque, materiau_remplissage]:
 		materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA

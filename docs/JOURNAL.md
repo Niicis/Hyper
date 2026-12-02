@@ -2019,3 +2019,15 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 **Notions apprises**
 - **« sinon »** (`else`) : un coup est soit un coup de l'arme (Puissance), soit un sort ou un effet
   d'élément (Maîtrise élémentaire), jamais les deux.
+
+---
+
+## Étape 112 : Un ennemi vaincu emporte ses attaques
+
+**Ce qu'on a fait**
+- Quand un ennemi meurt, ses **projectiles encore en vol** (flèches, orbes de sang, boules d'énergie...) et
+  ses **effets au sol** (zones maudites, ondes de choc) **disparaissent** aussitôt.
+
+**Notions apprises**
+- **Retrouver ce qu'un ennemi a lancé** : chaque projectile ou effet retient sa « source ». À sa mort,
+  l'ennemi parcourt les groupes (projectiles, effets des ennemis) et supprime ceux dont il est la source.

@@ -524,6 +524,8 @@ Les PV ci-dessous sont ceux de l'étape 84 (tous les PV des monstres doublés le
 - Salles de la Crypte (étape 52) : corbeaux (souvent), spectres, nécromanciens (plus rares).
 - Le joueur peut porter des statuts : étourdi, il ne peut plus bouger, attaquer ni rouler.
 - Avant de frapper, un ennemi **s'allume** et sa zone d'attaque apparaît au sol : le joueur peut esquiver.
+- **Mort d'un ennemi** (étape 112, choix du 02/12/2026) : ses **projectiles encore en vol** (flèches, orbes de
+  sang, boules...) et ses **effets au sol** (zones de M le Maudit, ondes de choc) **disparaissent** avec lui.
 - **Apparition** (étape 78) : chaque ennemi (vagues, mini-boss, boss, créatures invoquées) « sort de terre »
   en **0,9 s** : un cercle de sa couleur se resserre au sol et son corps grandit. Pendant ce temps, il ne
   bouge pas, n'attaque pas et ne peut pas être touché. Les vagues apparaissent aux points situés à

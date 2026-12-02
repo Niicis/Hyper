@@ -29,6 +29,8 @@ var materiau := StandardMaterial3D.new()
 
 
 func _ready() -> void:
+	# Elle disparaît si celui qui l'a posée meurt (voir Ennemi._effacer_ses_effets).
+	add_to_group(Ennemi.GROUPE_EFFETS)
 	materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	var couleur := attaque.couleur_affichee() if attaque != null else Color(1, 0.2, 0.1)

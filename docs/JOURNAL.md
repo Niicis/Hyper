@@ -2455,3 +2455,17 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Deux comptes à rebours au lieu d'un** : la zone avait un seul minuteur, pour brûler les ennemis ET
   prévenir le joueur (soin de l'Écaille). En le ralentissant, on aurait aussi ralenti le soin. On les a
   donc séparés : `intervalle` (ennemis) et `intervalle_joueur` (joueur).
+
+---
+
+## Étape 140 : La brûlure fait 2 fois moins de dégâts
+
+**Ce qu'on a fait**
+- La **Brûlure** fait **1,5 dégât par seconde et par cumul** (au lieu de 3) : 15 par seconde à 10 cumuls.
+  C'est vrai pour tout le monde : les ennemis que tu brûles, et toi quand un élémentaire de feu te touche.
+- Le Lexique donne maintenant le chiffre.
+
+**Notions apprises**
+- **Un seul chiffre pour tout le monde** : le statut Brûlure est un seul fichier
+  (`donnees/statuts/brulure.tres`), utilisé par l'élément Feu du joueur comme par les ennemis de feu.
+  Changer `degats_par_seconde` change donc toutes les brûlures du jeu d'un coup.

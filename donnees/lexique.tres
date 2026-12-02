@@ -55,7 +55,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Brûlure"
 icone = "🔥"
-texte = "Des dégâts chaque seconde ; chaque coup de feu ajoute un cumul (10 au plus)."
+texte = "1,5 dégât par seconde et par cumul ; chaque coup de feu ajoute un cumul (10 au plus)."
 
 [sub_resource type="Resource" id="Entree_7"]
 script = ExtResource("2_entree")

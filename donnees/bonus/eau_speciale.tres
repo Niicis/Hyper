@@ -8,6 +8,5 @@ script = ExtResource("1_script")
 element = ExtResource("2_element")
 partie = 2
 nom = "Spéciale d'eau"
-description = "L'attaque spéciale mouille les ennemis.
-Mouillé (5 au plus) : à 5, ou à sa mort, l'ennemi lâche des gouttes qui foncent sur les ennemis proches. Tous les 5 coups : une orbe d'eau (te soigne, ou blesse l'ennemi qui la touche)."
+description = "La spéciale mouille les ennemis (Mouillé)."
 couleur = Color(0.3, 0.6, 1, 1)

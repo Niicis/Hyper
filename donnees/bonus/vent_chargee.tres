@@ -8,5 +8,5 @@ script = ExtResource("1_script")
 element = ExtResource("2_element")
 partie = 1
 nom = "Tourbillon de vent"
-description = "L'attaque chargée repousse loin tous les ennemis autour de toi."
+description = "L'attaque chargée repousse loin les ennemis autour de toi."
 couleur = Color(0.7, 1, 0.85, 1)

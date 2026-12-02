@@ -8,6 +8,5 @@ script = ExtResource("1_script")
 element = ExtResource("2_element")
 partie = 0
 nom = "Combo de feu"
-description = "Les 3 coups du combo enflamment les ennemis.
-Brûlure : 3 dégâts par seconde par cumul (10 au plus), pendant 3 s."
+description = "Les 3 coups du combo enflamment les ennemis (Brûlure)."
 couleur = Color(1, 0.42, 0.12, 1)

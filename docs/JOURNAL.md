@@ -2153,3 +2153,15 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Une salle = un fichier** : chaque type de salle (`TypeSalle`) est une ressource avec ses réglages
   (vagues, multiplicateurs d'or et d'expérience, poids pour le tirage). Créer une salle, c'est copier
   un fichier, changer quelques nombres, et l'ajouter à la liste `types_au_choix` du monde.
+
+---
+
+## Étape 121 : Des cartes d'élément plus courtes
+
+**Ce qu'on a fait**
+- Les 12 bonus d'élément (Combo de feu, Vague chargée, Spéciale d'eau...) n'ont plus qu'une phrase :
+  ce qu'ils font. Le détail des statuts (Brûlure, charges de foudre, Mouillé) est dans le **Lexique**.
+
+**Notions apprises**
+- **Un texte à un seul endroit** : le détail d'un statut était recopié dans 3 cartes ; s'il changeait,
+  il fallait penser à corriger les 3. Maintenant il n'est écrit qu'une fois, dans le Lexique.

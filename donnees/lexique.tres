@@ -244,7 +244,7 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Les éléments du set"
 icone = ""
-texte = "Les bonus d'élément posent un élément sur une partie de ton arme (combo, attaque chargée ou spéciale)."
+texte = "Les bonus d'élément posent un élément sur une partie de ton arme (combo, attaque chargée ou spéciale). Ce que font la Brûlure, les charges de foudre ou le Mouillé est expliqué dans « Statuts »."
 
 [sub_resource type="Resource" id="Entree_33"]
 script = ExtResource("2_entree")

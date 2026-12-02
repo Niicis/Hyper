@@ -8,6 +8,5 @@ script = ExtResource("1_script")
 element = ExtResource("2_element")
 partie = 1
 nom = "Tourbillon de foudre"
-description = "L'attaque chargée ajoute 1 charge de foudre aux ennemis autour de toi.
-À 5 charges, l'ennemi est étourdi 1 s."
+description = "L'attaque chargée pose 1 charge de foudre autour de toi."
 couleur = Color(0.7, 0.6, 1, 1)

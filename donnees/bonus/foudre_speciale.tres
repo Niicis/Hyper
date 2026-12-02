@@ -8,5 +8,6 @@ script = ExtResource("1_script")
 element = ExtResource("2_element")
 partie = 2
 nom = "Estoc de foudre"
-description = "La spéciale pose 1 charge de foudre."
+description = "La spéciale pose 1 charge de foudre. Si elle achève un ennemi, elle est prête aussitôt."
+recharge_rendue_si_victoire = true
 couleur = Color(0.7, 0.6, 1, 1)

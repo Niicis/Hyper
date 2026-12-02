@@ -2469,3 +2469,24 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Un seul chiffre pour tout le monde** : le statut Brûlure est un seul fichier
   (`donnees/statuts/brulure.tres`), utilisé par l'élément Feu du joueur comme par les ennemis de feu.
   Changer `degats_par_seconde` change donc toutes les brûlures du jeu d'un coup.
+
+---
+
+## Étape 141 : Estoc de foudre et Tourbillon de foudre renforcés
+
+**Ce qu'on a fait**
+- **Estoc de foudre** (bonus de la spéciale) : si l'attaque spéciale **achève un ennemi**, elle est
+  **prête aussitôt** (« Spéciale prête ! »). On peut enchaîner les estocs tant qu'on achève quelqu'un.
+- **Tourbillon de foudre** (bonus de l'attaque chargée) : quand elle part, un **éclair** tombe du ciel sur
+  **chaque ennemi déjà chargé de foudre**, même à l'autre bout de la salle, et lui ajoute **1 charge**.
+  Avec 4 charges, l'éclair l'étourdit.
+
+**Notions apprises**
+- **Un bonus qui règle l'attaque** : un bonus d'élément ajoute déjà l'élément aux attaques d'une partie
+  du set. Il peut maintenant aussi allumer des réglages de ces attaques (`recharge_rendue_si_victoire`,
+  `element_eclair`). Comme le joueur travaille sur une **copie** de son arme, tout repart de zéro à la
+  partie suivante.
+- **Savoir si un coup a achevé l'ennemi** : après le coup, on regarde l'état de l'ennemi
+  (`ennemi.etat == Ennemi.Etat.MORT`).
+- **Chercher dans tout un groupe** : `get_nodes_in_group("ennemis")` donne tous les ennemis de la salle,
+  où qu'ils soient ; `statuts.cumuls_de(...)` dit combien de charges de foudre chacun porte.

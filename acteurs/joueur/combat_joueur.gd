@@ -262,6 +262,9 @@ func _avancer_attaque(delta: float) -> void:
 				# Le coup part : on fige l'orientation pendant qu'il frappe.
 				joueur.peut_tourner = false
 				_changer_etat(Etat.ACTIVE)
+				# Un éclair sur les ennemis déjà marqués (Tourbillon de foudre).
+				if attaque.element_eclair != null:
+					_frapper_les_ennemis_marques(attaque.element_eclair)
 				# Une attaque à distance part une seule fois, au début du coup.
 				if attaque.scene_projectile != null:
 					_lancer_projectiles(attaque)
@@ -401,6 +404,36 @@ func _quand_projectile_touche(cible: Node3D, lancer: Dictionary) -> void:
 	lancer["compte"] = true
 	Progression.ajouter_utilisation(arme_originale)
 	Statistiques.noter_utilisation_arme()
+
+
+# Un de nos coups vient de toucher un ennemi (appelé par le joueur, même si le coup l'a vaincu).
+# Une spéciale réglée ainsi (« Recharge Rendue Si Victoire », ex. l'Estoc de foudre) qui
+# achève l'ennemi est prête aussitôt.
+func quand_coup_porte(ennemi: Ennemi, coup: Coup) -> void:
+	if coup.partie != Arme.Partie.SPECIALE or coup.attaque == null:
+		return
+	if not coup.attaque.recharge_rendue_si_victoire or ennemi.etat != Ennemi.Etat.MORT:
+		return
+	if recharge_speciale > 0.0:
+		recharge_speciale = 0.0
+		ChiffreDegats.afficher_texte(joueur, "Spéciale prête !", coup.attaque.couleur_affichee())
+
+
+# Un éclair tombe du ciel sur chaque ennemi qui porte déjà l'élément (à n'importe quelle
+# distance) et lui en pose 1 cumul de plus (ex. le Tourbillon de foudre).
+func _frapper_les_ennemis_marques(element: Element) -> void:
+	if element.statut == null:
+		return
+	for noeud in joueur.get_tree().get_nodes_in_group(GROUPE_CIBLES):
+		var ennemi := noeud as Ennemi
+		if ennemi == null or ennemi.statuts.cumuls_de(element.statut) <= 0:
+			continue
+		ennemi.appliquer_element(element, joueur)
+		var pied := ennemi.global_position
+		TraitLumineux.tracer(
+			ennemi.get_parent(), pied + Vector3(0.0, 7.0, 0.0), pied + Vector3(0.0, 0.3, 0.0),
+			element.couleur
+		)
 
 
 # De 0 (vient d'être lancée) à 1 (prête) : la recharge de l'attaque spéciale, pour l'affichage.

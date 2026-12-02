@@ -62,6 +62,14 @@ const RAYON_CIBLE: float = 0.4
 ## ex. la morsure du vampire). Pour les ennemis.
 @export var vol_de_vie: float = 0.0
 
+@export_group("Effets des bonus de foudre")
+## Attaque spéciale : si elle achève un ennemi, elle est prête aussitôt (sa recharge est rendue).
+## Allumé par le bonus « Estoc de foudre ».
+@export var recharge_rendue_si_victoire: bool = false
+## Quand le coup part, un éclair frappe TOUS les ennemis qui portent déjà cet élément, à
+## n'importe quelle distance, et leur en pose 1 cumul de plus. Posé par le « Tourbillon de foudre ».
+@export var element_eclair: Element
+
 @export_group("Statut posé")
 ## Un statut posé par le coup lui-même sur chaque ennemi touché, en plus des éléments
 ## (ex. le Coup de pommeau : Étourdi). Pas sur ceux qui résistent aux interruptions (boss...).

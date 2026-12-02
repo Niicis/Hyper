@@ -339,6 +339,8 @@ func notifier_ennemi_vaincu(ennemi: Node3D) -> void:
 
 
 func notifier_coup_porte(ennemi: Ennemi, coup: Coup) -> void:
+	# La spéciale qui achève un ennemi peut être prête aussitôt (Estoc de foudre).
+	combat.quand_coup_porte(ennemi, coup)
 	for objet in objets:
 		objet.quand_coup_porte(self, ennemi, coup)
 

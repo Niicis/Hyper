@@ -345,6 +345,12 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | **Foudre** | **1 charge de foudre** par coup. À **5 charges**, la cible est **étourdie 1 s** (elle ne bouge plus et n'attaque plus) et les charges disparaissent. Les charges s'effacent après 4 s sans nouveau coup. |
 - Les éléments, les statuts et les bonus sont des fichiers de données (`donnees/elements/`,
   `donnees/statuts/`, `donnees/bonus/`).
+- **Bonus de foudre renforcés (étape 141, demande du 02/12/2026)** :
+  - **Estoc de foudre** (spéciale) : si la spéciale **achève un ennemi**, sa **recharge est rendue** (elle est
+    prête aussitôt ; « Spéciale prête ! » s'affiche).
+  - **Tourbillon de foudre** (attaque chargée) : quand elle part, un **éclair** tombe sur **tous les ennemis
+    qui ont déjà au moins 1 charge de foudre**, à n'importe quelle distance, et leur ajoute **1 charge**
+    (sans dégâts ; à 5 charges, l'ennemi est étourdi comme d'habitude).
 - **Réaction feu + foudre : aucune pour l'instant**, reportée au peaufinage (`docs/PEAUFINAGE.md`).
 
 ### Déroulement d'une partie

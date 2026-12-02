@@ -252,8 +252,9 @@ func _avancer_attaque(delta: float) -> void:
 				if attaque.scene_posee != null:
 					_poser_objet(attaque)
 		Etat.ACTIVE:
-			if attaque.avancee > 0.0:
-				# Vitesse = distance / temps : on parcourt « avancee » mètres pendant le coup.
+			if attaque.avancee != 0.0:
+				# Vitesse = distance / temps : on parcourt « avancee » mètres pendant le coup
+				# (négative : on recule, ex. la Retraite tranchante).
 				# (× vitesse d'attaque : le coup va plus vite mais parcourt la même distance.)
 				var vitesse_elan := attaque.avancee / maxf(attaque.duree_active, 0.01) * vitesse_attaque
 				joueur.elan = joueur.direction_regard() * vitesse_elan

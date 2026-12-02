@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://d14ahshlxumnp"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Retraite tranchante"
+description = "Frappe en reculant de 2,5 m."
+degats = 9.0
+recul = 5.0
+portee = 2.0
+angle = 140.0
+duree_preparation = 0.08
+duree_active = 0.2
+duree_recuperation = 0.3
+avancee = -2.5
+facteur_deplacement = 0.0
+couleur = Color(0.85, 1, 0.9, 1)
+balayage_inverse = true

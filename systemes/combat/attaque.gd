@@ -62,7 +62,8 @@ const RAYON_CIBLE: float = 0.4
 @export var vol_de_vie: float = 0.0
 
 @export_group("Mouvement")
-## Distance parcourue en avant pendant le coup (0 = sur place).
+## Distance parcourue en avant pendant le coup (0 = sur place ; négative = en reculant,
+## ex. la Retraite tranchante).
 @export var avancee: float = 0.0
 ## Vitesse de déplacement autorisée pendant l'attaque (0 = immobile, 1 = normale).
 @export_range(0.0, 1.0) var facteur_deplacement: float = 0.2
@@ -148,7 +149,7 @@ func directions_projectiles(direction: Vector3) -> Array[Vector3]:
 func longueur_couloir() -> float:
 	if scene_projectile != null:
 		return portee_projectile
-	return avancee
+	return maxf(avancee, 0.0)
 
 
 # Renvoie la liste des cibles (nœuds du groupe « groupe ») qui se trouvent

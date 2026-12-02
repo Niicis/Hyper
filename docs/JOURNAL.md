@@ -2354,3 +2354,18 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   utilisation). Avec 2 frappes, la liste se vide en cours de route : on garde donc à part un booléen
   `attaque_a_touche`, pour ne compter qu'une utilisation par coup.
 - **L'opérateur `%` (modulo)** : `frappe % 2 == 0` veut dire « frappe paire » (l'aller), sinon le retour.
+
+---
+
+## Étape 134 : Nouveau coup d'épée, la Retraite tranchante
+
+**Ce qu'on a fait**
+- **Retraite tranchante** (débloquée à **700 utilisations**) : une frappe en arc large (140°, 9 dégâts)
+  pendant laquelle le personnage **recule de 2,5 m**. On frappe, et on est déjà hors de portée de la riposte.
+
+**Notions apprises**
+- **Un nombre négatif pour aller dans l'autre sens** : `avancee` multiplie la direction du regard. Avec
+  `-2.5`, la vitesse est tournée vers l'arrière. Le code ne l'acceptait que si elle était plus grande que 0 ;
+  il suffisait d'écrire `!= 0.0` (« différent de 0 »).
+- **`maxf(a, b)`** : le plus grand des deux nombres. `maxf(avancee, 0.0)` évite de dessiner au sol un
+  « couloir de charge » à l'envers.

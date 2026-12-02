@@ -5,11 +5,18 @@
 # certains moments du jeu grâce à des fonctions crochets, qui ne font rien ici :
 # chaque type d'objet (une classe fille) remplace celles qui le concernent.
 # Ajouter un objet d'un type existant = un fichier .tres dans donnees/objets/.
+# Chaque objet a une FAMILLE (Feu, Eau, Vent, Foudre ou Neutre) : voir « famille ».
 class_name Objet
 extends Bonus
 
+# L'ordre des familles d'objets dans les listes (inventaire, voyageur D.D).
+const ORDRE_FAMILLES: Array[String] = ["Feu", "Eau", "Vent", "Foudre", "Neutre"]
+
 ## Prix chez le Shopper, en pièces d'or.
 @export var prix: int = 40
+## La famille de l'objet : Feu, Eau, Vent ou Foudre (l'élément). Vide = Neutre.
+## Elle est affichée sur sa carte, dans l'inventaire et chez le voyageur D.D.
+@export var famille: Element
 
 
 func appliquer(joueur: Joueur) -> void:
@@ -17,7 +24,34 @@ func appliquer(joueur: Joueur) -> void:
 
 
 func categorie() -> String:
-	return "Objet"
+	return "Objet · %s" % nom_famille()
+
+
+# « Feu », « Eau », « Vent », « Foudre » ou « Neutre ».
+func nom_famille() -> String:
+	return famille.nom if famille != null else "Neutre"
+
+
+# Le titre de la famille dans les listes, avec l'emoji de l'élément : « 🔥 Feu », « Neutre ».
+func titre_famille() -> String:
+	if famille == null or famille.icone.is_empty():
+		return nom_famille()
+	return "%s %s" % [famille.icone, famille.nom]
+
+
+# Vrai si « a » se range avant « b » : d'abord par famille, puis par nom.
+static func avant(a: Bonus, b: Bonus) -> bool:
+	var rang_a := (a as Objet).rang_famille() if a is Objet else 99
+	var rang_b := (b as Objet).rang_famille() if b is Objet else 99
+	if rang_a != rang_b:
+		return rang_a < rang_b
+	return a.nom < b.nom
+
+
+# Le rang de la famille, pour ranger les objets : Feu, Eau, Vent, Foudre, puis Neutre.
+func rang_famille() -> int:
+	var rang := ORDRE_FAMILLES.find(nom_famille())
+	return rang if rang >= 0 else ORDRE_FAMILLES.size()
 
 
 # Un objet ne se possède qu'une fois.

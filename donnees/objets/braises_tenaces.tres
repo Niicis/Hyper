@@ -10,6 +10,7 @@ cumuls_en_plus = 0
 duree_en_plus = 2.0
 multiplicateur_recul = 1.0
 prix = 70
+famille = ExtResource("3_element")
 nom = "Braises tenaces"
 description = "Tes brûlures durent 2 s de plus."
 couleur = Color(1, 0.42, 0.12, 1)

@@ -28,12 +28,16 @@ func _montrer(avant: String) -> void:
 		dialogue = scene_dialogue.instantiate() as BoiteDialogue
 		add_child(dialogue)
 	objets.clear()
-	var choix := PackedStringArray()
 	for bonus in catalogue.bonus:
-		if bonus == null:
-			continue
-		objets.append(bonus)
+		if bonus != null:
+			objets.append(bonus)
+	# Rangés par famille (Feu, Eau, Vent, Foudre, Neutre), puis par nom.
+	objets.sort_custom(func(a: Bonus, b: Bonus) -> bool: return Objet.avant(a, b))
+	var choix := PackedStringArray()
+	for bonus in objets:
 		var texte := bonus.nom_avec_icone()
+		if bonus is Objet:
+			texte = "%s · %s" % [(bonus as Objet).nom_famille(), texte]
 		if ObjetsRetires.est_retire(bonus):
 			texte = "✖ RETIRÉ : %s" % texte
 		elif not Progression.est_debloque_contenu(bonus.contenu_a_debloquer()):

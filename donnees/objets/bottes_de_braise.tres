@@ -10,6 +10,7 @@ element = ExtResource("3_element")
 scene_zone = ExtResource("4_zone")
 intervalle = 0.1
 prix = 100
+famille = ExtResource("3_element")
 nom = "Bottes de braise"
 description = "Ta roulade laisse une traînée de feu qui enflamme les ennemis."
 couleur = Color(1, 0.42, 0.12, 1)

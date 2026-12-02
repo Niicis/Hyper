@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="ObjetDegatsDeplacement" format=3 uid="uid://lmf8i5oitf5h"]
 
 [ext_resource type="Script" uid="uid://b3lu6dkdirjkf" path="res://systemes/objets/objet_degats_deplacement.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="f_famille"]
 
 [resource]
 script = ExtResource("1_script")
 degats = 20.0
 prix = 90
+famille = ExtResource("f_famille")
 nom = "Aimant brutal"
 description = "Chaque ennemi que tu déplaces (repoussé ou attiré par le vent, la Bourrasque, la Roulade tempête, ou un coup très fort) subit 20 dégâts."
 couleur = Color(0.75, 0.75, 0.85, 1)

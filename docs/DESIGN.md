@@ -154,6 +154,16 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 ### Objets
 - Passifs, gardés jusqu'à la fin de la partie (tout repart à zéro au hub). Un objet ne se possède qu'une fois.
 - On les trouve dans les **trésors** et chez le **Shopper** (prix en or ci-dessous, **doublés** à l'étape 39).
+**Familles d'objets** (étape 122, demandées le 02/12/2026) : chaque objet appartient à une famille, affichée
+sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et chez le voyageur D.D :
+- 🔥 **Feu** : Bottes de braise, Braise contagieuse, Braises tenaces, Chandelle infernale, Cœur de volcan,
+  Écaille de dragon, Lame ardente ;
+- 💧 **Eau** : Amulette des marées, Anneau des marées, Fiole d'averse, Source vive ;
+- 💨 **Vent** : Œil du cyclone, Roulade tempête, Plume du vent, Aimant brutal ;
+- ⚡ **Foudre** : Arc électrique, Conducteur ;
+- **Neutre** : Baguette vorace, Baume du guérisseur, Coupe du vainqueur, Éclat de rage, Gantelets de force,
+  Lentille du mage, Marteau sonnant, Parchemin d'écho, Sablier ensorcelé, Sangsue.
+
 | Objet | Catégorie | Effet | Prix |
 |---|---|---|---|
 | 🏆 Coupe du vainqueur | Effet déclenché | Chaque ennemi vaincu rend 4 PV | 80 |

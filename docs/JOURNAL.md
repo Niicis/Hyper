@@ -2165,3 +2165,18 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 **Notions apprises**
 - **Un texte à un seul endroit** : le détail d'un statut était recopié dans 3 cartes ; s'il changeait,
   il fallait penser à corriger les 3. Maintenant il n'est écrit qu'une fois, dans le Lexique.
+
+---
+
+## Étape 122 : Les familles d'objets
+
+**Ce qu'on a fait**
+- Chaque objet appartient à une **famille** : **Feu**, **Eau**, **Vent**, **Foudre** ou **Neutre**.
+- Elle est écrite sur sa carte (« OBJET · FEU »), l'onglet « Objets » du menu Pause range les objets par
+  famille (un titre par famille), et le voyageur D.D les liste dans cet ordre (« Feu · 👢 Bottes de braise »).
+
+**Notions apprises**
+- **Réutiliser une ressource** : la famille d'un objet est simplement l'**élément** (`feu.tres`...) ; son nom
+  et son emoji servent au titre. « Neutre » = pas d'élément (la case reste vide).
+- **Trier avec sa propre règle** : `sort_custom()` reçoit une petite fonction qui dit si `a` passe avant `b`
+  (ici : d'abord le rang de la famille, puis le nom).

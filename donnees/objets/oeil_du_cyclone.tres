@@ -10,6 +10,7 @@ cumuls_en_plus = 0
 duree_en_plus = 0.0
 multiplicateur_recul = 1.5
 prix = 60
+famille = ExtResource("3_element")
 nom = "Œil du cyclone"
 description = "Ton vent repousse 50 % plus loin."
 couleur = Color(0.7, 1, 0.85, 1)

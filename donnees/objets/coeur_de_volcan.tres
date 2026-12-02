@@ -8,6 +8,7 @@ script = ExtResource("1_script")
 element = ExtResource("2_feu")
 multiplicateur = 1.2
 prix = 90
+famille = ExtResource("2_feu")
 nom = "Cœur de volcan"
 description = "Tant que tu te tiens dans une zone de feu, tes coups de feu font 20 % de dégâts en plus."
 couleur = Color(1, 0.35, 0.1, 1)

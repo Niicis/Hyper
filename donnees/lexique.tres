@@ -265,7 +265,7 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Les objets"
 icone = ""
-texte = "Trouvés dans les coffres ou achetés au Shopper : un exemplaire de chacun par partie. Ils agissent tout seuls (voir l'onglet « Objets »)."
+texte = "Trouvés dans les coffres ou achetés au Shopper : un exemplaire de chacun par partie. Ils agissent tout seuls (voir l'onglet « Objets »). Chacun appartient à une famille : Feu, Eau, Vent, Foudre ou Neutre (sans élément), écrite sur sa carte."
 
 [resource]
 script = ExtResource("1_lexique")

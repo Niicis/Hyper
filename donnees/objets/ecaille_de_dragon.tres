@@ -9,6 +9,7 @@ element = ExtResource("2_feu")
 soin = 1.0
 intervalle = 0.5
 prix = 90
+famille = ExtResource("2_feu")
 nom = "Écaille de dragon"
 description = "Tant que tu te tiens dans une zone de feu (Tourbillon de feu, Bottes de braise...), tu regagnes 1 PV toutes les 0,5 s."
 couleur = Color(1, 0.55, 0.25, 1)

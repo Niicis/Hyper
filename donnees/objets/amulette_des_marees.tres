@@ -10,6 +10,7 @@ cumuls_en_plus = 1
 duree_en_plus = 0.0
 multiplicateur_recul = 1.0
 prix = 90
+famille = ExtResource("3_element")
 nom = "Amulette des marées"
 description = "Tes coups d'eau posent 2 cumuls de Mouillé au lieu d'1 : les ennemis éclatent deux fois plus vite."
 couleur = Color(0.35, 0.65, 1, 1)

@@ -10,6 +10,7 @@ cumuls_en_plus = 1
 duree_en_plus = 0.0
 multiplicateur_recul = 1.0
 prix = 90
+famille = ExtResource("3_element")
 nom = "Conducteur"
 description = "Tes coups de foudre posent 2 charges au lieu d'1."
 couleur = Color(0.7, 0.6, 1, 1)

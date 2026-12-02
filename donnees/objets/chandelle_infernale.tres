@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://b3i3smysnsshe" path="res://systemes/objets/objet_cumuls_max.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://nq58lw2g6byx" path="res://donnees/statuts/brulure.tres" id="2_brulure"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="f_famille"]
 
 [resource]
 script = ExtResource("1_script")
 statut = ExtResource("2_brulure")
 multiplicateur = 2
 prix = 90
+famille = ExtResource("f_famille")
 nom = "Chandelle infernale"
 description = "La brûlure que tu poses peut se cumuler deux fois plus : jusqu'à 20 cumuls au lieu de 10."
 couleur = Color(1, 0.55, 0.25, 1)

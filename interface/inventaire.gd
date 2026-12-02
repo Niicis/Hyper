@@ -42,7 +42,7 @@ func remplir(joueur: Joueur) -> void:
 		_ajouter_ligne_arme(joueur, partie)
 	_ajouter_titre(liste_ameliorations, "Améliorations choisies")
 	var nombre_ameliorations := 0
-	var nombre_objets := 0
+	var objets: Array[Bonus] = []
 	var deja_listes: Array[Bonus] = []
 	for bonus in joueur.bonus_obtenus:
 		# Un bonus pris plusieurs fois (bonus général) n'est listé qu'une fois, avec « ×n ».
@@ -56,17 +56,31 @@ func remplir(joueur: Joueur) -> void:
 		# Une Amélioration est un Objet (elle utilise ses crochets), mais on la range
 		# avec les améliorations.
 		if bonus is Objet and not bonus is Amelioration:
-			_ajouter_entree(liste_objets, bonus, false, nombre)
-			nombre_objets += 1
+			objets.append(bonus)
 		else:
 			_ajouter_entree(liste_ameliorations, bonus, true, nombre)
 			nombre_ameliorations += 1
 	if nombre_ameliorations == 0:
 		_ajouter_message(liste_ameliorations, "Aucune pour l'instant : monte de niveau !")
-	if nombre_objets == 0:
+	_lister_objets(objets)
+
+
+# Les objets, rangés par famille (Feu, Eau, Vent, Foudre, puis Neutre), avec un titre par famille.
+func _lister_objets(objets: Array[Bonus]) -> void:
+	if objets.is_empty():
 		_ajouter_message(
 			liste_objets, "Aucun objet pour l'instant : on en trouve dans les coffres et chez le Shopper."
 		)
+		return
+	# sort_custom : trie la liste avec notre propre règle (Objet.avant).
+	objets.sort_custom(func(a: Bonus, b: Bonus) -> bool: return Objet.avant(a, b))
+	var titre_actuel := ""
+	for bonus in objets:
+		var titre := (bonus as Objet).titre_famille()
+		if titre != titre_actuel:
+			titre_actuel = titre
+			_ajouter_titre(liste_objets, titre)
+		_ajouter_entree(liste_objets, bonus, false)
 
 
 # Une partie de l'arme et ses éléments, ex. « Attaque chargée : Feu, Eau »

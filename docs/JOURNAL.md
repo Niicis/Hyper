@@ -2138,3 +2138,18 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Diviser plutôt que modifier** : la roulade garde sa durée de base (`duree`) et une `rapidite`
   (1,2 = 20 % plus vite). Sa vraie durée est `duree / rapidite`. Les objets qui changent la durée
   (Roulade tempête) et ce bonus ne se gênent pas, dans n'importe quel ordre.
+
+---
+
+## Étape 120 : Deux salles au lieu du Combat doré
+
+**Ce qu'on a fait**
+- Le Combat doré est séparé en deux salles distinctes, dans les trois mondes :
+  - **Combat doré** : les ennemis lâchent **2 fois plus d'or** ;
+  - **Combat de sagesse** (porte bleu clair) : ils rapportent **1,5 fois plus d'expérience**.
+- Les deux ont autant d'ennemis qu'un combat normal (le Combat difficile reste celui qui en a plus).
+
+**Notions apprises**
+- **Une salle = un fichier** : chaque type de salle (`TypeSalle`) est une ressource avec ses réglages
+  (vagues, multiplicateurs d'or et d'expérience, poids pour le tirage). Créer une salle, c'est copier
+  un fichier, changer quelques nombres, et l'ajouter à la liste `types_au_choix` du monde.

@@ -362,7 +362,8 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Combat difficile | 3 vagues (3, 3, 4 ennemis), expérience ×1,5 | moyenne |
   | Fontaine de soin | pas de combat, rend 50 % des PV (une fois) | faible |
   | Salle au trésor | 2 vagues, puis un coffre : 1 objet parmi 3 | faible |
-  | Combat doré (étape 107) | comme le combat difficile (plus d'ennemis, expérience × 1,5), mais les ennemis lâchent **2 fois plus d'or** | moyen (poids 2) |
+  | Combat doré (étape 107 ; séparé en deux à l'étape 120, choix du 02/12/2026) | des ennemis comme un combat normal (vagues de 2 et 3), qui lâchent **2 fois plus d'or** | poids 1,5 |
+  | Combat de sagesse (étape 120) | des ennemis comme un combat normal, qui rapportent **1,5 fois plus d'expérience** | poids 1,5 |
   | **Coffre-fort de Midas** (étape 108, salle spéciale) | pas de combat : **2 coffres au trésor** + le **trésor de Midas** (coffre doré : on choisit **n'importe quel objet** du catalogue des trésors, pas encore possédé, dans une liste ; « Plus tard » pour revenir) | **1 chance sur 20** de remplacer une porte (jamais la porte du boss) |
 - Une fontaine compte comme une des 6 salles : c'est un choix entre se soigner et gagner de l'expérience.
 - Les salles de combat utilisent l'un des 3 plans (piliers, couloirs, salle ouverte), tiré au hasard.

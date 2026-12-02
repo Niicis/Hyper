@@ -12,7 +12,7 @@
 script = ExtResource("1_script")
 nom = "Salle au trésor"
 description = "Des ennemis gardent un trésor
-(un sort ou un objet)"
+(un objet)"
 couleur = Color(1, 0.8, 0.3, 1)
 plans = Array[PackedScene]([ExtResource("2_arene_piliers"), ExtResource("3_arene_couloirs"), ExtResource("4_arene_ouverte")])
 ennemis = Array[PackedScene]([ExtResource("e_corbeau"), ExtResource("e_corbeau"), ExtResource("e_corbeau"), ExtResource("e_spectre"), ExtResource("e_spectre"), ExtResource("e_necro")])

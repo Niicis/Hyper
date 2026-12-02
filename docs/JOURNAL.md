@@ -2424,3 +2424,16 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Retirer un type de salle** : chaque monde (`donnees/mondes/*.tres`) a une liste `types_au_choix`.
   On enlève la salle de cette liste, puis la ligne `ext_resource` qui la chargeait, et enfin le fichier
   lui-même (`git rm`). Si on oubliait la liste, Godot chercherait un fichier qui n'existe plus.
+
+---
+
+## Étape 138 : Le téléporteur du trésor ne promet plus de sort
+
+**Ce qu'on a fait**
+- Au-dessus du téléporteur d'une **salle au trésor**, le texte dit maintenant « Des ennemis gardent un
+  trésor (un objet) ». Les trésors ne donnent plus de sorts depuis longtemps : le texte était resté.
+
+**Notions apprises**
+- **Un texte dans les données** : la phrase affichée au-dessus d'une porte est la `description` du type de
+  salle (`donnees/salles/tresor.tres`, et ses copies du Glacier et de la Crypte). La changer ne demande
+  aucun code.

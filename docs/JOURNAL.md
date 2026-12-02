@@ -2580,3 +2580,26 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Une fonction pour éviter de se répéter** : `_duree_charge()` calcule le temps de charge avec le bonus ;
   le combat et la couleur de la lame l'utilisent tous les deux.
 
+---
+
+## Étape 146 : Second souffle, Élan et Récupération
+
+**Ce qu'on a fait**
+- Trois nouvelles améliorations derrière la carte « ⭐ Général » (une seule fois chacune) :
+  - **💚 Second souffle** (après 5 Vigueur) : la première fois, dans chaque salle, que ta vie passe sous
+    30 %, tu regagnes 25 PV ;
+  - **🏹 Élan** (après 3 Agilité) : après chaque roulade, tu te déplaces 15 % plus vite pendant 2 s ;
+  - **🍀 Récupération** (après 5 Concentration) : chaque ennemi achevé raccourcit de 1 s l'attente de
+    ta spéciale.
+
+**Notions apprises**
+- **Écouter un signal depuis une ressource** : Second souffle se branche sur le signal
+  `points_changes` des points de vie du joueur. `bind(joueur)` ajoute le joueur aux valeurs reçues.
+- **Ranger un souvenir sur le bon objet** : la ressource d'une amélioration est **partagée** d'une partie
+  à l'autre. La salle où Second souffle a servi est donc notée sur le **joueur** (`set_meta`), qui est
+  recréé à chaque partie.
+- **Un groupe pour retrouver la salle** : chaque salle entre dans le groupe `salle`
+  (`Salle.GROUPE`) ; `get_first_node_in_group()` la retrouve de n'importe où.
+- **Durée « après » une action** : Élan est posé au début de la roulade, avec la durée de la roulade en
+  plus (`duree_en_plus`) : il dure bien 2 s une fois la roulade finie.
+

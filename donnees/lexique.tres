@@ -253,7 +253,8 @@ categorie = "Bonus et objets"
 titre = "Les bonus généraux"
 icone = "⭐"
 texte = "Derrière la carte « Général » : Vigueur, Puissance (arme), Agilité, Concentration, Maîtrise élémentaire (sorts et effets des éléments), Souplesse (roulade plus rapide) : cumulables sans limite. Et l'Allonge (une fois).
-Au début de la partie, seuls Vigueur, Puissance, Agilité, Concentration et Avarice (+25 % d'or, une fois) sont proposés. Souplesse arrive après 3 Agilité, Allonge et Cadence (combo plus rapide) après 2 Puissance, Maîtrise élémentaire après 2 Concentration, Charge rapide (attaque chargée plus vite prête) après 1 Concentration, Peau dure (dégâts subis réduits) après 3 Vigueur."
+Au début de la partie, seuls Vigueur, Puissance, Agilité, Concentration et Avarice (+25 % d'or, une fois) sont proposés. Souplesse arrive après 3 Agilité, Allonge et Cadence (combo plus rapide) après 2 Puissance, Maîtrise élémentaire après 2 Concentration, Charge rapide (attaque chargée plus vite prête) après 1 Concentration, Peau dure (dégâts subis réduits) après 3 Vigueur.
+Une seule fois chacune : Élan (après une roulade, +15 % de vitesse 2 s) après 3 Agilité, Second souffle (+25 PV sous 30 % de vie, une fois par salle) après 5 Vigueur, Récupération (chaque ennemi achevé : spéciale 1 s plus tôt) après 5 Concentration."
 
 [sub_resource type="Resource" id="Entree_35"]
 script = ExtResource("2_entree")
@@ -269,7 +270,14 @@ titre = "Les exploits"
 icone = "🏆"
 texte = "Des défis réussis en jouant, additionnés d'une partie à l'autre (ex. se soigner de 100 PV avec les orbes d'eau). Chacun révèle une chose chez la Collectionneuse, qu'on peut ensuite acheter avec de l'Essence. Ils ne comptent qu'en partie (pas dans la salle d'essai)."
 
+[sub_resource type="Resource" id="Entree_37"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Élan"
+icone = "🏹"
+texte = "Sur toi, après une roulade (amélioration Élan) : +15 % de vitesse de déplacement pendant 2 s."
+
 [resource]
 script = ExtResource("1_lexique")
 elements = Array[ExtResource("3_element")]([ExtResource("4_feu"), ExtResource("5_foudre"), ExtResource("6_vent"), ExtResource("7_eau")])
-entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36")])
+entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37")])

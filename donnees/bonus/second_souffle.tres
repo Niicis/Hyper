@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AmeliorationSecondSouffle" format=3 uid="uid://b77inmopxi4g4"]
+
+[ext_resource type="Script" uid="uid://c8qhs6x5r6w3b" path="res://systemes/objets/amelioration_second_souffle.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bxvcwjxj164tj" path="res://donnees/bonus/vigueur.tres" id="2_ref"]
+
+[resource]
+script = ExtResource("1_script")
+bonus_requis = ExtResource("2_ref")
+seuil = 0.3
+soin = 25.0
+nom = "Second souffle"
+description = "La première fois, dans chaque salle, que ta vie passe sous 30 %, tu regagnes 25 PV."
+couleur = Color(0.45, 1, 0.55, 1)
+icone = "💚"
+dans_general = true
+prises_requises = 5

@@ -14,6 +14,8 @@ signal vague_lancee(numero: int, total: int)
 signal mini_boss_apparu(mini_boss: Ennemi)
 signal terminee
 
+# Le groupe de la salle en cours.
+const GROUPE: StringName = &"salle"
 # Les ennemis n'apparaissent pas à moins de cette distance du joueur (s'il y a d'autres points).
 const DISTANCE_APPARITION_MIN: float = 5.0
 
@@ -44,6 +46,8 @@ var est_terminee: bool = false
 
 
 func _ready() -> void:
+	# Le groupe « salle » : on retrouve la salle en cours de partout (ex. Second souffle).
+	add_to_group(GROUPE)
 	# La carte de navigation de la salle : les ennemis s'en servent pour contourner
 	# les obstacles (voir carte_navigation.gd).
 	add_child(CarteNavigation.new())

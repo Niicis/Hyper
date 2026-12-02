@@ -348,6 +348,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🔪 Cadence (étape 145, après 2 Puissance) | coups du **combo 10 % plus rapides** (les prises s'additionnent) |
   | 🧨 Charge rapide (étape 145, après 1 Concentration) | **attaque chargée prête 25 % plus vite** — **une seule fois** |
   | 💰 Avarice (étape 145, dès le départ) | **+25 % d'or ramassé** — **une seule fois** |
+  | 💚 Second souffle (étape 146, après 5 Vigueur) | la **1re fois par salle** que la vie passe **sous 30 %**, **+25 PV** — une fois |
+  | 🏹 Élan (étape 146, après 3 Agilité) | **après chaque roulade, +15 % de vitesse pendant 2 s** — une fois |
+  | 🍀 Récupération (étape 146, après 5 Concentration) | chaque ennemi achevé **raccourcit de 1 s** l'attente de la **spéciale** — une fois |
   Dégâts et vitesse s'additionnent (+8 %, +16 %, +24 %…). Ils ne complètent pas les cartes d'un élément :
   ils ont leur propre carte. Une longue partie propose donc toujours quelque chose.
 - **Amélioration du sort** (étape 58) : aux **niveaux 10 et 20**, à la place du choix d'élément, une seule
@@ -384,6 +387,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🛡 Peau dure | ❤ Vigueur × 3 |
   | 🔪 Cadence | 🗡 Puissance × 2 |
   | 🧨 Charge rapide | ⏳ Concentration × 1 |
+  | 💚 Second souffle | ❤ Vigueur × 5 |
+  | 🏹 Élan | 👢 Agilité × 3 |
+  | 🍀 Récupération | ⏳ Concentration × 5 |
   | 🎯 Allonge | 🗡 Puissance × 2 |
   | 🌟 Maîtrise élémentaire | ⏳ Concentration × 2 |
   | 🌊 Ressac | Vague chargée |

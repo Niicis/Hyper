@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AmeliorationRechargeVictoire" format=3 uid="uid://d0enljjsejfi6"]
+
+[ext_resource type="Script" uid="uid://dxq6n4pjecx6w" path="res://systemes/objets/amelioration_recharge_victoire.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://csv72dsjjuwfn" path="res://donnees/bonus/concentration.tres" id="2_ref"]
+
+[resource]
+script = ExtResource("1_script")
+bonus_requis = ExtResource("2_ref")
+secondes = 1.0
+nom = "Récupération"
+description = "Chaque ennemi que tu achèves raccourcit de 1 s l'attente de ta spéciale."
+couleur = Color(0.55, 0.95, 0.6, 1)
+icone = "🍀"
+dans_general = true
+prises_requises = 5

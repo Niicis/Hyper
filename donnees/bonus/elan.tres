@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AmeliorationStatutRoulade" format=3 uid="uid://kmkpbv1ql1nq"]
+
+[ext_resource type="Script" uid="uid://d11q6201d451x" path="res://systemes/objets/amelioration_statut_roulade.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://xvq5ogu66fw5" path="res://donnees/statuts/elan.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://btsjiqd2tmpnr" path="res://donnees/bonus/agilite.tres" id="3_ref"]
+
+[resource]
+script = ExtResource("1_script")
+statut = ExtResource("2_ref")
+bonus_requis = ExtResource("3_ref")
+nom = "Élan"
+description = "Après chaque roulade, tu te déplaces 15 % plus vite pendant 2 s."
+couleur = Color(0.6, 1, 0.8, 1)
+icone = "🏹"
+dans_general = true
+prises_requises = 3

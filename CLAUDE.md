@@ -171,6 +171,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `element_des_bonus_requis` + `nombre_bonus_element_requis`), vérifié par `Bonus.prerequis_remplis()`
   dans `CatalogueBonus.disponibles_pour()` ; `Bonus.element_du_bonus()` (remplacée par `BonusElement`,
   `Amelioration`), `texte_prerequis()` (ligne « ✨ Débloqué par » des cartes).
+- Améliorations générales à effet (cochées `dans_general`, une fois) : `AmeliorationSecondSouffle`
+  (signal `points_changes`, salle notée par `set_meta` sur le joueur ; groupe `Salle.GROUPE`),
+  `AmeliorationStatutRoulade` (Élan : statut après la roulade), `AmeliorationRechargeVictoire`.
 - Améliorations de niveau : `Amelioration extends Objet` (carte « Amélioration », `element_requis`,
   `a_l_element_requis()` ; `AmeliorationDegats.prises_max` = 3 prises, +20 % chacune, additionnés),
   dans `donnees/bonus/catalogue.tres` ; ex. `AmeliorationOrbeCoup`, `AmeliorationRoulade`. `Coup.partie`

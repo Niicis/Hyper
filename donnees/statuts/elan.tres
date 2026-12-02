@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://xvq5ogu66fw5"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Élan"
+tag = &"elan"
+couleur = Color(0.6, 1, 0.8, 1)
+duree = 2.0
+facteur_vitesse = 1.15
+cumuls_max = 1

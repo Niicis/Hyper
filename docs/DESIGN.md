@@ -139,7 +139,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | 🔥 **Boule de feu** | Projectile qui explose à l'impact : **30 dégâts** (20 avant l'étape 89) et brûlure dans un rayon de 2,5 m | **12 s** (4 avant l'étape 89) |
 | 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : 8 dégâts et très fort recul. **Dissipe les projectiles ennemis** présents dans le cône | 5 s |
 | 💧 **Torrent** | Jet d'eau : 10 dégâts et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | 4 s |
-| 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 5 s** (le personnage prend une teinte violette). Depuis l'étape 102, pendant la Surcharge, **chaque coup pose 1 charge de foudre en plus** (ou la foudre, si le coup n'en avait pas) | 16 s (12 avant l'étape 56) |
+| 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 5 s** (le personnage prend une teinte violette). Depuis l'étape 102, pendant la Surcharge, **chaque coup pose 1 charge de foudre en plus** (ou la foudre, si le coup n'en avait pas). Depuis l'étape 127 (demande du 02/12/2026), **tous les coups gagnent 10 % de la vitesse de déplacement en dégâts** : dégâts × (1 + 0,1 × vitesse par rapport à la normale) ; ex. +30 % de vitesse → +13 % de dégâts (niveau 3 : +14 % ; plus avec l'Agilité ou la Fureur) | 16 s (12 avant l'étape 56) |
 - **Images** : chaque sort et chaque objet a un **emoji** (cartes, menus, bouton tactile du sort).
 - **Niveaux des sorts** (étapes 58 à 62, demandés le 30/11/2026) : niveau 2 au niveau 10 du joueur, niveau 3 au
   niveau 20 (voir « Amélioration du sort » plus bas).

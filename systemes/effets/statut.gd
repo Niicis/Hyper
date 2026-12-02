@@ -24,6 +24,10 @@ extends Resource
 ## (ou des cumuls en plus s'il le pose déjà). Ex. la Surcharge : 1 charge de foudre en plus.
 @export var element_des_coups: Element
 @export var cumuls_element_des_coups: int = 1
+## Tant que ce statut est sur le joueur, ses coups gagnent cette part de sa VITESSE DE DÉPLACEMENT
+## en dégâts (0.1 = 10 % : +10 % de dégâts à vitesse normale, +13 % s'il va 30 % plus vite...).
+## Ex. la Surcharge.
+@export var degats_selon_vitesse: float = 0.0
 ## Vitesse de déplacement : 1 = normale, 0,5 = moitié moins vite, 1,3 = 30 % plus vite.
 @export_range(0.0, 3.0) var facteur_vitesse: float = 1.0
 ## Vitesse d'attaque (joueur) : 1 = normale, 1,3 = coups 30 % plus rapides.

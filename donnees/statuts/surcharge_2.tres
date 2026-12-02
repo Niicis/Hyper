@@ -16,3 +16,4 @@ facteur_vitesse_attaque = 1.4
 cumuls_max = 1
 element_des_coups = ExtResource("2_foudre")
 cumuls_element_des_coups = 1
+degats_selon_vitesse = 0.1

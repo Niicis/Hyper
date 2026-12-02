@@ -2240,3 +2240,17 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   remet à 3 s.
 - **Un nouveau réglage plutôt qu'un chiffre écrit dans le code** : `Boss.cumuls_fureur_par_invocation`
   (1 par défaut, 2 dans `loup_garou.tscn`).
+
+---
+
+## Étape 127 : La Surcharge change la vitesse en dégâts
+
+**Ce qu'on a fait**
+- Pendant la **Surcharge**, tous tes coups gagnent **10 % de ta vitesse de déplacement en dégâts** :
+  à 30 % de vitesse en plus (la Surcharge seule), **+13 % de dégâts** ; avec l'Agilité ou la Fureur, plus.
+  Les 3 niveaux du sort en profitent.
+
+**Notions apprises**
+- **Calculer une valeur à un seul endroit** : la vitesse de déplacement du joueur (bonus d'Agilité × statuts)
+  est maintenant donnée par `_facteur_vitesse_deplacement()`. La marche et le bonus de dégâts l'utilisent
+  tous les deux : ils ne peuvent pas « se désaccorder ».

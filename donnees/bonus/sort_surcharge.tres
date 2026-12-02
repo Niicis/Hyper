@@ -7,5 +7,5 @@
 script = ExtResource("1_script")
 sort = ExtResource("2_sort")
 nom = "Sort : Surcharge"
-description = "Tu te déplaces et tu attaques 30 % plus vite pendant 5 s (recharge 16 s)."
+description = "Tu te déplaces et tu attaques 30 % plus vite pendant 5 s, et tes coups gagnent 10 % de ta vitesse en dégâts (+13 %) (recharge 16 s)."
 couleur = Color(0.8, 0.7, 1, 1)

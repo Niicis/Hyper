@@ -122,6 +122,14 @@ func cumuls_de(statut: Statut) -> int:
 	return actif.cumuls if actif != null else 0
 
 
+# La part de sa vitesse de déplacement que le porteur gagne en dégâts (ex. la Surcharge : 0,1).
+func degats_selon_vitesse() -> float:
+	var total := 0.0
+	for valeur in actifs.values():
+		total += (valeur as StatutActif).statut.degats_selon_vitesse
+	return total
+
+
 # Les éléments que les statuts actifs ajoutent aux coups du porteur (ex. la Surcharge :
 # la foudre) : { Element -> cumuls }.
 func elements_des_coups() -> Dictionary:

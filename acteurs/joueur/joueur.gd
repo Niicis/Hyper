@@ -104,8 +104,7 @@ func _physics_process(delta: float) -> void:
 
 	# 2. Vitesse horizontale = notre marche + l'élan (attaque, roulade) + le recul d'un coup reçu.
 	# Les statuts peuvent ralentir la marche.
-	var vitesse_marche := vitesse * (1.0 + bonus_vitesse) * facteur_vitesse \
-		* statuts.facteur_vitesse()
+	var vitesse_marche := vitesse * _facteur_vitesse_deplacement() * facteur_vitesse
 	velocity.x = direction.x * vitesse_marche + elan.x + recul.x
 	velocity.z = direction.z * vitesse_marche + elan.z + recul.z
 	# move_toward() rapproche le recul de zéro : il s'éteint en douceur.
@@ -280,10 +279,21 @@ func preparer_coup(coup: Coup, partie: int, numero: int) -> void:
 		coup.degats *= facteur_degats
 	if coup.attaque != null and coup.attaque.categorie != &"":
 		coup.degats *= float(multiplicateurs_categories.get(coup.attaque.categorie, 1.0))
+	# Un statut peut changer la vitesse en dégâts (la Surcharge : 10 % de la vitesse de
+	# déplacement ; ex. 30 % plus vite que la normale -> 1,3 × 10 % = +13 % de dégâts).
+	var part_vitesse := statuts.degats_selon_vitesse()
+	if part_vitesse > 0.0:
+		coup.degats *= 1.0 + part_vitesse * _facteur_vitesse_deplacement()
 	for objet in objets:
 		objet.modifier_coup(self, coup, partie, numero)
 	_ajouter_elements_des_statuts(coup)
 	_appliquer_attraction(coup, partie, numero)
+
+
+# La vitesse de déplacement par rapport à la normale (1 = normale ; 1,3 = 30 % plus vite) :
+# bonus « Agilité » et statuts (Surcharge, Fureur, Gelure...).
+func _facteur_vitesse_deplacement() -> float:
+	return (1.0 + bonus_vitesse) * statuts.facteur_vitesse()
 
 
 # Un statut du joueur peut ajouter un élément à tous ses coups (la Surcharge : la foudre).

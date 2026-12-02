@@ -68,7 +68,13 @@ func appliquer(
 	# un cumul, puis encore 3 s pour le suivant... (jamais plus d'1 cumul perdu toutes les 3 s).
 	actif.temps_avant_perte = statut.perte_cumul_intervalle
 	var maximum := _cumuls_max_pour(statut, source)
+	var cumuls_avant := actif.cumuls
 	actif.cumuls = mini(actif.cumuls + maxi(nombre_cumuls, 1), maximum)
+	# Le maximum vient d'être atteint (ex. 10 brûlures, 5 charges de foudre) : les objets du
+	# joueur peuvent réagir (ex. la Combustion, la Réaction en chaîne).
+	var vient_d_atteindre := actif.cumuls >= maximum and cumuls_avant < maximum and maximum > 1
+	if vient_d_atteindre and is_instance_valid(source) and source is Joueur and porteur is Ennemi:
+		Objet.notifier_cumuls_max(source as Joueur, porteur as Ennemi, statut)
 	# Maximum de cumuls atteint : les cumuls disparaissent et déclenchent un autre statut.
 	if statut.statut_au_max != null and actif.cumuls >= maximum:
 		_retirer(statut.tag)

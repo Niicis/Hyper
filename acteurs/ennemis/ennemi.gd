@@ -435,6 +435,16 @@ func _toucher_les_cibles() -> void:
 				voler_vie(coup.degats * attaque_en_cours.vol_de_vie)
 
 
+# Les dégâts du coup sont multipliés : +3 % par charge de foudre avec le Champ électrique...
+func _multiplicateur_degats_recus(coup: Coup) -> float:
+	var facteur := 1.0
+	if coup.source is Joueur:
+		var bonus := (coup.source as Joueur).bonus_degats_par_cumul
+		for cle: Variant in bonus:
+			facteur *= 1.0 + float(bonus[cle]) * statuts.cumuls_de(cle as Statut)
+	return facteur
+
+
 func _changer_etat(nouvel_etat: Etat) -> void:
 	etat = nouvel_etat
 	temps_dans_etat = 0.0
@@ -454,6 +464,8 @@ func recevoir_coup(coup: Coup) -> void:
 		return
 	# On note ses statuts d'avant le coup (ex. la Fiole d'averse : « déjà mouillé ? »).
 	coup.statuts_avant = statuts.tags_actifs()
+	# Ses faiblesses du moment et les bonus du joueur contre lui (ex. Champ électrique).
+	coup.degats *= _multiplicateur_degats_recus(coup)
 	dernier_attaquant = coup.source
 	if coup.source is Joueur:
 		Statistiques.noter_coup_porte(coup)

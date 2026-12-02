@@ -245,7 +245,8 @@ categorie = "Bonus et objets"
 titre = "Les améliorations"
 icone = ""
 texte = "Les cartes « Amélioration » renforcent un élément que tu as déjà sur ton arme. Chacune ne se prend qu'une fois, sauf Marée haute, Fournaise et Haute tension : jusqu'à 3 fois (+20 % par prise).
-Certaines n'apparaissent qu'après d'autres bonus pris pendant la partie : Ressac après Vague chargée, Pas de l'éclair après Estoc de foudre, Marée haute / Fournaise / Haute tension après 2 bonus de leur élément. La carte l'indique (« ✨ Débloqué par »)."
+Certaines n'apparaissent qu'après d'autres bonus pris pendant la partie : Ressac après Vague chargée, Pas de l'éclair après Estoc de foudre, Marée haute / Fournaise / Haute tension après 2 bonus de leur élément. La carte l'indique (« ✨ Débloqué par »).
+Feu : Combustion (après Combo de feu) : au maximum de brûlures, l'ennemi explose et enflamme ses voisins. Eau : Eau lourde (après Spéciale d'eau) : les ennemis mouillés frappent 15 % moins fort. Foudre : Réaction en chaîne (après Combo de foudre) : un ennemi étourdi par la foudre envoie 2 charges à son voisin ; Champ électrique (après Tourbillon de foudre) : +3 % de dégâts par charge de foudre sur l'ennemi."
 
 [sub_resource type="Resource" id="Entree_34"]
 script = ExtResource("2_entree")

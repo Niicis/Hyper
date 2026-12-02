@@ -2623,3 +2623,30 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   coups reçus et son épée. Chaque ennemi a donc son propre compte.
 - **Une chute qui accélère** : la position suit `progression²` (au carré) : lente au début, rapide à la fin.
 
+---
+
+## Étape 148 : Combustion, Eau lourde, Réaction en chaîne, Champ électrique
+
+**Ce qu'on a fait**
+- Quatre nouvelles améliorations d'élément (cartes « Amélioration »), qui marchent avec n'importe
+  quelle arme :
+  - **💣 Combustion** (feu, après Combo de feu) : un ennemi qui atteint le maximum de brûlures explose
+    (20 dégâts autour de lui) et enflamme ses voisins (3 brûlures). Les voisins peuvent exploser à leur
+    tour ;
+  - **⚗ Eau lourde** (eau, après Spéciale d'eau) : les ennemis mouillés te font 15 % de dégâts en moins ;
+  - **⛓ Réaction en chaîne** (foudre, après Combo de foudre) : quand la foudre étourdit un ennemi,
+    2 charges sautent sur son voisin le plus proche ;
+  - **🕸 Champ électrique** (foudre, après Tourbillon de foudre) : +3 % de dégâts par charge de foudre
+    sur l'ennemi touché.
+
+**Notions apprises**
+- **Un nouveau « crochet » d'objet** : `quand_cumuls_max(joueur, ennemi, statut)` est appelé quand un
+  malus du joueur **vient d'atteindre** son maximum (10 brûlures, 5 charges de foudre). « Vient
+  d'atteindre » : on compare le nombre de cumuls **avant** et **après** la pose.
+- **`call_deferred` pour éviter les embouteillages** : l'explosion pose d'autres brûlures, qui peuvent
+  faire exploser d'autres ennemis... On attend donc la fin de la pose en cours avant de continuer.
+- **Des réglages rangés sur le joueur** : `reductions_selon_statut` (Eau lourde) et
+  `bonus_degats_par_cumul` (Champ électrique) sont des dictionnaires : demain, une autre amélioration
+  pourra s'en servir pour un autre statut, sans nouveau code.
+- **Un dessin réutilisable** : `DisqueExplosion.afficher(...)` dessine un disque qui grandit puis s'efface.
+

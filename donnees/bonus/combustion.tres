@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AmeliorationCombustion" format=3 uid="uid://b3mgvsye73nof"]
+
+[ext_resource type="Script" uid="uid://b0lyqtpe6teaf" path="res://systemes/objets/amelioration_combustion.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://nq58lw2g6byx" path="res://donnees/statuts/brulure.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://dyunsohkjbi1q" path="res://donnees/bonus/feu_combo.tres" id="4_ref"]
+
+[resource]
+script = ExtResource("1_script")
+statut = ExtResource("2_ref")
+element = ExtResource("3_ref")
+element_requis = ExtResource("3_ref")
+bonus_requis = ExtResource("4_ref")
+rayon = 3.5
+degats = 20.0
+cumuls_voisins = 3
+nom = "Combustion"
+description = "Quand un ennemi atteint le maximum de brûlures, il explose : 20 dégâts autour de lui, et ses voisins prennent feu (3 brûlures)."
+couleur = Color(1, 0.45, 0.15, 1)
+icone = "💣"

@@ -176,6 +176,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `AmeliorationStatutRoulade` (Élan : statut après la roulade), `AmeliorationRechargeVictoire`,
   `AmeliorationDamocles` (compte les coups de l'arme par ennemi via `set_meta`, pose `EpeeDamocles`,
   effet fait en code dans `acteurs/effets/epee_damocles.gd`, coup à partie -1).
+- Crochet `quand_cumuls_max(joueur, ennemi, statut)` (appelé par `Statuts.appliquer` quand un malus du
+  joueur VIENT d'atteindre son maximum ; poser d'autres statuts via `call_deferred`) : `AmeliorationCombustion`,
+  `AmeliorationReactionChaine`. `Joueur.reductions_selon_statut` (tag -> part en moins, Eau lourde,
+  `_reduction_contre()`), `Joueur.bonus_degats_par_cumul` (Statut -> bonus, Champ électrique, lu par
+  `Ennemi._multiplicateur_degats_recus()`). Dessin d'explosion : `DisqueExplosion.afficher()`.
 - Améliorations de niveau : `Amelioration extends Objet` (carte « Amélioration », `element_requis`,
   `a_l_element_requis()` ; `AmeliorationDegats.prises_max` = 3 prises, +20 % chacune, additionnés),
   dans `donnees/bonus/catalogue.tres` ; ex. `AmeliorationOrbeCoup`, `AmeliorationRoulade`. `Coup.partie`

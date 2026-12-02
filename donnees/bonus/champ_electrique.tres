@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AmeliorationDegatsParCumul" format=3 uid="uid://dqq7l8yomkp2i"]
+
+[ext_resource type="Script" uid="uid://bfqqysgia2sug" path="res://systemes/objets/amelioration_degats_par_cumul.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bmsnswh8jnpdk" path="res://donnees/statuts/charge_foudre.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://bop1nrrfoatdq" path="res://donnees/bonus/foudre_chargee.tres" id="4_ref"]
+
+[resource]
+script = ExtResource("1_script")
+statut = ExtResource("2_ref")
+element_requis = ExtResource("3_ref")
+bonus_requis = ExtResource("4_ref")
+bonus_par_cumul = 0.03
+nom = "Champ électrique"
+description = "Tes coups font 3 % de dégâts en plus par charge de foudre sur l'ennemi."
+couleur = Color(0.65, 0.55, 1, 1)
+icone = "🕸"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AmeliorationAffaiblissement" format=3 uid="uid://cl43br28s475f"]
+
+[ext_resource type="Script" uid="uid://gv5s6dy6jmr6" path="res://systemes/objets/amelioration_affaiblissement.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://buj0dewi051yc" path="res://donnees/statuts/mouille.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://ch0fij2xd0ies" path="res://donnees/bonus/eau_speciale.tres" id="4_ref"]
+
+[resource]
+script = ExtResource("1_script")
+statut = ExtResource("2_ref")
+element_requis = ExtResource("3_ref")
+bonus_requis = ExtResource("4_ref")
+reduction = 0.15
+nom = "Eau lourde"
+description = "Les ennemis mouillés te font 15 % de dégâts en moins."
+couleur = Color(0.35, 0.55, 0.95, 1)
+icone = "⚗"

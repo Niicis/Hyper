@@ -75,6 +75,12 @@ var facteur_degats_subis: float = 1.0
 var bonus_vitesse_combo: float = 0.0
 var facteur_charge: float = 1.0
 var facteur_or: float = 1.0
+# Améliorations élémentaires : les ennemis qui portent ces statuts frappent moins fort
+# ({ tag -> part en moins }, ex. { &"mouille": 0.15 } : Eau lourde) ; les coups du joueur font
+# plus de dégâts selon les cumuls d'un statut sur l'ennemi ({ Statut -> bonus par cumul },
+# ex. charges de foudre : 0,03 = +3 % par charge : Champ électrique).
+var reductions_selon_statut: Dictionary = {}
+var bonus_degats_par_cumul: Dictionary = {}
 # Points de vie rendus EN PLUS à chaque soin reçu (objet « Baume du guérisseur »).
 var soin_en_plus: float = 0.0
 # L'or de la partie (il repart à zéro à chaque partie).
@@ -389,6 +395,7 @@ func recevoir_coup(coup: Coup) -> void:
 		return
 	# Les ennemis frappent plus fort au fil de la partie (voir Partie.bonus_degats_par_salle).
 	coup.degats *= Joueur._multiplicateur_de(coup.source) * facteur_degats_subis
+	coup.degats *= _reduction_contre(coup.source)
 	Statistiques.noter_degats_subis(coup.degats)
 	points_de_vie.subir_degats(coup.degats)
 	ChiffreDegats.afficher(self, coup.degats, COULEUR_BLESSE)
@@ -411,6 +418,18 @@ func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void
 	Statistiques.noter_degats_subis(montant)
 	points_de_vie.subir_degats(montant)
 	ChiffreDegats.afficher(self, montant, statut.couleur)
+
+
+# Un ennemi qui porte certains statuts frappe moins fort (ex. Eau lourde : mouillé, -15 %).
+func _reduction_contre(source: Node3D) -> float:
+	if reductions_selon_statut.is_empty() or not (is_instance_valid(source) and source is Ennemi):
+		return 1.0
+	var tags := (source as Ennemi).statuts.tags_actifs()
+	var facteur := 1.0
+	for tag: StringName in reductions_selon_statut:
+		if tag in tags:
+			facteur *= 1.0 - float(reductions_selon_statut[tag])
+	return facteur
 
 
 # Le multiplicateur de dégâts de celui qui nous frappe (1 si ce n'est pas un ennemi, ou s'il

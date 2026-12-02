@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AmeliorationReactionChaine" format=3 uid="uid://dy644wv808cxv"]
+
+[ext_resource type="Script" uid="uid://dn7y1hqkn7pbr" path="res://systemes/objets/amelioration_reaction_chaine.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bmsnswh8jnpdk" path="res://donnees/statuts/charge_foudre.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://dkad4ltfksx0g" path="res://donnees/bonus/foudre_combo.tres" id="4_ref"]
+
+[resource]
+script = ExtResource("1_script")
+statut = ExtResource("2_ref")
+element = ExtResource("3_ref")
+element_requis = ExtResource("3_ref")
+bonus_requis = ExtResource("4_ref")
+cumuls_transmis = 2
+portee = 8.0
+nom = "Réaction en chaîne"
+description = "Quand la foudre étourdit un ennemi, 2 charges de foudre sautent sur l'ennemi le plus proche."
+couleur = Color(0.7, 0.6, 1, 1)
+icone = "⛓"

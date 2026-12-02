@@ -116,6 +116,13 @@ func quand_attaque_lancee(_joueur: Joueur, _par_sort: bool) -> float:
 	return 1.0
 
 
+# Un malus du joueur vient d'atteindre son maximum de cumuls sur un ennemi (ex. 10 brûlures,
+# 5 charges de foudre juste avant l'étourdissement). Attention : appelé PENDANT la pose du
+# statut ; pour poser d'autres statuts, passer par call_deferred (voir la Combustion).
+func quand_cumuls_max(_joueur: Joueur, _ennemi: Ennemi, _statut: Statut) -> void:
+	pass
+
+
 # Au début d'une roulade.
 func debut_roulade(_joueur: Joueur) -> void:
 	pass
@@ -153,6 +160,13 @@ static func notifier_ennemi_deplace(joueur: Joueur, ennemi: Ennemi) -> void:
 	Exploits.ajouter("ennemis_deplaces")
 	for objet in joueur.objets:
 		objet.quand_ennemi_deplace(joueur, ennemi)
+
+
+# Un malus du joueur vient d'atteindre son maximum de cumuls sur un ennemi : on prévient
+# ses objets. (Appelé par le composant Statuts de l'ennemi.)
+static func notifier_cumuls_max(joueur: Joueur, ennemi: Ennemi, statut: Statut) -> void:
+	for objet in joueur.objets:
+		objet.quand_cumuls_max(joueur, ennemi, statut)
 
 
 # Le joueur est dans une zone de cet élément : on prévient ses objets.

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Traversée"
-description = "Roule à travers l'ennemi devant toi (invincible), puis frappe dans son dos."
+description = "Roulade invincible, frappe dans le dos."
 degats = 15.0
 recul = 6.0
 portee = 2.2

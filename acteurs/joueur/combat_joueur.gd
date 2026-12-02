@@ -501,6 +501,8 @@ func _progression(duree: float) -> float:
 # Début du coup : on choisit l'ennemi à traverser (le plus proche devant soi), on se tourne
 # vers lui, on devient invulnérable et on ne se cogne plus aux ennemis.
 func _commencer_traversee(attaque: Attaque) -> void:
+	# Par sécurité : une traversée précédente mal terminée est d'abord rangée.
+	_finir_traversee()
 	var devant := joueur.direction_regard()
 	devant.y = 0.0
 	direction_traversee = devant.normalized()

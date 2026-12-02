@@ -14,6 +14,7 @@ const RAYON_CIBLE: float = 0.4
 @export var nom: String = "Attaque"
 ## Ce que le coup a de spécial, en quelques mots (affiché chez le maître d'armes).
 ## Ex. « Touche tous les ennemis alignés. » Vide = rien de spécial.
+## 40 caractères au plus : le texte ne passe pas à la ligne (écrans de téléphone).
 @export var description: String = ""
 
 @export_group("Dégâts")

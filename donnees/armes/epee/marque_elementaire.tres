@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Marque élémentaire"
-description = "Pose 2 cumuls de plus de l'élément du combo."
+description = "+2 cumuls de l'élément du combo."
 degats = 5.0
 recul = 2.0
 portee = 1.8

@@ -167,7 +167,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Boss du monde"
 icone = "👑"
-texte = "Après 6 salles, une seule porte mène au boss. Sa mort termine la salle : ses créatures tombent avec lui, et un portail mène au monde suivant."
+texte = "Après 6 salles, une seule porte mène au boss. Sa mort termine la salle : ses créatures tombent avec lui, un coffre de statistique t'offre un bonus général au choix, et un portail mène au monde suivant."
 
 [sub_resource type="Resource" id="Entree_22"]
 script = ExtResource("2_entree")

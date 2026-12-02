@@ -20,6 +20,9 @@ const TAILLE_ANNONCE_MAUDIT: int = 40
 @export var scene_portail: PackedScene
 ## Le coffre des salles au trésor.
 @export var scene_coffre: PackedScene
+## Le coffre posé après le boss d'un monde (sauf le dernier) : un bonus général au choix
+## (niveaux/commun/coffre_statistique.tscn).
+@export var scene_coffre_boss: PackedScene
 ## Le Shopper, qui apparaît parfois à la fin d'une salle (jamais chez le mini-boss).
 @export var scene_shopper: PackedScene
 ## Chance (de 0 à 1) que le Shopper apparaisse à la fin d'une salle.
@@ -330,6 +333,12 @@ func _ouvrir_portail_monde_suivant() -> void:
 	salle_actuelle.add_child(porte)
 	porte.global_position = positions[0] if not positions.is_empty() else Vector3(0.0, 0.0, -6.0)
 	porte.franchi.connect(_quand_portail_monde_franchi)
+	# La récompense du boss : un coffre de statistique (un bonus général au choix), devant le portail.
+	if scene_coffre_boss != null:
+		var coffre := scene_coffre_boss.instantiate() as Node3D
+		salle_actuelle.add_child(coffre)
+		coffre.global_position = porte.global_position + Vector3(0.0, 0.0, 3.5)
+		_afficher(texte % [type_actuel.nom, suivant.nom] + " Ouvre d'abord son coffre !")
 
 
 func _quand_portail_monde_franchi() -> void:

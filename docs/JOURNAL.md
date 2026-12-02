@@ -2211,3 +2211,15 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   flèche, onde de choc, zone maudite...) sont concernées sans modifier chacune d'elles.
 - **`is_instance_valid()`** : vérifie qu'un nœud existe encore (une brûlure peut durer après la mort de
   l'ennemi qui l'a posée).
+
+---
+
+## Étape 125 : Une récompense après le boss d'un monde
+
+**Ce qu'on a fait**
+- Quand le boss d'un monde est vaincu (Ruines, Glacier), un **coffre de statistique** apparaît devant le
+  portail : il propose **un bonus général au choix** (Vigueur, Puissance, Souplesse...).
+
+**Notions apprises**
+- **Réutiliser une scène** : ce coffre existait déjà (fin d'une maison de monstres). La partie a juste un
+  nouveau réglage, `scene_coffre_boss`, rempli dans `partie.tscn` avec cette scène.

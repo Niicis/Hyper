@@ -451,6 +451,10 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 - La « graine » de partie est abandonnée.
 
 ### Mini-boss
+- **Récompense du boss d'un monde** (étape 125, demande du 02/12/2026) : à sa mort, en plus du portail vers le
+  monde suivant, un **coffre de statistique** apparaît devant le portail : **un bonus général au choix**
+  parmi 3 (Vigueur, Puissance, Agilité, Concentration, Maîtrise élémentaire, Souplesse). Pas après le boss
+  du dernier monde (c'est la victoire).
 - **Boss et mini-boss vaincus** (étape 93) : toutes les créatures qu'ils ont invoquées **s'effondrent avec eux**.
   **Boss de monde** (étape 105) : sa mort **termine la salle** : tous les ennemis encore présents s'effondrent.
 - **PV doublés à l'étape 84, puis +20 % à l'étape 123** (champion 1080, loup alpha 1368, colosse 1800, loup-garou 3240, Vampire 3600, M le Maudit 1200) ; les chiffres plus bas peuvent être ceux d'avant.

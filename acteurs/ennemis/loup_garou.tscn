@@ -104,6 +104,7 @@ attaque_onde = null
 attaque_invocation = SubResource("Attaque_appel")
 creatures = Array[PackedScene]([ExtResource("5_loup")])
 statut_fureur = ExtResource("6_fureur")
+cumuls_fureur_par_invocation = 2
 nombre_invocations = 2
 nombre_invocations_colere = 3
 recharge_invocation = 14.0

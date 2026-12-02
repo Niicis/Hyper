@@ -90,7 +90,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Fureur"
 icone = "💥"
-texte = "+15 % de vitesse de déplacement et d'attaque par cumul (10 au plus), -1 cumul toutes les 3 s. Le loup-garou la gagne quand ses loups meurent ; toi, avec l'Éclat de rage."
+texte = "+15 % de vitesse de déplacement et d'attaque par cumul (10 au plus). Elle perd 1 cumul toutes les 3 s, mais chaque cumul gagné relance ces 3 s. Le loup-garou en gagne 2 à chaque loup vaincu ; toi, 1 avec l'Éclat de rage."
 
 [sub_resource type="Resource" id="Entree_12"]
 script = ExtResource("2_entree")

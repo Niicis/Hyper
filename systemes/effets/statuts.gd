@@ -58,12 +58,15 @@ func appliquer(
 		actif = StatutActif.new()
 		actif.statut = statut
 		actif.temps_avant_degats = INTERVALLE_DEGATS
-		actif.temps_avant_perte = statut.perte_cumul_intervalle
 		actif.etiquette = _creer_etiquette(statut.couleur)
 		actifs[statut.tag] = actif
 	actif.source = source
 	actif.element = element
 	actif.temps_restant = (statut.duree + duree_en_plus) * _facteur_duree(source, statut)
+	# Un statut qui s'use (la Fureur) : chaque cumul gagné relance le compte à rebours. Il faut
+	# donc attendre « perte_cumul_intervalle » secondes (3 s) après le dernier gain pour perdre
+	# un cumul, puis encore 3 s pour le suivant... (jamais plus d'1 cumul perdu toutes les 3 s).
+	actif.temps_avant_perte = statut.perte_cumul_intervalle
 	var maximum := _cumuls_max_pour(statut, source)
 	actif.cumuls = mini(actif.cumuls + maxi(nombre_cumuls, 1), maximum)
 	# Maximum de cumuls atteint : les cumuls disparaissent et déclenchent un autre statut.
@@ -305,7 +308,7 @@ func _perd_un_cumul(actif: StatutActif, delta: float) -> bool:
 		return false
 	actif.temps_avant_perte -= delta
 	if actif.temps_avant_perte <= 0.0:
-		actif.temps_avant_perte += intervalle
+		actif.temps_avant_perte = intervalle
 		actif.cumuls -= 1
 	return actif.cumuls <= 0
 

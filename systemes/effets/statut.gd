@@ -41,6 +41,8 @@ extends Resource
 ## (ex. 1,15 : +15 % par cumul ; 4 cumuls = +60 %). Ex. la Fureur du loup-garou.
 @export var vitesse_par_cumul: bool = false
 ## Toutes les N secondes, il perd 1 cumul (0 = jamais). Ex. la Fureur : 1 cumul toutes les 3 s.
+## Chaque cumul gagné relance ce compte à rebours (rien n'est perdu dans les N s qui
+## suivent un gain).
 @export var perte_cumul_intervalle: float = 0.0
 
 @export_group("Éclatement")

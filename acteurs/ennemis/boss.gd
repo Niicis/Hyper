@@ -58,9 +58,11 @@ const MARGE_LIGNE_RUEE: float = 1.0
 @export var invocation_des_le_debut: bool = false
 ## Au plus ce nombre de créatures invoquées en même temps.
 @export var invocations_max: int = 4
-## Le statut qu'il gagne (1 cumul) chaque fois qu'une de ses créatures est vaincue ;
+## Le statut qu'il gagne chaque fois qu'une de ses créatures est vaincue ;
 ## vide = rien. Ex. la Fureur du loup-garou (+15 % de vitesse et d'attaque par cumul).
 @export var statut_fureur: Statut
+## Le nombre de cumuls de ce statut gagnés par créature vaincue (loup-garou : 2).
+@export var cumuls_fureur_par_invocation: int = 1
 ## La course en cercle (une Attaque sans dégâts ; sa « durée active » = la durée maximale
 ## de la course). Seulement une fois énervé. Elle s'enchaîne avec la ruée.
 @export var attaque_course: Attaque
@@ -243,11 +245,11 @@ func _mourir() -> void:
 			creature.s_effondrer()
 
 
-# Une de ses créatures est vaincue : il gagne un cumul de fureur.
+# Une de ses créatures est vaincue : il gagne des cumuls de fureur.
 func _quand_invocation_meurt() -> void:
 	if etat == Etat.MORT or statut_fureur == null:
 		return
-	statuts.appliquer(statut_fureur, self)
+	statuts.appliquer(statut_fureur, self, null, cumuls_fureur_par_invocation)
 	ChiffreDegats.afficher_texte(self, "%s !" % statut_fureur.nom, statut_fureur.couleur)
 
 

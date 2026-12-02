@@ -2223,3 +2223,20 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 **Notions apprises**
 - **Réutiliser une scène** : ce coffre existait déjà (fin d'une maison de monstres). La partie a juste un
   nouveau réglage, `scene_coffre_boss`, rempli dans `partie.tscn` avec cette scène.
+
+---
+
+## Étape 126 : La Fureur retombe moins vite
+
+**Ce qu'on a fait**
+- La Fureur perd toujours **1 cumul toutes les 3 s**, mais **chaque cumul gagné relance ces 3 s** : un cumul
+  tout juste gagné ne peut plus retomber aussitôt.
+- Le **loup-garou** gagne **2 cumuls de Fureur** par loup vaincu (au lieu d'1) : il faut d'autant plus viser
+  le boss que ses loups.
+
+**Notions apprises**
+- **Un compte à rebours qu'on relance** : chaque statut actif garde son `temps_avant_perte`. Avant, il
+  tournait sans s'arrêter : un cumul gagné à 2,9 s pouvait être perdu à 3 s. Maintenant, chaque gain le
+  remet à 3 s.
+- **Un nouveau réglage plutôt qu'un chiffre écrit dans le code** : `Boss.cumuls_fureur_par_invocation`
+  (1 par défaut, 2 dans `loup_garou.tscn`).

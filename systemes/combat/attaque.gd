@@ -16,6 +16,9 @@ const RAYON_CIBLE: float = 0.4
 @export_group("Dégâts")
 ## Points de vie retirés à la cible.
 @export var degats: float = 10.0
+## Catégorie pour certains bonus (ex. &"eau" : les gouttes et les orbes d'eau, renforcées par
+## l'amélioration Marée haute). Vide = aucune.
+@export var categorie: StringName = &""
 ## Force avec laquelle la cible est repoussée.
 @export var recul: float = 4.0
 

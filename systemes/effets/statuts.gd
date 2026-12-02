@@ -320,7 +320,10 @@ func _infliger_degats(actif: StatutActif) -> void:
 			montant *= actif.cumuls
 		if is_instance_valid(actif.source) and actif.source is Joueur:
 			# Le bonus « Maîtrise élémentaire » renforce aussi les dégâts dans le temps.
-			montant *= (actif.source as Joueur).facteur_degats_indirects
+			var joueur := actif.source as Joueur
+			montant *= joueur.facteur_degats_indirects
+			# Une amélioration peut renforcer ce statut (ex. Fournaise : la brûlure).
+			montant *= float(joueur.multiplicateurs_statuts.get(actif.statut.tag, 1.0))
 			Statistiques.noter_degats_element(actif.element, montant)
 		porteur.call("subir_degats_statut", montant, actif.statut, actif.source)
 		# Un malus du joueur qui agit sur un ennemi : ses objets peuvent réagir (ex. la Sangsue).

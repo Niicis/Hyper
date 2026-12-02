@@ -25,7 +25,9 @@ func quand_coup_porte(joueur: Joueur, ennemi: Ennemi, _coup: Coup) -> void:
 	if voisin == null:
 		return
 	# Des dégâts « de statut » : ni étourdissement, ni recul, ni nouveau déclenchement d'objet.
-	voisin.subir_degats_statut(cumuls * degats_par_cumul, element.statut, joueur)
+	# Une amélioration peut renforcer ces éclairs (ex. Haute tension : la foudre).
+	var bonus := float(joueur.multiplicateurs_statuts.get(element.statut.tag, 1.0))
+	voisin.subir_degats_statut(cumuls * degats_par_cumul * bonus, element.statut, joueur)
 	var hauteur := Vector3(0.0, 1.0, 0.0)
 	TraitLumineux.tracer(
 		ennemi.get_parent(), ennemi.global_position + hauteur, voisin.global_position + hauteur,

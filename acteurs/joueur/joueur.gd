@@ -50,6 +50,10 @@ var coups_par_element: Dictionary = {}
 var facteur_duree_statuts: float = 1.0
 # Multiplie en plus la durée des étourdissements (statuts qui immobilisent ; Marteau sonnant).
 var facteur_duree_etourdissements: float = 1.0
+# Améliorations de dégâts ciblés (AmeliorationDegats) : { catégorie d'attaque -> multiplicateur }
+# (ex. &"eau" : gouttes et orbes) et { tag d'un statut -> multiplicateur } (ex. &"brulure").
+var multiplicateurs_categories: Dictionary = {}
+var multiplicateurs_statuts: Dictionary = {}
 # Multiplie le maximum de cumuls de certains malus : { tag du statut -> multiplicateur }
 # (ex. { &"brulure": 2 } avec la Chandelle infernale).
 var multiplicateurs_cumuls: Dictionary = {}
@@ -272,6 +276,8 @@ func preparer_coup(coup: Coup, partie: int, numero: int) -> void:
 		coup.degats *= facteur_degats_indirects
 	else:
 		coup.degats *= facteur_degats
+	if coup.attaque != null and coup.attaque.categorie != &"":
+		coup.degats *= float(multiplicateurs_categories.get(coup.attaque.categorie, 1.0))
 	for objet in objets:
 		objet.modifier_coup(self, coup, partie, numero)
 	_ajouter_elements_des_statuts(coup)

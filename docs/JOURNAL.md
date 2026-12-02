@@ -2044,3 +2044,19 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 **Notions apprises**
 - **Une information de plus sur le coup** : `Coup.numero` (sa place dans le combo), rempli par
   `preparer_coup()`, pour que les objets sachent si c'est le dernier coup.
+
+---
+
+## Étape 114 : Trois nouvelles améliorations d'élément
+
+**Ce qu'on a fait**
+- **💎 Marée haute** (eau) : gouttes et orbes d'eau **+20 %** de dégâts.
+- **☀ Fournaise** (feu) : brûlure **+20 %**.
+- **💜 Haute tension** (foudre) : éclairs de l'Arc électrique **+20 %**.
+  Elles apparaissent à la montée de niveau, avec les autres améliorations de leur élément.
+
+**Notions apprises**
+- **Étiqueter des attaques** : une « Categorie » sur une Attaque (&"eau" pour l'éclaboussure des gouttes et
+  le coup de l'orbe) permet à une amélioration de les reconnaître, sans connaître chaque fichier.
+- **Deux dictionnaires chez le joueur** : multiplicateurs par catégorie d'attaque et par statut. Le joueur
+  les applique dans `preparer_coup()`, le composant Statuts dans les dégâts dans le temps.

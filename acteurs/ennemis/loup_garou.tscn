@@ -125,4 +125,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 mesh = SubResource("CapsuleMesh_loup_garou")
 
 [node name="PointsDeVie" parent="."]
-maximum = 2700.0
+maximum = 3240.0

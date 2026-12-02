@@ -44,4 +44,4 @@ mesh = SubResource("BoxMesh_golem")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.52)
 
 [node name="PointsDeVie" parent="."]
-maximum = 240.0
+maximum = 288.0

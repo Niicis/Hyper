@@ -176,4 +176,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0.55)
 mesh = SubResource("BoxMesh_cape")
 
 [node name="PointsDeVie" parent="."]
-maximum = 3000.0
+maximum = 3600.0

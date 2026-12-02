@@ -450,7 +450,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 ### Mini-boss
 - **Boss et mini-boss vaincus** (étape 93) : toutes les créatures qu'ils ont invoquées **s'effondrent avec eux**.
   **Boss de monde** (étape 105) : sa mort **termine la salle** : tous les ennemis encore présents s'effondrent.
-- **PV doublés à l'étape 84** (champion 900, loup alpha 1140, colosse 1500, loup-garou 2700, Vampire 3000) ; les chiffres plus bas peuvent être ceux d'avant.
+- **PV doublés à l'étape 84, puis +20 % à l'étape 123** (champion 1080, loup alpha 1368, colosse 1800, loup-garou 3240, Vampire 3600, M le Maudit 1200) ; les chiffres plus bas peuvent être ceux d'avant.
 - (Étape 70) Tous les boss et mini-boss ont **50 % de PV en plus** et se déplacent **environ 25 % plus vite**.
 - Plus grand, **750 points de vie** (500 avant l'étape 70), rapporte 100 points d'expérience.
 - **Pas interrompu par les coups** et presque pas repoussé.
@@ -468,7 +468,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
     Elles ne rapportent pas d'Essence ; il faut aussi les vaincre pour gagner.
 
 ### Boss du Glacier : le loup-garou (étape 23)
-- **PV doublés à l'étape 84** (champion 900, loup alpha 1140, colosse 1500, loup-garou 2700, Vampire 3000) ; les chiffres plus bas peuvent être ceux d'avant.
+- **PV doublés à l'étape 84, puis +20 % à l'étape 123** (champion 1080, loup alpha 1368, colosse 1800, loup-garou 3240, Vampire 3600, M le Maudit 1200) ; les chiffres plus bas peuvent être ceux d'avant.
 - Énorme et velu (brun-gris), **1350 PV** (900 avant l'étape 70), rapporte 150 d'expérience, 60 or et **25 Essence**.
   Comme le mini-boss : pas interrompu par les coups, presque pas repoussé, 4 fois plus de cumuls
   pour l'étourdir.
@@ -497,7 +497,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
     l'horizontale** ; en retombant il s'**écrase** un instant puis reprend sa forme.
 
 ### Boss de la Crypte : le Vampire (étape 55)
-- **PV doublés à l'étape 84** (champion 900, loup alpha 1140, colosse 1500, loup-garou 2700, Vampire 3000) ; les chiffres plus bas peuvent être ceux d'avant.
+- **PV doublés à l'étape 84, puis +20 % à l'étape 123** (champion 1080, loup alpha 1368, colosse 1800, loup-garou 3240, Vampire 3600, M le Maudit 1200) ; les chiffres plus bas peuvent être ceux d'avant.
 - Pâle, avec une cape rouge sombre ; **1500 PV** (1000 avant l'étape 70), rapporte 180 d'expérience, 70 or et **30 Essence**.
   Comme les autres boss : pas interrompu par les coups, presque pas repoussé.
 - Trois attaques (choisies le 30/11/2026) :
@@ -526,31 +526,31 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 - Vaincu, ses corbeaux s'effondrent avec lui (étape 93).
 
 ### Ennemis
-Les PV ci-dessous sont ceux de l'étape 84 (tous les PV des monstres doublés le 01/12/2026, boss compris).
+Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés le 01/12/2026, puis +20 % le 02/12/2026, boss compris).
 
 | Ennemi | PV | Comportement |
 |---|---|---|
-| **Ennemi de base** (rouge) | 80 | Fonce sur le joueur, coup de griffes annoncé au sol. |
-| **Archer** (vert, fin) | 50 | Garde ses distances (recule sous 4,5 m **sans foncer dans un mur**, s'approche au-delà de 9 m **ou s'il ne te voit pas**). Tire une flèche (tige, pointe rouge, plumes) annoncée par une ligne rouge au sol, **seulement s'il te voit** (étape 79). Murs et piliers arrêtent les flèches ; une roulade les traverse. |
-| **Élémentaire de feu / de foudre** (couleur de l'élément, brillant) | 100 | Corps à corps. **Immunisé** contre son élément (« Immunisé » s'affiche). Ses coups posent son élément **sur le joueur** (brûlure, ou charges de foudre puis étourdi). |
-| **Mini-boss** | 1500 | Voir plus bas. |
+| **Ennemi de base** (rouge) | 96 | Fonce sur le joueur, coup de griffes annoncé au sol. |
+| **Archer** (vert, fin) | 60 | Garde ses distances (recule sous 4,5 m **sans foncer dans un mur**, s'approche au-delà de 9 m **ou s'il ne te voit pas**). Tire une flèche (tige, pointe rouge, plumes) annoncée par une ligne rouge au sol, **seulement s'il te voit** (étape 79). Murs et piliers arrêtent les flèches ; une roulade les traverse. |
+| **Élémentaire de feu / de foudre** (couleur de l'élément, brillant) | 120 | Corps à corps. **Immunisé** contre son élément (« Immunisé » s'affiche). Ses coups posent son élément **sur le joueur** (brûlure, ou charges de foudre puis étourdi). |
+| **Mini-boss** | 1800 | Voir plus bas. |
 - Les salles de combat mélangent les ennemis au hasard (l'ennemi de base reste le plus fréquent).
 
 **Ennemis du Glacier** (étape 22) ; leur givre pose la **Gelure** sur le joueur (60 % de vitesse pendant 2 s) :
 | Ennemi | PV | Comportement | Essence |
 |---|---|---|---|
-| **Loup des glaces** (corps allongé, gris clair) | 60 | Rapide ; à 4,5 m, il **bondit** de 4 m vers le joueur (couloir annoncé au sol). | 2 |
-| **Golem de glace** (gros bloc cyan) | 240 | Lent, ni interrompu par les coups ni presque repoussé ; **frappe le sol** tout autour de lui (2,8 m) et pose la Gelure. | 3 |
-| **Esprit du blizzard** (mauve pâle, flottant) | 50 | Comme l'archer : garde ses distances et tire des **éclats de glace** qui posent la Gelure. | 2 |
+| **Loup des glaces** (corps allongé, gris clair) | 72 | Rapide ; à 4,5 m, il **bondit** de 4 m vers le joueur (couloir annoncé au sol). | 2 |
+| **Golem de glace** (gros bloc cyan) | 288 | Lent, ni interrompu par les coups ni presque repoussé ; **frappe le sol** tout autour de lui (2,8 m) et pose la Gelure. | 3 |
+| **Esprit du blizzard** (mauve pâle, flottant) | 60 | Comme l'archer : garde ses distances et tire des **éclats de glace** qui posent la Gelure. | 2 |
 - Salles du Glacier : loups (souvent), esprits, golems (plus rares).
 
 **Ennemis de la Crypte** (étapes 49 à 52, choisis le 30/11/2026 ; PV avant le × 2 de la Crypte) :
 | Ennemi | PV | Comportement | Essence |
 |---|---|---|---|
-| **Corbeau** (violet, ailes, vole à 1,5 m) | 40 | Vole vite (6,5 m/s), **au-dessus des piliers** (étape 74) ; à 5 m, il **s'immobilise** 0,6 s (couloir annoncé au sol), puis **pique** de 5,5 m (10 dégâts) ; il met ensuite **2 s** avant de repartir. | 2 |
-| **Spectre** (bleu pâle, transparent, flotte) | 70 | Lent (2,8 m/s) ; **traverse les murs et les piliers**, sans jamais sortir de la salle (étape 74). Pendant la préparation de sa griffe (0,8 s, 14 dégâts), il est **intangible** : les coups et projectiles le traversent (« Intangible »). Il faut frapper juste après son attaque. À moitié repoussé. | 2 |
-| **Nécromancien** (robe vert pâle) | 80 | N'attaque pas lui-même : **garde ses distances** (fuit à moins de 5 m, se rapproche au-delà de 9 m) et **relève des squelettes** (cercle vert pendant 1,4 s, toutes les 6 s, **2 au plus** à lui). Vaincu, **ses squelettes s'effondrent**. | 3 |
-| **Squelette** (couleur d'os ; seulement relevé par le nécromancien) | 44 | Comme l'ennemi de base : coup d'épée (9 dégâts). PV renforcés comme ceux du monde ; pas d'Essence. | 0 |
+| **Corbeau** (violet, ailes, vole à 1,5 m) | 48 | Vole vite (6,5 m/s), **au-dessus des piliers** (étape 74) ; à 5 m, il **s'immobilise** 0,6 s (couloir annoncé au sol), puis **pique** de 5,5 m (10 dégâts) ; il met ensuite **2 s** avant de repartir. | 2 |
+| **Spectre** (bleu pâle, transparent, flotte) | 84 | Lent (2,8 m/s) ; **traverse les murs et les piliers**, sans jamais sortir de la salle (étape 74). Pendant la préparation de sa griffe (0,8 s, 14 dégâts), il est **intangible** : les coups et projectiles le traversent (« Intangible »). Il faut frapper juste après son attaque. À moitié repoussé. | 2 |
+| **Nécromancien** (robe vert pâle) | 96 | N'attaque pas lui-même : **garde ses distances** (fuit à moins de 5 m, se rapproche au-delà de 9 m) et **relève des squelettes** (cercle vert pendant 1,4 s, toutes les 6 s, **2 au plus** à lui). Vaincu, **ses squelettes s'effondrent**. | 3 |
+| **Squelette** (couleur d'os ; seulement relevé par le nécromancien) | 53 | Comme l'ennemi de base : coup d'épée (9 dégâts). PV renforcés comme ceux du monde ; pas d'Essence. | 0 |
 - Salles de la Crypte (étape 52) : corbeaux (souvent), spectres, nécromanciens (plus rares).
 - Le joueur peut porter des statuts : étourdi, il ne peut plus bouger, attaquer ni rouler.
 - Avant de frapper, un ennemi **s'allume** et sa zone d'attaque apparaît au sol : le joueur peut esquiver.

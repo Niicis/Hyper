@@ -2180,3 +2180,17 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   et son emoji servent au titre. « Neutre » = pas d'élément (la case reste vide).
 - **Trier avec sa propre règle** : `sort_custom()` reçoit une petite fonction qui dit si `a` passe avant `b`
   (ici : d'abord le rang de la famille, puis le nom).
+
+---
+
+## Étape 123 : Des ennemis 20 % plus solides
+
+**Ce qu'on a fait**
+- Les **points de vie de tous les ennemis** augmentent de **20 %**, boss de monde, mini-boss et M le Maudit
+  compris (ex. ennemi de base 96, archer 60, golem 288, loup-garou 3240, Vampire 3600, M le Maudit 1200).
+  Le multiplicateur du monde et le +5 % par salle s'y ajoutent toujours. Le bestiaire de Zango suit tout seul.
+
+**Notions apprises**
+- **Changer un réglage dans beaucoup de fichiers** : chaque ennemi a ses PV dans sa scène (nœud
+  `PointsDeVie`, réglage `maximum`). Un petit programme les a tous multipliés par 1,2 d'un coup ;
+  les scènes héritées (élémentaires de feu et de foudre) suivent leur scène de base.

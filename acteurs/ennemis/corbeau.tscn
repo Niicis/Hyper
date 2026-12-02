@@ -51,4 +51,4 @@ transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, -0.38, -0.1)
 mesh = SubResource("BoxMesh_ailes")
 
 [node name="PointsDeVie" parent="."]
-maximum = 40.0
+maximum = 48.0

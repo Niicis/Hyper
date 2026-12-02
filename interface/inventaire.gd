@@ -11,14 +11,20 @@ const COULEUR_SECTION: Color = Color(1, 0.85, 0.35)
 const COULEUR_TEXTE: Color = Color(0.9, 0.9, 0.95)
 const COULEUR_GRISEE: Color = Color(0.5, 0.5, 0.55)
 
+## Le contenu de l'onglet « Lexique » (donnees/lexique.tres).
+@export var lexique: Lexique
+
 @onready var liste_ameliorations: VBoxContainer = $Ameliorations/Liste
 @onready var liste_objets: VBoxContainer = $Objets/Liste
+@onready var liste_lexique: VBoxContainer = $Lexique/Liste
 
 
 func _ready() -> void:
 	# Le titre de chaque onglet (par défaut, ce serait le nom du nœud, sans accent).
 	set_tab_title(0, "Améliorations")
 	set_tab_title(1, "Objets")
+	set_tab_title(2, "Lexique")
+	_remplir_lexique()
 
 
 # Remplit les deux onglets.
@@ -80,6 +86,45 @@ func _ajouter_ligne_arme(joueur: Joueur, partie: Arme.Partie) -> void:
 		ligne.text = "%s : %s" % [Arme.NOMS_PARTIES[partie], ", ".join(noms)]
 		ligne.add_theme_color_override("font_color", elements[0].couleur)
 	liste_ameliorations.add_child(ligne)
+
+
+# L'onglet « Lexique » : les éléments (lus dans leurs fichiers), puis chaque entrée, rangée
+# sous le titre de sa catégorie (dans l'ordre où les catégories apparaissent).
+func _remplir_lexique() -> void:
+	_vider_liste(liste_lexique)
+	if lexique == null:
+		return
+	var categories: Array[String] = []
+	for entree in lexique.entrees:
+		if not entree.categorie in categories:
+			categories.append(entree.categorie)
+	# Les éléments viennent juste après la première catégorie (« Les bases »).
+	var place_elements := mini(1, categories.size())
+	categories.insert(place_elements, "Éléments")
+	for categorie in categories:
+		_ajouter_titre(liste_lexique, categorie)
+		if categorie == "Éléments":
+			for element in lexique.elements:
+				_ajouter_definition(element.nom_avec_icone(), element.description, element.couleur)
+		for entree in lexique.entrees:
+			if entree.categorie == categorie:
+				var titre := entree.titre if entree.icone.is_empty() else "%s %s" % [entree.icone, entree.titre]
+				_ajouter_definition(titre, entree.texte, COULEUR_SECTION.lightened(0.3))
+
+
+func _ajouter_definition(titre: String, texte: String, couleur: Color) -> void:
+	var nom := Label.new()
+	nom.text = titre
+	nom.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nom.add_theme_font_size_override("font_size", 18)
+	nom.add_theme_color_override("font_color", couleur)
+	liste_lexique.add_child(nom)
+	var explication := Label.new()
+	explication.text = texte
+	explication.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	explication.add_theme_font_size_override("font_size", 15)
+	explication.add_theme_color_override("font_color", COULEUR_TEXTE)
+	liste_lexique.add_child(explication)
 
 
 func _ajouter_titre(liste: VBoxContainer, texte: String) -> void:

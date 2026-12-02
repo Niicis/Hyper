@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://o17jihswkb4c" path="res://donnees/bonus/catalogue.tres" id="2_catalogue"]
 [ext_resource type="Script" uid="uid://bquamv648e5w2" path="res://interface/commandes_tactiles.gd" id="3_commandes"]
 [ext_resource type="Script" uid="uid://c8y5qugs1i51" path="res://interface/inventaire.gd" id="20_inventaire"]
+[ext_resource type="Resource" uid="uid://duew5ler7mtuo" path="res://donnees/lexique.tres" id="21_lexique"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fond"]
 bg_color = Color(0.08, 0.08, 0.1, 0.85)
@@ -411,6 +412,7 @@ autowrap_mode = 3
 
 [node name="Onglets" type="TabContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
 script = ExtResource("20_inventaire")
+lexique = ExtResource("21_lexique")
 layout_mode = 2
 theme_override_font_sizes/font_size = 19
 tab_alignment = 1
@@ -435,6 +437,18 @@ horizontal_scroll_mode = 0
 metadata/_tab_index = 1
 
 [node name="Liste" type="VBoxContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Objets"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Lexique" type="ScrollContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets"]
+visible = false
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 2
+
+[node name="Liste" type="VBoxContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Lexique"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4

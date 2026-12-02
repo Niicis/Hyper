@@ -42,6 +42,9 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
   le personnage se tourne vers l'ennemi le plus proche (à moins de 7 m pour l'arme, 14 m pour le sort).
   Option « Aide à la visée (tactile) » dans le menu Pause, sauvegardée.
 - **Menu Pause** : Échap, Start, ou le bouton « II » en haut à droite au tactile.
+  Un 3e onglet, **« Lexique »** (étape 116, 02/12/2026) : tout ce qu'il faut savoir, par catégories (les bases,
+  éléments, statuts, salles, événements, personnages du hub, bonus et objets). Les éléments y sont expliqués à
+  partir de leur fichier ; le reste est écrit dans `donnees/lexique.tres`, **complété à chaque nouveauté**.
   Pendant une partie, un bouton **« Abandonner la partie »** (étape 97) : au 1er appui il demande de confirmer
   (« Sûr ? Appuie encore pour abandonner »), au 2e l'écran de fin « **Partie abandonnée** » s'affiche, avec
   les statistiques, puis le retour au hub. L'Essence déjà gagnée est gardée.

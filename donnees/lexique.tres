@@ -1,0 +1,266 @@
+[gd_resource type="Resource" script_class="Lexique" format=3 uid="uid://duew5ler7mtuo"]
+
+[ext_resource type="Script" uid="uid://bo3y4evfnxmng" path="res://systemes/lexique/lexique.gd" id="1_lexique"]
+[ext_resource type="Script" uid="uid://imprx186yhgx" path="res://systemes/lexique/entree_lexique.gd" id="2_entree"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="4_feu"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="5_foudre"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="6_vent"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="7_eau"]
+
+[sub_resource type="Resource" id="Entree_0"]
+script = ExtResource("2_entree")
+categorie = "Les bases"
+titre = "Les commandes"
+icone = ""
+texte = "Combo : appui court (3 coups qui s'enchaînent). Attaque chargée : appui long. Spéciale : 2e bouton (elle se recharge). Roulade : tu es invulnérable presque toute sa durée. Sort : il se recharge (certains ont plusieurs utilisations)."
+
+[sub_resource type="Resource" id="Entree_1"]
+script = ExtResource("2_entree")
+categorie = "Les bases"
+titre = "Les gros coups"
+icone = ""
+texte = "L'attaque chargée, la spéciale et le dernier coup du combo interrompent l'attaque d'un ennemi (pas des boss). Les autres coups ne l'arrêtent pas : esquive !"
+
+[sub_resource type="Resource" id="Entree_2"]
+script = ExtResource("2_entree")
+categorie = "Les bases"
+titre = "Monter de niveau"
+icone = ""
+texte = "Les ennemis vaincus rapportent de l'expérience (XP). À chaque niveau : choisis un élément (ou la carte « Général »), puis une amélioration. Aux niveaux 10 et 20 : ton sort s'améliore. 3 relances par partie ; ou prends de l'or à la place."
+
+[sub_resource type="Resource" id="Entree_3"]
+script = ExtResource("2_entree")
+categorie = "Les bases"
+titre = "L'or"
+icone = "🪙"
+texte = "Lâché par les ennemis (pièces jaunes). Il sert chez le Shopper, pendant la partie. Il est perdu à la fin de la partie."
+
+[sub_resource type="Resource" id="Entree_4"]
+script = ExtResource("2_entree")
+categorie = "Les bases"
+titre = "L'Essence"
+icone = "💎"
+texte = "La monnaie PERMANENTE (gouttes bleues ; boss, coffres vides, victoire). On la garde entre les parties et on la dépense chez la Collectionneuse pour débloquer armes, sorts et objets."
+
+[sub_resource type="Resource" id="Entree_5"]
+script = ExtResource("2_entree")
+categorie = "Les bases"
+titre = "La difficulté"
+icone = ""
+texte = "Chaque salle traversée donne +5 % de PV aux ennemis, et un ennemi de plus par vague toutes les 4 salles. Les PV des ennemis sont aussi multipliés selon le monde (× 1,5 au Glacier, × 2 dans la Crypte)."
+
+[sub_resource type="Resource" id="Entree_6"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Brûlure"
+icone = "🔥"
+texte = "Des dégâts chaque seconde ; chaque coup de feu ajoute un cumul (10 au plus)."
+
+[sub_resource type="Resource" id="Entree_7"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Charges de foudre"
+icone = "⚡"
+texte = "À 5 charges, l'ennemi est étourdi 1 s (les boss en demandent plus)."
+
+[sub_resource type="Resource" id="Entree_8"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Mouillé"
+icone = "💧"
+texte = "À 5 cumuls, ou quand l'ennemi meurt, des gouttes jaillissent vers les ennemis proches."
+
+[sub_resource type="Resource" id="Entree_9"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Étourdi"
+icone = ""
+texte = "Il ne bouge plus et n'attaque plus. Toi aussi, si les élémentaires de foudre te chargent."
+
+[sub_resource type="Resource" id="Entree_10"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Gelure"
+icone = "❄"
+texte = "Posée par les ennemis du Glacier : tu es ralenti."
+
+[sub_resource type="Resource" id="Entree_11"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Fureur"
+icone = "💥"
+texte = "+15 % de vitesse de déplacement et d'attaque par cumul (10 au plus), -1 cumul toutes les 3 s. Le loup-garou la gagne quand ses loups meurent ; toi, avec l'Éclat de rage."
+
+[sub_resource type="Resource" id="Entree_12"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Surcharge"
+icone = "🌩"
+texte = "Ton sort de foudre : plus rapide (déplacement et attaque), et chaque coup pose une charge de foudre de plus."
+
+[sub_resource type="Resource" id="Entree_13"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Anti-soin"
+icone = "💀"
+texte = "Posé par M le Maudit : aucun soin pendant 4 s (renouvelé à chaque coup)."
+
+[sub_resource type="Resource" id="Entree_14"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Entrave"
+icone = ""
+texte = "Sur une zone de M le Maudit : tu es ralenti de moitié."
+
+[sub_resource type="Resource" id="Entree_15"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Les portes"
+icone = ""
+texte = "À la fin d'une salle, deux portes annoncent la salle suivante : choisis ta route. Une porte reste terne sa première seconde ; si elle s'ouvre sous toi, reste 1 s dessus."
+
+[sub_resource type="Resource" id="Entree_16"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Combat"
+icone = ""
+texte = "Quelques vagues d'ennemis."
+
+[sub_resource type="Resource" id="Entree_17"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Combat difficile"
+icone = ""
+texte = "Plus d'ennemis ; expérience × 1,5."
+
+[sub_resource type="Resource" id="Entree_18"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Combat doré"
+icone = "💰"
+texte = "Comme le combat difficile, mais les ennemis lâchent 2 fois plus d'or."
+
+[sub_resource type="Resource" id="Entree_19"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Salle au trésor"
+icone = "🗝"
+texte = "Après les vagues, un coffre : choisis 1 objet parmi 3 (ou de l'or)."
+
+[sub_resource type="Resource" id="Entree_20"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Fontaine"
+icone = ""
+texte = "Pas de combat : la fontaine rend la moitié de tes PV."
+
+[sub_resource type="Resource" id="Entree_21"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Boss du monde"
+icone = "👑"
+texte = "Après 6 salles, une seule porte mène au boss. Sa mort termine la salle : ses créatures tombent avec lui, et un portail mène au monde suivant."
+
+[sub_resource type="Resource" id="Entree_22"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Coffre-fort de Midas"
+icone = "💰"
+texte = "Une fois sur vingt derrière une porte : 2 coffres, et le trésor de Midas, où tu choisis n'importe quel objet."
+
+[sub_resource type="Resource" id="Entree_23"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Le Parieur"
+icone = ""
+texte = "Une fois sur vingt derrière une porte : pierre-feuille-ciseaux. Gagne : un trésor, ou quitte ou double. Perds : des mini-boss à vaincre."
+
+[sub_resource type="Resource" id="Entree_24"]
+script = ExtResource("2_entree")
+categorie = "Événements"
+titre = "Maison de monstres"
+icone = "☠"
+texte = "Une fois sur dix : deux fois plus d'ennemis à chaque vague, puis un mini-boss. À la fin : un coffre au trésor (deux dans une salle au trésor)."
+
+[sub_resource type="Resource" id="Entree_25"]
+script = ExtResource("2_entree")
+categorie = "Événements"
+titre = "M le Maudit"
+icone = "💀"
+texte = "Une fois sur vingt, quand tu touches une porte pour partir : les portes disparaissent et M le Maudit attaque (zones, rayon, téléportations, Anti-soin). Vaincu : un coffre, et les portes reviennent."
+
+[sub_resource type="Resource" id="Entree_26"]
+script = ExtResource("2_entree")
+categorie = "Événements"
+titre = "Le Shopper"
+icone = "🎒"
+texte = "Parfois à la fin d'une salle : il vend des objets contre de l'or."
+
+[sub_resource type="Resource" id="Entree_27"]
+script = ExtResource("2_entree")
+categorie = "Personnages du hub"
+titre = "Le maître d'armes"
+icone = "⚔"
+texte = "Choisis ton arme, compose ton combo (les coups se débloquent en jouant) et ton sort de départ."
+
+[sub_resource type="Resource" id="Entree_28"]
+script = ExtResource("2_entree")
+categorie = "Personnages du hub"
+titre = "La Collectionneuse"
+icone = "🔮"
+texte = "Dépense ton Essence pour débloquer de nouvelles armes, de nouveaux sorts et de nouveaux objets."
+
+[sub_resource type="Resource" id="Entree_29"]
+script = ExtResource("2_entree")
+categorie = "Personnages du hub"
+titre = "Le voyageur D.D"
+icone = "🎒"
+texte = "Retire jusqu'à 3 objets de tes parties : on ne les trouve plus nulle part."
+
+[sub_resource type="Resource" id="Entree_30"]
+script = ExtResource("2_entree")
+categorie = "Personnages du hub"
+titre = "Zango le Dozo"
+icone = "📜"
+texte = "Son bestiaire : les PV et l'expérience de chaque ennemi, monde par monde."
+
+[sub_resource type="Resource" id="Entree_31"]
+script = ExtResource("2_entree")
+categorie = "Personnages du hub"
+titre = "La salle d'essai"
+icone = ""
+texte = "Le portail du hub mène au bac à sable : le pupitre y donne tous les ennemis, bonus et objets pour tester."
+
+[sub_resource type="Resource" id="Entree_32"]
+script = ExtResource("2_entree")
+categorie = "Bonus et objets"
+titre = "Les éléments du set"
+icone = ""
+texte = "Les bonus d'élément posent un élément sur une partie de ton arme (combo, attaque chargée ou spéciale)."
+
+[sub_resource type="Resource" id="Entree_33"]
+script = ExtResource("2_entree")
+categorie = "Bonus et objets"
+titre = "Les améliorations"
+icone = ""
+texte = "Les cartes « Amélioration » renforcent un élément que tu as déjà sur ton arme."
+
+[sub_resource type="Resource" id="Entree_34"]
+script = ExtResource("2_entree")
+categorie = "Bonus et objets"
+titre = "Les bonus généraux"
+icone = "⭐"
+texte = "Derrière la carte « Général » : Vigueur, Puissance (arme), Agilité, Concentration, Maîtrise élémentaire (sorts et effets des éléments) : cumulables sans limite. Et l'Allonge (une fois)."
+
+[sub_resource type="Resource" id="Entree_35"]
+script = ExtResource("2_entree")
+categorie = "Bonus et objets"
+titre = "Les objets"
+icone = ""
+texte = "Trouvés dans les coffres ou achetés au Shopper : un exemplaire de chacun par partie. Ils agissent tout seuls (voir l'onglet « Objets »)."
+
+[resource]
+script = ExtResource("1_lexique")
+elements = Array[ExtResource("3_element")]([ExtResource("4_feu"), ExtResource("5_foudre"), ExtResource("6_vent"), ExtResource("7_eau")])
+entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35")])

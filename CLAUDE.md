@@ -17,6 +17,12 @@ Aucune expérience en programmation : le projet sert aussi à apprendre. Donc :
 - Ajouter une entrée dans `docs/JOURNAL.md` (notions apprises) et cocher l'avancement dans `docs/PLAN.md`.
 - Un commit git par étape fonctionnelle, message en français.
 
+## Le Lexique du jeu (à tenir à jour)
+- Le menu Pause a un onglet **« Lexique »** (`donnees/lexique.tres`, classes `Lexique` / `EntreeLexique`).
+  **À chaque nouveauté visible par le joueur** (élément, statut, salle, événement, personnage, type de bonus...),
+  **ajouter ou mettre à jour son entrée** dans `donnees/lexique.tres` (et un nouvel élément du joueur dans
+  sa liste `elements`). La personne l'a demandé le 02/12/2026.
+
 ## Conventions de code
 - Commentaires **en français**, simples, lisibles par un débutant.
 - Nos noms (variables, fonctions, fichiers, dossiers, nœuds) en **français sans accents** :

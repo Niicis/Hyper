@@ -2077,3 +2077,19 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   (`ObjetsRetires`, des fonctions `static`). Le catalogue les saute quand il propose des objets.
 - **Lire une scène sans l'afficher** : pour connaître les PV d'un ennemi, Zango fabrique l'ennemi
   (`instantiate()`), lit ses réglages, puis le détruit aussitôt (`free()`), sans jamais l'ajouter au jeu.
+
+---
+
+## Étape 116 : Le Lexique
+
+**Ce qu'on a fait**
+- Le menu Pause a un 3e onglet, **« Lexique »** : les commandes, les gros coups, les niveaux, l'or, l'Essence,
+  la difficulté, les **éléments**, les **statuts**, les **salles**, les **événements**, les **personnages du
+  hub**, les **bonus et objets**.
+- La description des éléments (enlevée des cartes de la montée de niveau) est maintenant ici.
+- Il sera complété à chaque nouveauté du jeu.
+
+**Notions apprises**
+- **Des données plutôt que du code** : chaque explication est une petite ressource (`EntreeLexique` :
+  catégorie, titre, emoji, texte) rangée dans `donnees/lexique.tres`. L'onglet se construit tout seul
+  à partir de cette liste ; ajouter une explication, c'est ajouter une entrée.

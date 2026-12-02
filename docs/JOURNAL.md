@@ -2603,3 +2603,23 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Durée « après » une action** : Élan est posé au début de la roulade, avec la durée de la roulade en
   plus (`duree_en_plus`) : il dure bien 2 s une fois la roulade finie.
 
+---
+
+## Étape 147 : L'Épée de Damoclès
+
+**Ce qu'on a fait**
+- Nouvelle amélioration derrière la carte « ⭐ Général », **après 10 Puissance** : au **3e coup de ton
+  arme** sur un même ennemi, une épée apparaît au-dessus de lui, pendue à un fil. Elle se balance et
+  rougit pendant **3 s**, puis le fil cède : elle tombe et inflige **100 dégâts**.
+- Ensuite, le compte repart : 3 nouveaux coups sur lui = une nouvelle épée (une seule à la fois).
+- Seuls les coups de l'arme comptent (combo, attaque chargée, spéciale), pas les sorts.
+
+**Notions apprises**
+- **Un effet fabriqué en code** : `EpeeDamocles` crée elle-même ses boîtes (lame, garde, poignée, fil)
+  dans `_ready()`. Pas besoin de scène `.tscn`.
+- **Une fonction « static » qui fabrique** : `EpeeDamocles.suspendre(ennemi, joueur, 100, 3)` crée
+  l'épée, la règle et l'ajoute à la salle, en une ligne.
+- **Retenir des choses sur un ennemi** : `set_meta()` / `get_meta()` notent sur l'ennemi le nombre de
+  coups reçus et son épée. Chaque ennemi a donc son propre compte.
+- **Une chute qui accélère** : la position suit `progression²` (au carré) : lente au début, rapide à la fin.
+

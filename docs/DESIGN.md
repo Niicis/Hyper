@@ -351,6 +351,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 💚 Second souffle (étape 146, après 5 Vigueur) | la **1re fois par salle** que la vie passe **sous 30 %**, **+25 PV** — une fois |
   | 🏹 Élan (étape 146, après 3 Agilité) | **après chaque roulade, +15 % de vitesse pendant 2 s** — une fois |
   | 🍀 Récupération (étape 146, après 5 Concentration) | chaque ennemi achevé **raccourcit de 1 s** l'attente de la **spéciale** — une fois |
+  | ⚔ Épée de Damoclès (étape 147, après 10 Puissance) | au **3e coup de l'arme sur un même ennemi**, une épée apparaît au-dessus de lui ; **3 s plus tard elle tombe : 100 dégâts** (fixes). Puis le compte repart (une épée à la fois par ennemi). Sorts et effets des éléments ne comptent pas — une fois |
   Dégâts et vitesse s'additionnent (+8 %, +16 %, +24 %…). Ils ne complètent pas les cartes d'un élément :
   ils ont leur propre carte. Une longue partie propose donc toujours quelque chose.
 - **Amélioration du sort** (étape 58) : aux **niveaux 10 et 20**, à la place du choix d'élément, une seule
@@ -390,6 +391,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 💚 Second souffle | ❤ Vigueur × 5 |
   | 🏹 Élan | 👢 Agilité × 3 |
   | 🍀 Récupération | ⏳ Concentration × 5 |
+  | ⚔ Épée de Damoclès | 🗡 Puissance × 10 |
   | 🎯 Allonge | 🗡 Puissance × 2 |
   | 🌟 Maîtrise élémentaire | ⏳ Concentration × 2 |
   | 🌊 Ressac | Vague chargée |

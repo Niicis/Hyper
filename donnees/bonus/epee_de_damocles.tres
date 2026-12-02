@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AmeliorationDamocles" format=3 uid="uid://d10l4m8kc2n7q"]
+
+[ext_resource type="Script" uid="uid://du11s0odrvd06" path="res://systemes/objets/amelioration_damocles.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://b6bceyhk50s6s" path="res://donnees/bonus/puissance.tres" id="2_ref"]
+
+[resource]
+script = ExtResource("1_script")
+bonus_requis = ExtResource("2_ref")
+coups_necessaires = 3
+delai = 3.0
+degats = 100.0
+nom = "Épée de Damoclès"
+description = "Au 3e coup de ton arme sur un même ennemi, une épée apparaît au-dessus de lui : 3 s plus tard, elle tombe et lui inflige 100 dégâts."
+couleur = Color(0.95, 0.4, 0.35, 1)
+icone = "⚔"
+dans_general = true
+prises_requises = 10

@@ -2269,3 +2269,20 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   La fonction `est_disponible()` de ces améliorations le compare à `prises_max` (3).
 - **Additionner plutôt que multiplier** : 1,2 × 1,2 × 1,2 donnerait +73 % ; on ajoute +0,2 à chaque prise
   pour arriver à +60 %, plus simple à comprendre.
+
+---
+
+## Étape 129 : L'épée perd le Revers et le Fauchage
+
+**Ce qu'on a fait**
+- Les coups **Revers** et **Fauchage** sont supprimés de l'épée.
+- Le combo de départ n'a plus que **2 coups : Taille, puis Coup puissant**. Le 3e emplacement se remplit
+  chez le **maître d'armes**, avec un coup débloqué (Fente, Moulinet, Écrasement, puis les nouveaux coups
+  des étapes suivantes).
+
+**Notions apprises**
+- **Supprimer un fichier sans casser la sauvegarde** : le combo choisi est sauvé sous forme de chemins de
+  fichiers (`res://donnees/armes/epee/revers.tres`...). Au chargement, `Progression.combo_choisi()` ne garde
+  que les chemins qui correspondent à un coup débloqué : un fichier disparu est simplement ignoré. Une
+  sauvegarde « Taille, Revers, Coup puissant » devient donc « Taille, Coup puissant ».
+- **`git rm`** : supprime un fichier ET dit à git de noter cette suppression dans le prochain commit.

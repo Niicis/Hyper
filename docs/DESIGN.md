@@ -78,8 +78,8 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 | Partie | Attaque | Dégâts | Description |
 |---|---|---|---|
 | Combo 1 | Taille | 10 | Coup en arc de gauche à droite |
-| Combo 2 | Revers | 10 | Le même, de droite à gauche |
-| Combo 3 | Coup puissant | 20 | Arc plus large, fort recul, plus lent |
+| Combo 2 | Coup puissant | 20 | Arc plus large, fort recul, plus lent |
+| Combo 3 | (vide) | | À remplir chez le maître d'armes avec un coup débloqué |
 | Chargée | Tourbillon | 30 | Coup circulaire tout autour du personnage. **Avec le feu** (étape 68), il laisse au sol une **zone de feu** (2,6 m, 3 s) qui brûle les ennemis dessus, **seulement s'il touche au moins un ennemi** (étape 92) |
 | Spéciale | Estoc | 25 | Bond de 4 m vers l'avant, recharge 2,5 s |
 
@@ -108,10 +108,9 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 - Les utilisations **débloquent de nouveaux coups de combo**. Pour l'épée :
   | Coup | Débloqué à | Description |
   |---|---|---|
-  | Taille, Revers, Coup puissant | dès le départ | le combo d'origine |
+  | Taille, Coup puissant | dès le départ | le combo d'origine (2 coups ; le 3e se choisit) |
   | Fente | 30 utilisations | estoc rapide, porte loin (2,6 m), arc étroit |
   | Moulinet | 80 | petit coup circulaire (360°), on peut bouger un peu |
-  | Fauchage | 150 | grand arc de 180° |
   | Écrasement | 250 | lent mais 30 dégâts, gros recul |
   Seuils volontairement rapides pour tester ; à ralentir au peaufinage.
 - Le **niveau** d'une arme = 1 + le nombre de coups débloqués par l'utilisation.

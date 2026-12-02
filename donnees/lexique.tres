@@ -13,7 +13,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Les commandes"
 icone = ""
-texte = "Combo : appui court (3 coups qui s'enchaînent). Attaque chargée : appui long. Spéciale : 2e bouton (elle se recharge). Roulade : tu es invulnérable presque toute sa durée. Sort : il se recharge (certains ont plusieurs utilisations)."
+texte = "Combo : appui court (jusqu'à 3 coups qui s'enchaînent). Attaque chargée : appui long. Spéciale : 2e bouton (elle se recharge). Roulade : tu es invulnérable presque toute sa durée. Sort : il se recharge (certains ont plusieurs utilisations)."
 
 [sub_resource type="Resource" id="Entree_1"]
 script = ExtResource("2_entree")

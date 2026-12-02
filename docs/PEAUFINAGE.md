@@ -52,7 +52,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 
 ## Maîtrise des armes
 - **Seuils de déblocage** des coups (30, 80, 150, 250) volontairement rapides pour les tests : à ralentir.
-- **Équilibrage des nouveaux coups** (Fente, Moulinet, Fauchage, Écrasement).
+- **Équilibrage des nouveaux coups** (Fente, Moulinet, Écrasement).
+- **Combo de départ de l'épée à 2 coups** (étape 129) : la **Lame ardente** (« le 3e coup du combo »)
+  ne sert à rien tant que le joueur n'a pas placé un 3e coup. La garder ainsi, ou la changer en
+  « le dernier coup du combo » ?
 - **Arme de jet** : équilibrage (dégâts, vitesse, portée, recharge du piège), et viser au clavier
   (8 directions seulement : faut-il une aide à la visée au clavier aussi, ou viser à la souris ?).
   Formes simples des shurikens, kunai et du piège : à remplacer par de vrais modèles.

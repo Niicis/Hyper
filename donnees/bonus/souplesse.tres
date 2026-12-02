@@ -6,8 +6,9 @@
 [resource]
 script = ExtResource("1_script")
 rapidite_roulade = 0.2
+prises_max = 1
 nom = "Souplesse"
-description = "Ta roulade est 20 % plus rapide (même distance, en moins de temps). Cumulable : tu peux le reprendre autant de fois que tu veux."
+description = "Ta roulade est 20 % plus rapide (même distance, en moins de temps)."
 couleur = Color(0.7, 1, 0.75, 1)
 icone = "🌿"
 bonus_requis = ExtResource("9_requis")

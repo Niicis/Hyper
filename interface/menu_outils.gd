@@ -47,7 +47,10 @@ func ouvrir() -> void:
 	_adapter_a_l_ecran()
 	get_tree().paused = true
 	visible = true
-	_construire("Choisis un outil.")
+	_construire(
+		"Choisis un outil. (Les objets qui agissent sur un ennemi ne marchent pas sur les"
+		+ " mannequins : fais apparaître des ennemis.)"
+	)
 
 
 func _adapter_a_l_ecran() -> void:
@@ -143,7 +146,10 @@ func _donner(bonus: Bonus) -> void:
 		_construire(texte % bonus.nom + " un élément, un sort offensif...).")
 		return
 	joueur.appliquer_bonus(bonus)
-	_construire("Obtenu : %s." % bonus.nom)
+	var texte_obtenu := "Obtenu : %s." % bonus.nom
+	if bonus is Objet:
+		texte_obtenu += " (Essaie-le sur des ennemis : les mannequins ne comptent pas.)"
+	_construire(texte_obtenu)
 
 
 func _soigner() -> void:

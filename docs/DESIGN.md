@@ -342,10 +342,10 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🗡 Puissance | **+8 % de dégâts** aux coups de l'**arme** (corps à corps et arme de jet ; depuis l'étape 111, plus les sorts ni les effets des éléments) |
   | 👢 Agilité | **+6 % de vitesse** de déplacement |
   | ⏳ Concentration | recharge de la spéciale et du sort **8 % plus courte** (chaque prise réduit ce qui reste : 0,92 × 0,92…) |
-  | 🌿 Souplesse (étape 119) | roulade **20 % plus rapide** (même distance en moins de temps ; les prises s'additionnent : +20 %, +40 %…) |
+  | 🌿 Souplesse (étape 119) | roulade **20 % plus rapide** (même distance en moins de temps) — **une seule fois** depuis l'étape 150 (avant : cumulable) |
   | 🌟 Maîtrise élémentaire (étape 103) | **+15 % de dégâts aux sorts** et aux **effets indirects des éléments** (brûlure et autres dégâts dans le temps, gouttes, orbes, éclats) |
   | 🛡 Peau dure (étape 145, après 3 Vigueur) | **8 % de dégâts subis en moins** (chaque prise réduit ce qui reste : 0,92 × 0,92…) |
-  | 🔪 Cadence (étape 145, après 2 Puissance) | coups du **combo 10 % plus rapides** (les prises s'additionnent) |
+  | 🔪 Cadence (étape 145 ; étape 150 : après **5 Agilité**) | coups du **combo 20 % plus rapides** — **une seule fois** (avant l'étape 150 : 10 % cumulables, après 2 Puissance) |
   | 🧨 Charge rapide (étape 145, après 1 Concentration) | **attaque chargée prête 25 % plus vite** — **une seule fois** |
   | 💰 Avarice (étape 145, dès le départ) | **+25 % d'or ramassé** — **une seule fois** |
   | 💚 Second souffle (étape 146, après 5 Vigueur) | la **1re fois par salle** que la vie passe **sous 30 %**, **+25 PV** — une fois |
@@ -393,7 +393,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   |---|---|
   | 🌿 Souplesse | 👢 Agilité × 3 |
   | 🛡 Peau dure | ❤ Vigueur × 3 |
-  | 🔪 Cadence | 🗡 Puissance × 2 |
+  | 🔪 Cadence | 👢 Agilité × 5 |
   | 🧨 Charge rapide | ⏳ Concentration × 1 |
   | 💚 Second souffle | ❤ Vigueur × 5 |
   | 🏹 Élan | 👢 Agilité × 3 |
@@ -551,6 +551,12 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   monde suivant, un **coffre de statistique** apparaît devant le portail : **un bonus général au choix**
   parmi 3 (Vigueur, Puissance, Agilité, Concentration, Maîtrise élémentaire, Souplesse). Pas après le boss
   du dernier monde (c'est la victoire).
+- **Choix « Général » après un boss** (étape 150, demande du 02/12/2026) : après chaque **boss de monde**
+  (sauf le dernier : victoire), chaque **mini-boss** (maison de monstres) et **M le Maudit**, l'écran de
+  choix s'ouvre aussitôt avec **3 bonus généraux au choix**, exactement comme la carte « ⭐ Général » d'une
+  montée de niveau (mêmes prérequis ; relance et « prendre de l'or » possibles). C'est **en plus** de leur
+  coffre. Si un niveau est gagné au même moment, les deux choix se suivent (`Hud.offrir_bonus_general()`,
+  `generaux_en_attente`).
 - **Boss et mini-boss vaincus** (étape 93) : toutes les créatures qu'ils ont invoquées **s'effondrent avec eux**.
   **Boss de monde** (étape 105) : sa mort **termine la salle** : tous les ennemis encore présents s'effondrent.
 - **PV doublés à l'étape 84, puis +20 % à l'étape 123** (champion 1080, loup alpha 1368, colosse 1800, loup-garou 3240, Vampire 3600, M le Maudit 1200) ; les chiffres plus bas peuvent être ceux d'avant.

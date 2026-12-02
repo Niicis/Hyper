@@ -2676,3 +2676,23 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   classe, avec des réglages différents.
 - **Un nouveau réglage de statut** : `Statut.degats_recus_en_plus`. Tout statut pourra désormais rendre
   son porteur plus fragile, sans nouveau code.
+
+## Étape 150 : Cadence, Souplesse, et un choix « Général » après chaque boss
+
+**Ce qu'on a fait**
+- **Cadence** arrive après **5 Agilité** (au lieu de 2 Puissance), donne **+20 %** de vitesse au combo
+  et ne se prend **qu'une fois**. **Souplesse** (après 3 Agilité) ne se prend plus qu'une fois.
+- Après chaque **boss de monde** (sauf le dernier : c'est la victoire), chaque **mini-boss** de maison de
+  monstres et **M le Maudit**, l'écran de choix s'ouvre avec **3 bonus généraux**, comme la carte
+  « ⭐ Général » d'une montée de niveau. Si un niveau est gagné en même temps, les deux choix se suivent.
+- **Épée de Damoclès** : elle marchait, mais les améliorations n'agissent pas sur les **mannequins** du
+  bac à sable (ce ne sont pas des ennemis). Le pupitre le rappelle maintenant.
+- Le tableau des statistiques de fin de partie a déménagé dans `interface/tableau_fin.gd` : `hud.gd`
+  approchait de la limite de 1000 lignes.
+
+**Notions apprises**
+- **Une file d'attente avec un simple compteur** : `generaux_en_attente`, comme `niveaux_en_attente`.
+  Quand un choix se ferme, on regarde s'il en reste un à proposer.
+- **Des fonctions `static`** : `TableauFin.remplir(...)` s'appelle sur la classe, sans créer d'objet.
+  C'est pratique pour ranger des outils dans un fichier à part.
+- **Se brancher sur la mort d'un ennemi précis** : `mini_boss.points_de_vie.mort.connect(...)`.

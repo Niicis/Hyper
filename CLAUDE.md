@@ -234,7 +234,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `nouveautes` de la sauvegarde), vidée à l'ouverture du menu du maître d'armes (« ! » au-dessus de lui).
   `progression.gd` est à 20 fonctions publiques (limite gdlint) : ajouter plutôt des fonctions privées.
 - `interface/hud.gd` approche la limite de 1000 lignes de gdlint : avant d'y ajouter beaucoup, en extraire
-  une partie dans un script à part (comme `inventaire.gd`).
+  une partie dans un script à part (comme `inventaire.gd`, `tableau_fin.gd` = tableau de fin de partie).
+  `Hud.offrir_bonus_general()` : 3 bonus généraux au choix (après boss de monde, mini-boss, M le Maudit),
+  file `generaux_en_attente` traitée dans `_fermer_choix()` comme `niveaux_en_attente`.
 - Après une grosse mise à jour (beaucoup de nouveaux `class_name`), rappeler de FERMER Godot avant le Pull
   et de le rouvrir après : sinon Godot peut ne pas connaître les nouvelles classes au premier lancement.
 

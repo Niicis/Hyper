@@ -199,6 +199,13 @@ func _quand_mini_boss_apparu(mini_boss: Ennemi) -> void:
 	var couleur := evenement_actuel.couleur if evenement_actuel != null else Color(1, 0.2, 0.15)
 	hud.annoncer("%s surgit !" % nom, couleur)
 	_afficher("%s  —  %s surgit !" % [_titre_salle(), nom])
+	mini_boss.points_de_vie.mort.connect(_quand_mini_boss_vaincu)
+
+
+# Le mini-boss est vaincu : 3 bonus généraux au choix, comme à une montée de niveau.
+# (call_deferred : pas au milieu du coup qui vient de le vaincre.)
+func _quand_mini_boss_vaincu() -> void:
+	hud.offrir_bonus_general.call_deferred()
 
 
 func _quand_vague_lancee(numero: int, total: int) -> void:
@@ -208,6 +215,8 @@ func _quand_vague_lancee(numero: int, total: int) -> void:
 func _quand_salle_terminee() -> void:
 	if type_actuel == monde.type_boss:
 		if index_monde < mondes.size() - 1:
+			# La récompense du boss : 3 bonus généraux au choix (en plus de son coffre).
+			hud.offrir_bonus_general()
 			_ouvrir_portail_monde_suivant()
 		else:
 			_afficher("Victoire !   Prime : +%d Essence" % prime_victoire)
@@ -418,6 +427,8 @@ func _quand_maudit_vaincu() -> void:
 		coffre.global_position = Vector3(lieu.x, 0.0, lieu.z)
 	ouvrir_portes()
 	_afficher("M le Maudit est vaincu ! Ouvre son coffre, puis choisis ta prochaine salle.")
+	# Comme après un boss : 3 bonus généraux au choix.
+	hud.offrir_bonus_general()
 
 
 func _afficher(texte: String) -> void:

@@ -185,7 +185,9 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
 text = "Salle d'essai : utilise le pupitre pour faire apparaître des ennemis
-et obtenir n'importe quel bonus, sort ou objet. Rien n'y compte pour ta progression."
+et obtenir n'importe quel bonus, sort ou objet. Rien n'y compte pour ta progression.
+Les objets et améliorations qui agissent sur un ennemi (ex. Épée de Damoclès)
+ne marchent pas sur les mannequins : fais apparaître des ennemis pour les essayer."
 horizontal_alignment = 1
 script = ExtResource("90_message")
 

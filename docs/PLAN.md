@@ -37,6 +37,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - Le joueur peut maintenant porter des statuts (brûlure, foudre, étourdi). (étape 8)
 - ~~L'évolution des armes : l'utilisation débloque de nouveaux coups de combo ; le maître d'armes du hub
   affiche l'avancement et permet de composer son combo (3 coups). Progression sauvegardée.~~ (étape 9)
+- ~~L'épée : 7 nouveaux coups à débloquer (Percée, Marque élémentaire, Onde tranchante, Double
+  entaille, Retraite tranchante, Coup de pommeau, Traversée) ; Revers et Fauchage retirés.~~ (étapes 129 à 136)
 - ~~Une deuxième arme (= une autre classe) : l'arme de jet (shurikens, kunai, piège), choisie chez le
   maître d'armes.~~ (étape 14) D'autres armes pourront suivre.
 - ~~Sorts (Boule de feu, Bourrasque) et objets (7, en 3 catégories), en fichiers de données ; or, salles

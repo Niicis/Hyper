@@ -76,7 +76,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Étourdi"
 icone = ""
-texte = "Il ne bouge plus et n'attaque plus. Toi aussi, si les élémentaires de foudre te chargent."
+texte = "Il ne bouge plus et n'attaque plus (5 charges de foudre, ou le Coup de pommeau de l'épée). Toi aussi, si les élémentaires de foudre te chargent."
 
 [sub_resource type="Resource" id="Entree_10"]
 script = ExtResource("2_entree")

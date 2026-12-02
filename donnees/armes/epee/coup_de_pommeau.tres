@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://b3sa6bjglu18g"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://c8siwoosm41kr" path="res://donnees/statuts/etourdi.tres" id="2_etourdi"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Coup de pommeau"
+description = "Étourdit 0,6 s (pas les boss)."
+degats = 4.0
+recul = 1.0
+portee = 1.5
+angle = 70.0
+duree_preparation = 0.06
+duree_active = 0.08
+duree_recuperation = 0.2
+statut_pose = ExtResource("2_etourdi")
+duree_statut_pose = 0.6
+avancee = 0.2
+facteur_deplacement = 0.3
+couleur = Color(1, 0.95, 0.4, 1)
+balayage_inverse = false

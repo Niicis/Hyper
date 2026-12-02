@@ -486,12 +486,27 @@ func recevoir_coup(coup: Coup) -> void:
 				(coup.source as Joueur).noter_coup_element(element, self)
 		if immunise:
 			ChiffreDegats.afficher_texte(self, "Immunisé", Color(0.8, 0.8, 0.85))
+		_poser_statut_du_coup(coup)
 	# Les objets du joueur peuvent réagir au coup (ex. l'arc électrique, le ressac),
 	# même si ce coup vient de nous vaincre.
 	if coup.source is Joueur:
 		(coup.source as Joueur).notifier_coup_porte(self, coup)
 		if _coup_deplace(coup):
 			Objet.notifier_ennemi_deplace(coup.source as Joueur, self)
+
+
+# Le statut posé par le coup lui-même (ex. le Coup de pommeau étourdit), sauf s'il résiste
+# aux coups qui interrompent (boss, mini-boss, golem de glace).
+func _poser_statut_du_coup(coup: Coup) -> void:
+	var son_attaque := coup.attaque
+	if son_attaque == null or son_attaque.statut_pose == null or not interrompu_par_les_coups:
+		return
+	# appliquer() ajoute « duree_en_plus » à la durée normale du statut (1 s pour Étourdi) :
+	# pour 0,6 s, on ajoute donc -0,4 s.
+	var duree_en_plus := 0.0
+	if son_attaque.duree_statut_pose > 0.0:
+		duree_en_plus = son_attaque.duree_statut_pose - son_attaque.statut_pose.duree
+	statuts.appliquer(son_attaque.statut_pose, coup.source, null, 1, duree_en_plus)
 
 
 # Ce coup le déplace-t-il ? Un élément qui repousse ou attire (le vent), ou un très gros recul.

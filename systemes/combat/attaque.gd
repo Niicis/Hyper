@@ -61,6 +61,13 @@ const RAYON_CIBLE: float = 0.4
 ## ex. la morsure du vampire). Pour les ennemis.
 @export var vol_de_vie: float = 0.0
 
+@export_group("Statut posé")
+## Un statut posé par le coup lui-même sur chaque ennemi touché, en plus des éléments
+## (ex. le Coup de pommeau : Étourdi). Pas sur ceux qui résistent aux interruptions (boss...).
+@export var statut_pose: Statut
+## Durée de ce statut, en secondes (0 = sa durée normale).
+@export var duree_statut_pose: float = 0.0
+
 @export_group("Mouvement")
 ## Distance parcourue en avant pendant le coup (0 = sur place ; négative = en reculant,
 ## ex. la Retraite tranchante).

@@ -2369,3 +2369,21 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   il suffisait d'écrire `!= 0.0` (« différent de 0 »).
 - **`maxf(a, b)`** : le plus grand des deux nombres. `maxf(avancee, 0.0)` évite de dessiner au sol un
   « couloir de charge » à l'envers.
+
+---
+
+## Étape 135 : Nouveau coup d'épée, le Coup de pommeau
+
+**Ce qu'on a fait**
+- **Coup de pommeau** (débloqué à **850 utilisations**) : un tout petit coup (4 dégâts, 1,5 m) qui
+  **étourdit 0,6 s**. Les ennemis qui résistent aux interruptions (boss, mini-boss, golem de glace) ne sont
+  pas étourdis. L'**Éclat de rage** donne de la Fureur à chaque étourdissement, et le **Marteau sonnant**
+  le fait durer 2 fois plus (1,2 s).
+- Nouveau réglage des coups : **Statut Pose** (et sa durée). Le Lexique (Étourdi) en parle.
+
+**Notions apprises**
+- **Réutiliser un statut** : on n'a pas créé de nouvel « étourdissement ». Le coup pose le statut Étourdi
+  déjà utilisé par la foudre (`donnees/statuts/etourdi.tres`). Tout ce qui réagit à l'Étourdi (objets,
+  statistiques, étiquette au-dessus de l'ennemi) marche donc tout seul.
+- **Éviter de « cacher » une variable** : dans `Ennemi`, une variable s'appelle déjà `attaque` (l'attaque
+  de l'ennemi). Dans la nouvelle fonction, on nomme celle du coup `son_attaque`, pour ne pas les confondre.

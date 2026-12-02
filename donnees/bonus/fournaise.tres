@@ -10,6 +10,6 @@ statut = ExtResource("3_statut")
 multiplicateur = 1.2
 element_requis = ExtResource("2_element")
 nom = "Fournaise"
-description = "Ta brûlure fait 20 % de dégâts en plus."
+description = "Ta brûlure fait 20 % de dégâts en plus. Jusqu'à 3 fois (+20 % par prise)."
 couleur = Color(1, 0.55, 0.25, 1)
 icone = "☀"

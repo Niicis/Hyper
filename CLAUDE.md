@@ -150,7 +150,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Bonus généraux : `BonusGeneral extends Bonus` (`vie_max`, `degats`, `vitesse`, `recharge`), carte
   « Général » de la montée de niveau ; `Bonus.est_cumulable()` (repris sans limite) ; côté joueur
   `facteur_degats` (dans `preparer_coup`), `bonus_vitesse`, `facteur_recharge` (spéciale et sort).
-- Améliorations de niveau : `Amelioration extends Objet` (carte « Amélioration », `element_requis`),
+- Améliorations de niveau : `Amelioration extends Objet` (carte « Amélioration », `element_requis`,
+  `a_l_element_requis()` ; `AmeliorationDegats.prises_max` = 3 prises, +20 % chacune, additionnés),
   dans `donnees/bonus/catalogue.tres` ; ex. `AmeliorationOrbeCoup`, `AmeliorationRoulade`. `Coup.partie`
   (rempli par `Joueur.preparer_coup`) dit de quelle partie du set vient un coup du joueur.
 - Niveaux de sort : `Sort.niveau` / `niveau_suivant` (un fichier par niveau, ex. `boule_de_feu_2.tres`),

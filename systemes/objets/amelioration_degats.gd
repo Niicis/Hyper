@@ -5,6 +5,8 @@
 # - « statut » : les dégâts de ce statut (ex. la brûlure dans le temps, ou les éclairs de l'Arc
 #   électrique pour les charges de foudre).
 # Exemples : Marée haute (eau), Fournaise (feu), Haute tension (foudre), donnees/bonus/.
+# Elle peut être prise plusieurs fois (« prises_max », 3 ; demande du 02/12/2026) : chaque prise
+# AJOUTE +20 % (1,2 puis 1,4 puis 1,6). Ensuite, elle n'est plus proposée.
 class_name AmeliorationDegats
 extends Amelioration
 
@@ -12,13 +14,28 @@ extends Amelioration
 @export var statut: Statut
 ## Les dégâts concernés sont multipliés par ce nombre (1,2 = +20 %).
 @export var multiplicateur: float = 1.2
+## Combien de fois on peut la prendre pendant une partie.
+@export var prises_max: int = 3
 
 
 func appliquer(joueur: Joueur) -> void:
+	# super() : elle rejoint les objets du joueur (une seule fois, même reprise).
 	super(joueur)
+	# Chaque prise ajoute « multiplicateur - 1 » (+20 %) à ce qu'on avait déjà.
+	var en_plus := multiplicateur - 1.0
 	if categorie_attaques != &"":
 		var actuel: float = joueur.multiplicateurs_categories.get(categorie_attaques, 1.0)
-		joueur.multiplicateurs_categories[categorie_attaques] = actuel * multiplicateur
+		joueur.multiplicateurs_categories[categorie_attaques] = actuel + en_plus
 	if statut != null:
 		var actuel_statut: float = joueur.multiplicateurs_statuts.get(statut.tag, 1.0)
-		joueur.multiplicateurs_statuts[statut.tag] = actuel_statut * multiplicateur
+		joueur.multiplicateurs_statuts[statut.tag] = actuel_statut + en_plus
+
+
+# Le catalogue ne l'écarte pas parce qu'on l'a déjà : c'est est_disponible() qui compte les prises.
+func est_cumulable() -> bool:
+	return true
+
+
+# Proposée tant qu'on l'a prise moins de « prises_max » fois (et qu'on a l'élément demandé).
+func est_disponible(joueur: Joueur) -> bool:
+	return joueur.bonus_obtenus.count(self) < prises_max and a_l_element_requis(joueur)

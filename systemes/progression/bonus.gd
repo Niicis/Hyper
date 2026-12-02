@@ -52,7 +52,8 @@ func est_general() -> bool:
 
 
 # Peut-on prendre ce bonus plusieurs fois pendant une partie ? Non, en général ;
-# les bonus « généraux » (BonusGeneral : vie, dégâts...) remplacent cette fonction.
+# les bonus « généraux » (BonusGeneral : vie, dégâts...) remplacent cette fonction, et les
+# AmeliorationDegats (3 fois au plus : leur est_disponible() compte les prises).
 func est_cumulable() -> bool:
 	return false
 

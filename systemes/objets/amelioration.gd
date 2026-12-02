@@ -16,8 +16,11 @@ func categorie() -> String:
 
 func est_disponible(joueur: Joueur) -> bool:
 	# super() : d'abord la règle de tout objet (on ne l'a pas déjà).
-	if not super(joueur):
-		return false
+	return super(joueur) and a_l_element_requis(joueur)
+
+
+# Le joueur a-t-il l'élément demandé sur une partie de son arme ? (Vrai s'il n'en faut pas.)
+func a_l_element_requis(joueur: Joueur) -> bool:
 	if element_requis == null:
 		return true
 	for partie in Arme.Partie.values():

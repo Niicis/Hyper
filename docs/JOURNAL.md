@@ -2254,3 +2254,18 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Calculer une valeur à un seul endroit** : la vitesse de déplacement du joueur (bonus d'Agilité × statuts)
   est maintenant donnée par `_facteur_vitesse_deplacement()`. La marche et le bonus de dégâts l'utilisent
   tous les deux : ils ne peuvent pas « se désaccorder ».
+
+---
+
+## Étape 128 : Trois prises pour Marée haute, Fournaise et Haute tension
+
+**Ce qu'on a fait**
+- **Marée haute**, **Fournaise** et **Haute tension** peuvent être choisies **3 fois** chacune à la montée de
+  niveau. Chaque prise ajoute **+20 %** (+20 %, puis +40 %, puis +60 %). Après la 3e, elles ne sont plus
+  proposées. L'inventaire affiche « ×2 », « ×3 ».
+
+**Notions apprises**
+- **Compter dans une liste** : `bonus_obtenus.count(self)` dit combien de fois le joueur a pris ce bonus.
+  La fonction `est_disponible()` de ces améliorations le compare à `prises_max` (3).
+- **Additionner plutôt que multiplier** : 1,2 × 1,2 × 1,2 donnerait +73 % ; on ajoute +0,2 à chaque prise
+  pour arriver à +60 %, plus simple à comprendre.

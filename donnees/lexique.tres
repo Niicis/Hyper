@@ -251,7 +251,7 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Les améliorations"
 icone = ""
-texte = "Les cartes « Amélioration » renforcent un élément que tu as déjà sur ton arme."
+texte = "Les cartes « Amélioration » renforcent un élément que tu as déjà sur ton arme. Chacune ne se prend qu'une fois, sauf Marée haute, Fournaise et Haute tension : jusqu'à 3 fois (+20 % par prise)."
 
 [sub_resource type="Resource" id="Entree_34"]
 script = ExtResource("2_entree")

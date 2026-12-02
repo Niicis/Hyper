@@ -325,7 +325,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | ☀ Fournaise (étape 114) | le feu | La **brûlure** fait **+20 % de dégâts** |
   | 💜 Haute tension (étape 114) | la foudre | Les **éclairs** (Arc électrique) font **+20 % de dégâts** |
   | 🎯 Allonge | rien | L'**attaque chargée** porte **50 % plus loin** (zone plus grande au corps à corps, projectiles qui vont plus loin). Depuis l'étape 100, elle est **derrière la carte « Général »** (une seule fois) |
-  Un bonus déjà pris n'est plus proposé.
+  Un bonus déjà pris n'est plus proposé, sauf **Marée haute, Fournaise et Haute tension** : depuis l'étape 128
+  (demande du 02/12/2026), chacune peut être prise **3 fois** (+20 % par prise, qui s'additionnent : +20 %,
+  +40 %, +60 %), puis elle n'est plus proposée.
 - **Tout repart à zéro à chaque partie** (niveau 1, aucun élément).
 
 ### Éléments

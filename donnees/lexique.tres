@@ -244,14 +244,16 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Les améliorations"
 icone = ""
-texte = "Les cartes « Amélioration » renforcent un élément que tu as déjà sur ton arme. Chacune ne se prend qu'une fois, sauf Marée haute, Fournaise et Haute tension : jusqu'à 3 fois (+20 % par prise)."
+texte = "Les cartes « Amélioration » renforcent un élément que tu as déjà sur ton arme. Chacune ne se prend qu'une fois, sauf Marée haute, Fournaise et Haute tension : jusqu'à 3 fois (+20 % par prise).
+Certaines n'apparaissent qu'après d'autres bonus pris pendant la partie : Ressac après Vague chargée, Pas de l'éclair après Estoc de foudre, Marée haute / Fournaise / Haute tension après 2 bonus de leur élément. La carte l'indique (« ✨ Débloqué par »)."
 
 [sub_resource type="Resource" id="Entree_34"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Les bonus généraux"
 icone = "⭐"
-texte = "Derrière la carte « Général » : Vigueur, Puissance (arme), Agilité, Concentration, Maîtrise élémentaire (sorts et effets des éléments), Souplesse (roulade plus rapide) : cumulables sans limite. Et l'Allonge (une fois)."
+texte = "Derrière la carte « Général » : Vigueur, Puissance (arme), Agilité, Concentration, Maîtrise élémentaire (sorts et effets des éléments), Souplesse (roulade plus rapide) : cumulables sans limite. Et l'Allonge (une fois).
+Au début de la partie, seuls Vigueur, Puissance, Agilité et Concentration sont proposés. Souplesse arrive après 3 Agilité, Allonge après 2 Puissance, Maîtrise élémentaire après 2 Concentration."
 
 [sub_resource type="Resource" id="Entree_35"]
 script = ExtResource("2_entree")

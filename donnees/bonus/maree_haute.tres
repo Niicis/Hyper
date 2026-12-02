@@ -12,3 +12,5 @@ nom = "Marée haute"
 description = "Tes gouttes d'eau et tes orbes d'eau font 20 % de dégâts en plus. Jusqu'à 3 fois (+20 % par prise)."
 couleur = Color(0.45, 0.75, 1, 1)
 icone = "💎"
+element_des_bonus_requis = ExtResource("2_element")
+nombre_bonus_element_requis = 2

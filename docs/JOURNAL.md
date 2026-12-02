@@ -2511,3 +2511,24 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   est émis ; l'icône du HUD et le « ! » du maître d'armes l'écoutent et se mettent à jour.
 - **Un Tween** : `create_tween()` enchaîne une attente (3 s), puis un fondu de l'opacité (`modulate:a`
   jusqu'à 0), puis cache le texte.
+
+---
+
+## Étape 143 : Des améliorations qui se débloquent pendant la partie
+
+**Ce qu'on a fait**
+- Certaines améliorations ne sont plus proposées dès le niveau 2 : il faut d'abord prendre d'autres bonus
+  pendant la partie. Exemples : **Souplesse** n'arrive qu'après **3 Agilité**, **Ressac** qu'après
+  **Vague chargée**, **Fournaise** qu'après **2 bonus de feu** (n'importe lesquels).
+- Sur la carte d'une amélioration ainsi débloquée, une ligne « ✨ Débloqué par : 👢 Agilité × 3 »
+  explique d'où elle vient.
+
+**Notions apprises**
+- **Un prérequis décrit par des données** : chaque bonus a un groupe « Prérequis » dans l'Inspecteur
+  (`bonus_requis` + `prises_requises`, ou `element_des_bonus_requis` + `nombre_bonus_element_requis`).
+  Ajouter une branche à l'arbre = remplir ces cases, sans toucher au code.
+- **Compter dans une liste** : `joueur.bonus_obtenus.count(agilite)` dit combien de fois le joueur a pris
+  Agilité pendant la partie.
+- **Une fonction que chaque classe remplace** : `element_du_bonus()` renvoie `null` dans `Bonus` ;
+  `BonusElement` la remplace pour donner l'élément qu'il pose, `Amelioration` celui qu'elle demande. Le HUD
+  n'a plus besoin de tester lui-même chaque sorte de bonus.

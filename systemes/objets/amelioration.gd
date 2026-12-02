@@ -10,6 +10,11 @@ extends Objet
 @export var element_requis: Element
 
 
+# Son élément : celui qu'il demande sur l'arme.
+func element_du_bonus() -> Element:
+	return element_requis
+
+
 func categorie() -> String:
 	return "Amélioration"
 

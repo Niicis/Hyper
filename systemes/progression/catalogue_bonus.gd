@@ -33,6 +33,9 @@ func disponibles_pour(exclus: Array[Bonus], joueur: Joueur = null) -> Array[Bonu
 			continue
 		if joueur != null and not un_bonus.est_disponible(joueur):
 			continue
+		# Prérequis pas encore remplis (ex. Souplesse : il faut d'abord Agilité × 3).
+		if joueur != null and not un_bonus.prerequis_remplis(joueur):
+			continue
 		if not Progression.est_debloque_contenu(un_bonus.contenu_a_debloquer()):
 			continue
 		# Retiré chez le Voyageur D.D : jamais proposé.

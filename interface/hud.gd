@@ -320,20 +320,10 @@ func _proposer_niveau() -> void:
 func _elements_proposables() -> Array[Element]:
 	var elements: Array[Element] = []
 	for bonus in catalogue.disponibles_pour(joueur.bonus_obtenus, joueur):
-		var element := _element_du_bonus(bonus)
+		var element := bonus.element_du_bonus()
 		if element != null and not element in elements:
 			elements.append(element)
 	return elements
-
-
-# L'élément d'un bonus de niveau : celui qu'il pose (bonus d'élément) ou celui qu'il
-# demande (amélioration) ; null s'il n'en a pas (ex. Allonge).
-func _element_du_bonus(bonus: Bonus) -> Element:
-	if bonus is BonusElement:
-		return (bonus as BonusElement).element
-	if bonus is Amelioration:
-		return (bonus as Amelioration).element_requis
-	return null
 
 
 # Jusqu'à 3 bonus de cet élément, tirés au hasard. S'il en manque, on complète avec les
@@ -343,7 +333,7 @@ func _bonus_de_l_element(element: Element, a_eviter: Array = []) -> Array[Bonus]
 	var de_l_element: Array[Bonus] = []
 	var sans_element: Array[Bonus] = []
 	for bonus in catalogue.disponibles_pour(joueur.bonus_obtenus, joueur):
-		var son_element := _element_du_bonus(bonus)
+		var son_element := bonus.element_du_bonus()
 		if son_element == element:
 			de_l_element.append(bonus)
 		elif son_element == null and not bonus.est_general():
@@ -528,6 +518,8 @@ func _creer_carte(bonus: Bonus) -> Button:
 	var texte := "%s\n%s\n\n%s" % [
 		bonus.categorie().to_upper(), bonus.nom_avec_icone(), bonus.description
 	]
+	if not bonus.texte_prerequis().is_empty():
+		texte += "\n✨ Débloqué par : %s" % bonus.texte_prerequis()
 	if bonus is BonusSort and joueur.lanceur_sort.sort != null:
 		texte += "\n(remplace : %s)" % joueur.lanceur_sort.sort.nom_avec_icone()
 	if mode_choix == ModeChoix.BOUTIQUE:
@@ -555,7 +547,7 @@ func _creer_carte_element(element: Element) -> Button:
 		carte.custom_minimum_size = Vector2(280, 190)
 	var nombre := 0
 	for bonus in catalogue.disponibles_pour(joueur.bonus_obtenus, joueur):
-		if _element_du_bonus(bonus) == element:
+		if bonus.element_du_bonus() == element:
 			nombre += 1
 	var reste := "1 amélioration possible" if nombre == 1 else "%d améliorations possibles" % nombre
 	# (Ce que fait l'élément est expliqué dans le Lexique du menu Pause.)

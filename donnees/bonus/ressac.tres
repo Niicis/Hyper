@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ddrws410m6dds" path="res://systemes/objets/amelioration_orbe_coup.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="2_eau"]
 [ext_resource type="PackedScene" uid="uid://dy36imphh7umq" path="res://acteurs/effets/orbe_eau.tscn" id="3_orbe"]
+[ext_resource type="Resource" uid="uid://bvs0h08b34yec" path="res://donnees/bonus/eau_chargee.tres" id="9_requis"]
 
 [resource]
 script = ExtResource("1_script")
@@ -14,3 +15,4 @@ description = "Chaque ennemi touché par ton attaque chargée laisse une orbe d'
 Demande l'eau."
 couleur = Color(0.3, 0.6, 1, 1)
 icone = "🌊"
+bonus_requis = ExtResource("9_requis")

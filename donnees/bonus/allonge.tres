@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="AmeliorationPortee" format=3 uid="uid://cfotwrl7631hw"]
 
 [ext_resource type="Script" uid="uid://bcy06i2amhot7" path="res://systemes/objets/amelioration_portee.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://b6bceyhk50s6s" path="res://donnees/bonus/puissance.tres" id="9_requis"]
 
 [resource]
 script = ExtResource("1_script")
@@ -11,3 +12,5 @@ description = "Ton attaque chargée porte 50 % plus loin (zone plus grande, ou p
 couleur = Color(1, 0.8, 0.45, 1)
 icone = "🎯"
 dans_general = true
+bonus_requis = ExtResource("9_requis")
+prises_requises = 2

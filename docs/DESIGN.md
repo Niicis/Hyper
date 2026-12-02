@@ -337,6 +337,23 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   Un bonus déjà pris n'est plus proposé, sauf **Marée haute, Fournaise et Haute tension** : depuis l'étape 128
   (demande du 02/12/2026), chacune peut être prise **3 fois** (+20 % par prise, qui s'additionnent : +20 %,
   +40 %, +60 %), puis elle n'est plus proposée.
+- **Prérequis des améliorations** (étape 143, demande du 02/12/2026) : certaines améliorations ne sont
+  **pas proposées dès le début de la partie**. Elles apparaissent quand le joueur a pris d'autres bonus
+  pendant cette partie. Sur leur carte, une ligne « ✨ Débloqué par : … » le rappelle.
+  | Amélioration | Proposée après |
+  |---|---|
+  | 🌿 Souplesse | 👢 Agilité × 3 |
+  | 🎯 Allonge | 🗡 Puissance × 2 |
+  | 🌟 Maîtrise élémentaire | ⏳ Concentration × 2 |
+  | 🌊 Ressac | Vague chargée |
+  | ✨ Pas de l'éclair | Estoc de foudre |
+  | 💎 Marée haute | 2 bonus d'eau (n'importe lesquels) |
+  | ☀ Fournaise | 2 bonus de feu |
+  | 💜 Haute tension | 2 bonus de foudre |
+  Sont disponibles dès le départ : Vigueur, Puissance, Agilité, Concentration, et les 3 bonus de base de
+  chaque élément (combo, attaque chargée, spéciale). Deux sortes de prérequis (réglages `Bonus`, groupe
+  « Prérequis ») : un bonus précis pris N fois, ou N bonus d'un élément (souple : valable pour toutes les
+  armes futures).
 - **Tout repart à zéro à chaque partie** (niveau 1, aucun élément).
 
 ### Éléments

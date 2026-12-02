@@ -19,6 +19,11 @@ extends Bonus
 @export var eclair_sur_les_ennemis_marques: bool = false
 
 
+# Son élément : celui qu'il pose.
+func element_du_bonus() -> Element:
+	return element
+
+
 func categorie() -> String:
 	return "Élément"
 

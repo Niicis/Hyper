@@ -13,3 +13,5 @@ nom = "Haute tension"
 description = "Tes éclairs (Arc électrique) font 20 % de dégâts en plus. Jusqu'à 3 fois (+20 % par prise)."
 couleur = Color(0.75, 0.65, 1, 1)
 icone = "💜"
+element_des_bonus_requis = ExtResource("2_element")
+nombre_bonus_element_requis = 2

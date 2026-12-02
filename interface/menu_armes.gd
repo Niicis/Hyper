@@ -41,6 +41,8 @@ var largeur_contenu: float = LARGEUR_MAX
 # Onglet « Sorts » : le sous-onglet ouvert (l'élément dont on voit les sorts ; null = « Autres »).
 var element_affiche: Element = null
 var sous_onglet_choisi: bool = false
+# Les coups débloqués que le joueur n'avait pas encore vus (marqués « Nouveau » dans ce menu).
+var coups_nouveaux := PackedStringArray()
 
 @onready var boite: VBoxContainer = $Defilement/Centre/Panneau/Boite
 @onready var bouton_onglet_armes: Button = $Defilement/Centre/Panneau/Boite/Onglets/BoutonArmes
@@ -82,6 +84,9 @@ func ouvrir() -> void:
 	# Pause : le hub s'arrête, sauf ce menu (réglé sur « Process > Mode : Always »).
 	get_tree().paused = true
 	visible = true
+	# Les nouveaux coups sont marqués « Nouveau » pendant ce passage, puis comptent comme vus
+	# (l'icône ⚔ du HUD et le « ! » au-dessus du maître d'armes disparaissent).
+	coups_nouveaux = Progression.nouveaux_coups(true)
 	_montrer_onglet(false)
 	# On ouvre sur l'arme équipée.
 	_choisir_arme(Progression.arme_choisie(catalogue))
@@ -271,6 +276,8 @@ func _rafraichir(message: String) -> void:
 				bouton.add_theme_color_override("font_color", COULEUR_CHOISIE)
 			if coup.attaque.description != "":
 				bouton.text += "\n" + coup.attaque.description
+			if coup.attaque.resource_path in coups_nouveaux:
+				bouton.text = "✨ " + bouton.text
 			bouton.pressed.connect(_placer_coup.bind(coup.attaque))
 		else:
 			bouton.text = "Verrouillé : %s\nDébloqué à %d utilisations" % [

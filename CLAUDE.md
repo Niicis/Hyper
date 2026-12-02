@@ -205,6 +205,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `CercleApparition`), `Ennemi.echelle_corps` = taille normale du corps.
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
+- Coup débloqué : `interface/notification_nouveaute.gd` (nœud du HUD, en haut à droite, écoute
+  `Progression.coup_debloque` / `nouveautes_changees`) ; `Progression.nouveaux_coups(marquer_vus)` (section
+  `nouveautes` de la sauvegarde), vidée à l'ouverture du menu du maître d'armes (« ! » au-dessus de lui).
+  `progression.gd` est à 20 fonctions publiques (limite gdlint) : ajouter plutôt des fonctions privées.
 - `interface/hud.gd` approche la limite de 1000 lignes de gdlint : avant d'y ajouter beaucoup, en extraire
   une partie dans un script à part (comme `inventaire.gd`).
 - Après une grosse mise à jour (beaucoup de nouveaux `class_name`), rappeler de FERMER Godot avant le Pull

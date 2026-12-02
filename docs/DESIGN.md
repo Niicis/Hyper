@@ -127,7 +127,10 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   placé change de place) ou de **retirer** un coup (le combo garde au moins un coup).
 - Seule l'utilisation fait progresser une arme (d'autres facteurs pourront s'ajouter plus tard).
 - La progression est **sauvegardée sur l'appareil**, pour toujours (fichier `user://progression.cfg`).
-- Un coup débloqué en partie est annoncé à l'écran, et rappelé dans le tableau de fin de partie.
+- Un coup débloqué en partie est annoncé **discrètement** (étape 142, demande du 02/12/2026) : son nom
+  s'affiche **en haut à droite** pendant 3 s puis s'efface ; il reste une **petite icône « ⚔ ! »** dans ce coin,
+  et un **« ! » jaune flotte au-dessus du maître d'armes** dans le hub, tant que le coup n'a pas été vu dans
+  son menu (il y est marqué ✨). Le coup est aussi rappelé dans le tableau de fin de partie.
 
 ### Sorts
 - **Un seul sort à la fois**, lancé avec **L**, la **molette** ou **RB**, puis un temps de recharge.

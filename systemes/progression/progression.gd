@@ -16,10 +16,14 @@ extends Node
 signal coup_debloque(arme: Arme, attaque: Attaque)
 # Émis quand l'Essence change (gagnée ou dépensée).
 signal essence_changee(total: int)
+# Émis quand la liste des nouveautés à voir change (coup débloqué, ou vu chez le maître d'armes).
+signal nouveautes_changees
 
 const CHEMIN_SAUVEGARDE: String = "user://progression.cfg"
 # La liste de ce qu'on peut débloquer chez la Collectionneuse (et leurs prix).
 const CHEMIN_COLLECTION: String = "res://donnees/collection/catalogue.tres"
+# La section de la sauvegarde où l'on note les coups débloqués pas encore vus.
+const SECTION_NOUVEAUTES: String = "nouveautes"
 
 # ConfigFile : un petit fichier texte rangé en sections, du style
 # [epee]
@@ -65,8 +69,32 @@ func ajouter_utilisation(arme: Arme) -> void:
 	for coup in arme.coups:
 		if coup.utilisations_requises > avant and coup.utilisations_requises <= apres:
 			Statistiques.noter_coup_debloque(coup.attaque.nom)
+			_noter_nouveau_coup(coup.attaque)
 			sauvegarder()
 			coup_debloque.emit(arme, coup.attaque)
+			nouveautes_changees.emit()
+
+
+# --- Nouveautés à voir (icône ⚔ du HUD, « ! » au-dessus du maître d'armes) -------
+
+# Les coups débloqués que le joueur n'a pas encore vus chez le maître d'armes (chemins de leurs
+# fichiers). Avec « marquer_vus » vrai, on les note comme vus (la liste se vide ensuite).
+func nouveaux_coups(marquer_vus: bool = false) -> PackedStringArray:
+	var liste: PackedStringArray = donnees.get_value(
+		SECTION_NOUVEAUTES, "coups", PackedStringArray()
+	)
+	if marquer_vus and not liste.is_empty():
+		donnees.set_value(SECTION_NOUVEAUTES, "coups", PackedStringArray())
+		sauvegarder()
+		nouveautes_changees.emit()
+	return liste
+
+
+func _noter_nouveau_coup(attaque: Attaque) -> void:
+	var liste := nouveaux_coups()
+	if not attaque.resource_path in liste:
+		liste.append(attaque.resource_path)
+	donnees.set_value(SECTION_NOUVEAUTES, "coups", liste)
 
 
 func est_debloque(arme: Arme, coup: CoupDeblocable) -> bool:

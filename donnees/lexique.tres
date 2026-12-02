@@ -202,7 +202,7 @@ script = ExtResource("2_entree")
 categorie = "Personnages du hub"
 titre = "Le maître d'armes"
 icone = "⚔"
-texte = "Choisis ton arme, compose ton combo (les coups se débloquent en jouant) et ton sort de départ."
+texte = "Choisis ton arme, compose ton combo (les coups se débloquent en jouant) et ton sort de départ. Un « ! » au-dessus de lui (et « ⚔ ! » en haut à droite) : un nouveau coup t'attend."
 
 [sub_resource type="Resource" id="Entree_28"]
 script = ExtResource("2_entree")

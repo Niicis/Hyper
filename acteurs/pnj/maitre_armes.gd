@@ -2,6 +2,7 @@
 # Le maître d'armes, un personnage (PNJ) du hub. Quand le joueur est à côté de
 # lui, un texte l'invite à parler ; avec le bouton « interagir » (E ou B, ou le
 # bouton tactile), il ouvre le menu des armes : avancement de chaque arme et choix du combo.
+# Un « ! » flotte au-dessus de lui tant qu'un coup débloqué n'a pas été vu dans son menu.
 extends StaticBody3D
 
 const TEXTE_INVITE: String = "E ou B : parler"
@@ -11,6 +12,7 @@ var joueur_proche: bool = false
 @onready var zone_dialogue: Area3D = $ZoneDialogue
 @onready var invite: Label3D = $Invite
 @onready var menu: MenuArmes = $MenuArmes
+@onready var nouveaute: Label3D = $Nouveaute
 
 
 func _ready() -> void:
@@ -19,6 +21,8 @@ func _ready() -> void:
 	invite.visible = false
 	zone_dialogue.body_entered.connect(_quand_un_corps_entre)
 	zone_dialogue.body_exited.connect(_quand_un_corps_sort)
+	Progression.nouveautes_changees.connect(_mettre_a_jour_nouveaute)
+	_mettre_a_jour_nouveaute()
 
 
 # Quand le menu est ouvert, le jeu est en pause : cette fonction ne tourne plus.
@@ -29,6 +33,10 @@ func _process(_delta: float) -> void:
 		invite.text = texte
 	if peut_interagir() and Input.is_action_just_pressed("interagir"):
 		menu.ouvrir()
+
+
+func _mettre_a_jour_nouveaute() -> void:
+	nouveaute.visible = not Progression.nouveaux_coups().is_empty()
 
 
 func peut_interagir() -> bool:

@@ -2490,3 +2490,24 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   (`ennemi.etat == Ennemi.Etat.MORT`).
 - **Chercher dans tout un groupe** : `get_nodes_in_group("ennemis")` donne tous les ennemis de la salle,
   où qu'ils soient ; `statuts.cumuls_de(...)` dit combien de charges de foudre chacun porte.
+
+---
+
+## Étape 142 : Une notification discrète pour les nouveaux coups
+
+**Ce qu'on a fait**
+- Quand un coup d'arme se débloque en partie, son nom s'affiche **en haut à droite** (« Nouveau coup :
+  Percée ») pendant 3 s, puis s'efface en douceur. Plus de grand message au milieu de l'écran.
+- Il reste une **petite icône « ⚔ ! »** dans ce coin, et dans le hub un **« ! » jaune flotte au-dessus du
+  maître d'armes**. Les deux disparaissent dès qu'on ouvre son menu, où le nouveau coup est marqué **✨**.
+- C'est **sauvegardé** : si tu quittes le jeu avant d'aller voir le maître d'armes, le « ! » est encore là
+  la fois suivante.
+
+**Notions apprises**
+- **Un nœud qui se débrouille seul** : `notification_nouveaute.gd` se branche lui-même sur les signaux de
+  la Progression (`coup_debloque`, `nouveautes_changees`). Le HUD n'a qu'à le contenir : son script
+  (près de la limite des 1000 lignes) a même perdu quelques lignes.
+- **Un signal pour prévenir tout le monde** : quand la liste des nouveautés change, `nouveautes_changees`
+  est émis ; l'icône du HUD et le « ! » du maître d'armes l'écoutent et se mettent à jour.
+- **Un Tween** : `create_tween()` enchaîne une attente (3 s), puis un fondu de l'opacité (`modulate:a`
+  jusqu'à 0), puis cache le texte.

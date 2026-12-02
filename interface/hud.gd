@@ -148,7 +148,6 @@ func _ready() -> void:
 	case_aide_visee.toggled.connect(Options.definir_aide_visee)
 	case_tremblement.toggled.connect(Options.definir_tremblement_ecran)
 	commandes_tactiles.pause_demandee.connect(ouvrir_pause)
-	Progression.coup_debloque.connect(_quand_coup_debloque)
 	Progression.essence_changee.connect(_afficher_essence)
 	_afficher_essence(Progression.essence())
 	# La forme de l'écran ou la façon de jouer change : on réorganise l'affichage.
@@ -248,11 +247,6 @@ func _afficher_sort(sort: Sort) -> void:
 
 
 # --- Annonces ------------------------------------------------------------------
-
-func _quand_coup_debloque(_arme: Arme, attaque: Attaque) -> void:
-	var texte := "Nouveau coup débloqué : %s !" % attaque.nom
-	_annoncer(texte + "\nÉquipe-le chez le maître d'armes, dans le hub.")
-
 
 # Pour les autres nœuds du jeu (ex. le mini-boss qui s'énerve).
 # « taille » : la taille du texte (0 = la taille habituelle ; plus grand pour M le Maudit).

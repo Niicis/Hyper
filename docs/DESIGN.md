@@ -175,6 +175,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | 🧲 Aimant brutal (étape 104) | Effet déclenché | Chaque ennemi **déplacé** par le joueur (repoussé ou attiré par le vent : combo, Bourrasque ; poussé par la Roulade tempête ; ou un coup de recul 14 ou plus) subit **20 dégâts** | 90 |
 | 💍 Anneau des marées (étape 113) | Effet déclenché | Quand le **dernier coup du combo** touche un ennemi, **3 gouttes d'eau** jaillissent de lui (pour chaque ennemi touché) et filent vers les ennemis les plus proches | 90 |
 | 💙 Source vive (étape 85) | Effet déclenché | À **chaque soin reçu** (orbe, Sangsue, Coupe, Vigueur...), une **goutte d'eau** jaillit du joueur et file vers l'ennemi le plus proche (6 dégâts ; 15 m au plus ; une goutte toutes les 0,3 s au plus) | 90 |
+| 🩹 Baume du guérisseur (étape 118) | Soin | **Chaque soin reçu rend 1 PV de plus** (orbes d'eau, fontaine, Coupe, Sangsue, Vigueur...) ; le « +PV » affiché en tient compte | 70 |
 | 🪄 Baguette vorace | Sort | Chaque ennemi que le joueur **achève** retire de l'attente de son sort **30 % de la recharge totale** (ex. Boule de feu, 12 s : 3,6 s de moins ; depuis l'étape 90, avant : 1 utilisation rendue) | 90 |
 | 📜 Parchemin d'écho | Sort | Les **sorts offensifs** ont **une utilisation de plus** (Torrent : 3 ; boule de feu, bourrasque : 2). Sans effet sur un sort d'amélioration (Surcharge) ; proposé seulement si le sort actuel est offensif | 90 |
 | 🌀 Œil du cyclone | Élémentaire | Vent : recul +50 % | 60 |
@@ -210,7 +211,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Fiole d'averse | 35 |
   | Gantelets de force | 35 |
   | Baguette vorace | 40 |
-  | Écaille de dragon, Cœur de volcan, Source vive, Marteau sonnant, Chandelle infernale, Éclat de rage, Aimant brutal, Anneau des marées | 35 |
+  | Écaille de dragon, Cœur de volcan, Source vive, Marteau sonnant, Chandelle infernale, Éclat de rage, Aimant brutal, Anneau des marées, Baume du guérisseur | 35 |
   | Sort Surcharge | 40 |
 - **Au départ** : l'épée et le sort Boule de feu seulement, **aucun objet**. Les bonus d'éléments
   (cartes de niveau) restent tous disponibles.

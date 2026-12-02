@@ -32,8 +32,9 @@ func _quand_un_corps_entre(corps: Node3D) -> void:
 		return
 	utilisee = true
 	var montant := joueur.points_de_vie.maximum * part_soignee
-	if joueur.soigner(montant, true):
-		ChiffreDegats.afficher(joueur, montant, COULEUR_SOIN)
+	var rendu := joueur.soigner(montant, true)
+	if rendu > 0.0:
+		ChiffreDegats.afficher(joueur, rendu, COULEUR_SOIN)
 	# La fontaine est vide : elle change de couleur.
 	materiau_eau.albedo_color = COULEUR_VIDE
 	materiau_eau.emission_enabled = false

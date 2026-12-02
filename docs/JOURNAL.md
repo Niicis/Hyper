@@ -2112,3 +2112,16 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Un script refusé ne fait pas planter la scène** : le nœud est là, ses enfants aussi (l'invite
   « E ou B : parler » s'affiche), mais son code ne tourne pas. Quand un personnage « ne répond pas »,
   il faut d'abord chercher une erreur de script dans le journal (log) du jeu.
+
+---
+
+## Étape 118 : Le Baume du guérisseur
+
+**Ce qu'on a fait**
+- Nouvel objet **🩹 Baume du guérisseur** (coffres, Shopper ; 35 Essence chez la Collectionneuse) :
+  chaque soin reçu rend **1 PV de plus**. Le « +PV » vert affiche le vrai total.
+
+**Notions apprises**
+- **Une fonction qui renvoie plus qu'un oui/non** : `Joueur.soigner()` renvoyait « vrai » si le soin avait
+  eu lieu. Elle renvoie maintenant **le nombre de PV rendus** (0 s'il n'a pas eu lieu). Ceux qui soignent
+  affichent ce nombre : ils n'ont pas besoin de connaître le Baume pour afficher le bon chiffre.

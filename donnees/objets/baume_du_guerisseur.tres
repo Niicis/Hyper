@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ObjetSoinEnPlus" format=3 uid="uid://b4tkl5rtp5ytl"]
+
+[ext_resource type="Script" uid="uid://bi6wqoby4va2n" path="res://systemes/objets/objet_soin_en_plus.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+soin_en_plus = 1.0
+prix = 70
+nom = "Baume du guérisseur"
+description = "Chaque soin que tu reçois te rend 1 PV de plus (orbes d'eau, fontaine, objets...)."
+couleur = Color(1, 0.8, 0.85, 1)
+icone = "🩹"

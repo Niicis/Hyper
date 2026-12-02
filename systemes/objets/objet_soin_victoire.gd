@@ -10,5 +10,6 @@ const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 
 
 func quand_ennemi_vaincu(joueur: Joueur, _ennemi: Node3D) -> void:
-	if joueur.soigner(soin):
-		ChiffreDegats.afficher(joueur, soin, COULEUR_SOIN)
+	var rendu := joueur.soigner(soin)
+	if rendu > 0.0:
+		ChiffreDegats.afficher(joueur, rendu, COULEUR_SOIN)

@@ -67,6 +67,8 @@ var facteur_degats: float = 1.0
 var facteur_degats_indirects: float = 1.0
 var bonus_vitesse: float = 0.0
 var facteur_recharge: float = 1.0
+# Points de vie rendus EN PLUS à chaque soin reçu (objet « Baume du guérisseur »).
+var soin_en_plus: float = 0.0
 # L'or de la partie (il repart à zéro à chaque partie).
 var or_possede: int = 0
 # Vitesse due à un coup reçu ; elle diminue toute seule.
@@ -338,25 +340,27 @@ func notifier_statut_pose(ennemi: Ennemi, statut: Statut) -> void:
 
 # Rend des points de vie au joueur. Les soins des fontaines ne comptent pas
 # dans les statistiques (« soins reçus hors fontaine »).
-# Renvoie vrai si le soin a eu lieu (faux s'il est mort, ou sous « Anti-soin ») : celui qui
-# soigne n'affiche son « +PV » vert que dans ce cas.
-func soigner(montant: float, depuis_fontaine: bool = false) -> bool:
+# Les objets peuvent ajouter des PV à chaque soin (soin_en_plus).
+# Renvoie les PV rendus, ou 0 si le soin n'a pas eu lieu (mort, ou sous « Anti-soin ») : celui
+# qui soigne n'affiche son « +PV » vert que si c'est plus que 0.
+func soigner(montant: float, depuis_fontaine: bool = false) -> float:
 	if est_mort:
-		return false
+		return 0.0
 	if statuts.bloque_les_soins():
 		# Un petit rappel (pas plus d'une fois par demi-seconde).
 		var maintenant := Time.get_ticks_msec()
 		if maintenant - dernier_rappel_anti_soin > 500:
 			dernier_rappel_anti_soin = maintenant
 			ChiffreDegats.afficher_texte(self, "Anti-soin", COULEUR_ANTI_SOIN)
-		return false
-	points_de_vie.soigner(montant)
+		return 0.0
+	var total := montant + soin_en_plus
+	points_de_vie.soigner(total)
 	if not depuis_fontaine:
-		Statistiques.noter_soin(montant)
+		Statistiques.noter_soin(total)
 	# Les objets peuvent réagir au soin (ex. la Source vive lance une goutte).
 	for objet in objets:
-		objet.quand_soigne(self, montant)
-	return true
+		objet.quand_soigne(self, total)
+	return total
 
 
 # Appelée par une attaque ennemie qui nous touche.

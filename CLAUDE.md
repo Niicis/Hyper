@@ -58,8 +58,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   M le Maudit : `partie._le_maudit_surgit()` au contact d'une porte (`chance_maudit`, `scene_maudit`),
   `_ouvrir_portes()` / `types_portes` pour les rouvrir ; `Maudit extends Boss` (`acteurs/ennemis/maudit.gd`),
   `ZoneMaudite`, élément `malediction.tres` → statut `anti_soin.tres` (`Statut.bloque_soins`,
-  `Statuts.bloque_les_soins()`) ; `Joueur.soigner()` renvoie vrai si le soin a eu lieu (n'afficher le
-  « +PV » que dans ce cas) ; `Salle.point_loin_de()`.
+  `Statuts.bloque_les_soins()`) ; `Joueur.soigner()` renvoie les PV rendus (0 si pas de soin ; afficher
+  ce nombre, il compte `Joueur.soin_en_plus`) ; `Salle.point_loin_de()`.
 - Hub : Voyageur D.D (`acteurs/pnj/voyageur.gd`, objets retirés : `ObjetsRetires`, filtrés dans
   `CatalogueBonus.disponibles_pour`) ; Zango le Dozo (bestiaire lu dans les `Monde` ; chaque ennemi a un
   `nom_bestiaire` : le remplir pour tout nouvel ennemi). `Attaque.categorie` (ex. &"eau") et

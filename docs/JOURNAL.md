@@ -2387,3 +2387,27 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   statistiques, étiquette au-dessus de l'ennemi) marche donc tout seul.
 - **Éviter de « cacher » une variable** : dans `Ennemi`, une variable s'appelle déjà `attaque` (l'attaque
   de l'ennemi). Dans la nouvelle fonction, on nomme celle du coup `son_attaque`, pour ne pas les confondre.
+
+---
+
+## Étape 136 : Nouveau coup d'épée, la Traversée
+
+**Ce qu'on a fait**
+- **Traversée** (débloquée à **1000 utilisations**) : le personnage fait une **roulade invincible** vers
+  l'ennemi le plus proche devant lui (jusqu'à 5 m), **passe à travers** et atterrit **dans son dos**. Il se
+  retourne aussitôt et frappe (**15 dégâts**, arc de 140°). Sans ennemi devant, il roule de 3 m, puis frappe
+  vers l'arrière.
+- Les murs arrêtent toujours la roulade (on ne traverse que les ennemis).
+- Nouveaux réglages des coups : **Traverse La Cible**, **Portee Traversee**, **Roulade Sans Cible**.
+
+**Notions apprises**
+- **Les exceptions de collision** : `add_collision_exception_with(autre)` dit à un corps d'ignorer un autre
+  corps. On l'ajoute dans les deux sens (joueur → ennemi et ennemi → joueur), pour chaque ennemi, au
+  début de la roulade ; on les retire toutes à la fin du coup (`remove_collision_exception_with`).
+- **Toujours « ranger » ce qu'on a changé** : invulnérabilité et exceptions sont retirées à la fin du coup,
+  mais aussi si le coup est interrompu (changement de salle, mort). Sinon le joueur pourrait rester
+  invincible, ou traverser les ennemis pour toujours.
+- **Atterrir derrière un gros ennemi** : on lit le rayon de sa forme de collision (une capsule de 0,9 m
+  pour un boss, 0,45 m pour un ennemi normal) pour savoir où se poser.
+- **`atan2()` pour se retourner** : regarder dans une direction `d`, c'est `atan2(-d.x, -d.z)` ; regarder
+  dans la direction opposée, c'est `atan2(d.x, d.z)`.

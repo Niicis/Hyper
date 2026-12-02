@@ -26,6 +26,10 @@ const COULEUR_CHARGE: Color = Color(1.0, 0.55, 0.1)
 # Hauteur (m) d'où partent les projectiles, et distance devant le joueur.
 const HAUTEUR_TIR: float = 1.1
 const DISTANCE_TIR: float = 0.7
+# La Traversée : l'ennemi traversé est cherché dans ce cône devant soi (en degrés), et on
+# atterrit à cette distance (m) au-delà de son bord.
+const ANGLE_TRAVERSEE: float = 120.0
+const DISTANCE_DERRIERE: float = 0.9
 
 ## L'arme utilisée si rien n'a été choisi chez le maître d'armes.
 @export var arme: Arme
@@ -64,6 +68,12 @@ var frappe_en_cours: int = 0
 var attaque_a_touche: bool = false
 # Les dégâts de l'attaque en cours sont multipliés par ce nombre (objets : la Force...).
 var multiplicateur_degats: float = 1.0
+# La Traversée (un coup qui roule à travers un ennemi) : en cours ?, direction et longueur de
+# la roulade, et les corps qu'on traverse (exceptions de collision, à retirer à la fin).
+var traversee_en_cours: bool = false
+var direction_traversee: Vector3 = Vector3.ZERO
+var distance_traversee: float = 0.0
+var corps_traverses: Array[PhysicsBody3D] = []
 var materiau_lame := StandardMaterial3D.new()
 
 # « @onready » : la valeur est récupérée quand le nœud est prêt.
@@ -225,6 +235,8 @@ func _lancer(attaque: Attaque, enchainable: bool, partie: Arme.Partie) -> void:
 	multiplicateur_degats = Objet.multiplicateur_attaque_lancee(joueur, false)
 	joueur.facteur_vitesse = attaque.facteur_deplacement
 	_changer_etat(Etat.PREPARATION)
+	if attaque.traverse_la_cible:
+		_commencer_traversee(attaque)
 
 
 func _changer_etat(nouvel_etat: Etat) -> void:
@@ -242,7 +254,11 @@ func _avancer_attaque(delta: float) -> void:
 	var attaque := attaque_en_cours
 	match etat:
 		Etat.PREPARATION:
+			if traversee_en_cours:
+				_rouler_pendant_traversee(attaque, vitesse_attaque)
 			if temps_dans_etat >= attaque.duree_preparation:
+				if traversee_en_cours:
+					_retourner_apres_traversee()
 				# Le coup part : on fige l'orientation pendant qu'il frappe.
 				joueur.peut_tourner = false
 				_changer_etat(Etat.ACTIVE)
@@ -264,6 +280,7 @@ func _avancer_attaque(delta: float) -> void:
 			if temps_dans_etat >= attaque.duree_active:
 				joueur.elan = Vector3.ZERO
 				joueur.peut_tourner = true
+				_finir_traversee()
 				_changer_etat(Etat.RECUPERATION)
 		Etat.RECUPERATION:
 			# La spéciale demandée pendant le coup part tout de suite (avant la suite du combo).
@@ -277,6 +294,7 @@ func _avancer_attaque(delta: float) -> void:
 
 func _terminer_attaque() -> void:
 	demande_speciale = false
+	_finir_traversee()
 	_changer_etat(Etat.LIBRE)
 	attaque_en_cours = null
 	joueur.facteur_vitesse = 1.0
@@ -476,3 +494,109 @@ func interrompre() -> void:
 # Où en est-on de l'état actuel : 0 = au début, 1 = à la fin.
 func _progression(duree: float) -> float:
 	return clampf(temps_dans_etat / maxf(duree, 0.001), 0.0, 1.0)
+
+
+# --- La Traversée (réglage « Traverse La Cible » d'une attaque) ---
+
+# Début du coup : on choisit l'ennemi à traverser (le plus proche devant soi), on se tourne
+# vers lui, on devient invulnérable et on ne se cogne plus aux ennemis.
+func _commencer_traversee(attaque: Attaque) -> void:
+	var devant := joueur.direction_regard()
+	devant.y = 0.0
+	direction_traversee = devant.normalized()
+	distance_traversee = attaque.roulade_sans_cible
+	var cible := _ennemi_a_traverser(attaque.portee_traversee)
+	if cible != null:
+		var vers_cible := cible.global_position - joueur.global_position
+		vers_cible.y = 0.0
+		direction_traversee = vers_cible.normalized()
+		# On atterrit au-delà de l'ennemi : son centre, puis son rayon, puis un peu plus.
+		distance_traversee = vers_cible.length() + _rayon_au_sol(cible) + DISTANCE_DERRIERE
+	joueur.rotation.y = atan2(-direction_traversee.x, -direction_traversee.z)
+	joueur.peut_tourner = false
+	joueur.invulnerable = true
+	traversee_en_cours = true
+	# Les « exceptions de collision » : le joueur et les ennemis se traversent (dans les deux
+	# sens). Les murs, eux, arrêtent toujours la roulade.
+	for noeud in joueur.get_tree().get_nodes_in_group(GROUPE_CIBLES):
+		var corps := noeud as PhysicsBody3D
+		if corps != null:
+			joueur.add_collision_exception_with(corps)
+			corps.add_collision_exception_with(joueur)
+			corps_traverses.append(corps)
+
+
+# Pendant la préparation du coup : la roulade (le corps fait un tour vers l'avant).
+# Vitesse = distance / temps (× vitesse d'attaque : plus rapide, même distance).
+func _rouler_pendant_traversee(attaque: Attaque, vitesse_attaque: float) -> void:
+	var duree := maxf(attaque.duree_preparation, 0.01)
+	joueur.elan = direction_traversee * (distance_traversee / duree * vitesse_attaque)
+	joueur.corps.rotation.x = -TAU * _progression(duree)
+
+
+# Fin de la roulade : on s'arrête et on se retourne vers l'ennemi traversé, pour frapper.
+func _retourner_apres_traversee() -> void:
+	joueur.elan = Vector3.ZERO
+	joueur.corps.rotation.x = 0.0
+	# Regarder vers « -direction » : l'inverse de l'angle de la roulade.
+	joueur.rotation.y = atan2(direction_traversee.x, direction_traversee.z)
+
+
+# Fin du coup (ou coup interrompu) : on redevient vulnérable et solide.
+func _finir_traversee() -> void:
+	if not traversee_en_cours:
+		return
+	traversee_en_cours = false
+	joueur.invulnerable = false
+	joueur.corps.rotation.x = 0.0
+	for corps in corps_traverses:
+		# is_instance_valid() : l'ennemi a peut-être été vaincu (et supprimé) entre-temps.
+		if is_instance_valid(corps):
+			joueur.remove_collision_exception_with(corps)
+			corps.remove_collision_exception_with(joueur)
+	corps_traverses.clear()
+
+
+# L'ennemi le plus proche devant soi (dans le cône ANGLE_TRAVERSEE), à moins de « portee » m.
+func _ennemi_a_traverser(portee: float) -> Node3D:
+	var devant := joueur.direction_regard()
+	devant.y = 0.0
+	devant = devant.normalized()
+	var meilleur: Node3D = null
+	var distance_min := portee + Attaque.RAYON_CIBLE
+	for noeud in joueur.get_tree().get_nodes_in_group(GROUPE_CIBLES):
+		var ennemi := noeud as Node3D
+		if ennemi == null:
+			continue
+		# Un ennemi qu'on ne peut pas toucher (spectre intangible...) ne compte pas.
+		if ennemi.has_method("peut_etre_touche") and not ennemi.call("peut_etre_touche"):
+			continue
+		var vers := ennemi.global_position - joueur.global_position
+		vers.y = 0.0
+		var distance := vers.length()
+		if distance < 0.01 or distance >= distance_min:
+			continue
+		if rad_to_deg(devant.angle_to(vers / distance)) <= ANGLE_TRAVERSEE / 2.0:
+			distance_min = distance
+			meilleur = ennemi
+	return meilleur
+
+
+# Le rayon d'un ennemi au sol, lu dans sa forme de collision (nœud « Collision ») :
+# un boss est plus large, on atterrit plus loin. 0,5 m si on ne trouve rien.
+func _rayon_au_sol(corps: Node3D) -> float:
+	var collision := corps.get_node_or_null("Collision") as CollisionShape3D
+	if collision == null or collision.shape == null:
+		return 0.5
+	var echelle := collision.global_transform.basis.get_scale().x
+	var forme := collision.shape
+	if forme is CapsuleShape3D:
+		return (forme as CapsuleShape3D).radius * echelle
+	if forme is SphereShape3D:
+		return (forme as SphereShape3D).radius * echelle
+	if forme is CylinderShape3D:
+		return (forme as CylinderShape3D).radius * echelle
+	if forme is BoxShape3D:
+		var taille := (forme as BoxShape3D).size
+		return maxf(taille.x, taille.z) / 2.0 * echelle
+	return 0.5

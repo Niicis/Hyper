@@ -75,6 +75,17 @@ const RAYON_CIBLE: float = 0.4
 ## Vitesse de déplacement autorisée pendant l'attaque (0 = immobile, 1 = normale).
 @export_range(0.0, 1.0) var facteur_deplacement: float = 0.2
 
+@export_group("Traversée")
+## Si coché : pendant la préparation, le joueur ROULE à travers l'ennemi le plus proche devant lui
+## (invulnérable, il passe à travers les ennemis) et atterrit dans son dos ; puis il se retourne
+## et le coup part vers l'arrière, sur cet ennemi (ex. la Traversée). Pour le joueur.
+## La durée de la roulade = « Duree Preparation ».
+@export var traverse_la_cible: bool = false
+## Distance (m) jusqu'à laquelle un ennemi devant soi peut être traversé.
+@export var portee_traversee: float = 5.0
+## Longueur de la roulade (m) quand aucun ennemi n'est devant.
+@export var roulade_sans_cible: float = 3.0
+
 @export_group("Projectile")
 ## Si renseigné, l'attaque tire ce projectile (une flèche...) au lieu de frapper au corps à corps.
 @export var scene_projectile: PackedScene

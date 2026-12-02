@@ -116,7 +116,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   effet spécial d'un coup, affiché chez le maître d'armes. `Attaque.nombre_frappes` (joueur) : la phase
   active est coupée en frappes, `cibles_touchees` vidée à chaque frappe (`attaque_a_touche` pour la 1re).
   `Attaque.statut_pose` / `duree_statut_pose` : statut posé par le coup (Coup de pommeau → Étourdi),
-  via `Ennemi._poser_statut_du_coup()`, sauf si `interrompu_par_les_coups` est faux. Tous les projectiles
+  via `Ennemi._poser_statut_du_coup()`, sauf si `interrompu_par_les_coups` est faux.
+  `Attaque.traverse_la_cible` (Traversée) : roulade pendant la préparation (`combat_joueur._commencer_traversee()`,
+  `joueur.invulnerable`, exceptions de collision joueur/ennemis retirées par `_finir_traversee()`). Tous les projectiles
   sont dans le groupe `Projectile.GROUPE` ; `Attaque.annule_projectiles` (Bourrasque) les dissipe. `Arme.taille_lame`
   et `couleur_lame` règlent l'arme tenue en main.
 - Les ressources (`epee.tres`, attaques des ennemis) sont partagées entre toutes les instances :

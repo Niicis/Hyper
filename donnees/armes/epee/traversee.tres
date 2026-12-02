@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://cqfy7v8btudqp"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Traversée"
+description = "Roule à travers l'ennemi devant toi (invincible), puis frappe dans son dos."
+degats = 15.0
+recul = 6.0
+portee = 2.2
+angle = 140.0
+duree_preparation = 0.3
+duree_active = 0.12
+duree_recuperation = 0.35
+avancee = 0.0
+facteur_deplacement = 0.0
+traverse_la_cible = true
+portee_traversee = 5.0
+roulade_sans_cible = 3.0
+couleur = Color(0.7, 0.85, 1, 1)
+balayage_inverse = false

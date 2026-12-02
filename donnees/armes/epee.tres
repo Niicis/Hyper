@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://dssp0ad302oew" path="res://donnees/armes/epee/double_entaille.tres" id="14_double_entaille"]
 [ext_resource type="Resource" uid="uid://d14ahshlxumnp" path="res://donnees/armes/epee/retraite_tranchante.tres" id="15_retraite_tranchante"]
 [ext_resource type="Resource" uid="uid://b3sa6bjglu18g" path="res://donnees/armes/epee/coup_de_pommeau.tres" id="16_coup_de_pommeau"]
+[ext_resource type="Resource" uid="uid://cqfy7v8btudqp" path="res://donnees/armes/epee/traversee.tres" id="17_traversee"]
 
 [sub_resource type="Resource" id="Coup_taille"]
 script = ExtResource("3_coup_deblocable")
@@ -70,6 +71,11 @@ script = ExtResource("3_coup_deblocable")
 attaque = ExtResource("16_coup_de_pommeau")
 utilisations_requises = 850
 
+[sub_resource type="Resource" id="Coup_traversee"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("17_traversee")
+utilisations_requises = 1000
+
 [sub_resource type="Resource" id="Resource_tourbillon"]
 script = ExtResource("1_attaque")
 nom = "Tourbillon"
@@ -107,7 +113,7 @@ nom = "Épée"
 description = "Corps à corps : coups en arc, tourbillon tout autour de soi, estoc en avant."
 identifiant = "epee"
 combo = Array[ExtResource("1_attaque")]([ExtResource("4_taille"), ExtResource("6_coup_puissant")])
-coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_taille"), SubResource("Coup_coup_puissant"), SubResource("Coup_fente"), SubResource("Coup_moulinet"), SubResource("Coup_ecrasement"), SubResource("Coup_percee"), SubResource("Coup_marque_elementaire"), SubResource("Coup_onde_tranchante"), SubResource("Coup_double_entaille"), SubResource("Coup_retraite_tranchante"), SubResource("Coup_coup_de_pommeau")])
+coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_taille"), SubResource("Coup_coup_puissant"), SubResource("Coup_fente"), SubResource("Coup_moulinet"), SubResource("Coup_ecrasement"), SubResource("Coup_percee"), SubResource("Coup_marque_elementaire"), SubResource("Coup_onde_tranchante"), SubResource("Coup_double_entaille"), SubResource("Coup_retraite_tranchante"), SubResource("Coup_coup_de_pommeau"), SubResource("Coup_traversee")])
 delai_enchainement = 0.6
 attaque_chargee = SubResource("Resource_tourbillon")
 duree_charge = 0.45

@@ -118,6 +118,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Double entaille | 600 | **2 frappes** rapides dans le même coup (2 × 6 dégâts) : 2 cumuls d'élément, et les objets « à chaque coup » agissent deux fois |
   | Retraite tranchante | 700 | frappe en arc (140°, 9 dégâts) en **reculant de 2,5 m** : frapper puis se mettre hors de portée |
   | Coup de pommeau | 850 | tout petit coup (4 dégâts, 1,5 m) qui **étourdit 0,6 s** ; pas les ennemis qui résistent aux interruptions (boss, mini-boss, golem de glace). Réveille l'Éclat de rage, doublé par le Marteau sonnant |
+  | Traversée | 1000 | une **roulade invincible** à travers l'ennemi le plus proche devant soi (5 m, cône de 120°) : on passe à travers les ennemis et on atterrit **dans son dos**, puis on se retourne et on frappe (15 dégâts, arc de 140°). Sans ennemi devant : roulade de 3 m, puis la frappe vers l'arrière |
   Seuils volontairement rapides pour tester ; à ralentir au peaufinage.
 - Le **niveau** d'une arme = 1 + le nombre de coups débloqués par l'utilisation.
 - Un **combo contient au plus 3 coups, tous différents**.

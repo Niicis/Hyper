@@ -7,7 +7,6 @@
 [ext_resource type="Resource" uid="uid://c21aaqqpa6lbl" path="res://donnees/salles/fontaine.tres" id="5_fontaine"]
 [ext_resource type="Resource" uid="uid://dhm7jt2fwbnbs" path="res://donnees/salles/glacier/tresor.tres" id="6_tresor"]
 [ext_resource type="Resource" uid="uid://bwihl6miisv3f" path="res://donnees/salles/glacier/combat_dore.tres" id="8_combat_dore"]
-[ext_resource type="Resource" uid="uid://batctf8o4io4a" path="res://donnees/salles/glacier/combat_sagesse.tres" id="9_combat_sagesse"]
 [ext_resource type="Resource" uid="uid://cteu0kunhckpq" path="res://donnees/salles/glacier/boss.tres" id="7_boss"]
 [ext_resource type="PackedScene" uid="uid://blodxgethph8p" path="res://acteurs/ennemis/loup_alpha.tscn" id="20_mini_boss"]
 
@@ -44,7 +43,7 @@ script = ExtResource("1_script")
 nom = "Le Glacier"
 nombre_salles = 6
 type_premiere_salle = ExtResource("5_fontaine")
-types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine"), ExtResource("6_tresor"), ExtResource("8_combat_dore"), ExtResource("9_combat_sagesse")])
+types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine"), ExtResource("6_tresor"), ExtResource("8_combat_dore")])
 type_boss = ExtResource("7_boss")
 mini_boss = ExtResource("20_mini_boss")
 multiplicateur_vie_ennemis = 1.5

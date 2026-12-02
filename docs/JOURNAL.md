@@ -2411,3 +2411,16 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   pour un boss, 0,45 m pour un ennemi normal) pour savoir où se poser.
 - **`atan2()` pour se retourner** : regarder dans une direction `d`, c'est `atan2(-d.x, -d.z)` ; regarder
   dans la direction opposée, c'est `atan2(d.x, d.z)`.
+
+---
+
+## Étape 137 : Plus de Combat de sagesse
+
+**Ce qu'on a fait**
+- Les salles **Combat de sagesse** (expérience × 1,5) sont supprimées des 3 mondes, et du Lexique.
+  Le **Combat doré** (or × 2) reste.
+
+**Notions apprises**
+- **Retirer un type de salle** : chaque monde (`donnees/mondes/*.tres`) a une liste `types_au_choix`.
+  On enlève la salle de cette liste, puis la ligne `ext_resource` qui la chargeait, et enfin le fichier
+  lui-même (`git rm`). Si on oubliait la liste, Godot chercherait un fichier qui n'existe plus.

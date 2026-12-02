@@ -383,8 +383,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Combat difficile | 3 vagues (3, 3, 4 ennemis), expérience ×1,5 | moyenne |
   | Fontaine de soin | pas de combat, rend 50 % des PV (une fois) | faible |
   | Salle au trésor | 2 vagues, puis un coffre : 1 objet parmi 3 | faible |
-  | Combat doré (étape 107 ; séparé en deux à l'étape 120, choix du 02/12/2026) | des ennemis comme un combat normal (vagues de 2 et 3), qui lâchent **2 fois plus d'or** | poids 1,5 |
-  | Combat de sagesse (étape 120) | des ennemis comme un combat normal, qui rapportent **1,5 fois plus d'expérience** | poids 1,5 |
+  | Combat doré (étape 107 ; le Combat de sagesse, créé à l'étape 120, a été supprimé à l'étape 137) | des ennemis comme un combat normal (vagues de 2 et 3), qui lâchent **2 fois plus d'or** | poids 1,5 |
   | **Coffre-fort de Midas** (étape 108, salle spéciale) | pas de combat : **2 coffres au trésor** + le **trésor de Midas** (coffre doré : on choisit **n'importe quel objet** du catalogue des trésors, pas encore possédé, dans une liste ; « Plus tard » pour revenir) | **1 chance sur 20** de remplacer une porte (jamais la porte du boss) |
 - Une fontaine compte comme une des 6 salles : c'est un choix entre se soigner et gagner de l'expérience.
 - Les salles de combat utilisent l'un des 3 plans (piliers, couloirs, salle ouverte), tiré au hasard.

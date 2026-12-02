@@ -41,8 +41,8 @@ func titre_famille() -> String:
 
 # Vrai si « a » se range avant « b » : d'abord par famille, puis par nom.
 static func avant(a: Bonus, b: Bonus) -> bool:
-	var rang_a := (a as Objet).rang_famille() if a is Objet else 99
-	var rang_b := (b as Objet).rang_famille() if b is Objet else 99
+	var rang_a: int = (a as Objet).rang_famille() if a is Objet else 99
+	var rang_b: int = (b as Objet).rang_famille() if b is Objet else 99
 	if rang_a != rang_b:
 		return rang_a < rang_b
 	return a.nom < b.nom

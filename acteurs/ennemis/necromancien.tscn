@@ -38,6 +38,7 @@ recharge_invocation = 6.0
 distance_fuite = 5.0
 distance_ideale = 9.0
 duree_abri = 3.0
+nom_bestiaire = "Nécromancien"
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)

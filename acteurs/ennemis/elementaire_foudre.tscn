@@ -5,3 +5,4 @@
 
 [node name="ElementaireFoudre" instance=ExtResource("1_base")]
 element = ExtResource("2_element")
+nom_bestiaire = "Élémentaire de foudre"

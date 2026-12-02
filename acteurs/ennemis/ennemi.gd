@@ -49,6 +49,9 @@ const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 ## Essence lâchée à sa mort, pendant une partie (la monnaie permanente).
 @export var essence_donnee: int = 1
 
+## Son nom, affiché dans le bestiaire de Zango le Dozo (hub).
+@export var nom_bestiaire: String = ""
+
 @export_group("Résistance")
 ## Si vrai, les gros coups du joueur (attaque chargée, spéciale, dernier coup du combo)
 ## interrompent son attaque et l'étourdissent un instant.

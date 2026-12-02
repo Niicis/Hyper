@@ -16,6 +16,7 @@ nom_annonce = "Le Champion des Ruines"
 seuil_colere = 0.0
 attaque_onde = null
 attaque_invocation = null
+nom_bestiaire = "Le Champion des Ruines"
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)

@@ -165,6 +165,7 @@ attaque_festin = SubResource("Attaque_festin")
 regeneration_par_seconde = 20.0
 perte_min_festin = 0.15
 recharge_festin = 10.0
+nom_bestiaire = "Le Vampire"
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)

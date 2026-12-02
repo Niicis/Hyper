@@ -219,6 +219,16 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   dans le tableau de fin de partie.
 - Liste et prix : `donnees/collection/catalogue.tres` (ce qui n'y est pas est gratuit).
 
+### Le hub : le Voyageur D.D et Zango le Dozo (étape 115, 02/12/2026)
+- **Le voyageur D.D** (capsule brune, sac à dos) liste tous les objets des trésors : on peut en **retirer
+  jusqu'à 3** de ses parties. Un objet retiré n'est plus proposé **nulle part** (coffres, Shopper, trésor de
+  Midas). On peut changer sa sélection quand on veut ; elle est **sauvegardée** (section « voyageur »).
+- **Zango le Dozo** (capsule verte, un livre) tient le **bestiaire** : tous les ennemis, avec leurs **PV**
+  et l'**expérience** qu'ils rapportent, classés par **monde** (ennemis des salles, mini-boss, boss, et les
+  créatures qu'ils invoquent), plus une page **« Partout »** (M le Maudit). Les PV affichés tiennent compte du
+  multiplicateur du monde (pas des +5 % par salle). La liste est lue dans les mondes : un nouvel ennemi y
+  apparaît tout seul (il faut seulement lui donner un « Nom Bestiaire »).
+
 ### Or, Shopper et trésors
 - L'écran de choix (niveau, trésor, boutique) n'accepte un choix qu'**après 0,7 s** (les cartes
   apparaissent en fondu) : on ne prend pas une carte par erreur en tapant vite pour attaquer.

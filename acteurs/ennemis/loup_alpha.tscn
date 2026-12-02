@@ -72,6 +72,7 @@ nombre_invocations = 2
 recharge_invocation = 14.0
 invocation_des_le_debut = true
 invocations_max = 3
+nom_bestiaire = "Le Loup alpha"
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)

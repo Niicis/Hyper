@@ -33,6 +33,7 @@ resistance_recul = 0.5
 traverse_les_obstacles = true
 intangible_pendant_preparation = true
 opacite = 0.65
+nom_bestiaire = "Spectre"
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)

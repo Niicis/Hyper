@@ -48,6 +48,7 @@ vitesse = 2.6
 or_donne = 8
 essence_donnee = 2
 experience_donnee = 15.0
+nom_bestiaire = "Élémentaire"
 
 [node name="Collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

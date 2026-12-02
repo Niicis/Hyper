@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://dymnm4kevpgqp" path="res://acteurs/pnj/maitre_armes.tscn" id="6_maitre"]
 [ext_resource type="PackedScene" uid="uid://c6ca07aaj1mpn" path="res://acteurs/pnj/collectionneuse.tscn" id="7_collectionneuse"]
 [ext_resource type="Script" uid="uid://c5nt7i4w1he2m" path="res://interface/message_lieu.gd" id="90_message"]
+[ext_resource type="PackedScene" uid="uid://c121jb4mxxdx8" path="res://acteurs/pnj/voyageur.tscn" id="91_voyageur"]
+[ext_resource type="PackedScene" uid="uid://bevh5q5ps2gic" path="res://acteurs/pnj/zango.tscn" id="92_zango"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -126,6 +128,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 2.5)
 
 [node name="Collectionneuse" parent="." instance=ExtResource("7_collectionneuse")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.5)
+
+[node name="Voyageur" parent="." instance=ExtResource("91_voyageur")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -5.5)
+
+[node name="Zango" parent="." instance=ExtResource("92_zango")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -1)
 
 [node name="Joueur" parent="." instance=ExtResource("1_joueur")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)

@@ -35,5 +35,8 @@ func disponibles_pour(exclus: Array[Bonus], joueur: Joueur = null) -> Array[Bonu
 			continue
 		if not Progression.est_debloque_contenu(un_bonus.contenu_a_debloquer()):
 			continue
+		# Retiré chez le Voyageur D.D : jamais proposé.
+		if ObjetsRetires.est_retire(un_bonus):
+			continue
 		disponibles.append(un_bonus)
 	return disponibles

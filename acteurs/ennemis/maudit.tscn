@@ -81,6 +81,7 @@ attaque_rayon = SubResource("Attaque_rayon")
 attaque_teleportation = SubResource("Attaque_teleportation")
 attaque_boule = SubResource("Attaque_boule")
 teleportations_max = 8
+nom_bestiaire = "M le Maudit"
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)

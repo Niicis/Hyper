@@ -34,6 +34,7 @@ or_donne = 10
 essence_donnee = 3
 interrompu_par_les_coups = false
 resistance_recul = 0.7
+nom_bestiaire = "Golem de glace"
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

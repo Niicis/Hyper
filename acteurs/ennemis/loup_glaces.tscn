@@ -30,6 +30,7 @@ couleur = Color(0.8, 0.82, 0.86, 1)
 experience_donnee = 10.0
 or_donne = 5
 essence_donnee = 2
+nom_bestiaire = "Loup des glaces"
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.55, 0)

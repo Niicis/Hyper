@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c121jb4mxxdx8"]
+
+[ext_resource type="Script" uid="uid://up5uwcoctj1a" path="res://acteurs/pnj/voyageur.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://dwh2sp260oimq" path="res://acteurs/pnj/interaction.tscn" id="2_interaction"]
+[ext_resource type="PackedScene" uid="uid://cujh15ywjnu4i" path="res://interface/boite_dialogue.tscn" id="3_dialogue"]
+[ext_resource type="Resource" uid="uid://xrrs1ne6phm4" path="res://donnees/bonus/catalogue_tresor.tres" id="4_catalogue"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_corps"]
+albedo_color = Color(0.45, 0.35, 0.25, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_corps"]
+material = SubResource("StandardMaterial3D_corps")
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_accessoire"]
+albedo_color = Color(0.35, 0.25, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_accessoire"]
+material = SubResource("StandardMaterial3D_accessoire")
+size = Vector3(0.6, 0.8, 0.4)
+
+[node name="Voyageur" type="StaticBody3D"]
+script = ExtResource("1_script")
+catalogue = ExtResource("4_catalogue")
+scene_dialogue = ExtResource("3_dialogue")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_corps")
+
+[node name="Corps" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_corps")
+
+[node name="Accessoire" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.45)
+mesh = SubResource("BoxMesh_accessoire")
+
+[node name="Nom" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+modulate = Color(0.95, 0.8, 0.55, 1)
+text = "Le voyageur D.D"
+font_size = 36
+outline_size = 8
+
+[node name="Interaction" parent="." instance=ExtResource("2_interaction")]
+texte_invite = "E ou B : parler"

@@ -2060,3 +2060,20 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   le coup de l'orbe) permet à une amélioration de les reconnaître, sans connaître chaque fichier.
 - **Deux dictionnaires chez le joueur** : multiplicateurs par catégorie d'attaque et par statut. Le joueur
   les applique dans `preparer_coup()`, le composant Statuts dans les dégâts dans le temps.
+
+---
+
+## Étape 115 : Le voyageur D.D et Zango le Dozo
+
+**Ce qu'on a fait**
+- Deux nouveaux personnages dans le **hub** :
+  - **le voyageur D.D** : il liste tous les objets ; tu peux en **retirer jusqu'à 3** de tes parties (on ne
+    les trouve plus nulle part). Ta sélection est sauvegardée et tu peux la changer quand tu veux ;
+  - **Zango le Dozo** : son **bestiaire** donne les PV et l'expérience de chaque ennemi, classés par monde,
+    avec une page « Partout » pour M le Maudit.
+
+**Notions apprises**
+- **Sauvegarder une liste** : les chemins des objets retirés sont rangés dans le fichier de progression
+  (`ObjetsRetires`, des fonctions `static`). Le catalogue les saute quand il propose des objets.
+- **Lire une scène sans l'afficher** : pour connaître les PV d'un ennemi, Zango fabrique l'ennemi
+  (`instantiate()`), lit ses réglages, puis le détruit aussitôt (`free()`), sans jamais l'ajouter au jeu.

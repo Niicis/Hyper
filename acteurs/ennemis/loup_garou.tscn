@@ -118,6 +118,7 @@ duree_course_max = 3.0
 chance_demi_tour = 0.5
 recharge_course = 9.0
 hauteur_ruee = 1.2
+nom_bestiaire = "Le loup-garou"
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)

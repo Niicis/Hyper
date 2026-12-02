@@ -50,6 +50,7 @@ couleur_colere = Color(0.7, 0.75, 0.6, 1)
 lueur_colere = Color(0.3, 1, 0.4, 0.6)
 attaque_onde = SubResource("Attaque_onde_maudite")
 attaque_invocation = null
+nom_bestiaire = "Le Colosse d'os"
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)

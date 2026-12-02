@@ -2302,3 +2302,18 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   du loup-garou. La Percée n'a demandé **aucun nouveau code** de combat : juste un fichier
   `donnees/armes/epee/percee.tres` et une ligne dans `epee.tres`. C'est l'intérêt des données (« data-driven »).
 - **Un nouveau champ de texte** : `Attaque.description` (vide pour les coups simples).
+
+---
+
+## Étape 131 : Nouveau coup d'épée, la Marque élémentaire
+
+**Ce qu'on a fait**
+- **Marque élémentaire** (débloquée à **400 utilisations**) : un coup faible (**5 dégâts**) qui pose
+  **2 cumuls de plus** de chaque élément du combo (3 au lieu de 1). La brûlure monte vite, le Mouillé
+  éclate plus tôt, les charges de foudre étourdissent plus vite.
+- Sans élément sur le combo, il ne pose rien : c'est un vrai choix de le prendre.
+
+**Notions apprises**
+- **Encore un coup sans nouveau code** : le réglage `cumuls_en_plus` existait déjà (pour le Torrent niv. 2).
+  `Attaque.creer_coup()` le recopie dans le coup, pour chaque élément de l'attaque ; l'ennemi touché
+  pose alors 1 + 2 cumuls.

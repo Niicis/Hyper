@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://j5pnf4djny40"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Marque élémentaire"
+description = "Pose 2 cumuls de plus de l'élément du combo."
+degats = 5.0
+recul = 2.0
+portee = 1.8
+angle = 90.0
+duree_preparation = 0.08
+duree_active = 0.1
+duree_recuperation = 0.22
+cumuls_en_plus = 2
+avancee = 0.3
+facteur_deplacement = 0.3
+couleur = Color(0.9, 0.75, 1, 1)
+balayage_inverse = true

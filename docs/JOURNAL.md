@@ -2650,3 +2650,29 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   pourra s'en servir pour un autre statut, sans nouveau code.
 - **Un dessin réutilisable** : `DisqueExplosion.afficher(...)` dessine un disque qui grandit puis s'efface.
 
+## Étape 149 : Collision, Vent arrière, Coupe-vent
+
+**Ce qu'on a fait**
+- Trois améliorations du vent (cartes « Amélioration »), qui jouent toutes sur les ennemis que le joueur
+  **déplace** (repoussés ou attirés) :
+  - **🪨 Collision** (après Tourbillon de vent) : un ennemi déplacé qui cogne un mur ou un autre ennemi
+    subit 10 dégâts (« Collision ! ») ;
+  - **💨 Vent arrière** (après Combo de vent) : chaque ennemi déplacé te rend 15 % plus rapide pendant
+    2 s (jusqu'à 3 fois) ;
+  - **🪓 Coupe-vent** (après Estoc de vent) : un ennemi déplacé est « Fragilisé » 2 s : +20 % de dégâts
+    subis.
+- Deux nouveaux statuts : « Vent arrière » (sur le joueur) et « Fragilisé » (sur l'ennemi), au Lexique.
+
+**Notions apprises**
+- **Les collisions de `move_and_slide()`** : après le déplacement, `get_slide_collision_count()` et
+  `get_slide_collision(i)` disent ce que le corps a touché. La **normale** d'une collision est la flèche
+  qui sort de la surface touchée : verticale pour le sol (`normale.y` proche de 1), horizontale pour un
+  mur ou le flanc d'un autre ennemi.
+- **Le produit scalaire (`dot`)** : `normale.dot(sens)` est négatif quand la surface fait face au
+  mouvement (on fonce dedans), proche de 0 quand on la longe. Ça évite qu'un ennemi qui frôle un mur
+  compte comme une collision.
+- **Une classe pour plusieurs améliorations** : `AmeliorationStatutDeplacement` pose un statut sur le
+  joueur et/ou sur l'ennemi déplacé. Vent arrière et Coupe-vent sont deux fichiers `.tres` de cette même
+  classe, avec des réglages différents.
+- **Un nouveau réglage de statut** : `Statut.degats_recus_en_plus`. Tout statut pourra désormais rendre
+  son porteur plus fragile, sans nouveau code.

@@ -128,6 +128,14 @@ func cumuls_de(statut: Statut) -> int:
 	return actif.cumuls if actif != null else 0
 
 
+# Les coups reçus par le porteur sont multipliés par ce nombre (ex. Fragilisé : × 1,2).
+func facteur_degats_recus() -> float:
+	var facteur := 1.0
+	for valeur in actifs.values():
+		facteur *= 1.0 + (valeur as StatutActif).statut.degats_recus_en_plus
+	return facteur
+
+
 # La part de sa vitesse de déplacement que le porteur gagne en dégâts (ex. la Surcharge : 0,1).
 func degats_selon_vitesse() -> float:
 	var total := 0.0

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AmeliorationCollision" format=3 uid="uid://n8hw2g727xo3"]
+
+[ext_resource type="Script" uid="uid://ca3ue8emh0ytb" path="res://systemes/objets/amelioration_collision.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://cysdy722gqiwj" path="res://donnees/bonus/vent_chargee.tres" id="3_ref"]
+
+[resource]
+script = ExtResource("1_script")
+element_requis = ExtResource("2_ref")
+bonus_requis = ExtResource("3_ref")
+degats = 10.0
+duree = 0.8
+nom = "Collision"
+description = "Un ennemi que tu déplaces (repoussé ou attiré) et qui heurte aussitôt un mur ou un autre ennemi subit 10 dégâts."
+couleur = Color(0.7, 1, 0.85, 1)
+icone = "🪨"

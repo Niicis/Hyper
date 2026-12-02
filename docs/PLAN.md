@@ -78,7 +78,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - ~~des améliorations de niveau qui se débloquent pendant la partie (prérequis)~~ (étape 143) ;
   - ~~des exploits, additionnés d'une partie à l'autre, qui révèlent les achats de la
     Collectionneuse~~ (étape 144) ;
-  - de nouvelles améliorations générales et élémentaires, compatibles avec toutes les armes (à décider).
+  - ~~de nouvelles améliorations générales et élémentaires, compatibles avec toutes les armes~~
+    (étapes 145 à 149).
 - Sauvegarde, statistiques, équilibrage.
 - **C'est fini quand** le jeu est « complet » et donne envie d'y revenir.
 

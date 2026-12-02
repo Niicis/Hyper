@@ -180,7 +180,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   joueur VIENT d'atteindre son maximum ; poser d'autres statuts via `call_deferred`) : `AmeliorationCombustion`,
   `AmeliorationReactionChaine`. `Joueur.reductions_selon_statut` (tag -> part en moins, Eau lourde,
   `_reduction_contre()`), `Joueur.bonus_degats_par_cumul` (Statut -> bonus, Champ électrique, lu par
-  `Ennemi._multiplicateur_degats_recus()`). Dessin d'explosion : `DisqueExplosion.afficher()`.
+  `Ennemi._multiplicateur_degats_recus()`, qui compte aussi `Statuts.facteur_degats_recus()` =
+  `Statut.degats_recus_en_plus`, ex. Fragilisé). Ennemi déplacé : `AmeliorationStatutDeplacement`
+  (Vent arrière, Coupe-vent), `Ennemi.armer_collision()` (Collision, vérifiée après `move_and_slide`). Dessin d'explosion : `DisqueExplosion.afficher()`.
 - Améliorations de niveau : `Amelioration extends Objet` (carte « Amélioration », `element_requis`,
   `a_l_element_requis()` ; `AmeliorationDegats.prises_max` = 3 prises, +20 % chacune, additionnés),
   dans `donnees/bonus/catalogue.tres` ; ex. `AmeliorationOrbeCoup`, `AmeliorationRoulade`. `Coup.partie`

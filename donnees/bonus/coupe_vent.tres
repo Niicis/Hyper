@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AmeliorationStatutDeplacement" format=3 uid="uid://bisn26smunfk"]
+
+[ext_resource type="Script" uid="uid://ivigp22s0ibo" path="res://systemes/objets/amelioration_statut_deplacement.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://cyjdxsemnmg7m" path="res://donnees/statuts/fragilise.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://uxmhi3obwq" path="res://donnees/bonus/vent_speciale.tres" id="4_ref"]
+
+[resource]
+script = ExtResource("1_script")
+statut_ennemi = ExtResource("2_ref")
+element_requis = ExtResource("3_ref")
+bonus_requis = ExtResource("4_ref")
+nom = "Coupe-vent"
+description = "Un ennemi que tu déplaces est Fragilisé pendant 2 s : il subit 20 % de dégâts en plus."
+couleur = Color(0.7, 1, 0.85, 1)
+icone = "🪓"

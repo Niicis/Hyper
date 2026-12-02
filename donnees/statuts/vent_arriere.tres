@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://bqesx478hi7ct"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Vent arrière"
+tag = &"vent_arriere"
+couleur = Color(0.7, 1, 0.85, 1)
+duree = 2.0
+facteur_vitesse = 1.15
+cumuls_max = 3
+vitesse_par_cumul = true

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AmeliorationStatutDeplacement" format=3 uid="uid://c8mviqph1h34e"]
+
+[ext_resource type="Script" uid="uid://ivigp22s0ibo" path="res://systemes/objets/amelioration_statut_deplacement.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bqesx478hi7ct" path="res://donnees/statuts/vent_arriere.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://bnfpb5td2m2xx" path="res://donnees/bonus/vent_combo.tres" id="4_ref"]
+
+[resource]
+script = ExtResource("1_script")
+statut_joueur = ExtResource("2_ref")
+element_requis = ExtResource("3_ref")
+bonus_requis = ExtResource("4_ref")
+nom = "Vent arrière"
+description = "Chaque ennemi que tu déplaces te rend 15 % plus rapide pendant 2 s (jusqu'à 3 fois : +45 %)."
+couleur = Color(0.7, 1, 0.85, 1)
+icone = "💨"

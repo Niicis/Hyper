@@ -15,6 +15,8 @@ enum Etat { POURSUITE, PREPARATION, ACTIVE, RECUPERATION, ETOURDI, MORT }
 # L'ennemi frappe les nœuds du groupe « joueur ».
 const GROUPE_CIBLES: StringName = &"joueur"
 const FREINAGE_RECUL: float = 20.0
+# Amélioration « Collision » : vitesse de recul minimale pour que le choc compte (m/s).
+const VITESSE_COLLISION: float = 3.0
 const COULEUR_ALERTE: Color = Color(1.0, 0.6, 0.1)
 # Le groupe des effets au sol posés par les ennemis (zones de M le Maudit, ondes de choc...) :
 # chacun a une propriété « source » (qui l'a posé).
@@ -95,6 +97,11 @@ var temps_dans_etat: float = 0.0
 var attaque_en_cours: Attaque = null
 var cible: Node3D = null
 var recul: Vector3 = Vector3.ZERO
+# Amélioration « Collision » : juste après avoir été déplacé par le joueur (pendant
+# temps_collision secondes), s'il heurte un mur ou un autre ennemi, il subit degats_collision.
+var degats_collision: float = 0.0
+var temps_collision: float = 0.0
+var source_collision: Joueur = null
 var temps_flash: float = 0.0
 var cibles_touchees: Array[Node3D] = []
 # Le dernier à nous avoir fait des dégâts (il gagnera l'expérience).
@@ -216,6 +223,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if traverse_les_obstacles:
 		_rester_dans_la_salle()
+	else:
+		_verifier_collision(delta)
 	_mettre_a_jour_visuel()
 
 
@@ -435,9 +444,11 @@ func _toucher_les_cibles() -> void:
 				voler_vie(coup.degats * attaque_en_cours.vol_de_vie)
 
 
-# Les dégâts du coup sont multipliés : +3 % par charge de foudre avec le Champ électrique...
+# Les dégâts du coup sont multipliés : +20 % s'il est Fragilisé, +3 % par charge de foudre
+# avec le Champ électrique...
 func _multiplicateur_degats_recus(coup: Coup) -> float:
-	var facteur := 1.0
+	# Ses statuts peuvent le rendre plus fragile (ex. Fragilisé, posé par le Coupe-vent).
+	var facteur := statuts.facteur_degats_recus()
 	if coup.source is Joueur:
 		var bonus := (coup.source as Joueur).bonus_degats_par_cumul
 		for cle: Variant in bonus:
@@ -571,6 +582,47 @@ func voler_vie(montant: float) -> void:
 func s_effondrer() -> void:
 	if etat != Etat.MORT:
 		points_de_vie.subir_degats(points_de_vie.actuels)
+
+
+# Amélioration « Collision » : pendant « duree » secondes, s'il heurte un mur ou un autre
+# ennemi en étant encore lancé, il subit « degats » (une seule fois).
+func armer_collision(degats: float, duree: float, source: Joueur) -> void:
+	degats_collision = degats
+	temps_collision = duree
+	source_collision = source
+
+
+func _verifier_collision(delta: float) -> void:
+	if temps_collision <= 0.0:
+		return
+	temps_collision -= delta
+	# Il faut qu'il soit encore lancé (sinon, il s'est juste arrêté contre le mur).
+	if etat == Etat.MORT or recul.length() < VITESSE_COLLISION or not _heurte_un_obstacle():
+		return
+	temps_collision = 0.0
+	ChiffreDegats.afficher_texte(self, "Collision !", Color(0.85, 0.95, 1.0))
+	# Un petit coup sans recul ni élément : il ne déplace pas, donc il ne relance rien.
+	var coup := Coup.new()
+	coup.source = source_collision if is_instance_valid(source_collision) else null
+	coup.degats = degats_collision
+	coup.direction = recul
+	coup.interrompt = false
+	recevoir_coup(coup)
+
+
+# Vient-il de cogner un mur, un obstacle ou un autre ennemi EN FACE, dans le sens où il est
+# projeté ? (Pas le sol, ni le joueur, ni un mur qu'il ne fait que longer.)
+func _heurte_un_obstacle() -> bool:
+	var sens := recul.normalized()
+	for i in get_slide_collision_count():
+		var collision := get_slide_collision(i)
+		if collision.get_collider() is Joueur:
+			continue
+		var normale := collision.get_normal()
+		# Une surface presque verticale (mur, pilier, autre ennemi), qui lui barre la route.
+		if absf(normale.y) < 0.5 and normale.dot(sens) < -0.3:
+			return true
+	return false
 
 
 # Repoussé sans dégâts (ex. la roulade tempête).

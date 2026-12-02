@@ -32,6 +32,8 @@ extends Resource
 @export_range(0.0, 3.0) var facteur_vitesse: float = 1.0
 ## Vitesse d'attaque (joueur) : 1 = normale, 1,3 = coups 30 % plus rapides.
 @export_range(0.1, 3.0) var facteur_vitesse_attaque: float = 1.0
+## Le porteur subit plus de dégâts des coups (0.2 = +20 %). Ex. « Fragilisé » (Coupe-vent).
+@export var degats_recus_en_plus: float = 0.0
 
 @export_group("Cumuls")
 ## Nombre maximum de cumuls (« stacks »). 1 = pas de cumul.

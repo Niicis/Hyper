@@ -246,7 +246,7 @@ titre = "Les améliorations"
 icone = ""
 texte = "Les cartes « Amélioration » renforcent un élément que tu as déjà sur ton arme. Chacune ne se prend qu'une fois, sauf Marée haute, Fournaise et Haute tension : jusqu'à 3 fois (+20 % par prise).
 Certaines n'apparaissent qu'après d'autres bonus pris pendant la partie : Ressac après Vague chargée, Pas de l'éclair après Estoc de foudre, Marée haute / Fournaise / Haute tension après 2 bonus de leur élément. La carte l'indique (« ✨ Débloqué par »).
-Feu : Combustion (après Combo de feu) : au maximum de brûlures, l'ennemi explose et enflamme ses voisins. Eau : Eau lourde (après Spéciale d'eau) : les ennemis mouillés frappent 15 % moins fort. Foudre : Réaction en chaîne (après Combo de foudre) : un ennemi étourdi par la foudre envoie 2 charges à son voisin ; Champ électrique (après Tourbillon de foudre) : +3 % de dégâts par charge de foudre sur l'ennemi."
+Feu : Combustion (après Combo de feu) : au maximum de brûlures, l'ennemi explose et enflamme ses voisins. Eau : Eau lourde (après Spéciale d'eau) : les ennemis mouillés frappent 15 % moins fort. Foudre : Réaction en chaîne (après Combo de foudre) : un ennemi étourdi par la foudre envoie 2 charges à son voisin ; Champ électrique (après Tourbillon de foudre) : +3 % de dégâts par charge de foudre sur l'ennemi. Vent : Collision (après Tourbillon de vent) : un ennemi déplacé qui heurte un mur ou un autre ennemi subit 10 dégâts ; Vent arrière (après Combo de vent) : chaque ennemi déplacé te rend 15 % plus rapide 2 s (3 fois au plus) ; Coupe-vent (après Estoc de vent) : un ennemi déplacé est Fragilisé (+20 % de dégâts subis, 2 s)."
 
 [sub_resource type="Resource" id="Entree_34"]
 script = ExtResource("2_entree")
@@ -278,7 +278,21 @@ titre = "Élan"
 icone = "🏹"
 texte = "Sur toi, après une roulade (amélioration Élan) : +15 % de vitesse de déplacement pendant 2 s."
 
+[sub_resource type="Resource" id="Entree_38"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Fragilisé"
+icone = "🪓"
+texte = "Posé par l'amélioration Coupe-vent sur un ennemi que tu déplaces : pendant 2 s, il subit 20 % de dégâts en plus."
+
+[sub_resource type="Resource" id="Entree_39"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Vent arrière"
+icone = "💨"
+texte = "Donné par l'amélioration Vent arrière : chaque ennemi que tu déplaces te rend 15 % plus rapide pendant 2 s (3 cumuls au plus, +45 %)."
+
 [resource]
 script = ExtResource("1_lexique")
 elements = Array[ExtResource("3_element")]([ExtResource("4_feu"), ExtResource("5_foudre"), ExtResource("6_vent"), ExtResource("7_eau")])
-entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37")])
+entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39")])

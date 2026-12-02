@@ -379,6 +379,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | ⚗ Eau lourde (étape 148, après Spéciale d'eau) | l'eau | Les ennemis **mouillés** te font **15 % de dégâts en moins** |
   | ⛓ Réaction en chaîne (étape 148, après Combo de foudre) | la foudre | Quand la foudre **étourdit** un ennemi, **2 charges** sautent sur l'ennemi le plus proche (8 m), qui peut être étourdi à son tour |
   | 🕸 Champ électrique (étape 148, après Tourbillon de foudre) | la foudre | Tes coups font **+3 % de dégâts par charge de foudre** sur l'ennemi |
+  | 🪨 Collision (étape 149, après Tourbillon de vent) | le vent | Un ennemi **déplacé** (repoussé, attiré) qui **heurte un mur ou un autre ennemi** dans les 0,8 s suivantes, encore lancé, subit **10 dégâts** (une fois par déplacement) |
+  | 💨 Vent arrière (étape 149, après Combo de vent) | le vent | Chaque ennemi **déplacé** te donne **+15 % de vitesse pendant 2 s** (3 cumuls au plus : +45 %) |
+  | 🪓 Coupe-vent (étape 149, après Estoc de vent) | le vent | Un ennemi **déplacé** est **Fragilisé** 2 s : il subit **20 % de dégâts en plus** (de toutes les sources du joueur) |
   | 🎯 Allonge | rien | L'**attaque chargée** porte **50 % plus loin** (zone plus grande au corps à corps, projectiles qui vont plus loin). Depuis l'étape 100, elle est **derrière la carte « Général »** (une seule fois) |
   Un bonus déjà pris n'est plus proposé, sauf **Marée haute, Fournaise et Haute tension** : depuis l'étape 128
   (demande du 02/12/2026), chacune peut être prise **3 fois** (+20 % par prise, qui s'additionnent : +20 %,
@@ -406,6 +409,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | ⚗ Eau lourde | Spéciale d'eau |
   | ⛓ Réaction en chaîne | Combo de foudre |
   | 🕸 Champ électrique | Tourbillon de foudre |
+  | 🪨 Collision | Tourbillon de vent |
+  | 💨 Vent arrière | Combo de vent |
+  | 🪓 Coupe-vent | Estoc de vent |
   | 💜 Haute tension | 2 bonus de foudre |
   Sont disponibles dès le départ : Vigueur, Puissance, Agilité, Concentration, et les 3 bonus de base de
   chaque élément (combo, attaque chargée, spéciale). Deux sortes de prérequis (réglages `Bonus`, groupe

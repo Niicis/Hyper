@@ -67,6 +67,14 @@ var facteur_degats: float = 1.0
 var facteur_degats_indirects: float = 1.0
 var bonus_vitesse: float = 0.0
 var facteur_recharge: float = 1.0
+# Bonus généraux « Peau dure », « Cadence », « Charge rapide » et « Avarice » : les dégâts
+# subis sont multipliés par facteur_degats_subis (0,92 = 8 % de moins) ; le combo va plus vite
+# (bonus_vitesse_combo : 0,1 = +10 %) ; le temps de charge est multiplié par facteur_charge ;
+# l'or ramassé est multiplié par facteur_or (1,25 = +25 %).
+var facteur_degats_subis: float = 1.0
+var bonus_vitesse_combo: float = 0.0
+var facteur_charge: float = 1.0
+var facteur_or: float = 1.0
 # Points de vie rendus EN PLUS à chaque soin reçu (objet « Baume du guérisseur »).
 var soin_en_plus: float = 0.0
 # L'or de la partie (il repart à zéro à chaque partie).
@@ -380,7 +388,7 @@ func recevoir_coup(coup: Coup) -> void:
 	if est_mort or invulnerable or invincible:
 		return
 	# Les ennemis frappent plus fort au fil de la partie (voir Partie.bonus_degats_par_salle).
-	coup.degats *= Joueur._multiplicateur_de(coup.source)
+	coup.degats *= Joueur._multiplicateur_de(coup.source) * facteur_degats_subis
 	Statistiques.noter_degats_subis(coup.degats)
 	points_de_vie.subir_degats(coup.degats)
 	ChiffreDegats.afficher(self, coup.degats, COULEUR_BLESSE)
@@ -399,7 +407,7 @@ func recevoir_coup(coup: Coup) -> void:
 func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void:
 	if est_mort or invincible:
 		return
-	montant *= Joueur._multiplicateur_de(source)
+	montant *= Joueur._multiplicateur_de(source) * facteur_degats_subis
 	Statistiques.noter_degats_subis(montant)
 	points_de_vie.subir_degats(montant)
 	ChiffreDegats.afficher(self, montant, statut.couleur)

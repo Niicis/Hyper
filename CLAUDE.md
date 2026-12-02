@@ -161,9 +161,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   La police `interface/polices/emoji.ttf` (ajoutée en secours par `Ecran`) n'en contient qu'une sélection :
   un nouvel emoji doit y être ajouté (voir `interface/polices/LISEZMOI.md`). Jamais de U+FE0F.
   Le `.ttf.import` créé par l'éditeur doit être committé.
-- Bonus généraux : `BonusGeneral extends Bonus` (`vie_max`, `degats`, `vitesse`, `recharge`), carte
-  « Général » de la montée de niveau ; `Bonus.est_cumulable()` (repris sans limite) ; côté joueur
-  `facteur_degats` (dans `preparer_coup`), `bonus_vitesse`, `facteur_recharge` (spéciale et sort).
+- Bonus généraux : `BonusGeneral extends Bonus` (`vie_max`, `degats`, `vitesse`, `recharge`, `protection`,
+  `vitesse_combo`, `rapidite_charge`, `bonus_or`, `prises_max` : 0 = sans limite), carte « Général » de
+  la montée de niveau ; `Bonus.est_cumulable()` (repris sans limite) ; côté joueur
+  `facteur_degats` (dans `preparer_coup`), `bonus_vitesse`, `facteur_recharge` (spéciale et sort),
+  `facteur_degats_subis`, `bonus_vitesse_combo`, `facteur_charge` (`CombatJoueur._duree_charge()`),
+  `facteur_or` (pièces ramassées).
 - Prérequis des bonus de niveau : groupe « Prérequis » de `Bonus` (`bonus_requis` + `prises_requises`,
   `element_des_bonus_requis` + `nombre_bonus_element_requis`), vérifié par `Bonus.prerequis_remplis()`
   dans `CatalogueBonus.disponibles_pour()` ; `Bonus.element_du_bonus()` (remplacée par `BonusElement`,

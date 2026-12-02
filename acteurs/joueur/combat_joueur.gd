@@ -169,7 +169,7 @@ func _lire_commandes(delta: float) -> void:
 		if not Input.is_action_pressed("attaque"):
 			# Le bouton vient d'être relâché.
 			en_charge = false
-			if charge >= arme.duree_charge and arme.attaque_chargee != null:
+			if charge >= _duree_charge() and arme.attaque_chargee != null:
 				index_combo = 0
 				_lancer(arme.attaque_chargee, false, Arme.Partie.CHARGEE)
 			else:
@@ -250,6 +250,9 @@ func _avancer_attaque(delta: float) -> void:
 		return
 	# Une vitesse d'attaque plus grande (sort Surcharge...) fait passer les phases plus vite.
 	var vitesse_attaque := joueur.statuts.facteur_vitesse_attaque()
+	# Le bonus général « Cadence » accélère les coups du combo.
+	if partie_en_cours == Arme.Partie.COMBO:
+		vitesse_attaque *= 1.0 + joueur.bonus_vitesse_combo
 	temps_dans_etat += delta * vitesse_attaque
 	var attaque := attaque_en_cours
 	match etat:
@@ -444,6 +447,11 @@ func progression_recharge_speciale() -> float:
 
 
 # La recharge de la spéciale, raccourcie par les bonus généraux « recharge ».
+# Le temps qu'il faut maintenir le bouton (plus court avec le bonus « Charge rapide »).
+func _duree_charge() -> float:
+	return arme.duree_charge * joueur.facteur_charge
+
+
 func _duree_recharge_speciale() -> float:
 	return arme.recharge_speciale * joueur.facteur_recharge
 
@@ -459,7 +467,7 @@ func _mettre_a_jour_visuel() -> void:
 	# La lame chauffe (devient orange) pendant la charge.
 	var progression_charge := 0.0
 	if en_charge:
-		progression_charge = clampf(charge / maxf(arme.duree_charge, 0.01), 0.0, 1.0)
+		progression_charge = clampf(charge / maxf(_duree_charge(), 0.01), 0.0, 1.0)
 	# Au repos, la lame prend la couleur de l'élément du combo (s'il y en a un).
 	var couleur_repos := arme.couleur_lame
 	if not arme.combo.is_empty() and not arme.combo[0].elements.is_empty():

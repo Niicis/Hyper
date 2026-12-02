@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BonusGeneral" format=3 uid="uid://djub3tmve4hf6"]
+
+[ext_resource type="Script" uid="uid://c01mjv1akydsi" path="res://systemes/progression/bonus_general.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://csv72dsjjuwfn" path="res://donnees/bonus/concentration.tres" id="2_ref"]
+
+[resource]
+script = ExtResource("1_script")
+bonus_requis = ExtResource("2_ref")
+rapidite_charge = 0.25
+prises_max = 1
+nom = "Charge rapide"
+description = "Ton attaque chargée est prête 25 % plus vite (tu maintiens le bouton moins longtemps)."
+couleur = Color(1, 0.85, 0.5, 1)
+icone = "🧨"

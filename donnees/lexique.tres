@@ -253,7 +253,7 @@ categorie = "Bonus et objets"
 titre = "Les bonus généraux"
 icone = "⭐"
 texte = "Derrière la carte « Général » : Vigueur, Puissance (arme), Agilité, Concentration, Maîtrise élémentaire (sorts et effets des éléments), Souplesse (roulade plus rapide) : cumulables sans limite. Et l'Allonge (une fois).
-Au début de la partie, seuls Vigueur, Puissance, Agilité et Concentration sont proposés. Souplesse arrive après 3 Agilité, Allonge après 2 Puissance, Maîtrise élémentaire après 2 Concentration."
+Au début de la partie, seuls Vigueur, Puissance, Agilité, Concentration et Avarice (+25 % d'or, une fois) sont proposés. Souplesse arrive après 3 Agilité, Allonge et Cadence (combo plus rapide) après 2 Puissance, Maîtrise élémentaire après 2 Concentration, Charge rapide (attaque chargée plus vite prête) après 1 Concentration, Peau dure (dégâts subis réduits) après 3 Vigueur."
 
 [sub_resource type="Resource" id="Entree_35"]
 script = ExtResource("2_entree")

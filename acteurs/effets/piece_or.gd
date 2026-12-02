@@ -78,5 +78,7 @@ func _encaisser() -> void:
 
 # Ce que rapporte le butin en arrivant (une goutte d'Essence remplace cette fonction).
 func encaisser() -> void:
-	joueur.gagner_or(montant)
-	ChiffreDegats.afficher_texte(joueur, "+%d or" % montant, COULEUR_OR)
+	# Le bonus « Avarice » augmente l'or ramassé (arrondi à l'unité).
+	var gain := roundi(montant * joueur.facteur_or)
+	joueur.gagner_or(gain)
+	ChiffreDegats.afficher_texte(joueur, "+%d or" % gain, COULEUR_OR)

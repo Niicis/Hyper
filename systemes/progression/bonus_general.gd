@@ -1,9 +1,10 @@
 # bonus_general.gd
 # Un bonus « général » de montée de niveau : une amélioration simple du personnage
 # (vie, dégâts, vitesse, recharge, roulade), sans élément.
-# Contrairement aux autres bonus, on peut le prendre autant de fois qu'on veut :
-# chaque prise s'ajoute aux précédentes. On le trouve derrière la carte « Général »
-# de la 1re étape de la montée de niveau (voir hud.gd).
+# Contrairement aux autres bonus, on peut le prendre plusieurs fois (autant
+# qu'on veut, sauf si « prises_max » le limite) : chaque prise s'ajoute aux précédentes.
+# On le trouve derrière la carte « Général » de la 1re étape de la montée de niveau
+# (voir hud.gd).
 class_name BonusGeneral
 extends Bonus
 
@@ -23,6 +24,16 @@ extends Bonus
 ## Roulade plus rapide (0.2 = 20 % plus vite : même distance, en moins de temps).
 ## Les prises s'additionnent : +20 %, +40 %...
 @export var rapidite_roulade: float = 0.0
+## Dégâts subis en moins (0.08 = 8 % de moins). Chaque prise réduit ce qui reste.
+@export var protection: float = 0.0
+## Combo plus rapide (0.1 = 10 % plus vite). Les prises s'additionnent.
+@export var vitesse_combo: float = 0.0
+## Attaque chargée prête plus vite (0.25 = il faut maintenir 25 % de temps en moins).
+@export var rapidite_charge: float = 0.0
+## Or ramassé en plus (0.25 = +25 %).
+@export var bonus_or: float = 0.0
+## Nombre de prises au plus pendant une partie (0 = sans limite, 1 = une seule fois).
+@export var prises_max: int = 0
 
 
 func appliquer(joueur: Joueur) -> void:
@@ -35,6 +46,10 @@ func appliquer(joueur: Joueur) -> void:
 	# Ex. deux prises de 8 % : 0,92 × 0,92 = 0,85 (15 % de recharge en moins).
 	joueur.facteur_recharge *= 1.0 - recharge
 	joueur.roulade.rapidite += rapidite_roulade
+	joueur.facteur_degats_subis *= 1.0 - protection
+	joueur.bonus_vitesse_combo += vitesse_combo
+	joueur.facteur_charge *= 1.0 - rapidite_charge
+	joueur.facteur_or += bonus_or
 
 
 func categorie() -> String:
@@ -42,7 +57,12 @@ func categorie() -> String:
 
 
 func est_cumulable() -> bool:
-	return true
+	return prises_max != 1
+
+
+# Proposé tant qu'on ne l'a pas pris « prises_max » fois (toujours, si 0).
+func est_disponible(joueur: Joueur) -> bool:
+	return prises_max <= 0 or joueur.bonus_obtenus.count(self) < prises_max
 
 
 func est_general() -> bool:

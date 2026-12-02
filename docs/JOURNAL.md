@@ -2560,3 +2560,23 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Trier une liste avec sa propre règle** : `sort_custom()` range les choses de la Collectionneuse :
   d'abord celles qu'on peut acheter, puis les mystères, puis celles déjà débloquées.
 
+---
+
+## Étape 145 : Quatre nouveaux bonus généraux
+
+**Ce qu'on a fait**
+- Derrière la carte « ⭐ Général », quatre nouveaux bonus, pensés pour toutes les armes (corps à corps ou
+  à distance) :
+  - **🛡 Peau dure** (après 3 Vigueur) : 8 % de dégâts subis en moins, cumulable ;
+  - **🔪 Cadence** (après 2 Puissance) : le combo est 10 % plus rapide, cumulable ;
+  - **🧨 Charge rapide** (après 1 Concentration) : l'attaque chargée est prête 25 % plus vite, une fois ;
+  - **💰 Avarice** (dès le départ) : +25 % d'or ramassé, une fois.
+
+**Notions apprises**
+- **Un réglage « nombre de prises maximum »** : `BonusGeneral.prises_max` (0 = sans limite). Un bonus
+  général pouvait jusqu'ici être repris sans fin ; Charge rapide et Avarice ne se prennent qu'une fois.
+- **Multiplier ou additionner ?** Les dégâts subis sont **multipliés** à chaque prise (0,92 × 0,92…) :
+  on ne peut jamais atteindre 0 dégât. La vitesse du combo est **additionnée** (+10 %, +20 %…).
+- **Une fonction pour éviter de se répéter** : `_duree_charge()` calcule le temps de charge avec le bonus ;
+  le combat et la couleur de la lame l'utilisent tous les deux.
+

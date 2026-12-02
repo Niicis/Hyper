@@ -344,6 +344,10 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | ⏳ Concentration | recharge de la spéciale et du sort **8 % plus courte** (chaque prise réduit ce qui reste : 0,92 × 0,92…) |
   | 🌿 Souplesse (étape 119) | roulade **20 % plus rapide** (même distance en moins de temps ; les prises s'additionnent : +20 %, +40 %…) |
   | 🌟 Maîtrise élémentaire (étape 103) | **+15 % de dégâts aux sorts** et aux **effets indirects des éléments** (brûlure et autres dégâts dans le temps, gouttes, orbes, éclats) |
+  | 🛡 Peau dure (étape 145, après 3 Vigueur) | **8 % de dégâts subis en moins** (chaque prise réduit ce qui reste : 0,92 × 0,92…) |
+  | 🔪 Cadence (étape 145, après 2 Puissance) | coups du **combo 10 % plus rapides** (les prises s'additionnent) |
+  | 🧨 Charge rapide (étape 145, après 1 Concentration) | **attaque chargée prête 25 % plus vite** — **une seule fois** |
+  | 💰 Avarice (étape 145, dès le départ) | **+25 % d'or ramassé** — **une seule fois** |
   Dégâts et vitesse s'additionnent (+8 %, +16 %, +24 %…). Ils ne complètent pas les cartes d'un élément :
   ils ont leur propre carte. Une longue partie propose donc toujours quelque chose.
 - **Amélioration du sort** (étape 58) : aux **niveaux 10 et 20**, à la place du choix d'élément, une seule
@@ -377,6 +381,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Amélioration | Proposée après |
   |---|---|
   | 🌿 Souplesse | 👢 Agilité × 3 |
+  | 🛡 Peau dure | ❤ Vigueur × 3 |
+  | 🔪 Cadence | 🗡 Puissance × 2 |
+  | 🧨 Charge rapide | ⏳ Concentration × 1 |
   | 🎯 Allonge | 🗡 Puissance × 2 |
   | 🌟 Maîtrise élémentaire | ⏳ Concentration × 2 |
   | 🌊 Ressac | Vague chargée |

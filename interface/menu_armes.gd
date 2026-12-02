@@ -463,10 +463,13 @@ func _decrire(attaque: Attaque) -> String:
 			texte += " · explosion %s m" % _nombre(attaque.rayon_explosion)
 		return texte
 	var portee := ("%.1f" % attaque.portee).replace(".", ",")
-	var degats := roundi(attaque.degats)
+	var degats := "%d dégâts" % roundi(attaque.degats)
+	# Plusieurs frappes (Double entaille) : « 2 × 6 dégâts ».
+	if attaque.nombre_frappes > 1:
+		degats = "%d × %d dégâts" % [attaque.nombre_frappes, roundi(attaque.degats)]
 	if attaque.largeur_rectangle > 0.0:
-		return "%d dégâts · ligne de %s m" % [degats, _nombre(attaque.portee)]
-	return "%d dégâts · portée %s m · arc %d°" % [degats, portee, roundi(attaque.angle)]
+		return "%s · ligne de %s m" % [degats, _nombre(attaque.portee)]
+	return "%s · portée %s m · arc %d°" % [degats, portee, roundi(attaque.angle)]
 
 
 func _creer_bouton(texte: String, choisi: bool) -> Button:

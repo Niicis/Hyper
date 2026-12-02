@@ -41,6 +41,9 @@ const RAYON_CIBLE: float = 0.4
 @export var duree_active: float = 0.12
 ## Le temps de se remettre en garde après le coup.
 @export var duree_recuperation: float = 0.25
+## Nombre de frappes pendant le moment où le coup peut toucher (ex. Double entaille : 2).
+## Ce moment est coupé en parts égales ; chaque frappe touche chaque cible une fois. Pour le joueur.
+@export var nombre_frappes: int = 1
 
 @export_group("Éléments")
 ## Les éléments portés par cette attaque : chacun pose son statut sur la cible touchée.

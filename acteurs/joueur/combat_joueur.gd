@@ -56,8 +56,12 @@ var demande_speciale: bool = false
 var en_charge: bool = false
 var charge: float = 0.0
 var recharge_speciale: float = 0.0
-# Les cibles déjà touchées par l'attaque en cours (une seule fois chacune).
+# Les cibles déjà touchées par la frappe en cours (une seule fois chacune).
 var cibles_touchees: Array[Node3D] = []
+# La frappe en cours (0, puis 1... pour un coup à plusieurs frappes, ex. la Double entaille).
+var frappe_en_cours: int = 0
+# Vrai dès que l'attaque en cours a touché quelque chose (même lors d'une frappe précédente).
+var attaque_a_touche: bool = false
 # Les dégâts de l'attaque en cours sont multipliés par ce nombre (objets : la Force...).
 var multiplicateur_degats: float = 1.0
 var materiau_lame := StandardMaterial3D.new()
@@ -215,6 +219,8 @@ func _lancer(attaque: Attaque, enchainable: bool, partie: Arme.Partie) -> void:
 	peut_enchainer = enchainable
 	demande_suivante = false
 	cibles_touchees.clear()
+	frappe_en_cours = 0
+	attaque_a_touche = false
 	# Les objets du joueur peuvent renforcer toute cette attaque (ex. la Force).
 	multiplicateur_degats = Objet.multiplicateur_attaque_lancee(joueur, false)
 	joueur.facteur_vitesse = attaque.facteur_deplacement
@@ -252,6 +258,7 @@ func _avancer_attaque(delta: float) -> void:
 				var vitesse_elan := attaque.avancee / maxf(attaque.duree_active, 0.01) * vitesse_attaque
 				joueur.elan = joueur.direction_regard() * vitesse_elan
 			if attaque.est_au_corps_a_corps():
+				_passer_a_la_frappe_suivante(attaque)
 				_toucher_les_cibles()
 			if temps_dans_etat >= attaque.duree_active:
 				joueur.elan = Vector3.ZERO
@@ -278,6 +285,16 @@ func _terminer_attaque() -> void:
 		_lancer_coup_du_combo()
 
 
+# Un coup à plusieurs frappes (la Double entaille) : le moment où il touche est coupé en
+# parts égales. À chaque nouvelle frappe, les cibles peuvent être touchées à nouveau.
+func _passer_a_la_frappe_suivante(attaque: Attaque) -> void:
+	var frappes := maxi(attaque.nombre_frappes, 1)
+	var frappe := mini(int(_progression(attaque.duree_active) * frappes), frappes - 1)
+	if frappe != frappe_en_cours:
+		frappe_en_cours = frappe
+		cibles_touchees.clear()
+
+
 func _toucher_les_cibles() -> void:
 	var direction := joueur.direction_regard()
 	# Une attaque qui dissipe les projectiles ennemis (réglage « Annule Projectiles »).
@@ -289,13 +306,14 @@ func _toucher_les_cibles() -> void:
 			continue
 		# Première cible touchée par cette attaque, pendant une partie : l'arme
 		# compte une utilisation de plus (le mannequin du hub ne compte pas).
-		if cibles_touchees.is_empty() and Jeu.en_partie and cible is Ennemi:
+		if not attaque_a_touche and Jeu.en_partie and cible is Ennemi:
 			Progression.ajouter_utilisation(arme_originale)
 			Statistiques.noter_utilisation_arme()
 		# Le Tourbillon de feu (et toute attaque réglée ainsi) laisse une zone au sol,
 		# mais seulement s'il touche (au premier ennemi ou mannequin touché).
-		if cibles_touchees.is_empty() and attaque_en_cours.laisse_zone_element:
+		if not attaque_a_touche and attaque_en_cours.laisse_zone_element:
 			_laisser_zones(attaque_en_cours)
+		attaque_a_touche = true
 		cibles_touchees.append(cible)
 		# Si la cible sait recevoir un coup, on le lui envoie (après passage par nos objets).
 		if cible.has_method("recevoir_coup"):
@@ -423,9 +441,17 @@ func _mettre_a_jour_visuel() -> void:
 				var avancement := _progression(attaque_en_cours.duree_preparation)
 				angle_epee = lerpf(deg_to_rad(ANGLE_REPOS), debut, avancement)
 			Etat.ACTIVE:
-				angle_epee = lerpf(debut, fin, _progression(attaque_en_cours.duree_active))
+				# Plusieurs frappes : la lame fait l'aller, puis le retour...
+				var frappes := maxi(attaque_en_cours.nombre_frappes, 1)
+				var part := _progression(attaque_en_cours.duree_active) * frappes
+				var frappe := mini(int(part), frappes - 1)
+				if frappe % 2 == 0:
+					angle_epee = lerpf(debut, fin, part - frappe)
+				else:
+					angle_epee = lerpf(fin, debut, part - frappe)
 			Etat.RECUPERATION:
-				angle_epee = fin
+				# Après un nombre pair de frappes, la lame est revenue à son point de départ.
+				angle_epee = fin if maxi(attaque_en_cours.nombre_frappes, 1) % 2 == 1 else debut
 	pivot_epee.rotation.y = angle_epee
 
 

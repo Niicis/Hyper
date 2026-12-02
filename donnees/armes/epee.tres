@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://ck0fcegprr3ls" path="res://donnees/armes/epee/percee.tres" id="11_percee"]
 [ext_resource type="Resource" uid="uid://j5pnf4djny40" path="res://donnees/armes/epee/marque_elementaire.tres" id="12_marque_elementaire"]
 [ext_resource type="Resource" uid="uid://batqqjmgd2xex" path="res://donnees/armes/epee/onde_tranchante.tres" id="13_onde_tranchante"]
+[ext_resource type="Resource" uid="uid://dssp0ad302oew" path="res://donnees/armes/epee/double_entaille.tres" id="14_double_entaille"]
 
 [sub_resource type="Resource" id="Coup_taille"]
 script = ExtResource("3_coup_deblocable")
@@ -52,6 +53,11 @@ script = ExtResource("3_coup_deblocable")
 attaque = ExtResource("13_onde_tranchante")
 utilisations_requises = 500
 
+[sub_resource type="Resource" id="Coup_double_entaille"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("14_double_entaille")
+utilisations_requises = 600
+
 [sub_resource type="Resource" id="Resource_tourbillon"]
 script = ExtResource("1_attaque")
 nom = "Tourbillon"
@@ -89,7 +95,7 @@ nom = "Épée"
 description = "Corps à corps : coups en arc, tourbillon tout autour de soi, estoc en avant."
 identifiant = "epee"
 combo = Array[ExtResource("1_attaque")]([ExtResource("4_taille"), ExtResource("6_coup_puissant")])
-coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_taille"), SubResource("Coup_coup_puissant"), SubResource("Coup_fente"), SubResource("Coup_moulinet"), SubResource("Coup_ecrasement"), SubResource("Coup_percee"), SubResource("Coup_marque_elementaire"), SubResource("Coup_onde_tranchante")])
+coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_taille"), SubResource("Coup_coup_puissant"), SubResource("Coup_fente"), SubResource("Coup_moulinet"), SubResource("Coup_ecrasement"), SubResource("Coup_percee"), SubResource("Coup_marque_elementaire"), SubResource("Coup_onde_tranchante"), SubResource("Coup_double_entaille")])
 delai_enchainement = 0.6
 attaque_chargee = SubResource("Resource_tourbillon")
 duree_charge = 0.45

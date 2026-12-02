@@ -2335,3 +2335,22 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   derniers où il est placé. Les deux « ailes » sont tournées de 25° pour dessiner un croissant.
 - **La transparence** : `transparency = 1` (alpha) dans le matériau, et une couleur dont le 4e nombre
   (0,75) dit l'opacité.
+
+---
+
+## Étape 133 : Nouveau coup d'épée, la Double entaille
+
+**Ce qu'on a fait**
+- **Double entaille** (débloquée à **600 utilisations**) : **2 frappes** rapides dans le même coup
+  (2 × 6 dégâts). La lame fait l'aller, puis le retour. Chaque frappe pose l'élément du combo et réveille
+  les objets « à chaque coup » (Fiole d'averse, Arc électrique...).
+- Nouveau réglage des coups : **Nombre Frappes** (1 par défaut).
+
+**Notions apprises**
+- **Couper un temps en parts égales** : pendant le moment où le coup touche, on calcule
+  `progression × nombre de frappes` (de 0 à 2) ; sa partie entière (0 ou 1) dit quelle frappe est en cours.
+  Quand elle change, on vide la liste des cibles déjà touchées : chacune peut être touchée une 2e fois.
+- **Un drapeau de plus** : avant, « la liste est vide » voulait dire « 1re cible touchée » (pour compter une
+  utilisation). Avec 2 frappes, la liste se vide en cours de route : on garde donc à part un booléen
+  `attaque_a_touche`, pour ne compter qu'une utilisation par coup.
+- **L'opérateur `%` (modulo)** : `frappe % 2 == 0` veut dire « frappe paire » (l'aller), sinon le retour.

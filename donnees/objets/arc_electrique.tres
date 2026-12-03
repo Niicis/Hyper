@@ -6,11 +6,12 @@
 [resource]
 script = ExtResource("1_script")
 element = ExtResource("2_element")
-degats_par_cumul = 1.0
+degats = 5.0
+nombre_cibles = 2
 portee = 8.0
 prix = 90
 famille = ExtResource("2_element")
 nom = "Arc électrique"
-description = "Quand tu touches un ennemi chargé de foudre, l'ennemi le plus proche de lui subit 1 dégât par charge."
+description = "Quand tu touches un ennemi chargé de foudre, les 2 ennemis les plus proches de lui subissent 5 dégâts."
 couleur = Color(0.7, 0.6, 1, 1)
 icone = "⚡"

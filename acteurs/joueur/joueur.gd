@@ -67,10 +67,11 @@ var facteur_degats: float = 1.0
 var facteur_degats_indirects: float = 1.0
 var bonus_vitesse: float = 0.0
 var facteur_recharge: float = 1.0
-# Bonus généraux « Peau dure », « Cadence », « Charge rapide » et « Avarice » : les dégâts
+# Bonus généraux « Peau dure », « Cadence » et « Charge rapide » : les dégâts
 # subis sont multipliés par facteur_degats_subis (0,92 = 8 % de moins) ; le combo va plus vite
 # (bonus_vitesse_combo : 0,1 = +10 %) ; le temps de charge est multiplié par facteur_charge ;
-# l'or ramassé est multiplié par facteur_or (1,25 = +25 %).
+# l'or ramassé est multiplié par facteur_or (1,25 = +25 % ; c'était le bonus « Avarice »,
+# supprimé à l'étape 169 : le réglage BonusGeneral.bonus_or reste disponible).
 var facteur_degats_subis: float = 1.0
 var bonus_vitesse_combo: float = 0.0
 var facteur_charge: float = 1.0

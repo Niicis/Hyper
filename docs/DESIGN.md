@@ -181,7 +181,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 🗡 Lame ardente | Effet déclenché | Le 3e coup du combo enflamme | 100 |
 | 🦠 Braise contagieuse | Effet déclenché | Un ennemi qui meurt passe ses brûlures à l'ennemi le plus proche (8 m) | 80 |
 | 🩸 Sangsue | Effet déclenché | Chaque malus posé sur un ennemi (brûlure, charge de foudre, étourdissement) rend **1 PV**, et (étape 54) **chaque dégât qu'un malus inflige ensuite** (chaque seconde de brûlure) rend aussi **1 PV** | 90 |
-| ⚡ Arc électrique | Effet déclenché | Toucher un ennemi chargé de foudre : l'ennemi le plus proche de lui subit 1 dégât par charge (sans étourdir, sans réaction en chaîne) | 90 |
+| ⚡ Arc électrique | Effet déclenché | Toucher un ennemi chargé de foudre : les **2 ennemis les plus proches** de lui subissent **5 dégâts** (étape 169 ; avant : le plus proche, 1 dégât par charge ; sans étourdir, sans réaction en chaîne) | 90 |
 | ⏳ Braises tenaces | Élémentaire | Brûlure +2 s | 70 |
 | ⌛ Sablier ensorcelé | Élémentaire | Les malus posés sur les ennemis (brûlure, charges de foudre, étourdissement, mouillé) **durent deux fois plus longtemps** | 100 |
 | 🔋 Conducteur | Élémentaire | 2 charges de foudre par coup au lieu d'1 | 90 |
@@ -354,7 +354,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🛡 Peau dure (étape 145, après 3 Vigueur) | **8 % de dégâts subis en moins** (chaque prise réduit ce qui reste : 0,92 × 0,92…) |
   | 🔪 Cadence (étape 145 ; étape 150 : après **5 Agilité**) | coups du **combo 20 % plus rapides** — **une seule fois** (avant l'étape 150 : 10 % cumulables, après 2 Puissance) |
   | 🧨 Charge rapide (étape 145, après 1 Concentration) | **attaque chargée prête 25 % plus vite** — **une seule fois** |
-  | 💰 Avarice (étape 145, dès le départ) | **+25 % d'or ramassé** — **une seule fois** |
+  | ~~💰 Avarice~~ (étape 145, dès le départ ; **supprimée à l'étape 169**, demande du 03/12/2026) | ~~+25 % d'or ramassé — une seule fois~~ |
   | 💚 Second souffle (étape 146, après 5 Vigueur) | la **1re fois par salle** que la vie passe **sous 30 %**, **+25 PV** — une fois |
   | 🏹 Élan (étape 146, après 3 Agilité) | **après chaque roulade, +15 % de vitesse pendant 2 s** — une fois |
   | 🍀 Récupération (étape 146, après 5 Concentration) | chaque ennemi achevé **raccourcit de 1 s** l'attente de la **spéciale** — une fois |
@@ -546,7 +546,7 @@ se resserrent. Posée par **Tourbillon de vent 2** (attaque chargée de vent) et
   d'Essence) arrive quand le boss du dernier monde est vaincu.
   Depuis l'étape 163 (demande du 03/12/2026) : **tous les ennemis font 20 % de dégâts en plus** (réglage
   « Facteur Degats » de chaque ennemi, 1,2 ; boss compris ; en plus de la difficulté qui monte), et **une vague
-  qui n'est pas vaincue en 7 s** est rejointe par **la vague suivante** (s'il en reste une) : on ne peut plus
+  qui n'est pas vaincue en 17 s** (7 s à l'étape 163, +10 s à l'étape 169) est rejointe par **la vague suivante** (s'il en reste une) : on ne peut plus
   prendre son temps.
 - Mondes : `donnees/mondes/*.tres` (salles, boss, matériaux du décor, ciel, lumière).
 - **Portes** (étape 82) : une porte reste **terne** pendant sa 1re seconde (elle ne marche pas encore), puis

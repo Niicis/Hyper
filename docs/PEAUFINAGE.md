@@ -185,7 +185,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   lui-même (Torrent) ne sont pas capturées par ce lancer, seulement par le suivant.
 - Njord (étape 168) : comme les Vents ardents, il faut le niveau 10 en Vent, soit presque toutes les cartes
   et objets du vent.
-- Vagues pressées (étape 163) : 7 s avant la vague suivante, et ennemis +20 % de dégâts : à vérifier en partie
+- Vagues pressées (étape 163) : 17 s avant la vague suivante (7 s avant l'étape 169), et ennemis +20 % de dégâts : à vérifier en partie
   (difficulté, surtout dans la maison de monstres où les vagues sont doublées).
 
 ## Petits défauts connus

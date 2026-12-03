@@ -3047,3 +3047,21 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   `sin` de cet angle donnent un point du cercle. `TAU` = un tour complet (2 × pi).
 - **Retirer des éléments d'une liste en la parcourant** : on part de la fin (`range(taille - 1, -1, -1)`),
   sinon on sauterait la case qui suit chaque case retirée.
+
+## Étape 169 : Arc électrique, Avarice retirée, pupitre de la salle d'essai, vagues plus patientes
+
+**Ce qu'on a fait**
+- **Arc électrique** : quand tu touches un ennemi chargé de foudre, les **2 ennemis les plus proches** de lui
+  subissent **5 dégâts** (avant : le plus proche, 1 dégât par charge).
+- Le bonus général **Avarice** (+25 % d'or) est **supprimé**.
+- Le **pupitre de la salle d'essai** ne sort plus de l'écran : son titre et sa ligne d'aide passent à la ligne.
+- La vague suivante arrive au bout de **17 s** au lieu de 7 s (+10 s).
+
+**Notions apprises**
+- **Les « N plus proches »** : on cherche le plus proche, on le met de côté, puis on cherche le plus proche
+  parmi les autres, et ainsi de suite (`_les_plus_proches()` dans `objet_arc_elementaire.gd`).
+- **Pourquoi un texte peut élargir un menu** : un `Label` sans retour à la ligne demande toute la place de
+  sa phrase. Dans un conteneur, c'est le plus large des enfants qui décide de la largeur. Avec
+  `autowrap_mode` (« retour à la ligne automatique »), le texte s'adapte à la largeur disponible.
+- **Supprimer une carte** : on la retire de la liste du catalogue (et le fichier), sans toucher au
+  mécanisme (`bonus_or`) qui pourra resservir.

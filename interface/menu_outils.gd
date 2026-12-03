@@ -7,7 +7,8 @@
 # Les listes viennent des catalogues : un nouvel ennemi, sort ou objet ajouté
 # à ces listes apparaît automatiquement ici.
 # Sur un écran étroit, le menu est moins large (les boutons passent à la ligne)
-# et on peut le faire défiler du doigt.
+# et on peut le faire défiler du doigt. Le titre et la ligne d'aide passent à la ligne eux aussi
+# (« autowrap ») : sinon un long message élargissait tout le menu hors de l'écran (étape 169).
 class_name MenuOutils
 extends CanvasLayer
 

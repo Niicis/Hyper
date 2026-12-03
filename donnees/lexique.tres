@@ -295,7 +295,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Vent arrière"
 icone = "💨"
-texte = "Donné par l'amélioration Vent arrière : chaque ennemi que tu déplaces te rend 15 % plus rapide, et ta roulade 5 % plus rapide, pendant 2 s (3 cumuls au plus : +45 % et +15 %)."
+texte = "Donné par l'amélioration Vent arrière (chaque ennemi que tu déplaces) et par Tourbillon de vent 3 (chaque ennemi touché par ton attaque chargée de vent) : te rend 15 % plus rapide, et ta roulade 5 % plus rapide, pendant 2 s (3 cumuls au plus : +45 % et +15 %)."
 
 [sub_resource type="Resource" id="Entree_40"]
 script = ExtResource("2_entree")
@@ -309,7 +309,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Sonné"
 icone = ""
-texte = "Posé par l'objet Œil du cyclone : un ennemi que tu déplaces et qui heurte un mur ou un autre ennemi ne bouge plus pendant 0,5 s. Contrairement à Étourdi, il n'empêche pas d'être étourdi ensuite."
+texte = "Posé par l'objet Œil du cyclone (un ennemi que tu déplaces et qui heurte un mur ou un autre ennemi) et par l'amélioration Tourbillon de vent 2 (attaque chargée de vent) : l'ennemi ne bouge plus pendant 0,5 s. Contrairement à Étourdi, il n'empêche pas d'être étourdi ensuite."
 
 [sub_resource type="Resource" id="Entree_42"]
 script = ExtResource("2_entree")

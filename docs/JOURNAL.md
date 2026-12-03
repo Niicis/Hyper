@@ -2884,3 +2884,19 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   « encore utilisées » à la fermeture. On a retiré deux de ces boucles (l'élément ne demande plus rien aux
   bonus ; le script de base des bonus ne nomme plus sa classe fille « Amélioration »).
 
+## Étape 160 : Tourbillon de vent 1, 2 et 3
+
+**Ce qu'on a fait**
+- **Tourbillon de vent** : pendant qu'on charge l'attaque chargée, les ennemis proches (6 m) sont attirés.
+- **🌀 Tourbillon de vent 2** : les ennemis touchés par l'attaque chargée de vent sont **Sonnés 0,5 s**.
+- **💨 Tourbillon de vent 3** : chaque ennemi touché donne **1 Vent arrière** au joueur.
+
+**Notions apprises**
+- **Une seule classe pour deux cartes** : `AmeliorationStatutCoup` (« un coup de telle partie, avec tel
+  élément, pose tel statut sur l'ennemi et/ou sur le joueur »). Tourbillon de vent 2 et 3 sont deux fichiers
+  `.tres` de cette classe, avec des réglages différents.
+- **Agir chaque image pendant qu'un bouton est maintenu** : `Input.is_action_pressed("attaque")` est vrai
+  tant que le bouton est enfoncé ; on attire les ennemis à chaque image de la charge.
+- **Ne pas écraser un mouvement plus fort** : on ne remplace la vitesse de recul d'un ennemi que si elle est
+  plus faible que l'attraction (sinon un ennemi qu'on vient de frapper perdrait son recul).
+

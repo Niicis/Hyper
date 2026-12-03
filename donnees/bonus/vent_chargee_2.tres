@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AmeliorationStatutCoup" format=3 uid="uid://c5164jlscen30"]
+
+[ext_resource type="Script" uid="uid://dgqxbyuhodiii" path="res://systemes/objets/amelioration_statut_coup.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://cysdy722gqiwj" path="res://donnees/bonus/vent_chargee.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://b0lm0x0rx1ubc" path="res://donnees/statuts/sonne.tres" id="4_ref"]
+
+[resource]
+script = ExtResource("1_script")
+element_requis = ExtResource("2_ref")
+bonus_requis = ExtResource("3_ref")
+element_du_coup = ExtResource("2_ref")
+statut_ennemi = ExtResource("4_ref")
+partie = 1
+nom = "Tourbillon de vent 2"
+description = "Les ennemis touchés par ton attaque chargée de vent sont Sonnés 0,5 s (immobiles). Pas les boss, mini-boss ni golems de glace (qui résistent aux interruptions)."
+couleur = Color(0.7, 1, 0.85, 1)
+icone = "🌀"

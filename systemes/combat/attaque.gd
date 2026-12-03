@@ -70,6 +70,13 @@ const RAYON_CIBLE: float = 0.4
 ## n'importe quelle distance, et leur en pose 1 cumul de plus. Posé par le « Tourbillon de foudre ».
 @export var element_eclair: Element
 
+@export_group("Effets des bonus de vent")
+## Attaque chargée : pendant qu'on la CHARGE, les ennemis proches sont attirés vers le joueur,
+## à cette vitesse (m/s ; 0 = rien). Allumé par le « Tourbillon de vent » (étape 160).
+@export var attraction_pendant_charge: float = 0.0
+## Distance (m) jusqu'à laquelle les ennemis sont attirés pendant la charge.
+@export var rayon_attraction_charge: float = 6.0
+
 @export_group("Statut posé")
 ## Un statut posé par le coup lui-même sur chaque ennemi touché, en plus des éléments
 ## (ex. le Coup de pommeau : Étourdi). Pas sur ceux qui résistent aux interruptions (boss...).

@@ -21,6 +21,9 @@ extends Bonus
 ## Si coché : quand l'attaque part, un éclair pose 1 cumul de l'élément sur tous les ennemis
 ## qui en portent déjà, à n'importe quelle distance (ex. le Tourbillon de foudre).
 @export var eclair_sur_les_ennemis_marques: bool = false
+## Attaque chargée : pendant la charge, les ennemis proches sont attirés vers le joueur, à
+## cette vitesse (m/s ; 0 = rien). Ex. le Tourbillon de vent.
+@export var attraction_pendant_charge: float = 0.0
 
 @export_group("Niveaux (combo)")
 ## Si coché : l'élément ne va que sur le DERNIER coup de cette partie (ex. Combo d'eau 1 et 2 :
@@ -80,3 +83,5 @@ func appliquer(joueur: Joueur) -> void:
 			attaque.recharge_rendue_si_victoire = true
 		if eclair_sur_les_ennemis_marques:
 			attaque.element_eclair = element
+		if attraction_pendant_charge > 0.0:
+			attaque.attraction_pendant_charge = attraction_pendant_charge

@@ -30,6 +30,10 @@ const DISTANCE_TIR: float = 0.7
 # atterrit à cette distance (m) au-delà de son bord.
 const ANGLE_TRAVERSEE: float = 120.0
 const DISTANCE_DERRIERE: float = 0.9
+# Tourbillon de vent : l'attraction commence après ce temps de charge (s), pour ne pas tirer
+# les ennemis à chaque coup du combo ; elle s'arrête à cette distance (m) du joueur.
+const DEBUT_ATTRACTION: float = 0.15
+const DISTANCE_MIN_ATTRACTION: float = 1.3
 
 ## L'arme utilisée si rien n'a été choisi chez le maître d'armes.
 @export var arme: Arme
@@ -174,6 +178,30 @@ func _lire_commandes(delta: float) -> void:
 				_lancer(arme.attaque_chargee, false, Arme.Partie.CHARGEE)
 			else:
 				_lancer_coup_du_combo()
+	if en_charge:
+		_attirer_pendant_charge()
+
+
+# Tourbillon de vent (étape 160) : pendant qu'on charge l'attaque chargée (bouton maintenu un
+# peu, pas un simple appui du combo), les ennemis proches glissent vers le joueur.
+func _attirer_pendant_charge() -> void:
+	var chargee := arme.attaque_chargee
+	if chargee == null or chargee.attraction_pendant_charge <= 0.0 or charge < DEBUT_ATTRACTION:
+		return
+	for noeud in get_tree().get_nodes_in_group(GROUPE_CIBLES):
+		var ennemi := noeud as Ennemi
+		if ennemi == null or not ennemi.peut_etre_touche():
+			continue
+		var vers_joueur := joueur.global_position - ennemi.global_position
+		vers_joueur.y = 0.0
+		var distance := vers_joueur.length()
+		# Trop loin, ou déjà tout près du joueur : on ne le tire pas.
+		if distance > chargee.rayon_attraction_charge or distance < DISTANCE_MIN_ATTRACTION:
+			continue
+		var vitesse := chargee.attraction_pendant_charge * (1.0 - ennemi.resistance_recul)
+		# (Sans effacer un recul plus fort, s'il vient d'être frappé.)
+		if ennemi.recul.length() < vitesse:
+			ennemi.recul = vers_joueur / distance * vitesse
 
 
 func _speciale_prete() -> bool:

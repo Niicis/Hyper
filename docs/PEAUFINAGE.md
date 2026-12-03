@@ -162,13 +162,17 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   Plus tard : des sons d'impact, des particules (étincelles, poussière).
 
 ## Combinaisons élémentaires (étape 158)
-- Les **Vents ardents** (Feu + Vent, « Incendie » à l'étape 158) demandent le **niveau 10** en Feu et en Vent. Le vent n'a aujourd'hui que
-  **10 choses** en tout (Combo, Tourbillon et Estoc de vent, Collision, Vent arrière, Coupe-vent, et les
-  objets Aimant brutal, Œil du cyclone, Plume du vent, Roulade tempête) : il faut TOUT avoir. À décider :
+- Les **Vents ardents** (Feu + Vent, « Incendie » à l'étape 158) demandent le **niveau 10** en Feu et en
+  Vent. Le vent n'a que **12 choses** en tout depuis l'étape 160 (Combo, Tourbillon 1, 2, 3 et Estoc de vent,
+  Collision, Vent arrière, Coupe-vent, et les objets Aimant brutal, Œil du cyclone, Plume du vent, Roulade
+  tempête) : il en faut 10 sur 12. À décider :
   baisser le niveau demandé (`niveau_requis_composants` dans `donnees/elements/vents_ardents.tres`) ou ajouter
   des cartes de vent (ex. un combo de vent en 3 niveaux).
 - L'emoji (🔥💨) et le « +1 Brûlure » sur le dernier coup de ses cartes sont des
   propositions, à confirmer. Autres combinaisons (Eau + Foudre...) à imaginer.
+
+- Tourbillon de vent (étape 160) : force de l'attraction pendant la charge (3,5 m/s), distance (6 m),
+  départ après 0,15 s de charge. À régler à l'usage.
 
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous

@@ -389,6 +389,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🪨 Collision (étape 149, après Tourbillon de vent) | le vent | Un ennemi **déplacé** (repoussé, attiré) qui **heurte un mur ou un autre ennemi** dans les 0,8 s suivantes, encore lancé, subit **10 dégâts** (une fois par déplacement) |
   | 💨 Vent arrière (étape 149, après Combo de vent) | le vent | Chaque ennemi **déplacé** te donne **+15 % de vitesse pendant 2 s** (3 cumuls au plus : +45 %). **Étape 155** : pendant ce bonus, la **roulade** est aussi **5 % plus rapide par cumul** (+15 % au plus ; même distance, en moins de temps) |
   | 🪓 Coupe-vent (étape 149, après Estoc de vent) | le vent | Un ennemi **déplacé** est **Fragilisé** 2 s : il subit **20 % de dégâts en plus** (de toutes les sources du joueur) |
+  | 🌀 Tourbillon de vent 2 (étape 160, après Tourbillon de vent) | le vent | Chaque ennemi **touché par l'attaque chargée de vent** est **Sonné 0,5 s** (immobile, sans résistance ensuite, comme avec l'Œil du cyclone) ; pas les boss, mini-boss ni golems de glace (qui résistent aux interruptions) |
+  | 💨 Tourbillon de vent 3 (étape 160, après Tourbillon de vent 2) | le vent | Chaque ennemi **touché par l'attaque chargée de vent** donne au joueur **1 Vent arrière** (3 au plus) |
   | 🎯 Allonge | rien | L'**attaque chargée** porte **50 % plus loin** (zone plus grande au corps à corps, projectiles qui vont plus loin). Depuis l'étape 100, elle est **derrière la carte « Général »** (une seule fois) |
   Un bonus déjà pris n'est plus proposé, sauf **Marée haute, Fournaise et Haute tension** : depuis l'étape 128
   (demande du 02/12/2026), chacune peut être prise **3 fois** (+20 % par prise, qui s'additionnent : +20 %,
@@ -419,6 +421,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🪨 Collision | Tourbillon de vent |
   | 💨 Vent arrière | Combo de vent |
   | 🪓 Coupe-vent | Estoc de vent |
+  | 🌀 Tourbillon de vent 2 | Tourbillon de vent |
+  | 💨 Tourbillon de vent 3 | Tourbillon de vent 2 |
   | 💜 Haute tension | **⚡ Foudre niveau 5** (étape 151 ; avant : 2 bonus de foudre) |
   | Combo d'eau / de feu / de foudre 2 | le niveau 1 du même combo |
   | Combo d'eau / de feu / de foudre 3 | le niveau 2 du même combo **+ niveau 5 de cet élément** (étape 152) |
@@ -495,6 +499,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
     à **1,6 m**. Ex. 10 Brûlures : 5 s, 100 dégâts par seconde. Elle ne bouge pas seule, mais les attaques du
     joueur qui **déplacent** les ennemis (Bourrasque et ses échos, coups de vent, gros reculs) la **poussent**
     de la même façon (les premiers coups du combo du vent l'**attirent**) ; elle reste sur le sol de la salle.
+- **Tourbillon de vent (étape 160, demande du 03/12/2026)** : pendant qu'on **charge** l'attaque chargée
+  (bouton maintenu plus de 0,15 s), les ennemis à **6 m** ou moins sont **attirés** vers le joueur
+  (3,5 m/s, moins s'ils résistent au recul ; ils s'arrêtent à 1,3 m). Puis l'attaque les repousse loin.
 - **Échos de la Bourrasque (étape 157)** : comme la Bourrasque se lance à tout moment, ses échos continuent
   pendant une roulade ou une attaque (ils n'attendent que si le joueur est étourdi).
 

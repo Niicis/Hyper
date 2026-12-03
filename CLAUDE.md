@@ -209,7 +209,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `lanceur_sort._frapper_zone()` : toute nouvelle façon de frapper une zone doit l'appeler aussi).
   Crochet `quand_joueur_touche(joueur, attaquant, degats)` (via `Objet.notifier_joueur_touche()`, appelé par
   `Joueur.recevoir_coup` si la source est un `Ennemi`) ; `AmeliorationStatutZone` (Doux foyer → Bouclier de feu),
-  `AmeliorationRiposte` (Doux foyer 2). `Statut.facteur_degats_infliges` (coups du joueur, `preparer_coup`),
+  `AmeliorationRiposte` (Doux foyer 2). `AmeliorationStatutCoup` (statut sur l'ennemi/le joueur à chaque coup
+  d'une partie portant un élément : Tourbillon de vent 2 et 3) ; `Attaque.attraction_pendant_charge`
+  (Tourbillon de vent, `CombatJoueur._attirer_pendant_charge()`). `Statut.facteur_degats_infliges` (coups du joueur, `preparer_coup`),
   `degats_recus_en_plus` compté aussi pour le joueur (coups reçus), `renvoi_degats_par_cumul` (Épines,
   `Joueur._renvoyer_degats()`). `objet.gd` est à 20 fonctions publiques : ajouter des fonctions `static`.
 - Améliorations de niveau : `Amelioration extends Objet` (carte « Amélioration », `element_requis`,

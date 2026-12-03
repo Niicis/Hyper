@@ -62,6 +62,12 @@ extends Resource
 ## suivent un gain).
 @export var perte_cumul_intervalle: float = 0.0
 
+@export_group("Effet pendant le statut")
+## Si renseigné : cette scène est posée sur le porteur tant que le statut dure, puis retirée
+## (étape 165). Ex. « Aspiration » : un tourbillon qui attire tout autour du monstre
+## (acteurs/effets/aspiration.tscn).
+@export var scene_pendant: PackedScene
+
 @export_group("Éclatement")
 ## Si renseigné : au maximum de cumuls, ou quand son porteur meurt, le statut « éclate » :
 ## un projectile par cumul (cette scène), lancé vers les ennemis les plus proches.

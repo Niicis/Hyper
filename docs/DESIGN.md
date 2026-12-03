@@ -168,7 +168,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - 🔥 **Feu** : Bottes de braise, Braise contagieuse, Braises tenaces, Chandelle infernale, Cœur de volcan,
   Écaille de dragon, Lame ardente ;
 - 💧 **Eau** : Amulette des marées, Anneau des marées, Fiole d'averse, Source vive ;
-- 💨 **Vent** : Œil du cyclone, Roulade tempête, Plume du vent, Aimant brutal ;
+- 💨 **Vent** : Œil du cyclone, Roulade tempête, Plume du vent, Aimant brutal, Siphon ;
 - ⚡ **Foudre** : Arc électrique, Conducteur ;
 - **Neutre** : Baguette vorace, Baume du guérisseur, Coupe du vainqueur, Éclat de rage, Gantelets de force,
   Lentille du mage, Marteau sonnant, Parchemin d'écho, Sablier ensorcelé, Sangsue.
@@ -197,6 +197,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 🩹 Baume du guérisseur (étape 118) | Soin | **Chaque soin reçu rend 1 PV de plus** (orbes d'eau, fontaine, Coupe, Sangsue, Vigueur...) ; le « +PV » affiché en tient compte | 70 |
 | 🪄 Baguette vorace | Sort | Chaque ennemi que le joueur **achève** retire de l'attente de son sort **30 % de la recharge totale** (ex. Boule de feu, 12 s : 3,6 s de moins ; depuis l'étape 90, avant : 1 utilisation rendue) | 90 |
 | 📜 Parchemin d'écho | Sort | Les **sorts offensifs** ont **une utilisation de plus** (Torrent : 3 ; boule de feu, bourrasque : 2). Sans effet sur un sort d'amélioration (Surcharge) ; proposé seulement si le sort actuel est offensif | 90 |
+| 🌑 Siphon (étape 165, demande du 03/12/2026) | Combo | Le **3e coup du combo** donne l'**Aspiration** (2 s) à l'ennemi touché | 70 |
 | 🌀 Œil du cyclone | Élémentaire | (Vent : recul +50 % jusqu'à l'étape 164, retiré à la demande du 03/12/2026.) **Étape 155** : un ennemi que le joueur déplace et qui heurte aussitôt un mur ou un autre ennemi est **Sonné 0,5 s** (immobilisé ; à part de l'Étourdi : ni bloqué par sa résistance de 10 s, ni ne la déclenche) | 60 |
 | 👢 Bottes de braise | Roulade | La roulade laisse une traînée de feu | 100 |
 | 🌪 Roulade tempête | Roulade | La roulade va **2 fois plus loin** (8 m, en 0,49 s au lieu de 0,35 : étape 95) et repousse les ennemis traversés | 80 |
@@ -250,7 +251,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   salle d'essai). Ce qui était déjà acheté reste acquis.
   | Chose | Exploit |
   |---|---|
-  | Coupe du vainqueur, Œil du cyclone, Roulade tempête, Braises tenaces, Conducteur | aucun (dès le départ) |
+  | Coupe du vainqueur, Œil du cyclone, Roulade tempête, Braises tenaces, Conducteur, Siphon (35 Essence) | aucun (dès le départ) |
   | Arme de jet (Kunai explosif) | vaincre un boss ou un mini-boss |
   | Sort Bourrasque | repousser ou attirer 50 ennemis |
   | Sort Surcharge | poser 100 charges de foudre |
@@ -389,7 +390,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🪨 Collision (étape 149, après Tourbillon de vent) | le vent | Un ennemi **déplacé** (repoussé, attiré) qui **heurte un mur ou un autre ennemi** dans les 0,8 s suivantes, encore lancé, subit **10 dégâts** (une fois par déplacement) |
   | 💨 Vent arrière (étape 149, après Combo de vent) | le vent | Chaque ennemi **déplacé** te donne **+15 % de vitesse pendant 2 s** (3 cumuls au plus : +45 %). **Étape 155** : pendant ce bonus, la **roulade** est aussi **5 % plus rapide par cumul** (+15 % au plus ; même distance, en moins de temps) |
   | 🪓 Coupe-vent (étape 149, après Estoc de vent) | le vent | Un ennemi **déplacé** est **Fragilisé** 2 s : il subit **20 % de dégâts en plus** (de toutes les sources du joueur) |
-  | 🌀 Tourbillon de vent 2 (étape 160, après Tourbillon de vent) | le vent | Chaque ennemi **touché par l'attaque chargée de vent** est **Sonné 0,5 s** (immobile, sans résistance ensuite, comme avec l'Œil du cyclone) ; pas les boss, mini-boss ni golems de glace (qui résistent aux interruptions) |
+  | 🌀 Tourbillon de vent 2 (étape 160, après Tourbillon de vent) | le vent | Chaque ennemi **touché par l'attaque chargée de vent** est **Sonné 0,5 s** (immobile, sans résistance ensuite, comme avec l'Œil du cyclone) ; pas les boss, mini-boss ni golems de glace (qui résistent aux interruptions). **Étape 165** : il reçoit aussi l'**Aspiration** pendant 2 s (boss compris) |
   | 💨 Tourbillon de vent 3 (étape 160, après Tourbillon de vent 2) | le vent | Chaque ennemi **touché par l'attaque chargée de vent** donne au joueur **1 Vent arrière** (3 au plus) |
   | 🎯 Allonge | rien | L'**attaque chargée** porte **50 % plus loin** (zone plus grande au corps à corps, projectiles qui vont plus loin). Depuis l'étape 100, elle est **derrière la carte « Général »** (une seule fois) |
   Un bonus déjà pris n'est plus proposé, sauf **Marée haute, Fournaise et Haute tension** : depuis l'étape 128
@@ -504,6 +505,12 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   (3,5 m/s, moins s'ils résistent au recul ; ils s'arrêtent à 1,3 m). Puis l'attaque les repousse loin.
 - **Échos de la Bourrasque (étape 157)** : comme la Bourrasque se lance à tout moment, ses échos continuent
   pendant une roulade ou une attaque (ils n'attendent que si le joueur est étourdi).
+
+**Aspiration** (statut, étape 165, demande du 03/12/2026) : pendant **2 s**, le monstre qui la porte devient un
+tourbillon qui **attire tout ce qui est à 5 m autour de lui** : les **autres ennemis** (6 m/s, moins s'ils résistent
+au recul ; ils s'arrêtent à 1,3 m), les **projectiles des ennemis** (déviés vers lui, puis **avalés** à 0,8 m) et
+les **Tempêtes de fuego** (elles viennent sur lui). Il continue d'agir normalement. Anneaux vert pâle au sol qui
+se resserrent. Posée par **Tourbillon de vent 2** (attaque chargée de vent) et l'objet **🌑 Siphon** (3e coup du combo).
 
 ### Déroulement d'une partie
 - Depuis le hub, le portail lance une partie, qui traverse **trois mondes** (étapes 20 et 36) :

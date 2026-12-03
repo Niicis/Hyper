@@ -27,6 +27,8 @@ class StatutActif:
 	# Temps avant de perdre un cumul (statuts qui s'usent, voir Statut.perte_cumul_intervalle).
 	var temps_avant_perte: float = 0.0
 	var etiquette: Label3D
+	# L'effet posé sur le porteur pendant le statut (voir Statut.scene_pendant), ou null.
+	var effet: Node
 
 
 ## Multiplie le nombre de cumuls nécessaires pour déclencher un autre statut
@@ -68,6 +70,10 @@ func appliquer(
 		actif.temps_avant_degats = INTERVALLE_DEGATS
 		actif.etiquette = _creer_etiquette(statut.couleur)
 		actifs[statut.tag] = actif
+		# Un effet qui accompagne le statut (ex. l'Aspiration) : posé sur le porteur.
+		if statut.scene_pendant != null:
+			actif.effet = statut.scene_pendant.instantiate()
+			porteur.add_child(actif.effet)
 	actif.source = source
 	actif.element = element
 	actif.temps_restant = (statut.duree + duree_en_plus) * _facteur_duree(source, statut)
@@ -424,6 +430,8 @@ func _retirer(tag: StringName) -> void:
 		return
 	if is_instance_valid(actif.etiquette):
 		actif.etiquette.queue_free()
+	if is_instance_valid(actif.effet):
+		actif.effet.queue_free()
 	actifs.erase(tag)
 
 

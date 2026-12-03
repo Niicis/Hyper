@@ -2969,3 +2969,24 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   code du joueur.
 - **Compter les prises** : `joueur.bonus_obtenus.count(self)` dit combien de fois la carte a été prise
   (1, 2 ou 3) : +20 % chacune.
+
+## Étape 165 : l'Aspiration, Tourbillon de vent 2 et le Siphon
+
+**Ce qu'on a fait**
+- Nouveau statut **Aspiration** (2 s) : le monstre qui la porte attire tout à 5 m autour de lui : les autres
+  ennemis, les projectiles des ennemis (déviés vers lui, puis avalés) et les Tempêtes de fuego.
+- **🌀 Tourbillon de vent 2** : en plus d'être Sonnés, les ennemis touchés par l'attaque chargée de vent
+  reçoivent l'Aspiration (même les boss : elle ne les immobilise pas).
+- Nouvel objet **🌑 Siphon** (famille Vent, 35 Essence chez la Collectionneuse, 70 or chez le Shopper) : le
+  **3e coup du combo** donne l'Aspiration à l'ennemi touché.
+
+**Notions apprises**
+- **Un statut qui transporte un effet** : `Statut.scene_pendant` est une scène que le composant Statuts pose
+  sur le porteur quand le statut commence, et retire (`queue_free()`) quand il finit. Tout nouveau statut
+  « qui fait quelque chose autour de lui » pourra s'en servir, sans toucher au code des statuts.
+- **`top_level = true`** : un nœud enfant qui ne suit plus la rotation ni la taille de son parent. Les anneaux
+  de l'Aspiration restent bien à plat sous le monstre, et on les replace nous-mêmes à chaque image.
+- **`slerp`** : tourner doucement une direction vers une autre (ici, un projectile ennemi vers le monstre
+  aspirant), un peu à chaque image, au lieu de le faire changer de direction d'un coup.
+- **Une seule règle pour deux statuts** : un statut qui IMMOBILISE (Sonné) n'est pas posé sur les ennemis
+  qui résistent aux interruptions ; un statut qui n'immobilise pas (Aspiration) l'est.

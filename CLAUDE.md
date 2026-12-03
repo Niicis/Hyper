@@ -214,7 +214,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Crochet `quand_joueur_touche(joueur, attaquant, degats)` (via `Objet.notifier_joueur_touche()`, appelé par
   `Joueur.recevoir_coup` si la source est un `Ennemi`) ; `AmeliorationStatutZone` (Doux foyer → Bouclier de feu),
   `AmeliorationRiposte` (Doux foyer 2). `AmeliorationStatutCoup` (statut sur l'ennemi/le joueur à chaque coup
-  d'une partie portant un élément : Tourbillon de vent 2 et 3) ; `Attaque.attraction_pendant_charge`
+  d'une partie portant un élément : Tourbillon de vent 2 et 3 ; `statut_ennemi_en_plus`, un statut qui
+  immobilise épargne ceux qui ne sont pas `interrompu_par_les_coups`) ; `Statut.scene_pendant` (scène posée
+  sur le porteur tant que le statut dure, `StatutActif.effet`) : Aspiration (`acteurs/effets/aspiration.gd`,
+  attire ennemis, projectiles ennemis = `groupe_cibles == &"joueur"`, et `TornadeFeu`) ; `ObjetStatutCombo`
+  (Siphon : statut au 3e coup du combo, `Coup.numero` commence à 1) ; `Attaque.attraction_pendant_charge`
   (Tourbillon de vent, `CombatJoueur._attirer_pendant_charge()`). `Statut.facteur_degats_infliges` (coups du joueur, `preparer_coup`),
   `degats_recus_en_plus` compté aussi pour le joueur (coups reçus), `renvoi_degats_par_cumul` (Épines,
   `Joueur._renvoyer_degats()`). `objet.gd` est à 20 fonctions publiques : ajouter des fonctions `static`.

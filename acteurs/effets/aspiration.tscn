@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d4clfvon1nwrb"]
+
+[ext_resource type="Script" uid="uid://d34aejsfx7rh7" path="res://acteurs/effets/aspiration.gd" id="1_script"]
+
+[node name="Aspiration" type="Node3D"]
+script = ExtResource("1_script")

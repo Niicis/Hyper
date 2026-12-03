@@ -59,6 +59,7 @@
 [ext_resource type="Resource" uid="uid://bytrri0ffxc5i" path="res://donnees/exploits/parchemin_d_echo.tres" id="x_parchemin_d_echo"]
 [ext_resource type="Resource" uid="uid://58v6myiav0a3" path="res://donnees/exploits/baguette_vorace.tres" id="x_baguette_vorace"]
 [ext_resource type="Resource" uid="uid://b4gst7t8yfu5a" path="res://donnees/exploits/lentille_du_mage.tres" id="x_lentille_du_mage"]
+[ext_resource type="Resource" uid="uid://phmut66ypj3p" path="res://donnees/objets/siphon.tres" id="95_siphon"]
 
 [sub_resource type="Resource" id="Deblocage_jet"]
 script = ExtResource("2_deblocage")
@@ -242,6 +243,11 @@ contenu = ExtResource("94_baume")
 exploit = ExtResource("x_baume_du_guerisseur")
 prix = 35
 
+[sub_resource type="Resource" id="Deblocage_siphon"]
+script = ExtResource("2_deblocage")
+contenu = ExtResource("95_siphon")
+prix = 35
+
 [resource]
 script = ExtResource("1_script")
-deblocages = Array[ExtResource("2_deblocage")]([SubResource("Deblocage_jet"), SubResource("Deblocage_bourrasque"), SubResource("Deblocage_coupe_du_vainqueur"), SubResource("Deblocage_oeil_du_cyclone"), SubResource("Deblocage_roulade_tempete"), SubResource("Deblocage_braises_tenaces"), SubResource("Deblocage_conducteur"), SubResource("Deblocage_bottes_de_braise"), SubResource("Deblocage_lame_ardente"), SubResource("Deblocage_braise_contagieuse"), SubResource("Deblocage_arc_electrique"), SubResource("Deblocage_surcharge"), SubResource("Deblocage_plume_du_vent"), SubResource("Deblocage_sangsue"), SubResource("Deblocage_torrent"), SubResource("Deblocage_sablier"), SubResource("Deblocage_amulette"), SubResource("Deblocage_parchemin"), SubResource("Deblocage_lentille"), SubResource("Deblocage_fiole"), SubResource("Deblocage_gantelets"), SubResource("Deblocage_baguette"), SubResource("Deblocage_ecaille"), SubResource("Deblocage_volcan"), SubResource("Deblocage_source"), SubResource("Deblocage_marteau"), SubResource("Deblocage_chandelle"), SubResource("Deblocage_rage"), SubResource("Deblocage_aimant"), SubResource("Deblocage_anneau"), SubResource("Deblocage_baume")])
+deblocages = Array[ExtResource("2_deblocage")]([SubResource("Deblocage_jet"), SubResource("Deblocage_bourrasque"), SubResource("Deblocage_coupe_du_vainqueur"), SubResource("Deblocage_oeil_du_cyclone"), SubResource("Deblocage_roulade_tempete"), SubResource("Deblocage_braises_tenaces"), SubResource("Deblocage_conducteur"), SubResource("Deblocage_bottes_de_braise"), SubResource("Deblocage_lame_ardente"), SubResource("Deblocage_braise_contagieuse"), SubResource("Deblocage_arc_electrique"), SubResource("Deblocage_surcharge"), SubResource("Deblocage_plume_du_vent"), SubResource("Deblocage_sangsue"), SubResource("Deblocage_torrent"), SubResource("Deblocage_sablier"), SubResource("Deblocage_amulette"), SubResource("Deblocage_parchemin"), SubResource("Deblocage_lentille"), SubResource("Deblocage_fiole"), SubResource("Deblocage_gantelets"), SubResource("Deblocage_baguette"), SubResource("Deblocage_ecaille"), SubResource("Deblocage_volcan"), SubResource("Deblocage_source"), SubResource("Deblocage_marteau"), SubResource("Deblocage_chandelle"), SubResource("Deblocage_rage"), SubResource("Deblocage_aimant"), SubResource("Deblocage_anneau"), SubResource("Deblocage_baume"), SubResource("Deblocage_siphon")])

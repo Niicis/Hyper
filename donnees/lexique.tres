@@ -262,7 +262,7 @@ titre = "Les bonus généraux"
 icone = "⭐"
 texte = "Derrière la carte « Général » : Vigueur, Puissance (arme), Agilité, Concentration, Maîtrise élémentaire (sorts et effets des éléments) : cumulables sans limite. Souplesse (roulade 20 % plus rapide) et Allonge : une fois.
 Au début de la partie, seuls Vigueur, Puissance, Agilité et Concentration sont proposés. Souplesse arrive après 3 Agilité, Cadence (combo 20 % plus rapide, une fois) après 5 Agilité, Allonge après 2 Puissance, Maîtrise élémentaire après 2 Concentration, Charge rapide (attaque chargée plus vite prête) après 1 Concentration, Peau dure (dégâts subis réduits) après 3 Vigueur.
-Une seule fois chacune : Élan (après une roulade, +15 % de vitesse 2 s) après 3 Agilité, Second souffle (+25 PV sous 30 % de vie, une fois par salle) après 5 Vigueur, Récupération (chaque ennemi achevé : spéciale 1 s plus tôt) après 5 Concentration, Épée de Damoclès (au 3e coup de ton arme sur un ennemi, une épée tombe sur lui 3 s plus tard : 100 dégâts) après 10 Puissance.
+Une seule fois chacune : Élan (après une roulade, +15 % de vitesse 2 s) après 3 Agilité, Second souffle (+25 PV sous 30 % de vie, une fois par salle) après 5 Vigueur, Récupération (chaque ennemi achevé : spéciale 1 s plus tôt) après 5 Concentration, Épée de Damoclès (au 3e coup de ton arme sur un ennemi, une épée tombe sur lui 3 s plus tard : 100 dégâts) après 10 Puissance, Soif de sang (tous les 3 coups de ton arme qui touchent : +1 % de ta vie max + 10 % des dégâts du coup) après 5 Puissance.
 Après chaque boss, mini-boss et M le Maudit vaincus : 3 bonus généraux au choix, comme avec la carte « Général »."
 
 [sub_resource type="Resource" id="Entree_35"]

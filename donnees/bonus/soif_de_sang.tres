@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AmeliorationSoifDeSang" format=3 uid="uid://o031qxj1tqqv"]
+
+[ext_resource type="Script" uid="uid://k5gaa36yupl3" path="res://systemes/objets/amelioration_soif_de_sang.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://b6bceyhk50s6s" path="res://donnees/bonus/puissance.tres" id="2_ref"]
+
+[resource]
+script = ExtResource("1_script")
+bonus_requis = ExtResource("2_ref")
+coups_necessaires = 3
+part_vie_max = 0.01
+part_degats = 0.1
+nom = "Soif de sang"
+description = "Tous les 3 coups de ton arme qui touchent, tu regagnes 1 % de ta vie maximum + 10 % des dégâts du coup qui déclenche le soin."
+couleur = Color(0.9, 0.25, 0.3, 1)
+icone = "🦇"
+dans_general = true
+prises_requises = 5

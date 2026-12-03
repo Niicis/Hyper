@@ -3224,3 +3224,18 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   qu'un boss résiste aux gros coups mais pas au Coup de pommeau.
 - **Un seul endroit qui arrête tout** : chaque attaque spéciale d'un boss vérifie « suis-je en train
   d'attaquer ? » à chaque instant. Passer à l'état ÉTOURDI suffit donc à toutes les arrêter.
+
+## Étape 179 : Soif de sang
+
+**Ce qu'on a fait**
+- Nouvelle amélioration générale **🦇 Soif de sang** (carte « Général », proposée après **5 Puissance**) :
+  tous les **3 coups de ton arme qui touchent** (combo, attaque chargée, spéciale), tu regagnes **1 % de ta
+  vie maximum + 10 % des dégâts du coup** qui déclenche le soin. Le nombre de PV rendus s'affiche en vert.
+- Les sorts et les effets des éléments (brûlure, éclairs, orbes...) ne comptent pas. Un coup qui achève un
+  ennemi compte.
+
+**Notions apprises**
+- **Un compteur rangé sur le joueur** : la carte (la ressource) est partagée d'une partie à l'autre ; on
+  range donc le compte des coups sur le joueur avec `set_meta`, qui disparaît avec lui à la fin de la partie.
+- **Le pourcentage de la vie max** : `points_de_vie.maximum * 0.01` donne 1 % de la vie maximum du moment
+  (elle grandit avec Vigueur : le soin aussi).

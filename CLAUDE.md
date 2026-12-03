@@ -249,6 +249,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Dégâts contre un statut : `ObjetDegatsContreStatut` (Coup de grâce, × 2 sur les étourdis) →
   `Joueur.multiplicateurs_contre_statut` (tag -> facteur), lu par `Ennemi._multiplicateur_degats_recus()`.
   Micro-pause plus douce pour une attaque : `Attaque.facteur_ressenti` (Éclair 0,6), lu par `Ressenti`.
+- Pas de l'éclair : `AmeliorationRoulade.attaque_charge` (`charge_eclair.tres`, 15 dégâts) ; carte de renfort
+  `AmeliorationRouladeRenfort` (`renforce` = la carte renforcée : cibles, dégâts, portée, `comme_projectile`),
+  lue dans `joueur.objets` à chaque roulade (Pas de l'éclair 2).
 - Sort à plusieurs utilisations : `Sort.utilisations` (`LanceurSort.charges` / `charges_max()`) ; objets :
   `LanceurSort.ajouter_utilisations()` (seulement si `Sort.est_offensif()`, ex. `ObjetUtilisationSort`).
 - Sort d'amélioration : `Sort.statut_lanceur` (attaque vide), posé sur le joueur. `Statut.facteur_vitesse`

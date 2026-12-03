@@ -3175,3 +3175,20 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   et, s'il porte le statut, multiplie les dégâts. L'objet n'a donc rien à faire pendant le combat.
 - **Un dictionnaire** associe des clés à des valeurs (`{ clé: valeur }`), comme un petit carnet : ici,
   le nom d'un statut → le multiplicateur de dégâts.
+
+## Étape 176 : Pas de l'éclair (15 dégâts) et Pas de l'éclair 2
+
+**Ce qu'on a fait**
+- **✨ Pas de l'éclair** : l'éclair lancé par la roulade fait maintenant **15 dégâts** (en plus de la charge
+  de foudre).
+- Nouvelle carte **✨ Pas de l'éclair 2** (après Pas de l'éclair) : l'éclair touche **les 2 ennemis les plus
+  proches**, fait **30 dégâts**, va **2 fois plus loin** (20 m) et **compte comme un projectile** (la
+  Lentille du mage le renforce, par exemple).
+
+**Notions apprises**
+- **Trier une liste** : `sort_custom(func(a, b): return ...)` range les ennemis du plus proche au plus loin ;
+  `slice(0, 2)` garde ensuite les 2 premiers. La petite fonction écrite sur place s'appelle une **lambda**.
+- **Une carte qui en renforce une autre** : Pas de l'éclair 2 ne fait rien seule. À chaque roulade, le Pas
+  de l'éclair regarde les objets du joueur et additionne ce que ses renforts lui apportent.
+- **L'ordre compte** : on marque le coup « projectile » AVANT `preparer_coup`, car c'est là que les objets
+  des projectiles (Lentille du mage) regardent s'il en est un.

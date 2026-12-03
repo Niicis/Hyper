@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AmeliorationRouladeRenfort" format=3 uid="uid://dfvxu0ya6xpxh"]
+
+[ext_resource type="Script" uid="uid://ds31kkowy0bkh" path="res://systemes/objets/amelioration_roulade_renfort.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://by1dcgtpbq0hh" path="res://donnees/bonus/pas_de_l_eclair.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="3_ref"]
+
+[resource]
+script = ExtResource("1_script")
+renforce = ExtResource("2_ref")
+element_requis = ExtResource("3_ref")
+bonus_requis = ExtResource("2_ref")
+cibles_en_plus = 1
+degats_en_plus = 15.0
+facteur_portee = 2.0
+comme_projectile = true
+nom = "Pas de l'éclair 2"
+description = "L'éclair de ta roulade touche un ennemi de plus (les 2 plus proches), va 2 fois plus loin (20 m) et fait 15 dégâts de plus (30). Il compte comme un projectile (ex. la Lentille du mage le renforce)."
+couleur = Color(0.7, 0.6, 1, 1)
+icone = "✨"

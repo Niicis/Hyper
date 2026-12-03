@@ -382,7 +382,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   |---|---|---|
   | 🌊 Ressac | l'eau | Chaque ennemi touché par l'**attaque chargée** laisse une **orbe d'eau** |
   | 🌊 Ressac 2 (étape 152, après Ressac) | l'eau | Chaque **orbe d'eau ramassée** soigne de **1 PV de plus** |
-  | ✨ Pas de l'éclair | la foudre | La roulade revient **30 % plus vite** ; chaque roulade pose **1 charge de foudre** sur l'ennemi le plus proche (10 m) |
+  | ✨ Pas de l'éclair | la foudre | La roulade revient **30 % plus vite** ; chaque roulade lance un éclair (« Charge éclair ») sur l'ennemi le plus proche (10 m) : **1 charge de foudre** et, depuis l'étape 176, **15 dégâts** (coup du joueur, partie -1) |
+  | ✨ Pas de l'éclair 2 (étape 176, après Pas de l'éclair) | la foudre | L'éclair de la roulade touche **1 ennemi de plus** (les 2 plus proches), fait **15 dégâts de plus** (30), **compte comme un projectile** (Lentille du mage...) et va **2 fois plus loin** (20 m). Carte `AmeliorationRouladeRenfort` |
   | 💎 Marée haute (étape 114) | l'eau | Les **gouttes** et les **orbes d'eau** font **+20 % de dégâts** |
   | ☀ Fournaise (étape 114) | le feu | **Tous les dégâts de feu** font **+20 %** (étape 164 ; avant : seulement la brûlure) : les coups qui portent le feu (cartes de feu et des Vents ardents, Boule de feu...), la brûlure, la Combustion et la Tempête de fuego |
   | 💜 Haute tension (étape 114) | la foudre | Les **éclairs** (Arc électrique) font **+20 % de dégâts** |
@@ -418,6 +419,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🌟 Maîtrise élémentaire | ⏳ Concentration × 2 |
   | 🌊 Ressac | Vague chargée **+ 💧 Eau niveau 4** (étape 151) |
   | ✨ Pas de l'éclair | Estoc de foudre **+ ⚡ Foudre niveau 4** (étape 151) |
+  | ✨ Pas de l'éclair 2 | Pas de l'éclair |
   | 💎 Marée haute | **💧 Eau niveau 3** (étape 173 ; niveau 5 depuis l'étape 151, avant : 2 bonus d'eau) |
   | ☀ Fournaise | **🔥 Feu niveau 5** (étape 151 ; avant : 2 bonus de feu) |
   | 💣 Combustion | Combo de feu 1 **+ 🔥 Feu niveau 4** (étape 151) |

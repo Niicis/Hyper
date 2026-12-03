@@ -30,7 +30,9 @@ extends Resource
 @export var nombre_bonus_element_requis: int = 0
 ## Bonus INCOMPATIBLES : si l'un d'eux a été pris, celui-ci n'est plus proposé, et
 ## inversement (il suffit de l'écrire d'un seul côté). Ex. Doux foyer : Combustion.
-@export var bonus_incompatibles: Array[Bonus] = []
+## (N'y mettre QUE des bonus : « Array[Resource] » et pas « Array[Bonus] », voir
+## Element.composants.)
+@export var bonus_incompatibles: Array[Resource] = []
 
 
 # Applique le bonus au joueur. Les classes filles remplacent cette fonction.
@@ -117,7 +119,7 @@ static func niveau_element(joueur: Joueur, element: Element) -> int:
 # composants (Feu 10 et Vent 10). « static » : Bonus.combinaison_debloquee(joueur, element).
 static func combinaison_debloquee(joueur: Joueur, element: Element) -> bool:
 	for composant in element.composants:
-		if niveau_element(joueur, composant) < element.niveau_requis_composants:
+		if niveau_element(joueur, composant as Element) < element.niveau_requis_composants:
 			return false
 	return true
 

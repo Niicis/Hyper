@@ -65,7 +65,7 @@ func appliquer(joueur: Joueur) -> void:
 	var dernier: Attaque = attaques.back()
 	if cumuls_en_plus_dernier_coup > 0:
 		# (Seulement pour les éléments qui posent un statut : pas le vent.)
-		for pose in element.elements_poses():
+		for pose in _elements_poses():
 			if pose.statut != null:
 				var avant: int = dernier.cumuls_par_element.get(pose, 0)
 				dernier.cumuls_par_element[pose] = avant + cumuls_en_plus_dernier_coup
@@ -74,7 +74,7 @@ func appliquer(joueur: Joueur) -> void:
 		attaques = attaques.slice(attaques.size() - 1)
 	for attaque in attaques:
 		# Un élément combiné (Vents ardents) pose tous ses éléments (le feu ET le vent).
-		for pose in element.elements_poses():
+		for pose in _elements_poses():
 			if not pose in attaque.elements:
 				attaque.elements.append(pose)
 		# Les effets en plus se règlent sur l'attaque (la copie de la partie : rien n'est gardé
@@ -85,3 +85,18 @@ func appliquer(joueur: Joueur) -> void:
 			attaque.element_eclair = element
 		if attraction_pendant_charge > 0.0:
 			attaque.attraction_pendant_charge = attraction_pendant_charge
+
+
+# Les éléments que pose la carte : les composants d'un élément combiné (le feu ET le vent),
+# sinon son élément seul. (Ici et pas dans element.gd : un script ne doit pas contenir de
+# liste de son propre type, voir Element.composants.)
+func _elements_poses() -> Array[Element]:
+	var poses: Array[Element] = []
+	if element == null:
+		return poses
+	if not element.est_combine():
+		poses.append(element)
+		return poses
+	for composant in element.composants:
+		poses.append(composant as Element)
+	return poses

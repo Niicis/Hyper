@@ -29,7 +29,10 @@ extends Resource
 @export_group("Combinaison")
 ## Élément COMBINÉ (étape 158) : les éléments qu'il réunit (ex. Vents ardents : Feu et Vent).
 ## Ses cartes posent TOUS ces éléments à la fois. Vide = un élément simple.
-@export var composants: Array[Element] = []
+## (N'y mettre QUE des éléments. La liste est écrite « Array[Resource] » et pas
+## « Array[Element] » : une liste de son propre type dans un script empêche Godot de libérer
+## ce script en se fermant, voir l'étape 162 du journal.)
+@export var composants: Array[Resource] = []
 ## Le niveau qu'il faut atteindre dans CHACUN de ses composants pour qu'il soit proposé.
 @export var niveau_requis_composants: int = 10
 ## Sa 2e couleur (celle du 2e élément combiné), sur ses cartes. Transparente = aucune.
@@ -53,18 +56,11 @@ func est_combine() -> bool:
 	return not composants.is_empty()
 
 
-# Les éléments que posent ses cartes : ses composants pour un élément combiné, lui-même sinon.
-func elements_poses() -> Array[Element]:
-	if est_combine():
-		return composants.duplicate()
-	var seul: Array[Element] = [self]
-	return seul
-
-
 # Ce qu'il faut pour le débloquer (« 🔥 Feu niveau 10, 💨 Vent niveau 10 ») ; vide pour un
 # élément simple.
 func texte_combinaison() -> String:
 	var morceaux := PackedStringArray()
 	for composant in composants:
-		morceaux.append("%s niveau %d" % [composant.nom_avec_icone(), niveau_requis_composants])
+		var nom_composant := (composant as Element).nom_avec_icone()
+		morceaux.append("%s niveau %d" % [nom_composant, niveau_requis_composants])
 	return ", ".join(morceaux)

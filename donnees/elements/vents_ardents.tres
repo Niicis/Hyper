@@ -10,6 +10,6 @@ nom = "Vents ardents"
 couleur = Color(1, 0.42, 0.12, 1)
 icone = "🔥💨"
 description = "Combinaison élémentaire du Feu et du Vent, proposée quand tu atteins le niveau 10 en Feu ET en Vent. Ses cartes ardentes posent les deux à la fois (chaque coup enflamme et repousse) ; Tempête de fuego fait naître des tornades de feu."
-composants = Array[ExtResource("1_script")]([ExtResource("2_feu"), ExtResource("3_vent")])
+composants = Array[Resource]([ExtResource("2_feu"), ExtResource("3_vent")])
 niveau_requis_composants = 10
 couleur_secondaire = Color(0.7, 1, 0.85, 1)

@@ -2915,3 +2915,20 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Deux prérequis à la fois** : un bonus peut demander un bonus précis (`bonus_requis`) ET un niveau
   d'élément (`element_des_bonus_requis` + `nombre_bonus_element_requis`) ; il faut les deux.
 
+## Étape 162 : l'avertissement de la version web corrigé
+
+**Ce qu'on a fait**
+- Rien ne change dans le jeu. La fabrication de la version web affichait « 2 resources still in use at
+  exit » : à la fermeture, Godot n'arrivait pas à libérer `element.gd` et `bonus.gd`.
+- La cause : chacun de ces deux scripts contenait une liste de son **propre type** (`Element.composants`
+  : une liste d'éléments ; `Bonus.bonus_incompatibles` : une liste de bonus). Ces listes sont maintenant
+  des listes de « ressources » (`Array[Resource]`), le type plus général dont Element et Bonus héritent.
+
+**Notions apprises**
+- **Un script qui se garde lui-même** : une liste typée (`Array[Element]`) retient le script de son type.
+  Si cette liste est DANS ce même script, le script se retient lui-même et ne peut jamais être libéré.
+  (Une simple variable `var x: Bonus` dans `bonus.gd` ne pose pas ce problème : Godot la gère à part.)
+- **Lire le journal de construction** : le message disait QUELS fichiers restaient en mémoire. Chercher
+  ce qu'ils avaient en commun (une liste de leur propre type, et eux seuls) a donné la cause.
+- **`as` pour retrouver le vrai type** : dans une `Array[Resource]`, on écrit `composant as Element`
+  pour pouvoir utiliser ce qui est propre aux éléments (`nom_avec_icone()`).

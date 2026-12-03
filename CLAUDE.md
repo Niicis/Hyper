@@ -197,8 +197,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `facteur_vitesse_roulade`, lu par `Roulade.duree_reelle()` ; `duree_en_cours`). `Sort.lancable_a_tout_moment`
   (Bourrasque : pendant roulade/attaque, sans `interrompre()`). Niveau d'élément : + objets de la famille.
   `Bonus.bonus_incompatibles` (écrit d'UN seul côté, vérifié dans les 2 sens ; Doux foyer ↔ Combustion).
-  Combinaison élémentaire : `Element.composants` (+ `niveau_requis_composants`, `couleur_secondaire`,
-  `elements_poses()`), débloquée si `Bonus.combinaison_debloquee(joueur, element)` (static ; ne pas faire
+  Combinaison élémentaire : `Element.composants` (+ `niveau_requis_composants`, `couleur_secondaire` ;
+  éléments posés : `BonusElement._elements_poses()`), débloquée si `Bonus.combinaison_debloquee(joueur, element)` (static ; ne pas faire
   dépendre `element.gd` de `Bonus`/`Joueur`), cartes = `BonusElement` (filtrées par `est_disponible`) et
   `Amelioration` (`a_l_element_requis`), annoncée par `Hud._mettre_en_avant_les_combinaisons()` ; ex.
   `vents_ardents.tres` (Feu + Vent). Réactions élémentaires : `ReactionElementaire` (`donnees/reactions/`,
@@ -268,6 +268,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   une partie dans un script à part (comme `inventaire.gd`, `tableau_fin.gd` = tableau de fin de partie).
   `Hud.offrir_bonus_general()` : 3 bonus généraux au choix (après boss de monde, mini-boss, M le Maudit),
   file `generaux_en_attente` traitée dans `_fermer_choix()` comme `niveaux_en_attente`.
+- Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`
+  dans `bonus.gd`) : Godot ne peut plus libérer ce script (« resources still in use at exit » à la
+  construction web). Écrire `Array[Resource]` et convertir avec `as` (voir `Element.composants`,
+  `Bonus.bonus_incompatibles`). Un simple `var x: Bonus` dans `bonus.gd` ne pose pas de problème.
 - Après une grosse mise à jour (beaucoup de nouveaux `class_name`), rappeler de FERMER Godot avant le Pull
   et de le rouvrir après : sinon Godot peut ne pas connaître les nouvelles classes au premier lancement.
 

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dfej6m4qv3uo6"]
+
+[ext_resource type="Script" uid="uid://c3avdfeavlmmb" path="res://interface/vignette.gd" id="1_vignette"]
+[ext_resource type="Shader" uid="uid://cxapywauftjsv" path="res://interface/vignette.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_voile"]
+shader = ExtResource("2_shader")
+shader_parameter/couleur = Color(0, 0, 0, 1)
+shader_parameter/force = 0.0
+shader_parameter/debut = 0.4
+
+[node name="Vignette" type="CanvasLayer"]
+layer = -1
+script = ExtResource("1_vignette")
+
+[node name="Voile" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_voile")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

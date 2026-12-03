@@ -24,6 +24,12 @@ Ces modèles sont provisoires : ils seront remplacés par ceux faits dans Blende
 - Chaque monde choisit ses pièces dans sa fiche de décor `donnees/decors/*.tres` (`DecorMonde`).
   Pour ajouter une pièce faite dans Blender : l'ajouter dans un kit (un objet = une pièce, avec son nom),
   puis écrire son nom dans une fiche de décor.
+- **Les flammes** (étape 186) : une pièce qui porte une flamme (torche, bougies, lanterne) a un ou
+  plusieurs objets vides nommés `lumiere_1`, `lumiere_2`... à l'endroit de la flamme (leur taille = la
+  taille de la flamme). Le jeu y pose un halo qui vacille et, pour quelques-unes, une vraie lumière.
+  Dans Blender : ajouter un « Empty » à cet endroit, enfant de la pièce, avec ce nom.
+- **Ce qui brille** : `lueurs_donjon.png`, `lueurs_glacier.png`, `lueurs_cimetiere.png` ont la même
+  disposition que les palettes : une case noire ne brille pas, une case en couleur brille de cette couleur.
 
 ## Comment ils ont été préparés
 Les fichiers d'origine (.gltf) ont été allégés avant d'être ajoutés ici :

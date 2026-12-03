@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://gvfme1a337uc"]
+
+[ext_resource type="Script" uid="uid://yi1tg7833bwe" path="res://systemes/visuel/particules_ambiance.gd" id="1_particules"]
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_particule"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_particule"]
+material = SubResource("StandardMaterial3D_particule")
+
+[sub_resource type="Gradient" id="Gradient_vie"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Poussiere" type="CPUParticles3D"]
+cast_shadow = 0
+amount = 60
+lifetime = 8.0
+preprocess = 8.0
+lifetime_randomness = 0.4
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0.02, 0.03, 0)
+initial_velocity_min = 0.05
+initial_velocity_max = 0.2
+scale_amount_min = 0.06
+scale_amount_max = 0.13
+mesh = SubResource("QuadMesh_particule")
+emission_shape = 3
+color = Color(1, 0.82, 0.5, 0.75)
+color_ramp = SubResource("Gradient_vie")
+script = ExtResource("1_particules")
+densite = 12.0
+hauteur_min = 0.3
+hauteur_max = 3.0

@@ -846,6 +846,13 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   au milieu (Crypte). Un monde = une palette de couleurs + ses objets : Ruines (pierre grise, herbes, terre,
   tonneaux, bannières rouges), Glacier (glace bleue, piliers et amas de cristaux, bannières bleues), Crypte
   (pierre violacée, ardoise, tombes, cercueils, crânes à bougies, bannières vertes).
+- **L'ambiance lumineuse** (étape 186) : chaque monde a sa lumière. **Ruines** = fin d'après-midi (soleil
+  doré et bas, longues ombres bleutées, brume chaude, poussière dorée) ; **Glacier** = lumière froide et
+  claire (ombres bleues, brume bleue, neige qui tombe) ; **Crypte** = clair de lune violet (brume au ras
+  du sol, feux follets verts). Les flammes (torches, bougies, lanternes) **brillent** avec un halo qui
+  vacille, et quelques-unes (3 ou 4 par salle, loin les unes des autres) **éclairent vraiment** autour
+  d'elles : des îlots de lumière chaude dans une lumière froide. Les bords de l'écran sont doucement
+  assombris (vignette teintée). Option « Lumières des torches » pour couper les vraies lumières.
 
 ---
 

@@ -8,3 +8,6 @@ dalles = PackedStringArray("dalle", "dalle", "dalle", "dalle", "dalle", "dalle_c
 murs = PackedStringArray("mur", "mur", "mur", "mur", "mur_abime", "mur_arche")
 objets_au_sol = PackedStringArray("tonneau", "tonneau", "tonneaux", "gros_tonneau", "caisse", "caisse", "grosse_caisse", "caisses")
 objets_aux_murs = PackedStringArray("torche_murale", "torche_murale", "banniere_rouge", "banniere_fine_rouge")
+lueurs = "res://modeles/kaykit/donjon/lueurs_donjon.png"
+couleur_lumieres = Color(1, 0.62, 0.32, 1)
+energie_lumieres = 1.2

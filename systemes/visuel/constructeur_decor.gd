@@ -4,6 +4,7 @@
 # ces boîtes. Elles gardent leurs collisions : le jeu ne change pas, seulement l'allure.
 # Pour aller vite, toutes les copies d'une même pièce sont dessinées d'un coup
 # (MultiMeshInstance3D : une seule forme, répétée à plusieurs endroits).
+# Les flammes du décor (repères « lumiere_N » des pièces) sont allumées à la fin : LueurDecor.
 class_name ConstructeurDecor
 extends RefCounted
 
@@ -16,6 +17,8 @@ const RAYON_CENTRE: float = 2.5
 const ESSAIS: int = 10
 ## Un obstacle plus long que 2,5 fois sa largeur est un muret (sinon, un pilier).
 const RAPPORT_MURET: float = 2.5
+## Écart minimal (m) entre deux vraies lumières de flamme (sinon, une seule suffit).
+const ECART_LUMIERES: float = 4.0
 
 # Les pièces déjà lues (nom -> PieceDecor), et les kits déjà lus (chemin -> vrai).
 static var _pieces: Dictionary = {}
@@ -38,6 +41,8 @@ var murs_du_fond: Array[BandeDecor] = []
 # Les places prises au sol (x, z, rayon), et les obstacles vus de dessus.
 var places_prises: Array[Vector3] = []
 var obstacles: Array[Rect2] = []
+# Les flammes posées (place dans la salle ; l'échelle = la taille de la lumière).
+var flammes: Array[Transform3D] = []
 
 
 func _init(fiche: DecorMonde, lieu: Node3D) -> void:
@@ -58,7 +63,7 @@ func construire() -> void:
 	_poser_les_accroches()
 	_poser_les_objets_au_sol()
 	_eparpiller()
-	_creer_les_formes()
+	_allumer_les_flammes(_creer_les_formes())
 
 
 # Une pièce d'un kit : ses formes (avec leur place dans la pièce) et la boîte qui l'entoure.
@@ -67,6 +72,8 @@ class PieceDecor:
 	var formes: Array[Mesh] = []
 	var places: Array[Transform3D] = []
 	var boite := AABB()
+	## Les repères de lumière de la pièce (flammes), avec leur place dans la pièce.
+	var lumieres: Array[Transform3D] = []
 
 
 # Une « bande » : un mur ou un obstacle du plan, vu comme une longue boîte posée au sol.
@@ -107,8 +114,11 @@ static func _lire_kit(chemin: String) -> void:
 	racine.free()
 
 
-# Note les formes de ce nœud et de ses enfants, avec leur place dans la pièce.
+# Note les formes de ce nœud et de ses enfants, avec leur place dans la pièce
+# (et les repères de lumière : des nœuds vides appelés « lumiere_1 », « lumiere_2 »...).
 static func _lire_formes(noeud: Node3D, place: Transform3D, piece: PieceDecor) -> void:
+	if String(noeud.name).begins_with("lumiere"):
+		piece.lumieres.append(place)
 	var forme := noeud as MeshInstance3D
 	if forme != null and forme.mesh != null:
 		var boite := place * forme.mesh.get_aabb()
@@ -335,11 +345,25 @@ func _est_libre(point: Vector3, rayon: float) -> bool:
 
 # --- Outils -----------------------------------------------------------------------------
 
+# La boîte du sol d'une salle (dans le repère de la salle), vide s'il n'y en a pas.
+# Sert aussi à l'ambiance du monde (particules qui flottent au-dessus du sol).
+static func boite_du_sol(lieu: Node3D) -> AABB:
+	var forme := lieu.get_node_or_null(^"Sol/Forme") as MeshInstance3D
+	if forme == null or not forme.mesh is BoxMesh:
+		return AABB()
+	return _place_dans(forme, lieu) * forme.mesh.get_aabb()
+
+
 # La place d'un nœud dans le repère de la salle (la salle n'est pas encore dans la scène).
 func _place_dans_salle(noeud: Node3D) -> Transform3D:
+	return _place_dans(noeud, salle)
+
+
+# La place d'un nœud dans le repère de ce lieu (un de ses parents).
+static func _place_dans(noeud: Node3D, lieu: Node) -> Transform3D:
 	var place := noeud.transform
 	var parent := noeud.get_parent()
-	while parent != null and parent != salle:
+	while parent != null and parent != lieu:
 		var parent_3d := parent as Node3D
 		if parent_3d != null:
 			place = parent_3d.transform * place
@@ -408,17 +432,25 @@ func _ajouter(piece: PieceDecor, place: Transform3D, contour: bool, ombre: bool)
 			materiaux_des_formes[forme] = _materiau(forme, piece, contour)
 			ombres_des_formes[forme] = ombre
 		(copies[forme] as Array).append(place * piece.places[i])
+	for repere in piece.lumieres:
+		flammes.append(place * repere)
 
 
-# Le matériau d'une forme : celui du kit, en style toon (avec ou sans contour), et aux
-# couleurs de la palette du monde pour les pièces du kit principal.
+# Le matériau d'une forme : celui du kit, en style toon (avec ou sans contour), aux
+# couleurs de la palette du monde pour les pièces du kit principal, et qui brille là où
+# l'image des lueurs n'est pas noire (flammes, cristaux).
 func _materiau(forme: Mesh, piece: PieceDecor, contour: bool) -> Material:
 	var source := forme.surface_get_material(0) as BaseMaterial3D
 	var repeindre := piece.kit == decor.kit and not decor.palette.is_empty()
-	var cle := "%d|%s|%s" % [
+	var lueurs := decor.lueurs if piece.kit == decor.kit else decor.lueurs_kit_en_plus
+	if not ResourceLoader.exists(lueurs):
+		lueurs = ""
+	var cle := "%d|%s|%s|%s|%s" % [
 		source.get_instance_id() if source != null else 0,
 		decor.palette if repeindre else "",
 		contour,
+		lueurs,
+		decor.force_lueurs,
 	]
 	if _materiaux.has(cle):
 		return _materiaux[cle] as Material
@@ -427,6 +459,12 @@ func _materiau(forme: Mesh, piece: PieceDecor, contour: bool) -> Material:
 		copie = source.duplicate() as BaseMaterial3D
 	if repeindre and ResourceLoader.exists(decor.palette):
 		copie.albedo_texture = load(decor.palette) as Texture2D
+	if not lueurs.is_empty():
+		# La lumière émise : blanche × l'image des lueurs (noire = rien) × la force.
+		copie.emission_enabled = true
+		copie.emission = Color.WHITE
+		copie.emission_texture = load(lueurs) as Texture2D
+		copie.emission_energy_multiplier = decor.force_lueurs
 	if contour:
 		StyleToon.habiller(copie)
 	else:
@@ -436,7 +474,7 @@ func _materiau(forme: Mesh, piece: PieceDecor, contour: bool) -> Material:
 
 
 # Crée un nœud « Decor » dans la salle, avec une MultiMeshInstance3D par forme.
-func _creer_les_formes() -> void:
+func _creer_les_formes() -> Node3D:
 	var conteneur := Node3D.new()
 	conteneur.name = "Decor"
 	salle.add_child(conteneur)
@@ -454,3 +492,42 @@ func _creer_les_formes() -> void:
 		if not ombres_des_formes[forme]:
 			dessin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		conteneur.add_child(dessin)
+	return conteneur
+
+
+# --- Flammes ----------------------------------------------------------------------------
+
+# Allume les flammes du décor : chacune a un halo et une tache de lumière au sol ;
+# quelques-unes (au plus lumieres_max, bien écartées) ont une vraie lumière.
+func _allumer_les_flammes(conteneur: Node3D) -> void:
+	var allumees: Array[Vector3] = []
+	var ordre := flammes.duplicate()
+	ordre.shuffle()
+	for flamme: Transform3D in ordre:
+		var lueur := LueurDecor.new()
+		lueur.position = flamme.origin
+		lueur.taille = flamme.basis.get_scale().x
+		lueur.couleur = decor.couleur_lumieres
+		lueur.energie = decor.energie_lumieres
+		lueur.portee = decor.portee_lumieres
+		lueur.vers_le_centre = _vers_le_centre(flamme.origin)
+		lueur.hauteur = flamme.origin.y - centre.y
+		if allumees.size() < decor.lumieres_max and _loin_des_lumieres(flamme.origin, allumees):
+			lueur.avec_lumiere = true
+			allumees.append(flamme.origin)
+		conteneur.add_child(lueur)
+
+
+# La direction (à plat) de ce point vers le centre de la salle.
+func _vers_le_centre(point: Vector3) -> Vector3:
+	var direction := centre - point
+	direction.y = 0.0
+	return direction.normalized() if direction.length() > 0.01 else Vector3.BACK
+
+
+# Vrai si ce point est assez loin des vraies lumières déjà allumées.
+func _loin_des_lumieres(point: Vector3, allumees: Array[Vector3]) -> bool:
+	for autre in allumees:
+		if Vector2(point.x - autre.x, point.z - autre.z).length() < ECART_LUMIERES:
+			return false
+	return true

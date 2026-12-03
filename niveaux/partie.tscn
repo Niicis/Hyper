@@ -20,6 +20,7 @@
 [ext_resource type="Resource" uid="uid://dcqauhlxhstvy" path="res://donnees/salles/parieur.tres" id="18_parieur"]
 [ext_resource type="Resource" uid="uid://brkoaljya84yg" path="res://donnees/salles/frere_de_sang.tres" id="20_frere_de_sang"]
 [ext_resource type="PackedScene" uid="uid://b51oj87dma53p" path="res://niveaux/commun/coffre_statistique.tscn" id="19_coffre_boss"]
+[ext_resource type="PackedScene" uid="uid://dfej6m4qv3uo6" path="res://interface/vignette.tscn" id="21_vignette"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -36,7 +37,7 @@ sky = SubResource("Sky_ciel")
 ambient_light_source = 3
 tonemap_mode = 2
 
-[node name="Partie" type="Node3D" node_paths=PackedStringArray("joueur", "camera", "hud", "conteneur_salle", "message", "environnement", "soleil")]
+[node name="Partie" type="Node3D" node_paths=PackedStringArray("joueur", "camera", "hud", "conteneur_salle", "message", "environnement", "soleil", "vignette")]
 script = ExtResource("1_partie")
 mondes = Array[ExtResource("2_monde")]([ExtResource("3_ruines"), ExtResource("4_glacier"), ExtResource("5_crypte")])
 scene_portail = ExtResource("7_portail")
@@ -54,6 +55,7 @@ conteneur_salle = NodePath("SalleActuelle")
 message = NodePath("Interface/Message")
 environnement = NodePath("Environnement")
 soleil = NodePath("Soleil")
+vignette = NodePath("Vignette")
 
 [node name="Environnement" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_partie")
@@ -72,6 +74,8 @@ current = true
 fov = 50.0
 script = ExtResource("9_camera")
 cible = NodePath("../Joueur")
+
+[node name="Vignette" parent="." instance=ExtResource("21_vignette")]
 
 [node name="Hud" parent="." instance=ExtResource("10_hud")]
 

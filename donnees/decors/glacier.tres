@@ -11,3 +11,7 @@ pilier = "pilier_glace"
 objets_au_sol = PackedStringArray("cristaux_glace", "cristaux_glace", "cristaux_glace", "cristaux_glace", "tonneau", "caisse", "caisses")
 objets_par_10_m = 2.5
 objets_aux_murs = PackedStringArray("torche_murale", "banniere_bleue", "banniere_fine_bleue")
+lueurs = "res://modeles/kaykit/donjon/lueurs_glacier.png"
+couleur_lumieres = Color(1, 0.66, 0.4, 1)
+energie_lumieres = 1.0
+portee_lumieres = 5.5

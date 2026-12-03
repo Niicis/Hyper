@@ -18,4 +18,7 @@ python3 outils/decor/construire_kits.py <dossier des packs> <dossier du projet>
   (colonne, ligne) reçoit une couleur sombre et une couleur claire.
 - Les dalles sont décalées pour que leur dessus soit au niveau du sol (y = 0) ; la torche murale est la
   torche accrochée du pack + la flamme de la torche allumée ; les cristaux de glace sont faits ici.
+- Flammes : `kit.piece(..., lumieres=[(position, taille), ...])` ajoute les repères `lumiere_N` ; les
+  flammes des bougies du cimetière sont ajoutées ici (une par mèche, fonction `flamme`). La fonction
+  `lueurs(...)` écrit les masques de ce qui brille (`lueurs_*.png`, même grille que les palettes).
 - Après une reconstruction, ouvrir Godot : il réimporte les fichiers (committer les `.import` s'ils changent).

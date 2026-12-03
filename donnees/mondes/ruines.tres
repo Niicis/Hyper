@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://c5vj42ir4afdh" path="res://donnees/salles/mini_boss.tres" id="7_boss"]
 [ext_resource type="PackedScene" uid="uid://bktymbgaij2al" path="res://acteurs/ennemis/champion_ruines.tscn" id="20_mini_boss"]
 [ext_resource type="Resource" uid="uid://5qky15pn4a1u" path="res://donnees/decors/ruines.tres" id="30_decor"]
+[ext_resource type="Resource" uid="uid://cnbarm8j5g87u" path="res://donnees/ambiances/ruines.tres" id="31_ambiance"]
 
 [resource]
 script = ExtResource("1_script")
@@ -20,3 +21,4 @@ types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), Ex
 type_boss = ExtResource("7_boss")
 mini_boss = ExtResource("20_mini_boss")
 decor = ExtResource("30_decor")
+ambiance = ExtResource("31_ambiance")

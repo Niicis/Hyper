@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AmbianceMonde" format=3 uid="uid://cnbarm8j5g87u"]
+
+[ext_resource type="Script" uid="uid://iw0t0m2eq7o7" path="res://systemes/visuel/ambiance_monde.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://gvfme1a337uc" path="res://niveaux/ambiances/poussiere.tscn" id="2_particules"]
+
+[resource]
+script = ExtResource("1_script")
+couleur_soleil = Color(1, 0.82, 0.58, 1)
+energie_soleil = 0.9
+hauteur_soleil = 36.0
+direction_soleil = -55.0
+couleur_ombres = Color(0.4, 0.42, 0.7, 1)
+energie_ombres = 0.4
+couleur_brume = Color(0.62, 0.5, 0.4, 1)
+densite_brume = 0.01
+halo = 0.6
+seuil_halo = 1.0
+exposition = 0.95
+saturation = 1.2
+contraste = 1.12
+couleur_vignette = Color(0.16, 0.08, 0.03, 1)
+force_vignette = 0.35
+particules = ExtResource("2_particules")

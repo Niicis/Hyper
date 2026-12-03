@@ -27,10 +27,13 @@ extends Resource
 @export var materiau_sol: Material
 @export var materiau_murs: Material
 @export var materiau_obstacles: Material
-## Le ciel et la lumière ambiante (vide = garder ceux de la scène de la partie).
+## Le ciel (vide = garder celui de la scène de la partie).
 @export var environnement: Environment
-## La couleur de la lumière du soleil.
+## La couleur de la lumière du soleil (seulement si le monde n'a pas d'ambiance).
 @export var couleur_lumiere: Color = Color(1, 1, 1)
+## L'ambiance lumineuse : soleil, couleur des ombres, brume, halo, vignette, particules
+## (vide = la lumière simple de la scène de la partie).
+@export var ambiance: AmbianceMonde
 ## Le décor des salles : dalles, murs en pierre, objets... posés par-dessus le plan
 ## (vide = les boîtes simples du plan, peintes avec les matériaux ci-dessus).
 @export var decor: DecorMonde
@@ -47,6 +50,9 @@ func habiller(salle: Node) -> void:
 	# Le décor en pièces 3D (il cache les boîtes qu'il remplace, mais garde leurs collisions).
 	if decor != null:
 		decor.construire(salle)
+	# Ce qui flotte dans l'air (poussière, neige, feux follets...).
+	if ambiance != null and salle is Node3D:
+		ambiance.decorer(salle as Node3D)
 
 
 # Donne ce matériau à toutes les formes (MeshInstance3D) sous ce nœud.

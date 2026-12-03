@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AmbianceMonde" format=3 uid="uid://cktsk7cqa22ui"]
+
+[ext_resource type="Script" uid="uid://iw0t0m2eq7o7" path="res://systemes/visuel/ambiance_monde.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://b8emi8ypyun4l" path="res://niveaux/ambiances/feux_follets.tscn" id="2_particules"]
+
+[resource]
+script = ExtResource("1_script")
+couleur_soleil = Color(0.6, 0.72, 0.95, 1)
+energie_soleil = 0.95
+hauteur_soleil = 50.0
+direction_soleil = 40.0
+couleur_ombres = Color(0.34, 0.26, 0.5, 1)
+energie_ombres = 0.5
+couleur_brume = Color(0.2, 0.2, 0.32, 1)
+densite_brume = 0.01
+brume_au_sol = 0.12
+halo = 0.8
+seuil_halo = 0.95
+contraste = 1.1
+couleur_vignette = Color(0.06, 0.02, 0.1, 1)
+force_vignette = 0.5
+particules = ExtResource("2_particules")

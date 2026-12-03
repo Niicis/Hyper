@@ -48,6 +48,25 @@ extends Resource
 @export var objets_epars: PackedStringArray = []
 @export var nombre_epars: int = 0
 
+@export_group("Lueurs")
+## Ce qui brille dans le kit principal (flammes, cristaux) : une image noire, sauf les
+## parties qui brillent (même dessin que la palette). Vide = rien ne brille.
+@export_file("*.png") var lueurs: String = ""
+## Pareil pour le kit en plus (ex. les bougies et la lanterne du cimetière).
+@export_file("*.png") var lueurs_kit_en_plus: String = ""
+## Force de cette lueur (plus fort = plus vif, avec un halo autour).
+@export_range(0.0, 8.0, 0.1) var force_lueurs: float = 3.0
+
+@export_group("Lumières des flammes")
+## Les flammes du décor (torches, bougies) éclairent autour d'elles : couleur et force.
+@export var couleur_lumieres: Color = Color(1.0, 0.62, 0.32)
+@export_range(0.0, 8.0, 0.1) var energie_lumieres: float = 2.0
+## Portée de la lumière d'une torche (m) ; celle d'une bougie est plus petite.
+@export_range(1.0, 15.0, 0.5) var portee_lumieres: float = 6.0
+## Nombre maximal de vraies lumières par salle (elles coûtent cher à dessiner).
+## Les autres flammes n'ont que leur halo et une tache de lumière au sol.
+@export_range(0, 8) var lumieres_max: int = 3
+
 
 # Construit le décor de cette salle (à appeler avant son entrée dans la scène).
 func construire(salle: Node) -> void:

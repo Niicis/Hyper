@@ -64,6 +64,7 @@ const TAILLE_ANNONCE_MAUDIT: int = 40
 @export var message: Label
 @export var environnement: WorldEnvironment
 @export var soleil: DirectionalLight3D
+@export var vignette: Vignette
 
 # Le monde actuel et sa place dans la liste (0 = le premier).
 var index_monde: int = 0
@@ -107,6 +108,11 @@ func _entrer_dans_monde(index: int) -> void:
 		environnement.environment = monde.environnement
 	if soleil != null:
 		soleil.light_color = monde.couleur_lumiere
+	# L'ambiance lumineuse du monde (soleil, ombres, brume, halo, vignette).
+	if monde.ambiance != null:
+		monde.ambiance.appliquer(environnement, soleil, vignette)
+	elif vignette != null:
+		vignette.regler(Color.BLACK, 0.0)
 	_entrer_dans_salle(monde.type_premiere_salle)
 
 

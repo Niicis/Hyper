@@ -214,10 +214,17 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   boss des Ruines (cri de guerre pour l'invocation...) sont des propositions.
 - Décor des salles (étape 185, `donnees/decors/*.tres`) : hauteur des murs (3 m) et du muret du bas
   (1 m), nombre d'objets le long des murs et accrochés, choix des pièces et des couleurs de chaque monde
-  (palettes refaites par un script : `modeles/kaykit/donjon/palette_*.png`). Les torches n'éclairent pas
-  vraiment (pas de lumière en plus : trop lourd sur téléphone). Le contour des pièces du décor peut avoir
+  (palettes refaites par un script : `modeles/kaykit/donjon/palette_*.png`). Le contour des pièces du décor peut avoir
   de petits trous aux arêtes vives. Une bannière ou une torche peut tomber sur un mur abîmé (avec un trou).
   Le hub et la salle d'essai n'ont pas encore ce décor. La première salle lit les pièces (petit à-coup).
+- Ambiance lumineuse (étape 186, `donnees/ambiances/*.tres` et la fin de `donnees/decors/*.tres`) :
+  couleurs et force du soleil, des ombres, de la brume, du halo, de la vignette ; nombre de particules
+  (`niveaux/ambiances/*.tscn`) ; nombre, force et portée des vraies lumières des flammes (3 par salle,
+  4 dans la Crypte). Les vraies lumières coûtent cher sur téléphone (version web surtout) : si ça rame,
+  décocher « Lumières des torches », ou baisser `lumieres_max`. Le halo et la brume peuvent être un peu
+  différents sur la version web (rendu plus simple). Le hub, la salle d'essai et les salles de boss
+  n'ont pas d'ambiance à eux (idée : une lumière plus dramatique pour les boss). Les lueurs sont réglées
+  au jugé, sans avoir vu le jeu tourner : à revoir ensemble.
 
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous

@@ -1,6 +1,7 @@
 # Assemble plusieurs pièces glTF (KayKit) en un seul « kit » .glb : un nœud par pièce,
 # nommé en français, avec un seul matériau (texture externe). Ajoute aussi des pièces
-# faites ici (cristaux de glace) et la flamme des torches murales.
+# faites ici (cristaux de glace), la flamme des torches murales, celles des bougies,
+# et des repères « lumiere_N » (nœuds vides) là où le jeu allume une lumière.
 import sys, os, json, math, struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lire_glb import lire
@@ -98,8 +99,10 @@ class Kit:
             visiter(r, np.eye(4))
         return prims
 
-    def piece(self, nom, prims, decalage=(0, 0, 0)):
-        """Une pièce = un nœud racine nommé, avec son maillage (toutes les formes fusionnées)."""
+    def piece(self, nom, prims, decalage=(0, 0, 0), lumieres=()):
+        """Une pièce = un nœud racine nommé, avec son maillage (toutes les formes fusionnées).
+        lumieres : liste de (position dans la pièce, taille) ; chacune devient un nœud vide
+        « lumiere_N » enfant de la pièce, dont l'échelle dit la taille de la lumière."""
         # fusion des formes en une seule (un seul matériau dans le kit)
         P, N, U, I = [], [], [], []
         base = 0
@@ -108,6 +111,12 @@ class Kit:
         m = self.ajouter_maillage(nom, [(np.vstack(P), np.vstack(N), np.vstack(U), np.vstack(I))])
         noeud = {'name': nom, 'mesh': m}
         if any(decalage): noeud['translation'] = [float(x) for x in decalage]
+        enfants = []
+        for k, (position, taille) in enumerate(lumieres):
+            self.js['nodes'].append({'name': f'lumiere_{k + 1}', 'translation': [float(x) for x in position],
+                                     'scale': [float(taille)] * 3})
+            enfants.append(len(self.js['nodes']) - 1)
+        if enfants: noeud['children'] = enfants
         self.js['nodes'].append(noeud)
         self.js['scenes'][0]['nodes'].append(len(self.js['nodes']) - 1)
 
@@ -153,3 +162,47 @@ def cristal(rayon, hauteur, pointe, centre, incl_x, incl_z, tour, u, v_bas, v_ha
 
 def amas(liste, u=(5 + 0.5) / 8, v_bas=0.47, v_haut=0.28):
     return [cristal(r, h, p, c, ix, iz, t, u, v_bas, v_haut) for (r, h, p, c, ix, iz, t) in liste]
+
+
+def boite(prims):
+    """La boîte (min, max) qui entoure ces formes."""
+    P = np.vstack([p[0] for p in prims])
+    return P.min(0), P.max(0)
+
+def flamme(centre, rayon, hauteur, u, v_bas, v_haut, cotes=6):
+    """Une petite flamme : une goutte à 6 côtés (pointe en haut), faces plates.
+    centre = le bas de la flamme (sur la mèche)."""
+    c = np.array(centre, float)
+    angles = [2 * math.pi * k / cotes for k in range(cotes)]
+    bas = c + np.array([0, -hauteur * 0.08, 0])
+    anneau = [c + np.array([rayon * math.cos(a), hauteur * 0.3, rayon * math.sin(a)]) for a in angles]
+    pointe = c + np.array([0, hauteur, 0])
+    P, N, U = [], [], []
+    for k in range(cotes):
+        a, b = anneau[k], anneau[(k + 1) % cotes]
+        for tri, vs in (((bas, b, a), (v_bas, v_bas, v_bas)), ((a, b, pointe), (v_bas, v_bas, v_haut))):
+            n = np.cross(tri[1] - tri[0], tri[2] - tri[0]); n /= np.linalg.norm(n)
+            milieu = (tri[0] + tri[1] + tri[2]) / 3 - c; milieu[1] = 0
+            if np.dot(n, milieu) < 0:  # normales vers l'extérieur
+                tri = (tri[0], tri[2], tri[1]); vs = (vs[0], vs[2], vs[1]); n = -n
+            P += list(tri); N += [n, n, n]; U += [(u, v) for v in vs]
+    P = np.array(P); return (P, np.array(N), np.array(U), np.arange(len(P)).reshape(-1, 3))
+
+def meches(prims, filtre_uv, ecart=0.06):
+    """Le haut des mèches des bougies : les triangles dont l'UV passe le filtre, groupés
+    par place (x, z). Renvoie une liste de (x, y du haut, z, largeur)."""
+    groupes = []
+    for pos, nor, uv, idx in prims:
+        for t in idx:
+            if not filtre_uv(uv[t].mean(0)): continue
+            tri = pos[t]; c = tri.mean(0)
+            for g in groupes:
+                if math.hypot(g[0][0] - c[0], g[0][2] - c[2]) < ecart:
+                    g[1].append(tri); break
+            else:
+                groupes.append((c, [tri]))
+    res = []
+    for c, tris in groupes:
+        P = np.vstack(tris)
+        res.append((P[:, 0].mean(), P[:, 1].max(), P[:, 2].mean(), max(np.ptp(P[:, 0]), np.ptp(P[:, 2]))))
+    return res

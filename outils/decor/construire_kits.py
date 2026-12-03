@@ -52,6 +52,18 @@ crypte = repeindre(A, {
 })
 sauver(crypte, SORTIE_D + '/palette_crypte.png')
 
+# --- lueurs : ce qui brille dans le noir (flammes, cristaux) ----------------------------
+# Une texture « de lueur » est noire, sauf les cases qui brillent (leurs couleurs × force).
+# Le jeu l'utilise comme lumière émise par le matériau (emission_texture).
+def lueurs(A, cases, chemin, col=COL, lig=LIG):
+    B = np.zeros_like(A)
+    for (c, l), force in cases.items():
+        B[l * lig:(l + 1) * lig, c * col:(c + 1) * col] = A[l * lig:(l + 1) * lig, c * col:(c + 1) * col] * force
+    sauver(B, chemin)
+
+lueurs(A, {(7, 2): 1.0}, SORTIE_D + '/lueurs_donjon.png')                         # flammes
+lueurs(glacier, {(7, 2): 1.0, (5, 1): 0.55}, SORTIE_D + '/lueurs_glacier.png')   # + cristaux
+
 # --- kit du donjon -------------------------------------------------------------------
 kit = Kit('palette_donjon.png', D + '/wall.gltf.glb')
 def source(n): return f'{D}/{n}.gltf.glb'
@@ -75,8 +87,11 @@ for nom, src in PIECES:
     kit.piece(nom, kit.prims_de(source(src)), decalage=(0, -0.05, 0) if sol else (0, 0, 0))
 # Torche murale : la torche accrochée + la flamme de la torche allumée, posée sur sa cage.
 # (Pièces faites pour des murs de 4 m : la torche est accrochée à 2,3 m.)
-flamme = kit.prims_de(source('torch_lit'), case_uv(7, 2), decalage=(0, 0.032, 0.303))
-kit.piece('torche_murale', kit.prims_de(source('torch_mounted')) + flamme, decalage=(0, 2.3, 0))
+# Un repère « lumiere_1 » au cœur de la flamme : le jeu y allume la lumière de la torche.
+feu = kit.prims_de(source('torch_lit'), case_uv(7, 2), decalage=(0, 0.032, 0.303))
+mini, maxi = boite(feu)
+kit.piece('torche_murale', kit.prims_de(source('torch_mounted')) + feu, decalage=(0, 2.3, 0),
+          lumieres=[((mini + maxi) / 2, 1.0)])
 # Cristaux de glace (faits ici) : un petit amas, et un gros amas qui sert de pilier.
 kit.piece('cristaux_glace', amas([
     (0.16, 0.55, 0.18, (0, 0, 0), 0.10, 0.05, 0.2),
@@ -97,7 +112,16 @@ shutil.copy(PACKS + '/KayKit-Dungeon-Remastered-1.0/LICENSE.txt' if os.path.exis
 # --- kit du cimetière (Halloween Bits) ----------------------------------------------
 th = Image.open(H + '/halloweenbits_texture.png').convert('RGB')
 th.resize((512, 512), Image.BILINEAR).save(SORTIE_H + '/texture_cimetiere.png', optimize=True)
+# Lueur : la case orange (colonne 2, ligne 3) = le verre de la lanterne et nos flammes.
+TH = np.asarray(th).astype(float) / 255.0
+lueurs(TH, {(2, 3): 0.8}, SORTIE_H + '/lueurs_cimetiere.png')
+U_FLAMME = 0.31                     # au milieu de la case orange
+est_meche = lambda uv: 0.88 <= uv[0] <= 0.96 and 0.40 <= uv[1] <= 0.45
+est_verre = lambda uv: 0.25 <= uv[0] <= 0.375 and uv[1] >= 0.75
 kit2 = Kit('texture_cimetiere.png', H + '/gravestone.gltf')
+# Les bougies du pack sont éteintes : on pose une petite flamme sur chaque mèche,
+# et un repère de lumière au-dessus du groupe de flammes (taille = force de la lumière).
+BOUGIES = {'crane_bougie': 0.6, 'bougies_cimetiere': 0.6, 'autel': 0.7}
 for nom, src in [('pierre_tombale', 'gravestone'), ('tombe', 'grave_A'), ('stele_a', 'gravemarker_A'),
                  ('stele_b', 'gravemarker_B'), ('cercueil', 'coffin'), ('os_a', 'bone_A'), ('os_b', 'bone_B'),
                  ('os_c', 'bone_C'), ('crane', 'skull'), ('crane_bougie', 'skull_candle'),
@@ -105,7 +129,18 @@ for nom, src in [('pierre_tombale', 'gravestone'), ('tombe', 'grave_A'), ('stele
                  ('autel', 'shrine_candles'), ('cage_thoracique', 'ribcage')]:
     js, _ = charger(f'{H}/{src}.gltf')
     assert len(js.get('materials', [])) == 1, src
-    kit2.piece(nom, kit2.prims_de(f'{H}/{src}.gltf'))
+    prims = kit2.prims_de(f'{H}/{src}.gltf')
+    lumieres = []
+    if nom in BOUGIES:
+        hauts = []
+        for x, y, z, largeur in meches(prims, est_meche):
+            prims.append(flamme((x, y - 0.005, z), largeur * 0.85, largeur * 2.7, U_FLAMME, 0.78, 0.97))
+            hauts.append((x, y + largeur * 1.2, z))
+        lumieres = [(np.mean(hauts, axis=0), BOUGIES[nom])]
+    elif nom == 'lanterne':
+        mini, maxi = boite(kit2.prims_de(f'{H}/{src}.gltf', est_verre))
+        lumieres = [((mini + maxi) / 2, 0.7)]
+    kit2.piece(nom, prims, lumieres=lumieres)
 kit2.ecrire(SORTIE_H + '/pieces_cimetiere.glb')
 shutil.copy(PACKS + '/KayKit-Halloween-Bits-1.0/addons/kaykit_halloween_bits/Assets/LICENSE.txt', SORTIE_H + '/LICENCE_cimetiere.txt')
 print('kits construits')

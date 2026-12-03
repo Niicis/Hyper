@@ -3369,3 +3369,36 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Séparer l'allure et le jeu** : ce qu'on voit (le décor) et ce qui bloque (les boîtes de collision)
   sont deux choses différentes. On peut embellir sans rien casser au jeu.
 
+
+## Étape 186 : l'ambiance lumineuse des mondes
+
+**Ce qu'on a fait**
+- Chaque monde a maintenant sa **lumière** à lui (fichiers `donnees/ambiances/*.tres`) :
+  - **Ruines** : un soleil de fin d'après-midi, doré et bas (longues ombres bleutées), une brume chaude
+    au loin et de la **poussière dorée** qui flotte dans l'air ;
+  - **Glacier** : une lumière froide et claire, des ombres bleues, une brume bleue et de la **neige** qui
+    tombe doucement ;
+  - **Crypte** : un **clair de lune** violet, une brume basse au ras du sol et des **feux follets** verts.
+- Les **flammes brillent** : les torches, les bougies des crânes et de l'autel, les lanternes, et un peu
+  les cristaux de glace. Chaque flamme a un **halo** qui vacille, une tache de lumière chaude au sol, et
+  les plus proches **éclairent vraiment** les murs et le héros autour d'elles (3 ou 4 par salle au plus).
+- Les **bords de l'écran** sont doucement assombris (la « vignette »), d'une couleur propre à chaque monde.
+- Nouvelle option dans **Pause → Options** : « Lumières des torches ». Décochée, les flammes brillent
+  toujours mais n'éclairent plus autour d'elles (plus léger pour un téléphone qui rame).
+
+**Notions apprises**
+- **La lumière ambiante** : ce qui éclaire les zones à l'ombre. En lui donnant une couleur (bleu,
+  violet...), on teinte toutes les ombres : c'est ce qui donne le plus de « caractère » à une image.
+- **Un soleil bas** fait de longues ombres ; sa couleur (dorée, blanche, bleue) dit l'heure et l'humeur.
+- **L'émission** : une partie d'un objet qui brille par elle-même (même dans le noir). Une image en
+  noir (« ne brille pas ») avec les flammes en couleur (« brille ») dit au jeu quoi faire briller.
+- **Le halo (« glow »)** : ce qui est très lumineux « déborde » un peu autour, comme dans un vrai œil.
+- **La brume** : les choses lointaines (ou proches du sol) prennent peu à peu la couleur de la brume.
+- **Une vraie lumière (OmniLight3D)** éclaire tout autour d'un point, mais elle coûte cher à dessiner,
+  surtout sur téléphone : on en met peu, et une option permet de les couper.
+- **Les particules** : beaucoup de petites images qui naissent, bougent et s'effacent (poussière,
+  flocons) ; le jeu en met plus dans une grande salle.
+- **Un shader** : un petit programme qui dit au téléphone de quelle couleur dessiner chaque point.
+  La vignette en est un : plus on va vers les coins, plus c'est sombre.
+- **Le « tonemap »** : la façon de ramener les lumières très fortes vers des couleurs affichables
+  sans que tout devienne blanc.

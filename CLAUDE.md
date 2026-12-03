@@ -324,6 +324,17 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   l'écran (normale vers -Z) = muret bas. `DecorMonde.palette` remplace la texture des pièces du kit principal.
   Objets jamais près de `PointsPortes`, `PointDepart` ni du centre. Kits refaits par `outils/decor/construire_kits.py`
   (dalles : dessus à y = 0 ; pièces accrochées : dos à z min, hauteur prévue pour un mur de 4 m).
+- Ambiance lumineuse : `Monde.ambiance` (`AmbianceMonde`, `systemes/visuel/ambiance_monde.gd`, fiches
+  `donnees/ambiances/*.tres`) : `appliquer(environnement, soleil, vignette)` dans `partie._entrer_dans_monde`
+  (copie de l'Environment : lumière ambiante en couleur, brume, glow, tonemap Filmic, réglages de couleurs ;
+  soleil) et `decorer(salle)` à la fin de `Monde.habiller()` (particules `ParticulesAmbiance extends
+  CPUParticles3D`, `niveaux/ambiances/*.tscn`, `adapter(ConstructeurDecor.boite_du_sol(salle))`). Vignette :
+  `interface/vignette.tscn` (`Vignette`, CanvasLayer -1, shader `vignette.gdshader`), nœud de `partie.tscn`.
+  Flammes : nœuds vides `lumiere_N` dans les pièces des kits (échelle = taille de la flamme, écrits par
+  `kit.piece(..., lumieres=...)`) → `ConstructeurDecor._allumer_les_flammes()` pose un `LueurDecor`
+  (`systemes/visuel/lueur_decor.gd` : halo, tache au sol, `OmniLight3D` pour `DecorMonde.lumieres_max`
+  flammes au plus, à 4 m les unes des autres, coupée par `Options.lumieres_torches`). Ce qui brille :
+  masques d'émission `DecorMonde.lueurs` / `lueurs_kit_en_plus` (`lueurs_*.png`, noir = rien) × `force_lueurs`.
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
 - Coup débloqué : `interface/notification_nouveaute.gd` (nœud du HUD, en haut à droite, écoute

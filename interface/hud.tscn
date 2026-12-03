@@ -497,6 +497,19 @@ theme_override_font_sizes/font_size = 20
 button_pressed = true
 text = "Tremblement de l'écran"
 
+[node name="CaseLumieres" type="CheckButton" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+button_pressed = true
+text = "Lumières des torches"
+
+[node name="ExplicationLumieres" type="Label" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+text = "Les torches et les bougies éclairent vraiment autour d'elles. Décoche si le jeu rame."
+autowrap_mode = 3
+
 [node name="BoutonReprendre" type="Button" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
 custom_minimum_size = Vector2(240, 52)
 layout_mode = 2

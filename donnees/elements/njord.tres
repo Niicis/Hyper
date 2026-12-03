@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Element" format=3 uid="uid://drs7dhl7rxkjq"]
+
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="2_eau"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="3_vent"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Njord"
+couleur = Color(0.3, 0.6, 1, 1)
+icone = "💧💨"
+description = "Combinaison élémentaire de l'Eau et du Vent, proposée quand tu atteins le niveau 10 en Eau ET en Vent. Ses cartes posent les deux à la fois (chaque coup mouille et déplace) ; Typhon mystique fait tourner tes orbes d'eau autour de toi."
+composants = Array[Resource]([ExtResource("2_eau"), ExtResource("3_vent")])
+niveau_requis_composants = 10
+couleur_secondaire = Color(0.7, 1, 0.85, 1)

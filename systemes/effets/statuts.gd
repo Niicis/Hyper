@@ -8,6 +8,10 @@
 class_name Statuts
 extends Node3D
 
+# Un statut vient d'être posé (ou renouvelé) sur ce personnage. Écouté par le Typhon
+# mystique (chaque nouveau Vent arrière du joueur le prolonge).
+signal statut_applique(statut: Statut)
+
 # Les dégâts dans le temps tombent toutes les secondes.
 const INTERVALLE_DEGATS: float = 1.0
 # Écart vertical entre deux textes de statut.
@@ -103,6 +107,7 @@ func appliquer(
 		_eclater(actif)
 		_retirer(statut.tag)
 	_mettre_a_jour_textes()
+	statut_applique.emit(statut)
 
 
 # Les malus posés par le joueur sur un ennemi peuvent durer plus longtemps

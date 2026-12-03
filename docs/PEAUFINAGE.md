@@ -179,6 +179,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   `donnees/statuts/aspiration.tres`).
 - Tempête de fuego (étape 166) : la zone qui brûle (2,4 m) est plus large que le dessin de la tornade
   (1,36 m en haut du cône). Agrandir aussi le dessin si c'est gênant (`AGRANDISSEMENT_ZONE`).
+- Typhon mystique (étape 168) : rayon du cercle (2 m), vitesse (1 tour/s), 20 dégâts par tour. Chaque
+  ennemi déplacé donne un Vent arrière, donc +1 s : un joueur qui se bat au vent peut faire durer le typhon
+  très longtemps (à surveiller). Les orbes ne soignent pas pendant le typhon. Les orbes créées par le sort
+  lui-même (Torrent) ne sont pas capturées par ce lancer, seulement par le suivant.
+- Njord (étape 168) : comme les Vents ardents, il faut le niveau 10 en Vent, soit presque toutes les cartes
+  et objets du vent.
 - Vagues pressées (étape 163) : 7 s avant la vague suivante, et ennemis +20 % de dégâts : à vérifier en partie
   (difficulté, surtout dans la maison de monstres où les vagues sont doublées).
 

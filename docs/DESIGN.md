@@ -447,8 +447,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   dans deux éléments**, il débloque leur **combinaison** : un **nouvel élément** aux **couleurs des deux**
   (cartes au cadre de la 1re couleur, texte et lueur de la 2e), proposé **en premier** à la montée de niveau
   suivante avec l'annonce « Combinaison élémentaire : ... ! », puis tiré au hasard comme les autres.
-  Ses cartes posent **les deux éléments à la fois**. Pour l'instant une seule (choix : commencer par
-  Feu + Vent). Nommée **🔥💨 Vents ardents** à l'étape 159 (« Incendie » à l'étape 158) :
+  Ses cartes posent **les deux éléments à la fois**. D'abord une seule (choix : commencer par
+  Feu + Vent), puis **💧💨 Njord** (Eau + Vent, étape 168). Nommée **🔥💨 Vents ardents** à l'étape 159 (« Incendie » à l'étape 158) :
   | 🔥💨 Vents ardents (Feu niveau 10 + Vent niveau 10) | Effet |
   |---|---|
   | Combo ardent | **tous les coups** du combo portent le feu ET le vent (Brûlure ; les premiers attirent, le dernier repousse) ; le dernier pose **2 Brûlures** |
@@ -456,8 +456,14 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Estoc ardent | la spéciale porte le feu ET le vent ; **2 Brûlures** |
   | 🌪 Tempête de fuego (étape 159) | donne la réaction **Tempête de fuego** (tornade de feu, voir « Réactions élémentaires ») |
   | 🌋 Tempête de fuego 2 (après Tempête de fuego) | la tornade laisse une **traînée de feu** (zones de feu tous les 0,8 m) qui reste **toute la vie de la tornade et 2 s après** |
-  Les améliorations d'un élément combiné (Tempête de fuego) sont proposées dès que la combinaison est
-  débloquée.
+  | 💧💨 Njord (Eau niveau 10 + Vent niveau 10 ; étape 168, demande du 03/12/2026) | Effet |
+  |---|---|
+  | Combo de Njord | **tous les coups** du combo portent l'eau ET le vent (Mouillé ; les premiers attirent, le dernier repousse) ; le dernier pose **2 Mouillé** |
+  | Tourbillon de Njord | l'attaque chargée porte l'eau ET le vent ; **2 Mouillé** |
+  | Estoc de Njord | la spéciale porte l'eau ET le vent ; **2 Mouillé** |
+  | 🌀 Typhon mystique | quand le joueur lance son sort (**n'importe lequel**) et qu'il y a **au moins une orbe d'eau** sur le terrain, **toutes** les orbes d'eau volent vers lui et **tourbillonnent** autour de lui (cercle de 2 m, 1 tour par seconde). Chaque orbe inflige **20 dégâts par tour** à chaque ennemi touché (au plus 1 coup par tour et par ennemi ; sans recul, sinon chaque coup donnerait un Vent arrière). Pendant le typhon, les orbes sont **indestructibles** : elles ne soignent pas, ne s'évaporent pas, n'explosent pas (Torrent 3). Durée : **3 s + 1 s par Vent arrière** porté au lancer, puis **+1 s à chaque nouveau Vent arrière** reçu. À la fin, les orbes restent où elles sont et reprennent leur vie normale (leur temps de vie était arrêté). Un sort relancé pendant le typhon y ajoute les nouvelles orbes |
+  Les améliorations d'un élément combiné (Tempête de fuego, Typhon mystique) sont proposées dès que la
+  combinaison est débloquée.
   Le « +1 Brûlure » du dernier coup est un ajout (sinon une carte n'apportait rien à un joueur qui a déjà
   le feu et le vent sur cette partie) : à confirmer. **Attention** : aujourd'hui le vent n'a que **10 choses**
   en tout (6 cartes + 4 objets) : il faut toutes les avoir pour le niveau 10 (voir `docs/PEAUFINAGE.md`).

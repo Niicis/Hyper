@@ -6,6 +6,8 @@
 # ou quand on change de salle (groupe « orbes »).
 # Elle n'est active qu'une seconde après son apparition : pendant ce temps, elle grossit
 # (elle est encore petite = on ne peut pas encore la prendre).
+# Le Typhon mystique peut la « capturer » : elle tourne alors autour du joueur, sans pouvoir
+# être ramassée, ni s'user, ni exploser, jusqu'à la fin du typhon.
 class_name OrbeEau
 extends Area3D
 
@@ -28,6 +30,9 @@ const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 # Le joueur qui l'a créée (les ennemis blessés lui rapportent l'expérience...).
 var lanceur: Node3D = null
 var temps: float = 0.0
+# Vrai pendant qu'un Typhon mystique la fait tourner : c'est lui qui la déplace et qui frappe
+# avec elle. Elle est alors indestructible et ne s'évapore pas.
+var capturee: bool = false
 
 @onready var forme: Node3D = $Forme
 
@@ -38,6 +43,11 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if capturee:
+		# Son temps de vie ne s'écoule pas ; elle est à sa taille normale, un peu plus haute.
+		forme.scale = Vector3.ONE
+		forme.position.y = 0.8
+		return
 	temps += delta
 	# Elle flotte doucement de haut en bas.
 	forme.position.y = 0.6 + sin(temps * 3.0) * 0.1
@@ -78,9 +88,23 @@ func _blesser(ennemi: Ennemi) -> void:
 	queue_free()
 
 
+# Le Typhon mystique la prend : elle devient aussitôt active (si elle grossissait encore).
+func capturer() -> void:
+	capturee = true
+	temps = maxf(temps, delai_armement)
+
+
+# Fin du Typhon mystique : elle reprend sa vie normale, là où elle se trouve.
+func liberer() -> void:
+	capturee = false
+
+
 # Elle explose (Torrent niv. 3) : « nombre » gouttes partent vers les ennemis les plus proches,
 # puis elle disparaît.
 func exploser(nombre: int) -> void:
+	# Prise dans un Typhon mystique : indestructible, elle n'explose pas.
+	if capturee:
+		return
 	var ok := statut_eclats != null and statut_eclats.scene_eclatement != null
 	if not ok or statut_eclats.attaque_eclatement == null:
 		queue_free()

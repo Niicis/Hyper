@@ -9,6 +9,8 @@ class_name LanceurSort
 extends Node3D
 
 signal sort_change(sort: Sort)
+# Le joueur vient de lancer son sort (n'importe lequel). Écouté par le Typhon mystique.
+signal sort_lance(sort: Sort)
 
 ## La liste des sorts (pour retrouver le sort de départ choisi).
 @export var catalogue: CatalogueSorts
@@ -152,6 +154,7 @@ func lancer() -> void:
 		joueur.combat.interrompre()
 	charges -= 1
 	Exploits.ajouter("sorts_lances")
+	sort_lance.emit(sort)
 	# Le compte à rebours de la prochaine utilisation démarre (s'il ne tourne pas déjà).
 	if recharge_restante <= 0.0:
 		recharge_restante = _duree_recharge()

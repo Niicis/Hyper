@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BonusElement" format=3 uid="uid://dgebxk68b2bob"]
+
+[ext_resource type="Script" uid="uid://dfce7u5o8ggok" path="res://systemes/progression/bonus_element.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://drs7dhl7rxkjq" path="res://donnees/elements/njord.tres" id="2_ref"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_ref")
+partie = 0
+cumuls_en_plus_dernier_coup = 1
+nom = "Combo de Njord"
+description = "Tous les coups du combo portent l'eau ET le vent : ils mouillent (Mouillé), les premiers attirent l'ennemi, le dernier le repousse loin et pose 2 Mouillé."
+couleur = Color(0.3, 0.6, 1, 1)

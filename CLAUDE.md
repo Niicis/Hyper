@@ -206,7 +206,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   éléments posés : `BonusElement._elements_poses()`), débloquée si `Bonus.combinaison_debloquee(joueur, element)` (static ; ne pas faire
   dépendre `element.gd` de `Bonus`/`Joueur`), cartes = `BonusElement` (filtrées par `est_disponible`) et
   `Amelioration` (`a_l_element_requis`), annoncée par `Hud._mettre_en_avant_les_combinaisons()` ; ex.
-  `vents_ardents.tres` (Feu + Vent). Réactions élémentaires : `ReactionElementaire` (`donnees/reactions/`,
+  `vents_ardents.tres` (Feu + Vent), `njord.tres` (Eau + Vent). Réactions élémentaires : `ReactionElementaire` (`donnees/reactions/`,
   `element_declencheur` ; `preparer(joueur, duree, degats, statut, taille)` de l'effet, taille = cumuls /
   `cumuls_requis`), données par une carte `AmeliorationReaction`, essayées par
   `Ennemi._declencher_reactions()` avant les dégâts ; Tempête de fuego = `TornadeFeu` (`acteurs/effets/`,
@@ -232,6 +232,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `LanceurSort.sort_de_base`, `niveau_sort` (gardé au changement de sort), `ameliorer()`, `peut_ameliorer()` ;
   proposés par le HUD aux niveaux 10 et 20 (`ModeChoix.SORT`). Réglages des niveaux : `Attaque.projectiles_en_orbite`,
   `eclats_a_l_impact`/`attaque_eclats`, `scene_zone_impact` ; `Sort.prolongation_par_victoire`, `echos`/`attaque_echo`. Inventaire du menu Pause : `interface/inventaire.gd`.
+- Typhon mystique (Njord) : `AmeliorationTyphon` (réglages ; `appliquer()` ajoute au joueur le nœud
+  `TyphonMystique`, `acteurs/effets/typhon_mystique.gd`), branché sur les signaux `LanceurSort.sort_lance`
+  (tout sort lancé) et `Statuts.statut_applique` (Vent arrière reçu = +1 s). Orbe capturée :
+  `OrbeEau.capturer()` / `liberer()` / `capturee` (ni usure, ni soin, ni coup, ni `exploser`).
 - Sort à plusieurs utilisations : `Sort.utilisations` (`LanceurSort.charges` / `charges_max()`) ; objets :
   `LanceurSort.ajouter_utilisations()` (seulement si `Sort.est_offensif()`, ex. `ObjetUtilisationSort`).
 - Sort d'amélioration : `Sort.statut_lanceur` (attaque vide), posé sur le joueur. `Statut.facteur_vitesse`

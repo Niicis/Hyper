@@ -3021,3 +3021,29 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   vient de `set_tab_title(3, "Options")` (le nœud, lui, n'a pas d'accent).
 - **Un chemin de nœud change quand on déplace le nœud** : `hud.gd` trouvait les cases par leur chemin
   (`$EcranPause/.../Boite/CaseAideVisee`) ; il a fallu y ajouter `Onglets/Options/Liste/`.
+
+## Étape 168 : la combinaison Njord (Eau + Vent) et le Typhon mystique
+
+**Ce qu'on a fait**
+- Une 2e **combinaison élémentaire** : **💧💨 Njord**, débloquée au **niveau 10 en Eau ET en Vent**. Ses
+  3 cartes (Combo, Tourbillon et Estoc de Njord) posent l'eau ET le vent à la fois (le dernier coup pose
+  2 Mouillé).
+- Sa carte d'amélioration **🌀 Typhon mystique** : quand tu lances ton sort et qu'il y a au moins une orbe
+  d'eau sur le terrain, toutes les orbes volent vers toi et tournent autour de toi (1 tour par seconde).
+  Chacune inflige **20 dégâts par tour** à chaque ennemi touché. Pendant le typhon, elles sont
+  **indestructibles** (pas de soin, pas d'évaporation, pas d'explosion). Durée : **3 s + 1 s par Vent
+  arrière** sur toi, puis **+1 s à chaque nouveau Vent arrière** reçu.
+
+**Notions apprises**
+- **Les signaux, pour écouter sans tout modifier** : le lanceur de sort crie `sort_lance` quand un sort
+  part, le composant des statuts crie `statut_applique` quand un statut est posé. Le typhon s'y
+  **branche** (`connect`) et réagit, sans que le lanceur ni les statuts aient besoin de le connaître.
+- **Un nœud ajouté par une carte** : la carte (`AmeliorationTyphon`) ne contient que les réglages ;
+  en la prenant, elle ajoute au joueur un nœud `TyphonMystique` qui fait le travail à chaque image.
+- **Un « mode » dans un script** : la variable `capturee` de l'orbe d'eau. Quand elle est vraie, sa
+  fonction `_physics_process` s'arrête tout de suite (`return`) : l'orbe ne s'use plus et ne réagit plus,
+  c'est le typhon qui la déplace.
+- **Les orbes en cercle** : la place de l'orbe n° i est à l'angle `angle + TAU × i / nombre` ; `cos` et
+  `sin` de cet angle donnent un point du cercle. `TAU` = un tour complet (2 × pi).
+- **Retirer des éléments d'une liste en la parcourant** : on part de la fin (`range(taille - 1, -1, -1)`),
+  sinon on sauterait la case qui suit chaque case retirée.

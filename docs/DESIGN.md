@@ -80,7 +80,7 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 | Combo 1 | Taille | 10 | Coup en arc de gauche à droite |
 | Combo 2 | Coup puissant | 20 | Arc plus large, fort recul, plus lent |
 | Combo 3 | (vide) | | À remplir chez le maître d'armes avec un coup débloqué |
-| Chargée | Tourbillon | 30 | Coup circulaire tout autour du personnage. **Avec le feu** (étape 68), il laisse au sol une **zone de feu** (2,6 m, 3 s) qui brûle les ennemis dessus, **seulement s'il touche au moins un ennemi** (étape 92). Depuis l'étape 139, cette zone pose la brûlure **toutes les 2 s** (4 fois moins vite que les autres zones de feu) |
+| Chargée | Tourbillon | 30 | Coup circulaire tout autour du personnage. **Depuis l'étape 161, il ne laisse plus de sol enflammé** (avant : avec le feu, une **zone de feu** de 2,6 m pendant 3 s, seulement s'il touchait, brûlure toutes les 2 s) |
 | Spéciale | Estoc | 25 | Bond de 4 m vers l'avant, recharge 2,5 s |
 
 L'estoc peut **couper le combo** : appuyé pendant un coup du combo, il part dès que ce coup a frappé ;
@@ -186,7 +186,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 🧿 Amulette des marées | Élémentaire | 2 cumuls de **Mouillé** par coup d'eau au lieu d'1 (les ennemis éclatent deux fois plus vite) | 90 |
 | 🧪 Fiole d'averse | Effet déclenché | Quand une **attaque ou un sort** touche un ennemi **déjà mouillé** (avant le coup), **1 goutte d'eau** jaillit de lui vers l'ennemi le plus proche (6 dégâts ; sur lui-même s'il est seul). Les gouttes ne déclenchent rien (pas de réaction en chaîne) | 90 |
 | 🔮 Lentille du mage | Projectiles | Les **projectiles des sorts et des éléments** (boule de feu, torrent, gouttes d'eau du Mouillé...) font **+50 % de dégâts**. Pas ceux de l'arme (shurikens, kunai, pièges de l'arme de jet) | 90 |
-| 🐉 Écaille de dragon | Zone | Dans une **zone de feu** (Tourbillon de feu, Bottes de braise, Boule de feu niv. 3), le joueur regagne **1 PV toutes les 0,5 s** (une seule fois même dans plusieurs zones) | 90 |
+| 🐉 Écaille de dragon | Zone | Dans une **zone de feu** (Bottes de braise, Boule de feu niv. 3, Tempête de fuego 2), le joueur regagne **1 PV toutes les 0,5 s** (une seule fois même dans plusieurs zones) | 90 |
 | 🌋 Cœur de volcan | Zone | Dans une **zone de feu**, les **coups de feu** du joueur font **+20 % de dégâts** (pas la brûlure dans le temps) | 90 |
 | 🔨 Marteau sonnant (étape 96) | Neutre | Les **étourdissements** que le joueur pose sur les ennemis durent **2 fois plus longtemps** (foudre : 2 s au lieu de 1 ; × 4 avec le Sablier) | 90 |
 | 🕯 Chandelle infernale (étape 96) | Feu | La **brûlure** que pose le joueur peut monter jusqu'à **20 cumuls** au lieu de 10 (2 fois plus de dégâts au maximum) | 90 |
@@ -381,7 +381,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | ☀ Fournaise (étape 114) | le feu | La **brûlure** fait **+20 % de dégâts** |
   | 💜 Haute tension (étape 114) | la foudre | Les **éclairs** (Arc électrique) font **+20 % de dégâts** |
   | 💣 Combustion (étape 148, après Combo de feu) | le feu | Un ennemi qui **atteint le maximum de brûlures explose** : **20 dégâts** à lui et aux ennemis à 3,5 m, et ses voisins prennent **3 brûlures** (ils peuvent exploser à leur tour) — **incompatible avec Doux foyer** (étape 156) |
-  | 🌞 Doux foyer (étape 156, après Tourbillon de feu) | le feu | « Tourbillon protecteur » : tant que le joueur se tient dans un **sol enflammé** (toute zone de feu : Tourbillon de feu, Bottes de braise, Boule de feu niv. 3), il a le statut **Bouclier de feu** : les **dégâts directs** (les coups, pas la brûlure) qu'il **reçoit ET inflige** sont **réduits de 30 %**. Le bouclier dure encore 1 s après la sortie de la zone. **Incompatible avec Combustion** (dans les deux sens : il faut choisir une voie) |
+  | 🌞 Doux foyer (étape 156, après Tourbillon de feu) | le feu | « Tourbillon protecteur » : tant que le joueur se tient dans un **sol enflammé** (toute zone de feu : Bottes de braise, Boule de feu niv. 3, Tempête de fuego 2 ; le Tourbillon de feu n'en laisse plus depuis l'étape 161), il a le statut **Bouclier de feu** : les **dégâts directs** (les coups, pas la brûlure) qu'il **reçoit ET inflige** sont **réduits de 30 %**. Le bouclier dure encore 1 s après la sortie de la zone. **Incompatible avec Combustion** (dans les deux sens : il faut choisir une voie) |
   | 🪤 Doux foyer 2 (étape 156, après Doux foyer) | le feu | Chaque ennemi qui **touche le joueur** (même de loin, avec un projectile) **prend feu** : **1 brûlure par coup**. Et le joueur gagne **1 Épine** par coup reçu : chaque Épine **renvoie 5 %** des dégâts directs reçus à l'attaquant ; **10 au plus** (50 %) ; elles durent **5 s depuis la dernière gagnée**, puis **disparaissent toutes ensemble** |
   | ⚗ Eau lourde (étape 148, après Spéciale d'eau) | l'eau | Les ennemis **mouillés** te font **15 % de dégâts en moins** |
   | ⛓ Réaction en chaîne (étape 148, après Combo de foudre) | la foudre | Quand la foudre **étourdit** un ennemi, **2 charges** sautent sur l'ennemi le plus proche (8 m), qui peut être étourdi à son tour |
@@ -427,7 +427,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Combo d'eau / de feu / de foudre 2 | le niveau 1 du même combo |
   | Combo d'eau / de feu / de foudre 3 | le niveau 2 du même combo **+ niveau 5 de cet élément** (étape 152) |
   | 🌊 Ressac 2 | Ressac |
-  | 🌞 Doux foyer | Tourbillon de feu ; **pas si Combustion a été prise** (et Combustion n'est plus proposée après Doux foyer) |
+  | 🌞 Doux foyer | Tourbillon de feu **+ 🔥 Feu niveau 4** (étape 161) ; **pas si Combustion a été prise** (et Combustion n'est plus proposée après Doux foyer) |
   | 🪤 Doux foyer 2 | Doux foyer |
   Sont disponibles dès le départ : Vigueur, Puissance, Agilité, Concentration, et les 3 bonus de base de
   chaque élément (combo, attaque chargée, spéciale). Deux sortes de prérequis (réglages `Bonus`, groupe
@@ -638,7 +638,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   `generaux_en_attente`).
 - **Boss et mini-boss vaincus** (étape 93) : toutes les créatures qu'ils ont invoquées **s'effondrent avec eux**.
   **Boss de monde** (étape 105) : sa mort **termine la salle** : tous les ennemis encore présents s'effondrent.
-- **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152** (champion 1296, loup alpha 1642, colosse 2160, loup-garou 3888, Vampire 4320, M le Maudit 1440 ; ennemi de base 115, archer 72, golem 346) ; les chiffres plus bas peuvent être ceux d'avant.
+- **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152, puis -10 % à l'étape 161 sauf les boss de monde** (demande du 03/12/2026 : champion 1166, loup alpha 1478, colosse 1944, M le Maudit 1296 ; ennemi de base 104, archer 65, golem 311 ; boss de monde inchangés : boss des Ruines 2160, loup-garou 3888, Vampire 4320) ; les chiffres plus bas peuvent être ceux d'avant.
 - (Étape 70) Tous les boss et mini-boss ont **50 % de PV en plus** et se déplacent **environ 25 % plus vite**.
 - Plus grand, **750 points de vie** (500 avant l'étape 70), rapporte 100 points d'expérience.
 - **Pas interrompu par les coups** et presque pas repoussé.
@@ -656,7 +656,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
     Elles ne rapportent pas d'Essence ; il faut aussi les vaincre pour gagner.
 
 ### Boss du Glacier : le loup-garou (étape 23)
-- **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152** (champion 1296, loup alpha 1642, colosse 2160, loup-garou 3888, Vampire 4320, M le Maudit 1440 ; ennemi de base 115, archer 72, golem 346) ; les chiffres plus bas peuvent être ceux d'avant.
+- **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152, puis -10 % à l'étape 161 sauf les boss de monde** (demande du 03/12/2026 : champion 1166, loup alpha 1478, colosse 1944, M le Maudit 1296 ; ennemi de base 104, archer 65, golem 311 ; boss de monde inchangés : boss des Ruines 2160, loup-garou 3888, Vampire 4320) ; les chiffres plus bas peuvent être ceux d'avant.
 - Énorme et velu (brun-gris), **1350 PV** (900 avant l'étape 70), rapporte 150 d'expérience, 60 or et **25 Essence**.
   Comme le mini-boss : pas interrompu par les coups, presque pas repoussé, 4 fois plus de cumuls
   pour l'étourdir.
@@ -685,7 +685,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
     l'horizontale** ; en retombant il s'**écrase** un instant puis reprend sa forme.
 
 ### Boss de la Crypte : le Vampire (étape 55)
-- **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152** (champion 1296, loup alpha 1642, colosse 2160, loup-garou 3888, Vampire 4320, M le Maudit 1440 ; ennemi de base 115, archer 72, golem 346) ; les chiffres plus bas peuvent être ceux d'avant.
+- **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152, puis -10 % à l'étape 161 sauf les boss de monde** (demande du 03/12/2026 : champion 1166, loup alpha 1478, colosse 1944, M le Maudit 1296 ; ennemi de base 104, archer 65, golem 311 ; boss de monde inchangés : boss des Ruines 2160, loup-garou 3888, Vampire 4320) ; les chiffres plus bas peuvent être ceux d'avant.
 - Pâle, avec une cape rouge sombre ; **1500 PV** (1000 avant l'étape 70), rapporte 180 d'expérience, 70 or et **30 Essence**.
   Comme les autres boss : pas interrompu par les coups, presque pas repoussé.
 - Trois attaques (choisies le 30/11/2026) :

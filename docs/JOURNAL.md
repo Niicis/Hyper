@@ -2900,3 +2900,18 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Ne pas écraser un mouvement plus fort** : on ne remplace la vitesse de recul d'un ennemi que si elle est
   plus faible que l'attraction (sinon un ennemi qu'on vient de frapper perdrait son recul).
 
+## Étape 161 : PV des ennemis -10 %, Tourbillon de feu sans sol enflammé, Doux foyer au niveau 4
+
+**Ce qu'on a fait**
+- **PV de tous les ennemis -10 %**, sauf les **boss de monde** (boss des Ruines, loup-garou, Vampire). Les
+  mini-boss et M le Maudit baissent aussi.
+- Le **Tourbillon de feu** ne laisse plus de sol enflammé.
+- **Doux foyer** demande maintenant le Tourbillon de feu **et** le **niveau 4 en Feu**.
+
+**Notions apprises**
+- **Scènes héritées** : l'élémentaire de feu et celui de foudre héritent de `elementaire.tscn` sans changer
+  leurs PV : en baissant ceux de l'élémentaire, les deux baissent. Le loup-garou et le Vampire héritent de
+  `boss.tscn` mais ont leurs propres PV : on a pu les laisser tels quels.
+- **Deux prérequis à la fois** : un bonus peut demander un bonus précis (`bonus_requis`) ET un niveau
+  d'élément (`element_des_bonus_requis` + `nombre_bonus_element_requis`) ; il faut les deux.
+

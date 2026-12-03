@@ -11,6 +11,6 @@ intervalle = 0.5
 prix = 90
 famille = ExtResource("2_feu")
 nom = "Écaille de dragon"
-description = "Tant que tu te tiens dans une zone de feu (Tourbillon de feu, Bottes de braise...), tu regagnes 1 PV toutes les 0,5 s."
+description = "Tant que tu te tiens dans une zone de feu (Bottes de braise, Boule de feu niv. 3, Tempête de fuego 2...), tu regagnes 1 PV toutes les 0,5 s."
 couleur = Color(1, 0.55, 0.25, 1)
 icone = "🐉"

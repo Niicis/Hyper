@@ -18,7 +18,7 @@ extends Resource
 ## À partir de combien de cumuls de ce statut la réaction a lieu.
 @export var cumuls_requis: int = 10
 ## L'effet qui apparaît (ex. tornade_feu.tscn). Sa racine doit avoir une fonction
-## preparer(joueur, duree, degats_par_seconde, statut) (voir tornade_feu.gd).
+## preparer(joueur, duree, degats_par_seconde, statut, taille) (voir tornade_feu.gd).
 @export var scene_effet: PackedScene
 ## Durée de l'effet : nombre de cumuls consommés × cette valeur (en secondes).
 @export var duree_par_cumul: float = 0.5
@@ -40,7 +40,10 @@ func essayer(cible: Ennemi, coup: Coup) -> bool:
 	# Comme les autres dégâts dans le temps, ils profitent de « Maîtrise élémentaire ».
 	var degats := cumuls * degats_par_cumul * joueur.facteur_degats_indirects
 	var effet := scene_effet.instantiate() as Node3D
-	effet.call("preparer", joueur, cumuls * duree_par_cumul, degats, statut_requis)
+	# Sa taille est proportionnelle aux cumuls consommés : 1 pour « cumuls_requis » (10 brûlures),
+	# 1,5 pour 15 (avec la Chandelle infernale)...
+	var taille := float(cumuls) / float(maxi(cumuls_requis, 1))
+	effet.call("preparer", joueur, cumuls * duree_par_cumul, degats, statut_requis, taille)
 	# Posé dans la salle (comme l'ennemi), au point d'impact, au sol (à la hauteur des pieds
 	# du joueur : un ennemi volant, comme le corbeau, est plus haut).
 	cible.get_parent().add_child(effet)

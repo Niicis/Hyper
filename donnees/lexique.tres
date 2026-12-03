@@ -330,7 +330,7 @@ script = ExtResource("2_entree")
 categorie = "Réactions élémentaires"
 titre = "Tempête de fuego"
 icone = "🌪"
-texte = "Carte des 🔥💨 Vents ardents. Un coup de VENT (attaque ou sort) sur un ennemi qui a 10 Brûlures ou plus consomme toutes ses Brûlures : une tornade de feu naît à cet endroit. Elle dure 0,5 s par Brûlure consommée et inflige, chaque seconde, 10 dégâts par Brûlure consommée aux ennemis qui s'y trouvent. Les attaques qui déplacent les ennemis (Bourrasque, combo du vent...) la poussent aussi. Tempête de fuego 2 : elle laisse une traînée de feu (jusqu'à 2 s après sa disparition)."
+texte = "Carte des 🔥💨 Vents ardents. Un coup de VENT (attaque ou sort) sur un ennemi qui a 10 Brûlures ou plus consomme toutes ses Brûlures : une tornade de feu naît à cet endroit. Elle dure 0,5 s par Brûlure consommée et inflige, chaque seconde, 10 dégâts par Brûlure consommée aux ennemis qui s'y trouvent. Les attaques qui déplacent les ennemis (Bourrasque, combo du vent...) la poussent aussi. Plus elle consomme de Brûlures, plus elle est grande (15 Brûlures : 1,5 fois plus grande). Tempête de fuego 2 : elle laisse une traînée de feu (jusqu'à 2 s après sa disparition)."
 
 [sub_resource type="Resource" id="Entree_45"]
 script = ExtResource("2_entree")

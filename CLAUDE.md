@@ -206,7 +206,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   dépendre `element.gd` de `Bonus`/`Joueur`), cartes = `BonusElement` (filtrées par `est_disponible`) et
   `Amelioration` (`a_l_element_requis`), annoncée par `Hud._mettre_en_avant_les_combinaisons()` ; ex.
   `vents_ardents.tres` (Feu + Vent). Réactions élémentaires : `ReactionElementaire` (`donnees/reactions/`,
-  `element_declencheur`), données par une carte `AmeliorationReaction`, essayées par
+  `element_declencheur` ; `preparer(joueur, duree, degats, statut, taille)` de l'effet, taille = cumuls /
+  `cumuls_requis`), données par une carte `AmeliorationReaction`, essayées par
   `Ennemi._declencher_reactions()` avant les dégâts ; Tempête de fuego = `TornadeFeu` (`acteurs/effets/`,
   traînée si le joueur a `AmeliorationTraineeTornade`,
   groupe `TornadeFeu.GROUPE`, `pousser()` appelé par `combat_joueur._toucher_les_cibles()` et

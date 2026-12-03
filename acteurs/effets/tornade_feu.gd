@@ -10,8 +10,10 @@ extends Node3D
 
 # Toutes les tornades (les attaques du joueur les cherchent dans ce groupe pour les pousser).
 const GROUPE: StringName = &"tornades"
-# Rayon (vu de dessus) dans lequel elle brûle les ennemis.
+# Le rayon de son dessin (vu de dessus), pour une tornade de taille normale.
 const RAYON: float = 1.6
+# Elle brûle les ennemis dans un rayon 50 % plus grand que son dessin (étape 166).
+const AGRANDISSEMENT_ZONE: float = 1.5
 const HAUTEUR: float = 3.2
 # Temps (s) entre deux fois où elle brûle (les premiers dégâts sont tout de suite).
 const INTERVALLE: float = 1.0
@@ -31,6 +33,8 @@ var source: Joueur = null
 var statut: Statut = null
 var duree: float = 5.0
 var degats_par_seconde: float = 100.0
+# Sa taille (1 = normale) : proportionnelle aux brûlures consommées (10 -> 1 ; 15 -> 1,5).
+var taille: float = 1.0
 var temps_restant: float = 0.0
 var temps_avant_degats: float = 0.0
 var temps: float = 0.0
@@ -49,11 +53,14 @@ var derniere_trace: Vector3 = Vector3.ZERO
 
 
 # Appelée par la réaction élémentaire, avant de l'ajouter à la salle.
-func preparer(lanceur: Joueur, secondes: float, degats: float, statut_couleur: Statut) -> void:
+func preparer(
+	lanceur: Joueur, secondes: float, degats: float, statut_couleur: Statut, sa_taille: float
+) -> void:
 	source = lanceur
 	duree = secondes
 	degats_par_seconde = degats
 	statut = statut_couleur
+	taille = maxf(sa_taille, 0.1)
 
 
 func _ready() -> void:
@@ -143,10 +150,12 @@ func _animer() -> void:
 		)
 		flammes[i].rotation.y = -angle_flamme
 	entonnoir.rotation.y = temps * 5.0
-	var taille := clampf(temps_restant / DUREE_DISPARITION, 0.05, 1.0)
+	var echelle := clampf(temps_restant / DUREE_DISPARITION, 0.05, 1.0)
 	# Elle apparaît aussi en grandissant très vite.
-	taille = minf(taille, clampf(temps / 0.2, 0.05, 1.0))
-	scale = Vector3(taille, taille, taille)
+	echelle = minf(echelle, clampf(temps / 0.2, 0.05, 1.0))
+	# Puis on la met à sa taille (selon le nombre de brûlures consommées).
+	echelle *= taille
+	scale = Vector3(echelle, echelle, echelle)
 
 
 # Poussée par une attaque : elle glisse, ralentit, et reste sur le sol de la salle.
@@ -178,7 +187,9 @@ func _laisser_trainee() -> void:
 
 
 # Brûle chaque ennemi assez proche (dégâts « dans le temps » : ils ne l'interrompent pas).
+# La zone : 50 % plus large que son dessin, et plus grande pour une plus grosse tornade.
 func _bruler() -> void:
+	var rayon_zone := RAYON * AGRANDISSEMENT_ZONE * taille
 	var lanceur: Joueur = source if is_instance_valid(source) else null
 	var degats := degats_par_seconde
 	# Les améliorations de la brûlure (Fournaise) la renforcent aussi.
@@ -190,7 +201,7 @@ func _bruler() -> void:
 			continue
 		var ecart := ennemi.global_position - global_position
 		ecart.y = 0.0
-		if ecart.length() <= RAYON:
+		if ecart.length() <= rayon_zone:
 			ennemi.subir_degats_statut(degats, statut, lanceur)
 
 

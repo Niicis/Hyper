@@ -2990,3 +2990,19 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   aspirant), un peu à chaque image, au lieu de le faire changer de direction d'un coup.
 - **Une seule règle pour deux statuts** : un statut qui IMMOBILISE (Sonné) n'est pas posé sur les ennemis
   qui résistent aux interruptions ; un statut qui n'immobilise pas (Aspiration) l'est.
+
+## Étape 166 : des Tempêtes de fuego plus larges, et à la taille des Brûlures
+
+**Ce qu'on a fait**
+- La zone où la tornade brûle les ennemis est **50 % plus large** (2,4 m au lieu de 1,6 m).
+- Sa **taille** dépend du nombre de **Brûlures consommées** : normale pour 10, 1,5 fois plus grande pour 15
+  (avec la Chandelle infernale). Le dessin et la zone grandissent ensemble.
+
+**Notions apprises**
+- **`scale`** : la taille d'un nœud 3D et de tous ses enfants. La tornade était déjà animée par sa
+  taille (elle grandit en apparaissant, rétrécit en disparaissant) : on multiplie simplement ce nombre par
+  sa taille à elle.
+- **Le dessin et la zone de dégâts sont deux choses** : le dessin vient des formes (cône, anneaux) ; la
+  zone qui brûle est un simple calcul de distance dans `_bruler()`. On peut agrandir l'une sans l'autre.
+- **`float(cumuls) / float(...)`** : diviser deux nombres entiers donne un entier (15 / 10 = 1) ; en les
+  changeant d'abord en nombres à virgule, on obtient bien 1,5.

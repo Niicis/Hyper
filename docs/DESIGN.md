@@ -497,7 +497,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
     ennemi qui a **10 Brûlures ou plus** retire toutes ses Brûlures ; une **tornade de feu** naît à cet
     endroit (même si ce coup l'achève). Elle dure **0,5 s par Brûlure consommée** et inflige, **chaque
     seconde** (dès son apparition), **10 dégâts par Brûlure consommée** (× Maîtrise élémentaire) aux ennemis
-    à **1,6 m**. Ex. 10 Brûlures : 5 s, 100 dégâts par seconde. Elle ne bouge pas seule, mais les attaques du
+    à **2,4 m** (1,6 m avant l'étape 166 : la zone qui brûle est 50 % plus large que le dessin de la tornade).
+    Depuis l'étape 166, sa **taille** (dessin et zone) est **proportionnelle aux Brûlures consommées** : normale
+    pour 10, × 1,5 pour 15 (Chandelle infernale)... Ex. 10 Brûlures : 5 s, 100 dégâts par seconde. Elle ne bouge pas seule, mais les attaques du
     joueur qui **déplacent** les ennemis (Bourrasque et ses échos, coups de vent, gros reculs) la **poussent**
     de la même façon (les premiers coups du combo du vent l'**attirent**) ; elle reste sur le sol de la salle.
 - **Tourbillon de vent (étape 160, demande du 03/12/2026)** : pendant qu'on **charge** l'attaque chargée

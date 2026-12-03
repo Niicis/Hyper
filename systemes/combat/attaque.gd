@@ -76,6 +76,9 @@ const RAYON_CIBLE: float = 0.4
 @export var attraction_pendant_charge: float = 0.0
 ## Distance (m) jusqu'à laquelle les ennemis sont attirés pendant la charge.
 @export var rayon_attraction_charge: float = 6.0
+## Multiplie la poussée du coup (recul de l'attaque + recul du vent) : 0,5 = deux fois moins
+## loin. Réglé par le « Tourbillon de vent » (étape 173).
+@export var facteur_recul: float = 1.0
 
 @export_group("Statut posé")
 ## Un statut posé par le coup lui-même sur chaque ennemi touché, en plus des éléments
@@ -250,6 +253,7 @@ func creer_coup(lanceur: Node3D, direction: Vector3) -> Coup:
 	# Certains éléments (le vent) repoussent plus fort.
 	for element in elements:
 		coup.recul += element.recul_bonus
+	coup.recul *= facteur_recul
 	coup.direction = direction
 	coup.elements = elements.duplicate()
 	if cumuls_en_plus > 0:

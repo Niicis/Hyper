@@ -24,6 +24,9 @@ extends Bonus
 ## Attaque chargée : pendant la charge, les ennemis proches sont attirés vers le joueur, à
 ## cette vitesse (m/s ; 0 = rien). Ex. le Tourbillon de vent.
 @export var attraction_pendant_charge: float = 0.0
+## Multiplie la poussée des coups de cette partie (0,5 = deux fois moins loin ; 1 = rien ne
+## change). Ex. le Tourbillon de vent.
+@export var facteur_recul: float = 1.0
 
 @export_group("Niveaux (combo)")
 ## Si coché : l'élément ne va que sur le DERNIER coup de cette partie (ex. Combo d'eau 1 et 2 :
@@ -85,6 +88,7 @@ func appliquer(joueur: Joueur) -> void:
 			attaque.element_eclair = element
 		if attraction_pendant_charge > 0.0:
 			attaque.attraction_pendant_charge = attraction_pendant_charge
+		attaque.facteur_recul *= facteur_recul
 
 
 # Les éléments que pose la carte : les composants d'un élément combiné (le feu ET le vent),

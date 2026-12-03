@@ -109,6 +109,7 @@ creatures = Array[PackedScene]([ExtResource("7_ennemi"), ExtResource("8_archer")
 distance_balayage = 3.2
 distance_charge_min = 5.5
 recharge_charge = 4.0
+recharge_invocation = 8.0
 nom_bestiaire = "Le Boss des Ruines"
 
 [node name="Collision" type="CollisionShape3D" parent="."]

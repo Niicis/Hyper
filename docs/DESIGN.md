@@ -417,7 +417,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🌟 Maîtrise élémentaire | ⏳ Concentration × 2 |
   | 🌊 Ressac | Vague chargée **+ 💧 Eau niveau 4** (étape 151) |
   | ✨ Pas de l'éclair | Estoc de foudre **+ ⚡ Foudre niveau 4** (étape 151) |
-  | 💎 Marée haute | **💧 Eau niveau 5** (étape 151 ; avant : 2 bonus d'eau) |
+  | 💎 Marée haute | **💧 Eau niveau 3** (étape 173 ; niveau 5 depuis l'étape 151, avant : 2 bonus d'eau) |
   | ☀ Fournaise | **🔥 Feu niveau 5** (étape 151 ; avant : 2 bonus de feu) |
   | 💣 Combustion | Combo de feu 1 **+ 🔥 Feu niveau 4** (étape 151) |
   | ⚗ Eau lourde | **💧 Eau niveau 8** (étape 151 ; avant : Spéciale d'eau) |
@@ -526,7 +526,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
     de la même façon (les premiers coups du combo du vent l'**attirent**) ; elle reste sur le sol de la salle.
 - **Tourbillon de vent (étape 160, demande du 03/12/2026)** : pendant qu'on **charge** l'attaque chargée
   (bouton maintenu plus de 0,15 s), les ennemis à **6 m** ou moins sont **attirés** vers le joueur
-  (3,5 m/s, moins s'ils résistent au recul ; ils s'arrêtent à 1,3 m). Puis l'attaque les repousse loin.
+  (3,5 m/s, moins s'ils résistent au recul ; ils s'arrêtent à 1,3 m). Puis l'attaque les repousse.
+  **Étape 173** : cette poussée est **divisée par 2** (recul de l'attaque + recul du vent, × 0,5 :
+  `BonusElement.facteur_recul` → `Attaque.facteur_recul`).
 - **Échos de la Bourrasque (étape 157)** : comme la Bourrasque se lance à tout moment, ses échos continuent
   pendant une roulade ou une attaque (ils n'attendent que si le joueur est étourdi).
 
@@ -610,7 +612,7 @@ se resserrent. Posée par **Tourbillon de vent 2** (attaque chargée de vent) et
 
 ### M le Maudit : l'embuscade au départ (étape 88, choix du 01/12/2026)
 - Quand le joueur touche une porte pour quitter une salle (n'importe laquelle sauf celle du boss), il y a
-  **1 chance sur 20** que **M le Maudit** surgisse : les portes **disparaissent** et « **« M le Maudit » vous
+  **1 chance sur 40** (1 sur 20 avant l'étape 173) que **M le Maudit** surgisse : les portes **disparaissent** et « **« M le Maudit » vous
   attaque !** » s'affiche **en grand et en rouge**. Une seule chance par salle.
 - M (grande capsule violet sombre, qui luit) : **1000 PV** × le multiplicateur du monde et de la difficulté
   qui monte ; rapporte l'or et l'Essence d'un mini-boss, et **2 fois son expérience** (120, étape 110). Pas interrompu par les coups.
@@ -619,7 +621,7 @@ se resserrent. Posée par **Tourbillon de vent 2** (attaque chargée de vent) et
   |---|---|---|
   | **Zones maudites** | 4 disques violets au sol (un sous le joueur, 3 au hasard), de 1,6 m de rayon : le joueur qui marche dessus est **ralenti de moitié** (Entrave) ; ils **explosent 3 s** après leur apparition (**20 dégâts** sur le joueur encore dessus) | 7 s |
   | **Rayon maudit** | après 1 s (couloir au sol), un **rayon continu pendant 3 s** (14 m, arrêté par les murs et les piliers), qui suit **lentement** le joueur (45°/s) : **5 dégâts toutes les 0,25 s** ; puis **2 s de repos** | 8 s |
-  | **Téléportations** | **2 à 8 fois de suite** (5 avant l'étape 110 ; toutes les **0,3 s** depuis l'étape 163, 0,6 s avant), il disparaît et réapparaît ailleurs dans la salle (4 à 12 m du joueur), et lance à chaque fois une **boule d'énergie** sur le joueur (**12 dégâts**) | 9 s |
+  | **Téléportations** | **2 à 8 fois de suite** (5 avant l'étape 110 ; toutes les **0,6 s** : 0,3 s de l'étape 163 à l'étape 173), il disparaît et réapparaît ailleurs dans la salle (4 à 12 m du joueur), et lance à chaque fois une **boule d'énergie** sur le joueur (**12 dégâts**) | 9 s |
 - Depuis l'étape 163 : **ses dégâts sont doublés** (« Facteur Degats » 2,4 = le double des autres ennemis ;
   les chiffres du tableau sont ceux d'avant ce doublement).
 - **Toutes ses attaques posent l'Anti-soin** (élément « Malédiction ») : **aucun soin pendant 4 s**, renouvelé à
@@ -689,7 +691,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   déplace et attaque **25 % plus vite**, et gagne deux attaques :
   - **Onde de choc** (joueur à moins de 7 m, toutes les 7 s) : un anneau rouge s'élargit autour de lui
     jusqu'à 9 m (18 dégâts au passage) ; on l'évite en s'éloignant ou en roulant à travers ;
-  - **Invocation** (toutes les 12 s) : un cercle violet au sol, puis **2 créatures au hasard** du
+  - **Invocation** (toutes les **8 s** depuis l'étape 173, 12 s avant) : un cercle violet au sol, puis **2 créatures au hasard** du
     bestiaire (soldat, archer, élémentaires) apparaissent à ses côtés ; au plus 4 en même temps.
     Elles ne rapportent pas d'Essence ; il faut aussi les vaincre pour gagner.
 

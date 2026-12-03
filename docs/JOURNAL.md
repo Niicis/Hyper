@@ -3122,3 +3122,23 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   Une fois sur deux, c'est donc une lame d'éclair, l'autre une lame de vent.
 - **Éviter les boucles** : les lames sont des coups « partie -1 » (ni l'arme, ni un sort). Comme seuls
   les coups de l'arme lancent une lame, une lame ne peut pas en lancer une autre à l'infini.
+
+## Étape 173 : quatre réglages (Marée haute, Tourbillon de vent, M le Maudit, Boss des Ruines)
+
+**Ce qu'on a fait**
+- **💎 Marée haute** est proposée dès le **niveau 3 en Eau** (au lieu de 5).
+- **Tourbillon de vent** : l'attaque chargée de vent repousse **2 fois moins loin**.
+- **M le Maudit** : il surgit **2 fois moins souvent** (1 fois sur 40 au lieu de 20), et ses
+  téléportations sont **2 fois plus lentes** (une toutes les 0,6 s au lieu de 0,3 s).
+- **Le Boss des Ruines** (1er monde) invoque ses créatures toutes les **8 s** au lieu de 12 s.
+
+**Notions apprises**
+- **Un réglage hérité** : plusieurs boss sont des scènes héritées de `boss.tscn`. Changer un réglage
+  dans `boss.tscn` le change aussi pour ceux qui ne le remplacent pas. Ici, aucun autre boss hérité
+  n'invoque (ou il a déjà sa propre recharge, 14 s) : seul le Boss des Ruines est touché.
+- **Un multiplicateur plutôt qu'un nombre fixe** : la poussée d'un coup = recul de l'attaque + recul
+  du vent. Pour la diviser par 2 quelle que soit l'arme, on la multiplie par 0,5 (`facteur_recul`)
+  au lieu d'écrire un nouveau chiffre.
+- **Deux réglages liés** : les téléportations de M ont lieu pendant la phase « active » de son attaque.
+  En les espaçant 2 fois plus, il a fallu allonger cette phase (2,75 s → 5 s), sinon elle se serait
+  arrêtée avant la fin des téléportations.

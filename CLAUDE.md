@@ -130,7 +130,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `joueur.invulnerable`, exceptions de collision joueur/ennemis retirées par `_finir_traversee()`).
   Bonus d'élément à effets en plus (`BonusElement.recharge_rendue_si_victoire`, `eclair_sur_les_ennemis_marques`)
   → réglages de l'attaque copiée (`Attaque.recharge_rendue_si_victoire` via `CombatJoueur.quand_coup_porte()`,
-  `Attaque.element_eclair` via `_frapper_les_ennemis_marques()`). Tous les projectiles
+  `Attaque.element_eclair` via `_frapper_les_ennemis_marques()` ; `BonusElement.facteur_recul` →
+  `Attaque.facteur_recul`, × la poussée dans `creer_coup`, ex. Tourbillon de vent 0,5). Tous les projectiles
   sont dans le groupe `Projectile.GROUPE` ; `Attaque.annule_projectiles` (Bourrasque) les dissipe. `Arme.taille_lame`
   et `couleur_lame` règlent l'arme tenue en main.
 - Les ressources (`epee.tres`, attaques des ennemis) sont partagées entre toutes les instances :

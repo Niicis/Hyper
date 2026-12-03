@@ -42,7 +42,7 @@ nom = "Téléportations"
 degats = 0.0
 portee = 1.0
 duree_preparation = 0.25
-duree_active = 2.75
+duree_active = 5.0
 duree_recuperation = 0.8
 avancee = 0.0
 couleur = Color(0.6, 0.3, 0.9, 1)
@@ -81,7 +81,7 @@ attaque_rayon = SubResource("Attaque_rayon")
 attaque_teleportation = SubResource("Attaque_teleportation")
 attaque_boule = SubResource("Attaque_boule")
 teleportations_max = 8
-intervalle_teleportations = 0.3
+intervalle_teleportations = 0.6
 nom_bestiaire = "M le Maudit"
 facteur_degats = 2.4
 

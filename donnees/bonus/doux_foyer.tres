@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AmeliorationStatutZone" format=3 uid="uid://b6yh56yu334b4"]
+
+[ext_resource type="Script" uid="uid://ci283wrquf02m" path="res://systemes/objets/amelioration_statut_zone.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://c3jjdre55yo3r" path="res://donnees/statuts/bouclier_de_feu.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://ceem0nvx5h5lm" path="res://donnees/bonus/feu_chargee.tres" id="4_ref"]
+[ext_resource type="Script" uid="uid://b7djisimqlxvb" path="res://systemes/progression/bonus.gd" id="8_bonus"]
+[ext_resource type="Resource" uid="uid://b3mgvsye73nof" path="res://donnees/bonus/combustion.tres" id="9_combustion"]
+
+[resource]
+script = ExtResource("1_script")
+element_zone = ExtResource("2_ref")
+statut = ExtResource("3_ref")
+element_requis = ExtResource("2_ref")
+bonus_requis = ExtResource("4_ref")
+nom = "Doux foyer"
+description = "Les sols enflammés te protègent : tant que tu te tiens dans une zone de feu, tu as le Bouclier de feu (dégâts directs reçus ET infligés -30 %). Impossible avec Combustion."
+couleur = Color(1, 0.6, 0.3, 1)
+icone = "🌞"
+bonus_incompatibles = Array[ExtResource("8_bonus")]([ExtResource("9_combustion")])

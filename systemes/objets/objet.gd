@@ -98,6 +98,12 @@ func quand_ennemi_deplace(_joueur: Joueur, _ennemi: Ennemi) -> void:
 	pass
 
 
+# Quand le joueur vient d'être touché par un coup (« attaquant » : l'ennemi qui l'a frappé, même
+# de loin avec un projectile ; « degats » : les PV perdus). Ex. Doux foyer 2.
+func quand_joueur_touche(_joueur: Joueur, _attaquant: Ennemi, _degats: float) -> void:
+	pass
+
+
 # Quand le joueur reçoit un soin (« montant » : les PV rendus). Appelé par Joueur.soigner().
 func quand_soigne(_joueur: Joueur, _montant: float) -> void:
 	pass
@@ -167,6 +173,12 @@ static func notifier_ennemi_deplace(joueur: Joueur, ennemi: Ennemi) -> void:
 static func notifier_cumuls_max(joueur: Joueur, ennemi: Ennemi, statut: Statut) -> void:
 	for objet in joueur.objets:
 		objet.quand_cumuls_max(joueur, ennemi, statut)
+
+
+# Le joueur vient d'être touché par un ennemi : on prévient ses objets.
+static func notifier_joueur_touche(joueur: Joueur, attaquant: Ennemi, degats: float) -> void:
+	for objet in joueur.objets:
+		objet.quand_joueur_touche(joueur, attaquant, degats)
 
 
 # Le joueur est dans une zone de cet élément : on prévient ses objets.

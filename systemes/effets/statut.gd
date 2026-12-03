@@ -37,6 +37,12 @@ extends Resource
 @export_range(0.1, 3.0) var facteur_vitesse_attaque: float = 1.0
 ## Le porteur subit plus de dégâts des coups (0.2 = +20 %). Ex. « Fragilisé » (Coupe-vent).
 @export var degats_recus_en_plus: float = 0.0
+## Multiplie les dégâts DIRECTS (les coups, pas les brûlures...) infligés par le joueur qui le
+## porte. Ex. Bouclier de feu : 0,7 (30 % de moins).
+@export var facteur_degats_infliges: float = 1.0
+## Part des dégâts directs reçus par le joueur qui est RENVOYÉE à l'ennemi qui l'a frappé,
+## par cumul. Ex. Épines : 0,05 (5 % par cumul ; 10 cumuls = 50 %).
+@export var renvoi_degats_par_cumul: float = 0.0
 ## Multiplie la vitesse de la roulade du joueur (ex. 1,05 : 5 % plus rapide, même distance).
 @export_range(0.1, 3.0) var facteur_vitesse_roulade: float = 1.0
 

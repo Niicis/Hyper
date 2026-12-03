@@ -380,7 +380,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 💎 Marée haute (étape 114) | l'eau | Les **gouttes** et les **orbes d'eau** font **+20 % de dégâts** |
   | ☀ Fournaise (étape 114) | le feu | La **brûlure** fait **+20 % de dégâts** |
   | 💜 Haute tension (étape 114) | la foudre | Les **éclairs** (Arc électrique) font **+20 % de dégâts** |
-  | 💣 Combustion (étape 148, après Combo de feu) | le feu | Un ennemi qui **atteint le maximum de brûlures explose** : **20 dégâts** à lui et aux ennemis à 3,5 m, et ses voisins prennent **3 brûlures** (ils peuvent exploser à leur tour) |
+  | 💣 Combustion (étape 148, après Combo de feu) | le feu | Un ennemi qui **atteint le maximum de brûlures explose** : **20 dégâts** à lui et aux ennemis à 3,5 m, et ses voisins prennent **3 brûlures** (ils peuvent exploser à leur tour) — **incompatible avec Doux foyer** (étape 156) |
+  | 🌞 Doux foyer (étape 156, après Tourbillon de feu) | le feu | « Tourbillon protecteur » : tant que le joueur se tient dans un **sol enflammé** (toute zone de feu : Tourbillon de feu, Bottes de braise, Boule de feu niv. 3), il a le statut **Bouclier de feu** : les **dégâts directs** (les coups, pas la brûlure) qu'il **reçoit ET inflige** sont **réduits de 30 %**. Le bouclier dure encore 1 s après la sortie de la zone. **Incompatible avec Combustion** (dans les deux sens : il faut choisir une voie) |
+  | 🪤 Doux foyer 2 (étape 156, après Doux foyer) | le feu | Chaque ennemi qui **touche le joueur** (même de loin, avec un projectile) **prend feu** : **1 brûlure par coup**. Et le joueur gagne **1 Épine** par coup reçu : chaque Épine **renvoie 5 %** des dégâts directs reçus à l'attaquant ; **10 au plus** (50 %) ; elles durent **5 s depuis la dernière gagnée**, puis **disparaissent toutes ensemble** |
   | ⚗ Eau lourde (étape 148, après Spéciale d'eau) | l'eau | Les ennemis **mouillés** te font **15 % de dégâts en moins** |
   | ⛓ Réaction en chaîne (étape 148, après Combo de foudre) | la foudre | Quand la foudre **étourdit** un ennemi, **2 charges** sautent sur l'ennemi le plus proche (8 m), qui peut être étourdi à son tour |
   | 🕸 Champ électrique (étape 148, après Tourbillon de foudre) | la foudre | Tes coups font **+3 % de dégâts par charge de foudre** sur l'ennemi |
@@ -421,6 +423,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Combo d'eau / de feu / de foudre 2 | le niveau 1 du même combo |
   | Combo d'eau / de feu / de foudre 3 | le niveau 2 du même combo **+ niveau 5 de cet élément** (étape 152) |
   | 🌊 Ressac 2 | Ressac |
+  | 🌞 Doux foyer | Tourbillon de feu ; **pas si Combustion a été prise** (et Combustion n'est plus proposée après Doux foyer) |
+  | 🪤 Doux foyer 2 | Doux foyer |
   Sont disponibles dès le départ : Vigueur, Puissance, Agilité, Concentration, et les 3 bonus de base de
   chaque élément (combo, attaque chargée, spéciale). Deux sortes de prérequis (réglages `Bonus`, groupe
   « Prérequis ») : un bonus précis pris N fois, ou un **niveau d'élément** (souple : valable pour toutes

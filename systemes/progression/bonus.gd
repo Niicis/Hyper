@@ -28,6 +28,9 @@ extends Resource
 @export var element_des_bonus_requis: Element
 ## Le niveau de cet élément qu'il faut avoir atteint.
 @export var nombre_bonus_element_requis: int = 0
+## Bonus INCOMPATIBLES : si l'un d'eux a été pris, celui-ci n'est plus proposé, et
+## inversement (il suffit de l'écrire d'un seul côté). Ex. Doux foyer : Combustion.
+@export var bonus_incompatibles: Array[Bonus] = []
 
 
 # Applique le bonus au joueur. Les classes filles remplacent cette fonction.
@@ -84,6 +87,10 @@ func prerequis_remplis(joueur: Joueur) -> bool:
 		return false
 	if element_des_bonus_requis != null:
 		if niveau_element(joueur, element_des_bonus_requis) < nombre_bonus_element_requis:
+			return false
+	# Incompatible avec un bonus déjà pris (dans un sens ou dans l'autre) : il faut choisir.
+	for pris in joueur.bonus_obtenus:
+		if pris in bonus_incompatibles or self in pris.bonus_incompatibles:
 			return false
 	return true
 

@@ -310,7 +310,21 @@ titre = "Sonné"
 icone = ""
 texte = "Posé par l'objet Œil du cyclone : un ennemi que tu déplaces et qui heurte un mur ou un autre ennemi ne bouge plus pendant 0,5 s. Contrairement à Étourdi, il n'empêche pas d'être étourdi ensuite."
 
+[sub_resource type="Resource" id="Entree_42"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Bouclier de feu"
+icone = ""
+texte = "Sur toi, dans un sol enflammé (amélioration Doux foyer) : les dégâts directs que tu reçois ET ceux que tu infliges sont réduits de 30 %. Il dure encore 1 s après avoir quitté la zone."
+
+[sub_resource type="Resource" id="Entree_43"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Épines"
+icone = ""
+texte = "Sur toi (amélioration Doux foyer 2) : +1 Épine à chaque coup reçu (10 au plus). Chaque Épine renvoie 5 % des dégâts directs reçus à l'ennemi qui t'a frappé. Elles durent 5 s depuis la dernière gagnée, puis disparaissent toutes ensemble."
+
 [resource]
 script = ExtResource("1_lexique")
 elements = Array[ExtResource("3_element")]([ExtResource("4_feu"), ExtResource("5_foudre"), ExtResource("6_vent"), ExtResource("7_eau")])
-entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_41")])
+entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_41"), SubResource("Entree_42"), SubResource("Entree_43")])

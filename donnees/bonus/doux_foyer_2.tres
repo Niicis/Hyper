@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AmeliorationRiposte" format=3 uid="uid://dbiwad8581eds"]
+
+[ext_resource type="Script" uid="uid://bk8xx1fy0xcrp" path="res://systemes/objets/amelioration_riposte.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://dteq5br6j0246" path="res://donnees/statuts/epines.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://b6yh56yu334b4" path="res://donnees/bonus/doux_foyer.tres" id="4_ref"]
+
+[resource]
+script = ExtResource("1_script")
+element_pose = ExtResource("2_ref")
+statut_joueur = ExtResource("3_ref")
+element_requis = ExtResource("2_ref")
+bonus_requis = ExtResource("4_ref")
+cumuls = 1
+nom = "Doux foyer 2"
+description = "Chaque ennemi qui te touche prend feu (1 brûlure par coup, même de loin), et tu gagnes 1 Épine (5 % des dégâts directs reçus renvoyés par Épine, 10 au plus, 5 s)."
+couleur = Color(1, 0.5, 0.25, 1)
+icone = "🪤"

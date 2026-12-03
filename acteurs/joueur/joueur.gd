@@ -295,6 +295,8 @@ func preparer_coup(coup: Coup, partie: int, numero: int) -> void:
 		coup.degats *= facteur_degats
 	if coup.attaque != null and coup.attaque.categorie != &"":
 		coup.degats *= float(multiplicateurs_categories.get(coup.attaque.categorie, 1.0))
+	# Les statuts du joueur peuvent réduire ses coups (Bouclier de feu : -30 %).
+	coup.degats *= statuts.produit(&"facteur_degats_infliges")
 	# Un statut peut changer la vitesse en dégâts (la Surcharge : 10 % de la vitesse de
 	# déplacement ; ex. 30 % plus vite que la normale -> 1,3 × 10 % = +13 % de dégâts).
 	var part_vitesse := statuts.degats_selon_vitesse()
@@ -398,6 +400,8 @@ func recevoir_coup(coup: Coup) -> void:
 	# Les ennemis frappent plus fort au fil de la partie (voir Partie.bonus_degats_par_salle).
 	coup.degats *= Joueur._multiplicateur_de(coup.source) * facteur_degats_subis
 	coup.degats *= _reduction_contre(coup.source)
+	# Les statuts du joueur peuvent réduire les coups reçus (Bouclier de feu : -30 %).
+	coup.degats *= statuts.facteur_degats_recus()
 	Statistiques.noter_degats_subis(coup.degats)
 	points_de_vie.subir_degats(coup.degats)
 	ChiffreDegats.afficher(self, coup.degats, COULEUR_BLESSE)
@@ -410,6 +414,22 @@ func recevoir_coup(coup: Coup) -> void:
 	if not est_mort:
 		for element in coup.elements:
 			statuts.appliquer(element.statut, coup.source, element)
+	# Frappé par un ennemi (même de loin) : les Épines lui renvoient une part des dégâts, puis
+	# nos objets réagissent (Doux foyer 2).
+	if not est_mort and is_instance_valid(coup.source) and coup.source is Ennemi:
+		var attaquant := coup.source as Ennemi
+		_renvoyer_degats(attaquant, coup.degats)
+		Objet.notifier_joueur_touche(self, attaquant, coup.degats)
+
+
+# Les Épines (et autres statuts qui renvoient des dégâts) : une part des dégâts reçus,
+# rendue à l'attaquant (5 % par cumul d'Épines).
+func _renvoyer_degats(attaquant: Ennemi, degats: float) -> void:
+	for valeur in statuts.actifs.values():
+		var actif := valeur as Statuts.StatutActif
+		var part := actif.statut.renvoi_degats_par_cumul * actif.cumuls
+		if part > 0.0 and attaquant.etat != Ennemi.Etat.MORT:
+			attaquant.subir_degats_statut(degats * part, actif.statut, self)
 
 
 # Appelée par le composant Statuts pour les dégâts dans le temps (brûlure...).

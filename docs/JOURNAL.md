@@ -2805,3 +2805,20 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Un paramètre facultatif** : `armer_collision(degats, duree, source, statut = null)`. Les anciens appels
   (Collision) ne changent pas ; l'Œil du cyclone ajoute un statut.
 - **`is`** : `objet is Amelioration` vérifie la classe, pour ne pas compter deux fois les améliorations.
+
+## Étape 156 : Doux foyer, Bouclier de feu, Épines et Doux foyer 2
+
+**Ce qu'on a fait**
+- **🌞 Doux foyer** (après Tourbillon de feu) : dans un sol enflammé, le joueur a le **Bouclier de feu**
+  (dégâts directs reçus ET infligés -30 %). On ne peut pas avoir à la fois Doux foyer et **Combustion**.
+- **🪤 Doux foyer 2** : chaque ennemi qui te touche prend feu (1 brûlure par coup, même de loin), et tu gagnes
+  **1 Épine** (5 % des dégâts renvoyés par Épine, 10 au plus, 5 s, toutes partent ensemble).
+
+**Notions apprises**
+- **Une incompatibilité écrite d'un seul côté** : `Doux foyer.bonus_incompatibles = [Combustion]`. Le code
+  vérifie les deux sens (« ce bonus interdit-il celui-là ? » et « celui-là interdit-il ce bonus ? »).
+  Écrire la liste des deux côtés ferait que chaque fichier charge l'autre : une boucle que Godot n'aime pas.
+- **Un nouveau « crochet » pour les objets** : `quand_joueur_touche(joueur, attaquant, degats)`. Le joueur
+  prévient tous ses objets quand un ennemi le frappe ; seul Doux foyer 2 y réagit pour l'instant.
+- **Lire une classe interne d'un autre script** : `Statuts.StatutActif` (le petit paquet qui décrit un
+  statut actif) sert au joueur pour compter ses Épines.

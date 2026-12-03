@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Coup puissant"
-degats = 20.0
+degats = 26.0
 recul = 9.0
 portee = 2.2
 angle = 150.0

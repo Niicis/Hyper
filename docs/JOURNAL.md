@@ -3254,3 +3254,16 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   qu'on ait à la mettre à jour nous-mêmes.
 - **Un seul endroit pour une règle** : toutes les parties du combat lisent la vitesse d'attaque au même
   endroit. Le jour où un autre objet la change, il suffira de toucher cette propriété.
+
+## Étape 181 : armes plus fortes, premier boss moins solide
+
+**Ce qu'on a fait**
+- **Tous les dégâts des armes +30 %** : chaque coup de l'épée et de l'arme de jet (combo, attaques chargées,
+  spéciales). Exemples : Taille 10 → 13, Tourbillon 30 → 39, Estoc 25 → 32,5, Piège à kunai 35 → 45,5.
+- **Boss des Ruines** (premier boss de monde) : **-20 % de points de vie**, 1944 → 1555.
+
+**Notions apprises**
+- **Changer les données, pas le code** : les dégâts de chaque coup sont écrits dans son fichier `.tres`.
+  On a multiplié chaque nombre par 1,3 : le jeu ET le menu du maître d'armes utilisent ces nombres.
+- **Les nombres à virgule** : un coup peut faire 5,2 dégâts. Le jeu garde la virgule pour ses calculs,
+  et arrondit seulement pour l'affichage (5).

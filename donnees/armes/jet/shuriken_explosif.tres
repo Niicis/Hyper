@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Shuriken explosif"
-degats = 16.0
+degats = 20.8
 recul = 6.0
 portee = 1.0
 angle = 90.0

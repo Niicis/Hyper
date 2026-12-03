@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Kunai perforant"
-degats = 14.0
+degats = 18.2
 recul = 3.0
 portee = 1.0
 angle = 40.0

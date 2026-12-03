@@ -51,7 +51,7 @@ utilisations_requises = 250
 [sub_resource type="Resource" id="Resource_kunai_explosif"]
 script = ExtResource("1_attaque")
 nom = "Kunai explosif"
-degats = 28.0
+degats = 36.4
 recul = 9.0
 portee = 1.0
 angle = 80.0
@@ -73,7 +73,7 @@ scene_projectile = ExtResource("11_kunai_explosif")
 [sub_resource type="Resource" id="Resource_piege"]
 script = ExtResource("1_attaque")
 nom = "Piège à kunai"
-degats = 35.0
+degats = 45.5
 recul = 10.0
 portee = 1.0
 angle = 0.0

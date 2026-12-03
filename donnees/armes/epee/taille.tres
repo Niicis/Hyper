@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Taille"
-degats = 10.0
+degats = 13.0
 recul = 4.0
 portee = 1.8
 angle = 100.0

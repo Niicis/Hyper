@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 nom = "Double entaille"
 description = "Deux frappes rapides en un coup."
-degats = 6.0
+degats = 7.8
 recul = 2.0
 portee = 1.9
 angle = 110.0

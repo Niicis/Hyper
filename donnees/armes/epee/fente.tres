@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Fente"
-degats = 12.0
+degats = 15.6
 recul = 3.0
 portee = 2.6
 angle = 35.0

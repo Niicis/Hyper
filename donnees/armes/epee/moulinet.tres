@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Moulinet"
-degats = 9.0
+degats = 11.7
 recul = 5.0
 portee = 1.8
 angle = 360.0

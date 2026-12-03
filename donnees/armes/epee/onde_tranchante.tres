@@ -7,7 +7,7 @@
 script = ExtResource("1_script")
 nom = "Onde tranchante"
 description = "Une onde porte l'élément du combo."
-degats = 7.0
+degats = 9.1
 recul = 2.0
 portee = 1.0
 angle = 120.0

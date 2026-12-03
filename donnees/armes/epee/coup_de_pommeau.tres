@@ -7,7 +7,7 @@
 script = ExtResource("1_script")
 nom = "Coup de pommeau"
 description = "Étourdit 0,6 s (pas les boss)."
-degats = 4.0
+degats = 5.2
 recul = 1.0
 portee = 1.5
 angle = 70.0

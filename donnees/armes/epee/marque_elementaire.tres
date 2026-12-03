@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 nom = "Marque élémentaire"
 description = "+2 cumuls de l'élément du combo."
-degats = 5.0
+degats = 6.5
 recul = 2.0
 portee = 1.8
 angle = 90.0

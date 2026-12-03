@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 nom = "Percée"
 description = "Touche tous les ennemis alignés."
-degats = 11.0
+degats = 14.3
 recul = 3.0
 portee = 4.0
 angle = 10.0

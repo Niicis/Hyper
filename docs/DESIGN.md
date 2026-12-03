@@ -73,6 +73,9 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
   - **2e bouton** : une **attaque spéciale**, avec un temps de recharge.
 - Technique : une arme et ses attaques sont des fichiers de données (`donnees/armes/*.tres`),
   pour pouvoir faire évoluer une attaque sans réécrire le code du joueur.
+- **Étape 181 (demande du 03/12/2026) : tous les dégâts des armes +30 %** (chaque coup de l'épée et de l'arme
+  de jet : combo, attaques chargées, spéciales ; ex. Taille 10 → 13, Tourbillon 30 → 39, Coup de pommeau 4 → 5,2).
+  Les tableaux de dégâts plus bas donnent les chiffres d'avant ; le maître d'armes affiche les nouveaux.
 - **Choix de l'arme** : chez le **maître d'armes**, bouton « Partir avec : … ». L'arme équipée est
   sauvegardée et utilisée à chaque partie (et tout de suite dans le hub, pour l'essayer).
 
@@ -685,7 +688,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   `generaux_en_attente`).
 - **Boss et mini-boss vaincus** (étape 93) : toutes les créatures qu'ils ont invoquées **s'effondrent avec eux**.
   **Boss de monde** (étape 105) : sa mort **termine la salle** : tous les ennemis encore présents s'effondrent.
-- **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152, puis -10 % à l'étape 161 sauf les boss de monde** (demande du 03/12/2026 : champion 1166, loup alpha 1478, colosse 1944, M le Maudit 1296 ; ennemi de base 104, archer 65, golem 311 ; boss de monde inchangés : boss des Ruines 2160, loup-garou 3888, Vampire 4320 ; **étape 174 : boss des Ruines -10 %, 1944**) ; les chiffres plus bas peuvent être ceux d'avant.
+- **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152, puis -10 % à l'étape 161 sauf les boss de monde** (demande du 03/12/2026 : champion 1166, loup alpha 1478, colosse 1944, M le Maudit 1296 ; ennemi de base 104, archer 65, golem 311 ; boss de monde inchangés : boss des Ruines 2160, loup-garou 3888, Vampire 4320 ; **étape 174 : boss des Ruines -10 %, 1944 ; étape 181 : encore -20 %, 1555**) ; les chiffres plus bas peuvent être ceux d'avant.
 - (Étape 70) Tous les boss et mini-boss ont **50 % de PV en plus** et se déplacent **environ 25 % plus vite**.
 - Plus grand, **750 points de vie** (500 avant l'étape 70), rapporte 100 points d'expérience.
 - **Pas interrompu par les coups** et presque pas repoussé.

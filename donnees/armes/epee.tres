@@ -79,7 +79,7 @@ utilisations_requises = 1000
 [sub_resource type="Resource" id="Resource_tourbillon"]
 script = ExtResource("1_attaque")
 nom = "Tourbillon"
-degats = 30.0
+degats = 39.0
 recul = 10.0
 portee = 2.6
 angle = 360.0
@@ -94,7 +94,7 @@ balayage_inverse = false
 [sub_resource type="Resource" id="Resource_estoc"]
 script = ExtResource("1_attaque")
 nom = "Estoc"
-degats = 25.0
+degats = 32.5
 recul = 7.0
 portee = 1.6
 angle = 50.0

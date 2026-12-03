@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 nom = "Retraite tranchante"
 description = "Frappe en reculant de 2,5 m."
-degats = 9.0
+degats = 11.7
 recul = 5.0
 portee = 2.0
 angle = 140.0

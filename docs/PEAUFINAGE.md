@@ -161,6 +161,15 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   durées des micro-pauses (0,03 / 0,07 / 0,06 s), force du tremblement, ralenti (30 % pendant 0,9 s).
   Plus tard : des sons d'impact, des particules (étincelles, poussière).
 
+## Combinaisons élémentaires (étape 158)
+- L'**Incendie** (Feu + Vent) demande le **niveau 10** en Feu et en Vent. Le vent n'a aujourd'hui que
+  **10 choses** en tout (Combo, Tourbillon et Estoc de vent, Collision, Vent arrière, Coupe-vent, et les
+  objets Aimant brutal, Œil du cyclone, Plume du vent, Roulade tempête) : il faut TOUT avoir. À décider :
+  baisser le niveau demandé (`niveau_requis_composants` dans `donnees/elements/incendie.tres`) ou ajouter
+  des cartes de vent (ex. un combo de vent en 3 niveaux).
+- Le nom (« Incendie »), son emoji (🔥💨) et le « +1 Brûlure » sur le dernier coup de ses cartes sont des
+  propositions, à confirmer. Autres combinaisons (Eau + Foudre...) à imaginer.
+
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous
   le joueur s'utilise en restant 1 s dessus (un anneau se remplit). Durée à régler à l'usage.

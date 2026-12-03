@@ -29,6 +29,15 @@ extends Resource
 ## de cumuls d'un autre statut (ex. le vent : la Tornade de fuego, sur 10 Brûlures ou plus).
 @export var reactions: Array[ReactionElementaire] = []
 
+@export_group("Combinaison")
+## Élément COMBINÉ (étape 158) : les éléments qu'il réunit (ex. l'Incendie : Feu et Vent).
+## Ses cartes posent TOUS ces éléments à la fois. Vide = un élément simple.
+@export var composants: Array[Element] = []
+## Le niveau qu'il faut atteindre dans CHACUN de ses composants pour qu'il soit proposé.
+@export var niveau_requis_composants: int = 10
+## Sa 2e couleur (celle du 2e élément combiné), sur ses cartes. Transparente = aucune.
+@export var couleur_secondaire: Color = Color(0, 0, 0, 0)
+
 @export_group("Orbes")
 ## Si renseigné : tous les « Coups Par Orbe » coups de cet élément qui touchent, une orbe
 ## apparaît près de l'ennemi touché (ex. l'eau : une orbe qui soigne le joueur qui la
@@ -40,3 +49,34 @@ extends Resource
 # Le nom précédé de son emoji : « 🔥 Feu ».
 func nom_avec_icone() -> String:
 	return nom if icone.is_empty() else "%s %s" % [icone, nom]
+
+
+# Est-ce un élément combiné (une « combinaison élémentaire ») ?
+func est_combine() -> bool:
+	return not composants.is_empty()
+
+
+# Les éléments que posent ses cartes : ses composants pour un élément combiné, lui-même sinon.
+func elements_poses() -> Array[Element]:
+	if est_combine():
+		return composants.duplicate()
+	var seul: Array[Element] = [self]
+	return seul
+
+
+# Peut-on proposer cet élément au joueur ? Toujours pour un élément simple ; un élément combiné
+# seulement s'il a atteint le niveau requis dans chacun de ses composants.
+func est_debloque_pour(joueur: Joueur) -> bool:
+	for composant in composants:
+		if Bonus.niveau_element(joueur, composant) < niveau_requis_composants:
+			return false
+	return true
+
+
+# Ce qu'il faut pour le débloquer (« 🔥 Feu niveau 10, 💨 Vent niveau 10 ») ; vide pour un
+# élément simple.
+func texte_combinaison() -> String:
+	var morceaux := PackedStringArray()
+	for composant in composants:
+		morceaux.append("%s niveau %d" % [composant.nom_avec_icone(), niveau_requis_composants])
+	return ", ".join(morceaux)

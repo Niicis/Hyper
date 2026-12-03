@@ -2844,3 +2844,21 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   zéro un peu à chaque image : la tornade glisse puis s'arrête, comme un ennemi repoussé.
 - **`clampf`** : garder une valeur entre deux bornes (ici, la tornade reste sur le sol de la salle).
 
+## Étape 158 : la combinaison élémentaire (Incendie = Feu + Vent)
+
+**Ce qu'on a fait**
+- Au **niveau 10 en Feu ET en Vent**, un nouvel élément est débloqué : **🔥💨 Incendie**, aux couleurs du feu
+  (cadre) et du vent (texte et lueur). Il est proposé tout de suite à la montée de niveau suivante, avec une
+  annonce. Ses 3 cartes (Combo, Tourbillon et Estoc d'incendie) posent le feu ET le vent à la fois.
+
+**Notions apprises**
+- **Un élément fait d'autres éléments** : `Element.composants = [feu, vent]`. Les cartes de l'Incendie
+  ajoutent ses composants aux coups (`elements_poses()`), pas l'Incendie lui-même : la brûlure, le recul du
+  vent et la Tornade de fuego marchent donc sans rien réécrire.
+- **Remplacer une fonction et appeler celle du parent** : `BonusElement.texte_prerequis()` commence par
+  `super()` (le texte normal), puis ajoute « 🔥 Feu niveau 10, 💨 Vent niveau 10 ».
+- **Un paramètre avec une valeur par défaut** : `_styliser_carte(carte, couleur, couleur_bis := ...)` : les
+  anciens appels ne changent pas ; seules les cartes d'un élément combiné donnent une 2e couleur.
+- **Une lueur avec une ombre** : `StyleBoxFlat.shadow_color` + `shadow_size` dessinent un halo coloré
+  autour d'un cadre.
+

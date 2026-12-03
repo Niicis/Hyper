@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="5_foudre"]
 [ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="6_vent"]
 [ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="7_eau"]
+[ext_resource type="Resource" uid="uid://r0cco7x17ahs" path="res://donnees/elements/incendie.tres" id="9_incendie"]
 
 [sub_resource type="Resource" id="Entree_0"]
 script = ExtResource("2_entree")
@@ -331,7 +332,14 @@ titre = "Tornade de fuego"
 icone = "🌪"
 texte = "Un coup de VENT (attaque ou sort) sur un ennemi qui a 10 Brûlures ou plus consomme toutes ses Brûlures : une tornade de feu naît à cet endroit. Elle dure 0,5 s par Brûlure consommée et inflige, chaque seconde, 10 dégâts par Brûlure consommée aux ennemis qui s'y trouvent. Les attaques qui déplacent les ennemis (Bourrasque, combo du vent...) la poussent aussi."
 
+[sub_resource type="Resource" id="Entree_45"]
+script = ExtResource("2_entree")
+categorie = "Les bases"
+titre = "Combinaison élémentaire"
+icone = "✨"
+texte = "Quand tu atteins le NIVEAU 10 dans deux éléments, tu débloques leur combinaison : un nouvel élément aux couleurs des deux, proposé à la montée de niveau suivante (puis au hasard, comme les autres). Ses cartes posent les deux éléments à la fois. Pour l'instant : 🔥💨 Incendie (Feu + Vent)."
+
 [resource]
 script = ExtResource("1_lexique")
-elements = Array[ExtResource("3_element")]([ExtResource("4_feu"), ExtResource("5_foudre"), ExtResource("6_vent"), ExtResource("7_eau")])
-entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_41"), SubResource("Entree_42"), SubResource("Entree_43"), SubResource("Entree_44")])
+elements = Array[ExtResource("3_element")]([ExtResource("4_feu"), ExtResource("5_foudre"), ExtResource("6_vent"), ExtResource("7_eau"), ExtResource("9_incendie")])
+entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_41"), SubResource("Entree_42"), SubResource("Entree_43"), SubResource("Entree_44"), SubResource("Entree_45")])

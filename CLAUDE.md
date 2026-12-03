@@ -197,6 +197,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `facteur_vitesse_roulade`, lu par `Roulade.duree_reelle()` ; `duree_en_cours`). `Sort.lancable_a_tout_moment`
   (Bourrasque : pendant roulade/attaque, sans `interrompre()`). Niveau d'élément : + objets de la famille.
   `Bonus.bonus_incompatibles` (écrit d'UN seul côté, vérifié dans les 2 sens ; Doux foyer ↔ Combustion).
+  Combinaison élémentaire : `Element.composants` (+ `niveau_requis_composants`, `couleur_secondaire`,
+  `elements_poses()`, `est_debloque_pour()`), cartes = `BonusElement` (filtrées par `est_disponible`),
+  annoncée par `Hud._mettre_en_avant_les_combinaisons()` ; ex. `incendie.tres` (Feu + Vent).
   Réactions élémentaires : `ReactionElementaire` (`donnees/reactions/`, `Element.reactions`, essayées par
   `Ennemi._declencher_reactions()` avant les dégâts) ; Tornade de fuego = `TornadeFeu` (`acteurs/effets/`,
   groupe `TornadeFeu.GROUPE`, `pousser()` appelé par `combat_joueur._toucher_les_cibles()` et

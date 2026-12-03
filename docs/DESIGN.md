@@ -436,6 +436,21 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   seuils (« ne touche pas encore à l'élément vent »). **Étape 155** : chaque **objet** possédé compte aussi
   **+1** dans le niveau de sa famille (ex. l'Écaille de dragon : +1 Feu ; pas les améliorations, déjà
   comptées comme cartes).
+- **Combinaison élémentaire** (étape 158, demande du 03/12/2026) : quand le joueur atteint le **niveau 10
+  dans deux éléments**, il débloque leur **combinaison** : un **nouvel élément** aux **couleurs des deux**
+  (cartes au cadre de la 1re couleur, texte et lueur de la 2e), proposé **en premier** à la montée de niveau
+  suivante avec l'annonce « Combinaison élémentaire : ... ! », puis tiré au hasard comme les autres.
+  Ses cartes posent **les deux éléments à la fois**. Pour l'instant une seule (choix : commencer par
+  Feu + Vent) :
+  | 🔥💨 Incendie (Feu niveau 10 + Vent niveau 10) | Effet |
+  |---|---|
+  | Combo d'incendie | **tous les coups** du combo portent le feu ET le vent (Brûlure ; les premiers attirent, le dernier repousse) ; le dernier pose **2 Brûlures** |
+  | Tourbillon d'incendie | l'attaque chargée porte le feu ET le vent ; **2 Brûlures** |
+  | Estoc d'incendie | la spéciale porte le feu ET le vent ; **2 Brûlures** |
+  Le « +1 Brûlure » du dernier coup est un ajout (sinon une carte n'apportait rien à un joueur qui a déjà
+  le feu et le vent sur cette partie) : à confirmer. **Attention** : aujourd'hui le vent n'a que **10 choses**
+  en tout (6 cartes + 4 objets) : il faut toutes les avoir pour le niveau 10 (voir `docs/PEAUFINAGE.md`).
+  Le niveau demandé est un réglage de l'élément combiné (`niveau_requis_composants`).
 - **Combo en 3 niveaux** (étape 151) pour l'**eau**, le **feu** et la **foudre** (pas encore le vent) :
   | Niveau | Effet |
   |---|---|

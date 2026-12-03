@@ -85,6 +85,8 @@ var offres_affichees: Array[Bonus] = []
 var elements_affiches: Array[Element] = []
 # L'élément choisi à la 1re étape (pour relancer les améliorations de cet élément) ; null sinon.
 var element_choisi: Element = null
+# Les combinaisons élémentaires déjà annoncées pendant cette partie.
+var combinaisons_annoncees: Array[Element] = []
 # 1re étape : la carte « Général » est-elle proposée ? 2e étape : a-t-elle été choisie ?
 var general_propose: bool = false
 var general_choisi: bool = false
@@ -339,10 +341,23 @@ func _proposer_amelioration(titre: String) -> void:
 		_afficher_choix(ModeChoix.NIVEAU, titre, "Choisis un bonus", offres)
 		return
 	elements.shuffle()
+	_mettre_en_avant_les_combinaisons(elements)
 	elements_affiches = elements.slice(0, NOMBRE_D_ELEMENTS)
 	general_propose = not _bonus_generaux().is_empty()
 	var aucun: Array[Bonus] = []
 	_afficher_choix(ModeChoix.ELEMENT, titre, "Choisis un élément", aucun)
+
+
+# Une combinaison élémentaire qui vient d'être débloquée (ex. l'Incendie, étape 158) est
+# proposée tout de suite, en premier, avec une annonce ; ensuite elle est tirée au hasard,
+# comme les autres éléments.
+func _mettre_en_avant_les_combinaisons(elements: Array[Element]) -> void:
+	for element in elements.duplicate():
+		if element.est_combine() and not element in combinaisons_annoncees:
+			combinaisons_annoncees.append(element)
+			elements.erase(element)
+			elements.push_front(element)
+			annoncer("Combinaison élémentaire : %s !" % element.nom_avec_icone(), element.couleur)
 
 
 # Les éléments qui ont encore au moins un bonus disponible pour le joueur.
@@ -582,7 +597,11 @@ func _creer_carte(bonus: Bonus) -> Button:
 		else:
 			texte += "\n\nPrix : %d or" % prix
 	carte.text = texte
-	_styliser_carte(carte, bonus.couleur)
+	# La carte d'un élément combiné a ses deux couleurs (voir _styliser_carte).
+	var couleur_bis := Color(0, 0, 0, 0)
+	if bonus is BonusElement and (bonus as BonusElement).element != null:
+		couleur_bis = (bonus as BonusElement).element.couleur_secondaire
+	_styliser_carte(carte, bonus.couleur, couleur_bis)
 	return carte
 
 
@@ -600,8 +619,9 @@ func _creer_carte_element(element: Element) -> Button:
 			nombre += 1
 	var reste := "1 amélioration possible" if nombre == 1 else "%d améliorations possibles" % nombre
 	# (Ce que fait l'élément est expliqué dans le Lexique du menu Pause.)
-	carte.text = "ÉLÉMENT\n%s\n\n%s" % [element.nom_avec_icone(), reste]
-	_styliser_carte(carte, element.couleur)
+	var nom_categorie := "COMBINAISON ÉLÉMENTAIRE" if element.est_combine() else "ÉLÉMENT"
+	carte.text = "%s\n%s\n\n%s" % [nom_categorie, element.nom_avec_icone(), reste]
+	_styliser_carte(carte, element.couleur, element.couleur_secondaire)
 	return carte
 
 
@@ -641,10 +661,13 @@ func _choisir_amelioration_sort() -> void:
 
 
 # L'apparence commune des cartes : texte de la couleur donnée, cadre de la même couleur.
-func _styliser_carte(carte: Button, couleur: Color) -> void:
+# « couleur_bis » (facultative) : la 2e couleur d'un élément combiné ; le texte la prend,
+# et elle brille autour du cadre (qui garde la 1re couleur).
+func _styliser_carte(carte: Button, couleur: Color, couleur_bis := Color(0, 0, 0, 0)) -> void:
 	carte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	carte.add_theme_font_size_override("font_size", 17)
-	carte.add_theme_color_override("font_color", couleur)
+	var deux_couleurs := couleur_bis.a > 0.0
+	carte.add_theme_color_override("font_color", couleur_bis if deux_couleurs else couleur)
 	carte.add_theme_color_override("font_hover_color", Color.WHITE)
 	carte.add_theme_color_override("font_focus_color", Color.WHITE)
 	carte.add_theme_color_override("font_disabled_color", COULEUR_GRISEE)
@@ -655,6 +678,10 @@ func _styliser_carte(carte: Button, couleur: Color) -> void:
 	cadre.set_border_width_all(3)
 	cadre.set_corner_radius_all(10)
 	cadre.set_content_margin_all(14)
+	if deux_couleurs:
+		# Une lueur (une ombre colorée) de la 2e couleur, autour du cadre de la 1re.
+		cadre.shadow_color = Color(couleur_bis, 0.7)
+		cadre.shadow_size = 6
 	carte.add_theme_stylebox_override("normal", cadre)
 	carte.add_theme_stylebox_override("disabled", cadre)
 	# Survolée ou sélectionnée : le même cadre, un peu plus clair.

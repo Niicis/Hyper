@@ -10,5 +10,6 @@ nom = "Éclair"
 degats = 30.0
 categorie = &"foudre"
 recul = 0.0
+facteur_ressenti = 0.6
 couleur = Color(0.7, 0.6, 1, 1)
 elements = Array[ExtResource("2_element")]([ExtResource("3_foudre")])

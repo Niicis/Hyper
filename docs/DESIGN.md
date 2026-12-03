@@ -185,14 +185,14 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 📿 Boucle d'Enel (étape 170, demande du 03/12/2026) | Effet déclenché | Chaque ennemi que le joueur **étourdit** lui donne **+10 % de vitesse d'attaque** pendant **5 s** (statut « Boucle d'Enel », **3 cumuls** au plus = +30 % ; chaque étourdissement relance les 5 s) | 80 |
 | 🌩 Mjölnir (étape 170, demande du 03/12/2026) | Effet déclenché | Chaque ennemi que le joueur **étourdit** reçoit **un éclair** (une fois par étourdissement) : **30 dégâts + 1 charge de foudre** (coup du joueur, partie -1 ; `donnees/attaques/eclair.tres`) | 90 |
 | ⏳ Braises tenaces | Élémentaire | Brûlure +2 s | 70 |
-| ⌛ Sablier ensorcelé | Élémentaire | Les malus posés sur les ennemis (brûlure, charges de foudre, étourdissement, mouillé) **durent deux fois plus longtemps** | 100 |
+| ⌛ Sablier ensorcelé | Élémentaire | Les malus posés sur les ennemis (brûlure, charges de foudre, mouillé) **durent deux fois plus longtemps** ; **pas les étourdissements** depuis l'étape 174 | 100 |
 | 🔋 Conducteur | Élémentaire | 2 charges de foudre par coup au lieu d'1 | 90 |
 | 🧿 Amulette des marées | Élémentaire | 2 cumuls de **Mouillé** par coup d'eau au lieu d'1 (les ennemis éclatent deux fois plus vite) | 90 |
 | 🧪 Fiole d'averse | Effet déclenché | Quand une **attaque ou un sort** touche un ennemi **déjà mouillé** (avant le coup), **1 goutte d'eau** jaillit de lui vers l'ennemi le plus proche (6 dégâts ; sur lui-même s'il est seul). Les gouttes ne déclenchent rien (pas de réaction en chaîne) | 90 |
 | 🔮 Lentille du mage | Projectiles | Les **projectiles des sorts et des éléments** (boule de feu, torrent, gouttes d'eau du Mouillé...) font **+50 % de dégâts**. Pas ceux de l'arme (shurikens, kunai, pièges de l'arme de jet) | 90 |
 | 🐉 Écaille de dragon | Zone | Dans une **zone de feu** (Bottes de braise, Boule de feu niv. 3, Tempête de fuego 2), le joueur regagne **1 PV toutes les 0,5 s** (une seule fois même dans plusieurs zones) | 90 |
 | 🌋 Cœur de volcan | Zone | Dans une **zone de feu**, les **coups de feu** du joueur font **+20 % de dégâts** (pas la brûlure dans le temps) | 90 |
-| 🔨 Marteau sonnant (étape 96) | Neutre | Les **étourdissements** que le joueur pose sur les ennemis durent **2 fois plus longtemps** (foudre : 2 s au lieu de 1 ; × 4 avec le Sablier) | 90 |
+| 🔨 Marteau sonnant (étape 96) | Neutre | Les **étourdissements** que le joueur pose sur les ennemis durent **2 fois plus longtemps** (foudre : 2 s au lieu de 1 ; le Sablier ne les allonge plus depuis l'étape 174) | 90 |
 | 🕯 Chandelle infernale (étape 96) | Feu | La **brûlure** que pose le joueur peut monter jusqu'à **15 cumuls** au lieu de 10 (**+5**, depuis l'étape 164 ; avant : 20 cumuls) | 90 |
 | 💥 Éclat de rage (étape 104) | Effet déclenché | Chaque fois que le joueur **étourdit** un ennemi, il gagne **1 cumul de Fureur** (+15 % de vitesse de déplacement et d'attaque par cumul, 10 au plus, -1 cumul toutes les 3 s) | 90 |
 | 🧲 Aimant brutal (étape 104) | Effet déclenché | Chaque ennemi **déplacé** par le joueur (repoussé ou attiré par le vent : combo, Bourrasque ; poussé par la Roulade tempête ; ou un coup de recul 14 ou plus) subit **20 dégâts** | 90 |
@@ -475,7 +475,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Combo Supersub | **tous les coups** du combo portent le vent ET la foudre (charges ; les premiers attirent, le dernier repousse) ; le dernier pose **2 charges de foudre** |
   | Tourbillon Supersub | l'attaque chargée porte le vent ET la foudre ; **2 charges** |
   | Estoc Supersub | la spéciale porte le vent ET la foudre ; **2 charges** |
-  | ⭐ Supersub | chaque ennemi **étourdi** par le joueur lui donne **1 cumul de Supersub** (statut sur le joueur, 10 au plus). À **10 cumuls** : **état Supersub** (anneau aux pieds du joueur). Pendant l'état, chaque ennemi touché par un coup de l'**arme** (combo, attaque chargée, spéciale ; pas les sorts ni les effets) reçoit une **lame**, en alternance : **lame d'éclair** (10 dégâts + 1 charge de foudre), puis **lame de vent** (10 dégâts, l'ennemi est **attiré** vers le joueur, 7 m/s). L'état **consomme 2 cumuls par seconde** (5 s) et s'arrête à 0 ; **pas de cumul gagné pendant l'état**. Choix du 03/12/2026 : coup 1 lame d'éclair, coup 2 lame de vent, etc. ; l'alternance se fait sur toutes les lames (pas par ennemi) |
+  | 🌙 Supersub | chaque ennemi **étourdi** par le joueur lui donne **1 cumul de Supersub** (statut sur le joueur, 10 au plus). À **10 cumuls** : **état Supersub** (anneau aux pieds du joueur). Pendant l'état, chaque ennemi touché par un coup de l'**arme** (combo, attaque chargée, spéciale ; pas les sorts ni les effets) reçoit une **lame**, en alternance : **lame d'éclair** (10 dégâts + 1 charge de foudre), puis **lame de vent** (10 dégâts, l'ennemi est **attiré** vers le joueur, 7 m/s). L'état **consomme 2 cumuls par seconde** (5 s) et s'arrête à 0 ; **pas de cumul gagné pendant l'état**. Choix du 03/12/2026 : coup 1 lame d'éclair, coup 2 lame de vent, etc. ; l'alternance se fait sur toutes les lames (pas par ennemi) |
   Les améliorations d'un élément combiné (Tempête de fuego, Typhon mystique, Kirin, Supersub) sont proposées dès que la
   combinaison est débloquée.
   Le « +1 Brûlure » du dernier coup est un ajout (sinon une carte n'apportait rien à un joueur qui a déjà
@@ -533,10 +533,11 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   pendant une roulade ou une attaque (ils n'attendent que si le joueur est étourdi).
 
 **Aspiration** (statut, étape 165, demande du 03/12/2026) : pendant **2 s**, le monstre qui la porte devient un
-tourbillon qui **attire tout ce qui est à 5 m autour de lui** : les **autres ennemis** (6 m/s, moins s'ils résistent
+tourbillon qui **attire tout ce qui est à 5 m autour de lui** : les **autres ennemis** (3 m/s depuis l'étape 174, 6 avant ; moins s'ils résistent
 au recul ; ils s'arrêtent à 1,3 m), les **projectiles des ennemis** (déviés vers lui, puis **avalés** à 0,8 m) et
 les **Tempêtes de fuego** (elles viennent sur lui). Il continue d'agir normalement. Anneaux vert pâle au sol qui
-se resserrent. Posée par **Tourbillon de vent 2** (attaque chargée de vent) et l'objet **🌑 Siphon** (3e coup du combo).
+se resserrent (un peu plus transparents depuis l'étape 174, où l'aspiration est aussi **2 fois moins forte**, projectiles
+compris). Posée par **Tourbillon de vent 2** (attaque chargée de vent) et l'objet **🌑 Siphon** (3e coup du combo).
 
 ### Déroulement d'une partie
 - Depuis le hub, le portail lance une partie, qui traverse **trois mondes** (étapes 20 et 36) :
@@ -578,7 +579,7 @@ se resserrent. Posée par **Tourbillon de vent 2** (attaque chargée de vent) et
   | Combat difficile | 3 vagues (3, 3, 4 ennemis), expérience ×1,5 | moyenne |
   | Fontaine de soin | pas de combat, rend 50 % des PV (une fois) | faible |
   | Salle au trésor | 2 vagues, puis un coffre : 1 objet parmi 3 | faible |
-  | Combat doré (étape 107 ; le Combat de sagesse, créé à l'étape 120, a été supprimé à l'étape 137) | des ennemis comme un combat normal (vagues de 2 et 3), qui lâchent **2 fois plus d'or** | poids 1,5 |
+  | Combat doré (étape 107 ; le Combat de sagesse, créé à l'étape 120, a été supprimé à l'étape 137) | des ennemis comme un combat normal (vagues de 2 et 3), qui lâchent **3 fois plus d'or** (2 fois avant l'étape 174) | poids 1,5 |
   | **Coffre-fort de Midas** (étape 108, salle spéciale) | pas de combat : **2 coffres au trésor** + le **trésor de Midas** (coffre doré : on choisit **n'importe quel objet** du catalogue des trésors, pas encore possédé, dans une liste ; « Plus tard » pour revenir) | **1 chance sur 20** de remplacer une porte (jamais la porte du boss) |
 - Une fontaine compte comme une des 6 salles : c'est un choix entre se soigner et gagner de l'expérience.
 - Les salles de combat utilisent l'un des 3 plans (piliers, couloirs, salle ouverte), tiré au hasard.
@@ -612,7 +613,7 @@ se resserrent. Posée par **Tourbillon de vent 2** (attaque chargée de vent) et
 
 ### M le Maudit : l'embuscade au départ (étape 88, choix du 01/12/2026)
 - Quand le joueur touche une porte pour quitter une salle (n'importe laquelle sauf celle du boss), il y a
-  **1 chance sur 40** (1 sur 20 avant l'étape 173) que **M le Maudit** surgisse : les portes **disparaissent** et « **« M le Maudit » vous
+  **1 chance sur 80** (1 sur 20 avant l'étape 173, 1 sur 40 à l'étape 173) que **M le Maudit** surgisse : les portes **disparaissent** et « **« M le Maudit » vous
   attaque !** » s'affiche **en grand et en rouge**. Une seule chance par salle.
 - M (grande capsule violet sombre, qui luit) : **1000 PV** × le multiplicateur du monde et de la difficulté
   qui monte ; rapporte l'or et l'Essence d'un mini-boss, et **2 fois son expérience** (120, étape 110). Pas interrompu par les coups.
@@ -678,7 +679,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   `generaux_en_attente`).
 - **Boss et mini-boss vaincus** (étape 93) : toutes les créatures qu'ils ont invoquées **s'effondrent avec eux**.
   **Boss de monde** (étape 105) : sa mort **termine la salle** : tous les ennemis encore présents s'effondrent.
-- **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152, puis -10 % à l'étape 161 sauf les boss de monde** (demande du 03/12/2026 : champion 1166, loup alpha 1478, colosse 1944, M le Maudit 1296 ; ennemi de base 104, archer 65, golem 311 ; boss de monde inchangés : boss des Ruines 2160, loup-garou 3888, Vampire 4320) ; les chiffres plus bas peuvent être ceux d'avant.
+- **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152, puis -10 % à l'étape 161 sauf les boss de monde** (demande du 03/12/2026 : champion 1166, loup alpha 1478, colosse 1944, M le Maudit 1296 ; ennemi de base 104, archer 65, golem 311 ; boss de monde inchangés : boss des Ruines 2160, loup-garou 3888, Vampire 4320 ; **étape 174 : boss des Ruines -10 %, 1944**) ; les chiffres plus bas peuvent être ceux d'avant.
 - (Étape 70) Tous les boss et mini-boss ont **50 % de PV en plus** et se déplacent **environ 25 % plus vite**.
 - Plus grand, **750 points de vie** (500 avant l'étape 70), rapporte 100 points d'expérience.
 - **Pas interrompu par les coups** et presque pas repoussé.

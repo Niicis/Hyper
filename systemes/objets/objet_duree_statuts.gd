@@ -1,6 +1,7 @@
 # objet_duree_statuts.gd
-# Objet : les malus que le joueur pose sur les ennemis (brûlure, charges de foudre,
-# étourdissement, mouillé...) durent plus longtemps. Exemple : le « Sablier ensorcelé »
+# Objet : les malus que le joueur pose sur les ennemis (brûlure, charges de foudre, mouillé...)
+# durent plus longtemps (pas les étourdissements depuis l'étape 174 :
+# voir Statuts._facteur_duree). Exemple : le « Sablier ensorcelé »
 # (donnees/objets/sablier_ensorcele.tres), qui double leur durée.
 class_name ObjetDureeStatuts
 extends Objet

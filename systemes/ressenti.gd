@@ -52,6 +52,9 @@ func _process(_delta: float) -> void:
 # l'écran tremble (rien pour les petits coups).
 func quand_coup_porte(coup: Coup) -> void:
 	var force := _force_selon_degats(coup.degats, DEGATS_SEUIL, DEGATS_TRES_GROS)
+	# Certaines attaques secouent moins (ex. l'Éclair : Attaque.facteur_ressenti).
+	if coup.attaque != null:
+		force *= coup.attaque.facteur_ressenti
 	if force <= 0.0:
 		return
 	_micro_pause_espacee(MICRO_PAUSE_MAX * force)

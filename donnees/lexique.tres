@@ -143,7 +143,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Combat doré"
 icone = "💰"
-texte = "Des ennemis à vaincre : ils lâchent 2 fois plus d'or."
+texte = "Des ennemis à vaincre : ils lâchent 3 fois plus d'or."
 
 [sub_resource type="Resource" id="Entree_19"]
 script = ExtResource("2_entree")
@@ -192,7 +192,7 @@ script = ExtResource("2_entree")
 categorie = "Événements"
 titre = "M le Maudit"
 icone = "💀"
-texte = "Une fois sur quarante, quand tu touches une porte pour partir : les portes disparaissent et M le Maudit attaque (zones, rayon, téléportations, Anti-soin). Vaincu : un coffre, et les portes reviennent."
+texte = "Une fois sur quatre-vingts, quand tu touches une porte pour partir : les portes disparaissent et M le Maudit attaque (zones, rayon, téléportations, Anti-soin). Vaincu : un coffre, et les portes reviennent."
 
 [sub_resource type="Resource" id="Entree_26"]
 script = ExtResource("2_entree")
@@ -381,7 +381,7 @@ texte = "Carte des 💧⚡ Aquafulgur. Tes orbes d'eau ont 3 vies au lieu de dis
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Supersub"
-icone = "⭐"
+icone = "🌙"
 texte = "Carte des 💨⚡ Supersub. Chaque ennemi que tu étourdis te donne 1 cumul de Supersub (« Supersub 3/10 » au-dessus de toi). À 10 cumuls, tu entres dans l'ÉTAT Supersub (un anneau tourne à tes pieds) : chaque ennemi touché par ton arme (combo, attaque chargée ou spéciale) reçoit une lame, à tour de rôle une lame d'éclair (10 dégâts et 1 charge de foudre) puis une lame de vent (10 dégâts, l'ennemi est attiré vers toi). L'état consomme 2 cumuls par seconde (il dure donc 5 s) et s'arrête à 0. Pendant l'état, les étourdissements ne donnent pas de cumul."
 
 [resource]

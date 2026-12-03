@@ -143,6 +143,9 @@ const RAYON_CIBLE: float = 0.4
 @export var couleur: Color = Color(1, 1, 1)
 ## Sens du coup d'épée : de gauche à droite, ou l'inverse.
 @export var balayage_inverse: bool = false
+## Force de la micro-pause et du tremblement quand ce coup touche (1 = normale ; 0,6 = plus
+## douce, ex. l'Éclair depuis l'étape 174). Voir Ressenti.quand_coup_porte().
+@export var facteur_ressenti: float = 1.0
 
 # Cumuls en plus pour un élément précis : { Element -> nombre }. Rempli pendant la partie
 # par les niveaux du combo (ex. Combo d'eau 2 : { eau -> 1 } sur le dernier coup).

@@ -50,10 +50,10 @@ const TAILLE_ANNONCE_MAUDIT: int = 40
 @export_group("M le Maudit (embuscade au départ d'une salle)")
 ## Le boss qui surgit parfois quand on touche une porte pour partir.
 @export var scene_maudit: PackedScene
-## Chance qu'il surgisse quand on touche une porte (0,025 = une fois sur quarante ;
-## une fois sur vingt avant l'étape 173).
+## Chance qu'il surgisse quand on touche une porte (0,0125 = une fois sur 80 ;
+## une fois sur 20 avant l'étape 173, sur 40 à l'étape 173).
 ## Jamais dans la salle du boss.
-@export_range(0.0, 1.0) var chance_maudit: float = 0.025
+@export_range(0.0, 1.0) var chance_maudit: float = 0.0125
 @export_group("")
 
 @export_group("Nœuds de la scène")

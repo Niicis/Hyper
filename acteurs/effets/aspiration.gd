@@ -17,14 +17,20 @@ const DISTANCE_AVALE: float = 0.8
 const DISTANCE_MIN: float = 1.3
 # Une tornade aspirée s'arrête plus près : elle vient brûler le monstre aspirant.
 const DISTANCE_MIN_TORNADE: float = 0.3
-# Vitesse (degrés par seconde) à laquelle un projectile est tourné vers le centre.
-const DEVIATION: float = 240.0
+# Vitesse (degrés par seconde) à laquelle un projectile est tourné vers le centre
+# (240 avant l'étape 174 : l'aspiration est 2 fois moins forte depuis).
+const DEVIATION: float = 120.0
+# Opacité des anneaux (étape 174 : un peu moins visibles) : le cercle fixe du bord, et les
+# anneaux qui se resserrent (du plus opaque, au bord, au moins opaque, au centre).
+const OPACITE_CERCLE: float = 0.15
+const OPACITE_ANNEAUX_MAX: float = 0.4
+const OPACITE_ANNEAUX_MIN: float = 0.06
 
 ## Jusqu'où il aspire (rayon en mètres, vu de dessus).
 @export var rayon: float = 5.0
 ## La vitesse (m/s) à laquelle il attire les ennemis et les tornades (moins pour ceux qui
-## résistent au recul, comme le golem de glace).
-@export var vitesse: float = 6.0
+## résistent au recul, comme le golem de glace). 6 avant l'étape 174.
+@export var vitesse: float = 3.0
 
 var anneaux: Array[MeshInstance3D] = []
 var temps: float = 0.0
@@ -36,9 +42,9 @@ func _ready() -> void:
 	top_level = true
 	_suivre_le_porteur()
 	# Un cercle fixe et pâle montre la zone ; les autres anneaux se resserrent vers le centre.
-	_ajouter_anneau(rayon, 0.25)
+	_ajouter_anneau(rayon, OPACITE_CERCLE)
 	for i in NOMBRE_ANNEAUX:
-		anneaux.append(_ajouter_anneau(rayon, 0.6))
+		anneaux.append(_ajouter_anneau(rayon, OPACITE_ANNEAUX_MAX))
 
 
 # Un anneau plat posé au sol, semi-transparent, sans lumière ni ombre.
@@ -83,7 +89,8 @@ func _animer() -> void:
 		var taille := lerpf(rayon, 0.4, avancee)
 		anneaux[i].scale = Vector3(taille, 0.05, taille)
 		var materiau := (anneaux[i].mesh as TorusMesh).material as StandardMaterial3D
-		materiau.albedo_color.a = 0.6 * (1.0 - avancee) + 0.1
+		var opacite := lerpf(OPACITE_ANNEAUX_MAX, OPACITE_ANNEAUX_MIN, avancee)
+		materiau.albedo_color.a = opacite
 
 
 # L'écart vu de dessus (sans la hauteur) entre ce point et le centre.

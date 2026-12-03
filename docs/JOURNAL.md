@@ -3109,7 +3109,7 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 **Ce qu'on a fait**
 - 4e **combinaison élémentaire** : **💨⚡ Supersub**, débloquée au **niveau 10 en Vent ET en Foudre**. Ses
   3 cartes (Combo, Tourbillon et Estoc Supersub) déplacent ET chargent de foudre (2 charges au dernier coup).
-- Sa carte d'amélioration **⭐ Supersub** : chaque ennemi que tu étourdis te donne **1 cumul** de Supersub.
+- Sa carte d'amélioration **🌙 Supersub** : chaque ennemi que tu étourdis te donne **1 cumul** de Supersub.
   À **10 cumuls**, tu entres dans l'**état Supersub** : chaque ennemi touché par ton arme reçoit une lame,
   à tour de rôle **d'éclair** (10 dégâts, 1 charge de foudre) et **de vent** (10 dégâts, il est attiré vers
   toi). L'état mange 2 cumuls par seconde (5 s) ; pendant ce temps, tu n'en gagnes pas.
@@ -3142,3 +3142,23 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Deux réglages liés** : les téléportations de M ont lieu pendant la phase « active » de son attaque.
   En les espaçant 2 fois plus, il a fallu allonger cette phase (2,75 s → 5 s), sinon elle se serait
   arrêtée avant la fin des téléportations.
+
+## Étape 174 : six réglages (Aspiration, Combat doré, M le Maudit, Sablier, Boss des Ruines, Éclair)
+
+**Ce qu'on a fait**
+- **Aspiration** : anneaux un peu plus transparents, et force divisée par 2 (ennemis attirés à 3 m/s au
+  lieu de 6, projectiles déviés 2 fois moins vite).
+- **Combat doré** : les ennemis lâchent **3 fois** plus d'or (au lieu de 2).
+- **M le Maudit** : encore 2 fois plus rare, **1 fois sur 80**.
+- **⌛ Sablier ensorcelé** : il n'allonge plus les **étourdissements** (seul le Marteau sonnant le fait).
+- **Boss des Ruines** : **-10 % de PV** (1944 au lieu de 2160).
+- **L'Éclair** (Mjölnir, Kirin) fige et secoue un peu moins le jeu quand il frappe (× 0,6).
+- L'icône de **Supersub** devient 🌙 : ⭐ était déjà celle des cartes « Général ».
+
+**Notions apprises**
+- **Interpolation (`lerpf`)** : `lerpf(a, b, t)` donne un nombre entre `a` (quand `t` = 0) et `b` (quand
+  `t` = 1). L'opacité des anneaux de l'Aspiration passe ainsi doucement de 0,4 (au bord) à 0,06 (au centre).
+- **Un « return » qui choisit** : dans `_facteur_duree`, un étourdissement renvoie tout de suite le
+  facteur du Marteau sonnant ; seuls les autres malus arrivent à la ligne suivante (celle du Sablier).
+- **Un réglage par attaque** : `facteur_ressenti` (1 par défaut) permet d'adoucir la micro-pause d'une seule
+  attaque (l'Éclair) sans changer celle des autres.

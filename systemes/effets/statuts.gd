@@ -110,17 +110,18 @@ func appliquer(
 	statut_applique.emit(statut)
 
 
-# Les malus posés par le joueur sur un ennemi peuvent durer plus longtemps
-# (objet Sablier ensorcelé : × 2 ; et les étourdissements, objet Marteau sonnant : × 2).
+# Les malus posés par le joueur sur un ennemi peuvent durer plus longtemps :
+# - les étourdissements (statuts qui immobilisent) : objet Marteau sonnant, × 2 ;
+# - les autres malus : objet Sablier ensorcelé, × 2 (depuis l'étape 174, il n'allonge plus
+#   les étourdissements).
 # Les autres statuts gardent leur durée normale.
 func _facteur_duree(source: Node3D, statut: Statut) -> float:
 	if not (is_instance_valid(source) and source is Joueur and get_parent() is Ennemi):
 		return 1.0
 	var joueur := source as Joueur
-	var facteur := joueur.facteur_duree_statuts
 	if statut.immobilise:
-		facteur *= joueur.facteur_duree_etourdissements
-	return facteur
+		return joueur.facteur_duree_etourdissements
+	return joueur.facteur_duree_statuts
 
 
 # Le maximum de cumuls de ce statut, posé par cette source : un objet du joueur peut

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ObjetStatutPose" format=3 uid="uid://bblcnxplbtgwg"]
+
+[ext_resource type="Script" uid="uid://bbenpt7ljrsd8" path="res://systemes/objets/objet_statut_pose.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://c8siwoosm41kr" path="res://donnees/statuts/etourdi.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://kh3b138mlytv" path="res://donnees/attaques/eclair.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="4_ref"]
+
+[resource]
+script = ExtResource("1_script")
+statut_declencheur = ExtResource("2_ref")
+attaque_eclair = ExtResource("3_ref")
+famille = ExtResource("4_ref")
+prix = 90
+nom = "Mjölnir"
+description = "Chaque ennemi que tu étourdis est frappé par un éclair : 30 dégâts et 1 charge de foudre."
+couleur = Color(0.7, 0.6, 1, 1)
+icone = "🌩"

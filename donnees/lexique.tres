@@ -354,7 +354,21 @@ titre = "Typhon mystique"
 icone = "🌀"
 texte = "Carte des 💧💨 Njord. Quand tu lances ton sort (n'importe lequel) et qu'il y a au moins une orbe d'eau sur le terrain, TOUTES les orbes d'eau volent vers toi et tourbillonnent autour de toi (un tour par seconde). Chaque orbe inflige 20 dégâts à chaque ennemi qu'elle touche, une fois par tour. Pendant le typhon, les orbes sont indestructibles : elles ne soignent pas, ne s'évaporent pas et n'explosent pas. Durée : 3 s, +1 s par Vent arrière que tu portes au lancer, puis +1 s à chaque nouveau Vent arrière reçu pendant le typhon. À la fin, les orbes restent là où elles sont et reprennent leur vie normale."
 
+[sub_resource type="Resource" id="Entree_48"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Boucle d'Enel"
+icone = "📿"
+texte = "Sur toi (objet Boucle d'Enel) : chaque ennemi que tu étourdis te donne 1 cumul (3 au plus) : +10 % de vitesse d'attaque par cumul (+30 % au maximum), pendant 5 s. Chaque nouvel étourdissement relance les 5 s."
+
+[sub_resource type="Resource" id="Entree_49"]
+script = ExtResource("2_entree")
+categorie = "Bonus et objets"
+titre = "Éclair"
+icone = "⚡"
+texte = "Un éclair frappe un ennemi : 30 dégâts et 1 charge de foudre. Il compte comme un coup de foudre de ta part (tes bonus de foudre s'y appliquent). Lancé par l'objet Mjölnir : un éclair tombe sur chaque ennemi que tu étourdis."
+
 [resource]
 script = ExtResource("1_lexique")
 elements = Array[ExtResource("3_element")]([ExtResource("4_feu"), ExtResource("5_foudre"), ExtResource("6_vent"), ExtResource("7_eau"), ExtResource("9_vents_ardents"), ExtResource("10_njord")])
-entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_41"), SubResource("Entree_42"), SubResource("Entree_43"), SubResource("Entree_44"), SubResource("Entree_45"), SubResource("Entree_46"), SubResource("Entree_47")])
+entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_41"), SubResource("Entree_42"), SubResource("Entree_43"), SubResource("Entree_44"), SubResource("Entree_45"), SubResource("Entree_46"), SubResource("Entree_47"), SubResource("Entree_48"), SubResource("Entree_49")])

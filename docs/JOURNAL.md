@@ -3065,3 +3065,21 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   `autowrap_mode` (« retour à la ligne automatique »), le texte s'adapte à la largeur disponible.
 - **Supprimer une carte** : on la retire de la liste du catalogue (et le fichier), sans toucher au
   mécanisme (`bonus_or`) qui pourra resservir.
+
+## Étape 170 : deux objets de foudre, la Boucle d'Enel et Mjölnir
+
+**Ce qu'on a fait**
+- **📿 Boucle d'Enel** : chaque ennemi que tu étourdis te donne **+10 % de vitesse d'attaque** pendant 5 s
+  (jusqu'à 3 fois : +30 % ; chaque étourdissement relance les 5 s).
+- **🌩 Mjölnir** : chaque ennemi que tu étourdis reçoit un **éclair** : **30 dégâts et 1 charge de foudre**.
+- L'**éclair** est maintenant une chose réutilisable (`Eclair`), qui servira aussi à Kirin.
+- Les deux objets sont dans les coffres et chez le Shopper, à débloquer chez la Collectionneuse (35 Essence).
+
+**Notions apprises**
+- **Un seul script pour deux objets** : `ObjetStatutPose` dit « quand le joueur pose CE statut, alors… ».
+  La Boucle d'Enel et Mjölnir sont deux fichiers `.tres` du même script, réglés différemment (l'un donne
+  un statut au joueur, l'autre lance un éclair). C'est l'idée « une nouveauté = de nouveaux fichiers ».
+- **`call_deferred`** : « fais-le un peu plus tard, à la fin de l'image ». On l'utilise quand on est au
+  milieu d'une opération (ici, la pose de l'étourdissement) qu'il ne faut pas perturber.
+- **Une classe de fonctions `static`** : `Eclair` n'est pas un objet posé dans la scène ; on l'appelle
+  directement (`Eclair.frapper(...)`), comme une boîte à outils.

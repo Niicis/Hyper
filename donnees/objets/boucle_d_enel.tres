@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ObjetStatutPose" format=3 uid="uid://ddbrw6eqafy1r"]
+
+[ext_resource type="Script" uid="uid://bbenpt7ljrsd8" path="res://systemes/objets/objet_statut_pose.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://c8siwoosm41kr" path="res://donnees/statuts/etourdi.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://cde6um7r770ln" path="res://donnees/statuts/boucle_d_enel.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="4_ref"]
+
+[resource]
+script = ExtResource("1_script")
+statut_declencheur = ExtResource("2_ref")
+statut_joueur = ExtResource("3_ref")
+famille = ExtResource("4_ref")
+prix = 80
+nom = "Boucle d'Enel"
+description = "Chaque ennemi que tu étourdis te donne +10 % de vitesse d'attaque pendant 5 s (jusqu'à 3 fois : +30 %). Chaque nouvel étourdissement relance les 5 s."
+couleur = Color(0.7, 0.6, 1, 1)
+icone = "📿"

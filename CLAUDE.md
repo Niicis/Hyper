@@ -236,6 +236,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `TyphonMystique`, `acteurs/effets/typhon_mystique.gd`), branché sur les signaux `LanceurSort.sort_lance`
   (tout sort lancé) et `Statuts.statut_applique` (Vent arrière reçu = +1 s). Orbe capturée :
   `OrbeEau.capturer()` / `liberer()` / `capturee` (ni usure, ni soin, ni coup, ni `exploser`).
+- Éclair (30 dégâts + 1 charge de foudre, `donnees/attaques/eclair.tres`) : `Eclair.frapper(joueur, cible,
+  attaque, depart)`, `Eclair.depuis_le_ciel()`, `Eclair.ennemi_au_hasard()` (`acteurs/effets/eclair.gd`).
+  `ObjetStatutPose` (quand le joueur pose un statut, ex. Étourdi : statut sur le joueur et/ou éclair,
+  via `call_deferred`) : Boucle d'Enel, Mjölnir.
 - Sort à plusieurs utilisations : `Sort.utilisations` (`LanceurSort.charges` / `charges_max()`) ; objets :
   `LanceurSort.ajouter_utilisations()` (seulement si `Sort.est_offensif()`, ex. `ObjetUtilisationSort`).
 - Sort d'amélioration : `Sort.statut_lanceur` (attaque vide), posé sur le joueur. `Statut.facteur_vitesse`

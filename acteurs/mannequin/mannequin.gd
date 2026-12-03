@@ -20,6 +20,7 @@ var materiau := StandardMaterial3D.new()
 
 func _ready() -> void:
 	corps.material_override = materiau
+	StyleToon.habiller(materiau)
 	etiquette_total.text = ""
 
 

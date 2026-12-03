@@ -3267,3 +3267,27 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   On a multiplié chaque nombre par 1,3 : le jeu ET le menu du maître d'armes utilisent ces nombres.
 - **Les nombres à virgule** : un coup peut faire 5,2 dégâts. Le jeu garde la virgule pour ses calculs,
   et arrondit seulement pour l'affichage (5).
+
+## Étape 182 : le style toon (dessin animé)
+
+**Ce qu'on a fait**
+- Le jeu passe en **style toon** : la lumière est faite d'**aplats nets** (éclairé / à l'ombre, sans long
+  dégradé ni reflet brillant), et un **contour sombre** entoure le héros, les ennemis, le mannequin, les
+  murs et les obstacles des salles.
+- Un ennemi transparent (spectre, vampire intangible) perd son contour le temps d'être transparent.
+
+**Notions apprises**
+- **Le mode de lumière « toon »** : un matériau Godot sait calculer la lumière de plusieurs façons
+  (`diffuse_mode`). En mode `DIFFUSE_TOON`, il passe d'un coup de la lumière à l'ombre. La netteté de cette
+  limite dépend de la rugosité (`roughness`) : petite = limite nette.
+- **La coque inversée** (le contour) : on redessine la forme un peu plus grosse, en noir, en ne gardant que
+  ses faces de **derrière** (`cull_mode = CULL_FRONT`). La vraie forme cache presque tout : seul le bord qui
+  dépasse se voit, et c'est le contour.
+- **`next_pass` et `material_overlay`** : deux façons de dessiner un 2e matériau sur la même forme.
+  `next_pass` est attaché au matériau (celui du personnage, rien qu'à lui) ; `material_overlay` est
+  attaché à la forme (pratique pour les murs, dont le matériau est partagé).
+- **Un shader** (`contour_boite.gdshader`) : un petit programme exécuté par la carte graphique pour chaque
+  sommet et chaque pixel. Le nôtre pousse chaque coin d'une boîte vers l'extérieur, pour un contour sans trou.
+- **Des fonctions « static »** : `StyleToon.contour()` s'appelle sans créer d'objet StyleToon. Une
+  variable `static var` est partagée par tout le jeu : on y garde les matériaux de contour déjà créés.
+

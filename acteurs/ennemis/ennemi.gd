@@ -153,6 +153,8 @@ func _ready() -> void:
 	# Transparence possible (spectre) : le matériau doit l'autoriser.
 	if opacite < 1.0 or intangible_pendant_preparation:
 		materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	# Style toon : ombres en aplats (le contour est posé par _mettre_a_jour_visuel).
+	StyleToon.rendre_toon(materiau)
 	# On « branche » le signal « mort » des points de vie sur notre fonction _mourir.
 	points_de_vie.mort.connect(_mourir)
 	if duree_apparition > 0.0:
@@ -746,6 +748,11 @@ func _mettre_a_jour_visuel() -> void:
 	# Transparent si c'est un spectre, et presque invisible quand il est intangible.
 	couleur_affichee.a = opacite * (0.25 if est_intangible() else 1.0)
 	materiau.albedo_color = couleur_affichee
+	# Style toon : un contour sombre, qui s'efface quand il devient transparent
+	# (spectre, vampire intangible) : le contour, lui, resterait bien visible.
+	var contour_voulu: Material = StyleToon.contour() if couleur_affichee.a >= 1.0 else null
+	if materiau.next_pass != contour_voulu:
+		materiau.next_pass = contour_voulu
 
 
 # Le voile blanc du flash : un matériau qui ne tient pas compte de la lumière (« unshaded »),

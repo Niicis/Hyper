@@ -292,6 +292,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.
   Flash blanc des ennemis : `corps.material_overlay`. Apparition : `Ennemi.duree_apparition` (cercle
   `CercleApparition`), `Ennemi.echelle_corps` = taille normale du corps.
+- Style toon : `StyleToon` (`systemes/visuel/style_toon.gd`, tout en `static`) : `rendre_toon(materiau)`
+  (DIFFUSE_TOON, `roughness` = netteté, sans reflet), `habiller(materiau)` (+ contour en `next_pass`),
+  `contour()` (coque inversée, `grow`), `contour_boite()` (`contour_boite.gdshader`), `contourer(noeud)`
+  (`material_overlay` sur les formes, appelé par `Monde.habiller()` pour Murs/Obstacles). Tout nouveau
+  personnage ou ennemi doit être en style toon. Le contour d'un ennemi suit sa transparence
+  (`Ennemi._mettre_a_jour_visuel()`).
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
 - Coup débloqué : `interface/notification_nouveaute.gd` (nœud du HUD, en haut à droite, écoute

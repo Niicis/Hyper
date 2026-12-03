@@ -814,6 +814,15 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   dégâts sans l'interrompre. Les boss et le golem ne sont jamais interrompus ; l'étourdissement de la
   foudre marche toujours.
 
+### Direction artistique (étape 182, choix du 03/12/2026)
+- **Style « toon » avec contour** (dessin animé) : la lumière en **aplats nets** (une partie éclairée,
+  une partie à l'ombre, sans long dégradé, sans reflet brillant) et un **contour sombre** (presque noir,
+  un peu violet, environ 2 pixels) autour des personnages, des murs et des obstacles. Pas de contour
+  autour du sol, ni autour d'un ennemi transparent (spectre, vampire intangible).
+- **Modèles 3D** : d'abord des modèles gratuits (licence CC0, pack « KayKit » de Kay Lousberg), puis ceux
+  préparés par la personne dans Blender. Les formes simples (capsules) restent pour les créatures qui
+  n'ont pas encore de modèle.
+
 ---
 
 ## À décider

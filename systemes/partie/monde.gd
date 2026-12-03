@@ -38,12 +38,18 @@ func habiller(salle: Node) -> void:
 	_peindre(salle.get_node_or_null("Sol"), materiau_sol)
 	_peindre(salle.get_node_or_null("Murs"), materiau_murs)
 	_peindre(salle.get_node_or_null("Obstacles"), materiau_obstacles)
+	# Style toon : un contour sombre autour des murs et des obstacles (pas du sol).
+	StyleToon.contourer(salle.get_node_or_null("Murs"))
+	StyleToon.contourer(salle.get_node_or_null("Obstacles"))
 
 
 # Donne ce matériau à toutes les formes (MeshInstance3D) sous ce nœud.
 func _peindre(noeud: Node, materiau: Material) -> void:
 	if noeud == null or materiau == null:
 		return
+	# Ombres en aplats (style toon). Le matériau est partagé : le faire une fois suffit,
+	# mais le refaire ne change rien.
+	StyleToon.rendre_toon(materiau)
 	# find_children : tous les descendants de ce type (« * » = n'importe quel nom).
 	for forme in noeud.find_children("*", "MeshInstance3D", true, false):
 		(forme as MeshInstance3D).material_override = materiau

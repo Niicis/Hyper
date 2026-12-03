@@ -121,6 +121,8 @@ var materiau := StandardMaterial3D.new()
 func _ready() -> void:
 	# Un matériau rien qu'à nous, pour pouvoir changer de couleur quand on est touché.
 	corps.material_override = materiau
+	# Style toon : ombres en aplats et contour sombre (voir StyleToon).
+	StyleToon.habiller(materiau)
 	points_de_vie.mort.connect(_mourir)
 
 

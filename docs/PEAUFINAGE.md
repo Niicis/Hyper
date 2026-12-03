@@ -194,6 +194,13 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - Vagues pressées (étape 163) : 17 s avant la vague suivante (7 s avant l'étape 169), et ennemis +20 % de dégâts : à vérifier en partie
   (difficulté, surtout dans la maison de monstres où les vagues sont doublées).
 
+## Habillage (jalon 6)
+- Style toon (étape 182) : épaisseur du contour (0,06 m, environ 2 pixels), sa couleur, et la netteté
+  ombre/lumière (`systemes/visuel/style_toon.gd`) à régler à l'usage. Le hub et la salle d'essai gardent
+  leur sol et leurs murs sans contour ; les personnages du hub (maître d'armes, Collectionneuse...) ne sont
+  pas encore en style toon. Le contour d'une boîte n'apparaît qu'autour de sa silhouette (pas sur ses arêtes
+  intérieures).
+
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous
   le joueur s'utilise en restant 1 s dessus (un anneau se remplit). Durée à régler à l'usage.

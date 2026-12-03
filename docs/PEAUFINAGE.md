@@ -174,6 +174,14 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - Tourbillon de vent (étape 160) : force de l'attraction pendant la charge (3,5 m/s), distance (6 m),
   départ après 0,15 s de charge. À régler à l'usage.
 
+- Aspiration (étape 165) : force (6 m/s), rayon (5 m), durée (2 s), distance d'arrêt des ennemis (1,3 m) ;
+  dessin (anneaux au sol qui se resserrent). À régler à l'usage (`acteurs/effets/aspiration.gd`,
+  `donnees/statuts/aspiration.tres`).
+- Tempête de fuego (étape 166) : la zone qui brûle (2,4 m) est plus large que le dessin de la tornade
+  (1,36 m en haut du cône). Agrandir aussi le dessin si c'est gênant (`AGRANDISSEMENT_ZONE`).
+- Vagues pressées (étape 163) : 7 s avant la vague suivante, et ennemis +20 % de dégâts : à vérifier en partie
+  (difficulté, surtout dans la maison de monstres où les vagues sont doublées).
+
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous
   le joueur s'utilise en restant 1 s dessus (un anneau se remplit). Durée à régler à l'usage.

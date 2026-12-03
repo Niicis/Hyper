@@ -1,8 +1,10 @@
 # inventaire.gd
-# L'inventaire du menu Pause : deux onglets (un TabContainer).
+# L'inventaire du menu Pause : des onglets (un TabContainer).
 # - « Améliorations » : les éléments de chaque partie de l'arme, le niveau de chaque élément,
 #   puis les améliorations choisies en montant de niveau ;
-# - « Objets » : les objets des coffres et du Shopper.
+# - « Objets » : les objets des coffres et du Shopper ;
+# - « Lexique » : les mots du jeu ;
+# - « Options » (étape 167) : les réglages (aide à la visée, tremblement), gérés par le HUD.
 # Le HUD appelle remplir(joueur) à chaque ouverture du menu Pause.
 class_name Inventaire
 extends TabContainer
@@ -24,6 +26,7 @@ func _ready() -> void:
 	set_tab_title(0, "Améliorations")
 	set_tab_title(1, "Objets")
 	set_tab_title(2, "Lexique")
+	set_tab_title(3, "Options")
 	_remplir_lexique()
 
 

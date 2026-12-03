@@ -3006,3 +3006,18 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   zone qui brûle est un simple calcul de distance dans `_bruler()`. On peut agrandir l'une sans l'autre.
 - **`float(cumuls) / float(...)`** : diviser deux nombres entiers donne un entier (15 / 10 = 1) ; en les
   changeant d'abord en nombres à virgule, on obtient bien 1,5.
+
+## Étape 167 : l'onglet Options et le niveau des éléments en fin de partie
+
+**Ce qu'on a fait**
+- Le menu Pause a un 4e onglet, **« Options »**, où sont rangés l'**aide à la visée** et le **tremblement de
+  l'écran** (avant, ces cases étaient sous les onglets).
+- Le **tableau de statistiques** de fin de partie montre le **niveau de chaque élément** (« Feu · niv. 7 »),
+  y compris les éléments venus seulement des améliorations ou de la famille des objets.
+
+**Notions apprises**
+- **Un onglet = un enfant du TabContainer** : on a ajouté un nœud « Options » (avec une liste dedans) sous
+  « Onglets », puis on y a déplacé les cases en changeant leur `parent=` dans la scène. Le titre affiché
+  vient de `set_tab_title(3, "Options")` (le nœud, lui, n'a pas d'accent).
+- **Un chemin de nœud change quand on déplace le nœud** : `hud.gd` trouvait les cases par leur chemin
+  (`$EcranPause/.../Boite/CaseAideVisee`) ; il a fallu y ajouter `Onglets/Options/Liste/`.

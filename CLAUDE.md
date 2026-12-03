@@ -158,7 +158,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Les clics de souris des actions (Input Map) sont sur l'appareil 0 (`"device":0`) : les touchers créent
   de faux clics (appareil -1) qui ne doivent pas attaquer. Garder ce réglage pour tout nouveau clic.
 - Action `pause` (Échap, Start) : menu Pause du HUD, avec l'inventaire (`TabContainer` « Onglets » :
-  Améliorations / Objets, script `Inventaire`, `remplir(joueur)`) et le message du lieu (`MessageLieu`,
+  Améliorations / Objets / Lexique / Options, script `Inventaire`, `remplir(joueur)` ; un nouveau réglage
+  va dans `Onglets/Options/Liste`, branché par `hud.gd`) et le message du lieu (`MessageLieu`,
   caché en jeu, lu via le groupe `MessageLieu.GROUPE`). Réglages joueur : autoload `Options`
   (`user://options.cfg`).
 - Emojis (images des sorts et objets) : `Bonus.icone` / `Sort.icone`, affichés via `nom_avec_icone()`.

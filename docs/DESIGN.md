@@ -20,7 +20,7 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 - **Chiffres des dégâts** (étape 106) : plus le coup est gros, plus le chiffre est **grand** (taille normale
   jusqu'à 20, jusqu'à 2,2 fois plus grand pour 150 ou plus), pour les dégâts faits comme reçus.
 - **Tremblement de l'écran** : aux gros coups, quand le joueur est touché (plus fort) et aux explosions.
-  Option « Tremblement de l'écran » dans le menu Pause (cochée par défaut, sauvegardée).
+  Option « Tremblement de l'écran » dans le menu Pause, onglet « Options » (cochée par défaut, sauvegardée).
 - **Flash blanc** : un ennemi touché devient blanc 0,12 s, avec un voile blanc lumineux par-dessus.
 - **Ralenti final** : quand le dernier ennemi d'une salle tombe (vague finale, mini-boss, boss), le jeu passe
   à **30 %** de sa vitesse pendant **0,9 s** (temps réel).
@@ -40,11 +40,13 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 - Bouton pour **interagir** seulement à côté de quelque chose ; il dit l'action (Parler, Acheter, Ouvrir…).
 - **Aide à la visée** (activée par défaut) : si l'on attaque ou lance son sort sans diriger le joystick,
   le personnage se tourne vers l'ennemi le plus proche (à moins de 7 m pour l'arme, 14 m pour le sort).
-  Option « Aide à la visée (tactile) » dans le menu Pause, sauvegardée.
+  Option « Aide à la visée (tactile) » dans le menu Pause, onglet « Options », sauvegardée.
 - **Menu Pause** : Échap, Start, ou le bouton « II » en haut à droite au tactile.
   Un 3e onglet, **« Lexique »** (étape 116, 02/12/2026) : tout ce qu'il faut savoir, par catégories (les bases,
   éléments, statuts, salles, événements, personnages du hub, bonus et objets). Les éléments y sont expliqués à
   partir de leur fichier ; le reste est écrit dans `donnees/lexique.tres`, **complété à chaque nouveauté**.
+  Un 4e onglet, **« Options »** (étape 167, demande du 03/12/2026) : l'aide à la visée et le tremblement de
+  l'écran (avant, ces cases étaient sous les onglets).
   Pendant une partie, un bouton **« Abandonner la partie »** (étape 97) : au 1er appui il demande de confirmer
   (« Sûr ? Appuie encore pour abandonner »), au 2e l'écran de fin « **Partie abandonnée** » s'affiche, avec
   les statistiques, puis le retour au hub. L'Essence déjà gagnée est gardée.
@@ -634,8 +636,9 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 - **Résumé** : durée (les pauses ne comptent pas), salle atteinte, niveau atteint, ennemis vaincus.
 - **Combat** : dégâts infligés (coups + brûlures), dégâts subis, soins reçus **hors fontaine**,
   temps passé par les ennemis à être étourdis **par un élément** (pas l'interruption à chaque coup).
-- **Éléments** (ceux des bonus choisis) : les dégâts propres à l'élément (brûlure ; la foudre n'en fait
-  pas) et ce qu'il a posé (ex. « 85 × Foudre · 12 × Étourdi »).
+- **Éléments** (ceux des bonus choisis ; depuis l'étape 167, aussi ceux des améliorations et la famille des
+  objets) : le **niveau de l'élément** (« Feu · niv. 7 », étape 167, demande du 03/12/2026), les dégâts
+  propres à l'élément (brûlure ; la foudre n'en fait pas) et ce qu'il a posé (ex. « 85 × Foudre · 12 × Étourdi »).
 - **Records** : plus gros coup (et son attaque), attaque la plus utilisée (combo, chargée ou spéciale).
 - **Bonus choisis** pendant la partie.
 - La « graine » de partie est abandonnée.

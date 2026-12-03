@@ -466,20 +466,32 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="CaseAideVisee" type="CheckButton" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
+[node name="Options" type="ScrollContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets"]
+visible = false
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 3
+
+[node name="Liste" type="VBoxContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="CaseAideVisee" type="CheckButton" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 button_pressed = true
 text = "Aide à la visée (tactile)"
 
-[node name="ExplicationAideVisee" type="Label" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
+[node name="ExplicationAideVisee" type="Label" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
 theme_override_font_sizes/font_size = 15
 text = "Au doigt : si tu attaques ou lances ton sort sans diriger le joystick, ton personnage se tourne vers l'ennemi le plus proche."
 autowrap_mode = 3
 
-[node name="CaseTremblement" type="CheckButton" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
+[node name="CaseTremblement" type="CheckButton" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 button_pressed = true

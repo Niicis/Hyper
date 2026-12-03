@@ -128,10 +128,11 @@ var temps_avant_choix: float = 0.0
 @onready var boite_pause: VBoxContainer = $EcranPause/Defilement/Centre/Panneau/Boite
 @onready var texte_lieu: Label = $EcranPause/Defilement/Centre/Panneau/Boite/TexteLieu
 @onready var inventaire: Inventaire = $EcranPause/Defilement/Centre/Panneau/Boite/Onglets
+# Les réglages sont dans l'onglet « Options » du menu Pause (étape 167).
 @onready var case_aide_visee: CheckButton = \
-	$EcranPause/Defilement/Centre/Panneau/Boite/CaseAideVisee
+	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste/CaseAideVisee
 @onready var case_tremblement: CheckButton = \
-	$EcranPause/Defilement/Centre/Panneau/Boite/CaseTremblement
+	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste/CaseTremblement
 @onready var bouton_reprendre: Button = \
 	$EcranPause/Defilement/Centre/Panneau/Boite/BoutonReprendre
 @onready var bouton_abandonner: Button = \

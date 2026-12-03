@@ -62,7 +62,9 @@ static func remplir(
 	if elements.is_empty():
 		_ajouter_ligne(colonne_droite, "Aucun élément choisi", "")
 	for element in elements:
-		_ajouter_ligne(colonne_droite, element.nom, _decrire_element(element), element.couleur)
+		# Ex. « Feu · niv. 7 » (le niveau de l'élément : ses cartes et objets ; étape 167).
+		var nom := "%s · niv. %d" % [element.nom, Bonus.niveau_element(joueur, element)]
+		_ajouter_ligne(colonne_droite, nom, _decrire_element(element), element.couleur)
 
 	_ajouter_section(colonne_droite, "Bonus, sorts et objets")
 	if joueur.bonus_obtenus.is_empty():
@@ -80,14 +82,17 @@ static func remplir(
 		_ajouter_ligne(colonne_droite, nom, "", bonus.couleur)
 
 
-# Les éléments apportés par les bonus choisis (chacun une seule fois).
+# Les éléments du joueur (chacun une seule fois, dans l'ordre où il les a eus) : ceux de ses
+# cartes d'élément et de ses améliorations, et la famille de ses objets. Ce sont ceux qui ont
+# un niveau (voir Bonus.niveau_element).
 static func _elements_choisis(joueur: Joueur) -> Array[Element]:
 	var liste: Array[Element] = []
 	for bonus in joueur.bonus_obtenus:
-		if bonus is BonusElement:
-			var element := (bonus as BonusElement).element
-			if element != null and not element in liste:
-				liste.append(element)
+		var element := bonus.element_du_bonus()
+		if element == null and bonus is Objet:
+			element = (bonus as Objet).famille
+		if element != null and not element in liste:
+			liste.append(element)
 	return liste
 
 

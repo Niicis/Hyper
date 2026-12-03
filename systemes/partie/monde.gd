@@ -31,6 +31,9 @@ extends Resource
 @export var environnement: Environment
 ## La couleur de la lumière du soleil.
 @export var couleur_lumiere: Color = Color(1, 1, 1)
+## Le décor des salles : dalles, murs en pierre, objets... posés par-dessus le plan
+## (vide = les boîtes simples du plan, peintes avec les matériaux ci-dessus).
+@export var decor: DecorMonde
 
 
 # Habille un plan de salle aux couleurs du monde : le sol, les murs, les obstacles.
@@ -41,6 +44,9 @@ func habiller(salle: Node) -> void:
 	# Style toon : un contour sombre autour des murs et des obstacles (pas du sol).
 	StyleToon.contourer(salle.get_node_or_null("Murs"))
 	StyleToon.contourer(salle.get_node_or_null("Obstacles"))
+	# Le décor en pièces 3D (il cache les boîtes qu'il remplace, mais garde leurs collisions).
+	if decor != null:
+		decor.construire(salle)
 
 
 # Donne ce matériau à toutes les formes (MeshInstance3D) sous ce nœud.

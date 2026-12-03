@@ -1,0 +1,155 @@
+# Assemble plusieurs pièces glTF (KayKit) en un seul « kit » .glb : un nœud par pièce,
+# nommé en français, avec un seul matériau (texture externe). Ajoute aussi des pièces
+# faites ici (cristaux de glace) et la flamme des torches murales.
+import sys, os, json, math, struct
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lire_glb import lire
+from preparer_modele import ecrire_glb, depuis_gltf
+import numpy as np
+
+TYPES = {5126: ('f', 4), 5123: ('H', 2), 5125: ('I', 4), 5121: ('B', 1)}
+NB = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+
+def charger(chemin):
+    if chemin.endswith('.gltf'):
+        return depuis_gltf(chemin)
+    return lire(chemin)
+
+def lire_acc(js, b, i):
+    a = js['accessors'][i]; bv = js['bufferViews'][a['bufferView']]
+    f, s = TYPES[a['componentType']]; n = NB[a['type']]
+    off = bv.get('byteOffset', 0) + a.get('byteOffset', 0); stride = bv.get('byteStride', s * n)
+    assert stride == s * n
+    return np.frombuffer(b, dtype=np.dtype('<' + f), count=a['count'] * n, offset=off).reshape(a['count'], n).copy()
+
+class Kit:
+    def __init__(self, uri_texture, source_materiau):
+        self.js = {'asset': {'version': '2.0', 'generator': 'kit_decor.py'}, 'scene': 0,
+                   'scenes': [{'nodes': []}], 'nodes': [], 'meshes': [], 'accessors': [],
+                   'bufferViews': [], 'buffers': [{'byteLength': 0}]}
+        self.bin = bytearray()
+        js, _ = charger(source_materiau)
+        mat = dict(js['materials'][0]); mat['name'] = 'materiau_kit'
+        self.js['materials'] = [mat]
+        self.js['images'] = [{'uri': uri_texture, 'name': 'palette'}]
+        self.js['textures'] = [{'source': 0}]
+        if js.get('samplers'):
+            self.js['samplers'] = [js['samplers'][js['textures'][0].get('sampler', 0)]]
+            self.js['textures'][0]['sampler'] = 0
+
+    def ajouter_tableau(self, arr, type_gl, comp, cible):
+        arr = np.ascontiguousarray(arr)
+        while len(self.bin) % 4: self.bin.append(0)
+        off = len(self.bin); donnees = arr.astype('<f4' if comp == 5126 else ('<u4' if comp == 5125 else '<u2')).tobytes()
+        self.bin += donnees
+        self.js['bufferViews'].append({'buffer': 0, 'byteOffset': off, 'byteLength': len(donnees), 'target': cible})
+        a = {'bufferView': len(self.js['bufferViews']) - 1, 'componentType': comp, 'count': int(arr.shape[0]), 'type': type_gl}
+        if type_gl == 'VEC3' and comp == 5126:
+            a['min'] = [float(x) for x in arr.min(0)]; a['max'] = [float(x) for x in arr.max(0)]
+        self.js['accessors'].append(a)
+        return len(self.js['accessors']) - 1
+
+    def ajouter_maillage(self, nom, prims):
+        """prims : liste de (positions, normales, uvs, indices)."""
+        primitives = []
+        for pos, nor, uv, idx in prims:
+            p = {'attributes': {'POSITION': self.ajouter_tableau(pos, 'VEC3', 5126, 34962),
+                                'NORMAL': self.ajouter_tableau(nor, 'VEC3', 5126, 34962),
+                                'TEXCOORD_0': self.ajouter_tableau(uv, 'VEC2', 5126, 34962)},
+                 'indices': self.ajouter_tableau(idx.reshape(-1), 'SCALAR', 5125 if idx.max() > 65535 else 5123, 34963),
+                 'material': 0}
+            primitives.append(p)
+        self.js['meshes'].append({'name': nom, 'primitives': primitives})
+        return len(self.js['meshes']) - 1
+
+    def prims_de(self, chemin, filtre_uv=None, decalage=(0, 0, 0)):
+        """Toutes les formes d'un fichier source, transformations appliquées (repère de la pièce)."""
+        js, b = charger(chemin)
+        prims = []
+        def visiter(i, M):
+            n = js['nodes'][i]
+            T = np.eye(4)
+            if 'matrix' in n: T = np.array(n['matrix']).reshape(4, 4).T
+            else:
+                R = np.eye(4)
+                if 'rotation' in n:
+                    x, y, z, w = n['rotation']
+                    R[:3, :3] = [[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]]
+                S = np.diag(list(n.get('scale', [1, 1, 1])) + [1])
+                Tr = np.eye(4); Tr[:3, 3] = n.get('translation', [0, 0, 0])
+                T = Tr @ R @ S
+            M2 = M @ T
+            if 'mesh' in n:
+                for p in js['meshes'][n['mesh']]['primitives']:
+                    pos = lire_acc(js, b, p['attributes']['POSITION']).astype(float)
+                    nor = lire_acc(js, b, p['attributes']['NORMAL']).astype(float)
+                    uv = lire_acc(js, b, p['attributes']['TEXCOORD_0']).astype(float)
+                    idx = lire_acc(js, b, p['indices']).reshape(-1, 3).astype(np.int64)
+                    pos = (M2 @ np.c_[pos, np.ones(len(pos))].T).T[:, :3] + np.array(decalage)
+                    nor = (np.linalg.inv(M2[:3, :3]).T @ nor.T).T
+                    nor /= np.maximum(np.linalg.norm(nor, axis=1)[:, None], 1e-9)
+                    if filtre_uv is not None:
+                        garde = np.array([filtre_uv(uv[t].mean(0)) for t in idx])
+                        idx = idx[garde]
+                        if len(idx) == 0: continue
+                    prims.append((pos, nor, uv, idx))
+            for e in n.get('children', []): visiter(e, M2)
+        for r in js['scenes'][js.get('scene', 0)]['nodes']:
+            visiter(r, np.eye(4))
+        return prims
+
+    def piece(self, nom, prims, decalage=(0, 0, 0)):
+        """Une pièce = un nœud racine nommé, avec son maillage (toutes les formes fusionnées)."""
+        # fusion des formes en une seule (un seul matériau dans le kit)
+        P, N, U, I = [], [], [], []
+        base = 0
+        for pos, nor, uv, idx in prims:
+            P.append(pos); N.append(nor); U.append(uv); I.append(idx + base); base += len(pos)
+        m = self.ajouter_maillage(nom, [(np.vstack(P), np.vstack(N), np.vstack(U), np.vstack(I))])
+        noeud = {'name': nom, 'mesh': m}
+        if any(decalage): noeud['translation'] = [float(x) for x in decalage]
+        self.js['nodes'].append(noeud)
+        self.js['scenes'][0]['nodes'].append(len(self.js['nodes']) - 1)
+
+    def ecrire(self, sortie):
+        self.js['buffers'][0]['byteLength'] = len(self.bin)
+        ecrire_glb(self.js, bytes(self.bin), sortie)
+
+def case_uv(col, lig):
+    return lambda uv: int(min(uv[0], 0.9999) * 8) == col and int(min(uv[1], 0.9999) * 4) == lig
+
+# --- formes faites ici ---------------------------------------------------------------
+
+def cristal(rayon, hauteur, pointe, centre, incl_x, incl_z, tour, u, v_bas, v_haut, cotes=6):
+    """Un cristal : prisme à 6 côtés + pointe, faces plates (normales par face)."""
+    angles = [tour + 2 * math.pi * k / cotes for k in range(cotes)]
+    bas = [(rayon * math.cos(a), 0.0, rayon * math.sin(a)) for a in angles]
+    haut = [(rayon * 0.85 * math.cos(a), hauteur, rayon * 0.85 * math.sin(a)) for a in angles]
+    sommet = (0.0, hauteur + pointe, 0.0)
+    tris = []  # (p0, p1, p2, v0, v1, v2)
+    for k in range(cotes):
+        k2 = (k + 1) % cotes
+        tris.append((bas[k], haut[k2], bas[k2], v_bas, v_haut, v_bas))
+        tris.append((bas[k], haut[k], haut[k2], v_bas, v_haut, v_haut))
+        tris.append((haut[k], sommet, haut[k2], v_haut, v_haut - 0.02, v_haut))
+    # inclinaison puis placement
+    cx, sx = math.cos(incl_x), math.sin(incl_x); cz, sz = math.cos(incl_z), math.sin(incl_z)
+    Rx = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]]); Rz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
+    R = Rz @ Rx
+    P, N, U = [], [], []
+    for p0, p1, p2, v0, v1, v2 in tris:
+        q = [R @ np.array(p) + np.array(centre) for p in (p0, p1, p2)]
+        n = np.cross(q[1] - q[0], q[2] - q[0]); n /= np.linalg.norm(n)
+        P += q; N += [n, n, n]; U += [(u, v0), (u, v1), (u, v2)]
+    P = np.array(P); N = np.array(N); U = np.array(U)
+    # orientation : normales vers l'extérieur (on retourne si besoin)
+    for t in range(0, len(P), 3):
+        milieu = P[t:t + 3].mean(0); axe = R @ np.array([0, 1, 0])
+        dehors = milieu - (np.array(centre) + axe * np.dot(milieu - np.array(centre), axe))
+        if np.dot(N[t], dehors) < 0 and abs(np.dot(N[t], axe)) < 0.9:
+            P[[t + 1, t + 2]] = P[[t + 2, t + 1]]; U[[t + 1, t + 2]] = U[[t + 2, t + 1]]; N[t:t + 3] *= -1
+    idx = np.arange(len(P)).reshape(-1, 3)
+    return (P, N, U, idx)
+
+def amas(liste, u=(5 + 0.5) / 8, v_bas=0.47, v_haut=0.28):
+    return [cristal(r, h, p, c, ix, iz, t, u, v_bas, v_haut) for (r, h, p, c, ix, iz, t) in liste]

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DecorMonde" format=3 uid="uid://c10dtnbpd8ev2"]
+
+[ext_resource type="Script" uid="uid://dy8is25l1dr3j" path="res://systemes/visuel/decor_monde.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+palette = "res://modeles/kaykit/donjon/palette_glacier.png"
+dalles = PackedStringArray("dalle", "dalle", "dalle", "dalle", "dalle", "dalle", "dalle_cassee_a", "dalle_cassee_a", "dalle_cassee_b", "dalle_cassee_b")
+murs = PackedStringArray("mur", "mur", "mur", "mur", "mur_fenetre")
+pilier = "pilier_glace"
+objets_au_sol = PackedStringArray("cristaux_glace", "cristaux_glace", "cristaux_glace", "cristaux_glace", "tonneau", "caisse", "caisses")
+objets_par_10_m = 2.5
+objets_aux_murs = PackedStringArray("torche_murale", "banniere_bleue", "banniere_fine_bleue")

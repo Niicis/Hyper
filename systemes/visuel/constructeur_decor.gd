@@ -1,0 +1,456 @@
+# constructeur_decor.gd
+# Construit le décor d'une salle d'après la fiche DecorMonde du monde : il pose des pièces 3D
+# (dalles, murs, piliers, tonneaux...) par-dessus les boîtes du plan de salle, puis cache
+# ces boîtes. Elles gardent leurs collisions : le jeu ne change pas, seulement l'allure.
+# Pour aller vite, toutes les copies d'une même pièce sont dessinées d'un coup
+# (MultiMeshInstance3D : une seule forme, répétée à plusieurs endroits).
+class_name ConstructeurDecor
+extends RefCounted
+
+## Rayon (m) laissé libre autour des portes, du point de départ et du centre de la salle
+## (coffre, fontaine, marchand...) : aucun objet n'y est posé.
+const RAYON_PORTE: float = 2.8
+const RAYON_DEPART: float = 1.5
+const RAYON_CENTRE: float = 2.5
+## Nombre d'essais pour trouver une place libre à un objet (sinon, il n'est pas posé).
+const ESSAIS: int = 10
+## Un obstacle plus long que 2,5 fois sa largeur est un muret (sinon, un pilier).
+const RAPPORT_MURET: float = 2.5
+
+# Les pièces déjà lues (nom -> PieceDecor), et les kits déjà lus (chemin -> vrai).
+static var _pieces: Dictionary = {}
+static var _kits_lus: Dictionary = {}
+# Les matériaux déjà préparés (clé en texte -> matériau), partagés entre les salles.
+static var _materiaux: Dictionary = {}
+
+var decor: DecorMonde
+var salle: Node3D
+var hasard := RandomNumberGenerator.new()
+# Les copies à poser, groupées par forme (Mesh -> Array de Transform3D), et leurs réglages.
+var copies: Dictionary = {}
+var materiaux_des_formes: Dictionary = {}
+var ombres_des_formes: Dictionary = {}
+# Le centre du sol (au niveau du sol) et le sol vu de dessus (x, z), sans ses bords.
+var centre := Vector3.ZERO
+var interieur := Rect2()
+# Les murs du fond et des côtés (pas celui du bas de l'écran) : on y pose les objets.
+var murs_du_fond: Array[BandeDecor] = []
+# Les places prises au sol (x, z, rayon), et les obstacles vus de dessus.
+var places_prises: Array[Vector3] = []
+var obstacles: Array[Rect2] = []
+
+
+func _init(fiche: DecorMonde, lieu: Node3D) -> void:
+	decor = fiche
+	salle = lieu
+	hasard.randomize()
+
+
+# Construit tout le décor de la salle. Rien ne change si les pièces ne se chargent pas.
+func construire() -> void:
+	_lire_kit(decor.kit)
+	_lire_kit(decor.kit_en_plus)
+	if not _habiller_sol():
+		return
+	_habiller_murs()
+	_habiller_obstacles()
+	_reserver_les_places()
+	_poser_les_accroches()
+	_poser_les_objets_au_sol()
+	_eparpiller()
+	_creer_les_formes()
+
+
+# Une pièce d'un kit : ses formes (avec leur place dans la pièce) et la boîte qui l'entoure.
+class PieceDecor:
+	var kit: String = ""
+	var formes: Array[Mesh] = []
+	var places: Array[Transform3D] = []
+	var boite := AABB()
+
+
+# Une « bande » : un mur ou un obstacle du plan, vu comme une longue boîte posée au sol.
+class BandeDecor:
+	## Le milieu du bas de la boîte (au niveau du sol).
+	var bas := Vector3.ZERO
+	## La direction de sa longueur, et celle vers l'intérieur de la salle (ou vers la caméra).
+	var le_long := Vector3.RIGHT
+	var normale := Vector3.BACK
+	var longueur: float = 1.0
+	var epaisseur: float = 1.0
+	var hauteur: float = 1.0
+
+
+# --- Lecture des kits -------------------------------------------------------------------
+
+# Lit un kit (une seule fois) : chaque enfant de sa racine est une pièce, appelée par son nom.
+static func _lire_kit(chemin: String) -> void:
+	if chemin.is_empty() or _kits_lus.has(chemin):
+		return
+	_kits_lus[chemin] = true
+	if not ResourceLoader.exists(chemin):
+		return
+	var scene := load(chemin) as PackedScene
+	if scene == null:
+		return
+	var racine := scene.instantiate()
+	for enfant in racine.get_children():
+		var noeud := enfant as Node3D
+		if noeud == null:
+			continue
+		var piece := PieceDecor.new()
+		piece.kit = chemin
+		_lire_formes(noeud, noeud.transform, piece)
+		if not piece.formes.is_empty():
+			_pieces[String(noeud.name)] = piece
+	# Les formes (Mesh) sont gardées par les pièces : la scène lue peut disparaître.
+	racine.free()
+
+
+# Note les formes de ce nœud et de ses enfants, avec leur place dans la pièce.
+static func _lire_formes(noeud: Node3D, place: Transform3D, piece: PieceDecor) -> void:
+	var forme := noeud as MeshInstance3D
+	if forme != null and forme.mesh != null:
+		var boite := place * forme.mesh.get_aabb()
+		piece.boite = boite if piece.formes.is_empty() else piece.boite.merge(boite)
+		piece.formes.append(forme.mesh)
+		piece.places.append(place)
+	for enfant in noeud.get_children():
+		var sous := enfant as Node3D
+		if sous != null:
+			_lire_formes(sous, place * sous.transform, piece)
+
+
+static func _piece(nom: String) -> PieceDecor:
+	return _pieces.get(nom) as PieceDecor
+
+
+# Une pièce tirée au hasard dans cette liste de noms (null si aucune n'existe).
+func _piece_au_hasard(noms: PackedStringArray) -> PieceDecor:
+	if noms.is_empty():
+		return null
+	var piece := _piece(noms[hasard.randi_range(0, noms.size() - 1)])
+	if piece == null:
+		# Un nom inconnu : on prend la première pièce de la liste qui existe.
+		for nom in noms:
+			piece = _piece(nom)
+			if piece != null:
+				break
+	return piece
+
+
+# --- Sol, murs, obstacles ---------------------------------------------------------------
+
+# Le sol : des dalles tirées au hasard, tournées d'un quart de tour au hasard, en damier.
+# Renvoie faux si la salle n'a pas de sol en boîte ou s'il n'y a pas de dalle.
+func _habiller_sol() -> bool:
+	var forme := salle.get_node_or_null(^"Sol/Forme") as MeshInstance3D
+	var reference := _piece_au_hasard(decor.dalles)
+	if forme == null or not forme.mesh is BoxMesh or reference == null:
+		return false
+	var taille := (forme.mesh as BoxMesh).size
+	var place := _place_dans_salle(forme)
+	var largeur := taille.x * place.basis.x.length()
+	var profondeur := taille.z * place.basis.z.length()
+	var dessus := place.origin.y + taille.y * place.basis.y.length() / 2.0
+	centre = Vector3(place.origin.x, dessus, place.origin.z)
+	interieur = Rect2(centre.x - largeur / 2.0, centre.z - profondeur / 2.0, largeur, profondeur)
+	interieur = interieur.grow(-1.5)
+	var cote := maxf(reference.boite.size.x, 0.5)
+	var nombre_x := maxi(1, roundi(largeur / cote))
+	var nombre_z := maxi(1, roundi(profondeur / cote))
+	var pas := Vector2(largeur / nombre_x, profondeur / nombre_z)
+	for i in nombre_x:
+		for j in nombre_z:
+			var dalle := _piece_au_hasard(decor.dalles)
+			var x := centre.x - largeur / 2.0 + (i + 0.5) * pas.x
+			var z := centre.z - profondeur / 2.0 + (j + 0.5) * pas.y
+			var tour := Basis(Vector3.UP, hasard.randi_range(0, 3) * PI / 2.0)
+			var base := tour * Basis.from_scale(Vector3(pas.x / cote, 1.0, pas.y / cote))
+			# Le dessus de chaque dalle est au niveau du sol (y = 0 dans le kit).
+			_ajouter(dalle, Transform3D(base, Vector3(x, dessus, z)), false, false)
+	forme.visible = false
+	return true
+
+
+# Les murs : des pièces de mur côte à côte, hautes sur le fond et les côtés,
+# et un muret bas pour le mur du bas de l'écran (qui est entre la caméra et le héros).
+func _habiller_murs() -> void:
+	var murs := salle.get_node_or_null(^"Murs")
+	if murs == null:
+		return
+	for corps in murs.get_children():
+		var forme := corps.get_node_or_null(^"Forme") as MeshInstance3D
+		var bande := _bande(forme, true)
+		if bande == null:
+			continue
+		# Le mur du bas de l'écran : sa face intérieure regarde vers le fond (-Z).
+		var devant := bande.normale.z < -0.7
+		var noms := decor.murs
+		var hauteur := decor.hauteur_murs
+		if devant:
+			noms = PackedStringArray([decor.mur_devant])
+			hauteur = decor.hauteur_mur_devant
+		else:
+			murs_du_fond.append(bande)
+		if _poser_le_long(bande, noms, hauteur):
+			forme.visible = false
+
+
+# Les obstacles : un pilier étiré à leur taille, ou des murets s'ils sont longs.
+func _habiller_obstacles() -> void:
+	var liste := salle.get_node_or_null(^"Obstacles")
+	if liste == null:
+		return
+	for corps in liste.get_children():
+		var forme := corps.get_node_or_null(^"Forme") as MeshInstance3D
+		var bande := _bande(forme, false)
+		if bande == null:
+			continue
+		obstacles.append(_vu_de_dessus(bande))
+		var pose := false
+		if bande.longueur >= bande.epaisseur * RAPPORT_MURET:
+			pose = _poser_le_long(bande, PackedStringArray([decor.muret]), bande.hauteur)
+		elif _piece(decor.pilier) != null:
+			var axes := Basis(bande.le_long, Vector3.UP, bande.normale)
+			var dimensions := Vector3(bande.longueur, bande.hauteur, bande.epaisseur)
+			_poser_etiree(_piece(decor.pilier), bande.bas, axes, dimensions)
+			pose = true
+		if pose:
+			forme.visible = false
+
+
+# Pose des pièces côte à côte sur toute la longueur de la bande, étirées pour la remplir.
+# Renvoie faux si aucune de ces pièces n'existe.
+func _poser_le_long(bande: BandeDecor, noms: PackedStringArray, hauteur: float) -> bool:
+	var reference := _piece_au_hasard(noms)
+	if reference == null:
+		return false
+	var nombre := maxi(1, roundi(bande.longueur / maxf(reference.boite.size.x, 0.5)))
+	var pas := bande.longueur / nombre
+	var axes := Basis(bande.le_long, Vector3.UP, bande.normale)
+	for i in nombre:
+		var milieu := bande.bas + bande.le_long * ((i + 0.5) * pas - bande.longueur / 2.0)
+		var dimensions := Vector3(pas, hauteur, bande.epaisseur)
+		_poser_etiree(_piece_au_hasard(noms), milieu, axes, dimensions)
+	return true
+
+
+# --- Objets -----------------------------------------------------------------------------
+
+# Les portes, le point de départ et le centre de la salle restent libres.
+func _reserver_les_places() -> void:
+	var portes := salle.get_node_or_null(^"PointsPortes")
+	if portes != null:
+		for repere in portes.get_children():
+			if repere is Node3D:
+				var porte := _place_dans_salle(repere as Node3D).origin
+				places_prises.append(Vector3(porte.x, porte.z, RAYON_PORTE))
+	var depart := salle.get_node_or_null(^"PointDepart") as Node3D
+	if depart != null:
+		var point := _place_dans_salle(depart).origin
+		places_prises.append(Vector3(point.x, point.z, RAYON_DEPART))
+	places_prises.append(Vector3(centre.x, centre.z, RAYON_CENTRE))
+
+
+# Les objets accrochés aux murs du fond et des côtés (torches, bannières), à peu près
+# régulièrement. Ils sont faits pour des murs de la taille du kit : on les met à l'échelle.
+func _poser_les_accroches() -> void:
+	var mur := _piece_au_hasard(decor.murs)
+	if mur == null:
+		return
+	var echelle := decor.hauteur_murs / maxf(mur.boite.size.y, 0.1)
+	for bande in murs_du_fond:
+		var nombre := roundi(bande.longueur / 10.0 * decor.accroches_par_10_m)
+		for i in nombre:
+			var piece := _piece_au_hasard(decor.objets_aux_murs)
+			if piece == null:
+				return
+			var distance := ((i + 0.5) / nombre - 0.5) * bande.longueur
+			distance += hasard.randf_range(-0.6, 0.6)
+			# L'arrière de l'objet contre la face du mur, à sa hauteur prévue dans le kit.
+			var base := Basis(bande.le_long, Vector3.UP, bande.normale).scaled(Vector3.ONE * echelle)
+			var face := bande.bas + bande.normale * bande.epaisseur / 2.0 + bande.le_long * distance
+			var origine := face - base * Vector3(0.0, 0.0, piece.boite.position.z)
+			_ajouter(piece, Transform3D(base, origine), true, false)
+
+
+# Les objets posés au sol contre les murs du fond et des côtés (tonneaux, tombes...).
+func _poser_les_objets_au_sol() -> void:
+	for bande in murs_du_fond:
+		var nombre := roundi(bande.longueur / 10.0 * decor.objets_par_10_m)
+		for _i in nombre:
+			var piece := _piece_au_hasard(decor.objets_au_sol)
+			if piece == null:
+				return
+			_poser_contre(piece, bande)
+
+
+# Pose un objet au sol contre ce mur, tourné vers la salle (un peu de travers),
+# à une place libre. S'il n'y en a pas, il n'est pas posé.
+func _poser_contre(piece: PieceDecor, bande: BandeDecor) -> void:
+	var rayon := Vector2(piece.boite.size.x, piece.boite.size.z).length() / 2.0
+	var recul := piece.boite.size.z / 2.0 + 0.15
+	var face := bande.bas + bande.normale * bande.epaisseur / 2.0
+	for _essai in ESSAIS:
+		var distance := hasard.randf_range(-0.5, 0.5) * maxf(bande.longueur - 2.0 * rayon, 0.0)
+		var point := face + bande.le_long * distance + bande.normale * recul
+		if not _est_libre(point, rayon):
+			continue
+		var axes := Basis(bande.le_long, Vector3.UP, bande.normale)
+		axes = axes.rotated(Vector3.UP, hasard.randf_range(-0.35, 0.35))
+		_poser_etiree(piece, point, axes, piece.boite.size)
+		places_prises.append(Vector3(point.x, point.z, rayon))
+		return
+
+
+# De petits objets éparpillés sur le sol (os, crânes...), tournés au hasard.
+func _eparpiller() -> void:
+	for _i in decor.nombre_epars:
+		var piece := _piece_au_hasard(decor.objets_epars)
+		if piece == null:
+			return
+		var rayon := Vector2(piece.boite.size.x, piece.boite.size.z).length() / 2.0
+		for _essai in ESSAIS:
+			var x := hasard.randf_range(interieur.position.x, interieur.end.x)
+			var z := hasard.randf_range(interieur.position.y, interieur.end.y)
+			var point := Vector3(x, centre.y, z)
+			if _est_libre(point, rayon):
+				var axes := Basis(Vector3.UP, hasard.randf_range(0.0, TAU))
+				_poser_etiree(piece, point, axes, piece.boite.size)
+				places_prises.append(Vector3(point.x, point.z, rayon))
+				break
+
+
+# Vrai si un objet de ce rayon peut être posé là (loin des places prises et des obstacles).
+func _est_libre(point: Vector3, rayon: float) -> bool:
+	for prise in places_prises:
+		if Vector2(point.x - prise.x, point.z - prise.y).length() < rayon + prise.z:
+			return false
+	for obstacle in obstacles:
+		if obstacle.grow(rayon + 0.2).has_point(Vector2(point.x, point.z)):
+			return false
+	return true
+
+
+# --- Outils -----------------------------------------------------------------------------
+
+# La place d'un nœud dans le repère de la salle (la salle n'est pas encore dans la scène).
+func _place_dans_salle(noeud: Node3D) -> Transform3D:
+	var place := noeud.transform
+	var parent := noeud.get_parent()
+	while parent != null and parent != salle:
+		var parent_3d := parent as Node3D
+		if parent_3d != null:
+			place = parent_3d.transform * place
+		parent = parent.get_parent()
+	return place
+
+
+# La bande d'une boîte du plan (null si ce n'est pas une boîte). Sa normale regarde
+# le centre de la salle (pour un mur) ou la caméra (pour un obstacle).
+func _bande(forme: MeshInstance3D, vers_le_centre: bool) -> BandeDecor:
+	if forme == null or not forme.mesh is BoxMesh:
+		return null
+	var taille := (forme.mesh as BoxMesh).size
+	var place := _place_dans_salle(forme)
+	var bande := BandeDecor.new()
+	var axe_long := place.basis.x
+	bande.longueur = taille.x * place.basis.x.length()
+	bande.epaisseur = taille.z * place.basis.z.length()
+	if bande.epaisseur > bande.longueur:
+		axe_long = place.basis.z
+		var echange := bande.longueur
+		bande.longueur = bande.epaisseur
+		bande.epaisseur = echange
+	bande.hauteur = taille.y * place.basis.y.length()
+	bande.bas = place.origin - Vector3.UP * bande.hauteur / 2.0
+	var normale := Vector3.UP.cross(axe_long).normalized()
+	var cible := Vector3.BACK
+	if vers_le_centre:
+		cible = centre - bande.bas
+		cible.y = 0.0
+	if normale.dot(cible) < 0.0:
+		normale = -normale
+	bande.normale = normale
+	bande.le_long = Vector3.UP.cross(normale)
+	return bande
+
+
+# La place qu'occupe une bande, vue de dessus (x, z).
+func _vu_de_dessus(bande: BandeDecor) -> Rect2:
+	var demi := bande.le_long.abs() * bande.longueur / 2.0
+	demi += bande.normale.abs() * bande.epaisseur / 2.0
+	return Rect2(bande.bas.x - demi.x, bande.bas.z - demi.z, demi.x * 2.0, demi.z * 2.0)
+
+
+# Pose une pièce étirée pour remplir une boîte : « bas » = le milieu du bas de la boîte,
+# « axes » = son orientation (largeur, hauteur, profondeur), « dimensions » = sa taille.
+func _poser_etiree(piece: PieceDecor, bas: Vector3, axes: Basis, dimensions: Vector3) -> void:
+	var taille := piece.boite.size
+	var echelle := Vector3(
+		dimensions.x / maxf(taille.x, 0.01),
+		dimensions.y / maxf(taille.y, 0.01),
+		dimensions.z / maxf(taille.z, 0.01)
+	)
+	var base := axes * Basis.from_scale(echelle)
+	var dessous := piece.boite.get_center()
+	dessous.y = piece.boite.position.y
+	_ajouter(piece, Transform3D(base, bas - base * dessous), true, true)
+
+
+# Ajoute une copie de cette pièce à cette place (dans le repère de la salle).
+func _ajouter(piece: PieceDecor, place: Transform3D, contour: bool, ombre: bool) -> void:
+	for i in piece.formes.size():
+		var forme := piece.formes[i]
+		if not copies.has(forme):
+			copies[forme] = []
+			materiaux_des_formes[forme] = _materiau(forme, piece, contour)
+			ombres_des_formes[forme] = ombre
+		(copies[forme] as Array).append(place * piece.places[i])
+
+
+# Le matériau d'une forme : celui du kit, en style toon (avec ou sans contour), et aux
+# couleurs de la palette du monde pour les pièces du kit principal.
+func _materiau(forme: Mesh, piece: PieceDecor, contour: bool) -> Material:
+	var source := forme.surface_get_material(0) as BaseMaterial3D
+	var repeindre := piece.kit == decor.kit and not decor.palette.is_empty()
+	var cle := "%d|%s|%s" % [
+		source.get_instance_id() if source != null else 0,
+		decor.palette if repeindre else "",
+		contour,
+	]
+	if _materiaux.has(cle):
+		return _materiaux[cle] as Material
+	var copie := StandardMaterial3D.new() as BaseMaterial3D
+	if source != null:
+		copie = source.duplicate() as BaseMaterial3D
+	if repeindre and ResourceLoader.exists(decor.palette):
+		copie.albedo_texture = load(decor.palette) as Texture2D
+	if contour:
+		StyleToon.habiller(copie)
+	else:
+		StyleToon.rendre_toon(copie)
+	_materiaux[cle] = copie
+	return copie
+
+
+# Crée un nœud « Decor » dans la salle, avec une MultiMeshInstance3D par forme.
+func _creer_les_formes() -> void:
+	var conteneur := Node3D.new()
+	conteneur.name = "Decor"
+	salle.add_child(conteneur)
+	for forme in copies:
+		var places: Array = copies[forme]
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.mesh = forme as Mesh
+		multi.instance_count = places.size()
+		for i in places.size():
+			multi.set_instance_transform(i, places[i] as Transform3D)
+		var dessin := MultiMeshInstance3D.new()
+		dessin.multimesh = multi
+		dessin.material_override = materiaux_des_formes[forme] as Material
+		if not ombres_des_formes[forme]:
+			dessin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		conteneur.add_child(dessin)

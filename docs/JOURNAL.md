@@ -3341,3 +3341,31 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   variable `static var` (partagée par tout le jeu) garde les modèles déjà lus : pas de nouvelle lecture
   (ni d'à-coup) à chaque vague.
 
+## Étape 185 : le décor des salles
+
+**Ce qu'on a fait**
+- Les salles ne sont plus de grosses boîtes de couleur : le sol est fait de **dalles de pierre**, les
+  murs sont en **pierre taillée** (3 m de haut au fond et sur les côtés), et le mur du bas de l'écran est
+  un **muret** bas, pour qu'il ne cache jamais le héros. Les piliers et les murets du plan sont remplacés
+  par de vrais piliers et murets en pierre.
+- Des **objets** sont posés le long des murs (tonneaux, caisses, tombes, cristaux...) et accrochés aux murs
+  (torches, bannières), jamais devant une porte, au point de départ ou au centre de la salle (coffre,
+  fontaine, marchand). Leur place change à chaque salle.
+- Chaque monde a son allure : **Ruines** (dalles envahies d'herbes et de terre, bannières rouges, tonneaux),
+  **Glacier** (pierre de glace bleue, piliers en cristaux, amas de cristaux), **Crypte** (pierre violacée,
+  dalles d'ardoise, tombes, cercueils, crânes à bougies, os éparpillés, bannières vertes).
+- Le jeu ne change pas : les collisions restent les boîtes du plan de salle (elles sont seulement cachées).
+- Pièces 3D : packs **KayKit Dungeon Remastered** et **KayKit Halloween Bits** (licence CC0, Kay Lousberg).
+
+**Notions apprises**
+- **Un « kit » de pièces** : un seul fichier .glb qui contient plein de petites pièces (une dalle, un mur,
+  un tonneau...), chacune avec son nom. Le jeu le lit une fois, puis pioche les pièces par leur nom.
+- **Une palette de couleurs** : les pièces KayKit ne sont pas peintes une par une ; chaque endroit de la
+  pièce pointe vers une case d'une petite image de couleurs (la « palette »). Changer la palette change
+  les couleurs de toutes les pièces d'un coup : c'est ainsi que les mêmes murs deviennent de la glace
+  (Glacier) ou de la pierre violacée (Crypte).
+- **MultiMesh** : 100 dalles identiques dessinées en **une seule fois** (une forme, 100 places), au lieu
+  de 100 objets. C'est beaucoup plus rapide, surtout sur téléphone.
+- **Séparer l'allure et le jeu** : ce qu'on voit (le décor) et ce qui bloque (les boîtes de collision)
+  sont deux choses différentes. On peut embellir sans rien casser au jeu.
+

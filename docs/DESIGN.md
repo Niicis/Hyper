@@ -839,6 +839,13 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
 - Lisibilité des ennemis avec un modèle : un **voile rouge** monte sur eux pendant qu'ils préparent leur
   coup (comme la couleur d'alerte des capsules), un voile de la couleur de leurs statuts, un **flash
   blanc** quand ils sont touchés ; un boss énervé **brille** de la couleur de sa colère.
+- **Le décor des salles** (étape 185, pièces KayKit Dungeon et Halloween Bits) : sol en dalles de pierre
+  de 2 m, murs en pierre de 3 m de haut au fond et sur les côtés, **muret bas** (1 m) pour le mur du bas
+  de l'écran (il ne cache jamais le héros). Les objets décoratifs sont **le long des murs** (jamais devant
+  une porte, au départ ni au centre de la salle) et ne bloquent rien ; seuls des os, plats, sont éparpillés
+  au milieu (Crypte). Un monde = une palette de couleurs + ses objets : Ruines (pierre grise, herbes, terre,
+  tonneaux, bannières rouges), Glacier (glace bleue, piliers et amas de cristaux, bannières bleues), Crypte
+  (pierre violacée, ardoise, tombes, cercueils, crânes à bougies, bannières vertes).
 
 ---
 

@@ -9,6 +9,7 @@
 [ext_resource type="Resource" uid="uid://bwihl6miisv3f" path="res://donnees/salles/glacier/combat_dore.tres" id="8_combat_dore"]
 [ext_resource type="Resource" uid="uid://cteu0kunhckpq" path="res://donnees/salles/glacier/boss.tres" id="7_boss"]
 [ext_resource type="PackedScene" uid="uid://blodxgethph8p" path="res://acteurs/ennemis/loup_alpha.tscn" id="20_mini_boss"]
+[ext_resource type="Resource" uid="uid://c10dtnbpd8ev2" path="res://donnees/decors/glacier.tres" id="30_decor"]
 
 [sub_resource type="StandardMaterial3D" id="Materiau_sol"]
 albedo_color = Color(0.36, 0.45, 0.55, 1)
@@ -52,3 +53,4 @@ materiau_murs = SubResource("Materiau_murs")
 materiau_obstacles = SubResource("Materiau_obstacles")
 environnement = SubResource("Environnement_glacier")
 couleur_lumiere = Color(0.92, 0.96, 1, 1)
+decor = ExtResource("30_decor")

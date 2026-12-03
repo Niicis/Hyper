@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DecorMonde" format=3 uid="uid://5qky15pn4a1u"]
+
+[ext_resource type="Script" uid="uid://dy8is25l1dr3j" path="res://systemes/visuel/decor_monde.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+dalles = PackedStringArray("dalle", "dalle", "dalle", "dalle", "dalle", "dalle_cassee_a", "dalle_cassee_a", "dalle_cassee_b", "dalle_cassee_b", "dalle_herbes_a", "dalle_herbes_a", "dalle_herbes_b", "dalle_herbes_b", "terre_a", "terre_b", "terre_c")
+murs = PackedStringArray("mur", "mur", "mur", "mur", "mur_abime", "mur_arche")
+objets_au_sol = PackedStringArray("tonneau", "tonneau", "tonneaux", "gros_tonneau", "caisse", "caisse", "grosse_caisse", "caisses")
+objets_aux_murs = PackedStringArray("torche_murale", "torche_murale", "banniere_rouge", "banniere_fine_rouge")

@@ -13,6 +13,18 @@
 
 Ces modèles sont provisoires : ils seront remplacés par ceux faits dans Blender.
 
+### Les pièces du décor (étape 185)
+- `kaykit/donjon/pieces_donjon.glb` : un **kit** de pièces du pack « KayKit Dungeon Remastered 1.0 »
+  (dalles, murs, muret, pilier, tonneaux, caisses, torche murale, bannières...) et des cristaux de glace
+  faits pour le jeu. Chaque pièce porte un nom en français (`dalle`, `mur_abime`, `tonneau`...).
+  Ses couleurs viennent d'une **palette** : `palette_donjon.png` (d'origine, Ruines), `palette_glacier.png`,
+  `palette_crypte.png` (les mêmes cases, repeintes).
+- `kaykit/cimetiere/pieces_cimetiere.glb` : un kit du pack « KayKit Halloween Bits 1.0 » (tombes,
+  cercueil, os, crânes, bougies, lanterne, autel), avec sa texture `texture_cimetiere.png`.
+- Chaque monde choisit ses pièces dans sa fiche de décor `donnees/decors/*.tres` (`DecorMonde`).
+  Pour ajouter une pièce faite dans Blender : l'ajouter dans un kit (un objet = une pièce, avec son nom),
+  puis écrire son nom dans une fiche de décor.
+
 ## Comment ils ont été préparés
 Les fichiers d'origine (.gltf) ont été allégés avant d'être ajoutés ici :
 - seules les animations utilisées par le jeu sont gardées (repos, marche, course, roulade, coup reçu,

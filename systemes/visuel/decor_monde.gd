@@ -1,0 +1,56 @@
+# decor_monde.gd
+# Le décor des salles d'un monde : les dalles du sol, les murs, les piliers et les objets
+# posés le long des murs (tonneaux, torches, tombes...). Ce sont des pièces 3D rangées
+# dans des « kits » (un fichier .glb = plein de pièces, chacune appelée par son nom).
+# Le décor ne fait que se voir : les collisions restent les boîtes du plan de salle,
+# donc le jeu ne change pas, seulement l'allure. Si un fichier manque, la salle garde
+# ses boîtes simples. Le travail de construction est fait par ConstructeurDecor.
+class_name DecorMonde
+extends Resource
+
+## Le kit principal (.glb) : ses pièces prennent les couleurs de la palette du monde.
+@export_file("*.glb") var kit: String = "res://modeles/kaykit/donjon/pieces_donjon.glb"
+## La palette du monde (.png) : elle remplace la texture du kit principal
+## (les mêmes pièces, d'autres couleurs). Vide = les couleurs d'origine.
+@export_file("*.png") var palette: String = ""
+## Un kit en plus (.glb), dont les pièces gardent leurs couleurs (ex. le cimetière de la Crypte).
+@export_file("*.glb") var kit_en_plus: String = ""
+
+@export_group("Sol")
+## Les dalles du sol (pièces de 2 m sur 2 m), tirées au hasard (répéter un nom = plus fréquent).
+@export var dalles: PackedStringArray = []
+
+@export_group("Murs")
+## Les pièces de mur (4 m de large), tirées au hasard pour le mur du fond et ceux des côtés.
+@export var murs: PackedStringArray = []
+## Hauteur des murs à l'écran (m). Seulement l'allure : ce sont les boîtes du plan qui bloquent.
+@export var hauteur_murs: float = 3.0
+## Le mur du bas de l'écran (entre la caméra et le héros) : un muret bas, pour qu'il ne cache rien.
+@export var mur_devant: String = "muret"
+@export var hauteur_mur_devant: float = 1.0
+
+@export_group("Obstacles")
+## La pièce des obstacles à peu près carrés (piliers) : étirée à la taille de l'obstacle.
+@export var pilier: String = "pilier"
+## La pièce des obstacles longs (murets) : répétée sur leur longueur.
+@export var muret: String = "muret"
+
+@export_group("Objets")
+## Les objets posés au sol le long des murs (tonneaux, caisses, tombes...), tirés au hasard.
+@export var objets_au_sol: PackedStringArray = []
+## Combien d'objets au sol pour 10 m de mur.
+@export var objets_par_10_m: float = 1.5
+## Les objets accrochés aux murs (torches, bannières), tirés au hasard.
+@export var objets_aux_murs: PackedStringArray = []
+## Combien d'objets accrochés pour 10 m de mur.
+@export var accroches_par_10_m: float = 1.2
+## De petits objets éparpillés sur le sol (os, crânes...), qu'on peut traverser.
+@export var objets_epars: PackedStringArray = []
+@export var nombre_epars: int = 0
+
+
+# Construit le décor de cette salle (à appeler avant son entrée dans la scène).
+func construire(salle: Node) -> void:
+	var lieu := salle as Node3D
+	if lieu != null:
+		ConstructeurDecor.new(self, lieu).construire()

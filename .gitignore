@@ -9,3 +9,6 @@
 # Fichiers parasites des systèmes d'exploitation.
 .DS_Store
 Thumbs.db
+
+# Cache de Python (scripts du dossier outils/).
+__pycache__/

@@ -88,6 +88,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Style toon avec contour : héros, ennemis, murs et obstacles (étape 182).
   - [x] Modèle 3D animé du héros (Chevalier KayKit, étape 183).
   - [x] Modèles 3D animés des ennemis humanoïdes (squelettes, barbares, voleur, mage : étape 184).
+  - [x] Décor des salles : dalles, murs en pierre, piliers, objets, une allure par monde (étape 185).
+  - [ ] Décor du hub et de la salle d'essai.
   - [ ] Modèles des créatures (loups, golem, corbeau, spectre, élémentaires, Vampire...) : Blender.
 - **Peaufinage** : on reprend ensemble **tous** les sujets mis de côté dans `docs/PEAUFINAGE.md`
   (réactions entre éléments, équilibrage, ressenti des coups…). On peut avancer cette étape si besoin.

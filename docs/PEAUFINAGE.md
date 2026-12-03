@@ -212,6 +212,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   (`echelle` des fiches `donnees/modeles/`), vitesse des pas, force des voiles (alerte 0,6, statuts 0,35,
   flash 0,7), délai de la chute avant de disparaître (0,7 s), lueur du boss énervé (0,35). Les gestes du
   boss des Ruines (cri de guerre pour l'invocation...) sont des propositions.
+- Décor des salles (étape 185, `donnees/decors/*.tres`) : hauteur des murs (3 m) et du muret du bas
+  (1 m), nombre d'objets le long des murs et accrochés, choix des pièces et des couleurs de chaque monde
+  (palettes refaites par un script : `modeles/kaykit/donjon/palette_*.png`). Les torches n'éclairent pas
+  vraiment (pas de lumière en plus : trop lourd sur téléphone). Le contour des pièces du décor peut avoir
+  de petits trous aux arêtes vives. Une bannière ou une torche peut tomber sur un mur abîmé (avec un trou).
+  Le hub et la salle d'essai n'ont pas encore ce décor. La première salle lit les pièces (petit à-coup).
 
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous

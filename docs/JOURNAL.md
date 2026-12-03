@@ -2950,3 +2950,22 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   de Godot, une valeur changée par une scène a une petite flèche « rétablir » à côté.
 - **Un seul endroit pour un calcul** : tous les dégâts d'un ennemi sur le joueur (coups, projectiles, zones,
   brûlures) passent par `Joueur._multiplicateur_de()`. En y ajoutant le facteur, on les change tous d'un coup.
+
+## Étape 164 : Œil du cyclone, Chandelle infernale et Fournaise
+
+**Ce qu'on a fait**
+- **🌀 Œil du cyclone** : le vent ne repousse plus 50 % plus loin (il garde seulement « Sonné » quand
+  l'ennemi déplacé heurte un mur ou un autre ennemi).
+- **🕯 Chandelle infernale** : la brûlure monte à **15 cumuls** au lieu de 10 (**+5**, au lieu de × 2).
+- **☀ Fournaise** : elle renforce maintenant **tous les dégâts de feu** du joueur (+20 % par prise) : les
+  coups qui portent le feu (donc aussi les cartes des Vents ardents), la brûlure, la Combustion et la
+  Tempête de fuego.
+
+**Notions apprises**
+- **Ajouter au lieu de multiplier** : `maximum += 5` au lieu de `maximum *= 2`. Le dictionnaire du joueur
+  `cumuls_max_en_plus` part de 0 (rien en plus) au lieu de 1 (fois 1 = rien de changé).
+- **Un crochet de plus sur une classe existante** : `AmeliorationDegats` est déjà un objet du joueur ; en
+  lui donnant la fonction `modifier_coup()`, elle agit sur chaque coup avant qu'il parte, sans toucher au
+  code du joueur.
+- **Compter les prises** : `joueur.bonus_obtenus.count(self)` dit combien de fois la carte a été prise
+  (1, 2 ou 3) : +20 % chacune.

@@ -187,7 +187,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   effet fait en code dans `acteurs/effets/epee_damocles.gd`, coup à partie -1).
 - Crochet `quand_cumuls_max(joueur, ennemi, statut)` (appelé par `Statuts.appliquer` quand un malus du
   joueur VIENT d'atteindre son maximum ; poser d'autres statuts via `call_deferred`) : `AmeliorationCombustion`,
-  `AmeliorationReactionChaine`. `Joueur.reductions_selon_statut` (tag -> part en moins, Eau lourde,
+  `AmeliorationReactionChaine`. `AmeliorationDegats.element_des_coups` (Fournaise : coups de feu, via `modifier_coup`) ; la brûlure de
+  `TornadeFeu` et de `AmeliorationCombustion` suit aussi `Joueur.multiplicateurs_statuts`. Chandelle :
+  `Joueur.cumuls_max_en_plus` (+5). `Joueur.reductions_selon_statut` (tag -> part en moins, Eau lourde,
   `_reduction_contre()`), `Joueur.bonus_degats_par_cumul` (Statut -> bonus, Champ électrique, lu par
   `Ennemi._multiplicateur_degats_recus()`, qui compte aussi `Statuts.facteur_degats_recus()` =
   `Statut.degats_recus_en_plus`, ex. Fragilisé). Ennemi déplacé : `AmeliorationStatutDeplacement`

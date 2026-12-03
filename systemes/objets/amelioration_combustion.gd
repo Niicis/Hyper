@@ -31,8 +31,10 @@ func _exploser(joueur: Joueur, ennemi: Ennemi) -> void:
 	var couleur := element.couleur if element != null else statut.couleur
 	DisqueExplosion.afficher(ennemi.get_parent(), centre, rayon, couleur)
 	Ressenti.quand_explosion()
-	# Un effet d'élément : renforcé par la Maîtrise élémentaire.
+	# Un effet d'élément : renforcé par la Maîtrise élémentaire, et par les améliorations de
+	# son statut (Fournaise pour la brûlure).
 	var montant := degats * joueur.facteur_degats_indirects
+	montant *= float(joueur.multiplicateurs_statuts.get(statut.tag, 1.0))
 	for noeud in ennemi.get_tree().get_nodes_in_group(&"ennemis"):
 		var autre := noeud as Ennemi
 		if autre == null or not autre.peut_etre_touche():

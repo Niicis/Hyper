@@ -7,10 +7,10 @@
 [resource]
 script = ExtResource("1_script")
 statut = ExtResource("2_brulure")
-multiplicateur = 2
+cumuls_en_plus = 5
 prix = 90
 famille = ExtResource("f_famille")
 nom = "Chandelle infernale"
-description = "La brûlure que tu poses peut se cumuler deux fois plus : jusqu'à 20 cumuls au lieu de 10."
+description = "La brûlure que tu poses peut se cumuler davantage : jusqu'à 15 cumuls au lieu de 10."
 couleur = Color(1, 0.55, 0.25, 1)
 icone = "🕯"

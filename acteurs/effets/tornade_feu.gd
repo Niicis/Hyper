@@ -180,6 +180,10 @@ func _laisser_trainee() -> void:
 # Brûle chaque ennemi assez proche (dégâts « dans le temps » : ils ne l'interrompent pas).
 func _bruler() -> void:
 	var lanceur: Joueur = source if is_instance_valid(source) else null
+	var degats := degats_par_seconde
+	# Les améliorations de la brûlure (Fournaise) la renforcent aussi.
+	if lanceur != null and statut != null:
+		degats *= float(lanceur.multiplicateurs_statuts.get(statut.tag, 1.0))
 	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
 		var ennemi := noeud as Ennemi
 		if ennemi == null or not ennemi.peut_etre_touche():
@@ -187,7 +191,7 @@ func _bruler() -> void:
 		var ecart := ennemi.global_position - global_position
 		ecart.y = 0.0
 		if ecart.length() <= RAYON:
-			ennemi.subir_degats_statut(degats_par_seconde, statut, lanceur)
+			ennemi.subir_degats_statut(degats, statut, lanceur)
 
 
 # Une attaque du joueur qui la touche (appelé par son combat et ses sorts) : si cette attaque

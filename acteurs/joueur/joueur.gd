@@ -54,9 +54,9 @@ var facteur_duree_etourdissements: float = 1.0
 # (ex. &"eau" : gouttes et orbes) et { tag d'un statut -> multiplicateur } (ex. &"brulure").
 var multiplicateurs_categories: Dictionary = {}
 var multiplicateurs_statuts: Dictionary = {}
-# Multiplie le maximum de cumuls de certains malus : { tag du statut -> multiplicateur }
-# (ex. { &"brulure": 2 } avec la Chandelle infernale).
-var multiplicateurs_cumuls: Dictionary = {}
+# Cumuls en plus au maximum de certains malus : { tag du statut -> nombre en plus }
+# (ex. { &"brulure": 5 } avec la Chandelle infernale : 15 brûlures au lieu de 10).
+var cumuls_max_en_plus: Dictionary = {}
 # Bonus généraux de la montée de niveau (BonusGeneral), cumulés pendant la partie :
 # les dégâts des coups de l'arme sont multipliés par facteur_degats (1,16 = +16 %),
 # la vitesse de marche augmente de bonus_vitesse (0,12 = +12 %),

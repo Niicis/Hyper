@@ -33,6 +33,7 @@ experience_donnee = 20.0
 or_donne = 10
 essence_donnee = 3
 interrompu_par_les_coups = false
+etourdi_par_les_coups = false
 resistance_recul = 0.7
 nom_bestiaire = "Golem de glace"
 

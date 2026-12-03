@@ -119,7 +119,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Onde tranchante | 500 | la lame lance une **onde** qui traverse les ennemis sur 6 m (7 dégâts) ; elle porte les éléments du combo |
   | Double entaille | 600 | **2 frappes** rapides dans le même coup (2 × 6 dégâts) : 2 cumuls d'élément, et les objets « à chaque coup » agissent deux fois |
   | Retraite tranchante | 700 | frappe en arc (140°, 9 dégâts) en **reculant de 2,5 m** : frapper puis se mettre hors de portée |
-  | Coup de pommeau | 850 | tout petit coup (4 dégâts, 1,5 m) qui **étourdit 0,6 s** ; pas les ennemis qui résistent aux interruptions (boss, mini-boss, golem de glace). Réveille l'Éclat de rage, doublé par le Marteau sonnant |
+  | Coup de pommeau | 850 | tout petit coup (4 dégâts, 1,5 m) qui **étourdit 0,6 s** ; depuis l'étape 178, il étourdit aussi les boss, mini-boss et M le Maudit ; seul le golem de glace y reste insensible. Réveille l'Éclat de rage, doublé par le Marteau sonnant |
   | Traversée | 1000 | une **roulade invincible** à travers l'ennemi le plus proche devant soi (5 m, cône de 120°) : on passe à travers les ennemis et on atterrit **dans son dos**, puis on se retourne et on frappe (15 dégâts, arc de 140°). Sans ennemi devant : roulade de 3 m, puis la frappe vers l'arrière |
   Seuils volontairement rapides pour tester ; à ralentir au peaufinage.
 - Le **niveau** d'une arme = 1 + le nombre de coups débloqués par l'utilisation.
@@ -687,6 +687,9 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 - Plus grand, **750 points de vie** (500 avant l'étape 70), rapporte 100 points d'expérience.
 - **Pas interrompu par les coups** et presque pas repoussé.
 - Peut être étourdi, mais il lui faut **4 fois plus de cumuls** (20 charges de foudre au lieu de 5).
+- **Étape 178 (demande du 03/12/2026)** : les boss, mini-boss et M le Maudit peuvent aussi être étourdis par le
+  **Coup de pommeau**. Étourdi, un boss **arrête net son attaque en cours** (préparation ou attaque : charge,
+  ruée, nuée, rayon, téléportations...). Ce qui est déjà lancé (projectiles, onde de choc, créatures) continue.
 - Deux attaques, annoncées au sol :
   - **Balayage** circulaire (20 dégâts) quand le joueur est proche ;
   - **Charge** en ligne droite sur 9 m (25 dégâts) quand le joueur est loin, au plus une toutes les 4 s.

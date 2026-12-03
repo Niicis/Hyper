@@ -61,6 +61,9 @@ const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 ## Si vrai, les gros coups du joueur (attaque chargée, spéciale, dernier coup du combo)
 ## interrompent son attaque et l'étourdissent un instant.
 @export var interrompu_par_les_coups: bool = true
+## Si vrai, les coups qui étourdissent (Coup de pommeau) l'étourdissent, même s'il résiste
+## aux interruptions (boss, mini-boss, M le Maudit). Faux pour le golem de glace.
+@export var etourdi_par_les_coups: bool = true
 ## Durée (s) pendant laquelle il est sonné après avoir reçu un coup.
 @export var duree_etourdissement: float = 0.35
 ## Résistance au recul : 0 = repoussé normalement, 1 = inébranlable.
@@ -545,11 +548,11 @@ func _declencher_reactions(coup: Coup) -> void:
 			carte.reaction.essayer(self, coup)
 
 
-# Le statut posé par le coup lui-même (ex. le Coup de pommeau étourdit), sauf s'il résiste
-# aux coups qui interrompent (boss, mini-boss, golem de glace).
+# Le statut posé par le coup lui-même (ex. le Coup de pommeau étourdit). Les boss aussi
+# peuvent être étourdis ; seuls ceux qui y sont insensibles (golem de glace) y échappent.
 func _poser_statut_du_coup(coup: Coup) -> void:
 	var son_attaque := coup.attaque
-	if son_attaque == null or son_attaque.statut_pose == null or not interrompu_par_les_coups:
+	if son_attaque == null or son_attaque.statut_pose == null or not etourdi_par_les_coups:
 		return
 	# appliquer() ajoute « duree_en_plus » à la durée normale du statut (1 s pour Étourdi) :
 	# pour 0,6 s, on ajoute donc -0,4 s.

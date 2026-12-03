@@ -3207,3 +3207,20 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   (0, puis 0,5). Si on la multipliait, 0 × 0,5 donnerait encore 0 : le niveau 2 ne changerait rien !
 - **-1 pour dire « rien »** : `recul_dernier_coup = -1` veut dire « cette carte ne touche pas à la
   poussée » (une poussée ne peut pas être négative ici, donc -1 ne gêne personne).
+
+## Étape 178 : les boss peuvent être étourdis
+
+**Ce qu'on a fait**
+- Le **Coup de pommeau** étourdit maintenant aussi les **boss, mini-boss et M le Maudit** (avant, ils y
+  échappaient). Seul le **golem de glace** y reste insensible.
+- Un boss étourdi **arrête net son attaque en cours** : le loup-garou retombe de sa ruée, le Vampire
+  redevient visible au milieu de sa nuée, le rayon de M le Maudit s'éteint...
+- La foudre pouvait déjà les étourdir, mais il leur faut toujours plus de charges (20 pour un boss de
+  monde, 10 pour un mini-boss).
+
+**Notions apprises**
+- **Séparer deux réglages** : « résister aux interruptions » (les gros coups ne coupent pas son attaque) et
+  « être étourdi par un coup » étaient le même réglage. On en a fait deux (`etourdi_par_les_coups`), pour
+  qu'un boss résiste aux gros coups mais pas au Coup de pommeau.
+- **Un seul endroit qui arrête tout** : chaque attaque spéciale d'un boss vérifie « suis-je en train
+  d'attaquer ? » à chaque instant. Passer à l'état ÉTOURDI suffit donc à toutes les arrêter.

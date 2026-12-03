@@ -19,4 +19,4 @@ couleur = Color(0.7, 0.6, 1, 1)
 icone = "✨"
 bonus_requis = ExtResource("9_requis")
 element_des_bonus_requis = ExtResource("2_foudre")
-nombre_bonus_element_requis = 4
+nombre_bonus_element_requis = 3

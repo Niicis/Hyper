@@ -7,6 +7,6 @@ script = ExtResource("1_script")
 nom = "Vent"
 couleur = Color(0.7, 1, 0.85, 1)
 icone = "💨"
-description = "Gros recul : chaque coup repousse l'ennemi bien plus loin. Sur le combo : les premiers coups attirent l'ennemi, le dernier le repousse."
+description = "Gros recul : chaque coup repousse l'ennemi bien plus loin. Sur le combo : les premiers coups attirent l'ennemi. Le dernier ne le repousse pas avec Combo de vent, un peu avec Combo de vent 2 (et loin avec les combos des combinaisons)."
 recul_bonus = 10.0
 attraction_combo = 7.0

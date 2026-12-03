@@ -418,8 +418,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🎯 Allonge | 🗡 Puissance × 2 |
   | 🌟 Maîtrise élémentaire | ⏳ Concentration × 2 |
   | 🌊 Ressac | Vague chargée **+ 💧 Eau niveau 4** (étape 151) |
-  | ✨ Pas de l'éclair | Estoc de foudre **+ ⚡ Foudre niveau 4** (étape 151) |
-  | ✨ Pas de l'éclair 2 | Pas de l'éclair |
+  | ✨ Pas de l'éclair | Estoc de foudre **+ ⚡ Foudre niveau 3** (étape 177 ; niveau 4 depuis l'étape 151) |
+  | ✨ Pas de l'éclair 2 | Pas de l'éclair **+ ⚡ Foudre niveau 4** (étape 177) |
   | 💎 Marée haute | **💧 Eau niveau 3** (étape 173 ; niveau 5 depuis l'étape 151, avant : 2 bonus d'eau) |
   | ☀ Fournaise | **🔥 Feu niveau 5** (étape 151 ; avant : 2 bonus de feu) |
   | 💣 Combustion | Combo de feu 1 **+ 🔥 Feu niveau 4** (étape 151) |
@@ -500,7 +500,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 |---|---|
 | **Feu** | **Brûlure** : chaque coup ajoute **1 cumul (10 au plus)** ; **1,5 dégât par seconde par cumul** (étape 140, divisé par 2 ; 3 entre les étapes 66 et 140, 5 avant : 3 cumuls = 4,5/s, 10 cumuls = 15/s), pendant 3 s (un nouveau coup relance les 3 s ; tous les cumuls partent ensemble à la fin). Le mini-boss aussi est limité à 10 cumuls. |
 | **Eau** (étape 21) | **Mouillé** : 1 cumul par coup (**5 au plus**, s'efface après 4 s sans coup). À **5 cumuls**, ou quand un ennemi mouillé **meurt**, il lâche **une goutte par cumul** : elles flottent 0,5 s puis foncent sur les ennemis les plus proches (6 dégâts chacune ; sur lui-même s'il est seul). **Tous les 5 coups d'eau**, une **orbe d'eau** apparaît entre l'ennemi touché et le joueur : le joueur qui la ramasse regagne **1 PV** (8 avant l'étape 40, 4 avant l'étape 83, 2 avant l'étape 152 ; **+1 avec Ressac 2**), l'ennemi qui la touche subit **12 dégâts**. Elle n'est **active qu'1 s après son apparition** (elle grossit pendant ce temps) et s'évapore après **15 s** (10 avant l'étape 56). |
-| **Vent** | **Gros recul** : chaque coup repousse l'ennemi bien plus loin (+10 de recul). Pas de statut. **Sur le combo** (étape 94) : les coups **avant le dernier attirent** l'ennemi vers le joueur (environ 1 m), le **dernier le repousse** (gros recul). |
+| **Vent** | **Gros recul** : chaque coup repousse l'ennemi bien plus loin (+10 de recul). Pas de statut. **Sur le combo** (étape 94) : les coups **avant le dernier attirent** l'ennemi vers le joueur (environ 1 m), le **dernier le repousse** (gros recul). **Étape 177** : avec la carte **Combo de vent**, le dernier coup **ne repousse plus** (`BonusElement.recul_dernier_coup` = 0) ; la nouvelle carte **Combo de vent 2** (après Combo de vent) le fait **repousser légèrement** (× 0,5). Les combos des combinaisons (Combo ardent, de Njord, Supersub) gardent leur gros recul, sauf si le joueur a aussi Combo de vent. |
 | **Foudre** | **1 charge de foudre** par coup. À **5 charges**, la cible est **étourdie 1 s** (elle ne bouge plus et n'attaque plus) et les charges disparaissent. Les charges s'effacent après 4 s sans nouveau coup. **Résistance (étape 153)** : un ennemi étourdi ne peut plus l'être pendant **10 s après la fin** de son étourdissement (« Résiste » s'affiche ; les charges disparaissent quand même à 5). Vaut pour tout statut Étourdi (Coup de pommeau, Réaction en chaîne...), pas pour la courte interruption des gros coups, et pas pour le joueur. |
 - Les éléments, les statuts et les bonus sont des fichiers de données (`donnees/elements/`,
   `donnees/statuts/`, `donnees/bonus/`).

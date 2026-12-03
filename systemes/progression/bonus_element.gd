@@ -35,6 +35,10 @@ extends Bonus
 ## Cumuls en plus posés par le dernier coup de cette partie (ex. Combo d'eau 2 : 1, soit
 ## 2 Mouillé au lieu de 1). Ils s'ajoutent à ceux des niveaux d'avant.
 @export var cumuls_en_plus_dernier_coup: int = 0
+## Poussée du DERNIER coup de cette partie (étape 177) : -1 = rien ne change ; 0 = il ne repousse
+## plus (Combo de vent) ; 0,5 = deux fois moins loin (Combo de vent 2). Elle REMPLACE celle des
+## niveaux d'avant (la carte prise en dernier l'emporte).
+@export var recul_dernier_coup: float = -1.0
 
 
 # Son élément : celui qu'il pose.
@@ -66,6 +70,8 @@ func appliquer(joueur: Joueur) -> void:
 	if attaques.is_empty():
 		return
 	var dernier: Attaque = attaques.back()
+	if recul_dernier_coup >= 0.0:
+		dernier.facteur_recul = recul_dernier_coup
 	if cumuls_en_plus_dernier_coup > 0:
 		# (Seulement pour les éléments qui posent un statut : pas le vent.)
 		for pose in _elements_poses():

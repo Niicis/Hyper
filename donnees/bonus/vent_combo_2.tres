@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BonusElement" format=3 uid="uid://xah56dkfu5kn"]
+
+[ext_resource type="Script" uid="uid://dfce7u5o8ggok" path="res://systemes/progression/bonus_element.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://bnfpb5td2m2xx" path="res://donnees/bonus/vent_combo.tres" id="3_ref"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_ref")
+bonus_requis = ExtResource("3_ref")
+partie = 0
+recul_dernier_coup = 0.5
+nom = "Combo de vent 2"
+description = "Le dernier coup du combo repousse légèrement l'ennemi (deux fois moins loin qu'un coup de vent ordinaire)."
+couleur = Color(0.7, 1, 0.85, 1)

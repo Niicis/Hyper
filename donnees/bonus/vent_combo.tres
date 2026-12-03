@@ -7,6 +7,7 @@
 script = ExtResource("1_script")
 element = ExtResource("2_element")
 partie = 0
+recul_dernier_coup = 0.0
 nom = "Combo de vent"
-description = "Les premiers coups du combo attirent, le dernier repousse loin."
+description = "Les premiers coups du combo attirent l'ennemi vers toi ; le dernier ne le repousse pas."
 couleur = Color(0.7, 1, 0.85, 1)

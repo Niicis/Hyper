@@ -3192,3 +3192,18 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   de l'éclair regarde les objets du joueur et additionne ce que ses renforts lui apportent.
 - **L'ordre compte** : on marque le coup « projectile » AVANT `preparer_coup`, car c'est là que les objets
   des projectiles (Lentille du mage) regardent s'il en est un.
+
+## Étape 177 : Combo de vent, Combo de vent 2, et les prérequis du Pas de l'éclair
+
+**Ce qu'on a fait**
+- **Combo de vent** : les premiers coups attirent toujours l'ennemi, mais le **dernier ne le repousse plus**.
+- Nouvelle carte **Combo de vent 2** (après Combo de vent) : le dernier coup **repousse légèrement** (deux
+  fois moins loin qu'un coup de vent ordinaire).
+- **✨ Pas de l'éclair** : demande l'Estoc de foudre et le **niveau 3** en Foudre (au lieu de 4).
+- **✨ Pas de l'éclair 2** : demande Pas de l'éclair et le **niveau 4** en Foudre.
+
+**Notions apprises**
+- **Remplacer plutôt que multiplier** : la poussée du dernier coup est REMPLACÉE par chaque carte
+  (0, puis 0,5). Si on la multipliait, 0 × 0,5 donnerait encore 0 : le niveau 2 ne changerait rien !
+- **-1 pour dire « rien »** : `recul_dernier_coup = -1` veut dire « cette carte ne touche pas à la
+  poussée » (une poussée ne peut pas être négative ici, donc -1 ne gêne personne).

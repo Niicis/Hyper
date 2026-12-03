@@ -146,7 +146,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | Sort | Effet | Recharge |
 |---|---|---|
 | 🔥 **Boule de feu** | Projectile qui explose à l'impact : **30 dégâts** (20 avant l'étape 89) et brûlure dans un rayon de 2,5 m | **12 s** (4 avant l'étape 89) |
-| 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : 8 dégâts et très fort recul. **Dissipe les projectiles ennemis** présents dans le cône | 5 s |
+| 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : 8 dégâts et très fort recul. **Dissipe les projectiles ennemis** présents dans le cône. **Étape 155** : se lance **à tout moment**, même pendant une roulade, une attaque ou une spéciale, **sans les couper** (pas quand on est étourdi) | 5 s |
 | 💧 **Torrent** | Jet d'eau : 10 dégâts et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | 4 s |
 | 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 5 s** (le personnage prend une teinte violette). Depuis l'étape 102, pendant la Surcharge, **chaque coup pose 1 charge de foudre en plus** (ou la foudre, si le coup n'en avait pas). Depuis l'étape 127 (demande du 02/12/2026), **tous les coups gagnent 10 % de la vitesse de déplacement en dégâts** : dégâts × (1 + 0,1 × vitesse par rapport à la normale) ; ex. +30 % de vitesse → +13 % de dégâts (niveau 3 : +14 % ; plus avec l'Agilité ou la Fureur) | 16 s (12 avant l'étape 56) |
 - **Images** : chaque sort et chaque objet a un **emoji** (cartes, menus, bouton tactile du sort).
@@ -197,7 +197,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 🩹 Baume du guérisseur (étape 118) | Soin | **Chaque soin reçu rend 1 PV de plus** (orbes d'eau, fontaine, Coupe, Sangsue, Vigueur...) ; le « +PV » affiché en tient compte | 70 |
 | 🪄 Baguette vorace | Sort | Chaque ennemi que le joueur **achève** retire de l'attente de son sort **30 % de la recharge totale** (ex. Boule de feu, 12 s : 3,6 s de moins ; depuis l'étape 90, avant : 1 utilisation rendue) | 90 |
 | 📜 Parchemin d'écho | Sort | Les **sorts offensifs** ont **une utilisation de plus** (Torrent : 3 ; boule de feu, bourrasque : 2). Sans effet sur un sort d'amélioration (Surcharge) ; proposé seulement si le sort actuel est offensif | 90 |
-| 🌀 Œil du cyclone | Élémentaire | Vent : recul +50 % | 60 |
+| 🌀 Œil du cyclone | Élémentaire | Vent : recul +50 %. **Étape 155** : un ennemi que le joueur déplace et qui heurte aussitôt un mur ou un autre ennemi est **Sonné 0,5 s** (immobilisé ; à part de l'Étourdi : ni bloqué par sa résistance de 10 s, ni ne la déclenche) | 60 |
 | 👢 Bottes de braise | Roulade | La roulade laisse une traînée de feu | 100 |
 | 🌪 Roulade tempête | Roulade | La roulade va **2 fois plus loin** (8 m, en 0,49 s au lieu de 0,35 : étape 95) et repousse les ennemis traversés | 80 |
 | 🧤 Gantelets de force | Roulade | Chaque roulade donne **1 cumul de Force** (10 au plus, perdus 5 s après le dernier gagné, affichés « Force 3/10 » au-dessus du joueur). **Chaque attaque de l'arme** (combo, chargée ou spéciale ; **pas les sorts**, étape 45) en dépense **un seul** (étape 64 ; avant : tous) : **+30 % de dégâts** sur tous ses coups (projectiles compris) | 90 |
@@ -385,7 +385,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | ⛓ Réaction en chaîne (étape 148, après Combo de foudre) | la foudre | Quand la foudre **étourdit** un ennemi, **2 charges** sautent sur l'ennemi le plus proche (8 m), qui peut être étourdi à son tour |
   | 🕸 Champ électrique (étape 148, après Tourbillon de foudre) | la foudre | Tes coups font **+3 % de dégâts par charge de foudre** sur l'ennemi |
   | 🪨 Collision (étape 149, après Tourbillon de vent) | le vent | Un ennemi **déplacé** (repoussé, attiré) qui **heurte un mur ou un autre ennemi** dans les 0,8 s suivantes, encore lancé, subit **10 dégâts** (une fois par déplacement) |
-  | 💨 Vent arrière (étape 149, après Combo de vent) | le vent | Chaque ennemi **déplacé** te donne **+15 % de vitesse pendant 2 s** (3 cumuls au plus : +45 %) |
+  | 💨 Vent arrière (étape 149, après Combo de vent) | le vent | Chaque ennemi **déplacé** te donne **+15 % de vitesse pendant 2 s** (3 cumuls au plus : +45 %). **Étape 155** : pendant ce bonus, la **roulade** est aussi **5 % plus rapide par cumul** (+15 % au plus ; même distance, en moins de temps) |
   | 🪓 Coupe-vent (étape 149, après Estoc de vent) | le vent | Un ennemi **déplacé** est **Fragilisé** 2 s : il subit **20 % de dégâts en plus** (de toutes les sources du joueur) |
   | 🎯 Allonge | rien | L'**attaque chargée** porte **50 % plus loin** (zone plus grande au corps à corps, projectiles qui vont plus loin). Depuis l'étape 100, elle est **derrière la carte « Général »** (une seule fois) |
   Un bonus déjà pris n'est plus proposé, sauf **Marée haute, Fournaise et Haute tension** : depuis l'étape 128
@@ -429,7 +429,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   partie (bonus d'élément, chaque niveau du combo, amélioration, chaque prise de Marée haute...) augmente
   de 1 le **niveau** de cet élément. Il est affiché dans le **menu Pause** (onglet Améliorations,
   « Niveaux d'élément ») et débloque des améliorations (tableau ci-dessus). Le vent n'a pas encore de
-  seuils (« ne touche pas encore à l'élément vent »).
+  seuils (« ne touche pas encore à l'élément vent »). **Étape 155** : chaque **objet** possédé compte aussi
+  **+1** dans le niveau de sa famille (ex. l'Écaille de dragon : +1 Feu ; pas les améliorations, déjà
+  comptées comme cartes).
 - **Combo en 3 niveaux** (étape 151) pour l'**eau**, le **feu** et la **foudre** (pas encore le vent) :
   | Niveau | Effet |
   |---|---|

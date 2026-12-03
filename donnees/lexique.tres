@@ -245,7 +245,7 @@ categorie = "Bonus et objets"
 titre = "Les améliorations"
 icone = ""
 texte = "Les cartes « Amélioration » renforcent un élément que tu as déjà sur ton arme. Chacune ne se prend qu'une fois, sauf Marée haute, Fournaise et Haute tension : jusqu'à 3 fois (+20 % par prise).
-Le NIVEAU d'un élément (visible dans ce menu, onglet Améliorations) : chaque carte de cet élément prise pendant la partie ajoute 1 (Combo d'eau 1, 2, 3, Vague chargée, chaque prise de Marée haute...). Le combo de l'eau, du feu et de la foudre a 3 niveaux : 1 = le dernier coup pose 1 cumul, 2 = il en pose 2, 3 = chaque coup en pose 1 (le dernier toujours 2).
+Le NIVEAU d'un élément (visible dans ce menu, onglet Améliorations) : chaque carte de cet élément prise pendant la partie ajoute 1 (Combo d'eau 1, 2, 3, Vague chargée, chaque prise de Marée haute...), et chaque objet de sa famille aussi. Le combo de l'eau, du feu et de la foudre a 3 niveaux : 1 = le dernier coup pose 1 cumul, 2 = il en pose 2, 3 = chaque coup en pose 1 (le dernier toujours 2).
 Certaines améliorations n'apparaissent qu'à partir d'un niveau d'élément (la carte l'indique : « ✨ Débloqué par ») :
 Le Combo 3 (eau, feu, foudre) demande aussi le niveau 5 de son élément.
 Eau : Ressac (Vague chargée + niveau 4), Ressac 2 (après Ressac : +1 PV par orbe d'eau), Marée haute (niveau 5), Eau lourde (niveau 8). Feu : Combustion (Combo de feu 1 + niveau 4), Fournaise (niveau 5). Foudre : Pas de l'éclair (Estoc de foudre + niveau 4), Haute tension (niveau 5), Champ électrique (Tourbillon de foudre + niveau 6), Réaction en chaîne (niveau 8).
@@ -266,7 +266,7 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Les objets"
 icone = ""
-texte = "Trouvés dans les coffres ou achetés au Shopper : un exemplaire de chacun par partie. Ils agissent tout seuls (voir l'onglet « Objets »). Chacun appartient à une famille : Feu, Eau, Vent, Foudre ou Neutre (sans élément), écrite sur sa carte."
+texte = "Trouvés dans les coffres ou achetés au Shopper : un exemplaire de chacun par partie. Ils agissent tout seuls (voir l'onglet « Objets »). Chacun appartient à une famille : Feu, Eau, Vent, Foudre ou Neutre (sans élément), écrite sur sa carte. Un objet d'une famille compte +1 dans le niveau de cet élément."
 
 [sub_resource type="Resource" id="Entree_36"]
 script = ExtResource("2_entree")
@@ -294,7 +294,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Vent arrière"
 icone = "💨"
-texte = "Donné par l'amélioration Vent arrière : chaque ennemi que tu déplaces te rend 15 % plus rapide pendant 2 s (3 cumuls au plus, +45 %)."
+texte = "Donné par l'amélioration Vent arrière : chaque ennemi que tu déplaces te rend 15 % plus rapide, et ta roulade 5 % plus rapide, pendant 2 s (3 cumuls au plus : +45 % et +15 %)."
 
 [sub_resource type="Resource" id="Entree_40"]
 script = ExtResource("2_entree")
@@ -303,7 +303,14 @@ titre = "Le Frère de sang"
 icone = ""
 texte = "Une fois sur vingt derrière une porte : ton double tout noir, à la cape rouge. Parle-lui : il t'offre 2 améliorations, à choisir comme une montée de niveau (une seule fois)."
 
+[sub_resource type="Resource" id="Entree_41"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Sonné"
+icone = ""
+texte = "Posé par l'objet Œil du cyclone : un ennemi que tu déplaces et qui heurte un mur ou un autre ennemi ne bouge plus pendant 0,5 s. Contrairement à Étourdi, il n'empêche pas d'être étourdi ensuite."
+
 [resource]
 script = ExtResource("1_lexique")
 elements = Array[ExtResource("3_element")]([ExtResource("4_feu"), ExtResource("5_foudre"), ExtResource("6_vent"), ExtResource("7_eau")])
-entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40")])
+entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_41")])

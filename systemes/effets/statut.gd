@@ -18,6 +18,9 @@ extends Resource
 @export var degats_par_seconde: float = 0.0
 ## Si vrai, la cible ne peut plus bouger ni attaquer.
 @export var immobilise: bool = false
+## Après ce statut, un ENNEMI y « résiste » (ne peut plus le recevoir) pendant ce temps, en
+## secondes, compté à partir de la fin du statut. Ex. Étourdi : 10. 0 = pas de résistance.
+@export var resistance_apres: float = 0.0
 ## Si vrai, la cible ne peut plus être soignée (« Anti-soin », posé par M le Maudit).
 @export var bloque_soins: bool = false
 ## Tant que ce statut dure, chaque coup du joueur qui le porte pose aussi cet élément
@@ -34,6 +37,8 @@ extends Resource
 @export_range(0.1, 3.0) var facteur_vitesse_attaque: float = 1.0
 ## Le porteur subit plus de dégâts des coups (0.2 = +20 %). Ex. « Fragilisé » (Coupe-vent).
 @export var degats_recus_en_plus: float = 0.0
+## Multiplie la vitesse de la roulade du joueur (ex. 1,05 : 5 % plus rapide, même distance).
+@export_range(0.1, 3.0) var facteur_vitesse_roulade: float = 1.0
 
 @export_group("Cumuls")
 ## Nombre maximum de cumuls (« stacks »). 1 = pas de cumul.
@@ -43,7 +48,7 @@ extends Resource
 ## Si coché : les dégâts par seconde sont multipliés par le nombre de cumuls
 ## (ex. brûlure à 5/s : 3 cumuls = 15 dégâts par seconde).
 @export var degats_par_cumul: bool = false
-## Si coché : les facteurs de vitesse (déplacement, attaque) s'ajoutent à chaque cumul
+## Si coché : les facteurs de vitesse (déplacement, attaque, roulade) s'ajoutent à chaque cumul
 ## (ex. 1,15 : +15 % par cumul ; 4 cumuls = +60 %). Ex. la Fureur du loup-garou.
 @export var vitesse_par_cumul: bool = false
 ## Toutes les N secondes, il perd 1 cumul (0 = jamais). Ex. la Fureur : 1 cumul toutes les 3 s.

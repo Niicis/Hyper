@@ -191,7 +191,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Statut.degats_recus_en_plus`, ex. Fragilisé). Ennemi déplacé : `AmeliorationStatutDeplacement`
   (Vent arrière, Coupe-vent), `Ennemi.armer_collision()` (Collision, vérifiée après `move_and_slide`). Dessin d'explosion : `DisqueExplosion.afficher()`.
   Éclair : `TraitLumineux.eclair(parent, depart, arrivee, couleur)` (zigzag ; `tracer()` = trait simple).
-  Étourdi : un ennemi résiste 10 s après (`Statuts.temps_resistance_etourdi`, `_resiste()`, tout statut `immobilise`).
+  Étourdi : un ennemi résiste 10 s après (`Statut.resistance_apres`, `Statuts.resistances`, `_resiste()`) ;
+  Sonné (`sonne.tres`, Œil du cyclone via `ObjetElementaire.statut_collision` → `Ennemi.armer_collision(..., statut)`)
+  n'a pas de résistance. `Statuts.produit(&"facteur_...")` = produit d'un facteur des statuts (ex.
+  `facteur_vitesse_roulade`, lu par `Roulade.duree_reelle()` ; `duree_en_cours`). `Sort.lancable_a_tout_moment`
+  (Bourrasque : pendant roulade/attaque, sans `interrompre()`). Niveau d'élément : + objets de la famille.
 - Améliorations de niveau : `Amelioration extends Objet` (carte « Amélioration », `element_requis`,
   `a_l_element_requis()` ; `AmeliorationDegats.prises_max` = 3 prises, +20 % chacune, additionnés),
   dans `donnees/bonus/catalogue.tres` ; ex. `AmeliorationOrbeCoup`, `AmeliorationRoulade`. `Coup.partie`

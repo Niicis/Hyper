@@ -26,9 +26,10 @@ balayage_inverse = false
 [resource]
 script = ExtResource("1_sort")
 nom = "Bourrasque"
-description = "Souffle un cône de vent devant toi qui repousse violemment les ennemis et dissipe leurs projectiles."
+description = "Souffle un cône de vent devant toi qui repousse violemment les ennemis et dissipe leurs projectiles. Se lance à tout moment, même en roulade ou en attaque."
 couleur = Color(0.7, 1, 0.85, 1)
 attaque = SubResource("Resource_attaque")
 recharge = 5.0
+lancable_a_tout_moment = true
 icone = "💨"
 niveau_suivant = ExtResource("5_suivant")

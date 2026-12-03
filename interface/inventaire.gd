@@ -103,14 +103,17 @@ func _ajouter_ligne_arme(joueur: Joueur, partie: Arme.Partie) -> void:
 	liste_ameliorations.add_child(ligne)
 
 
-# Le niveau de chaque élément pris (une carte de cet élément = +1), ex. « 💧 Eau : niveau 4 ».
-# Il débloque des améliorations (ex. Marée haute : Eau niveau 5).
+# Le niveau de chaque élément pris (une carte ou un objet de cet élément = +1),
+# ex. « 💧 Eau : niveau 4 ». Il débloque des améliorations (ex. Marée haute : Eau niveau 5).
 func _ajouter_niveaux_elements(joueur: Joueur) -> void:
 	var elements: Array[Element] = []
 	for bonus in joueur.bonus_obtenus:
 		var element := bonus.element_du_bonus()
 		if element != null and not element in elements:
 			elements.append(element)
+	for objet in joueur.objets:
+		if not objet is Amelioration and objet.famille != null and not objet.famille in elements:
+			elements.append(objet.famille)
 	if elements.is_empty():
 		return
 	_ajouter_titre(liste_ameliorations, "Niveaux d'élément")

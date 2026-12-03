@@ -41,6 +41,9 @@ extends Resource
 @export var recharge: float = 4.0
 ## Nombre d'utilisations d'affilée avant de devoir attendre ; elles reviennent une par une.
 @export var utilisations: int = 1
+## Si coché : le sort se lance aussi pendant une roulade, une attaque ou une spéciale, sans
+## les couper (ex. la Bourrasque). Jamais quand le joueur est étourdi.
+@export var lancable_a_tout_moment: bool = false
 ## Son élément, pour le ranger chez le maître d'armes. Vide = l'élément de son attaque.
 @export var element: Element
 

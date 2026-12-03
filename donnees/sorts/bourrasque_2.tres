@@ -41,13 +41,14 @@ couleur = Color(0.7, 1, 0.85, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Bourrasque"
-description = "Souffle un vent sur 180° devant toi (200 % des dégâts) qui repousse violemment les ennemis et dissipe leurs projectiles ; le vent souffle encore 2 fois (une par seconde, 100 %)."
+description = "Souffle un vent sur 180° devant toi (200 % des dégâts) qui repousse violemment les ennemis et dissipe leurs projectiles ; le vent souffle encore 2 fois (une par seconde, 100 %). Se lance à tout moment, même en roulade ou en attaque."
 couleur = Color(0.7, 1, 0.85, 1)
 attaque = SubResource("Resource_attaque")
 echos = 2
 intervalle_echos = 1.0
 attaque_echo = SubResource("Resource_echo")
 recharge = 5.0
+lancable_a_tout_moment = true
 icone = "💨"
 niveau = 2
 niveau_suivant = ExtResource("5_suivant")

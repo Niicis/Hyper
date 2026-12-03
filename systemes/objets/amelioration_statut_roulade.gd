@@ -12,5 +12,4 @@ func debut_roulade(joueur: Joueur) -> void:
 	if statut == null:
 		return
 	# On ajoute la durée de la roulade : le statut dure encore « statut.duree » après elle.
-	var duree_roulade := joueur.roulade.duree / maxf(joueur.roulade.rapidite, 0.01)
-	joueur.statuts.appliquer(statut, joueur, null, 1, duree_roulade)
+	joueur.statuts.appliquer(statut, joueur, null, 1, joueur.roulade.duree_en_cours)

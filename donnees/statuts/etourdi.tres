@@ -10,5 +10,6 @@ couleur = Color(1, 0.95, 0.4, 1)
 duree = 1.0
 degats_par_seconde = 0.0
 immobilise = true
+resistance_apres = 10.0
 facteur_vitesse = 1.0
 cumuls_max = 1

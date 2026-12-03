@@ -11,6 +11,6 @@ statut_joueur = ExtResource("2_ref")
 element_requis = ExtResource("3_ref")
 bonus_requis = ExtResource("4_ref")
 nom = "Vent arrière"
-description = "Chaque ennemi que tu déplaces te rend 15 % plus rapide pendant 2 s (jusqu'à 3 fois : +45 %)."
+description = "Chaque ennemi que tu déplaces te rend 15 % plus rapide et ta roulade 5 % plus rapide, pendant 2 s (jusqu'à 3 fois : +45 % et +15 %)."
 couleur = Color(0.7, 1, 0.85, 1)
 icone = "💨"

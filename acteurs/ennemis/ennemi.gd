@@ -98,8 +98,10 @@ var attaque_en_cours: Attaque = null
 var cible: Node3D = null
 var recul: Vector3 = Vector3.ZERO
 # Amélioration « Collision » : juste après avoir été déplacé par le joueur (pendant
-# temps_collision secondes), s'il heurte un mur ou un autre ennemi, il subit degats_collision.
+# temps_collision secondes), s'il heurte un mur ou un autre ennemi, il subit degats_collision,
+# et/ou il reçoit statut_collision (Œil du cyclone : Sonné).
 var degats_collision: float = 0.0
+var statut_collision: Statut = null
 var temps_collision: float = 0.0
 var source_collision: Joueur = null
 var temps_flash: float = 0.0
@@ -585,10 +587,18 @@ func s_effondrer() -> void:
 
 
 # Amélioration « Collision » : pendant « duree » secondes, s'il heurte un mur ou un autre
-# ennemi en étant encore lancé, il subit « degats » (une seule fois).
-func armer_collision(degats: float, duree: float, source: Joueur) -> void:
-	degats_collision = degats
-	temps_collision = duree
+# ennemi en étant encore lancé, il subit « degats » (une seule fois), et reçoit « statut » s'il
+# y en a un (Œil du cyclone). Plusieurs objets peuvent l'armer : leurs effets s'ajoutent.
+func armer_collision(degats: float, duree: float, source: Joueur, statut: Statut = null) -> void:
+	# Pas encore armé : on part de zéro.
+	if temps_collision <= 0.0:
+		degats_collision = 0.0
+		statut_collision = null
+	if degats > 0.0:
+		degats_collision = degats
+	if statut != null:
+		statut_collision = statut
+	temps_collision = maxf(temps_collision, duree)
 	source_collision = source
 
 
@@ -600,10 +610,16 @@ func _verifier_collision(delta: float) -> void:
 	if etat == Etat.MORT or recul.length() < VITESSE_COLLISION or not _heurte_un_obstacle():
 		return
 	temps_collision = 0.0
+	var source := source_collision if is_instance_valid(source_collision) else null
+	# Sonné par le choc (Œil du cyclone).
+	if statut_collision != null:
+		statuts.appliquer(statut_collision, source)
+	if degats_collision <= 0.0:
+		return
 	ChiffreDegats.afficher_texte(self, "Collision !", Color(0.85, 0.95, 1.0))
 	# Un petit coup sans recul ni élément : il ne déplace pas, donc il ne relance rien.
 	var coup := Coup.new()
-	coup.source = source_collision if is_instance_valid(source_collision) else null
+	coup.source = source
 	coup.degats = degats_collision
 	coup.direction = recul
 	coup.interrompt = false

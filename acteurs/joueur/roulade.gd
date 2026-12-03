@@ -22,6 +22,8 @@ extends Node
 # Rapidité de la roulade (bonus général « Souplesse ») : 1,2 = 20 % plus rapide (même distance,
 # parcourue en moins de temps). Chaque prise ajoute 0,2 : 1,2 puis 1,4...
 var rapidite: float = 1.0
+# La durée de la roulade en cours (calculée au début : rapidité, bonus comme Vent arrière).
+var duree_en_cours: float = 0.35
 
 var en_cours: bool = false
 var temps: float = 0.0
@@ -74,6 +76,7 @@ func _commencer() -> void:
 	joueur.rotation.y = atan2(-direction.x, -direction.z)
 	joueur.peut_tourner = false
 	joueur.facteur_vitesse = 0.0
+	duree_en_cours = duree_reelle()
 	en_cours = true
 	temps = 0.0
 	deja_touches.clear()
@@ -84,17 +87,23 @@ func _commencer() -> void:
 
 func _avancer(delta: float) -> void:
 	temps += delta
-	var duree_reelle := maxf(duree / rapidite, 0.01)
-	var progression := clampf(temps / duree_reelle, 0.0, 1.0)
-	joueur.elan = direction * (distance / duree_reelle)
+	var progression := clampf(temps / duree_en_cours, 0.0, 1.0)
+	joueur.elan = direction * (distance / duree_en_cours)
 	joueur.invulnerable = progression < part_invulnerable
 	# Animation : le corps fait un tour complet vers l'avant.
 	joueur.corps.rotation.x = -TAU * progression
 	# Les objets de roulade (traînée de feu...) agissent pendant qu'on roule.
 	for objet in joueur.objets:
 		objet.pendant_roulade(joueur, delta)
-	if temps >= duree_reelle:
+	if temps >= duree_en_cours:
 		arreter()
+
+
+# Combien de temps dure une roulade, maintenant (même distance : plus rapide = plus courte).
+# Les statuts du joueur peuvent l'accélérer (Vent arrière : +5 % par cumul).
+func duree_reelle() -> float:
+	var vitesse := rapidite * joueur.statuts.produit(&"facteur_vitesse_roulade")
+	return maxf(duree / maxf(vitesse, 0.01), 0.01)
 
 
 # Termine la roulade (normalement, ou plus tôt si le joueur meurt).

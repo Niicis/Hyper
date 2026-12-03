@@ -136,13 +136,20 @@ func _physics_process(delta: float) -> void:
 
 
 # Pas pendant qu'un coup d'épée part, ni en roulade, ni étourdi, ni mort.
+# Sauf un sort « lançable à tout moment » (la Bourrasque) : seulement pas étourdi, ni mort.
 func peut_lancer() -> bool:
-	return charges > 0 and joueur.peut_agir() and joueur.combat.peut_etre_interrompu()
+	if charges <= 0:
+		return false
+	if sort != null and sort.lancable_a_tout_moment:
+		return not joueur.est_mort and not joueur.statuts.est_immobilise()
+	return joueur.peut_agir() and joueur.combat.peut_etre_interrompu()
 
 
 func lancer() -> void:
-	# Le sort coupe la fin d'une attaque d'épée (comme la roulade).
-	joueur.combat.interrompre()
+	# Le sort coupe la fin d'une attaque d'épée (comme la roulade). Pas la Bourrasque : la
+	# roulade, l'attaque ou la spéciale en cours continue pendant qu'elle part.
+	if not sort.lancable_a_tout_moment:
+		joueur.combat.interrompre()
 	charges -= 1
 	Exploits.ajouter("sorts_lances")
 	# Le compte à rebours de la prochaine utilisation démarre (s'il ne tourne pas déjà).

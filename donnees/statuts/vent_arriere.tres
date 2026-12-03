@@ -9,5 +9,6 @@ tag = &"vent_arriere"
 couleur = Color(0.7, 1, 0.85, 1)
 duree = 2.0
 facteur_vitesse = 1.15
+facteur_vitesse_roulade = 1.05
 cumuls_max = 3
 vitesse_par_cumul = true

@@ -2784,3 +2784,24 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   l'image suivante.
 - **Tourner un modèle d'un demi-tour** : le nœud « Modele » a une rotation de 180° (`Transform3D(-1, 0, 0,
   0, 1, 0, 0, 0, -1, ...)`) pour que le Frère de sang regarde l'entrée de la salle.
+
+## Étape 155 : Vent arrière, Œil du cyclone, Bourrasque à tout moment, objets et niveau d'élément
+
+**Ce qu'on a fait**
+- **Vent arrière** : pendant son bonus, la roulade est aussi **5 % plus rapide par cumul** (jusqu'à +15 %).
+- **Œil du cyclone** : un ennemi que tu déplaces et qui heurte un mur ou un autre ennemi est **Sonné 0,5 s**
+  (nouveau statut, à part de l'Étourdi et de sa résistance de 10 s).
+- **Bourrasque** : se lance **à tout moment** (en roulade, en attaque, pendant une spéciale), sans rien couper.
+- Chaque **objet** possédé compte **+1** dans le niveau de sa famille (Feu, Eau, Vent, Foudre).
+
+**Notions apprises**
+- **Un réglage plutôt qu'une règle écrite dans le code** : la résistance de 10 s n'est plus « tout statut
+  qui immobilise », mais un réglage de chaque statut (`Statut.resistance_apres`, 10 pour Étourdi, 0 pour
+  Sonné). On peut donc avoir deux sortes d'immobilisation qui se comportent différemment.
+- **Un dictionnaire de minuteurs** : `Statuts.resistances` = { tag -> secondes restantes }. On parcourt
+  `keys()` (une copie) pour pouvoir effacer une case pendant la boucle.
+- **`get(nom)`** : `statut.get(&"facteur_vitesse_roulade")` lit une propriété par son nom. Ainsi une seule
+  fonction (`Statuts.produit()`) sert pour tous les facteurs, au lieu d'une fonction par facteur.
+- **Un paramètre facultatif** : `armer_collision(degats, duree, source, statut = null)`. Les anciens appels
+  (Collision) ne changent pas ; l'Œil du cyclone ajoute un statut.
+- **`is`** : `objet is Amelioration` vérifie la classe, pour ne pas compter deux fois les améliorations.

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d1x1hy1jd7fby" path="res://systemes/objets/objet_elementaire.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="3_element"]
+[ext_resource type="Resource" uid="uid://b0lm0x0rx1ubc" path="res://donnees/statuts/sonne.tres" id="4_sonne"]
 
 [resource]
 script = ExtResource("1_script")
@@ -9,9 +10,10 @@ element = ExtResource("3_element")
 cumuls_en_plus = 0
 duree_en_plus = 0.0
 multiplicateur_recul = 1.5
+statut_collision = ExtResource("4_sonne")
 prix = 60
 famille = ExtResource("3_element")
 nom = "Œil du cyclone"
-description = "Ton vent repousse 50 % plus loin."
+description = "Ton vent repousse 50 % plus loin. Un ennemi que tu déplaces et qui heurte un mur ou un autre ennemi est sonné 0,5 s."
 couleur = Color(0.7, 1, 0.85, 1)
 icone = "🌀"

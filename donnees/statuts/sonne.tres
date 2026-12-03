@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://b0lm0x0rx1ubc"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Sonné"
+tag = &"sonne"
+couleur = Color(0.8, 0.95, 1, 1)
+duree = 0.5
+immobilise = true

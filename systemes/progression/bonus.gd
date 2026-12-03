@@ -89,12 +89,17 @@ func prerequis_remplis(joueur: Joueur) -> bool:
 
 
 # Le NIVEAU d'un élément pour le joueur : chaque carte de cet élément prise pendant la partie
-# (Combo d'eau 1, 2, 3, Vague chargée, Ressac, chaque prise de Marée haute...) ajoute 1.
+# (Combo d'eau 1, 2, 3, Vague chargée, Ressac, chaque prise de Marée haute...) ajoute 1,
+# et chaque OBJET de cette famille que le joueur possède aussi (étape 155 ; pas les
+# améliorations, déjà comptées comme cartes).
 # Affiché dans le menu Pause. « static » : Bonus.niveau_element(joueur, eau).
 static func niveau_element(joueur: Joueur, element: Element) -> int:
 	var niveau := 0
 	for pris in joueur.bonus_obtenus:
 		if pris.element_du_bonus() == element:
+			niveau += 1
+	for objet in joueur.objets:
+		if not objet is Amelioration and objet.famille == element:
 			niveau += 1
 	return niveau
 

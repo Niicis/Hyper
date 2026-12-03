@@ -126,7 +126,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Combat"
 icone = ""
-texte = "Quelques vagues d'ennemis."
+texte = "Quelques vagues d'ennemis. Une vague qui n'est pas vaincue en 7 s est rejointe par la suivante."
 
 [sub_resource type="Resource" id="Entree_17"]
 script = ExtResource("2_entree")

@@ -527,6 +527,10 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   **+2 % par salle déjà traversée** (boss, mini-boss, M le Maudit et créatures invoquées compris ; coups,
   projectiles, zones et dégâts dans le temps ; ex. 1er boss +12 %, 20e salle +40 %). La **victoire** (et sa prime
   d'Essence) arrive quand le boss du dernier monde est vaincu.
+  Depuis l'étape 163 (demande du 03/12/2026) : **tous les ennemis font 20 % de dégâts en plus** (réglage
+  « Facteur Degats » de chaque ennemi, 1,2 ; boss compris ; en plus de la difficulté qui monte), et **une vague
+  qui n'est pas vaincue en 7 s** est rejointe par **la vague suivante** (s'il en reste une) : on ne peut plus
+  prendre son temps.
 - Mondes : `donnees/mondes/*.tres` (salles, boss, matériaux du décor, ciel, lumière).
 - **Portes** (étape 82) : une porte reste **terne** pendant sa 1re seconde (elle ne marche pas encore), puis
   s'illumine. Si le joueur est déjà dessus quand elle s'allume, il doit y **rester 1 seconde** (un anneau
@@ -584,7 +588,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   |---|---|---|
   | **Zones maudites** | 4 disques violets au sol (un sous le joueur, 3 au hasard), de 1,6 m de rayon : le joueur qui marche dessus est **ralenti de moitié** (Entrave) ; ils **explosent 3 s** après leur apparition (**20 dégâts** sur le joueur encore dessus) | 7 s |
   | **Rayon maudit** | après 1 s (couloir au sol), un **rayon continu pendant 3 s** (14 m, arrêté par les murs et les piliers), qui suit **lentement** le joueur (45°/s) : **5 dégâts toutes les 0,25 s** ; puis **2 s de repos** | 8 s |
-  | **Téléportations** | **2 à 8 fois de suite** (5 avant l'étape 110 ; toutes les 0,6 s), il disparaît et réapparaît ailleurs dans la salle (4 à 12 m du joueur), et lance à chaque fois une **boule d'énergie** sur le joueur (**12 dégâts**) | 9 s |
+  | **Téléportations** | **2 à 8 fois de suite** (5 avant l'étape 110 ; toutes les **0,3 s** depuis l'étape 163, 0,6 s avant), il disparaît et réapparaît ailleurs dans la salle (4 à 12 m du joueur), et lance à chaque fois une **boule d'énergie** sur le joueur (**12 dégâts**) | 9 s |
+- Depuis l'étape 163 : **ses dégâts sont doublés** (« Facteur Degats » 2,4 = le double des autres ennemis ;
+  les chiffres du tableau sont ceux d'avant ce doublement).
 - **Toutes ses attaques posent l'Anti-soin** (élément « Malédiction ») : **aucun soin pendant 4 s**, renouvelé à
   chaque coup reçu (orbes, objets, fontaine : « Anti-soin » s'affiche à la place du « +PV »).
 - Vaincu : un court ralenti, puis un **coffre au trésor** là où il est tombé, et **les portes reviennent**

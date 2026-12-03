@@ -2932,3 +2932,21 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   ce qu'ils avaient en commun (une liste de leur propre type, et eux seuls) a donné la cause.
 - **`as` pour retrouver le vrai type** : dans une `Array[Resource]`, on écrit `composant as Element`
   pour pouvoir utiliser ce qui est propre aux éléments (`nom_avec_icone()`).
+
+## Étape 163 : vagues pressées, ennemis plus forts, M le Maudit plus rapide
+
+**Ce qu'on a fait**
+- Une **vague** qui n'est pas vaincue en **7 secondes** est rejointe par la **vague suivante** (s'il en reste).
+- **Tous les ennemis font 20 % de dégâts en plus** (boss compris).
+- **M le Maudit** se téléporte **2 fois plus vite** (toutes les 0,3 s au lieu de 0,6 s) et ses **dégâts sont
+  doublés**.
+
+**Notions apprises**
+- **Un minuteur dans `_physics_process(delta)`** : `delta` est le temps écoulé depuis l'image précédente.
+  En l'ajoutant à `temps_depuis_vague` à chaque image, on compte les secondes ; on remet le compteur à 0 quand
+  une vague arrive.
+- **Un réglage par défaut pour tous, changé pour un seul** : `facteur_degats` vaut 1,2 dans le script
+  `ennemi.gd`, donc pour tous les ennemis ; la scène de M le Maudit le remplace par 2,4. Dans l'inspecteur
+  de Godot, une valeur changée par une scène a une petite flèche « rétablir » à côté.
+- **Un seul endroit pour un calcul** : tous les dégâts d'un ennemi sur le joueur (coups, projectiles, zones,
+  brûlures) passent par `Joueur._multiplicateur_de()`. En y ajoutant le facteur, on les change tous d'un coup.

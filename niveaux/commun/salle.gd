@@ -6,7 +6,8 @@
 # - PointsPortes : où s'ouvrent les portes vers la salle suivante.
 # C'est la partie qui lui donne son « type » (combat, fontaine...) avant de
 # la placer dans le jeu. Les ennemis arrivent par vagues ; après la dernière,
-# la salle prévient la partie (signal « terminee »).
+# la salle prévient la partie (signal « terminee »). Une vague arrive quand la précédente est
+# vaincue, ou au plus tard DELAI_VAGUE_SUIVANTE secondes après elle (étape 163).
 class_name Salle
 extends Node3D
 
@@ -18,6 +19,8 @@ signal terminee
 const GROUPE: StringName = &"salle"
 # Les ennemis n'apparaissent pas à moins de cette distance du joueur (s'il y a d'autres points).
 const DISTANCE_APPARITION_MIN: float = 5.0
+# Si une vague n'est pas vaincue au bout de ce temps (s), la suivante arrive quand même.
+const DELAI_VAGUE_SUIVANTE: float = 7.0
 
 ## Où le joueur arrive dans la salle.
 @export var point_depart: Marker3D
@@ -42,6 +45,8 @@ var evenement: EvenementSalle = null
 var mini_boss: PackedScene = null
 var mini_boss_lance: bool = false
 var vagues_lancees: int = 0
+# Le temps (s) depuis l'arrivée de la dernière vague.
+var temps_depuis_vague: float = 0.0
 var est_terminee: bool = false
 
 
@@ -53,13 +58,16 @@ func _ready() -> void:
 	add_child(CarteNavigation.new())
 
 
-# « _delta » commence par « _ » : c'est la convention pour dire
-# qu'on reçoit cette valeur mais qu'on ne s'en sert pas.
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if est_terminee or type == null:
 		return
-	# Il reste des ennemis : la vague en cours n'est pas finie.
+	# Il reste des ennemis : la vague en cours n'est pas finie. Mais au bout de 7 s, la
+	# vague suivante (s'il y en a une) arrive quand même : il faut se dépêcher.
 	if not get_tree().get_nodes_in_group(&"ennemis").is_empty():
+		temps_depuis_vague += delta
+		var reste_des_vagues := vagues_lancees > 0 and vagues_lancees < type.vagues.size()
+		if reste_des_vagues and temps_depuis_vague >= DELAI_VAGUE_SUIVANTE:
+			_lancer_vague()
 		return
 	if vagues_lancees < type.vagues.size():
 		_lancer_vague()
@@ -108,6 +116,7 @@ func _lancer_vague() -> void:
 	if evenement != null:
 		nombre = roundi(nombre * evenement.multiplicateur_vagues)
 	vagues_lancees += 1
+	temps_depuis_vague = 0.0
 	vague_lancee.emit(vagues_lancees, type.vagues.size())
 	if type.ennemis.is_empty() or points_apparition == null:
 		push_warning("Salle : il manque les ennemis (type de salle) ou les points d'apparition.")

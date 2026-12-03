@@ -43,6 +43,9 @@ const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 @export var distance_attaque: float = 1.5
 ## Son attaque, décrite comme celles du joueur (une ressource Attaque).
 @export var attaque: Attaque
+## Tous ses dégâts (coups, projectiles, brûlures qu'il pose...) sont multipliés par ce nombre.
+## 1,2 par défaut : +20 % pour tous les ennemis depuis l'étape 163 ; M le Maudit : 2,4 (le double).
+@export var facteur_degats: float = 1.2
 @export var couleur: Color = Color(0.75, 0.15, 0.15)
 ## Expérience gagnée par le joueur qui le termine.
 @export var experience_donnee: float = 10.0

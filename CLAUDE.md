@@ -50,7 +50,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   appliqué par la salle via `Ennemi.renforcer_vie()` avant `add_child`, sauf aux boss ; difficulté qui monte
   à chaque salle : `Partie.bonus_vie_par_salle`, `bonus_degats_par_salle` → `Salle.multiplicateur_degats` →
   `Ennemi.multiplicateur_degats` (à transmettre à tout ennemi qu'on fait apparaître ; appliqué dans
-  `Joueur.recevoir_coup` / `subir_degats_statut`), `salles_par_ennemi_en_plus` → `Salle.ennemis_en_plus_par_vague`). Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
+  `Joueur.recevoir_coup` / `subir_degats_statut`, fois `Ennemi.facteur_degats` = 1,2 par défaut, M le Maudit 2,4,
+  via `Joueur._multiplicateur_de()`), `salles_par_ennemi_en_plus` → `Salle.ennemis_en_plus_par_vague`).
+  Vague suivante au plus tard `Salle.DELAI_VAGUE_SUIVANTE` (7 s) après la précédente. Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
   PointDepart / PointsApparition / PointsPortes). Types de salle : `donnees/salles/*.tres` (`TypeSalle`).
   Événements de salle : `EvenementSalle` (`donnees/evenements/`, liste `evenements` de la partie), tirés
   par `partie._tirer_evenement()` ; `EvenementSalle.coffre_sans_tresor` (coffre de statistique,

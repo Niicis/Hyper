@@ -3239,3 +3239,18 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   range donc le compte des coups sur le joueur avec `set_meta`, qui disparaît avec lui à la fin de la partie.
 - **Le pourcentage de la vie max** : `points_de_vie.maximum * 0.01` donne 1 % de la vie maximum du moment
   (elle grandit avec Vigueur : le soin aussi).
+
+## Étape 180 : l'objet Transformateur
+
+**Ce qu'on a fait**
+- Nouvel objet de la famille Foudre **⚙ Transformateur** (trésors, Shopper ; 35 Essence chez la
+  Collectionneuse) : tu gagnes **10 % de ta vitesse de déplacement actuelle en vitesse d'attaque**.
+  À vitesse normale : +10 % ; si tu vas 30 % plus vite (Agilité, Surcharge, Vent arrière...) : +13 %.
+- Le nouvel emoji ⚙ a été ajouté à la police des emojis du jeu.
+
+**Notions apprises**
+- **Une propriété** : `facteur_vitesse_attaque` se lit comme une variable, mais un petit bout de code
+  (`get:`) la recalcule à chaque lecture. Ainsi, la vitesse d'attaque suit la vitesse du moment, sans
+  qu'on ait à la mettre à jour nous-mêmes.
+- **Un seul endroit pour une règle** : toutes les parties du combat lisent la vitesse d'attaque au même
+  endroit. Le jour où un autre objet la change, il suffira de toucher cette propriété.

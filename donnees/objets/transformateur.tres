@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ObjetVitesseAttaque" format=3 uid="uid://dk3kdianhlsuv"]
+
+[ext_resource type="Script" uid="uid://bc6hqsx7iok7c" path="res://systemes/objets/objet_vitesse_attaque.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="2_ref"]
+
+[resource]
+script = ExtResource("1_script")
+famille = ExtResource("2_ref")
+part_de_la_vitesse = 0.1
+prix = 90
+nom = "Transformateur"
+description = "Tu gagnes 10 % de ta vitesse de déplacement actuelle en vitesse d'attaque (+10 % à vitesse normale, plus si tu vas plus vite)."
+couleur = Color(0.7, 0.6, 1, 1)
+icone = "⚙"

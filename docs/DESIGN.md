@@ -171,7 +171,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   Écaille de dragon, Lame ardente ;
 - 💧 **Eau** : Amulette des marées, Anneau des marées, Fiole d'averse, Source vive ;
 - 💨 **Vent** : Œil du cyclone, Roulade tempête, Plume du vent, Aimant brutal, Siphon ;
-- ⚡ **Foudre** : Arc électrique, Conducteur, Boucle d'Enel, Mjölnir ;
+- ⚡ **Foudre** : Arc électrique, Conducteur, Boucle d'Enel, Mjölnir, Transformateur ;
 - **Neutre** : Baguette vorace, Baume du guérisseur, Coupe du vainqueur, Éclat de rage, Gantelets de force,
   Lentille du mage, Marteau sonnant, Parchemin d'écho, Sablier ensorcelé, Sangsue, Coup de grâce.
 
@@ -188,6 +188,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | ⏳ Braises tenaces | Élémentaire | Brûlure +2 s | 70 |
 | ⌛ Sablier ensorcelé | Élémentaire | Les malus posés sur les ennemis (brûlure, charges de foudre, mouillé) **durent deux fois plus longtemps** ; **pas les étourdissements** depuis l'étape 174 | 100 |
 | 🔋 Conducteur | Élémentaire | 2 charges de foudre par coup au lieu d'1 | 90 |
+| ⚙ Transformateur (étape 180, demande du 03/12/2026) | Foudre | Le joueur gagne **10 % de sa vitesse de déplacement actuelle en vitesse d'attaque** : +10 % à vitesse normale, +13 % s'il va 30 % plus vite (Agilité, Surcharge, Vent arrière...). Calculé à chaque instant (`Joueur.facteur_vitesse_attaque`) ; accélère les coups et la charge de l'attaque chargée | 90 |
 | 🧿 Amulette des marées | Élémentaire | 2 cumuls de **Mouillé** par coup d'eau au lieu d'1 (les ennemis éclatent deux fois plus vite) | 90 |
 | 🧪 Fiole d'averse | Effet déclenché | Quand une **attaque ou un sort** touche un ennemi **déjà mouillé** (avant le coup), **1 goutte d'eau** jaillit de lui vers l'ennemi le plus proche (6 dégâts ; sur lui-même s'il est seul). Les gouttes ne déclenchent rien (pas de réaction en chaîne) | 90 |
 | 🔮 Lentille du mage | Projectiles | Les **projectiles des sorts et des éléments** (boule de feu, torrent, gouttes d'eau du Mouillé...) font **+50 % de dégâts**. Pas ceux de l'arme (shurikens, kunai, pièges de l'arme de jet) | 90 |
@@ -256,7 +257,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   salle d'essai). Ce qui était déjà acheté reste acquis.
   | Chose | Exploit |
   |---|---|
-  | Coupe du vainqueur, Œil du cyclone, Roulade tempête, Braises tenaces, Conducteur, Siphon, Boucle d'Enel, Mjölnir, Coup de grâce (35 Essence) | aucun (dès le départ) |
+  | Coupe du vainqueur, Œil du cyclone, Roulade tempête, Braises tenaces, Conducteur, Siphon, Boucle d'Enel, Mjölnir, Coup de grâce, Transformateur (35 Essence) | aucun (dès le départ) |
   | Arme de jet (Kunai explosif) | vaincre un boss ou un mini-boss |
   | Sort Bourrasque | repousser ou attirer 50 ennemis |
   | Sort Surcharge | poser 100 charges de foudre |

@@ -85,6 +85,17 @@ var bonus_degats_par_cumul: Dictionary = {}
 # Les coups du joueur font plus de dégâts aux ennemis qui portent ce statut
 # ({ tag -> multiplicateur }, ex. { &"etourdi": 2.0 } : objet Coup de grâce, étape 175).
 var multiplicateurs_contre_statut: Dictionary = {}
+# Part de la vitesse de déplacement gagnée en vitesse d'attaque (objet Transformateur : 0,1).
+var part_vitesse_en_vitesse_attaque: float = 0.0
+# La vitesse d'attaque du joueur (1 = normale) : ses statuts (Surcharge...) et l'objet
+# Transformateur (ex. 30 % plus rapide que la normale -> 1,3 × 10 % = +13 % de vitesse d'attaque).
+# C'est une propriété : on la lit comme une variable, mais elle est recalculée à chaque lecture.
+var facteur_vitesse_attaque: float:
+	get:
+		var facteur := statuts.facteur_vitesse_attaque()
+		if part_vitesse_en_vitesse_attaque > 0.0:
+			facteur *= 1.0 + part_vitesse_en_vitesse_attaque * _facteur_vitesse_deplacement()
+		return facteur
 # Points de vie rendus EN PLUS à chaque soin reçu (objet « Baume du guérisseur »).
 var soin_en_plus: float = 0.0
 # PV en plus rendus par chaque orbe d'eau ramassée (amélioration Ressac 2 : +1).

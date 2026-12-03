@@ -256,6 +256,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   lue dans `joueur.objets` à chaque roulade (Pas de l'éclair 2).
 - Sort à plusieurs utilisations : `Sort.utilisations` (`LanceurSort.charges` / `charges_max()`) ; objets :
   `LanceurSort.ajouter_utilisations()` (seulement si `Sort.est_offensif()`, ex. `ObjetUtilisationSort`).
+- Vitesse d'attaque du joueur : lire la propriété `Joueur.facteur_vitesse_attaque` (statuts × objet
+  Transformateur `ObjetVitesseAttaque`, `Joueur.part_vitesse_en_vitesse_attaque` × vitesse de déplacement).
 - Sort d'amélioration : `Sort.statut_lanceur` (attaque vide), posé sur le joueur. `Statut.facteur_vitesse`
   peut dépasser 1 ; `Statut.facteur_vitesse_attaque` accélère les phases des coups du joueur.
   Roulade : `charges` / `charges_max` (objet `ObjetRouladeSupplementaire`).

@@ -169,7 +169,7 @@ func _lire_commandes(delta: float) -> void:
 			demande_suivante = true
 
 	if en_charge:
-		charge += delta * joueur.statuts.facteur_vitesse_attaque()
+		charge += delta * joueur.facteur_vitesse_attaque
 		if not Input.is_action_pressed("attaque"):
 			# Le bouton vient d'être relâché.
 			en_charge = false
@@ -276,8 +276,9 @@ func _avancer_attaque(delta: float) -> void:
 	if etat == Etat.LIBRE:
 		temps_depuis_attaque += delta
 		return
-	# Une vitesse d'attaque plus grande (sort Surcharge...) fait passer les phases plus vite.
-	var vitesse_attaque := joueur.statuts.facteur_vitesse_attaque()
+	# Une vitesse d'attaque plus grande (sort Surcharge, Transformateur...) fait passer les
+	# phases plus vite.
+	var vitesse_attaque := joueur.facteur_vitesse_attaque
 	# Le bonus général « Cadence » accélère les coups du combo.
 	if partie_en_cours == Arme.Partie.COMBO:
 		vitesse_attaque *= 1.0 + joueur.bonus_vitesse_combo

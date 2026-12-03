@@ -162,12 +162,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   Plus tard : des sons d'impact, des particules (étincelles, poussière).
 
 ## Combinaisons élémentaires (étape 158)
-- L'**Incendie** (Feu + Vent) demande le **niveau 10** en Feu et en Vent. Le vent n'a aujourd'hui que
+- Les **Vents ardents** (Feu + Vent, « Incendie » à l'étape 158) demandent le **niveau 10** en Feu et en Vent. Le vent n'a aujourd'hui que
   **10 choses** en tout (Combo, Tourbillon et Estoc de vent, Collision, Vent arrière, Coupe-vent, et les
   objets Aimant brutal, Œil du cyclone, Plume du vent, Roulade tempête) : il faut TOUT avoir. À décider :
-  baisser le niveau demandé (`niveau_requis_composants` dans `donnees/elements/incendie.tres`) ou ajouter
+  baisser le niveau demandé (`niveau_requis_composants` dans `donnees/elements/vents_ardents.tres`) ou ajouter
   des cartes de vent (ex. un combo de vent en 3 niveaux).
-- Le nom (« Incendie »), son emoji (🔥💨) et le « +1 Brûlure » sur le dernier coup de ses cartes sont des
+- L'emoji (🔥💨) et le « +1 Brûlure » sur le dernier coup de ses cartes sont des
   propositions, à confirmer. Autres combinaisons (Eau + Foudre...) à imaginer.
 
 ## Petits défauts connus

@@ -441,12 +441,16 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   (cartes au cadre de la 1re couleur, texte et lueur de la 2e), proposé **en premier** à la montée de niveau
   suivante avec l'annonce « Combinaison élémentaire : ... ! », puis tiré au hasard comme les autres.
   Ses cartes posent **les deux éléments à la fois**. Pour l'instant une seule (choix : commencer par
-  Feu + Vent) :
-  | 🔥💨 Incendie (Feu niveau 10 + Vent niveau 10) | Effet |
+  Feu + Vent). Nommée **🔥💨 Vents ardents** à l'étape 159 (« Incendie » à l'étape 158) :
+  | 🔥💨 Vents ardents (Feu niveau 10 + Vent niveau 10) | Effet |
   |---|---|
-  | Combo d'incendie | **tous les coups** du combo portent le feu ET le vent (Brûlure ; les premiers attirent, le dernier repousse) ; le dernier pose **2 Brûlures** |
-  | Tourbillon d'incendie | l'attaque chargée porte le feu ET le vent ; **2 Brûlures** |
-  | Estoc d'incendie | la spéciale porte le feu ET le vent ; **2 Brûlures** |
+  | Combo ardent | **tous les coups** du combo portent le feu ET le vent (Brûlure ; les premiers attirent, le dernier repousse) ; le dernier pose **2 Brûlures** |
+  | Tourbillon ardent | l'attaque chargée porte le feu ET le vent ; **2 Brûlures** |
+  | Estoc ardent | la spéciale porte le feu ET le vent ; **2 Brûlures** |
+  | 🌪 Tempête de fuego (étape 159) | donne la réaction **Tempête de fuego** (tornade de feu, voir « Réactions élémentaires ») |
+  | 🌋 Tempête de fuego 2 (après Tempête de fuego) | la tornade laisse une **traînée de feu** (zones de feu tous les 0,8 m) qui reste **toute la vie de la tornade et 2 s après** |
+  Les améliorations d'un élément combiné (Tempête de fuego) sont proposées dès que la combinaison est
+  débloquée.
   Le « +1 Brûlure » du dernier coup est un ajout (sinon une carte n'apportait rien à un joueur qui a déjà
   le feu et le vent sur cette partie) : à confirmer. **Attention** : aujourd'hui le vent n'a que **10 choses**
   en tout (6 cartes + 4 objets) : il faut toutes les avoir pour le niveau 10 (voir `docs/PEAUFINAGE.md`).
@@ -482,9 +486,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
     (sans dégâts ; à 5 charges, l'ennemi est étourdi comme d'habitude).
 - **Réaction feu + foudre : aucune pour l'instant**, reportée au peaufinage (`docs/PEAUFINAGE.md`).
 - **Réactions élémentaires (étape 157, demande du 03/12/2026)** : un coup d'un élément sur un ennemi qui porte
-  beaucoup de cumuls d'un statut **consomme** ces cumuls et fait apparaître un effet. Toujours actives
-  (pas besoin de bonus). Rangées dans l'élément qui les déclenche (`Element.reactions`).
-  - **🌪 Tornade de fuego** (vent sur feu) : un coup de **vent** du joueur (attaque, sort, projectile) sur un
+  beaucoup de cumuls d'un statut **consomme** ces cumuls et fait apparaître un effet. Toujours actives à
+  l'étape 157 ; **depuis l'étape 159, il faut la CARTE** qui donne la réaction (`AmeliorationReaction`).
+  - **🌪 Tempête de fuego** (vent sur feu ; « Tornade de fuego » à l'étape 157 ; carte des Vents ardents) : un coup de **vent** du joueur (attaque, sort, projectile) sur un
     ennemi qui a **10 Brûlures ou plus** retire toutes ses Brûlures ; une **tornade de feu** naît à cet
     endroit (même si ce coup l'achève). Elle dure **0,5 s par Brûlure consommée** et inflige, **chaque
     seconde** (dès son apparition), **10 dégâts par Brûlure consommée** (× Maîtrise élémentaire) aux ennemis

@@ -492,7 +492,7 @@ func recevoir_coup(coup: Coup) -> void:
 	# Un gros coup interrompt son attaque et l'étourdit un court instant (sauf s'il résiste).
 	if interrompu_par_les_coups and coup.interrompt:
 		_changer_etat(Etat.ETOURDI)
-	# Une réaction élémentaire (ex. du vent sur 10 Brûlures : Tornade de fuego), avant les
+	# Une réaction élémentaire (ex. du vent sur 10 Brûlures : Tempête de fuego), avant les
 	# dégâts : elle a lieu même si ce coup le termine.
 	_declencher_reactions(coup)
 	# Si ses points de vie tombent à 0, le signal « mort » appelle _mourir().
@@ -523,14 +523,18 @@ func recevoir_coup(coup: Coup) -> void:
 			Objet.notifier_ennemi_deplace(coup.source as Joueur, self)
 
 
-# Chaque élément du coup peut déclencher ses réactions (voir Element.reactions), sauf si
-# l'ennemi est immunisé contre lui.
+# Les réactions élémentaires que le joueur a prises (cartes AmeliorationReaction, ex. Tempête
+# de fuego) : chacune a lieu si le coup porte son élément (sauf si l'ennemi y est immunisé).
 func _declencher_reactions(coup: Coup) -> void:
-	for element in coup.elements:
-		if element in immunites:
+	if not coup.source is Joueur:
+		return
+	for objet in (coup.source as Joueur).objets:
+		var carte := objet as AmeliorationReaction
+		if carte == null or carte.reaction == null:
 			continue
-		for reaction in element.reactions:
-			reaction.essayer(self, coup)
+		var element := carte.reaction.element_declencheur
+		if element in coup.elements and not element in immunites:
+			carte.reaction.essayer(self, coup)
 
 
 # Le statut posé par le coup lui-même (ex. le Coup de pommeau étourdit), sauf s'il résiste

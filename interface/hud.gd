@@ -348,7 +348,7 @@ func _proposer_amelioration(titre: String) -> void:
 	_afficher_choix(ModeChoix.ELEMENT, titre, "Choisis un élément", aucun)
 
 
-# Une combinaison élémentaire qui vient d'être débloquée (ex. l'Incendie, étape 158) est
+# Une combinaison élémentaire qui vient d'être débloquée (ex. Vents ardents, étape 158) est
 # proposée tout de suite, en premier, avec une annonce ; ensuite elle est tirée au hasard,
 # comme les autres éléments.
 func _mettre_en_avant_les_combinaisons(elements: Array[Element]) -> void:
@@ -597,10 +597,10 @@ func _creer_carte(bonus: Bonus) -> Button:
 		else:
 			texte += "\n\nPrix : %d or" % prix
 	carte.text = texte
-	# La carte d'un élément combiné a ses deux couleurs (voir _styliser_carte).
+	# La carte d'un élément combiné (Vents ardents) a ses deux couleurs (voir _styliser_carte).
 	var couleur_bis := Color(0, 0, 0, 0)
-	if bonus is BonusElement and (bonus as BonusElement).element != null:
-		couleur_bis = (bonus as BonusElement).element.couleur_secondaire
+	if bonus.element_du_bonus() != null:
+		couleur_bis = bonus.element_du_bonus().couleur_secondaire
 	_styliser_carte(carte, bonus.couleur, couleur_bis)
 	return carte
 

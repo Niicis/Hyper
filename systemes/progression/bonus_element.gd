@@ -3,7 +3,7 @@
 # par exemple « Tourbillon de feu » ajoute le feu à l'attaque chargée.
 # Le combo a 3 niveaux (3 fichiers, chacun demande le précédent) : « Combo de feu 1 » met le
 # feu sur le dernier coup (le 3e), « 2 » lui fait poser 2 brûlures, « 3 » le met sur tous les coups.
-# Les cartes d'un élément COMBINÉ (étape 158, ex. l'Incendie) posent tous ses éléments à la
+# Les cartes d'un élément COMBINÉ (étape 158, ex. Vents ardents) posent tous ses éléments à la
 # fois (le feu ET le vent), et ne sont proposées qu'une fois la combinaison débloquée.
 # « extends Bonus » : c'est une sorte de Bonus (une classe fille), qui hérite
 # de son nom, sa description et sa couleur.
@@ -40,10 +40,10 @@ func categorie() -> String:
 	return "Élément"
 
 
-# Les cartes d'un élément combiné (l'Incendie) ne sont proposées qu'une fois la combinaison
-# débloquée : niveau 10 dans chacun de ses éléments (voir Element.est_debloque_pour).
+# Les cartes d'un élément combiné (Vents ardents) ne sont proposées qu'une fois la combinaison
+# débloquée : niveau 10 dans chacun de ses éléments (voir Bonus.combinaison_debloquee).
 func est_disponible(joueur: Joueur) -> bool:
-	return element == null or element.est_debloque_pour(joueur)
+	return element == null or combinaison_debloquee(joueur, element)
 
 
 # Le prérequis écrit sur la carte, avec celui de la combinaison s'il y en a une.
@@ -70,7 +70,7 @@ func appliquer(joueur: Joueur) -> void:
 		# slice : la liste à partir du dernier coup (donc lui seul).
 		attaques = attaques.slice(attaques.size() - 1)
 	for attaque in attaques:
-		# Un élément combiné (l'Incendie) pose tous ses éléments (le feu ET le vent).
+		# Un élément combiné (Vents ardents) pose tous ses éléments (le feu ET le vent).
 		for pose in element.elements_poses():
 			if not pose in attaque.elements:
 				attaque.elements.append(pose)

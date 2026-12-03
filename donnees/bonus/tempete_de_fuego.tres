@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AmeliorationReaction" format=3 uid="uid://b6oglbjmvi4hy"]
+
+[ext_resource type="Script" uid="uid://bv0ekn6jcp011" path="res://systemes/objets/amelioration_reaction.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://r0cco7x17ahs" path="res://donnees/elements/vents_ardents.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://bmpclxackaetc" path="res://donnees/reactions/tempete_de_fuego.tres" id="3_ref"]
+
+[resource]
+script = ExtResource("1_script")
+element_requis = ExtResource("2_ref")
+reaction = ExtResource("3_ref")
+nom = "Tempête de fuego"
+description = "Un coup de VENT (attaque ou sort) sur un ennemi qui a 10 Brûlures ou plus consomme ses Brûlures : une tornade de feu naît. Elle dure 0,5 s et brûle de 10 dégâts par seconde par Brûlure consommée. Les attaques qui déplacent les ennemis la poussent."
+couleur = Color(1, 0.42, 0.12, 1)
+icone = "🌪"

@@ -3,7 +3,7 @@
 # seconde, les ennemis qui s'y trouvent. Elle naît d'une réaction élémentaire (un coup de
 # VENT sur un ennemi qui a 10 Brûlures ou plus : voir reaction_elementaire.gd).
 # Les attaques du joueur qui déplacent les ennemis (Bourrasque, combo du vent...) la
-# poussent aussi, ou l'attirent.
+# poussent aussi, ou l'attirent. Avec « Tempête de fuego 2 », elle laisse une traînée de feu.
 # Son dessin (un entonnoir, des anneaux et des flammes qui tournent) est fabriqué ici, en code.
 class_name TornadeFeu
 extends Node3D
@@ -42,6 +42,10 @@ var anneaux: Array[MeshInstance3D] = []
 var flammes: Array[MeshInstance3D] = []
 var materiaux: Array[StandardMaterial3D] = []
 var entonnoir: MeshInstance3D = null
+# La carte « Tempête de fuego 2 » du joueur, s'il l'a (sinon : pas de traînée).
+var trainee: AmeliorationTraineeTornade = null
+var trace_posee: bool = false
+var derniere_trace: Vector3 = Vector3.ZERO
 
 
 # Appelée par la réaction élémentaire, avant de l'ajouter à la salle.
@@ -57,6 +61,10 @@ func _ready() -> void:
 	temps_restant = duree
 	sol = Salle.limites_du_sol(self, MARGE_MURS)
 	_construire()
+	if is_instance_valid(source):
+		for objet in source.objets:
+			if objet is AmeliorationTraineeTornade:
+				trainee = objet as AmeliorationTraineeTornade
 
 
 # L'entonnoir (un cône, pointe en bas), des anneaux de plus en plus larges en montant,
@@ -109,6 +117,7 @@ func _physics_process(delta: float) -> void:
 	temps += delta
 	_animer()
 	_avancer(delta)
+	_laisser_trainee()
 	temps_avant_degats -= delta
 	if temps_avant_degats <= 0.0:
 		temps_avant_degats += INTERVALLE
@@ -149,6 +158,23 @@ func _avancer(delta: float) -> void:
 	if sol.has_area():
 		global_position.x = clampf(global_position.x, sol.position.x, sol.end.x)
 		global_position.z = clampf(global_position.z, sol.position.y, sol.end.y)
+
+
+# Tempête de fuego 2 : une zone de feu au départ, puis une à chaque fois que la tornade a
+# avancé de « espacement » mètres. Chaque zone dure le reste de la vie de la tornade + 2 s.
+func _laisser_trainee() -> void:
+	if trainee == null or trainee.scene_zone == null:
+		return
+	if trace_posee and global_position.distance_to(derniere_trace) < trainee.espacement:
+		return
+	trace_posee = true
+	derniere_trace = global_position
+	var zone := trainee.scene_zone.instantiate() as ZoneElement
+	zone.element = trainee.element_trainee
+	zone.source = source if is_instance_valid(source) else null
+	zone.duree = temps_restant + trainee.duree_apres
+	get_parent().add_child(zone)
+	zone.global_position = global_position + Vector3(0.0, 0.02, 0.0)
 
 
 # Brûle chaque ennemi assez proche (dégâts « dans le temps » : ils ne l'interrompent pas).

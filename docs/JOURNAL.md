@@ -2862,3 +2862,25 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Une lueur avec une ombre** : `StyleBoxFlat.shadow_color` + `shadow_size` dessinent un halo coloré
   autour d'un cadre.
 
+## Étape 159 : Vents ardents, Tempête de fuego 1 et 2
+
+**Ce qu'on a fait**
+- L'élément combiné Feu + Vent s'appelle maintenant **🔥💨 Vents ardents** (ses cartes : Combo ardent,
+  Tourbillon ardent, Estoc ardent).
+- La tornade de feu devient une **carte** des Vents ardents : **🌪 Tempête de fuego**. Sans elle, plus de tornade.
+- **🌋 Tempête de fuego 2** (après Tempête de fuego) : la tornade laisse une **traînée de feu** qui reste
+  toute sa vie et 2 s après.
+
+**Notions apprises**
+- **Renommer un fichier avec git** : `git mv ancien nouveau` garde l'historique du fichier. Godot retrouve
+  les fichiers par leur UID (`uid://...`), mais on corrige quand même les chemins écrits dans les autres
+  fichiers.
+- **Une boucle de fichiers à éviter** : si le vent rangeait la réaction, la réaction sa carte, et la carte
+  les Vents ardents (qui contiennent le vent), chaque fichier chargerait l'autre en rond. On a donc mis la
+  réaction DANS la carte, et c'est l'ennemi touché qui regarde les cartes du joueur.
+- **`as` pour essayer une classe** : `var carte := objet as AmeliorationReaction` donne `null` si l'objet
+  n'est pas de cette classe : on le saute.
+- **Des scripts qui dépendent les uns des autres en rond** : la construction web signalait des ressources
+  « encore utilisées » à la fermeture. On a retiré deux de ces boucles (l'élément ne demande plus rien aux
+  bonus ; le script de base des bonus ne nomme plus sa classe fille « Amélioration »).
+

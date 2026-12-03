@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://ci6xmts6fp247" path="res://systemes/effets/reaction_elementaire.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://nq58lw2g6byx" path="res://donnees/statuts/brulure.tres" id="2_brulure"]
 [ext_resource type="PackedScene" uid="uid://dimomirybidrh" path="res://acteurs/effets/tornade_feu.tscn" id="3_tornade"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="4_vent"]
 
 [resource]
 script = ExtResource("1_script")
-nom = "Tornade de fuego"
+nom = "Tempête de fuego"
+element_declencheur = ExtResource("4_vent")
 statut_requis = ExtResource("2_brulure")
 cumuls_requis = 10
 scene_effet = ExtResource("3_tornade")

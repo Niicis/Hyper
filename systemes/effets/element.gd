@@ -25,12 +25,9 @@ extends Resource
 ## La zone que laisse au sol une attaque « qui laisse une zone » quand elle porte cet élément
 ## (ex. le feu : une zone qui brûle les ennemis ; voir Attaque.laisse_zone_element).
 @export var scene_zone: PackedScene
-## Les RÉACTIONS que déclenchent les coups de cet élément sur un ennemi qui porte beaucoup
-## de cumuls d'un autre statut (ex. le vent : la Tornade de fuego, sur 10 Brûlures ou plus).
-@export var reactions: Array[ReactionElementaire] = []
 
 @export_group("Combinaison")
-## Élément COMBINÉ (étape 158) : les éléments qu'il réunit (ex. l'Incendie : Feu et Vent).
+## Élément COMBINÉ (étape 158) : les éléments qu'il réunit (ex. Vents ardents : Feu et Vent).
 ## Ses cartes posent TOUS ces éléments à la fois. Vide = un élément simple.
 @export var composants: Array[Element] = []
 ## Le niveau qu'il faut atteindre dans CHACUN de ses composants pour qu'il soit proposé.
@@ -62,15 +59,6 @@ func elements_poses() -> Array[Element]:
 		return composants.duplicate()
 	var seul: Array[Element] = [self]
 	return seul
-
-
-# Peut-on proposer cet élément au joueur ? Toujours pour un élément simple ; un élément combiné
-# seulement s'il a atteint le niveau requis dans chacun de ses composants.
-func est_debloque_pour(joueur: Joueur) -> bool:
-	for composant in composants:
-		if Bonus.niveau_element(joueur, composant) < niveau_requis_composants:
-			return false
-	return true
 
 
 # Ce qu'il faut pour le débloquer (« 🔥 Feu niveau 10, 💨 Vent niveau 10 ») ; vide pour un

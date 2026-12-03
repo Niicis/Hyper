@@ -28,6 +28,10 @@ func est_disponible(joueur: Joueur) -> bool:
 func a_l_element_requis(joueur: Joueur) -> bool:
 	if element_requis == null:
 		return true
+	# Un élément combiné (Vents ardents) : il suffit que la combinaison soit débloquée
+	# (ses cartes posent le feu et le vent, jamais « Vents ardents » lui-même).
+	if element_requis.est_combine():
+		return Bonus.combinaison_debloquee(joueur, element_requis)
 	for partie in Arme.Partie.values():
 		if element_requis in joueur.combat.arme.elements_de_la_partie(partie):
 			return true

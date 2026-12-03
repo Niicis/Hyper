@@ -106,9 +106,20 @@ static func niveau_element(joueur: Joueur, element: Element) -> int:
 		if pris.element_du_bonus() == element:
 			niveau += 1
 	for objet in joueur.objets:
-		if not objet is Amelioration and objet.famille == element:
+		# (Une amélioration renvoie l'élément qu'elle demande : elle est déjà comptée plus haut.)
+		if objet.element_du_bonus() == null and objet.famille == element:
 			niveau += 1
 	return niveau
+
+
+# Peut-on proposer cet élément au joueur ? Toujours pour un élément simple ; un élément
+# COMBINÉ (Vents ardents) seulement s'il a atteint le niveau requis dans chacun de ses
+# composants (Feu 10 et Vent 10). « static » : Bonus.combinaison_debloquee(joueur, element).
+static func combinaison_debloquee(joueur: Joueur, element: Element) -> bool:
+	for composant in element.composants:
+		if niveau_element(joueur, composant) < element.niveau_requis_composants:
+			return false
+	return true
 
 
 # Le prérequis écrit pour le joueur (« 👢 Agilité × 3 », « 💧 Eau niveau 5 ») ;

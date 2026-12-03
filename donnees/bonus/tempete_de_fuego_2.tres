@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AmeliorationTraineeTornade" format=3 uid="uid://dr78oau1acmoj"]
+
+[ext_resource type="Script" uid="uid://ds6mdiav3117f" path="res://systemes/objets/amelioration_trainee_tornade.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://r0cco7x17ahs" path="res://donnees/elements/vents_ardents.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://b6oglbjmvi4hy" path="res://donnees/bonus/tempete_de_fuego.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="4_ref"]
+[ext_resource type="PackedScene" uid="uid://eotbpgjf6w8n" path="res://acteurs/effets/zone_element.tscn" id="5_ref"]
+
+[resource]
+script = ExtResource("1_script")
+element_requis = ExtResource("2_ref")
+bonus_requis = ExtResource("3_ref")
+element_trainee = ExtResource("4_ref")
+scene_zone = ExtResource("5_ref")
+espacement = 0.8
+duree_apres = 2.0
+nom = "Tempête de fuego 2"
+description = "La tornade de feu laisse derrière elle une traînée de feu (des sols enflammés qui brûlent les ennemis). Elle reste toute la vie de la tornade, et encore 2 s après."
+couleur = Color(1, 0.42, 0.12, 1)
+icone = "🌋"

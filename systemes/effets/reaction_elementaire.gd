@@ -1,15 +1,18 @@
 # reaction_elementaire.gd
 # Une RÉACTION ÉLÉMENTAIRE : quand un coup d'un élément touche un ennemi qui porte beaucoup
 # de cumuls d'un certain statut, ces cumuls sont CONSOMMÉS (retirés) et un effet apparaît
-# à cet endroit. Ex. la Tornade de fuego (étape 157) : un coup de VENT sur un ennemi qui a
-# 10 Brûlures ou plus fait naître une tornade de feu.
-# On la range dans la liste « Reactions » de l'élément qui la déclenche (ici vent.tres).
-# Une nouvelle réaction = un nouveau fichier .tres (dans donnees/reactions/).
+# à cet endroit. Ex. la Tempête de fuego (étapes 157 et 159) : un coup de VENT sur un ennemi
+# qui a 10 Brûlures ou plus fait naître une tornade de feu.
+# Elle n'agit que si le joueur a la carte qui la donne (AmeliorationReaction, ex. la carte
+# « Tempête de fuego » des Vents ardents). Une nouvelle réaction = un nouveau fichier .tres
+# (dans donnees/reactions/) et sa carte.
 class_name ReactionElementaire
 extends Resource
 
 ## Son nom, écrit au-dessus de l'ennemi quand elle a lieu.
 @export var nom: String = "Réaction"
+## L'élément dont les coups la déclenchent (ex. le vent).
+@export var element_declencheur: Element
 ## Le statut qu'il faut sur l'ennemi (ex. la Brûlure).
 @export var statut_requis: Statut
 ## À partir de combien de cumuls de ce statut la réaction a lieu.

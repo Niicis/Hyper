@@ -198,10 +198,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (Bourrasque : pendant roulade/attaque, sans `interrompre()`). Niveau d'élément : + objets de la famille.
   `Bonus.bonus_incompatibles` (écrit d'UN seul côté, vérifié dans les 2 sens ; Doux foyer ↔ Combustion).
   Combinaison élémentaire : `Element.composants` (+ `niveau_requis_composants`, `couleur_secondaire`,
-  `elements_poses()`, `est_debloque_pour()`), cartes = `BonusElement` (filtrées par `est_disponible`),
-  annoncée par `Hud._mettre_en_avant_les_combinaisons()` ; ex. `incendie.tres` (Feu + Vent).
-  Réactions élémentaires : `ReactionElementaire` (`donnees/reactions/`, `Element.reactions`, essayées par
-  `Ennemi._declencher_reactions()` avant les dégâts) ; Tornade de fuego = `TornadeFeu` (`acteurs/effets/`,
+  `elements_poses()`), débloquée si `Bonus.combinaison_debloquee(joueur, element)` (static ; ne pas faire
+  dépendre `element.gd` de `Bonus`/`Joueur`), cartes = `BonusElement` (filtrées par `est_disponible`) et
+  `Amelioration` (`a_l_element_requis`), annoncée par `Hud._mettre_en_avant_les_combinaisons()` ; ex.
+  `vents_ardents.tres` (Feu + Vent). Réactions élémentaires : `ReactionElementaire` (`donnees/reactions/`,
+  `element_declencheur`), données par une carte `AmeliorationReaction`, essayées par
+  `Ennemi._declencher_reactions()` avant les dégâts ; Tempête de fuego = `TornadeFeu` (`acteurs/effets/`,
+  traînée si le joueur a `AmeliorationTraineeTornade`,
   groupe `TornadeFeu.GROUPE`, `pousser()` appelé par `combat_joueur._toucher_les_cibles()` et
   `lanceur_sort._frapper_zone()` : toute nouvelle façon de frapper une zone doit l'appeler aussi).
   Crochet `quand_joueur_touche(joueur, attaquant, degats)` (via `Objet.notifier_joueur_touche()`, appelé par

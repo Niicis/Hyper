@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://wp0d2soyb4uv"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/kaykit/squelette_mage.glb"
+echelle = 0.88
+objet_main_droite = "res://modeles/kaykit/baton_squelette.glb"
+anim_mort = "Death_C_Skeletons"
+anim_apparition = "Spawn_Ground_Skeletons"
+anim_invocation = "Spellcast_Summon"
+anim_taille = "Spellcast_Shoot"
+anim_lancer = "Spellcast_Shoot"

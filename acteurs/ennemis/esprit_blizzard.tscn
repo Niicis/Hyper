@@ -24,6 +24,7 @@ portee_projectile = 15.0
 couleur = Color(0.6, 0.85, 1, 1)
 
 [node name="EspritDuBlizzard" instance=ExtResource("1_base")]
+modele = null
 attaque = SubResource("Attaque_eclat")
 couleur = Color(0.82, 0.7, 1, 1)
 experience_donnee = 12.0

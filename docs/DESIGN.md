@@ -828,6 +828,17 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   l'animation tombe au moment où l'attaque touche. La lame de couleur (élément, charge) devient une
   **traînée lumineuse**, visible seulement pendant le coup et la charge. Avec l'arme de jet, il n'a rien
   en main (le pack n'a pas de shuriken).
+- **Les ennemis** (étape 184, modèles KayKit provisoires) : ennemi de base = barbare (hache) ; archer =
+  voleur à capuche (arbalète) ; squelette = squelette guerrier (épée) ; nécromancien = squelette mage
+  (bâton) ; boss des Ruines = chef barbare géant (grande hache ; il pousse un cri de guerre pour appeler
+  ses renforts) ; Champion des Ruines = squelette guerrier géant (épée et bouclier) ; Colosse d'os =
+  squelette géant (hache) ; M le Maudit = mage géant (bâton). Les squelettes **sortent de terre** quand
+  ils apparaissent et **s'effondrent en tas d'os** à leur mort. Les autres créatures (loups, golem,
+  corbeau, spectre, esprit du blizzard, élémentaires, loup-garou, Vampire) gardent leur forme simple en
+  style toon, en attendant leurs modèles (Blender).
+- Lisibilité des ennemis avec un modèle : un **voile rouge** monte sur eux pendant qu'ils préparent leur
+  coup (comme la couleur d'alerte des capsules), un voile de la couleur de leurs statuts, un **flash
+  blanc** quand ils sont touchés ; un boss énervé **brille** de la couleur de sa colère.
 
 ---
 

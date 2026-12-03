@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Resource" uid="uid://barilcc8s2c1r" path="res://donnees/modeles/squelette.tres" id="95_modele"]
 
 [sub_resource type="Resource" id="Attaque_epee"]
 script = ExtResource("2_attaque")
@@ -22,6 +23,7 @@ radius = 0.36
 height = 1.6
 
 [node name="Squelette" instance=ExtResource("1_base")]
+modele = ExtResource("95_modele")
 vitesse = 3.2
 attaque = SubResource("Attaque_epee")
 couleur = Color(0.88, 0.85, 0.74, 1)

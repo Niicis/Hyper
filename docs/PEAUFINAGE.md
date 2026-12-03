@@ -204,7 +204,14 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   vitesse des animations de marche/course, moment du coup dans les animations d'attaque (40 %), geste
   choisi pour chaque coup (champ « Geste » des attaques), et la traînée de la lame (transparence 0,45).
   Les pieds glissent un peu quand on bouge en attaquant. Pas d'animation pendant la charge.
-- Poids de la version web : chaque personnage animé pèse environ 1,2 Mo (surtout ses animations).
+- Poids de la version web : chaque personnage animé pèse environ 1,2 à 1,5 Mo (surtout ses animations) ;
+  les 7 modèles et leurs armes ajoutent environ 9 Mo. Si c'est trop lourd : ne garder pour chaque ennemi
+  que les animations qu'il utilise. La première apparition de chaque modèle peut donner un petit à-coup
+  (le fichier est lu à ce moment-là, puis gardé en mémoire).
+- Ennemis en 3D (étape 184) : choix des modèles (voir DESIGN, « Direction artistique »), tailles
+  (`echelle` des fiches `donnees/modeles/`), vitesse des pas, force des voiles (alerte 0,6, statuts 0,35,
+  flash 0,7), délai de la chute avant de disparaître (0,7 s), lueur du boss énervé (0,35). Les gestes du
+  boss des Ruines (cri de guerre pour l'invocation...) sont des propositions.
 
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous

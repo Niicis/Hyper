@@ -4,10 +4,12 @@
 [ext_resource type="Script" uid="uid://ouo6hx6jnmqj" path="res://acteurs/ennemis/necromancien.gd" id="2_script"]
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
 [ext_resource type="PackedScene" uid="uid://mwdxr2xv2s4a" path="res://acteurs/ennemis/squelette.tscn" id="4_squelette"]
+[ext_resource type="Resource" uid="uid://wp0d2soyb4uv" path="res://donnees/modeles/necromancien.tres" id="95_modele"]
 
 [sub_resource type="Resource" id="Attaque_invocation"]
 script = ExtResource("3_attaque")
 nom = "Relever les morts"
+geste = 7
 degats = 0.0
 recul = 0.0
 portee = 2.2
@@ -25,6 +27,7 @@ height = 1.9
 
 [node name="Necromancien" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
+modele = ExtResource("95_modele")
 vitesse = 2.6
 couleur = Color(0.32, 0.58, 0.38, 1)
 experience_donnee = 15.0

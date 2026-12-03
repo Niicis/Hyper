@@ -22,14 +22,24 @@ extends Resource
 ## sert à caler l'animation sur le moment où l'attaque touche vraiment.
 @export_range(0.1, 0.9) var moment_du_coup: float = 0.4
 
+@export_group("Objets ajoutés")
+## Un objet à part (fichier .glb) tenu dans la main droite (vide = rien). Ex. l'épée d'un squelette.
+@export_file("*.glb", "*.gltf", "*.tscn") var objet_main_droite: String = ""
+## Un objet à part tenu dans la main gauche (vide = rien). Ex. un bouclier.
+@export_file("*.glb", "*.gltf", "*.tscn") var objet_main_gauche: String = ""
+## Le nom de l'os de chaque main, dans le squelette du modèle.
+@export var os_main_droite: String = "handslot.r"
+@export var os_main_gauche: String = "handslot.l"
+
 @export_group("Déplacements")
 @export var anim_repos: String = "Idle"
 @export var anim_marche: String = "Walking_A"
 @export var anim_course: String = "Running_A"
-## Vitesse (m/s) à laquelle l'animation de marche est jouée à vitesse normale.
-@export var vitesse_marche: float = 2.0
-## Vitesse (m/s) à laquelle l'animation de course est jouée à vitesse normale.
-@export var vitesse_course: float = 5.0
+## Vitesse (m/s) à laquelle l'animation de marche est jouée à vitesse normale, pour un modèle
+## de taille 1 (un modèle 2 fois plus grand fait des pas 2 fois plus longs : c'est compté).
+@export var vitesse_marche: float = 2.5
+## Vitesse (m/s) à laquelle l'animation de course est jouée à vitesse normale (taille 1).
+@export var vitesse_course: float = 6.0
 @export var anim_roulade: String = "Dodge_Forward"
 
 @export_group("Réactions")
@@ -58,15 +68,18 @@ extends Resource
 
 # Le nom de l'animation qui correspond à ce geste d'attaque.
 func animation_du_geste(geste: Attaque.Geste) -> String:
+	var nom := anim_taille
 	match geste:
 		Attaque.Geste.BALAYAGE:
-			return anim_balayage
+			nom = anim_balayage
 		Attaque.Geste.ESTOC:
-			return anim_estoc
+			nom = anim_estoc
 		Attaque.Geste.TOURNOIEMENT:
-			return anim_tournoiement
+			nom = anim_tournoiement
 		Attaque.Geste.LANCER:
-			return anim_lancer
+			nom = anim_lancer
 		Attaque.Geste.ECRASEMENT:
-			return anim_ecrasement
-	return anim_taille
+			nom = anim_ecrasement
+		Attaque.Geste.INVOCATION:
+			nom = anim_invocation if not anim_invocation.is_empty() else anim_sort
+	return nom

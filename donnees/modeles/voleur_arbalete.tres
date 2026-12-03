@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://byhe5yo0s6x8h"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/kaykit/voleur_capuche.glb"
+echelle = 0.72
+objets_caches = PackedStringArray("Knife_Offhand", "1H_Crossbow", "Knife", "Throwable")
+anim_lancer = "2H_Ranged_Shoot"

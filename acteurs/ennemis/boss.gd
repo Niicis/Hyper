@@ -274,6 +274,10 @@ func _s_enerver() -> void:
 		materiau.emission_enabled = true
 		materiau.emission = Color(lueur_colere, 1.0)
 		materiau.emission_energy_multiplier = lueur_colere.a
+	# Avec un modèle 3D (sa couleur ne se voit pas) : il brille de la couleur de sa colère.
+	if modele_anime != null:
+		var lueur := Color(lueur_colere, 1.0) if lueur_colere.a > 0.0 else couleur_colere
+		modele_anime.faire_briller(lueur, 0.35)
 	# Il invoque presque tout de suite, pour montrer qu'il s'est énervé.
 	temps_avant_invocation = 1.0
 	temps_avant_onde = 3.0

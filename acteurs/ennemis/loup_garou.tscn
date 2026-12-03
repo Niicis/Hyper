@@ -84,6 +84,7 @@ radius = 1.05
 height = 3.4
 
 [node name="LoupGarou" instance=ExtResource("1_base")]
+modele = null
 vitesse = 3.25
 vitesse_rotation = 4.5
 couleur = Color(0.42, 0.34, 0.27, 1)

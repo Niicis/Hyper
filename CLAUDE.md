@@ -308,6 +308,14 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Attaque.geste` / `geste_reel()` (AUTOMATIQUE = d'après la zone). Joueur : export `modele`,
   `_creer_modele()` cache `Corps`, signaux `CombatJoueur.attaque_lancee` / `arme_chargee`,
   `CombatJoueur.passer_lame_en_trainee()`. `joueur.gd` est à 20 fonctions publiques : fonctions privées.
+  Ennemis : export `Ennemi.modele` (pas si `opacite < 1` ou intangible), `modele_anime` ; animé par
+  `Ennemi._animer_modele()` (appelé par `_mettre_a_jour_visuel()` : geste au début de PREPARATION, réaction
+  en ETOURDI, voiles), `apparaitre()`, `mourir()` + rétrécissement après 0,7 s, `faire_briller()` (boss
+  énervé). Scènes héritées sans modèle : `modele = null` (corbeau, golem, loups, spectre, esprit, loup-garou,
+  loup alpha, Vampire) : tout nouvel ennemi hérité doit dire s'il garde le modèle de sa scène de base.
+  `Geste.INVOCATION` / `ECRASEMENT` posés à la main (`geste = 7` / `6`) sur les invocations et ondes.
+  Armes à part : `DescriptionModele.objet_main_droite` / `objet_main_gauche` (BoneAttachment3D sur
+  `os_main_*`). Les fichiers chargés sont gardés dans `ModeleAnime._scenes_chargees`.
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
 - Coup débloqué : `interface/notification_nouveaute.gd` (nœud du HUD, en haut à droite, écoute

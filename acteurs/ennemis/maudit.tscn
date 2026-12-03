@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://d23qaemtpa5y8" path="res://donnees/elements/malediction.tres" id="5_malediction"]
 [ext_resource type="Resource" uid="uid://cqt0dd4q08qni" path="res://donnees/statuts/entrave.tres" id="6_entrave"]
 [ext_resource type="PackedScene" uid="uid://r0sy5sktcanu" path="res://acteurs/projectiles/boule_maudite.tscn" id="7_boule"]
+[ext_resource type="Resource" uid="uid://c77bm8l6l0eja" path="res://donnees/modeles/maudit.tres" id="95_modele"]
 
 [sub_resource type="Resource" id="Attaque_zones"]
 script = ExtResource("3_attaque")
@@ -64,6 +65,7 @@ height = 2.8
 
 [node name="Maudit" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
+modele = ExtResource("95_modele")
 vitesse = 3.0
 couleur = Color(0.3, 0.1, 0.4, 1)
 or_donne = 25

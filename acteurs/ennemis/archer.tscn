@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://okemkbuib6av" path="res://systemes/combat/visuel_arc.gd" id="4_arc"]
 [ext_resource type="Script" uid="uid://bd1ebadx521gg" path="res://systemes/effets/statuts.gd" id="5_statuts"]
 [ext_resource type="PackedScene" uid="uid://c7h7rfen65as3" path="res://acteurs/projectiles/fleche.tscn" id="6_projectile"]
+[ext_resource type="Resource" uid="uid://byhe5yo0s6x8h" path="res://donnees/modeles/voleur_arbalete.tres" id="95_modele"]
 
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
@@ -46,6 +47,7 @@ size = Vector3(0.39, 0.12, 0.2)
 
 [node name="Archer" type="CharacterBody3D" groups=["ennemis"]]
 script = ExtResource("1_script")
+modele = ExtResource("95_modele")
 attaque = SubResource("Resource_attaque")
 couleur = Color(0.2, 0.55, 0.25, 1)
 vitesse = 3.2

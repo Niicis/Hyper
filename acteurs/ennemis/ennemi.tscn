@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://betovc181nhig" path="res://systemes/combat/points_de_vie.gd" id="3_pv"]
 [ext_resource type="Script" uid="uid://okemkbuib6av" path="res://systemes/combat/visuel_arc.gd" id="4_arc"]
 [ext_resource type="Script" uid="uid://bd1ebadx521gg" path="res://systemes/effets/statuts.gd" id="5_statuts"]
+[ext_resource type="Resource" uid="uid://c13oglntlct64" path="res://donnees/modeles/barbare.tres" id="95_modele"]
 
 [sub_resource type="Resource" id="Resource_griffes"]
 script = ExtResource("2_attaque")
@@ -42,6 +43,7 @@ size = Vector3(0.5, 0.12, 0.2)
 
 [node name="Ennemi" type="CharacterBody3D" groups=["ennemis"]]
 script = ExtResource("1_ennemi")
+modele = ExtResource("95_modele")
 attaque = SubResource("Resource_griffes")
 nom_bestiaire = "Ennemi de base"
 

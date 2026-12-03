@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dq0layryd854b" path="res://acteurs/ennemis/archer.tscn" id="8_archer"]
 [ext_resource type="PackedScene" uid="uid://db2b04g6s6t33" path="res://acteurs/ennemis/elementaire_feu.tscn" id="9_elementaire_feu"]
 [ext_resource type="PackedScene" uid="uid://dh8skbscq4kj3" path="res://acteurs/ennemis/elementaire_foudre.tscn" id="10_elementaire_foudre"]
+[ext_resource type="Resource" uid="uid://dcwkhxdsk8awj" path="res://donnees/modeles/chef_barbare.tres" id="95_modele"]
 
 [sub_resource type="Resource" id="Resource_balayage"]
 script = ExtResource("2_attaque")
@@ -44,6 +45,7 @@ balayage_inverse = false
 [sub_resource type="Resource" id="Resource_onde"]
 script = ExtResource("2_attaque")
 nom = "Onde de choc"
+geste = 6
 degats = 18.0
 recul = 9.0
 portee = 9.0
@@ -60,6 +62,7 @@ scene_posee = ExtResource("6_onde")
 [sub_resource type="Resource" id="Resource_invocation"]
 script = ExtResource("2_attaque")
 nom = "Invocation"
+geste = 7
 degats = 0.0
 recul = 0.0
 portee = 2.5
@@ -93,6 +96,7 @@ size = Vector3(1, 0.2, 0.3)
 
 [node name="Boss" type="CharacterBody3D" groups=["ennemis"]]
 script = ExtResource("1_boss")
+modele = ExtResource("95_modele")
 vitesse = 2.75
 vitesse_rotation = 4.0
 couleur = Color(0.45, 0.12, 0.55, 1)

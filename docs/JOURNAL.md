@@ -3317,3 +3317,27 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Les signaux** : le combat annonce « une attaque part » (`attaque_lancee`) ; le joueur l'écoute et
   fait jouer le geste. Le combat n'a pas besoin de savoir qu'il y a un modèle.
 
+## Étape 184 : les ennemis en 3D
+
+**Ce qu'on a fait**
+- Les ennemis « humains » ont maintenant un **modèle 3D animé** (KayKit, licence CC0), en style toon :
+  barbare (ennemi de base), voleur à l'arbalète (archer), squelettes (squelette, nécromancien, Champion
+  des Ruines, Colosse d'os), chef barbare géant (boss des Ruines), mage géant (M le Maudit).
+- Ils marchent, courent, attaquent avec un geste (coup de hache, tir d'arbalète, sort, tour sur
+  soi-même, coup au sol...), accusent les coups, et tombent quand ils meurent. Les squelettes sortent de
+  terre et s'effondrent en tas d'os.
+- On les « lit » toujours aussi bien : un **voile rouge** monte pendant qu'ils préparent leur coup, un
+  **flash blanc** quand ils sont touchés, la couleur de leurs statuts, et une lueur quand un boss s'énerve.
+- Loups, golem, corbeau, spectre, élémentaires, Vampire... gardent leur forme simple (en style toon), en
+  attendant leurs modèles faits dans Blender.
+
+**Notions apprises**
+- **Un os et un « BoneAttachment3D »** : les armes des squelettes sont des fichiers à part. On les accroche
+  à l'os de la main (`handslot.r`) : le BoneAttachment3D suit cet os pendant les animations.
+- **Les scènes héritées** : le squelette « hérite » de la scène de l'ennemi de base. Il reprend tout ce
+  qu'elle contient, y compris son modèle (le barbare) ! On écrit donc `modele = null` (ou un autre modèle)
+  dans chaque scène héritée qui ne doit pas l'avoir.
+- **Garder un fichier en mémoire** : Godot oublie un fichier dès que plus rien ne s'en sert. Une
+  variable `static var` (partagée par tout le jeu) garde les modèles déjà lus : pas de nouvelle lecture
+  (ni d'à-coup) à chaque vague.
+

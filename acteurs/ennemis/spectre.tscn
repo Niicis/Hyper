@@ -22,6 +22,7 @@ radius = 0.42
 height = 1.5
 
 [node name="Spectre" instance=ExtResource("1_base")]
+modele = null
 vitesse = 2.8
 distance_attaque = 1.6
 attaque = SubResource("Attaque_griffe")

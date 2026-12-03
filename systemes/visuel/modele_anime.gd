@@ -12,6 +12,11 @@ extends Node3D
 ## Durée (s) du fondu entre deux animations (pour passer de l'une à l'autre en douceur).
 const FONDU: float = 0.12
 
+# Les fichiers de modèles déjà chargés (chemin -> PackedScene). Sans cette mémoire, Godot
+# oublierait un modèle dès que le dernier ennemi qui l'utilise disparaît, et devrait le relire
+# (un petit à-coup) à chaque nouvelle vague.
+static var _scenes_chargees: Dictionary = {}
+
 # La fiche de ce modèle.
 var description: DescriptionModele
 # Le lecteur d'animations du modèle (AnimationPlayer), s'il en a un.
@@ -35,9 +40,9 @@ var echelle_normale: Vector3 = Vector3.ONE
 # Renvoie null si la fiche est vide ou si le fichier ne se charge pas : le personnage
 # garde alors sa forme simple.
 static func creer(parent: Node3D, fiche: DescriptionModele) -> ModeleAnime:
-	if fiche == null or fiche.fichier.is_empty() or not ResourceLoader.exists(fiche.fichier):
+	if fiche == null:
 		return null
-	var scene := load(fiche.fichier) as PackedScene
+	var scene := _charger(fiche.fichier)
 	if scene == null:
 		return null
 	var instance := scene.instantiate() as Node3D
@@ -52,11 +57,25 @@ static func creer(parent: Node3D, fiche: DescriptionModele) -> ModeleAnime:
 	return modele
 
 
+# Charge un fichier de modèle (une seule fois : ensuite, il est gardé en mémoire).
+# Renvoie null si le chemin est vide ou si le fichier ne se charge pas.
+static func _charger(fichier: String) -> PackedScene:
+	if fichier.is_empty():
+		return null
+	if not _scenes_chargees.has(fichier):
+		if not ResourceLoader.exists(fichier):
+			return null
+		_scenes_chargees[fichier] = load(fichier) as PackedScene
+	return _scenes_chargees[fichier] as PackedScene
+
+
 func _preparer(instance: Node3D) -> void:
 	echelle_normale = Vector3.ONE * description.echelle
 	scale = echelle_normale
 	if description.demi_tour:
 		rotation.y = PI
+	_attacher(instance, description.objet_main_droite, description.os_main_droite)
+	_attacher(instance, description.objet_main_gauche, description.os_main_gauche)
 	_preparer_materiaux(instance)
 	# Le voile : une couleur qui ne tient pas compte de la lumière, transparente.
 	materiau_voile.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -69,6 +88,22 @@ func _preparer(instance: Node3D) -> void:
 		if lecteur.has_animation(nom):
 			lecteur.get_animation(nom).loop_mode = Animation.LOOP_LINEAR
 	_jouer(description.anim_repos, 1.0)
+
+
+# Ajoute un objet à part (une épée, un bouclier...) sur un os du squelette (une main) :
+# un BoneAttachment3D suit cet os pendant les animations, et l'objet avec lui.
+func _attacher(instance: Node3D, fichier: String, nom_os: String) -> void:
+	var scene := _charger(fichier)
+	var squelettes := instance.find_children("*", "Skeleton3D", true, false)
+	if scene == null or squelettes.is_empty():
+		return
+	var squelette := squelettes[0] as Skeleton3D
+	if squelette.find_bone(nom_os) < 0:
+		return
+	var attache := BoneAttachment3D.new()
+	attache.bone_name = nom_os
+	squelette.add_child(attache)
+	attache.add_child(scene.instantiate())
 
 
 # Chaque matériau du modèle est copié une fois, passé en style toon avec un contour,
@@ -125,13 +160,15 @@ func mettre_a_jour(delta: float, vitesse: float) -> void:
 	var nom := description.anim_repos
 	var rythme := 1.0
 	if vitesse > 0.3:
-		var seuil_course := (description.vitesse_marche + description.vitesse_course) / 2.0
-		if vitesse < seuil_course:
+		# Un grand modèle fait de grands pas : ses vitesses de référence grandissent avec lui.
+		var marche := maxf(description.vitesse_marche * description.echelle, 0.1)
+		var course := maxf(description.vitesse_course * description.echelle, 0.1)
+		if vitesse < (marche + course) / 2.0:
 			nom = description.anim_marche
-			rythme = vitesse / maxf(description.vitesse_marche, 0.1)
+			rythme = vitesse / marche
 		else:
 			nom = description.anim_course
-			rythme = vitesse / maxf(description.vitesse_course, 0.1)
+			rythme = vitesse / course
 	_jouer(nom, clampf(rythme, 0.5, 2.0))
 
 
@@ -165,6 +202,27 @@ func jouer_attaque(attaque: Attaque, vitesse_attaque: float = 1.0) -> void:
 	var moment := attaque.duree_preparation + attaque.duree_active / 2.0
 	var duree := moment / description.moment_du_coup / maxf(vitesse_attaque, 0.01)
 	jouer_action(description.animation_du_geste(attaque.geste_reel()), duree)
+
+
+# Il apparaît : son animation d'apparition (ex. un squelette qui sort de terre), sinon
+# il grandit d'un coup (après un instant), comme les formes simples.
+func apparaitre(duree: float) -> void:
+	if lecteur != null and lecteur.has_animation(description.anim_apparition):
+		jouer_action(description.anim_apparition, duree)
+		return
+	scale = echelle_normale * 0.05
+	var animation := create_tween()
+	animation.tween_interval(duree * 0.35)
+	animation.tween_property(self, "scale", echelle_normale, duree * 0.65) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+# Fait briller le modèle de cette couleur (ex. un boss énervé). force = 0 : plus de lueur.
+func faire_briller(couleur: Color, force: float) -> void:
+	for materiau in materiaux:
+		materiau.emission_enabled = force > 0.0
+		materiau.emission = couleur
+		materiau.emission_energy_multiplier = force
 
 
 # Arrête l'action en cours : il reprend tout de suite ses déplacements.

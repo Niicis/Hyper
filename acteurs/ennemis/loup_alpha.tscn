@@ -52,6 +52,7 @@ radius = 0.8
 height = 2.4
 
 [node name="LoupAlpha" instance=ExtResource("1_base")]
+modele = null
 vitesse = 4.5
 vitesse_rotation = 6.0
 couleur = Color(0.78, 0.86, 0.95, 1)

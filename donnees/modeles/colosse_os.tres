@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://2ilnq45mirvw"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/kaykit/squelette_sbire.glb"
+echelle = 1.47
+objet_main_droite = "res://modeles/kaykit/hache_squelette.glb"
+anim_mort = "Death_C_Skeletons"
+anim_apparition = "Spawn_Ground_Skeletons"

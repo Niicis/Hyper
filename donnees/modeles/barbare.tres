@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://c13oglntlct64"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/kaykit/barbare.glb"
+echelle = 0.73
+objets_caches = PackedStringArray("1H_Axe_Offhand", "Barbarian_Round_Shield", "2H_Axe", "Mug")

@@ -4,7 +4,12 @@
 - `kaykit/` : personnages des packs **KayKit** de **Kay Lousberg** (www.kaylousberg.com),
   sous licence **CC0** (domaine public : utilisables partout, même dans un jeu vendu, sans obligation
   de citer l'auteur ; on le cite quand même, par politesse). Licences d'origine : `kaykit/LICENCE_*.txt`.
-  - « KayKit : Adventurers Character Pack 1.0 » : `chevalier.glb` (le héros).
+  - « KayKit : Adventurers Character Pack 1.0 » : `chevalier.glb` (le héros), `barbare.glb` (ennemi de
+    base, boss des Ruines), `voleur_capuche.glb` (archer), `mage.glb` (M le Maudit).
+  - « KayKit Character Pack : Skeletons 1.0 » : `squelette_guerrier.glb` (squelette, Champion des
+    Ruines), `squelette_mage.glb` (nécromancien), `squelette_sbire.glb` (Colosse d'os), et leurs armes à
+    part : `lame_squelette.glb`, `hache_squelette.glb`, `baton_squelette.glb`, `bouclier_squelette.glb`
+    (posées dans la main par la fiche : `objet_main_droite` / `objet_main_gauche`).
 
 Ces modèles sont provisoires : ils seront remplacés par ceux faits dans Blender.
 

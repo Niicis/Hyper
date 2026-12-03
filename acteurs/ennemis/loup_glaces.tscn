@@ -22,6 +22,7 @@ radius = 0.32
 height = 1.3
 
 [node name="LoupDesGlaces" instance=ExtResource("1_base")]
+modele = null
 vitesse = 5.0
 vitesse_rotation = 10.0
 distance_attaque = 4.5

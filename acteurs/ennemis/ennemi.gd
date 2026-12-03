@@ -47,6 +47,9 @@ const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 ## 1,2 par défaut : +20 % pour tous les ennemis depuis l'étape 163 ; M le Maudit : 2,4 (le double).
 @export var facteur_degats: float = 1.2
 @export var couleur: Color = Color(0.75, 0.15, 0.15)
+## Son modèle 3D animé (vide, ou fichier introuvable = sa forme simple, une capsule).
+## Pas pour un fantôme transparent (opacite < 1), qui garde sa forme simple.
+@export var modele: DescriptionModele
 ## Expérience gagnée par le joueur qui le termine.
 @export var experience_donnee: float = 10.0
 ## Pièces d'or lâchées quand il est vaincu (elles volent vers le joueur).
@@ -136,6 +139,11 @@ var temps_a_l_abri: float = 0.0
 var materiau := StandardMaterial3D.new()
 # Le voile blanc posé sur le corps quand il est touché (flash), créé une seule fois.
 var materiau_flash: StandardMaterial3D = null
+# Son modèle 3D animé (null = il garde sa forme simple), et ce que le modèle a déjà joué :
+# l'état et l'attaque (pour lancer le geste d'une attaque une seule fois, à son début).
+var modele_anime: ModeleAnime = null
+var etat_anime: int = -1
+var attaque_animee: Attaque = null
 
 @onready var points_de_vie: PointsDeVie = $PointsDeVie
 @onready var corps: MeshInstance3D = $Corps
@@ -155,6 +163,13 @@ func _ready() -> void:
 		materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	# Style toon : ombres en aplats (le contour est posé par _mettre_a_jour_visuel).
 	StyleToon.rendre_toon(materiau)
+	# Son modèle 3D animé, s'il en a un (pas pour un fantôme transparent) : il remplace
+	# la forme simple, qu'on cache.
+	if opacite >= 1.0 and not intangible_pendant_preparation:
+		modele_anime = ModeleAnime.creer(self, modele)
+	if modele_anime != null:
+		corps.visible = false
+		modele_anime.montrer_objets("")
 	# On « branche » le signal « mort » des points de vie sur notre fonction _mourir.
 	points_de_vie.mort.connect(_mourir)
 	if duree_apparition > 0.0:
@@ -165,6 +180,9 @@ func _ready() -> void:
 func _commencer_apparition() -> void:
 	temps_apparition = duree_apparition
 	add_child(CercleApparition.creer(couleur.lightened(0.25), duree_apparition))
+	if modele_anime != null:
+		modele_anime.apparaitre(duree_apparition)
+		return
 	var echelle := echelle_corps
 	corps.scale = echelle * 0.05
 	var animation := create_tween()
@@ -497,6 +515,9 @@ func recevoir_coup(coup: Coup) -> void:
 		Statistiques.noter_coup_porte(coup)
 	ChiffreDegats.afficher(self, coup.degats, Color.WHITE)
 	temps_flash = 0.12
+	# Son modèle accuse le coup, s'il n'est pas en train d'attaquer.
+	if modele_anime != null and etat == Etat.POURSUITE:
+		modele_anime.jouer_action(modele.anim_touche, 0.4, false)
 	# Un coup du joueur : micro-pause (et tremblement pour un gros coup), voir Ressenti.
 	if coup.source is Joueur:
 		Ressenti.quand_coup_porte(coup)
@@ -719,7 +740,14 @@ func _mourir() -> void:
 	# Il rétrécit puis disparaît (queue_free supprime le nœud).
 	# TWEEN_PROCESS_PHYSICS : l'animation avance au rythme de la physique (plus fluide ici).
 	var animation := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	animation.tween_property(corps, "scale", Vector3(0.01, 0.01, 0.01), 0.3)
+	if modele_anime != null:
+		# Le modèle joue sa chute, puis rétrécit.
+		modele_anime.voiler(Color.TRANSPARENT)
+		modele_anime.mourir()
+		animation.tween_interval(0.7)
+		animation.tween_property(modele_anime, "scale", modele_anime.echelle_normale * 0.01, 0.3)
+	else:
+		animation.tween_property(corps, "scale", Vector3(0.01, 0.01, 0.01), 0.3)
 	animation.tween_callback(queue_free)
 
 
@@ -753,6 +781,32 @@ func _mettre_a_jour_visuel() -> void:
 	var contour_voulu: Material = StyleToon.contour() if couleur_affichee.a >= 1.0 else null
 	if materiau.next_pass != contour_voulu:
 		materiau.next_pass = contour_voulu
+	if modele_anime != null:
+		_animer_modele(teinte)
+
+
+# Le modèle 3D : le geste de chaque attaque à son début, une réaction quand il est étourdi,
+# marche/course selon sa vitesse, et un voile de couleur (alerte rouge pendant qu'il prépare
+# son coup, teinte de ses statuts, flash blanc quand il est touché).
+func _animer_modele(teinte: Color) -> void:
+	var nouvelle_attaque := etat_anime != Etat.PREPARATION or attaque_animee != attaque_en_cours
+	if etat == Etat.PREPARATION and nouvelle_attaque:
+		modele_anime.jouer_attaque(attaque_en_cours, _rythme_attaque())
+		attaque_animee = attaque_en_cours
+	elif etat == Etat.ETOURDI and etat_anime != Etat.ETOURDI:
+		modele_anime.jouer_action(modele.anim_touche, 0.5)
+	etat_anime = etat
+	var vitesse_sol := Vector2(velocity.x, velocity.z).length()
+	modele_anime.mettre_a_jour(get_physics_process_delta_time(), vitesse_sol)
+	var voile := Color.TRANSPARENT
+	if etat == Etat.PREPARATION:
+		var duree := maxf(attaque_en_cours.duree_preparation, 0.01)
+		voile = Color(COULEUR_ALERTE, 0.6 * clampf(temps_dans_etat / duree, 0.0, 1.0))
+	if teinte.a > 0.0 and voile.a < 0.35:
+		voile = Color(teinte, 0.35)
+	if temps_flash > 0.0:
+		voile = Color(1.0, 1.0, 1.0, 0.7)
+	modele_anime.voiler(voile)
 
 
 # Le voile blanc du flash : un matériau qui ne tient pas compte de la lumière (« unshaded »),

@@ -9,7 +9,7 @@ extends Resource
 
 ## Le geste du personnage (son animation) quand il lance ce coup. Chaque modèle 3D dit quelle
 ## animation correspond à chaque geste (voir DescriptionModele).
-enum Geste { AUTOMATIQUE, TAILLE, BALAYAGE, ESTOC, TOURNOIEMENT, LANCER, ECRASEMENT }
+enum Geste { AUTOMATIQUE, TAILLE, BALAYAGE, ESTOC, TOURNOIEMENT, LANCER, ECRASEMENT, INVOCATION }
 
 # Rayon approximatif d'un personnage : une cible est touchée dès que son
 # bord entre dans la zone, pas seulement son centre.

@@ -458,6 +458,11 @@ func _multiplicateur_degats_recus(coup: Coup) -> float:
 		var bonus := (coup.source as Joueur).bonus_degats_par_cumul
 		for cle: Variant in bonus:
 			facteur *= 1.0 + float(bonus[cle]) * statuts.cumuls_de(cle as Statut)
+		# Ex. le Coup de grâce : dégâts × 2 s'il est étourdi.
+		var contre := (coup.source as Joueur).multiplicateurs_contre_statut
+		for tag: StringName in contre:
+			if statuts.a_le_statut(tag):
+				facteur *= float(contre[tag])
 	return facteur
 
 

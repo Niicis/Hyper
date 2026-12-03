@@ -173,7 +173,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - 💨 **Vent** : Œil du cyclone, Roulade tempête, Plume du vent, Aimant brutal, Siphon ;
 - ⚡ **Foudre** : Arc électrique, Conducteur, Boucle d'Enel, Mjölnir ;
 - **Neutre** : Baguette vorace, Baume du guérisseur, Coupe du vainqueur, Éclat de rage, Gantelets de force,
-  Lentille du mage, Marteau sonnant, Parchemin d'écho, Sablier ensorcelé, Sangsue.
+  Lentille du mage, Marteau sonnant, Parchemin d'écho, Sablier ensorcelé, Sangsue, Coup de grâce.
 
 | Objet | Catégorie | Effet | Prix |
 |---|---|---|---|
@@ -183,6 +183,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 🩸 Sangsue | Effet déclenché | Chaque malus posé sur un ennemi (brûlure, charge de foudre, étourdissement) rend **1 PV**, et (étape 54) **chaque dégât qu'un malus inflige ensuite** (chaque seconde de brûlure) rend aussi **1 PV** | 90 |
 | ⚡ Arc électrique | Effet déclenché | Toucher un ennemi chargé de foudre : les **2 ennemis les plus proches** de lui subissent **5 dégâts** (étape 169 ; avant : le plus proche, 1 dégât par charge ; sans étourdir, sans réaction en chaîne) | 90 |
 | 📿 Boucle d'Enel (étape 170, demande du 03/12/2026) | Effet déclenché | Chaque ennemi que le joueur **étourdit** lui donne **+10 % de vitesse d'attaque** pendant **5 s** (statut « Boucle d'Enel », **3 cumuls** au plus = +30 % ; chaque étourdissement relance les 5 s) | 80 |
+| ☠ Coup de grâce (étape 175, demande du 03/12/2026) | Neutre | Les coups du joueur font **2 fois plus de dégâts** aux ennemis **étourdis** (statut Étourdi ; pas Sonné, ni les dégâts dans le temps) | 90 |
 | 🌩 Mjölnir (étape 170, demande du 03/12/2026) | Effet déclenché | Chaque ennemi que le joueur **étourdit** reçoit **un éclair** (une fois par étourdissement) : **30 dégâts + 1 charge de foudre** (coup du joueur, partie -1 ; `donnees/attaques/eclair.tres`) | 90 |
 | ⏳ Braises tenaces | Élémentaire | Brûlure +2 s | 70 |
 | ⌛ Sablier ensorcelé | Élémentaire | Les malus posés sur les ennemis (brûlure, charges de foudre, mouillé) **durent deux fois plus longtemps** ; **pas les étourdissements** depuis l'étape 174 | 100 |
@@ -255,7 +256,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   salle d'essai). Ce qui était déjà acheté reste acquis.
   | Chose | Exploit |
   |---|---|
-  | Coupe du vainqueur, Œil du cyclone, Roulade tempête, Braises tenaces, Conducteur, Siphon, Boucle d'Enel, Mjölnir (35 Essence) | aucun (dès le départ) |
+  | Coupe du vainqueur, Œil du cyclone, Roulade tempête, Braises tenaces, Conducteur, Siphon, Boucle d'Enel, Mjölnir, Coup de grâce (35 Essence) | aucun (dès le départ) |
   | Arme de jet (Kunai explosif) | vaincre un boss ou un mini-boss |
   | Sort Bourrasque | repousser ou attirer 50 ennemis |
   | Sort Surcharge | poser 100 charges de foudre |

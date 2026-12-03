@@ -82,6 +82,9 @@ var facteur_or: float = 1.0
 # ex. charges de foudre : 0,03 = +3 % par charge : Champ électrique).
 var reductions_selon_statut: Dictionary = {}
 var bonus_degats_par_cumul: Dictionary = {}
+# Les coups du joueur font plus de dégâts aux ennemis qui portent ce statut
+# ({ tag -> multiplicateur }, ex. { &"etourdi": 2.0 } : objet Coup de grâce, étape 175).
+var multiplicateurs_contre_statut: Dictionary = {}
 # Points de vie rendus EN PLUS à chaque soin reçu (objet « Baume du guérisseur »).
 var soin_en_plus: float = 0.0
 # PV en plus rendus par chaque orbe d'eau ramassée (amélioration Ressac 2 : +1).

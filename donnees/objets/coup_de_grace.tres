@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ObjetDegatsContreStatut" format=3 uid="uid://b80xvs1ls6ep"]
+
+[ext_resource type="Script" uid="uid://c6h85yqbx6jt1" path="res://systemes/objets/objet_degats_contre_statut.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://c8siwoosm41kr" path="res://donnees/statuts/etourdi.tres" id="2_ref"]
+
+[resource]
+script = ExtResource("1_script")
+statut = ExtResource("2_ref")
+multiplicateur = 2.0
+prix = 90
+nom = "Coup de grâce"
+description = "Tes coups font deux fois plus de dégâts aux ennemis étourdis."
+couleur = Color(0.8, 0.8, 0.85, 1)
+icone = "☠"

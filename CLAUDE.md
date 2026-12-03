@@ -246,6 +246,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Supersub (Vent + Foudre) : `AmeliorationSupersub` (réglages + crochets `quand_statut_pose` / `quand_coup_porte`,
   `appliquer()` ajoute au joueur le nœud `EtatSupersub`, `acteurs/effets/etat_supersub.gd`, `EtatSupersub.de(joueur)`) ;
   cumuls = statut `supersub.tres` sur le joueur ; lames = `lame_eclair.tres` / `lame_vent.tres` (coups à partie -1).
+- Dégâts contre un statut : `ObjetDegatsContreStatut` (Coup de grâce, × 2 sur les étourdis) →
+  `Joueur.multiplicateurs_contre_statut` (tag -> facteur), lu par `Ennemi._multiplicateur_degats_recus()`.
+  Micro-pause plus douce pour une attaque : `Attaque.facteur_ressenti` (Éclair 0,6), lu par `Ressenti`.
 - Sort à plusieurs utilisations : `Sort.utilisations` (`LanceurSort.charges` / `charges_max()`) ; objets :
   `LanceurSort.ajouter_utilisations()` (seulement si `Sort.est_offensif()`, ex. `ObjetUtilisationSort`).
 - Sort d'amélioration : `Sort.statut_lanceur` (attaque vide), posé sur le joueur. `Statut.facteur_vitesse`

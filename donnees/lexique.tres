@@ -80,7 +80,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Étourdi"
 icone = ""
-texte = "Il ne bouge plus et n'attaque plus (5 charges de foudre, ou le Coup de pommeau de l'épée). Ensuite, l'ennemi « Résiste » aux étourdissements pendant 10 s. Toi aussi, tu peux être étourdi, si les élémentaires de foudre te chargent."
+texte = "Il ne bouge plus et n'attaque plus (5 charges de foudre, ou le Coup de pommeau de l'épée). Ensuite, l'ennemi « Résiste » aux étourdissements pendant 10 s. Toi aussi, tu peux être étourdi, si les élémentaires de foudre te chargent. L'objet Coup de grâce double les dégâts de tes coups sur un ennemi étourdi."
 
 [sub_resource type="Resource" id="Entree_10"]
 script = ExtResource("2_entree")

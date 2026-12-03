@@ -3162,3 +3162,16 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   facteur du Marteau sonnant ; seuls les autres malus arrivent à la ligne suivante (celle du Sablier).
 - **Un réglage par attaque** : `facteur_ressenti` (1 par défaut) permet d'adoucir la micro-pause d'une seule
   attaque (l'Éclair) sans changer celle des autres.
+
+## Étape 175 : l'objet Coup de grâce
+
+**Ce qu'on a fait**
+- Nouvel objet **neutre ☠ Coup de grâce** (90 or, 35 Essence chez la Collectionneuse) : tes coups font
+  **2 fois plus de dégâts aux ennemis étourdis**.
+
+**Notions apprises**
+- **Ranger un réglage chez le joueur, le lire chez l'ennemi** : l'objet écrit `{ "etourdi": 2 }` dans une
+  liste du joueur (`multiplicateurs_contre_statut`). Quand un ennemi reçoit un coup, il regarde cette liste
+  et, s'il porte le statut, multiplie les dégâts. L'objet n'a donc rien à faire pendant le combat.
+- **Un dictionnaire** associe des clés à des valeurs (`{ clé: valeur }`), comme un petit carnet : ici,
+  le nom d'un statut → le multiplicateur de dégâts.

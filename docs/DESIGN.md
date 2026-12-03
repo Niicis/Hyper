@@ -371,6 +371,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Amélioration | Demande | Effet |
   |---|---|---|
   | 🌊 Ressac | l'eau | Chaque ennemi touché par l'**attaque chargée** laisse une **orbe d'eau** |
+  | 🌊 Ressac 2 (étape 152, après Ressac) | l'eau | Chaque **orbe d'eau ramassée** soigne de **1 PV de plus** |
   | ✨ Pas de l'éclair | la foudre | La roulade revient **30 % plus vite** ; chaque roulade pose **1 charge de foudre** sur l'ennemi le plus proche (10 m) |
   | 💎 Marée haute (étape 114) | l'eau | Les **gouttes** et les **orbes d'eau** font **+20 % de dégâts** |
   | ☀ Fournaise (étape 114) | le feu | La **brûlure** fait **+20 % de dégâts** |
@@ -413,7 +414,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 💨 Vent arrière | Combo de vent |
   | 🪓 Coupe-vent | Estoc de vent |
   | 💜 Haute tension | **⚡ Foudre niveau 5** (étape 151 ; avant : 2 bonus de foudre) |
-  | Combo d'eau / de feu / de foudre 2, puis 3 | le niveau d'avant du même combo |
+  | Combo d'eau / de feu / de foudre 2 | le niveau 1 du même combo |
+  | Combo d'eau / de feu / de foudre 3 | le niveau 2 du même combo **+ niveau 5 de cet élément** (étape 152) |
+  | 🌊 Ressac 2 | Ressac |
   Sont disponibles dès le départ : Vigueur, Puissance, Agilité, Concentration, et les 3 bonus de base de
   chaque élément (combo, attaque chargée, spéciale). Deux sortes de prérequis (réglages `Bonus`, groupe
   « Prérequis ») : un bonus précis pris N fois, ou un **niveau d'élément** (souple : valable pour toutes
@@ -437,7 +440,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | Élément | Effet sur la cible touchée |
 |---|---|
 | **Feu** | **Brûlure** : chaque coup ajoute **1 cumul (10 au plus)** ; **1,5 dégât par seconde par cumul** (étape 140, divisé par 2 ; 3 entre les étapes 66 et 140, 5 avant : 3 cumuls = 4,5/s, 10 cumuls = 15/s), pendant 3 s (un nouveau coup relance les 3 s ; tous les cumuls partent ensemble à la fin). Le mini-boss aussi est limité à 10 cumuls. |
-| **Eau** (étape 21) | **Mouillé** : 1 cumul par coup (**5 au plus**, s'efface après 4 s sans coup). À **5 cumuls**, ou quand un ennemi mouillé **meurt**, il lâche **une goutte par cumul** : elles flottent 0,5 s puis foncent sur les ennemis les plus proches (6 dégâts chacune ; sur lui-même s'il est seul). **Tous les 5 coups d'eau**, une **orbe d'eau** apparaît entre l'ennemi touché et le joueur : le joueur qui la ramasse regagne **2 PV** (8 avant l'étape 40, 4 avant l'étape 83), l'ennemi qui la touche subit **12 dégâts**. Elle n'est **active qu'1 s après son apparition** (elle grossit pendant ce temps) et s'évapore après **15 s** (10 avant l'étape 56). |
+| **Eau** (étape 21) | **Mouillé** : 1 cumul par coup (**5 au plus**, s'efface après 4 s sans coup). À **5 cumuls**, ou quand un ennemi mouillé **meurt**, il lâche **une goutte par cumul** : elles flottent 0,5 s puis foncent sur les ennemis les plus proches (6 dégâts chacune ; sur lui-même s'il est seul). **Tous les 5 coups d'eau**, une **orbe d'eau** apparaît entre l'ennemi touché et le joueur : le joueur qui la ramasse regagne **1 PV** (8 avant l'étape 40, 4 avant l'étape 83, 2 avant l'étape 152 ; **+1 avec Ressac 2**), l'ennemi qui la touche subit **12 dégâts**. Elle n'est **active qu'1 s après son apparition** (elle grossit pendant ce temps) et s'évapore après **15 s** (10 avant l'étape 56). |
 | **Vent** | **Gros recul** : chaque coup repousse l'ennemi bien plus loin (+10 de recul). Pas de statut. **Sur le combo** (étape 94) : les coups **avant le dernier attirent** l'ennemi vers le joueur (environ 1 m), le **dernier le repousse** (gros recul). |
 | **Foudre** | **1 charge de foudre** par coup. À **5 charges**, la cible est **étourdie 1 s** (elle ne bouge plus et n'attaque plus) et les charges disparaissent. Les charges s'effacent après 4 s sans nouveau coup. |
 - Les éléments, les statuts et les bonus sont des fichiers de données (`donnees/elements/`,
@@ -573,7 +576,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   `generaux_en_attente`).
 - **Boss et mini-boss vaincus** (étape 93) : toutes les créatures qu'ils ont invoquées **s'effondrent avec eux**.
   **Boss de monde** (étape 105) : sa mort **termine la salle** : tous les ennemis encore présents s'effondrent.
-- **PV doublés à l'étape 84, puis +20 % à l'étape 123** (champion 1080, loup alpha 1368, colosse 1800, loup-garou 3240, Vampire 3600, M le Maudit 1200) ; les chiffres plus bas peuvent être ceux d'avant.
+- **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152** (champion 1296, loup alpha 1642, colosse 2160, loup-garou 3888, Vampire 4320, M le Maudit 1440 ; ennemi de base 115, archer 72, golem 346) ; les chiffres plus bas peuvent être ceux d'avant.
 - (Étape 70) Tous les boss et mini-boss ont **50 % de PV en plus** et se déplacent **environ 25 % plus vite**.
 - Plus grand, **750 points de vie** (500 avant l'étape 70), rapporte 100 points d'expérience.
 - **Pas interrompu par les coups** et presque pas repoussé.
@@ -591,7 +594,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
     Elles ne rapportent pas d'Essence ; il faut aussi les vaincre pour gagner.
 
 ### Boss du Glacier : le loup-garou (étape 23)
-- **PV doublés à l'étape 84, puis +20 % à l'étape 123** (champion 1080, loup alpha 1368, colosse 1800, loup-garou 3240, Vampire 3600, M le Maudit 1200) ; les chiffres plus bas peuvent être ceux d'avant.
+- **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152** (champion 1296, loup alpha 1642, colosse 2160, loup-garou 3888, Vampire 4320, M le Maudit 1440 ; ennemi de base 115, archer 72, golem 346) ; les chiffres plus bas peuvent être ceux d'avant.
 - Énorme et velu (brun-gris), **1350 PV** (900 avant l'étape 70), rapporte 150 d'expérience, 60 or et **25 Essence**.
   Comme le mini-boss : pas interrompu par les coups, presque pas repoussé, 4 fois plus de cumuls
   pour l'étourdir.
@@ -620,7 +623,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
     l'horizontale** ; en retombant il s'**écrase** un instant puis reprend sa forme.
 
 ### Boss de la Crypte : le Vampire (étape 55)
-- **PV doublés à l'étape 84, puis +20 % à l'étape 123** (champion 1080, loup alpha 1368, colosse 1800, loup-garou 3240, Vampire 3600, M le Maudit 1200) ; les chiffres plus bas peuvent être ceux d'avant.
+- **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152** (champion 1296, loup alpha 1642, colosse 2160, loup-garou 3888, Vampire 4320, M le Maudit 1440 ; ennemi de base 115, archer 72, golem 346) ; les chiffres plus bas peuvent être ceux d'avant.
 - Pâle, avec une cape rouge sombre ; **1500 PV** (1000 avant l'étape 70), rapporte 180 d'expérience, 70 or et **30 Essence**.
   Comme les autres boss : pas interrompu par les coups, presque pas repoussé.
 - Trois attaques (choisies le 30/11/2026) :

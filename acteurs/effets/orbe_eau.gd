@@ -11,8 +11,9 @@ extends Area3D
 
 const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 
-## Points de vie rendus au joueur qui la ramasse (8 avant l'étape 40, 4 avant l'étape 83).
-@export var soin: float = 2.0
+## Points de vie rendus au joueur qui la ramasse (8 avant l'étape 40, 4 avant l'étape 83,
+## 2 avant l'étape 152). L'amélioration Ressac 2 en ajoute (Joueur.soin_orbes_en_plus).
+@export var soin: float = 1.0
 ## Le coup reçu par l'ennemi qui la touche.
 @export var attaque: Attaque
 ## Temps (s) avant qu'elle s'évapore (10 avant l'étape 56).
@@ -58,7 +59,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _soigner(joueur: Joueur) -> void:
-	var rendu := joueur.soigner(soin)
+	var rendu := joueur.soigner(soin + joueur.soin_orbes_en_plus)
 	Exploits.ajouter("orbes_eau_ramassees")
 	Exploits.ajouter("soins_orbes_eau", rendu)
 	if rendu > 0.0:

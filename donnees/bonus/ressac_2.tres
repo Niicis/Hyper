@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AmeliorationSoinOrbes" format=3 uid="uid://dbq8w2rkakgxd"]
+
+[ext_resource type="Script" uid="uid://bb0b6llgagx1j" path="res://systemes/objets/amelioration_soin_orbes.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://dwv2lcxb6vsd5" path="res://donnees/bonus/ressac.tres" id="3_ref"]
+
+[resource]
+script = ExtResource("1_script")
+element_requis = ExtResource("2_ref")
+bonus_requis = ExtResource("3_ref")
+soin_en_plus = 1.0
+nom = "Ressac 2"
+description = "Chaque orbe d'eau que tu ramasses te soigne de 1 PV de plus."
+couleur = Color(0.3, 0.6, 1, 1)
+icone = "🌊"

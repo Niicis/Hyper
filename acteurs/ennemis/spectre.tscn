@@ -40,4 +40,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
 mesh = SubResource("CapsuleMesh_spectre")
 
 [node name="PointsDeVie" parent="."]
-maximum = 84.0
+maximum = 101.0

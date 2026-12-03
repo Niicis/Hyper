@@ -12,3 +12,5 @@ partie = 0
 nom = "Combo de feu 3"
 description = "Chaque coup du combo pose 1 Brûlure (le dernier en pose toujours 2)."
 couleur = Color(1, 0.42, 0.12, 1)
+element_des_bonus_requis = ExtResource("2_ref")
+nombre_bonus_element_requis = 5

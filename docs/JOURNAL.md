@@ -2723,3 +2723,19 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **`slice()`** : `liste.slice(n)` renvoie la liste à partir de la case n (ici, le dernier coup seul).
 - **Corriger une hypothèse cachée** : `Arme.elements_de_la_partie()` ne regardait que le 1er coup.
   Maintenant qu'un élément peut n'être que sur le dernier, elle réunit ceux de tous les coups.
+
+## Étape 152 : orbes d'eau, Ressac 2, Combo 3 et ennemis plus solides
+
+**Ce qu'on a fait**
+- Une **orbe d'eau** ramassée soigne maintenant de **1 PV** (2 avant).
+- Nouvelle amélioration **🌊 Ressac 2** (après Ressac) : chaque orbe d'eau soigne de **1 PV de plus**.
+- Les cartes **Combo d'eau 3, Combo de feu 3 et Combo de foudre 3** demandent aussi le **niveau 5** de
+  leur élément.
+- Les **points de vie de tous les ennemis** augmentent encore de **20 %** (boss compris).
+
+**Notions apprises**
+- **`super()` dans une fonction remplacée** : `AmeliorationSoinOrbes.appliquer()` appelle d'abord
+  `super(joueur)` (ce que fait toute amélioration : rejoindre les objets du joueur), puis ajoute son
+  effet (`joueur.soin_orbes_en_plus += 1`).
+- **Deux prérequis à la fois** : un bonus précis (Combo 2) ET un niveau d'élément (5). Les deux doivent
+  être remplis.

@@ -45,4 +45,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
 mesh = SubResource("CapsuleMesh_necro")
 
 [node name="PointsDeVie" parent="."]
-maximum = 96.0
+maximum = 115.0

@@ -83,6 +83,8 @@ var reductions_selon_statut: Dictionary = {}
 var bonus_degats_par_cumul: Dictionary = {}
 # Points de vie rendus EN PLUS à chaque soin reçu (objet « Baume du guérisseur »).
 var soin_en_plus: float = 0.0
+# PV en plus rendus par chaque orbe d'eau ramassée (amélioration Ressac 2 : +1).
+var soin_orbes_en_plus: float = 0.0
 # L'or de la partie (il repart à zéro à chaque partie).
 var or_possede: int = 0
 # Vitesse due à un coup reçu ; elle diminue toute seule.

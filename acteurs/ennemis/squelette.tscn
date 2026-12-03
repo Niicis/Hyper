@@ -34,4 +34,4 @@ nom_bestiaire = "Squelette"
 mesh = SubResource("CapsuleMesh_squelette")
 
 [node name="PointsDeVie" parent="."]
-maximum = 53.0
+maximum = 64.0

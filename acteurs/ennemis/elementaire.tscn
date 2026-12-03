@@ -64,7 +64,7 @@ mesh = SubResource("BoxMesh_yeux")
 
 [node name="PointsDeVie" type="Node" parent="."]
 script = ExtResource("3_pv")
-maximum = 120.0
+maximum = 144.0
 
 [node name="VisuelArc" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)

@@ -197,6 +197,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `facteur_vitesse_roulade`, lu par `Roulade.duree_reelle()` ; `duree_en_cours`). `Sort.lancable_a_tout_moment`
   (Bourrasque : pendant roulade/attaque, sans `interrompre()`). Niveau d'élément : + objets de la famille.
   `Bonus.bonus_incompatibles` (écrit d'UN seul côté, vérifié dans les 2 sens ; Doux foyer ↔ Combustion).
+  Réactions élémentaires : `ReactionElementaire` (`donnees/reactions/`, `Element.reactions`, essayées par
+  `Ennemi._declencher_reactions()` avant les dégâts) ; Tornade de fuego = `TornadeFeu` (`acteurs/effets/`,
+  groupe `TornadeFeu.GROUPE`, `pousser()` appelé par `combat_joueur._toucher_les_cibles()` et
+  `lanceur_sort._frapper_zone()` : toute nouvelle façon de frapper une zone doit l'appeler aussi).
   Crochet `quand_joueur_touche(joueur, attaquant, degats)` (via `Objet.notifier_joueur_touche()`, appelé par
   `Joueur.recevoir_coup` si la source est un `Ennemi`) ; `AmeliorationStatutZone` (Doux foyer → Bouclier de feu),
   `AmeliorationRiposte` (Doux foyer 2). `Statut.facteur_degats_infliges` (coups du joueur, `preparer_coup`),

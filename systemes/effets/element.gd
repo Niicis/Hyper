@@ -25,6 +25,9 @@ extends Resource
 ## La zone que laisse au sol une attaque « qui laisse une zone » quand elle porte cet élément
 ## (ex. le feu : une zone qui brûle les ennemis ; voir Attaque.laisse_zone_element).
 @export var scene_zone: PackedScene
+## Les RÉACTIONS que déclenchent les coups de cet élément sur un ennemi qui porte beaucoup
+## de cumuls d'un autre statut (ex. le vent : la Tornade de fuego, sur 10 Brûlures ou plus).
+@export var reactions: Array[ReactionElementaire] = []
 
 @export_group("Orbes")
 ## Si renseigné : tous les « Coups Par Orbe » coups de cet élément qui touchent, une orbe

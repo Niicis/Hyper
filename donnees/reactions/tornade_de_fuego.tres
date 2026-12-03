@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ReactionElementaire" format=3 uid="uid://bmpclxackaetc"]
+
+[ext_resource type="Script" uid="uid://ci6xmts6fp247" path="res://systemes/effets/reaction_elementaire.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://nq58lw2g6byx" path="res://donnees/statuts/brulure.tres" id="2_brulure"]
+[ext_resource type="PackedScene" uid="uid://dimomirybidrh" path="res://acteurs/effets/tornade_feu.tscn" id="3_tornade"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Tornade de fuego"
+statut_requis = ExtResource("2_brulure")
+cumuls_requis = 10
+scene_effet = ExtResource("3_tornade")
+duree_par_cumul = 0.5
+degats_par_cumul = 10.0

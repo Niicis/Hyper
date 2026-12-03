@@ -2822,3 +2822,25 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   prévient tous ses objets quand un ennemi le frappe ; seul Doux foyer 2 y réagit pour l'instant.
 - **Lire une classe interne d'un autre script** : `Statuts.StatutActif` (le petit paquet qui décrit un
   statut actif) sert au joueur pour compter ses Épines.
+
+## Étape 157 : la Tornade de fuego
+
+**Ce qu'on a fait**
+- **🌪 Tornade de fuego** (réaction élémentaire, toujours active) : un coup de **vent** sur un ennemi qui a
+  **10 Brûlures ou plus** consomme ses Brûlures et fait naître une **tornade de feu** : 0,5 s et
+  10 dégâts par seconde **par Brûlure consommée**. Les attaques qui déplacent les ennemis la poussent.
+- Les **échos de la Bourrasque** continuent pendant une roulade ou une attaque.
+
+**Notions apprises**
+- **Une ressource qui décrit une règle** : `ReactionElementaire` (« tel statut, tant de cumuls → tel
+  effet »). La Tornade de fuego est un fichier `.tres` rangé dans la liste `reactions` du vent. Une autre
+  réaction (ex. eau + foudre) = un nouveau fichier, et peut-être une nouvelle scène d'effet.
+- **`call("preparer", ...)`** : la réaction ne sait pas quelle sorte d'effet elle crée ; elle appelle une
+  fonction par son nom. Il suffit que la racine de la scène ait une fonction `preparer`.
+- **Un groupe pour être trouvé** : la tornade est dans le groupe `tornades`. Les attaques du joueur cherchent
+  déjà leurs cibles dans le groupe `ennemis` avec `trouver_cibles()` : on réutilise la même fonction avec
+  le groupe `tornades` pour savoir quelles tornades sont dans la zone d'une attaque.
+- **Freiner une vitesse** : `recul.move_toward(Vector3.ZERO, FREINAGE * delta)` rapproche la vitesse de
+  zéro un peu à chaque image : la tornade glisse puis s'arrête, comme un ennemi repoussé.
+- **`clampf`** : garder une valeur entre deux bornes (ici, la tornade reste sur le sol de la salle).
+

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dimomirybidrh"]
+
+[ext_resource type="Script" uid="uid://c6o2d0hp8l1um" path="res://acteurs/effets/tornade_feu.gd" id="1_script"]
+
+[node name="TornadeFeu" type="Node3D"]
+script = ExtResource("1_script")

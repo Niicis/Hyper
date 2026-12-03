@@ -246,6 +246,9 @@ func _frapper_zone(
 			coup.degats *= multiplicateur
 			joueur.preparer_coup(coup, -1, 0)
 			cible.call("recevoir_coup", coup)
+	# Les tornades de feu dans la zone sont poussées aussi (la Bourrasque les chasse).
+	for tornade in attaque.trouver_cibles(joueur, direction, TornadeFeu.GROUPE):
+		(tornade as TornadeFeu).pousser(joueur, attaque, -1, 0)
 	visuel_arc.montrer(attaque, opacite)
 	temps_visuel = 0.3
 
@@ -257,8 +260,12 @@ func _mettre_a_jour_echos(delta: float) -> void:
 	if sort == null or sort.attaque_echo == null or joueur.est_mort:
 		echos_restants = 0
 		return
-	# En roulade ou étourdi : le vent attend (il reprend juste après).
-	if not joueur.peut_agir():
+	# Étourdi : le vent attend (il reprend juste après). En roulade ou en attaque aussi, sauf
+	# pour un sort qui se lance à tout moment (la Bourrasque) : ses échos continuent.
+	if sort.lancable_a_tout_moment:
+		if joueur.statuts.est_immobilise():
+			return
+	elif not joueur.peut_agir():
 		return
 	temps_avant_echo -= delta
 	if temps_avant_echo <= 0.0:

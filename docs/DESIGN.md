@@ -466,6 +466,18 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
     qui ont déjà au moins 1 charge de foudre**, à n'importe quelle distance, et leur ajoute **1 charge**
     (sans dégâts ; à 5 charges, l'ennemi est étourdi comme d'habitude).
 - **Réaction feu + foudre : aucune pour l'instant**, reportée au peaufinage (`docs/PEAUFINAGE.md`).
+- **Réactions élémentaires (étape 157, demande du 03/12/2026)** : un coup d'un élément sur un ennemi qui porte
+  beaucoup de cumuls d'un statut **consomme** ces cumuls et fait apparaître un effet. Toujours actives
+  (pas besoin de bonus). Rangées dans l'élément qui les déclenche (`Element.reactions`).
+  - **🌪 Tornade de fuego** (vent sur feu) : un coup de **vent** du joueur (attaque, sort, projectile) sur un
+    ennemi qui a **10 Brûlures ou plus** retire toutes ses Brûlures ; une **tornade de feu** naît à cet
+    endroit (même si ce coup l'achève). Elle dure **0,5 s par Brûlure consommée** et inflige, **chaque
+    seconde** (dès son apparition), **10 dégâts par Brûlure consommée** (× Maîtrise élémentaire) aux ennemis
+    à **1,6 m**. Ex. 10 Brûlures : 5 s, 100 dégâts par seconde. Elle ne bouge pas seule, mais les attaques du
+    joueur qui **déplacent** les ennemis (Bourrasque et ses échos, coups de vent, gros reculs) la **poussent**
+    de la même façon (les premiers coups du combo du vent l'**attirent**) ; elle reste sur le sol de la salle.
+- **Échos de la Bourrasque (étape 157)** : comme la Bourrasque se lance à tout moment, ses échos continuent
+  pendant une roulade ou une attaque (ils n'attendent que si le joueur est étourdi).
 
 ### Déroulement d'une partie
 - Depuis le hub, le portail lance une partie, qui traverse **trois mondes** (étapes 20 et 36) :

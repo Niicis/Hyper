@@ -206,7 +206,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   éléments posés : `BonusElement._elements_poses()`), débloquée si `Bonus.combinaison_debloquee(joueur, element)` (static ; ne pas faire
   dépendre `element.gd` de `Bonus`/`Joueur`), cartes = `BonusElement` (filtrées par `est_disponible`) et
   `Amelioration` (`a_l_element_requis`), annoncée par `Hud._mettre_en_avant_les_combinaisons()` ; ex.
-  `vents_ardents.tres` (Feu + Vent), `njord.tres` (Eau + Vent). Réactions élémentaires : `ReactionElementaire` (`donnees/reactions/`,
+  `vents_ardents.tres` (Feu + Vent), `njord.tres` (Eau + Vent), `aquafulgur.tres` (Eau + Foudre). Réactions élémentaires : `ReactionElementaire` (`donnees/reactions/`,
   `element_declencheur` ; `preparer(joueur, duree, degats, statut, taille)` de l'effet, taille = cumuls /
   `cumuls_requis`), données par une carte `AmeliorationReaction`, essayées par
   `Ennemi._declencher_reactions()` avant les dégâts ; Tempête de fuego = `TornadeFeu` (`acteurs/effets/`,
@@ -239,7 +239,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Éclair (30 dégâts + 1 charge de foudre, `donnees/attaques/eclair.tres`) : `Eclair.frapper(joueur, cible,
   attaque, depart)`, `Eclair.depuis_le_ciel()`, `Eclair.ennemi_au_hasard()` (`acteurs/effets/eclair.gd`).
   `ObjetStatutPose` (quand le joueur pose un statut, ex. Étourdi : statut sur le joueur et/ou éclair,
-  via `call_deferred`) : Boucle d'Enel, Mjölnir.
+  via `call_deferred`) : Boucle d'Enel, Mjölnir. Kirin : `AmeliorationKirin` (réglages seuls), lue par
+  l'orbe (`OrbeEau._kirin()` dans `lanceur.objets`) ; `OrbeEau._apres_contact()` remplace `queue_free()`
+  après un soin ou un coup (vies, charges, pause).
 - Sort à plusieurs utilisations : `Sort.utilisations` (`LanceurSort.charges` / `charges_max()`) ; objets :
   `LanceurSort.ajouter_utilisations()` (seulement si `Sort.est_offensif()`, ex. `ObjetUtilisationSort`).
 - Sort d'amélioration : `Sort.statut_lanceur` (attaque vide), posé sur le joueur. `Statut.facteur_vitesse`

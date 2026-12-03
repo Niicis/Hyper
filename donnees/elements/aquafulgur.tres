@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Element" format=3 uid="uid://bb5lhmsqk1es8"]
+
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="2_eau"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="3_foudre"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Aquafulgur"
+couleur = Color(0.3, 0.6, 1, 1)
+icone = "💧⚡"
+description = "Combinaison élémentaire de l'Eau et de la Foudre, proposée quand tu atteins le niveau 10 en Eau ET en Foudre. Ses cartes posent les deux à la fois (chaque coup mouille et charge de foudre) ; Kirin rend tes orbes d'eau électriques."
+composants = Array[Resource]([ExtResource("2_eau"), ExtResource("3_foudre")])
+niveau_requis_composants = 10
+couleur_secondaire = Color(0.7, 0.6, 1, 1)

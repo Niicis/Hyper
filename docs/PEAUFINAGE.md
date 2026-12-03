@@ -183,6 +183,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   ennemi déplacé donne un Vent arrière, donc +1 s : un joueur qui se bat au vent peut faire durer le typhon
   très longtemps (à surveiller). Les orbes ne soignent pas pendant le typhon. Les orbes créées par le sort
   lui-même (Torrent) ne sont pas capturées par ce lancer, seulement par le suivant.
+- Kirin (étape 171) : une orbe peut maintenant soigner 3 fois (3 contacts) : le soin des orbes est donc
+  triplé avec Kirin. La pause d'1 s entre deux contacts est à régler à l'usage.
 - Njord (étape 168) : comme les Vents ardents, il faut le niveau 10 en Vent, soit presque toutes les cartes
   et objets du vent.
 - Vagues pressées (étape 163) : 17 s avant la vague suivante (7 s avant l'étape 169), et ennemis +20 % de dégâts : à vérifier en partie

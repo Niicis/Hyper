@@ -3083,3 +3083,23 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   milieu d'une opération (ici, la pose de l'étourdissement) qu'il ne faut pas perturber.
 - **Une classe de fonctions `static`** : `Eclair` n'est pas un objet posé dans la scène ; on l'appelle
   directement (`Eclair.frapper(...)`), comme une boîte à outils.
+
+## Étape 171 : la combinaison Aquafulgur (Eau + Foudre) et Kirin
+
+**Ce qu'on a fait**
+- 3e **combinaison élémentaire** : **💧⚡ Aquafulgur**, débloquée au **niveau 10 en Eau ET en Foudre**. Ses
+  3 cartes (Combo, Tourbillon et Estoc d'Aquafulgur) mouillent ET chargent de foudre (2 de chaque au dernier
+  coup).
+- Sa carte d'amélioration **🐉 Kirin** : les orbes d'eau ont **3 vies**. Chaque contact (toi : soin ; un
+  monstre : dégâts) leur enlève 1 vie et leur donne **1 charge de foudre**. Au **3e contact**, l'orbe lance un
+  **éclair** sur un ennemi au hasard (30 dégâts, 1 charge de foudre) puis disparaît. Entre deux contacts :
+  1 s de pause.
+
+**Notions apprises**
+- **Remplacer une action par une fonction** : avant, l'orbe faisait `queue_free()` (« disparais ») après
+  un soin ou un coup. Maintenant elle appelle `_apres_contact()`, qui décide : disparaître (sans Kirin),
+  ou perdre une vie, gagner une charge, lancer l'éclair...
+- **Chercher une carte dans les objets du joueur** : `for objet in joueur.objets: if objet is
+  AmeliorationKirin`. Le mot `is` teste « est-ce une chose de ce type ? ».
+- **Réutiliser ce qui existe** : l'éclair de Kirin est le même que celui de Mjölnir (`Eclair.frapper`),
+  il part juste de l'orbe au lieu du ciel.

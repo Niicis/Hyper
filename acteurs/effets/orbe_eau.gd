@@ -6,12 +6,16 @@
 # ou quand on change de salle (groupe « orbes »).
 # Elle n'est active qu'une seconde après son apparition : pendant ce temps, elle grossit
 # (elle est encore petite = on ne peut pas encore la prendre).
+# Avec l'amélioration Kirin (étape 171), elle a 3 vies : chaque contact (joueur ou monstre) lui
+# en enlève une et lui donne 1 charge de foudre ; au 3e, elle lance un éclair sur un ennemi au
+# hasard, puis disparaît. Après chaque contact, elle fait une pause d'1 s (elle regrossit).
 # Le Typhon mystique peut la « capturer » : elle tourne alors autour du joueur, sans pouvoir
 # être ramassée, ni s'user, ni exploser, jusqu'à la fin du typhon.
 class_name OrbeEau
 extends Area3D
 
 const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
+const COULEUR_FOUDRE: Color = Color(0.7, 0.6, 1.0)
 
 ## Points de vie rendus au joueur qui la ramasse (8 avant l'étape 40, 4 avant l'étape 83,
 ## 2 avant l'étape 152). L'amélioration Ressac 2 en ajoute (Joueur.soin_orbes_en_plus).
@@ -33,6 +37,14 @@ var temps: float = 0.0
 # Vrai pendant qu'un Typhon mystique la fait tourner : c'est lui qui la déplace et qui frappe
 # avec elle. Elle est alors indestructible et ne s'évapore pas.
 var capturee: bool = false
+# Kirin : contacts déjà subis (1 vie en moins chacun), charges de foudre gardées, et la pause
+# après un contact (elle ne réagit à rien pendant ce temps).
+var contacts: int = 0
+var charges: int = 0
+var pause_restante: float = 0.0
+var pause_totale: float = 1.0
+# Le texte « Foudre ×2 » au-dessus d'elle (créé à la 1re charge).
+var etiquette_charges: Label3D = null
 
 @onready var forme: Node3D = $Forme
 
@@ -58,6 +70,12 @@ func _physics_process(delta: float) -> void:
 		# Pas encore active : elle grossit jusqu'à sa taille normale.
 		forme.scale = Vector3.ONE * lerpf(taille_depart, 1.0, temps / delai_armement)
 		return
+	if pause_restante > 0.0:
+		# Kirin : la pause après un contact ; elle regrossit jusqu'à sa taille normale.
+		pause_restante -= delta
+		var avancee := 1.0 - pause_restante / maxf(pause_totale, 0.01)
+		forme.scale = Vector3.ONE * lerpf(taille_depart, 1.0, clampf(avancee, 0.0, 1.0))
+		return
 	forme.scale = Vector3.ONE
 	for corps in get_overlapping_bodies():
 		if corps is Joueur and not (corps as Joueur).est_mort:
@@ -74,7 +92,7 @@ func _soigner(joueur: Joueur) -> void:
 	Exploits.ajouter("soins_orbes_eau", rendu)
 	if rendu > 0.0:
 		ChiffreDegats.afficher(joueur, rendu, COULEUR_SOIN)
-	queue_free()
+	_apres_contact()
 
 
 func _blesser(ennemi: Ennemi) -> void:
@@ -85,7 +103,61 @@ func _blesser(ennemi: Ennemi) -> void:
 		if source is Joueur:
 			(source as Joueur).preparer_coup(coup, -1, 0)
 		ennemi.recevoir_coup(coup)
-	queue_free()
+	_apres_contact()
+
+
+# Après un contact : normalement, elle disparaît. Avec Kirin, elle perd 1 vie et gagne 1 charge
+# de foudre ; assez de charges = un éclair ; plus de vie = elle disparaît ; sinon, une pause.
+func _apres_contact() -> void:
+	var kirin := _kirin()
+	if kirin == null:
+		queue_free()
+		return
+	contacts += 1
+	charges += 1
+	if charges >= kirin.charges_pour_eclair:
+		charges = 0
+		_lancer_eclair(kirin)
+	if contacts >= kirin.vies:
+		queue_free()
+		return
+	pause_totale = kirin.pause_apres_contact
+	pause_restante = pause_totale
+	_afficher_charges()
+
+
+# L'amélioration Kirin du joueur qui l'a créée (null s'il ne l'a pas).
+func _kirin() -> AmeliorationKirin:
+	if not is_instance_valid(lanceur) or not (lanceur is Joueur):
+		return null
+	for objet in (lanceur as Joueur).objets:
+		if objet is AmeliorationKirin:
+			return objet as AmeliorationKirin
+	return null
+
+
+# Un éclair part de l'orbe vers un ennemi au hasard (30 dégâts et 1 charge de foudre).
+func _lancer_eclair(kirin: AmeliorationKirin) -> void:
+	var cible := Eclair.ennemi_au_hasard(get_tree())
+	if cible != null:
+		var depart := global_position + Vector3(0.0, 1.0, 0.0)
+		Eclair.frapper(lanceur as Joueur, cible, kirin.attaque_eclair, depart)
+
+
+# « Foudre ×2 » au-dessus de l'orbe (caché quand elle n'a plus de charge).
+func _afficher_charges() -> void:
+	if etiquette_charges == null:
+		etiquette_charges = Label3D.new()
+		etiquette_charges.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		etiquette_charges.no_depth_test = true
+		etiquette_charges.font_size = 26
+		etiquette_charges.outline_size = 8
+		etiquette_charges.pixel_size = 0.01
+		etiquette_charges.modulate = COULEUR_FOUDRE
+		etiquette_charges.position.y = 1.4
+		add_child(etiquette_charges)
+	etiquette_charges.text = "Foudre ×%d" % charges
+	etiquette_charges.visible = charges > 0
 
 
 # Le Typhon mystique la prend : elle devient aussitôt active (si elle grossissait encore).

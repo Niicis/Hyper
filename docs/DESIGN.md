@@ -450,7 +450,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   (cartes au cadre de la 1re couleur, texte et lueur de la 2e), proposé **en premier** à la montée de niveau
   suivante avec l'annonce « Combinaison élémentaire : ... ! », puis tiré au hasard comme les autres.
   Ses cartes posent **les deux éléments à la fois**. D'abord une seule (choix : commencer par
-  Feu + Vent), puis **💧💨 Njord** (Eau + Vent, étape 168). Nommée **🔥💨 Vents ardents** à l'étape 159 (« Incendie » à l'étape 158) :
+  Feu + Vent), puis **💧💨 Njord** (Eau + Vent, étape 168) et **💧⚡ Aquafulgur** (Eau + Foudre, étape 171). Nommée **🔥💨 Vents ardents** à l'étape 159 (« Incendie » à l'étape 158) :
   | 🔥💨 Vents ardents (Feu niveau 10 + Vent niveau 10) | Effet |
   |---|---|
   | Combo ardent | **tous les coups** du combo portent le feu ET le vent (Brûlure ; les premiers attirent, le dernier repousse) ; le dernier pose **2 Brûlures** |
@@ -464,7 +464,13 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Tourbillon de Njord | l'attaque chargée porte l'eau ET le vent ; **2 Mouillé** |
   | Estoc de Njord | la spéciale porte l'eau ET le vent ; **2 Mouillé** |
   | 🌀 Typhon mystique | quand le joueur lance son sort (**n'importe lequel**) et qu'il y a **au moins une orbe d'eau** sur le terrain, **toutes** les orbes d'eau volent vers lui et **tourbillonnent** autour de lui (cercle de 2 m, 1 tour par seconde). Chaque orbe inflige **20 dégâts par tour** à chaque ennemi touché (au plus 1 coup par tour et par ennemi ; sans recul, sinon chaque coup donnerait un Vent arrière). Pendant le typhon, les orbes sont **indestructibles** : elles ne soignent pas, ne s'évaporent pas, n'explosent pas (Torrent 3). Durée : **3 s + 1 s par Vent arrière** porté au lancer, puis **+1 s à chaque nouveau Vent arrière** reçu. À la fin, les orbes restent où elles sont et reprennent leur vie normale (leur temps de vie était arrêté). Un sort relancé pendant le typhon y ajoute les nouvelles orbes |
-  Les améliorations d'un élément combiné (Tempête de fuego, Typhon mystique) sont proposées dès que la
+  | 💧⚡ Aquafulgur (Eau niveau 10 + Foudre niveau 10 ; étape 171, demande du 03/12/2026) | Effet |
+  |---|---|
+  | Combo d'Aquafulgur | **tous les coups** du combo portent l'eau ET la foudre ; le dernier pose **2 Mouillé et 2 charges de foudre** |
+  | Tourbillon d'Aquafulgur | l'attaque chargée porte l'eau ET la foudre ; **2 Mouillé, 2 charges** |
+  | Estoc d'Aquafulgur | la spéciale porte l'eau ET la foudre ; **2 Mouillé, 2 charges** |
+  | 🐉 Kirin | les **orbes d'eau** ont **3 vies** au lieu de disparaître au 1er contact. **Chaque contact** (le joueur qui la ramasse : soin, comme avant ; un monstre qui la touche : dégâts, comme avant) lui enlève **1 vie** et lui donne **1 charge de foudre** (« Foudre ×n » au-dessus d'elle). **Au 3e contact** (3 charges), elle lance un **éclair** sur un **ennemi au hasard** (30 dégâts + 1 charge de foudre), puis disparaît. Après chaque contact : **1 s de pause** (elle rapetisse et regrossit, rien ne la touche). Choix du 03/12/2026 : l'éclair part à 3 charges (et pas 5), sinon une orbe à 3 vies ne l'atteignait jamais ; les éclairs ne visent que les ennemis |
+  Les améliorations d'un élément combiné (Tempête de fuego, Typhon mystique, Kirin) sont proposées dès que la
   combinaison est débloquée.
   Le « +1 Brûlure » du dernier coup est un ajout (sinon une carte n'apportait rien à un joueur qui a déjà
   le feu et le vent sur cette partie) : à confirmer. **Attention** : aujourd'hui le vent n'a que **10 choses**

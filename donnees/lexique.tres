@@ -9,6 +9,7 @@
 [ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="7_eau"]
 [ext_resource type="Resource" uid="uid://r0cco7x17ahs" path="res://donnees/elements/vents_ardents.tres" id="9_vents_ardents"]
 [ext_resource type="Resource" uid="uid://drs7dhl7rxkjq" path="res://donnees/elements/njord.tres" id="10_njord"]
+[ext_resource type="Resource" uid="uid://bb5lhmsqk1es8" path="res://donnees/elements/aquafulgur.tres" id="11_aquafulgur"]
 
 [sub_resource type="Resource" id="Entree_0"]
 script = ExtResource("2_entree")
@@ -251,7 +252,7 @@ Le NIVEAU d'un élément (visible dans ce menu, onglet Améliorations) : chaque 
 Certaines améliorations n'apparaissent qu'à partir d'un niveau d'élément (la carte l'indique : « ✨ Débloqué par ») :
 Le Combo 3 (eau, feu, foudre) demande aussi le niveau 5 de son élément.
 Eau : Ressac (Vague chargée + niveau 4), Ressac 2 (après Ressac : +1 PV par orbe d'eau), Marée haute (niveau 5), Eau lourde (niveau 8). Feu : Combustion (Combo de feu 1 + niveau 4), Fournaise (niveau 5), Doux foyer (Tourbillon de feu + niveau 4 ; pas avec Combustion), Doux foyer 2 (après Doux foyer). Foudre : Pas de l'éclair (Estoc de foudre + niveau 4), Haute tension (niveau 5), Champ électrique (Tourbillon de foudre + niveau 6), Réaction en chaîne (niveau 8).
-Feu : Combustion : au maximum de brûlures, l'ennemi explose et enflamme ses voisins. Eau : Eau lourde : les ennemis mouillés frappent 15 % moins fort. Foudre : Réaction en chaîne : un ennemi étourdi par la foudre envoie 2 charges à son voisin ; Champ électrique : +3 % de dégâts par charge de foudre sur l'ennemi. Vent : Collision (après Tourbillon de vent) : un ennemi déplacé qui heurte un mur ou un autre ennemi subit 10 dégâts ; Vent arrière (après Combo de vent) : chaque ennemi déplacé te rend 15 % plus rapide 2 s (3 fois au plus) ; Coupe-vent (après Estoc de vent) : un ennemi déplacé est Fragilisé (+20 % de dégâts subis, 2 s) ; Tourbillon de vent 2 (après Tourbillon de vent) : les ennemis touchés par l'attaque chargée de vent sont Sonnés 0,5 s ; Tourbillon de vent 3 (après le 2) : 1 Vent arrière par ennemi touché. Vents ardents (combinaison Feu 10 + Vent 10) : Tempête de fuego, puis Tempête de fuego 2. Njord (combinaison Eau 10 + Vent 10) : Typhon mystique."
+Feu : Combustion : au maximum de brûlures, l'ennemi explose et enflamme ses voisins. Eau : Eau lourde : les ennemis mouillés frappent 15 % moins fort. Foudre : Réaction en chaîne : un ennemi étourdi par la foudre envoie 2 charges à son voisin ; Champ électrique : +3 % de dégâts par charge de foudre sur l'ennemi. Vent : Collision (après Tourbillon de vent) : un ennemi déplacé qui heurte un mur ou un autre ennemi subit 10 dégâts ; Vent arrière (après Combo de vent) : chaque ennemi déplacé te rend 15 % plus rapide 2 s (3 fois au plus) ; Coupe-vent (après Estoc de vent) : un ennemi déplacé est Fragilisé (+20 % de dégâts subis, 2 s) ; Tourbillon de vent 2 (après Tourbillon de vent) : les ennemis touchés par l'attaque chargée de vent sont Sonnés 0,5 s ; Tourbillon de vent 3 (après le 2) : 1 Vent arrière par ennemi touché. Vents ardents (combinaison Feu 10 + Vent 10) : Tempête de fuego, puis Tempête de fuego 2. Njord (combinaison Eau 10 + Vent 10) : Typhon mystique. Aquafulgur (combinaison Eau 10 + Foudre 10) : Kirin."
 
 [sub_resource type="Resource" id="Entree_34"]
 script = ExtResource("2_entree")
@@ -338,7 +339,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Combinaison élémentaire"
 icone = "✨"
-texte = "Quand tu atteins le NIVEAU 10 dans deux éléments, tu débloques leur combinaison : un nouvel élément aux couleurs des deux, proposé à la montée de niveau suivante (puis au hasard, comme les autres). Ses cartes posent les deux éléments à la fois. Pour l'instant : 🔥💨 Vents ardents (Feu + Vent) et 💧💨 Njord (Eau + Vent)."
+texte = "Quand tu atteins le NIVEAU 10 dans deux éléments, tu débloques leur combinaison : un nouvel élément aux couleurs des deux, proposé à la montée de niveau suivante (puis au hasard, comme les autres). Ses cartes posent les deux éléments à la fois. Pour l'instant : 🔥💨 Vents ardents (Feu + Vent), 💧💨 Njord (Eau + Vent) et 💧⚡ Aquafulgur (Eau + Foudre)."
 
 [sub_resource type="Resource" id="Entree_46"]
 script = ExtResource("2_entree")
@@ -366,9 +367,16 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Éclair"
 icone = "⚡"
-texte = "Un éclair frappe un ennemi : 30 dégâts et 1 charge de foudre. Il compte comme un coup de foudre de ta part (tes bonus de foudre s'y appliquent). Lancé par l'objet Mjölnir : un éclair tombe sur chaque ennemi que tu étourdis."
+texte = "Un éclair frappe un ennemi : 30 dégâts et 1 charge de foudre. Il compte comme un coup de foudre de ta part (tes bonus de foudre s'y appliquent). Lancé par l'objet Mjölnir (un éclair tombe sur chaque ennemi que tu étourdis) et par les orbes d'eau avec Kirin (vers un ennemi au hasard)."
+
+[sub_resource type="Resource" id="Entree_50"]
+script = ExtResource("2_entree")
+categorie = "Bonus et objets"
+titre = "Kirin"
+icone = "🐉"
+texte = "Carte des 💧⚡ Aquafulgur. Tes orbes d'eau ont 3 vies au lieu de disparaître au premier contact. Chaque contact (toi qui la ramasses : soin ; un monstre qui la touche : dégâts) lui enlève 1 vie et lui donne 1 charge de foudre (« Foudre ×2 » au-dessus d'elle). Au 3e contact, elle lance un éclair sur un ennemi au hasard (30 dégâts et 1 charge de foudre), puis disparaît. Après chaque contact, elle fait une pause d'1 s (elle rapetisse puis regrossit) : rien ne la touche pendant ce temps."
 
 [resource]
 script = ExtResource("1_lexique")
-elements = Array[ExtResource("3_element")]([ExtResource("4_feu"), ExtResource("5_foudre"), ExtResource("6_vent"), ExtResource("7_eau"), ExtResource("9_vents_ardents"), ExtResource("10_njord")])
-entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_41"), SubResource("Entree_42"), SubResource("Entree_43"), SubResource("Entree_44"), SubResource("Entree_45"), SubResource("Entree_46"), SubResource("Entree_47"), SubResource("Entree_48"), SubResource("Entree_49")])
+elements = Array[ExtResource("3_element")]([ExtResource("4_feu"), ExtResource("5_foudre"), ExtResource("6_vent"), ExtResource("7_eau"), ExtResource("9_vents_ardents"), ExtResource("10_njord"), ExtResource("11_aquafulgur")])
+entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_41"), SubResource("Entree_42"), SubResource("Entree_43"), SubResource("Entree_44"), SubResource("Entree_45"), SubResource("Entree_46"), SubResource("Entree_47"), SubResource("Entree_48"), SubResource("Entree_49"), SubResource("Entree_50")])

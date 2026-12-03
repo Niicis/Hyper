@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AmeliorationKirin" format=3 uid="uid://cxsjri45xxabx"]
+
+[ext_resource type="Script" uid="uid://d1dqun8irgmxc" path="res://systemes/objets/amelioration_kirin.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kh3b138mlytv" path="res://donnees/attaques/eclair.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://bb5lhmsqk1es8" path="res://donnees/elements/aquafulgur.tres" id="3_ref"]
+
+[resource]
+script = ExtResource("1_script")
+attaque_eclair = ExtResource("2_ref")
+element_requis = ExtResource("3_ref")
+vies = 3
+charges_pour_eclair = 3
+pause_apres_contact = 1.0
+nom = "Kirin"
+description = "Tes orbes d'eau ne disparaissent plus au premier contact : elles ont 3 vies. Chaque contact (toi : soin ; un monstre : dégâts) leur enlève 1 vie et leur donne 1 charge de foudre. Au 3e, l'orbe lance un éclair sur un ennemi au hasard (30 dégâts et 1 charge de foudre), puis disparaît. 1 s de pause entre deux contacts."
+couleur = Color(0.3, 0.6, 1, 1)
+icone = "🐉"

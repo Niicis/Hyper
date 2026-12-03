@@ -7,6 +7,10 @@
 class_name Attaque
 extends Resource
 
+## Le geste du personnage (son animation) quand il lance ce coup. Chaque modèle 3D dit quelle
+## animation correspond à chaque geste (voir DescriptionModele).
+enum Geste { AUTOMATIQUE, TAILLE, BALAYAGE, ESTOC, TOURNOIEMENT, LANCER, ECRASEMENT }
+
 # Rayon approximatif d'un personnage : une cible est touchée dès que son
 # bord entre dans la zone, pas seulement son centre.
 const RAYON_CIBLE: float = 0.4
@@ -146,10 +150,28 @@ const RAYON_CIBLE: float = 0.4
 ## Force de la micro-pause et du tremblement quand ce coup touche (1 = normale ; 0,6 = plus
 ## douce, ex. l'Éclair depuis l'étape 174). Voir Ressenti.quand_coup_porte().
 @export var facteur_ressenti: float = 1.0
+## Le geste du personnage qui lance ce coup (son animation). Automatique = choisi selon la zone :
+## tour complet = tournoiement, projectile = lancer, zone étroite = estoc, large = balayage.
+@export var geste: Geste = Geste.AUTOMATIQUE
 
 # Cumuls en plus pour un élément précis : { Element -> nombre }. Rempli pendant la partie
 # par les niveaux du combo (ex. Combo d'eau 2 : { eau -> 1 } sur le dernier coup).
 var cumuls_par_element: Dictionary = {}
+
+
+# Le geste à jouer : celui choisi dans l'Inspecteur, sinon deviné d'après la zone touchée.
+func geste_reel() -> Geste:
+	if geste != Geste.AUTOMATIQUE:
+		return geste
+	if angle >= 300.0:
+		return Geste.TOURNOIEMENT
+	if scene_projectile != null or scene_posee != null:
+		return Geste.LANCER
+	if angle <= 45.0:
+		return Geste.ESTOC
+	if angle >= 130.0:
+		return Geste.BALAYAGE
+	return Geste.TAILLE
 
 
 # Une copie indépendante de cette attaque (on peut la modifier sans toucher à l'original).

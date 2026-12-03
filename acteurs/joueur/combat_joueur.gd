@@ -10,6 +10,11 @@
 class_name CombatJoueur
 extends Node3D
 
+## Émis quand une attaque part (le modèle 3D du héros joue alors son geste).
+signal attaque_lancee(attaque: Attaque)
+## Émis quand l'arme est (re)chargée : au départ, ou après un choix chez le maître d'armes.
+signal arme_chargee(arme: Arme)
+
 # Les phases d'une attaque. C'est une « machine à états » : on est toujours
 # dans un seul état à la fois, et on passe de l'un à l'autre selon des règles.
 # LIBRE : pas d'attaque en cours.
@@ -79,6 +84,9 @@ var direction_traversee: Vector3 = Vector3.ZERO
 var distance_traversee: float = 0.0
 var corps_traverses: Array[PhysicsBody3D] = []
 var materiau_lame := StandardMaterial3D.new()
+# Vrai quand le héros a un modèle 3D qui tient sa propre arme : la lame n'est plus
+# qu'une traînée lumineuse, visible seulement quand le coup balaie ou pendant la charge.
+var lame_en_trainee: bool = false
 
 # « @onready » : la valeur est récupérée quand le nœud est prêt.
 # get_parent() : le nœud au-dessus de nous dans l'arbre de la scène (le Joueur).
@@ -130,6 +138,7 @@ func charger_arme() -> void:
 		arme.combo = combo
 	index_combo = 0
 	_appliquer_apparence()
+	arme_chargee.emit(arme)
 
 
 func _physics_process(delta: float) -> void:
@@ -263,6 +272,7 @@ func _lancer(attaque: Attaque, enchainable: bool, partie: Arme.Partie) -> void:
 	multiplicateur_degats = Objet.multiplicateur_attaque_lancee(joueur, false)
 	joueur.facteur_vitesse = attaque.facteur_deplacement
 	_changer_etat(Etat.PREPARATION)
+	attaque_lancee.emit(attaque)
 	if attaque.traverse_la_cible:
 		_commencer_traversee(attaque)
 
@@ -509,6 +519,9 @@ func _mettre_a_jour_visuel() -> void:
 	if not elements_combo.is_empty():
 		couleur_repos = arme.couleur_lame.lerp(elements_combo.back().couleur, 0.7)
 	materiau_lame.albedo_color = couleur_repos.lerp(COULEUR_CHARGE, progression_charge)
+	if lame_en_trainee:
+		materiau_lame.albedo_color.a = 0.45
+		lame.visible = en_charge or etat == Etat.ACTIVE
 
 	# La zone au sol (seulement pour les coups au corps à corps) : celle de l'attaque
 	# chargée quand elle est prête, celle du coup en cours pendant qu'il frappe.
@@ -549,6 +562,15 @@ func _mettre_a_jour_visuel() -> void:
 				# Après un nombre pair de frappes, la lame est revenue à son point de départ.
 				angle_epee = fin if maxi(attaque_en_cours.nombre_frappes, 1) % 2 == 1 else debut
 	pivot_epee.rotation.y = angle_epee
+
+
+# Le héros a un modèle 3D qui tient sa propre arme : la lame devient une traînée lumineuse
+# (transparente, sans ombre), qu'on ne voit que pendant le coup ou la charge.
+func passer_lame_en_trainee() -> void:
+	lame_en_trainee = true
+	materiau_lame.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	materiau_lame.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	lame.visible = false
 
 
 # Vrai si on peut couper l'attaque en cours (pour une roulade) :

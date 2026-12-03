@@ -26,6 +26,8 @@ const COULEUR_ANTI_SOIN: Color = Color(0.75, 0.35, 1.0)
 ## Rapidité avec laquelle le personnage se tourne (essaie 3 puis 30 pour comparer).
 @export var vitesse_rotation: float = 12.0
 @export var couleur: Color = Color(0.2, 0.45, 0.9)
+## Le modèle 3D animé du héros (vide, ou fichier introuvable = la capsule bleue).
+@export var modele: DescriptionModele
 
 # Ces variables sont réglées par le combat et la roulade :
 # 1 = vitesse normale, 0 = immobile.
@@ -108,6 +110,9 @@ var temps_flash: float = 0.0
 # Le dernier rappel « Anti-soin » affiché (millisecondes).
 var dernier_rappel_anti_soin: int = -100000
 var materiau := StandardMaterial3D.new()
+# Le modèle 3D animé (null = on garde la capsule), et s'il roulait à l'image d'avant.
+var modele_anime: ModeleAnime = null
+var roulait: bool = false
 
 @onready var points_de_vie: PointsDeVie = $PointsDeVie
 @onready var corps: MeshInstance3D = $Corps
@@ -124,6 +129,7 @@ func _ready() -> void:
 	# Style toon : ombres en aplats et contour sombre (voir StyleToon).
 	StyleToon.habiller(materiau)
 	points_de_vie.mort.connect(_mourir)
+	_creer_modele()
 
 
 # _physics_process() est appelée à chaque « pas » du moteur physique
@@ -175,6 +181,8 @@ func _physics_process(delta: float) -> void:
 		materiau.albedo_color = couleur.lerp(teinte, 0.5)
 	else:
 		materiau.albedo_color = couleur
+	if modele_anime != null:
+		_animer_modele(delta, teinte)
 
 
 # La direction demandée par le joueur (clavier ou stick), en 3D.
@@ -423,6 +431,9 @@ func recevoir_coup(coup: Coup) -> void:
 	points_de_vie.subir_degats(coup.degats)
 	ChiffreDegats.afficher(self, coup.degats, COULEUR_BLESSE)
 	temps_flash = 0.15
+	# Le modèle accuse le coup (sans couper une attaque ou une roulade en cours).
+	if modele_anime != null:
+		modele_anime.jouer_action(modele.anim_touche, 0.35, false)
 	# Le coup se sent : micro-pause et tremblement de l'écran (voir Ressenti).
 	Ressenti.quand_joueur_touche(coup.degats)
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
@@ -490,9 +501,57 @@ func _mourir() -> void:
 	combat.interrompre()
 	statuts.vider()
 	peut_tourner = false
+	if modele_anime != null:
+		modele_anime.mourir()
 	# Le personnage bascule en avant et se couche au sol.
 	var animation := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	animation.set_parallel(true)
 	animation.tween_property(corps, "rotation:x", -PI / 2.0, 0.4)
 	animation.tween_property(corps, "position:y", 0.45, 0.4)
 	# L'écran « Tu es mort » est affiché par le HUD, qui écoute lui aussi ce signal.
+
+
+# Le modèle 3D animé du héros : il remplace la capsule (cachée). S'il ne se charge pas,
+# on garde la capsule : le jeu marche quand même.
+func _creer_modele() -> void:
+	modele_anime = ModeleAnime.creer(self, modele)
+	if modele_anime == null:
+		return
+	corps.visible = false
+	combat.passer_lame_en_trainee()
+	_quand_arme_chargee(combat.arme)
+	combat.arme_chargee.connect(_quand_arme_chargee)
+	combat.attaque_lancee.connect(_quand_attaque_lancee)
+	lanceur_sort.sort_lance.connect(_quand_sort_lance)
+
+
+# Les animations du modèle, à chaque image : roulade, déplacements, et un voile de couleur
+# (rouge quand on est touché, clair quand on est invulnérable, teinte des statuts).
+func _animer_modele(delta: float, teinte: Color) -> void:
+	if roulade.en_cours and not roulait:
+		modele_anime.jouer_action(modele.anim_roulade, roulade.duree_en_cours)
+	elif roulait and not roulade.en_cours:
+		modele_anime.arreter_action()
+	roulait = roulade.en_cours
+	modele_anime.mettre_a_jour(delta, Vector2(velocity.x, velocity.z).length())
+	if temps_flash > 0.0:
+		modele_anime.voiler(Color(COULEUR_BLESSE, 0.55))
+	elif invulnerable:
+		modele_anime.voiler(Color(1.0, 1.0, 1.0, 0.3))
+	elif teinte.a > 0.0:
+		modele_anime.voiler(Color(teinte, 0.35))
+	else:
+		modele_anime.voiler(Color.TRANSPARENT)
+
+
+# Le modèle tient l'objet de la nouvelle arme (l'épée...), ou rien.
+func _quand_arme_chargee(arme: Arme) -> void:
+	modele_anime.montrer_objets(arme.identifiant if arme != null else "")
+
+
+func _quand_attaque_lancee(attaque: Attaque) -> void:
+	modele_anime.jouer_attaque(attaque, facteur_vitesse_attaque)
+
+
+func _quand_sort_lance(_sort: Sort) -> void:
+	modele_anime.jouer_action(modele.anim_sort, 0.45)

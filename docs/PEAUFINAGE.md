@@ -200,6 +200,11 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   leur sol et leurs murs sans contour ; les personnages du hub (maître d'armes, Collectionneuse...) ne sont
   pas encore en style toon. Le contour d'une boîte n'apparaît qu'autour de sa silhouette (pas sur ses arêtes
   intérieures).
+- Héros en 3D (étape 183) : taille du modèle (`echelle` 0,82 dans `donnees/modeles/chevalier.tres`),
+  vitesse des animations de marche/course, moment du coup dans les animations d'attaque (40 %), geste
+  choisi pour chaque coup (champ « Geste » des attaques), et la traînée de la lame (transparence 0,45).
+  Les pieds glissent un peu quand on bouge en attaquant. Pas d'animation pendant la charge.
+- Poids de la version web : chaque personnage animé pèse environ 1,2 Mo (surtout ses animations).
 
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous

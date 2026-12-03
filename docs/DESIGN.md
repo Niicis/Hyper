@@ -822,6 +822,12 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
 - **Modèles 3D** : d'abord des modèles gratuits (licence CC0, pack « KayKit » de Kay Lousberg), puis ceux
   préparés par la personne dans Blender. Les formes simples (capsules) restent pour les créatures qui
   n'ont pas encore de modèle.
+- **Le héros** (étape 183) : le Chevalier KayKit (épée à une main, bouclier rond, casque, cape). Il joue
+  une animation par action : repos, marche/course (selon la vitesse), roulade, coup reçu, mort, sort, et un
+  **geste** par coup (taille, balayage, estoc, tournoiement, lancer, écrasement), calé pour que le coup de
+  l'animation tombe au moment où l'attaque touche. La lame de couleur (élément, charge) devient une
+  **traînée lumineuse**, visible seulement pendant le coup et la charge. Avec l'arme de jet, il n'a rien
+  en main (le pack n'a pas de shuriken).
 
 ---
 

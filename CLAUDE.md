@@ -298,6 +298,16 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`material_overlay` sur les formes, appelé par `Monde.habiller()` pour Murs/Obstacles). Tout nouveau
   personnage ou ennemi doit être en style toon. Le contour d'un ennemi suit sa transparence
   (`Ennemi._mettre_a_jour_visuel()`).
+- Modèles 3D animés : dossier `modeles/` (`LISEZMOI.md` ; `.glb` + texture `.png` séparée, `.import`
+  pré-écrits : texture sans compression VRAM, `detect_3d/compress_to=0`). Fiche `DescriptionModele`
+  (`systemes/visuel/description_modele.gd`, `donnees/modeles/*.tres` : `fichier` = chemin TEXTE chargé
+  pendant le jeu, `echelle`, `objets_caches`, `objets_des_armes`, noms d'animations, `moment_du_coup`).
+  `ModeleAnime.creer(parent, fiche)` (null si pas de fichier : garder la capsule) : `mettre_a_jour(delta,
+  vitesse)`, `jouer_action(nom, duree, prioritaire)`, `jouer_attaque(attaque, vitesse_attaque)`,
+  `mourir()`, `voiler(couleur)` (material_overlay), `montrer_objets(identifiant_arme)`. Geste d'un coup :
+  `Attaque.geste` / `geste_reel()` (AUTOMATIQUE = d'après la zone). Joueur : export `modele`,
+  `_creer_modele()` cache `Corps`, signaux `CombatJoueur.attaque_lancee` / `arme_chargee`,
+  `CombatJoueur.passer_lame_en_trainee()`. `joueur.gd` est à 20 fonctions publiques : fonctions privées.
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
 - Coup débloqué : `interface/notification_nouveaute.gd` (nœud du HUD, en haut à droite, écoute

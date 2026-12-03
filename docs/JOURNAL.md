@@ -3291,3 +3291,29 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Des fonctions « static »** : `StyleToon.contour()` s'appelle sans créer d'objet StyleToon. Une
   variable `static var` est partagée par tout le jeu : on y garde les matériaux de contour déjà créés.
 
+## Étape 183 : le héros en 3D (le Chevalier)
+
+**Ce qu'on a fait**
+- Le héros n'est plus une capsule bleue : c'est un **chevalier animé** (modèle gratuit KayKit, licence
+  CC0), en style toon avec contour. Il respire au repos, marche ou court selon sa vitesse, roule, accuse
+  les coups, lance ses sorts, et tombe quand il meurt.
+- Chaque coup a un **geste** : taille, balayage, estoc (coup droit), tournoiement, lancer, écrasement.
+  Par défaut, le jeu le devine d'après la zone du coup (un tour complet = tournoiement...). On peut le
+  choisir à la main dans l'Inspecteur (champ « Geste » d'une attaque).
+- La lame de couleur (élément du combo, orange pendant la charge) devient une **traînée lumineuse**
+  qu'on voit seulement pendant le coup : c'est le chevalier qui tient l'épée.
+- Si le modèle ne se charge pas, le héros redevient la capsule : le jeu marche quand même.
+
+**Notions apprises**
+- **Un fichier glTF (.glb)** : le format standard des modèles 3D animés (Blender sait l'exporter).
+  Il contient les formes, le squelette (les « os » qui font bouger les formes) et les animations.
+- **L'importation** : Godot transforme le .glb en scène qu'il sait lire vite, et note ses réglages dans
+  un fichier `.import` (à committer avec le modèle).
+- **AnimationPlayer** : le lecteur d'animations du modèle. `play(nom, fondu)` passe d'une animation à
+  l'autre en douceur ; `speed_scale` la joue plus vite ou plus lentement (pour caler un coup d'épée de
+  1 seconde sur une attaque de 0,3 seconde).
+- **Une fiche de modèle** (`DescriptionModele`) : le code ne connaît pas les noms des animations ; ils sont
+  écrits dans la fiche. Un modèle fait dans Blender aura sa propre fiche, sans changer le code.
+- **Les signaux** : le combat annonce « une attaque part » (`attaque_lancee`) ; le joueur l'écoute et
+  fait jouer le geste. Le combat n'a pas besoin de savoir qu'il y a un modèle.
+

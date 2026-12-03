@@ -1,0 +1,26 @@
+# Modèles 3D du jeu
+
+## D'où viennent-ils ?
+- `kaykit/` : personnages des packs **KayKit** de **Kay Lousberg** (www.kaylousberg.com),
+  sous licence **CC0** (domaine public : utilisables partout, même dans un jeu vendu, sans obligation
+  de citer l'auteur ; on le cite quand même, par politesse). Licences d'origine : `kaykit/LICENCE_*.txt`.
+  - « KayKit : Adventurers Character Pack 1.0 » : `chevalier.glb` (le héros).
+
+Ces modèles sont provisoires : ils seront remplacés par ceux faits dans Blender.
+
+## Comment ils ont été préparés
+Les fichiers d'origine (.gltf) ont été allégés avant d'être ajoutés ici :
+- seules les animations utilisées par le jeu sont gardées (repos, marche, course, roulade, coup reçu,
+  mort, attaques, lancer, sort...) ;
+- la texture est séparée du modèle (`*_texture.png`, réduite à 256 × 256 pixels).
+
+## Ajouter un modèle (par exemple depuis Blender)
+1. Exporter le modèle en **glTF binaire (.glb)** depuis Blender, avec ses animations.
+2. Le mettre dans ce dossier `modeles/` (un sous-dossier par source). Godot crée alors un fichier
+   `.import` à côté : **il faut le committer** avec le modèle.
+3. Créer sa **fiche** dans `donnees/modeles/` (clic droit > Nouvelle ressource > `DescriptionModele`) :
+   le fichier, la taille (`echelle`), les objets à cacher, et le **nom de chaque animation**.
+4. Donner cette fiche au personnage (propriété `modele` du Joueur ou d'un ennemi, dans l'Inspecteur).
+
+Si le fichier du modèle manque ou ne se charge pas, le personnage garde sa forme simple (sa capsule) :
+le jeu marche quand même.

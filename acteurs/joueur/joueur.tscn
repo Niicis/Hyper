@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cgix1kq7ihq3r" path="res://acteurs/joueur/lanceur_sort.gd" id="9_lanceur"]
 [ext_resource type="Resource" uid="uid://ltjijswrd4hy" path="res://donnees/sorts/catalogue.tres" id="10_sorts"]
 [ext_resource type="Resource" uid="uid://5a5elrycdlox" path="res://donnees/armes/catalogue.tres" id="11_armes"]
+[ext_resource type="Resource" uid="uid://r8xnvaj4m0fr" path="res://donnees/modeles/chevalier.tres" id="20_modele"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
 radius = 0.4
@@ -40,6 +41,7 @@ size = Vector3(0.08, 0.06, 1.1)
 
 [node name="Joueur" type="CharacterBody3D" groups=["joueur"]]
 script = ExtResource("1_joueur")
+modele = ExtResource("20_modele")
 
 [node name="Collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

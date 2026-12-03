@@ -12,6 +12,9 @@ extends Node3D
 const INTERVALLE_DEGATS: float = 1.0
 # Écart vertical entre deux textes de statut.
 const ECART_TEXTES: float = 0.35
+# Après un étourdissement, un ennemi ne peut plus être étourdi pendant ce temps (en secondes),
+# compté à partir de la FIN de l'étourdissement.
+const DUREE_RESISTANCE_ETOURDI: float = 10.0
 
 
 # Une « classe interne » : un petit paquet de variables qui décrit
@@ -38,6 +41,8 @@ class StatutActif:
 
 # Les statuts actifs, rangés par tag : { tag -> StatutActif }.
 var actifs: Dictionary = {}
+# Temps (en secondes) pendant lequel cet ENNEMI résiste aux étourdissements.
+var temps_resistance_etourdi: float = 0.0
 
 
 # Pose (ou renouvelle) un statut. « source » : qui l'a posé (pour l'expérience).
@@ -48,6 +53,10 @@ func appliquer(
 	nombre_cumuls: int = 1, duree_en_plus: float = 0.0
 ) -> void:
 	if statut == null:
+		return
+	# Un ennemi étourdi il y a peu « résiste » : pas de nouvel étourdissement.
+	if _resiste(statut):
+		ChiffreDegats.afficher_texte(get_parent() as Node3D, "Résiste", statut.couleur)
 		return
 	# Un malus posé par le joueur sur un ennemi : ses objets peuvent réagir (ex. la Sangsue).
 	var porteur := get_parent()
@@ -70,6 +79,9 @@ func appliquer(
 	var maximum := _cumuls_max_pour(statut, source)
 	var cumuls_avant := actif.cumuls
 	actif.cumuls = mini(actif.cumuls + maxi(nombre_cumuls, 1), maximum)
+	# Un ennemi qu'on étourdit : il résistera aux étourdissements pendant 10 s après celui-ci.
+	if statut.immobilise and porteur is Ennemi:
+		temps_resistance_etourdi = actif.temps_restant + DUREE_RESISTANCE_ETOURDI
 	# Le maximum vient d'être atteint (ex. 10 brûlures, 5 charges de foudre) : les objets du
 	# joueur peuvent réagir (ex. la Combustion, la Réaction en chaîne).
 	var vient_d_atteindre := actif.cumuls >= maximum and cumuls_avant < maximum and maximum > 1
@@ -78,7 +90,7 @@ func appliquer(
 	# Maximum de cumuls atteint : les cumuls disparaissent et déclenchent un autre statut.
 	if statut.statut_au_max != null and actif.cumuls >= maximum:
 		_retirer(statut.tag)
-		if source is Joueur:
+		if source is Joueur and not _resiste(statut.statut_au_max):
 			Statistiques.noter_declenchement(element)
 		appliquer(statut.statut_au_max, source, element)
 	# Ou bien le statut « éclate » (mouillé : des gouttes partent vers les ennemis proches).
@@ -302,7 +314,14 @@ func vider() -> void:
 		_retirer(tag)
 
 
+# Vrai si ce statut est un étourdissement et que l'ennemi y résiste encore.
+func _resiste(statut: Statut) -> bool:
+	return statut.immobilise and temps_resistance_etourdi > 0.0 and get_parent() is Ennemi
+
+
 func _physics_process(delta: float) -> void:
+	if temps_resistance_etourdi > 0.0:
+		temps_resistance_etourdi -= delta
 	if actifs.is_empty():
 		return
 	# Statistiques : le temps passé par les ennemis à être étourdis par un élément du joueur.

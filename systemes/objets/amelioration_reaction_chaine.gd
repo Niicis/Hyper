@@ -29,7 +29,7 @@ func _transmettre(joueur: Joueur, ennemi: Ennemi) -> void:
 	if voisin == null or element == null:
 		return
 	var hauteur := Vector3(0.0, 1.0, 0.0)
-	TraitLumineux.tracer(
+	TraitLumineux.eclair(
 		ennemi.get_parent(), ennemi.global_position + hauteur, voisin.global_position + hauteur,
 		element.couleur
 	)

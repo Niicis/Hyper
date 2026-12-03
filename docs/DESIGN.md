@@ -280,6 +280,10 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - **Le voyageur D.D** (capsule brune, sac à dos) liste tous les objets des trésors : on peut en **retirer
   jusqu'à 3** de ses parties. Un objet retiré n'est plus proposé **nulle part** (coffres, Shopper, trésor de
   Midas). On peut changer sa sélection quand on veut ; elle est **sauvegardée** (section « voyageur »).
+  **Étape 153** : comme chez la Collectionneuse, un objet dont l'**exploit n'est pas réussi** s'affiche
+  « 🗝 ??? » (ni nom ni famille) et ne peut pas être retiré ; un objet dont l'exploit est réussi mais pas
+  encore acheté montre son nom avec « (à débloquer chez la Collectionneuse) ». Ordre : objets débloqués,
+  puis à acheter, puis les « ??? ».
 - **Zango le Dozo** (capsule verte, un livre) tient le **bestiaire** : tous les ennemis, avec leurs **PV**
   et l'**expérience** qu'ils rapportent, classés par **monde** (ennemis des salles, mini-boss, boss, et les
   créatures qu'ils invoquent), plus une page **« Partout »** (M le Maudit). Les PV affichés tiennent compte du
@@ -351,7 +355,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 💚 Second souffle (étape 146, après 5 Vigueur) | la **1re fois par salle** que la vie passe **sous 30 %**, **+25 PV** — une fois |
   | 🏹 Élan (étape 146, après 3 Agilité) | **après chaque roulade, +15 % de vitesse pendant 2 s** — une fois |
   | 🍀 Récupération (étape 146, après 5 Concentration) | chaque ennemi achevé **raccourcit de 1 s** l'attente de la **spéciale** — une fois |
-  | ⚔ Épée de Damoclès (étape 147, après 10 Puissance) | au **3e coup de l'arme sur un même ennemi**, une épée apparaît au-dessus de lui ; **3 s plus tard elle tombe : 100 dégâts** (fixes). Puis le compte repart (une épée à la fois par ennemi). Sorts et effets des éléments ne comptent pas — une fois |
+  | ⚔ Épée de Damoclès (étape 147, après 10 Puissance) | au **3e coup de l'arme sur un même ennemi**, une épée apparaît au-dessus de lui ; **3 s plus tard elle tombe : 100 dégâts** (fixes). Puis le compte repart (une épée à la fois par ennemi). Sorts et effets des éléments ne comptent pas — une fois. Modèle (étape 153) : pointe, rainure sombre, garde dorée à boules, gemme rouge, poignée de cuir, pommeau |
   Dégâts et vitesse s'additionnent (+8 %, +16 %, +24 %…). Ils ne complètent pas les cartes d'un élément :
   ils ont leur propre carte. Une longue partie propose donc toujours quelque chose.
 - **Amélioration du sort** (étape 58) : aux **niveaux 10 et 20**, à la place du choix d'élément, une seule
@@ -442,9 +446,13 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | **Feu** | **Brûlure** : chaque coup ajoute **1 cumul (10 au plus)** ; **1,5 dégât par seconde par cumul** (étape 140, divisé par 2 ; 3 entre les étapes 66 et 140, 5 avant : 3 cumuls = 4,5/s, 10 cumuls = 15/s), pendant 3 s (un nouveau coup relance les 3 s ; tous les cumuls partent ensemble à la fin). Le mini-boss aussi est limité à 10 cumuls. |
 | **Eau** (étape 21) | **Mouillé** : 1 cumul par coup (**5 au plus**, s'efface après 4 s sans coup). À **5 cumuls**, ou quand un ennemi mouillé **meurt**, il lâche **une goutte par cumul** : elles flottent 0,5 s puis foncent sur les ennemis les plus proches (6 dégâts chacune ; sur lui-même s'il est seul). **Tous les 5 coups d'eau**, une **orbe d'eau** apparaît entre l'ennemi touché et le joueur : le joueur qui la ramasse regagne **1 PV** (8 avant l'étape 40, 4 avant l'étape 83, 2 avant l'étape 152 ; **+1 avec Ressac 2**), l'ennemi qui la touche subit **12 dégâts**. Elle n'est **active qu'1 s après son apparition** (elle grossit pendant ce temps) et s'évapore après **15 s** (10 avant l'étape 56). |
 | **Vent** | **Gros recul** : chaque coup repousse l'ennemi bien plus loin (+10 de recul). Pas de statut. **Sur le combo** (étape 94) : les coups **avant le dernier attirent** l'ennemi vers le joueur (environ 1 m), le **dernier le repousse** (gros recul). |
-| **Foudre** | **1 charge de foudre** par coup. À **5 charges**, la cible est **étourdie 1 s** (elle ne bouge plus et n'attaque plus) et les charges disparaissent. Les charges s'effacent après 4 s sans nouveau coup. |
+| **Foudre** | **1 charge de foudre** par coup. À **5 charges**, la cible est **étourdie 1 s** (elle ne bouge plus et n'attaque plus) et les charges disparaissent. Les charges s'effacent après 4 s sans nouveau coup. **Résistance (étape 153)** : un ennemi étourdi ne peut plus l'être pendant **10 s après la fin** de son étourdissement (« Résiste » s'affiche ; les charges disparaissent quand même à 5). Vaut pour tout statut Étourdi (Coup de pommeau, Réaction en chaîne...), pas pour la courte interruption des gros coups, et pas pour le joueur. |
 - Les éléments, les statuts et les bonus sont des fichiers de données (`donnees/elements/`,
   `donnees/statuts/`, `donnees/bonus/`).
+- **Éclairs plus visibles (étape 153)** : les éclairs (Arc électrique, Réaction en chaîne, Pas de l'éclair,
+  éclair du Tourbillon de foudre) sont des **zigzags** avec un cœur presque blanc visible à travers tout,
+  un halo coloré, un éclat au point d'impact et un petit clignotement (0,45 s). La braise qui saute d'un
+  ennemi à l'autre reste un trait simple.
 - **Bonus de foudre renforcés (étape 141, demande du 02/12/2026)** :
   - **Estoc de foudre** (spéciale) : si la spéciale **achève un ennemi**, sa **recharge est rendue** (elle est
     prête aussitôt ; « Spéciale prête ! » s'affiche).

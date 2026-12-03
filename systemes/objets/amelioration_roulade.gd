@@ -25,7 +25,7 @@ func debut_roulade(joueur: Joueur) -> void:
 		return
 	cible.appliquer_element(element_pose, joueur)
 	var hauteur := Vector3(0.0, 1.0, 0.0)
-	TraitLumineux.tracer(
+	TraitLumineux.eclair(
 		joueur.get_parent(), joueur.global_position + hauteur, cible.global_position + hauteur,
 		element_pose.couleur
 	)

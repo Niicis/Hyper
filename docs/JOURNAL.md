@@ -2739,3 +2739,28 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   effet (`joueur.soin_orbes_en_plus += 1`).
 - **Deux prérequis à la fois** : un bonus précis (Combo 2) ET un niveau d'élément (5). Les deux doivent
   être remplis.
+
+## Étape 153 : Voyageur masqué, éclairs, épée de Damoclès et résistance à l'étourdissement
+
+**Ce qu'on a fait**
+- **Le voyageur D.D** cache les objets encore à découvrir, comme la Collectionneuse : « 🗝 ??? » tant que
+  leur exploit n'est pas réussi (on ne peut pas les retirer). Ceux à acheter montrent leur nom avec
+  « (à débloquer chez la Collectionneuse) ».
+- **Les éclairs** sont bien plus visibles : un zigzag, un cœur blanc, un halo coloré, un éclat à l'arrivée.
+- **L'épée de Damoclès** a un plus joli modèle : pointe, rainure sombre (qui rougit aussi), garde dorée avec
+  des boules, gemme rouge, poignée de cuir, pommeau.
+- **Résistance à l'étourdissement** : un ennemi qui vient d'être étourdi ne peut plus l'être pendant 10 s
+  (« Résiste » s'affiche).
+
+**Notions apprises**
+- **Un compte à rebours dans un composant** : `Statuts.temps_resistance_etourdi` diminue de `delta` à
+  chaque image ; tant qu'il est au-dessus de 0, `appliquer()` refuse les étourdissements (`return` tout de
+  suite, avant même de prévenir les objets).
+- **Trier avec plusieurs règles** : le Voyageur range d'abord par « rang » (débloqué, à acheter, mystère),
+  puis, à rang égal, par famille et par nom (`Objet.avant`).
+- **Un zigzag au hasard** : on coupe la ligne en 7 morceaux et on décale chaque coude avec `randf_range()`
+  dans deux directions perpendiculaires à l'éclair (calculées avec `cross()`, le « produit vectoriel »).
+- **Le mélange additif** (`BLEND_MODE_ADD`) : la couleur s'AJOUTE à ce qu'il y a derrière, comme une vraie
+  lumière ; `no_depth_test` : l'objet se dessine même s'il est caché derrière un autre.
+- **`Basis.looking_at()`** : tourne un objet vers une direction ; il faut un « haut » qui ne soit pas dans
+  la même direction (pour un éclair vertical, on prend `Vector3.RIGHT`).

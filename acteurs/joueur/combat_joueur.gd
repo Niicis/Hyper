@@ -433,7 +433,7 @@ func _frapper_les_ennemis_marques(element: Element) -> void:
 			continue
 		ennemi.appliquer_element(element, joueur)
 		var pied := ennemi.global_position
-		TraitLumineux.tracer(
+		TraitLumineux.eclair(
 			ennemi.get_parent(), pied + Vector3(0.0, 7.0, 0.0), pied + Vector3(0.0, 0.3, 0.0),
 			element.couleur
 		)

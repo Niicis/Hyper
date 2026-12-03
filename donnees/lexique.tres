@@ -76,7 +76,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Étourdi"
 icone = ""
-texte = "Il ne bouge plus et n'attaque plus (5 charges de foudre, ou le Coup de pommeau de l'épée). Toi aussi, si les élémentaires de foudre te chargent."
+texte = "Il ne bouge plus et n'attaque plus (5 charges de foudre, ou le Coup de pommeau de l'épée). Ensuite, l'ennemi « Résiste » aux étourdissements pendant 10 s. Toi aussi, tu peux être étourdi, si les élémentaires de foudre te chargent."
 
 [sub_resource type="Resource" id="Entree_10"]
 script = ExtResource("2_entree")
@@ -216,7 +216,7 @@ script = ExtResource("2_entree")
 categorie = "Personnages du hub"
 titre = "Le voyageur D.D"
 icone = "🎒"
-texte = "Retire jusqu'à 3 objets de tes parties : on ne les trouve plus nulle part."
+texte = "Retire jusqu'à 3 objets de tes parties : on ne les trouve plus nulle part. Les objets encore à découvrir restent des « ??? »."
 
 [sub_resource type="Resource" id="Entree_30"]
 script = ExtResource("2_entree")

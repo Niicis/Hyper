@@ -188,6 +188,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Ennemi._multiplicateur_degats_recus()`, qui compte aussi `Statuts.facteur_degats_recus()` =
   `Statut.degats_recus_en_plus`, ex. Fragilisé). Ennemi déplacé : `AmeliorationStatutDeplacement`
   (Vent arrière, Coupe-vent), `Ennemi.armer_collision()` (Collision, vérifiée après `move_and_slide`). Dessin d'explosion : `DisqueExplosion.afficher()`.
+  Éclair : `TraitLumineux.eclair(parent, depart, arrivee, couleur)` (zigzag ; `tracer()` = trait simple).
+  Étourdi : un ennemi résiste 10 s après (`Statuts.temps_resistance_etourdi`, `_resiste()`, tout statut `immobilise`).
 - Améliorations de niveau : `Amelioration extends Objet` (carte « Amélioration », `element_requis`,
   `a_l_element_requis()` ; `AmeliorationDegats.prises_max` = 3 prises, +20 % chacune, additionnés),
   dans `donnees/bonus/catalogue.tres` ; ex. `AmeliorationOrbeCoup`, `AmeliorationRoulade`. `Coup.partie`

@@ -1,34 +1,132 @@
 # trait_lumineux.gd
-# Un trait de lumière entre deux points, qui s'efface très vite : l'arc électrique,
-# la braise qui saute d'un ennemi à l'autre...
-# TraitLumineux.tracer(parent, depart, arrivee, couleur) le crée et l'anime.
+# Un trait de lumière entre deux points, qui s'efface très vite : la braise qui saute
+# d'un ennemi à l'autre... TraitLumineux.tracer(parent, depart, arrivee, couleur)
+# le crée et l'anime.
+# TraitLumineux.eclair(parent, depart, arrivee, couleur) dessine un vrai ÉCLAIR : une ligne
+# brisée en zigzag, avec un cœur presque blanc, un halo coloré, un éclat au point d'arrivée,
+# et un petit clignotement.
 class_name TraitLumineux
 extends MeshInstance3D
 
 const EPAISSEUR: float = 0.08
 const DUREE: float = 0.25
+# L'éclair : nombre de morceaux du zigzag et écart maximal de chaque coude (en mètres).
+const MORCEAUX_ECLAIR: int = 7
+const ECART_ECLAIR: float = 0.35
+const DUREE_ECLAIR: float = 0.45
+const EPAISSEUR_HALO: float = 0.26
+const EPAISSEUR_COEUR: float = 0.07
+const RAYON_ECLAT: float = 0.4
 
 
 static func tracer(parent: Node, depart: Vector3, arrivee: Vector3, couleur: Color) -> void:
+	if parent == null or depart.distance_to(arrivee) < 0.01:
+		return
+	var trait_lumineux := TraitLumineux.new()
+	trait_lumineux.top_level = true
+	trait_lumineux.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	parent.add_child(trait_lumineux)
+	trait_lumineux.global_transform = Transform3D.IDENTITY
+	var materiau := _materiau(couleur, false)
+	trait_lumineux._ajouter_morceau(depart, arrivee, EPAISSEUR, materiau)
+	var animation := trait_lumineux.create_tween()
+	animation.tween_property(materiau, "albedo_color:a", 0.0, DUREE)
+	animation.tween_callback(trait_lumineux.queue_free)
+
+
+static func eclair(parent: Node, depart: Vector3, arrivee: Vector3, couleur: Color) -> void:
 	var longueur := depart.distance_to(arrivee)
 	if parent == null or longueur < 0.01:
 		return
-	var trait_lumineux := TraitLumineux.new()
-	var forme := BoxMesh.new()
-	forme.size = Vector3(EPAISSEUR, EPAISSEUR, longueur)
+	var racine := TraitLumineux.new()
+	racine.top_level = true
+	racine.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	parent.add_child(racine)
+	# La racine reste à l'origine : ses enfants sont placés directement en coordonnées du monde.
+	racine.global_transform = Transform3D.IDENTITY
+	# Deux directions perpendiculaires à l'éclair, pour décaler ses coudes de côté.
+	var direction := (arrivee - depart) / longueur
+	var cote := direction.cross(Vector3.UP)
+	if cote.length() < 0.1:
+		cote = direction.cross(Vector3.RIGHT)  # éclair vertical : on prend un autre repère
+	cote = cote.normalized()
+	var dessus := direction.cross(cote).normalized()
+	# Les points du zigzag : départ, des coudes décalés au hasard, arrivée.
+	var points: Array[Vector3] = [depart]
+	var ecart := minf(ECART_ECLAIR, longueur * 0.12)
+	for i in range(1, MORCEAUX_ECLAIR):
+		var sur_la_ligne := depart.lerp(arrivee, float(i) / MORCEAUX_ECLAIR)
+		points.append(
+			sur_la_ligne + cote * randf_range(-ecart, ecart) + dessus * randf_range(-ecart, ecart)
+		)
+	points.append(arrivee)
+	# Deux matériaux partagés par tous les morceaux : le halo (couleur de l'élément, qui
+	# s'ajoute à la lumière derrière lui) et le cœur (presque blanc, visible à travers tout).
+	var halo := _materiau(Color(couleur, 0.6), true)
+	var coeur := _materiau(couleur.lerp(Color.WHITE, 0.75), false)
+	coeur.no_depth_test = true
+	for i in points.size() - 1:
+		racine._ajouter_morceau(points[i], points[i + 1], EPAISSEUR_HALO, halo)
+		racine._ajouter_morceau(points[i], points[i + 1], EPAISSEUR_COEUR, coeur)
+	var lumiere_eclat := _materiau(Color(couleur, 0.8), true)
+	var eclat := racine._ajouter_eclat(arrivee, lumiere_eclat)
+	# L'animation : un clignotement rapide (s'éteint, se rallume), puis tout s'efface.
+	var animation := racine.create_tween()
+	animation.tween_property(coeur, "albedo_color:a", 0.2, 0.05)
+	animation.parallel().tween_property(halo, "albedo_color:a", 0.15, 0.05)
+	animation.tween_property(coeur, "albedo_color:a", 1.0, 0.05)
+	animation.parallel().tween_property(halo, "albedo_color:a", 0.6, 0.05)
+	var fin := DUREE_ECLAIR - 0.1
+	animation.tween_property(coeur, "albedo_color:a", 0.0, fin)
+	animation.parallel().tween_property(halo, "albedo_color:a", 0.0, fin)
+	animation.parallel().tween_property(eclat, "scale", Vector3.ONE * 1.8, fin)
+	animation.parallel().tween_property(lumiere_eclat, "albedo_color:a", 0.0, fin)
+	animation.tween_callback(racine.queue_free)
+
+
+# Un matériau lumineux (pas d'ombre, transparent). « additif » : sa couleur s'ajoute à ce qu'il
+# y a derrière (comme une vraie lumière), ce qui le rend plus éclatant.
+static func _materiau(couleur: Color, additif: bool) -> StandardMaterial3D:
 	var materiau := StandardMaterial3D.new()
 	materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	materiau.albedo_color = couleur
+	if additif:
+		materiau.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	return materiau
+
+
+# Une boîte allongée entre deux points (un morceau du trait), ajoutée à ce nœud.
+func _ajouter_morceau(depart: Vector3, arrivee: Vector3, epaisseur: float,
+		materiau: StandardMaterial3D) -> void:
+	var longueur := depart.distance_to(arrivee)
+	if longueur < 0.01:
+		return
+	var morceau := MeshInstance3D.new()
+	var forme := BoxMesh.new()
+	forme.size = Vector3(epaisseur, epaisseur, longueur)
 	forme.material = materiau
-	trait_lumineux.mesh = forme
-	trait_lumineux.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	trait_lumineux.top_level = true
-	trait_lumineux.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	parent.add_child(trait_lumineux)
-	# Au milieu des deux points, tourné de l'un vers l'autre (une boîte allongée sur Z).
-	trait_lumineux.global_position = (depart + arrivee) / 2.0
-	trait_lumineux.look_at(arrivee, Vector3.UP)
-	var animation := trait_lumineux.create_tween()
-	animation.tween_property(materiau, "albedo_color:a", 0.0, DUREE)
-	animation.tween_callback(trait_lumineux.queue_free)
+	morceau.mesh = forme
+	morceau.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(morceau)
+	# Au milieu des deux points, tourné de l'un vers l'autre (la boîte est allongée sur Z).
+	# Pour un trait vertical, « le haut » de référence ne peut pas être UP : on prend RIGHT.
+	var haut := Vector3.UP
+	if absf((arrivee - depart).normalized().dot(Vector3.UP)) > 0.95:
+		haut = Vector3.RIGHT
+	morceau.position = (depart + arrivee) / 2.0
+	morceau.basis = Basis.looking_at(arrivee - depart, haut)
+
+
+# Une boule de lumière au point d'impact (elle grossit en s'effaçant).
+func _ajouter_eclat(lieu: Vector3, materiau: StandardMaterial3D) -> MeshInstance3D:
+	var eclat := MeshInstance3D.new()
+	var forme := SphereMesh.new()
+	forme.radius = RAYON_ECLAT
+	forme.height = RAYON_ECLAT * 2.0
+	forme.material = materiau
+	eclat.mesh = forme
+	eclat.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(eclat)
+	eclat.position = lieu
+	return eclat

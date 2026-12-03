@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://ck623gy32kg73"]
+
+[ext_resource type="Script" uid="uid://ci4e6ov0vtgbu" path="res://acteurs/pnj/frere_de_sang.gd" id="1_frere"]
+[ext_resource type="PackedScene" uid="uid://dwh2sp260oimq" path="res://acteurs/pnj/interaction.tscn" id="2_interaction"]
+[ext_resource type="PackedScene" uid="uid://cujh15ywjnu4i" path="res://interface/boite_dialogue.tscn" id="3_dialogue"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_corps"]
+albedo_color = Color(0.06, 0.05, 0.07, 1)
+roughness = 0.4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_corps"]
+material = SubResource("StandardMaterial3D_corps")
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nez"]
+albedo_color = Color(0.16, 0.14, 0.17, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nez"]
+material = SubResource("StandardMaterial3D_nez")
+size = Vector3(0.25, 0.25, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cape"]
+albedo_color = Color(0.75, 0.06, 0.08, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cape"]
+material = SubResource("StandardMaterial3D_cape")
+size = Vector3(0.78, 1.35, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_col"]
+material = SubResource("StandardMaterial3D_cape")
+size = Vector3(0.84, 0.1, 0.32)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lame"]
+albedo_color = Color(0.18, 0.17, 0.2, 1)
+emission_enabled = true
+emission = Color(0.6, 0.05, 0.05, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_lame"]
+material = SubResource("StandardMaterial3D_lame")
+size = Vector3(0.08, 1.0, 0.06)
+
+[node name="FrereDeSang" type="StaticBody3D"]
+script = ExtResource("1_frere")
+scene_dialogue = ExtResource("3_dialogue")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_corps")
+
+[node name="Modele" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Corps" type="MeshInstance3D" parent="Modele"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_corps")
+
+[node name="Nez" type="MeshInstance3D" parent="Modele/Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.45)
+mesh = SubResource("BoxMesh_nez")
+
+[node name="Cape" type="MeshInstance3D" parent="Modele"]
+transform = Transform3D(1, 0, 0, 0, 0.9928, -0.1197, 0, 0.1197, 0.9928, 0, 1.0, 0.45)
+mesh = SubResource("BoxMesh_cape")
+
+[node name="Col" type="MeshInstance3D" parent="Modele"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, 0.22)
+mesh = SubResource("BoxMesh_col")
+
+[node name="Lame" type="MeshInstance3D" parent="Modele"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.65, -0.1)
+mesh = SubResource("BoxMesh_lame")
+
+[node name="Nom" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.35, 0.35, 1)
+text = "Le Frère de sang"
+font_size = 36
+outline_size = 8
+
+[node name="Interaction" parent="." instance=ExtResource("2_interaction")]
+texte_invite = "E ou B : parler"

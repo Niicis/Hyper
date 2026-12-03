@@ -560,6 +560,16 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   doublon). Pendant leur combat, les **portes disparaissent** ; elles reviennent une fois tous vaincus.
 - Pour le tester : bac à sable, pupitre → « Poser : Parieur ».
 
+### La salle du Frère de sang (étape 154, demande du 03/12/2026)
+- **Salle spéciale rare**, comme le Parieur : **1 chance sur 20** de remplacer une porte (jamais celle du
+  boss). Pas d'ennemis ; au milieu, **le Frère de sang** : le même modèle que le joueur, mais **tout noir**,
+  avec une **cape rouge** (et une lame sombre aux reflets rouges).
+- Quand on lui parle, il offre **2 améliorations**. Chacune se choisit **comme une montée de niveau** :
+  2 éléments ou la carte « Général », puis 1 bonus parmi 3 (relance et « prendre de l'or » possibles).
+  On ne gagne **pas de niveau**, et il n'y a **jamais l'amélioration du sort**. Il ne les donne **qu'une
+  fois** (on ne peut plus lui parler ensuite).
+- Pour le tester : bac à sable, pupitre → « Poser : Frere De Sang ».
+
 ### Fin de partie : le tableau de statistiques
 Affiché après la mort **et** après la victoire, avant le retour au hub.
 - **Résumé** : durée (les pauses ne comptent pas), salle atteinte, niveau atteint, ennemis vaincus.

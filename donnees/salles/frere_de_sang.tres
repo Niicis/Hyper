@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TypeSalle" format=3 uid="uid://brkoaljya84yg"]
+
+[ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://b62om7um6hvt3" path="res://niveaux/salles/arene_ouverte.tscn" id="2_arene_ouverte"]
+[ext_resource type="PackedScene" uid="uid://ck623gy32kg73" path="res://acteurs/pnj/frere_de_sang.tscn" id="3_frere"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Le Frère de sang"
+description = "Un étrange double de toi-même...
+2 améliorations offertes"
+couleur = Color(0.85, 0.1, 0.12, 1)
+plans = Array[PackedScene]([ExtResource("2_arene_ouverte")])
+scene_pnj = ExtResource("3_frere")
+poids = 0.0
+chance_speciale = 0.05

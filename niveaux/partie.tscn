@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="16_type_salle"]
 [ext_resource type="Resource" uid="uid://cirbqdjrieut5" path="res://donnees/salles/coffre_midas.tres" id="17_midas"]
 [ext_resource type="Resource" uid="uid://dcqauhlxhstvy" path="res://donnees/salles/parieur.tres" id="18_parieur"]
+[ext_resource type="Resource" uid="uid://brkoaljya84yg" path="res://donnees/salles/frere_de_sang.tres" id="20_frere_de_sang"]
 [ext_resource type="PackedScene" uid="uid://b51oj87dma53p" path="res://niveaux/commun/coffre_statistique.tscn" id="19_coffre_boss"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
@@ -44,7 +45,7 @@ scene_coffre_boss = ExtResource("19_coffre_boss")
 scene_shopper = ExtResource("12_shopper")
 evenements = Array[ExtResource("13_evenement")]([ExtResource("14_maison")])
 scene_maudit = ExtResource("15_maudit")
-types_speciaux = Array[ExtResource("16_type_salle")]([ExtResource("17_midas"), ExtResource("18_parieur")])
+types_speciaux = Array[ExtResource("16_type_salle")]([ExtResource("17_midas"), ExtResource("18_parieur"), ExtResource("20_frere_de_sang")])
 chance_boutique = 0.3
 joueur = NodePath("Joueur")
 camera = NodePath("Camera")

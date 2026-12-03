@@ -25,6 +25,7 @@
 [ext_resource type="Resource" uid="uid://dln8w78hltb7e" path="res://donnees/bonus/catalogue_sorts.tres" id="24_sorts"]
 [ext_resource type="PackedScene" uid="uid://dv5ua2qu23jxc" path="res://niveaux/commun/coffre_midas.tscn" id="25_coffre"]
 [ext_resource type="PackedScene" uid="uid://defe0gqjua1xx" path="res://acteurs/pnj/parieur.tscn" id="26_parieur"]
+[ext_resource type="PackedScene" uid="uid://ck623gy32kg73" path="res://acteurs/pnj/frere_de_sang.tscn" id="27_frere_de_sang"]
 [ext_resource type="PackedScene" uid="uid://b3y72hnsdy5ov" path="res://acteurs/ennemis/maudit.tscn" id="23_ennemi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panneau"]
@@ -52,7 +53,7 @@ ennemis = Array[PackedScene]([ExtResource("4_ennemi"), ExtResource("5_ennemi"), 
 catalogue_elements = ExtResource("2_elements")
 catalogue_tresors = ExtResource("3_tresors")
 catalogue_sorts = ExtResource("24_sorts")
-coffres = Array[PackedScene]([ExtResource("21_coffre"), ExtResource("22_coffre"), ExtResource("25_coffre"), ExtResource("26_parieur")])
+coffres = Array[PackedScene]([ExtResource("21_coffre"), ExtResource("22_coffre"), ExtResource("25_coffre"), ExtResource("26_parieur"), ExtResource("27_frere_de_sang")])
 
 [node name="Fond" type="ColorRect" parent="."]
 anchors_preset = 15

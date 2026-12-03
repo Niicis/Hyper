@@ -2764,3 +2764,23 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   lumière ; `no_depth_test` : l'objet se dessine même s'il est caché derrière un autre.
 - **`Basis.looking_at()`** : tourne un objet vers une direction ; il faut un « haut » qui ne soit pas dans
   la même direction (pour un éclair vertical, on prend `Vector3.RIGHT`).
+
+## Étape 154 : la salle du Frère de sang
+
+**Ce qu'on a fait**
+- Nouvelle **salle spéciale** rare (1 chance sur 20, comme le Parieur) : **le Frère de sang**, un double du
+  joueur tout noir avec une cape rouge. Il offre **2 améliorations**, chacune choisie comme une montée de
+  niveau (élément ou Général, puis 1 bonus parmi 3), une seule fois.
+- On peut le poser dans la salle d'essai (pupitre).
+
+**Notions apprises**
+- **Réutiliser plutôt que recopier** : la montée de niveau du HUD a été coupée en deux. `_proposer_niveau()`
+  garde ce qui est propre au niveau (le titre « Niveau 12 ! », l'amélioration du sort aux niveaux 10 et 20),
+  puis appelle `_proposer_amelioration(titre)`, que le Frère de sang utilise aussi.
+- **Une file d'attente** : `cadeaux_en_attente` compte les améliorations offertes pas encore choisies, comme
+  `niveaux_en_attente`. Quand un choix se ferme, le HUD propose le suivant.
+- **Attendre une image** (`await get_tree().process_frame`) : la boîte de dialogue relance le jeu à la fin
+  de l'image ; si on ouvrait l'écran de choix tout de suite, il serait aussitôt « dépausé ». On attend donc
+  l'image suivante.
+- **Tourner un modèle d'un demi-tour** : le nœud « Modele » a une rotation de 180° (`Transform3D(-1, 0, 0,
+  0, 1, 0, 0, 0, -1, ...)`) pour que le Frère de sang regarde l'entrée de la salle.

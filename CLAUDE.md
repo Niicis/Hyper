@@ -68,7 +68,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Joueur.multiplicateurs_categories` / `multiplicateurs_statuts` (`AmeliorationDegats`) ; `Coup.numero`.
 - Salles spéciales : `TypeSalle.chance_speciale` + liste `Partie.types_speciaux` (`_ajouter_salles_speciales`) :
   coffre-fort de Midas (`nombre_coffres`, `coffre_en_plus` = `coffre_midas.tscn`, coffre avec `tout_proposer`),
-  Parieur (`scene_pnj` posé au centre du sol ; `acteurs/pnj/parieur.gd`). `TypeSalle.multiplicateur_or`
+  Parieur (`scene_pnj` posé au centre du sol ; `acteurs/pnj/parieur.gd`), Frère de sang (`frere_de_sang.gd` :
+  `Hud.offrir_ameliorations(nombre, titre)` = montées de niveau sans niveau ni sort, file `cadeaux_en_attente`).
+  `TypeSalle.multiplicateur_or`
   (Combat doré). Partie dans le groupe `partie` : `retirer_portes()` / `ouvrir_portes()`.
   Boîte de dialogue réutilisable : `interface/boite_dialogue.tscn` (`BoiteDialogue.montrer(titre, message,
   choix, rappel)`). `Salle.points_loin_de(position, nombre)`.

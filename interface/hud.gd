@@ -73,6 +73,10 @@ var animation_annonce: Tween = null
 var niveaux_en_attente: int = 0
 # Récompenses de boss (3 bonus généraux au choix) pas encore choisies.
 var generaux_en_attente: int = 0
+# Améliorations offertes (comme une montée de niveau, ex. le Frère de sang) pas encore choisies,
+# et le titre de leur écran de choix.
+var cadeaux_en_attente: int = 0
+var titre_cadeaux: String = ""
 var choix_en_cours: bool = false
 var mode_choix: ModeChoix = ModeChoix.NIVEAU
 # Les offres affichées (la boutique les réaffiche après chaque achat).
@@ -290,8 +294,6 @@ func _proposer_niveau() -> void:
 	niveaux_en_attente -= 1
 	if catalogue == null:
 		return
-	element_choisi = null
-	general_choisi = false
 	var titre := "Niveau %d !" % joueur.experience.niveau
 	# Niveaux 10, 20 : l'amélioration du sort (s'il en a encore une), à la place du reste.
 	var niveau_du_sort := joueur.experience.niveau % NIVEAUX_PAR_AMELIORATION_SORT == 0
@@ -299,6 +301,33 @@ func _proposer_niveau() -> void:
 		var aucun_bonus: Array[Bonus] = []
 		_afficher_choix(ModeChoix.SORT, titre, "Amélioration de ton sort", aucun_bonus)
 		return
+	_proposer_amelioration(titre)
+
+
+# Appelée par un personnage (le Frère de sang) : « nombre » améliorations au choix, chacune
+# comme une montée de niveau (élément ou Général, puis 1 bonus parmi 3), sans gagner de niveau
+# et sans l'amélioration du sort. Elles attendent leur tour si un autre choix est ouvert.
+func offrir_ameliorations(nombre: int, titre: String) -> void:
+	if joueur == null or joueur.est_mort:
+		return
+	cadeaux_en_attente += nombre
+	titre_cadeaux = titre
+	# (S'il n'y a plus rien à proposer, _proposer_cadeau n'ouvre rien : on passe au suivant.)
+	while cadeaux_en_attente > 0 and not choix_en_cours:
+		_proposer_cadeau()
+
+
+func _proposer_cadeau() -> void:
+	cadeaux_en_attente -= 1
+	if catalogue == null:
+		return
+	_proposer_amelioration(titre_cadeaux)
+
+
+# L'écran de choix d'une montée de niveau (sans le sort), avec ce titre en haut.
+func _proposer_amelioration(titre: String) -> void:
+	element_choisi = null
+	general_choisi = false
 	var elements := _elements_proposables()
 	if elements.is_empty():
 		# Plus aucun élément à améliorer : les autres bonus (ex. Allonge), comme avant.
@@ -729,14 +758,21 @@ func _partir_boutique() -> void:
 		_fermer_choix()
 
 
+# Vrai s'il reste un niveau, une amélioration offerte ou une récompense de boss à choisir.
+func _choix_en_attente() -> bool:
+	return niveaux_en_attente > 0 or cadeaux_en_attente > 0 or generaux_en_attente > 0
+
+
 func _fermer_choix() -> void:
 	ecran_niveau.visible = false
 	choix_en_cours = false
-	# D'autres niveaux (ou récompenses de boss) en attente ? On propose le choix suivant ;
-	# sinon le jeu reprend.
-	while (niveaux_en_attente > 0 or generaux_en_attente > 0) and not choix_en_cours:
+	# D'autres niveaux (ou améliorations offertes, récompenses de boss) en attente ?
+	# On propose le choix suivant ; sinon le jeu reprend.
+	while _choix_en_attente() and not choix_en_cours:
 		if niveaux_en_attente > 0:
 			_proposer_niveau()
+		elif cadeaux_en_attente > 0:
+			_proposer_cadeau()
 		else:
 			_proposer_general()
 	if not choix_en_cours:
@@ -754,6 +790,7 @@ func _quand_joueur_meurt() -> void:
 	choix_en_cours = false
 	niveaux_en_attente = 0
 	generaux_en_attente = 0
+	cadeaux_en_attente = 0
 	# « await » : on attend que le minuteur se termine avant de continuer.
 	await get_tree().create_timer(DELAI_ECRAN_MORT).timeout
 	_afficher_fin("Tu es mort", COULEUR_MORT)

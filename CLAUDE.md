@@ -242,6 +242,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   via `call_deferred`) : Boucle d'Enel, Mjölnir. Kirin : `AmeliorationKirin` (réglages seuls), lue par
   l'orbe (`OrbeEau._kirin()` dans `lanceur.objets`) ; `OrbeEau._apres_contact()` remplace `queue_free()`
   après un soin ou un coup (vies, charges, pause).
+- Supersub (Vent + Foudre) : `AmeliorationSupersub` (réglages + crochets `quand_statut_pose` / `quand_coup_porte`,
+  `appliquer()` ajoute au joueur le nœud `EtatSupersub`, `acteurs/effets/etat_supersub.gd`, `EtatSupersub.de(joueur)`) ;
+  cumuls = statut `supersub.tres` sur le joueur ; lames = `lame_eclair.tres` / `lame_vent.tres` (coups à partie -1).
 - Sort à plusieurs utilisations : `Sort.utilisations` (`LanceurSort.charges` / `charges_max()`) ; objets :
   `LanceurSort.ajouter_utilisations()` (seulement si `Sort.est_offensif()`, ex. `ObjetUtilisationSort`).
 - Sort d'amélioration : `Sort.statut_lanceur` (attaque vide), posé sur le joueur. `Statut.facteur_vitesse`

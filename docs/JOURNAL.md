@@ -3103,3 +3103,22 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   AmeliorationKirin`. Le mot `is` teste « est-ce une chose de ce type ? ».
 - **Réutiliser ce qui existe** : l'éclair de Kirin est le même que celui de Mjölnir (`Eclair.frapper`),
   il part juste de l'orbe au lieu du ciel.
+
+## Étape 172 : la combinaison Supersub (Vent + Foudre) et l'état Supersub
+
+**Ce qu'on a fait**
+- 4e **combinaison élémentaire** : **💨⚡ Supersub**, débloquée au **niveau 10 en Vent ET en Foudre**. Ses
+  3 cartes (Combo, Tourbillon et Estoc Supersub) déplacent ET chargent de foudre (2 charges au dernier coup).
+- Sa carte d'amélioration **⭐ Supersub** : chaque ennemi que tu étourdis te donne **1 cumul** de Supersub.
+  À **10 cumuls**, tu entres dans l'**état Supersub** : chaque ennemi touché par ton arme reçoit une lame,
+  à tour de rôle **d'éclair** (10 dégâts, 1 charge de foudre) et **de vent** (10 dégâts, il est attiré vers
+  toi). L'état mange 2 cumuls par seconde (5 s) ; pendant ce temps, tu n'en gagnes pas.
+
+**Notions apprises**
+- **Un statut comme compteur** : les cumuls de Supersub sont un simple statut posé sur le joueur (très
+  long, 10 cumuls au plus). On profite ainsi de ce qui existe déjà : l'affichage « Supersub 3/10 »
+  au-dessus du joueur, et `retirer_cumuls()` pour les consommer.
+- **Un booléen qui alterne** : `prochaine_eclair = not prochaine_eclair` (« not » inverse vrai et faux).
+  Une fois sur deux, c'est donc une lame d'éclair, l'autre une lame de vent.
+- **Éviter les boucles** : les lames sont des coups « partie -1 » (ni l'arme, ni un sort). Comme seuls
+  les coups de l'arme lancent une lame, une lame ne peut pas en lancer une autre à l'infini.

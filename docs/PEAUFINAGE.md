@@ -185,6 +185,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   lui-même (Torrent) ne sont pas capturées par ce lancer, seulement par le suivant.
 - Kirin (étape 171) : une orbe peut maintenant soigner 3 fois (3 contacts) : le soin des orbes est donc
   triplé avec Kirin. La pause d'1 s entre deux contacts est à régler à l'usage.
+- Supersub (étape 172) : il faut 10 étourdissements pour entrer dans l'état, et un ennemi « résiste »
+  10 s après avoir été étourdi : à voir si c'est trop long à remplir. Seul le statut Étourdi compte (pas
+  Sonné). Les lames (10 dégâts) profitent des bonus du joueur ; leur dessin (éclair, entaille) est simple.
+  Comme les Vents ardents et Njord, il faut le niveau 10 en Vent.
 - Njord (étape 168) : comme les Vents ardents, il faut le niveau 10 en Vent, soit presque toutes les cartes
   et objets du vent.
 - Vagues pressées (étape 163) : 17 s avant la vague suivante (7 s avant l'étape 169), et ennemis +20 % de dégâts : à vérifier en partie

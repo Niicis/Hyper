@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Element" format=3 uid="uid://baynq5r784lrj"]
+
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="2_vent"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="3_foudre"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Supersub"
+couleur = Color(0.7, 1, 0.85, 1)
+icone = "💨⚡"
+description = "Combinaison élémentaire du Vent et de la Foudre, proposée quand tu atteins le niveau 10 en Vent ET en Foudre. Ses cartes posent les deux à la fois (chaque coup déplace et charge de foudre) ; l'amélioration Supersub transforme tes étourdissements en lames d'éclair et de vent."
+composants = Array[Resource]([ExtResource("2_vent"), ExtResource("3_foudre")])
+niveau_requis_composants = 10
+couleur_secondaire = Color(0.7, 0.6, 1, 1)

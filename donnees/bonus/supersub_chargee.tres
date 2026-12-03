@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BonusElement" format=3 uid="uid://c202upsap624p"]
+
+[ext_resource type="Script" uid="uid://dfce7u5o8ggok" path="res://systemes/progression/bonus_element.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://baynq5r784lrj" path="res://donnees/elements/supersub.tres" id="2_ref"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_ref")
+partie = 1
+cumuls_en_plus_dernier_coup = 1
+nom = "Tourbillon Supersub"
+description = "L'attaque chargée porte le vent ET la foudre : elle pose 2 charges de foudre aux ennemis autour de toi et les repousse loin."
+couleur = Color(0.7, 1, 0.85, 1)

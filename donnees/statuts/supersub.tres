@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://o3ugst36fisa"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Supersub"
+tag = &"supersub"
+couleur = Color(0.7, 0.6, 1, 1)
+duree = 3600.0
+cumuls_max = 10

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AmeliorationSupersub" format=3 uid="uid://dox2hb0wp7kj0"]
+
+[ext_resource type="Script" uid="uid://cmnu26q81ogdn" path="res://systemes/objets/amelioration_supersub.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://c8siwoosm41kr" path="res://donnees/statuts/etourdi.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://o3ugst36fisa" path="res://donnees/statuts/supersub.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://hmukll4toq1s" path="res://donnees/attaques/lame_eclair.tres" id="4_ref"]
+[ext_resource type="Resource" uid="uid://bfxnafui31u8h" path="res://donnees/attaques/lame_vent.tres" id="5_ref"]
+[ext_resource type="Resource" uid="uid://baynq5r784lrj" path="res://donnees/elements/supersub.tres" id="6_ref"]
+
+[resource]
+script = ExtResource("1_script")
+statut_declencheur = ExtResource("2_ref")
+statut_cumuls = ExtResource("3_ref")
+attaque_lame_eclair = ExtResource("4_ref")
+attaque_lame_vent = ExtResource("5_ref")
+element_requis = ExtResource("6_ref")
+cumuls_consommes_par_seconde = 2.0
+attraction_lame_vent = 7.0
+nom = "Supersub"
+description = "Chaque ennemi que tu étourdis te donne 1 cumul de Supersub. À 10 cumuls, tu entres dans l'état Supersub : chaque ennemi touché par une attaque ou ta spéciale reçoit une lame, à tour de rôle d'éclair (10 dégâts, 1 charge de foudre) et de vent (10 dégâts, il est attiré vers toi). L'état consomme 2 cumuls par seconde (5 s) ; pendant ce temps, tu n'en gagnes pas."
+couleur = Color(0.7, 1, 0.85, 1)
+icone = "⭐"

@@ -450,7 +450,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   (cartes au cadre de la 1re couleur, texte et lueur de la 2e), proposé **en premier** à la montée de niveau
   suivante avec l'annonce « Combinaison élémentaire : ... ! », puis tiré au hasard comme les autres.
   Ses cartes posent **les deux éléments à la fois**. D'abord une seule (choix : commencer par
-  Feu + Vent), puis **💧💨 Njord** (Eau + Vent, étape 168) et **💧⚡ Aquafulgur** (Eau + Foudre, étape 171). Nommée **🔥💨 Vents ardents** à l'étape 159 (« Incendie » à l'étape 158) :
+  Feu + Vent), puis **💧💨 Njord** (Eau + Vent, étape 168) **💧⚡ Aquafulgur** (Eau + Foudre, étape 171) et **💨⚡ Supersub** (Vent + Foudre, étape 172). Nommée **🔥💨 Vents ardents** à l'étape 159 (« Incendie » à l'étape 158) :
   | 🔥💨 Vents ardents (Feu niveau 10 + Vent niveau 10) | Effet |
   |---|---|
   | Combo ardent | **tous les coups** du combo portent le feu ET le vent (Brûlure ; les premiers attirent, le dernier repousse) ; le dernier pose **2 Brûlures** |
@@ -470,7 +470,13 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Tourbillon d'Aquafulgur | l'attaque chargée porte l'eau ET la foudre ; **2 Mouillé, 2 charges** |
   | Estoc d'Aquafulgur | la spéciale porte l'eau ET la foudre ; **2 Mouillé, 2 charges** |
   | 🐉 Kirin | les **orbes d'eau** ont **3 vies** au lieu de disparaître au 1er contact. **Chaque contact** (le joueur qui la ramasse : soin, comme avant ; un monstre qui la touche : dégâts, comme avant) lui enlève **1 vie** et lui donne **1 charge de foudre** (« Foudre ×n » au-dessus d'elle). **Au 3e contact** (3 charges), elle lance un **éclair** sur un **ennemi au hasard** (30 dégâts + 1 charge de foudre), puis disparaît. Après chaque contact : **1 s de pause** (elle rapetisse et regrossit, rien ne la touche). Choix du 03/12/2026 : l'éclair part à 3 charges (et pas 5), sinon une orbe à 3 vies ne l'atteignait jamais ; les éclairs ne visent que les ennemis |
-  Les améliorations d'un élément combiné (Tempête de fuego, Typhon mystique, Kirin) sont proposées dès que la
+  | 💨⚡ Supersub (Vent niveau 10 + Foudre niveau 10 ; étape 172, demande du 03/12/2026) | Effet |
+  |---|---|
+  | Combo Supersub | **tous les coups** du combo portent le vent ET la foudre (charges ; les premiers attirent, le dernier repousse) ; le dernier pose **2 charges de foudre** |
+  | Tourbillon Supersub | l'attaque chargée porte le vent ET la foudre ; **2 charges** |
+  | Estoc Supersub | la spéciale porte le vent ET la foudre ; **2 charges** |
+  | ⭐ Supersub | chaque ennemi **étourdi** par le joueur lui donne **1 cumul de Supersub** (statut sur le joueur, 10 au plus). À **10 cumuls** : **état Supersub** (anneau aux pieds du joueur). Pendant l'état, chaque ennemi touché par un coup de l'**arme** (combo, attaque chargée, spéciale ; pas les sorts ni les effets) reçoit une **lame**, en alternance : **lame d'éclair** (10 dégâts + 1 charge de foudre), puis **lame de vent** (10 dégâts, l'ennemi est **attiré** vers le joueur, 7 m/s). L'état **consomme 2 cumuls par seconde** (5 s) et s'arrête à 0 ; **pas de cumul gagné pendant l'état**. Choix du 03/12/2026 : coup 1 lame d'éclair, coup 2 lame de vent, etc. ; l'alternance se fait sur toutes les lames (pas par ennemi) |
+  Les améliorations d'un élément combiné (Tempête de fuego, Typhon mystique, Kirin, Supersub) sont proposées dès que la
   combinaison est débloquée.
   Le « +1 Brûlure » du dernier coup est un ajout (sinon une carte n'apportait rien à un joueur qui a déjà
   le feu et le vent sur cette partie) : à confirmer. **Attention** : aujourd'hui le vent n'a que **10 choses**

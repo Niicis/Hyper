@@ -233,6 +233,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - Cartes de choix (étape 188, `interface/carte_choix.gd`) : vitesse des animations, force du reflet et
   de la lueur, taille du médaillon, réglés sans avoir vu le jeu tourner. Idée : une petite animation
   quand on choisit une carte (aujourd'hui, l'écran se ferme tout de suite).
+- Listes en cartes (étape 189) : Collectionneuse, maître d'armes, menu Pause. Les listes sont plus
+  longues qu'avant (cartes plus hautes) : à revoir sur téléphone. Le Lexique, les lignes « Ton arme »
+  et « Niveaux d'élément » restent du texte simple. Les armes et les emplacements du combo restent
+  des boutons.
 
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous

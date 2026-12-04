@@ -418,7 +418,7 @@ metadata/_tab_index = 0
 [node name="Liste" type="VBoxContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Ameliorations"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 4
+theme_override_constants/separation = 8
 
 [node name="Objets" type="ScrollContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets"]
 visible = false
@@ -430,7 +430,7 @@ metadata/_tab_index = 1
 [node name="Liste" type="VBoxContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Objets"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 4
+theme_override_constants/separation = 8
 
 [node name="Lexique" type="ScrollContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets"]
 visible = false

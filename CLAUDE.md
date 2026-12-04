@@ -342,8 +342,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `theme_override_styles/panel` ni de couleur de texte « en dur » : utiliser le thème et ses variantes.
   Cartes de choix du HUD : `CarteChoix extends PanelContainer` (`interface/carte_choix.gd`, signal `pressed`,
   `disabled`, `remplir(categorie, icone, nom, texte, couleur, couleur_bis)`, `ajouter_ligne(texte, variation)`,
-  `animer_apparition(rang)` ; variations `Carte`, `CarteActive`, `CarteEteinte`, `CarteCategorie`,
-  `CarteNom`, `CarteTexte`, `CartePrix`). `mouse_filter` PASS sans `accept_event()` sur les clics : le
+  `animer_apparition(rang, ecart)`, `choisissable` (faux = fiche à lire), `choisie` (cadre lumineux),
+  `rendre_compacte()`, `ajouter_barre(valeur, max, texte)`, `celebrer()` ; variations `Carte`, `CarteActive`,
+  `CarteEteinte`, `CarteCategorie`, `CarteNom`, `CarteTexte`, `CartePrix`, `CarteObtenue`). Aussi utilisée
+  chez la Collectionneuse, le maître d'armes (coups, sorts) et dans l'inventaire du menu Pause. Variation
+  `Essence` (texte bleu de l'Essence, emoji 💎). `mouse_filter` PASS sans `accept_event()` sur les clics : le
   `ScrollContainer` parent défile au doigt. Tweens d'interface : `set_ignore_time_scale(true)` (Ressenti).
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.

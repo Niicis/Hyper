@@ -10,9 +10,13 @@
 class_name MenuCollection
 extends CanvasLayer
 
-const COULEUR_DEBLOQUE: Color = Color(0.55, 0.9, 0.55)
-const COULEUR_TROP_CHER: Color = Color(0.55, 0.55, 0.6)
+# Couleur des cartes « ??? » (exploit à réussir), et des cartes d'armes.
 const COULEUR_MYSTERE: Color = Color(0.75, 0.65, 0.95)
+const COULEUR_ARME: Color = Color(0.82, 0.84, 0.9)
+# Les cartes apparaissent l'une après l'autre, à ce rythme (en secondes) ; au-delà de
+# RANG_MAX_ANIME, les suivantes arrivent toutes ensemble (sinon ce serait trop long).
+const ECART_APPARITION: float = 0.035
+const RANG_MAX_ANIME: int = 12
 # Largeur du contenu du menu, au plus ; et la place prise par les marges (panneau + écran).
 const LARGEUR_MAX: float = 720.0
 const MARGES: float = 88.0
@@ -25,6 +29,7 @@ var largeur_contenu: float = LARGEUR_MAX
 # Les exploits réussis depuis la dernière visite (chemins de leurs fichiers) : marqués ✨.
 var exploits_nouveaux := PackedStringArray()
 
+@onready var defilement: ScrollContainer = $Defilement
 @onready var boite: VBoxContainer = $Defilement/Centre/Panneau/Boite
 @onready var texte_essence: Label = $Defilement/Centre/Panneau/Boite/TexteEssence
 @onready var liste: VBoxContainer = $Defilement/Centre/Panneau/Boite/Liste
@@ -49,7 +54,7 @@ func ouvrir() -> void:
 	visible = true
 	# Les exploits réussis depuis la dernière visite : on les marque ✨, puis ils sont « vus ».
 	exploits_nouveaux = Exploits.nouveaux(true)
-	_rafraichir.call_deferred(TEXTE_AIDE)
+	_rafraichir.call_deferred(TEXTE_AIDE, true)
 
 
 func fermer() -> void:
@@ -73,14 +78,18 @@ func _adapter_a_l_ecran() -> void:
 
 
 # Reconstruit la liste, rangée en trois sections : armes, sorts, objets.
-# Appelée avec call_deferred : on ne supprime pas un bouton au moment même où il
-# signale qu'on vient de cliquer dessus.
-func _rafraichir(message: String) -> void:
-	texte_essence.text = "Ton Essence : %d" % Progression.essence()
+# « animer » : les cartes apparaissent l'une après l'autre (à l'ouverture du menu).
+# « a_feter » : ce qu'on vient de débloquer ; sa carte fait une petite fête.
+# Appelée avec call_deferred : on ne supprime pas une carte au moment même où elle
+# signale qu'on vient de la choisir.
+func _rafraichir(message: String, animer := false, a_feter: Resource = null) -> void:
+	texte_essence.text = "💎 Ton Essence : %d" % Progression.essence()
 	for enfant in liste.get_children():
 		liste.remove_child(enfant)
 		enfant.queue_free()
-	var premier: Button = null
+	var premier: CarteChoix = null
+	var carte_a_feter: CarteChoix = null
+	var rang := 0
 	for section in ["Armes", "Sorts", "Objets"]:
 		var deblocages := _deblocages_de_la_section(section)
 		if deblocages.is_empty():
@@ -91,16 +100,32 @@ func _rafraichir(message: String) -> void:
 		titre.add_theme_font_size_override("font_size", 22)
 		liste.add_child(titre)
 		for deblocage in deblocages:
-			var bouton := _creer_bouton(deblocage)
-			liste.add_child(bouton)
-			if premier == null and not bouton.disabled:
-				premier = bouton
+			var carte := _creer_carte(deblocage)
+			liste.add_child(carte)
+			if animer:
+				carte.animer_apparition(mini(rang, RANG_MAX_ANIME), ECART_APPARITION)
+			rang += 1
+			if premier == null and carte.choisissable and not carte.disabled:
+				premier = carte
+			if a_feter != null and deblocage.contenu == a_feter:
+				carte_a_feter = carte
 	aide.text = message
 	# Le focus : on peut tout faire au clavier ou à la manette.
 	if premier != null:
-		premier.grab_focus.call_deferred()
+		premier.grab_focus.call_deferred(Ecran.tactile)
 	else:
 		bouton_fermer.grab_focus.call_deferred()
+	if carte_a_feter != null:
+		_feter.call_deferred(carte_a_feter)
+
+
+# La carte de ce qu'on vient de débloquer : on la fait voir (la liste défile jusqu'à
+# elle, une fois les cartes placées), et elle fait une petite fête.
+func _feter(carte: CarteChoix) -> void:
+	await get_tree().process_frame
+	if is_instance_valid(carte) and carte.is_inside_tree():
+		defilement.ensure_control_visible(carte)
+		carte.celebrer()
 
 
 func _deblocages_de_la_section(section: String) -> Array[Deblocage]:
@@ -131,45 +156,74 @@ func _rang(deblocage: Deblocage) -> int:
 	return 0
 
 
-# Un bouton par chose à débloquer : son nom, son prix (ou « débloqué »), sa description.
-func _creer_bouton(deblocage: Deblocage) -> Button:
+# La carte d'une chose à débloquer (voir CarteChoix) : sa sorte, son emoji, son nom,
+# sa description, puis son prix (ou « Débloqué »). Une chose qui demande un exploit pas
+# encore réussi reste un mystère (« ??? ») : on montre l'exploit et où on en est.
+func _creer_carte(deblocage: Deblocage) -> CarteChoix:
 	var contenu := deblocage.contenu
-	# get() lit une propriété par son nom : armes, sorts et objets ont tous un « nom »
-	# et une « description ». Sorts et objets ont aussi un emoji (nom_avec_icone).
-	var nom: String = str(contenu.get("nom"))
-	if contenu.has_method("nom_avec_icone"):
-		nom = str(contenu.call("nom_avec_icone"))
-	var description: String = str(contenu.get("description"))
-	var bouton := Button.new()
-	bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	bouton.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	bouton.custom_minimum_size = Vector2(largeur_contenu, 70)
-	bouton.add_theme_font_size_override("font_size", 16)
-	if Progression.est_debloque_contenu(contenu):
-		bouton.text = "%s   (débloqué)\n%s" % [nom, description]
-		bouton.disabled = true
-		bouton.add_theme_color_override("font_disabled_color", COULEUR_DEBLOQUE)
-		return bouton
-	# Exploit pas encore réussi : la chose reste un mystère, on montre seulement l'exploit.
-	if not Exploits.est_reussi(deblocage.exploit):
+	var carte := CarteChoix.new()
+	carte.custom_minimum_size.x = largeur_contenu
+	var debloque := Progression.est_debloque_contenu(contenu)
+	if not debloque and not Exploits.est_reussi(deblocage.exploit):
 		var exploit := deblocage.exploit
-		bouton.text = "🗝 ???   (exploit à réussir)\n🏆 %s : %s" % [
-			exploit.texte_complet(), Exploits.texte_progression(exploit)
-		]
-		bouton.disabled = true
-		bouton.add_theme_color_override("font_disabled_color", COULEUR_MYSTERE)
-		return bouton
+		carte.remplir(
+			"EXPLOIT À RÉUSSIR", "🗝", "???", "🏆 %s" % exploit.texte_complet(), COULEUR_MYSTERE
+		)
+		carte.ajouter_barre(
+			Exploits.valeur(exploit.compteur), exploit.objectif, Exploits.texte_progression(exploit)
+		)
+		carte.choisissable = false
+		return carte
+	# get() lit une propriété par son nom : armes, sorts et objets ont tous un « nom »
+	# et une « description ».
+	var nom: String = str(contenu.get("nom"))
 	# Exploit tout juste réussi : marqué ✨.
 	if deblocage.exploit != null and deblocage.exploit.resource_path in exploits_nouveaux:
 		nom = "✨ " + nom
-	if Progression.essence() < deblocage.prix:
-		bouton.text = "%s   %d Essence (pas assez)\n%s" % [nom, deblocage.prix, description]
-		bouton.disabled = true
-		bouton.add_theme_color_override("font_disabled_color", COULEUR_TROP_CHER)
+	carte.remplir(
+		_categorie(contenu), _icone(contenu), nom, str(contenu.get("description")),
+		_couleur(contenu)
+	)
+	if debloque:
+		carte.ajouter_ligne("Débloqué", &"CarteObtenue")
+		carte.choisissable = false
+	elif Progression.essence() < deblocage.prix:
+		carte.ajouter_ligne("💎 %d Essence (pas assez)" % deblocage.prix, &"CartePrix")
+		carte.disabled = true
 	else:
-		bouton.text = "%s   %d Essence\n%s" % [nom, deblocage.prix, description]
-		bouton.pressed.connect(_debloquer.bind(deblocage))
-	return bouton
+		carte.ajouter_ligne("💎 %d Essence" % deblocage.prix, &"CartePrix")
+		carte.pressed.connect(_debloquer.bind(deblocage))
+	return carte
+
+
+# La sorte de chose, en haut de la carte : « ARME », « SORT · FEU », « OBJET · EAU »...
+func _categorie(contenu: Resource) -> String:
+	if contenu is Arme:
+		return "ARME"
+	if contenu is Sort:
+		var element := (contenu as Sort).element_du_sort()
+		return "SORT" if element == null else "SORT · %s" % element.nom.to_upper()
+	if contenu is Bonus:
+		return (contenu as Bonus).categorie().to_upper()
+	return ""
+
+
+func _icone(contenu: Resource) -> String:
+	if contenu is Arme:
+		return "⚔"
+	if contenu is Sort:
+		return (contenu as Sort).icone
+	if contenu is Bonus:
+		return (contenu as Bonus).icone_affichee()
+	return ""
+
+
+func _couleur(contenu: Resource) -> Color:
+	if contenu is Sort:
+		return (contenu as Sort).couleur
+	if contenu is Bonus:
+		return (contenu as Bonus).couleur
+	return COULEUR_ARME
 
 
 func _debloquer(deblocage: Deblocage) -> void:
@@ -184,4 +238,4 @@ func _debloquer(deblocage: Deblocage) -> void:
 	elif contenu is Sort:
 		message = "%s est débloqué ! Il peut apparaître dans les coffres, et tu peux le choisir"
 		message += " comme sort de départ chez le maître d'armes."
-	_rafraichir.call_deferred(message % nom)
+	_rafraichir.call_deferred(message % nom, false, contenu)

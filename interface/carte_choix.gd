@@ -2,6 +2,8 @@ class_name CarteChoix
 extends PanelContainer
 ## Une carte de l'écran de choix (montée de niveau, trésor, boutique) : la catégorie,
 ## un médaillon rond avec l'emoji, le nom, la description et des lignes en plus.
+## Aussi utilisée en liste : Collectionneuse, maître d'armes (coups, sorts), menu Pause
+## (« choisissable » faux : une fiche à lire ; « rendre_compacte() » : plus petite).
 ## Elle apparaît en fondu en grossissant, grossit un peu quand on la survole (ou
 ## qu'elle a le focus, au clavier ou à la manette), et un reflet de lumière la traverse.
 ## Elle envoie « pressed » quand on la choisit (clic, toucher, Espace ou A).
@@ -11,8 +13,9 @@ extends PanelContainer
 ## Envoyé quand on choisit la carte (jamais quand elle est éteinte).
 signal pressed
 
-## Taille du médaillon rond de l'emoji (en pixels).
+## Taille du médaillon rond de l'emoji (en pixels), et dans une carte compacte.
 const TAILLE_MEDAILLON: float = 54.0
+const TAILLE_MEDAILLON_COMPACTE: float = 40.0
 ## Hauteur du bandeau de couleur, en haut de la carte.
 const HAUTEUR_BANDEAU: float = 6.0
 ## Arrondi des coins du cadre (le même que dans le thème).
@@ -20,8 +23,9 @@ const ARRONDI: int = 6
 ## Au-delà de ce déplacement (en pixels) entre l'appui et le relâchement,
 ## c'est un glissement (pour faire défiler la liste), pas un choix.
 const DEPLACEMENT_MAX: float = 16.0
-## Grossissement de la carte survolée ou sélectionnée.
+## Grossissement de la carte survolée ou sélectionnée, et au plus fort d'une « fête ».
 const ECHELLE_ACTIVE: float = 1.035
+const ECHELLE_FETE: float = 1.08
 ## Taille de départ de la carte quand elle apparaît.
 const ECHELLE_DEPART: float = 0.86
 ## Durées des animations (en secondes, en temps réel : voir set_ignore_time_scale).
@@ -42,10 +46,22 @@ var disabled: bool = false:
 	set(valeur):
 		disabled = valeur
 		_mettre_a_jour_apparence()
+## Faux : la carte n'est qu'une fiche à lire (pas grisée, mais ni survol, ni focus, ni choix).
+var choisissable: bool = true:
+	set(valeur):
+		choisissable = valeur
+		focus_mode = Control.FOCUS_ALL if valeur else Control.FOCUS_NONE
+		_mettre_a_jour_apparence()
+## Vrai : la carte est « la choisie » (arme équipée, sort de départ...) : cadre lumineux.
+var choisie: bool = false:
+	set(valeur):
+		choisie = valeur
+		_mettre_a_jour_apparence()
 ## Couleur principale de la carte (élément, sort...) et 2e couleur (élément combiné).
 var couleur: Color = Color.WHITE
 var couleur_bis: Color = Color(0, 0, 0, 0)
 
+var _boite: VBoxContainer = VBoxContainer.new()
 var _categorie: Label = Label.new()
 var _medaillon: PanelContainer = PanelContainer.new()
 var _icone: Label = Label.new()
@@ -74,16 +90,14 @@ func _init() -> void:
 	# « Pass » : la carte reçoit la souris, puis la laisse au ScrollContainer parent
 	# (on peut faire défiler la liste en glissant le doigt sur une carte).
 	mouse_filter = Control.MOUSE_FILTER_PASS
-	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var boite := VBoxContainer.new()
-	boite.add_theme_constant_override("separation", 6)
-	add_child(boite)
+	_boite.add_theme_constant_override("separation", 6)
+	add_child(_boite)
 	_categorie.theme_type_variation = &"CarteCategorie"
 	_categorie.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	boite.add_child(_categorie)
+	_boite.add_child(_categorie)
 	var ligne := HBoxContainer.new()
 	ligne.add_theme_constant_override("separation", 12)
-	boite.add_child(ligne)
+	_boite.add_child(ligne)
 	_medaillon.custom_minimum_size = Vector2(TAILLE_MEDAILLON, TAILLE_MEDAILLON)
 	_medaillon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ligne.add_child(_medaillon)
@@ -98,11 +112,11 @@ func _init() -> void:
 	ligne.add_child(_nom)
 	_texte.theme_type_variation = &"CarteTexte"
 	_texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	boite.add_child(_texte)
+	_boite.add_child(_texte)
 	_lignes.add_theme_constant_override("separation", 2)
-	boite.add_child(_lignes)
+	_boite.add_child(_lignes)
 	# Seule la carte reçoit la souris : ce qu'elle contient la laisse passer.
-	for controle: Control in [boite, ligne, _medaillon, _lignes]:
+	for controle: Control in [_boite, ligne, _medaillon, _lignes]:
 		controle.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_filet.draw_center = false
 	_filet.border_color = COULEUR_FILET
@@ -110,7 +124,7 @@ func _init() -> void:
 	_filet.set_corner_radius_all(ARRONDI - 2)
 
 
-## Écrit le contenu de la carte. « icone » : un emoji (vide = la 1re lettre du nom).
+## Écrit le contenu de la carte. « icone » : un emoji (vide = pas de médaillon).
 ## « couleur_bis » (facultative) : la 2e couleur d'un élément combiné.
 func remplir(
 	categorie: String, icone: String, nom: String, texte: String,
@@ -124,7 +138,9 @@ func remplir(
 	_nom.text = nom
 	_texte.text = texte
 	_texte.visible = not texte.is_empty()
-	_icone.text = icone if not icone.is_empty() else nom.left(1)
+	_icone.text = icone
+	_medaillon.visible = not icone.is_empty()
+	_categorie.visible = not categorie.is_empty()
 	_habiller_medaillon()
 	_preparer_bandeaux()
 	_style_actif = null
@@ -140,16 +156,59 @@ func ajouter_ligne(texte: String, variation: StringName = &"Explication") -> voi
 	_lignes.add_child(etiquette)
 
 
+## Ajoute une barre d'avancement (ex. un exploit : 37 sur 100), avec son texte à droite.
+func ajouter_barre(valeur: float, maximum: float, texte: String) -> void:
+	var ligne := HBoxContainer.new()
+	ligne.add_theme_constant_override("separation", 10)
+	ligne.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var barre := ProgressBar.new()
+	barre.max_value = maximum
+	barre.value = valeur
+	barre.show_percentage = false
+	barre.custom_minimum_size.y = 10
+	barre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	barre.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	barre.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ligne.add_child(barre)
+	var etiquette := Label.new()
+	etiquette.theme_type_variation = &"Explication"
+	etiquette.text = texte
+	ligne.add_child(etiquette)
+	_lignes.add_child(ligne)
+
+
+## Une carte plus petite, pour les longues listes (menu Pause, coups du maître d'armes).
+func rendre_compacte() -> void:
+	_medaillon.custom_minimum_size = Vector2.ONE * TAILLE_MEDAILLON_COMPACTE
+	_icone.add_theme_font_size_override("font_size", 21)
+	_nom.add_theme_font_size_override("font_size", 18)
+	_texte.add_theme_font_size_override("font_size", 15)
+	_boite.add_theme_constant_override("separation", 3)
+
+
 ## Fait apparaître la carte : fondu et léger grossissement, puis un reflet de lumière.
-## « rang » : sa place dans la rangée (0 = la première) ; chaque carte arrive un peu après.
-func animer_apparition(rang: int) -> void:
-	var attente := ECART_APPARITION * rang
+## « rang » : sa place dans la liste (0 = la première) ; chaque carte arrive « ecart »
+## secondes après la précédente.
+func animer_apparition(rang: int, ecart: float = ECART_APPARITION) -> void:
+	var attente := ecart * rang
 	modulate.a = 0.0
 	var fondu := create_tween().set_ignore_time_scale(true)
 	fondu.tween_property(self, "modulate:a", 1.0, DUREE_APPARITION * 0.6) \
 		.from(0.0).set_delay(attente)
-	_animer_echelle(ECHELLE_ACTIVE if _active else 1.0, DUREE_APPARITION, attente, true)
+	_animer_echelle(_echelle_de_repos(), DUREE_APPARITION, attente, true)
 	_lancer_reflet(attente + DUREE_APPARITION * 0.5)
+
+
+## Une petite fête (ex. on vient de débloquer cette chose) : la carte gonfle, puis un reflet.
+func celebrer() -> void:
+	if _anim_echelle != null:
+		_anim_echelle.kill()
+	_anim_echelle = create_tween().set_ignore_time_scale(true)
+	_anim_echelle.tween_property(self, "scale", Vector2.ONE * ECHELLE_FETE, 0.14) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_anim_echelle.tween_property(self, "scale", Vector2.ONE * _echelle_de_repos(), 0.4) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_lancer_reflet(0.08)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -232,33 +291,45 @@ func _dessiner_reflet() -> void:
 
 
 func _choisir() -> void:
-	if not disabled:
+	if choisissable and not disabled:
 		pressed.emit()
 
 
-# Le cadre et la taille suivent l'état : normale, active (survol ou focus) ou éteinte.
+# Le cadre et la taille suivent l'état : normale, active (survol ou focus), choisie ou éteinte.
 func _mettre_a_jour_apparence() -> void:
 	# Au tactile, pas d'effet de survol (le doigt « survole » ce qu'il vient de toucher).
 	# has_focus(true) : le focus donné sans le montrer (grab_focus(true)) ne compte pas.
 	var survol := _survolee and not Ecran.tactile
-	var active := not disabled and (has_focus(true) or survol)
+	var focus_visible := has_focus(true)
+	var active := choisissable and not disabled and (focus_visible or survol)
+	# null : la carte garde le cadre de sa variation du thème (« Carte »).
+	var cadre: StyleBox = null
 	if disabled:
-		add_theme_stylebox_override("panel", get_theme_stylebox("panel", &"CarteEteinte"))
-		modulate = Color(TEINTE_ETEINTE, modulate.a)
-	elif active:
-		add_theme_stylebox_override("panel", _cadre_actif())
-		modulate = Color(Color.WHITE, modulate.a)
+		# Éteinte mais sélectionnée à la manette : le cadre doré montre où l'on est.
+		var variation := &"CarteActive" if focus_visible else &"CarteEteinte"
+		cadre = get_theme_stylebox("panel", variation)
+	elif active or choisie:
+		cadre = _cadre_actif()
+	if cadre != null:
+		add_theme_stylebox_override("panel", cadre)
 	else:
-		# Sans réglage propre, la carte reprend le cadre de sa variation du thème (« Carte »).
 		remove_theme_stylebox_override("panel")
-		modulate = Color(Color.WHITE, modulate.a)
+	var teinte := TEINTE_ETEINTE if disabled else Color.WHITE
+	modulate = Color(teinte, modulate.a)
+	var main := choisissable and not disabled
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if main else Control.CURSOR_ARROW
 	if active != _active:
 		_active = active
 		# Devant ses voisines, pour que sa lueur ne passe pas dessous.
 		z_index = 1 if active else 0
-		_animer_echelle(ECHELLE_ACTIVE if active else 1.0, DUREE_SURVOL)
+		_animer_echelle(_echelle_de_repos(), DUREE_SURVOL)
 		if active:
 			_lancer_reflet()
+
+
+# La taille de la carte quand rien ne l'anime : un peu plus grande si elle est active.
+func _echelle_de_repos() -> float:
+	return ECHELLE_ACTIVE if _active else 1.0
 
 
 # Le cadre lumineux du thème (« CarteActive »), avec une lueur de la couleur de la carte.
@@ -278,7 +349,8 @@ func _habiller_medaillon() -> void:
 	disque.bg_color = couleur.darkened(0.72)
 	disque.border_color = couleur
 	disque.set_border_width_all(2)
-	disque.set_corner_radius_all(roundi(TAILLE_MEDAILLON / 2.0))
+	# Un grand arrondi : la boîte le réduit d'elle-même à la moitié de sa taille (un disque).
+	disque.set_corner_radius_all(64)
 	disque.shadow_color = Color(couleur_bis if couleur_bis.a > 0.0 else couleur, 0.35)
 	disque.shadow_size = 7
 	_medaillon.add_theme_stylebox_override("panel", disque)

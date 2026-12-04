@@ -3454,3 +3454,21 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   liste qui défile). On ne choisit la carte que si le doigt n'a presque pas bougé.
 - **Le focus caché** : `grab_focus(true)` donne le focus (pour la manette) sans le montrer ; au tactile,
   aucune carte n'est mise en avant avant qu'on la touche.
+
+## Étape 189 : la Collectionneuse, le maître d'armes et le menu Pause en cartes
+
+**Ce qu'on a fait**
+- La **Collectionneuse** montre des cartes : la sorte de chose (arme, sort, objet et son élément),
+  son emoji, sa description et son prix en 💎 Essence. Ce qui est débloqué est marqué « Débloqué » en
+  vert ; ce qu'on vient d'acheter fait une petite fête. Les « ??? » montrent l'exploit à réussir avec
+  une barre qui se remplit.
+- Chez le **maître d'armes**, les coups et les sorts sont aussi des cartes : ceux du combo et le sort
+  de départ brillent, ceux qui sont verrouillés sont grisés.
+- Dans le **menu Pause**, les améliorations et les objets sont de petites cartes à lire.
+
+**Notions apprises**
+- **Réutiliser un contrôle** : la même `CarteChoix` sert partout. On lui a ajouté des réglages
+  (« choisissable », « choisie », version compacte) plutôt que de refaire une carte par menu.
+- **Une barre d'avancement (ProgressBar)** : une valeur entre 0 et un maximum, dessinée par le thème.
+- **`await`** : « attendre » quelque chose (ici, l'image suivante) au milieu d'une fonction, le temps
+  que les cartes soient placées, avant de faire défiler la liste jusqu'à l'une d'elles.

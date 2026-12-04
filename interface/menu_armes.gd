@@ -127,10 +127,13 @@ func _montrer_onglet(sorts: bool) -> void:
 		_rafraichir.call_deferred(TEXTE_AIDE)
 
 
+# L'onglet ouvert a son texte doré ; l'autre reprend la couleur du thème.
 func _colorer(bouton: Button, choisi: bool) -> void:
-	var couleur := COULEUR_CHOISIE if choisi else Color.WHITE
-	bouton.add_theme_color_override("font_color", couleur)
-	bouton.add_theme_color_override("font_focus_color", couleur)
+	for nom in ["font_color", "font_focus_color"]:
+		if choisi:
+			bouton.add_theme_color_override(nom, COULEUR_CHOISIE)
+		else:
+			bouton.remove_theme_color_override(nom)
 
 
 func _choisir_arme(nouvelle_arme: Arme) -> void:
@@ -246,7 +249,7 @@ func _rafraichir(message: String) -> void:
 	infos_arme.text = texte
 
 	# Les 3 emplacements du combo.
-	var bouton_choisi: Button = null
+	var bouton_choisi: Control = null
 	_vider(boite_emplacements)
 	for index in combo_edite.size():
 		var attaque: Attaque = combo_edite[index]
@@ -260,32 +263,12 @@ func _rafraichir(message: String) -> void:
 		if index == emplacement_choisi:
 			bouton_choisi = bouton
 
-	# Tous les coups de l'arme (sur 2 colonnes, ou 1 si l'écran est étroit ;
-	# 2 lignes de texte par coup, 3 s'il a une description).
+	# Tous les coups de l'arme (sur 2 colonnes, ou 1 si l'écran est étroit),
+	# en cartes compactes (voir CarteChoix).
 	var largeur_coup := 350.0 if boite_coups.columns == 2 else largeur_contenu
 	_vider(boite_coups)
 	for coup in arme.coups:
-		var bouton := Button.new()
-		bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		bouton.custom_minimum_size = Vector2(largeur_coup, 56)
-		bouton.add_theme_font_size_override("font_size", 16)
-		if Progression.est_debloque(arme, coup):
-			bouton.text = "%s\n%s" % [coup.attaque.nom, _decrire(coup.attaque)]
-			if coup.attaque in combo_edite:
-				bouton.text = "%s  (dans le combo)\n%s" % [coup.attaque.nom, _decrire(coup.attaque)]
-				bouton.add_theme_color_override("font_color", COULEUR_CHOISIE)
-			if coup.attaque.description != "":
-				bouton.text += "\n" + coup.attaque.description
-			if coup.attaque.resource_path in coups_nouveaux:
-				bouton.text = "✨ " + bouton.text
-			bouton.pressed.connect(_placer_coup.bind(coup.attaque))
-		else:
-			bouton.text = "Verrouillé : %s\nDébloqué à %d utilisations" % [
-				coup.attaque.nom, coup.utilisations_requises
-			]
-			bouton.add_theme_color_override("font_disabled_color", COULEUR_VERROUILLE)
-			bouton.disabled = true
-		boite_coups.add_child(bouton)
+		boite_coups.add_child(_creer_carte_coup(coup, largeur_coup))
 
 	aide.text = message
 	# Le focus revient sur l'emplacement choisi : on peut tout faire au clavier ou à la manette.
@@ -321,7 +304,7 @@ func _rafraichir_sorts(message: String) -> void:
 	rangee.add_theme_constant_override("h_separation", 8)
 	rangee.add_theme_constant_override("v_separation", 8)
 	boite_sorts.add_child(rangee)
-	var bouton_a_selectionner: Button = null
+	var bouton_a_selectionner: Control = null
 	for groupe in groupes:
 		var bouton_onglet := _creer_sous_onglet(groupe["element"] as Element)
 		rangee.add_child(bouton_onglet)
@@ -329,12 +312,41 @@ func _rafraichir_sorts(message: String) -> void:
 			bouton_a_selectionner = bouton_onglet
 	# Les sorts de l'onglet ouvert.
 	for sort: Sort in groupe_affiche["sorts"]:
-		var bouton := _creer_bouton_sort(sort, depart)
-		boite_sorts.add_child(bouton)
+		var carte := _creer_carte_sort(sort, depart)
+		boite_sorts.add_child(carte)
 		if sort == depart:
-			bouton_a_selectionner = bouton
+			bouton_a_selectionner = carte
 	if bouton_a_selectionner != null:
-		bouton_a_selectionner.grab_focus.call_deferred()
+		bouton_a_selectionner.grab_focus.call_deferred(Ecran.tactile)
+
+
+# La carte d'un coup de l'arme : ce qu'il fait (dégâts, portée...) et son effet spécial.
+# Dans le combo : cadre lumineux. Pas encore débloqué : grisée, avec ce qu'il faut faire.
+func _creer_carte_coup(coup: CoupDeblocable, largeur: float) -> CarteChoix:
+	var carte := CarteChoix.new()
+	carte.custom_minimum_size.x = largeur
+	carte.rendre_compacte()
+	var attaque := coup.attaque
+	if not Progression.est_debloque(arme, coup):
+		carte.remplir(
+			"VERROUILLÉ", "", attaque.nom,
+			"Débloqué à %d utilisations" % coup.utilisations_requises, COULEUR_VERROUILLE
+		)
+		carte.disabled = true
+		return carte
+	var nom := attaque.nom
+	if attaque.resource_path in coups_nouveaux:
+		nom = "✨ " + nom
+	var dans_le_combo := attaque in combo_edite
+	carte.remplir(
+		"DANS LE COMBO" if dans_le_combo else "COUP", "", nom, _decrire(attaque),
+		COULEUR_CHOISIE if dans_le_combo else attaque.couleur_affichee()
+	)
+	if attaque.description != "":
+		carte.ajouter_ligne(attaque.description)
+	carte.choisie = dans_le_combo
+	carte.pressed.connect(_placer_coup.bind(attaque))
+	return carte
 
 
 # Un sous-onglet : le nom de l'élément (avec son emoji), enfoncé et coloré s'il est ouvert.
@@ -381,25 +393,23 @@ func _sorts_par_element() -> Array[Dictionary]:
 	return groupes
 
 
-# Le bouton d'un sort : son nom (et s'il est le sort de départ, ou verrouillé), sa
-# description et ses chiffres.
-func _creer_bouton_sort(sort: Sort, depart: Sort) -> Button:
-	var bouton := Button.new()
-	bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	bouton.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	bouton.custom_minimum_size = Vector2(largeur_contenu, 84)
-	bouton.add_theme_font_size_override("font_size", 16)
-	var titre := sort.nom_avec_icone()
-	if sort == depart:
-		titre += "   (sort de départ)"
-		bouton.add_theme_color_override("font_color", COULEUR_CHOISIE)
-	elif not Progression.est_debloque_contenu(sort):
-		titre += "   (verrouillé : à débloquer chez la Collectionneuse)"
-		bouton.add_theme_color_override("font_disabled_color", COULEUR_VERROUILLE)
-		bouton.disabled = true
-	bouton.text = "%s\n%s\n%s" % [titre, sort.description, _decrire_sort(sort)]
-	bouton.pressed.connect(_choisir_sort_de_depart.bind(sort))
-	return bouton
+# La carte d'un sort (voir CarteChoix) : son nom, ce qu'il fait et ses chiffres.
+# Le sort de départ a un cadre lumineux ; un sort verrouillé est grisé.
+func _creer_carte_sort(sort: Sort, depart: Sort) -> CarteChoix:
+	var carte := CarteChoix.new()
+	carte.custom_minimum_size.x = largeur_contenu
+	var debloque := Progression.est_debloque_contenu(sort)
+	var categorie := "SORT DE DÉPART" if sort == depart else "SORT"
+	if not debloque:
+		categorie = "VERROUILLÉ"
+	carte.remplir(categorie, sort.icone, sort.nom, sort.description, sort.couleur)
+	carte.ajouter_ligne(_decrire_sort(sort))
+	if not debloque:
+		carte.ajouter_ligne("À débloquer chez la Collectionneuse.")
+		carte.disabled = true
+	carte.choisie = sort == depart
+	carte.pressed.connect(_choisir_sort_de_depart.bind(sort))
+	return carte
 
 
 func _choisir_sort_de_depart(sort: Sort) -> void:

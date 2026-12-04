@@ -189,31 +189,27 @@ func _vider_liste(liste: VBoxContainer) -> void:
 		enfant.queue_free()
 
 
-# Une ligne de l'inventaire : le nom (avec son emoji et sa couleur), puis la description.
-# « nombre » : combien de fois on l'a pris (« ×3 » si plus d'une fois).
+# Une ligne de l'inventaire : une petite carte (voir CarteChoix), à lire seulement :
+# l'emoji, le nom (« ×3 » si on l'a pris plusieurs fois), la description.
+# « avec_categorie » : la sorte de bonus en haut (AMÉLIORATION, GÉNÉRAL...).
 func _ajouter_entree(
 	liste: VBoxContainer, bonus: Bonus, avec_categorie: bool, nombre: int = 1
 ) -> void:
-	var nom := Label.new()
-	nom.text = bonus.nom_avec_icone()
+	var carte := CarteChoix.new()
+	carte.rendre_compacte()
+	carte.choisissable = false
+	var nom := bonus.nom
 	if nombre > 1:
-		nom.text += " ×%d" % nombre
-	if avec_categorie:
-		nom.text += "   (%s)" % bonus.categorie()
-	nom.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	nom.add_theme_font_size_override("font_size", 19)
-	nom.add_theme_color_override("font_color", bonus.couleur)
-	liste.add_child(nom)
-	var description := Label.new()
-	description.text = bonus.description.strip_edges()
-	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	description.add_theme_font_size_override("font_size", 15)
-	description.add_theme_color_override("font_color", COULEUR_TEXTE)
-	liste.add_child(description)
-	# Un petit espace avant la ligne suivante.
-	var espace := Control.new()
-	espace.custom_minimum_size.y = 8
-	liste.add_child(espace)
+		nom += " ×%d" % nombre
+	# La carte d'un élément combiné (Vents ardents) a ses deux couleurs.
+	var couleur_bis := Color(0, 0, 0, 0)
+	if bonus.element_du_bonus() != null:
+		couleur_bis = bonus.element_du_bonus().couleur_secondaire
+	carte.remplir(
+		bonus.categorie().to_upper() if avec_categorie else "", bonus.icone_affichee(), nom,
+		bonus.description.strip_edges(), bonus.couleur, couleur_bis
+	)
+	liste.add_child(carte)
 
 
 func _ajouter_message(liste: VBoxContainer, texte: String) -> void:

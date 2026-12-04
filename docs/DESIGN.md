@@ -867,6 +867,13 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   ou à la manette, et un **reflet de lumière** les traverse. Au tactile : pas d'effet de survol, et on
   peut faire défiler la liste en glissant le doigt sur une carte (le toucher ne choisit que si le doigt
   n'a pas glissé). Carte éteinte (déjà achetée, pas assez d'or) : grisée.
+- **Les listes en cartes** (étape 189) : chez la **Collectionneuse**, chaque chose à débloquer est une
+  carte (ARME, SORT · FEU, OBJET · EAU...) avec son prix en 💎 Essence (grisée si pas assez),
+  « Débloqué » en vert une fois achetée (elle fait alors une petite fête : elle gonfle et brille), et
+  les « ??? » montrent l'exploit avec une **barre d'avancement**. Chez le **maître d'armes**, les coups
+  et les sorts sont des cartes (les coups du combo et le sort de départ ont un cadre lumineux, ceux pas
+  encore débloqués sont grisés). Dans le **menu Pause**, les améliorations et les objets sont de petites
+  cartes à lire (emoji, nom, description).
 
 ---
 

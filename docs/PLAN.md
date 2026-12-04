@@ -95,7 +95,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Cartes de choix animées (montée de niveau, trésor, boutique) : médaillon, bandeau de couleur,
     apparition, survol, reflet (étape 188).
   - [x] Collectionneuse, maître d'armes et inventaire du menu Pause en cartes (étape 189).
-  - [ ] Interface en jeu, effets des sorts.
+  - [x] Interface en jeu : médaillon du niveau, barre de vie animée, or et Essence, sort en médaillon
+    avec recharge circulaire (étape 190).
+  - [ ] Effets visuels des sorts.
   - [ ] Décor du hub et de la salle d'essai.
   - [ ] Modèles des créatures (loups, golem, corbeau, spectre, élémentaires, Vampire...) : Blender.
 - **Peaufinage** : on reprend ensemble **tous** les sujets mis de côté dans `docs/PEAUFINAGE.md`

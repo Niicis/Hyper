@@ -34,6 +34,9 @@ const SEUIL_DIRECTION: float = 0.2
 const COULEUR_TEXTE: Color = Color(1, 1, 1, 0.95)
 const COULEUR_CONTOUR_TEXTE: Color = Color(0, 0, 0, 0.8)
 const COULEUR_RECHARGE: Color = Color(0, 0, 0, 0.6)
+# Quand le sort redevient prêt, un anneau de lumière s'élargit autour de son bouton
+# pendant cette durée (en secondes).
+const DUREE_ECLAT_SORT: float = 0.45
 
 # Les 4 actions de déplacement, dans l'ordre : droite, gauche, bas, haut.
 const ACTIONS_DEPLACEMENT: Array[StringName] = [
@@ -103,6 +106,10 @@ var position_pouce: Vector2 = Vector2.ZERO
 # La force donnée à chaque action de déplacement (pour ne relâcher que ce qu'on a appuyé).
 var forces_deplacement: Dictionary = {}
 var joueur: Joueur = null
+# L'anneau de lumière du sort prêt (1 -> 0), et l'état du sort à l'image précédente.
+var eclat_sort: float = 0.0
+var sort_pret: bool = true
+var dernier_instant: float = 0.0
 
 
 func _ready() -> void:
@@ -131,6 +138,11 @@ func _process(_delta: float) -> void:
 	visible = true
 	joueur = get_tree().get_first_node_in_group(&"joueur") as Joueur
 	_mettre_a_jour_boutons()
+	# L'anneau du sort prêt s'efface en temps réel (le jeu peut être ralenti : Ressenti).
+	var maintenant := Time.get_ticks_msec() / 1000.0
+	var ecoule := clampf(maintenant - dernier_instant, 0.0, 0.1)
+	dernier_instant = maintenant
+	eclat_sort = maxf(eclat_sort - ecoule / DUREE_ECLAT_SORT, 0.0)
 	queue_redraw()
 
 
@@ -146,8 +158,12 @@ func _mettre_a_jour_boutons() -> void:
 		# Son emoji sur le bouton (sinon le mot « Sort ») ; rien pendant la recharge
 		# (on y écrit alors les secondes restantes, voir _dessiner_recharge).
 		bouton_sort.texte = sort.icone if not sort.icone.is_empty() else "Sort"
-		if joueur.lanceur_sort.charges <= 0:
+		var pret := joueur.lanceur_sort.charges > 0
+		if not pret:
 			bouton_sort.texte = ""
+		elif not sort_pret:
+			eclat_sort = 1.0
+		sort_pret = pret
 	if joueur != null:
 		var en_recharge := joueur.combat.recharge_speciale > 0.0
 		bouton_speciale.texte = "" if en_recharge else "Spéciale"
@@ -301,6 +317,10 @@ func _draw() -> void:
 				bouton_sort, 1.0 - lanceur.progression_recharge(), lanceur.recharge_restante
 			)
 		_dessiner_charges(bouton_sort, lanceur.charges, lanceur.charges_max(), -1.0)
+		if eclat_sort > 0.0:
+			var rayon := bouton_sort.rayon + (1.0 - eclat_sort) * 26.0
+			draw_arc(bouton_sort.centre, rayon, 0.0, TAU, 48, Color(bouton_sort.couleur, eclat_sort),
+				4.0, true)
 		# Le nom du sort, sous son bouton.
 		var sort := lanceur.sort
 		_ecrire(sort.nom, bouton_sort.centre + Vector2(0.0, bouton_sort.rayon + 16.0), 15, sort.couleur)

@@ -237,6 +237,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   longues qu'avant (cartes plus hautes) : à revoir sur téléphone. Le Lexique, les lignes « Ton arme »
   et « Niveaux d'élément » restent du texte simple. Les armes et les emplacements du combo restent
   des boutons.
+- Interface en jeu (étape 190) : tailles, couleurs et vitesses (traînée de vie, battement sous 30 %)
+  réglées sans voir le jeu. L'expérience n'affiche plus ses nombres (seulement l'anneau) : à remettre
+  si besoin. Les boutons tactiles (attaque, roulade...) gardent leur dessin d'avant.
 
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous

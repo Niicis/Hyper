@@ -874,6 +874,14 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   et les sorts sont des cartes (les coups du combo et le sort de départ ont un cadre lumineux, ceux pas
   encore débloqués sont grisés). Dans le **menu Pause**, les améliorations et les objets sont de petites
   cartes à lire (emoji, nom, description).
+- **L'interface en jeu** (étape 190) : en haut à gauche, une plaque : le **niveau** dans un médaillon
+  doré entouré d'un **anneau violet** qui se remplit avec l'expérience (le médaillon brille à chaque
+  niveau), la **barre de vie** rouge à bordure dorée (la vie perdue laisse une **traînée claire** qui
+  descend un instant après ; un soin la fait briller en vert ; sous 30 % de vie, la bordure **bat** en
+  rouge), puis l'**or** 🪙 et l'**Essence** 💎 (le nombre « saute » quand il augmente). En bas à droite
+  (clavier, manette) : le **sort dans un médaillon** avec son emoji, une part sombre qui diminue pendant
+  la recharge et les secondes restantes, un petit rond par utilisation, et un **anneau de lumière** quand
+  il est de nouveau prêt (aussi sur le bouton du sort au tactile).
 
 ---
 

@@ -346,7 +346,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `rendre_compacte()`, `ajouter_barre(valeur, max, texte)`, `celebrer()` ; variations `Carte`, `CarteActive`,
   `CarteEteinte`, `CarteCategorie`, `CarteNom`, `CarteTexte`, `CartePrix`, `CarteObtenue`). Aussi utilisée
   chez la Collectionneuse, le maître d'armes (coups, sorts) et dans l'inventaire du menu Pause. Variation
-  `Essence` (texte bleu de l'Essence, emoji 💎). `mouse_filter` PASS sans `accept_event()` sur les clics : le
+  `Essence` (texte bleu de l'Essence, emoji 💎).
+- Interface en jeu (étape 190) : `PlaqueJoueur` (`interface/plaque_joueur.gd`, nœud `Plaque` du HUD,
+  `brancher(joueur)`) dessine niveau + anneau d'expérience, vie (traînée, soin, vie basse), or 🪙 et
+  Essence 💎 ; `IconeSort` (`interface/icone_sort.gd`, nœud `Sort`, `brancher(lanceur)`) : le sort hors
+  tactile (recharge circulaire, utilisations, éclat quand il est prêt). Animations en temps réel
+  (`Time.get_ticks_msec()`), car `Engine.time_scale` change (Ressenti). `mouse_filter` PASS sans `accept_event()` sur les clics : le
   `ScrollContainer` parent défile au doigt. Tweens d'interface : `set_ignore_time_scale(true)` (Ressenti).
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.

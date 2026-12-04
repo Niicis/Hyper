@@ -96,16 +96,11 @@ var relances_restantes: int = RELANCES_PAR_PARTIE
 # Temps restant avant de pouvoir choisir (0 = on peut choisir).
 var temps_avant_choix: float = 0.0
 
-@onready var barre_vie: ProgressBar = $BarreVie
-@onready var texte_vie: Label = $BarreVie/TexteVie
-@onready var barre_experience: ProgressBar = $BarreExperience
-@onready var texte_niveau: Label = $BarreExperience/TexteNiveau
-@onready var texte_or: Label = $TexteOr
-@onready var texte_essence: Label = $TexteEssence
+# En haut à gauche : niveau, vie, or et Essence (voir PlaqueJoueur).
+@onready var plaque: PlaqueJoueur = $Plaque
 @onready var aide: Label = $Aide
-@onready var conteneur_sort: VBoxContainer = $Sort
-@onready var texte_sort: Label = $Sort/TexteSort
-@onready var barre_sort: ProgressBar = $Sort/BarreSort
+# En bas à droite : le sort et sa recharge (voir IconeSort ; au tactile, sur son bouton).
+@onready var conteneur_sort: IconeSort = $Sort
 @onready var commandes_tactiles: CommandesTactiles = $CommandesTactiles
 @onready var ecran_niveau: Control = $EcranNiveau
 @onready var titre_niveau: Label = $EcranNiveau/Defilement/Centre/Boite/Titre
@@ -157,8 +152,6 @@ func _ready() -> void:
 	case_tremblement.toggled.connect(Options.definir_tremblement_ecran)
 	case_lumieres.toggled.connect(Options.definir_lumieres_torches)
 	commandes_tactiles.pause_demandee.connect(ouvrir_pause)
-	Progression.essence_changee.connect(_afficher_essence)
-	_afficher_essence(Progression.essence())
 	# La forme de l'écran ou la façon de jouer change : on réorganise l'affichage.
 	Ecran.disposition_changee.connect(_adapter_a_l_ecran)
 	_adapter_a_l_ecran()
@@ -173,18 +166,11 @@ func _brancher_joueur() -> void:
 		push_warning("HUD : aucun joueur trouvé dans la scène.")
 		return
 	# On écoute les signaux du joueur et de ses composants.
-	var points_de_vie := joueur.points_de_vie
-	points_de_vie.points_changes.connect(_afficher_vie)
-	points_de_vie.mort.connect(_quand_joueur_meurt)
-	_afficher_vie(points_de_vie.actuels, points_de_vie.maximum)
-	var experience := joueur.experience
-	experience.experience_changee.connect(_afficher_experience)
-	experience.niveau_gagne.connect(_quand_niveau_gagne)
-	_afficher_experience(experience.actuelle, experience.necessaire(), experience.niveau)
-	joueur.or_change.connect(_afficher_or)
-	_afficher_or(joueur.or_possede)
-	joueur.lanceur_sort.sort_change.connect(_afficher_sort)
-	_afficher_sort(joueur.lanceur_sort.sort)
+	joueur.points_de_vie.mort.connect(_quand_joueur_meurt)
+	joueur.experience.niveau_gagne.connect(_quand_niveau_gagne)
+	# La plaque (vie, niveau, or, Essence) et le sort se mettent à jour d'eux-mêmes.
+	plaque.brancher(joueur)
+	conteneur_sort.brancher(joueur.lanceur_sort)
 
 
 # Réorganise l'interface selon l'écran (large ou étroit) et le mode (tactile ou non).
@@ -211,50 +197,13 @@ func _adapter_a_l_ecran() -> void:
 		_remplir_cartes()
 
 
-# La recharge du sort se lit à chaque image.
 # (Le HUD continue de tourner pendant la pause : l'attente de l'écran de choix avance.)
 func _process(delta: float) -> void:
-	if joueur != null and joueur.lanceur_sort.sort != null:
-		barre_sort.value = joueur.lanceur_sort.progression_recharge()
 	if temps_avant_choix > 0.0:
 		temps_avant_choix = maxf(temps_avant_choix - delta, 0.0)
 		_montrer_attente_choix()
 		if temps_avant_choix <= 0.0:
 			_donner_focus()
-
-
-func _afficher_vie(actuels: float, maximum: float) -> void:
-	barre_vie.max_value = maximum
-	barre_vie.value = actuels
-	# « %d / %d » : les deux %d sont remplacés par les deux nombres du tableau.
-	texte_vie.text = "%d / %d" % [roundi(actuels), roundi(maximum)]
-
-
-func _afficher_experience(actuelle: float, necessaire: float, niveau: int) -> void:
-	barre_experience.max_value = necessaire
-	barre_experience.value = actuelle
-	texte_niveau.text = "Niveau %d   %d / %d" % [niveau, roundi(actuelle), roundi(necessaire)]
-
-
-func _afficher_or(total: int) -> void:
-	texte_or.text = "Or : %d" % total
-
-
-func _afficher_essence(total: int) -> void:
-	texte_essence.text = "Essence : %d" % total
-
-
-func _afficher_sort(sort: Sort) -> void:
-	if sort == null:
-		texte_sort.text = "Aucun sort"
-		return
-	var nom := sort.nom_avec_niveau()
-	# Le nombre d'utilisations d'affilée (objets compris, ex. Parchemin d'écho).
-	var utilisations := joueur.lanceur_sort.charges_max()
-	if utilisations > 1:
-		nom += " ×%d" % utilisations
-	texte_sort.text = "Sort : %s   (L, molette ou RB)" % nom
-	texte_sort.add_theme_color_override("font_color", sort.couleur)
 
 
 # --- Annonces ------------------------------------------------------------------

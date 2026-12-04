@@ -3472,3 +3472,22 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Une barre d'avancement (ProgressBar)** : une valeur entre 0 et un maximum, dessinée par le thème.
 - **`await`** : « attendre » quelque chose (ici, l'image suivante) au milieu d'une fonction, le temps
   que les cartes soient placées, avant de faire défiler la liste jusqu'à l'une d'elles.
+
+## Étape 190 : l'interface en jeu
+
+**Ce qu'on a fait**
+- En haut à gauche, une « plaque » : le niveau dans un médaillon doré, entouré d'un anneau violet qui
+  se remplit avec l'expérience ; la barre de vie (avec une traînée claire quand on perd de la vie, une
+  lueur verte quand on se soigne, une bordure qui bat quand il reste peu de vie) ; l'or et l'Essence.
+- En bas à droite (clavier et manette) : le sort dans un médaillon rond, avec sa recharge en « camembert »,
+  ses utilisations et un anneau de lumière quand il est prêt. Au tactile, le bouton du sort a aussi cet
+  anneau.
+
+**Notions apprises**
+- **Dessiner l'interface soi-même** (`_draw()`) : cercles (`draw_circle`), arcs (`draw_arc` : l'anneau
+  d'expérience), boîtes (`draw_style_box`), textes (`draw_string`, avec un contour pour bien les lire).
+- **`draw_set_transform()`** : déplacer et agrandir ce qu'on dessine ensuite (le nombre qui « saute »).
+- **Une valeur affichée qui rattrape la vraie** : à chaque image, on la rapproche un peu de la vraie
+  (`lerpf`, `move_toward`) ; c'est ce qui rend les barres fluides.
+- **Le temps réel** : `Time.get_ticks_msec()` avance même quand le jeu est ralenti, contrairement au
+  `delta` de `_process()`.

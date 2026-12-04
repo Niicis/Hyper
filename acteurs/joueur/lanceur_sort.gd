@@ -12,6 +12,9 @@ signal sort_change(sort: Sort)
 # Le joueur vient de lancer son sort (n'importe lequel). Écouté par le Typhon mystique.
 signal sort_lance(sort: Sort)
 
+# L'éclat de lumière à chaque sort lancé (un anneau et des étincelles de la couleur du sort).
+const SCENE_ECLAT_LANCER: PackedScene = preload("res://acteurs/effets/sorts/lancer_sort.tscn")
+
 ## La liste des sorts (pour retrouver le sort de départ choisi).
 @export var catalogue: CatalogueSorts
 
@@ -155,6 +158,9 @@ func lancer() -> void:
 	charges -= 1
 	Exploits.ajouter("sorts_lances")
 	sort_lance.emit(sort)
+	EffetPonctuel.creer(
+		SCENE_ECLAT_LANCER, joueur.get_parent(), joueur.global_position, -1.0, sort.couleur
+	)
 	# Le compte à rebours de la prochaine utilisation démarre (s'il ne tourne pas déjà).
 	if recharge_restante <= 0.0:
 		recharge_restante = _duree_recharge()
@@ -179,6 +185,8 @@ func lancer() -> void:
 		projectile.multiplicateur_degats = multiplicateur
 		joueur.get_parent().add_child(projectile)
 		projectile.global_position = joueur.global_position + Vector3(0.0, 1.1, 0.0) + direction * 0.7
+		# Placé après son ajout : il ne doit pas « glisser » depuis là où il a été ajouté.
+		projectile.reset_physics_interpolation()
 		# Torrent niv. 2 et 3 : des orbes autour de l'ennemi touché.
 		if sort.orbes_autour_cible > 0 and sort.scene_orbe != null:
 			projectile.quand_cible_touchee = _quand_sort_touche
@@ -235,10 +243,15 @@ func _mettre_a_jour_explosion_orbes(delta: float) -> void:
 			noeud.call("exploser", sort.projectiles_par_orbe)
 
 
-# Touche tout ce qui est dans la zone de l'attaque, devant le joueur, et montre la zone.
+# Touche tout ce qui est dans la zone de l'attaque, devant le joueur, et montre la zone
+# (et le souffle du sort, s'il en a un : moins fort pour un écho).
 # La Bourrasque dissipe aussi les projectiles ennemis (ceux qui visent le joueur).
 func _frapper_zone(
-	attaque: Attaque, direction: Vector3, multiplicateur: float, opacite: float
+	attaque: Attaque,
+	direction: Vector3,
+	multiplicateur: float,
+	opacite: float,
+	intensite_souffle: float = 1.0
 ) -> void:
 	if attaque.annule_projectiles:
 		attaque.annuler_projectiles(joueur, direction, &"joueur")
@@ -254,6 +267,15 @@ func _frapper_zone(
 		(tornade as TornadeFeu).pousser(joueur, attaque, -1, 0)
 	visuel_arc.montrer(attaque, opacite)
 	temps_visuel = 0.3
+	if sort != null:
+		SouffleVent.afficher(
+			sort.scene_souffle,
+			joueur.get_parent(),
+			joueur.global_position,
+			direction,
+			attaque,
+			intensite_souffle
+		)
 
 
 # Les échos : toutes les « intervalle » secondes, le vent souffle encore devant le joueur.
@@ -274,7 +296,7 @@ func _mettre_a_jour_echos(delta: float) -> void:
 	if temps_avant_echo <= 0.0:
 		echos_restants -= 1
 		temps_avant_echo = sort.intervalle_echos
-		_frapper_zone(sort.attaque_echo, joueur.direction_regard(), 1.0, 0.3)
+		_frapper_zone(sort.attaque_echo, joueur.direction_regard(), 1.0, 0.3, 0.6)
 
 
 # De 0 (vient d'être lancé) à 1 (prêt), pour l'affichage de la recharge.

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="2_foudre"]
+[ext_resource type="PackedScene" uid="uid://clhuqfq72bykf" path="res://acteurs/effets/sorts/aura_surcharge.tscn" id="9_aura"]
 
 [resource]
 script = ExtResource("1_script")
@@ -17,3 +18,4 @@ cumuls_max = 1
 element_des_coups = ExtResource("2_foudre")
 cumuls_element_des_coups = 1
 degats_selon_vitesse = 0.1
+scene_pendant = ExtResource("9_aura")

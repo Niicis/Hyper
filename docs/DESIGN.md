@@ -882,6 +882,16 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   (clavier, manette) : le **sort dans un médaillon** avec son emoji, une part sombre qui diminue pendant
   la recharge et les secondes restantes, un petit rond par utilisation, et un **anneau de lumière** quand
   il est de nouveau prêt (aussi sur le bouton du sort au tactile).
+- **Les effets des sorts** (étape 191) : chaque sort lancé fait un **éclat** aux pieds du héros (un anneau
+  de lumière qui s'élargit et des étincelles qui montent, de la couleur du sort). La **Boule de feu**
+  brille d'un halo orange et laisse une **traînée de flammes** ; elle explose en **boule de flammes**
+  (éclair blanc, flammes qui s'étalent, braises qui retombent, fumée sombre, une **onde** au sol jusqu'au
+  bord de la zone touchée et une lueur orange). Le **Torrent** est une goutte allongée qui laisse des
+  **gouttelettes** derrière elle et **éclabousse** en touchant (gouttes qui retombent, brume, onde bleue).
+  La **Bourrasque** (et ses échos, plus légers) souffle des **traits de vent** qui filent jusqu'au bord
+  du cône en se courbant, avec des bouffées de poussière. La **Surcharge** entoure le héros de **petits
+  éclairs** qui crépitent, d'étincelles et d'une lueur violette qui bat à ses pieds, tant qu'elle dure.
+  Les projectiles des ennemis gardent leur dessin.
 
 ---
 

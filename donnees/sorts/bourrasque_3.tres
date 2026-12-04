@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
 [ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
 [ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="4_vent"]
+[ext_resource type="PackedScene" uid="uid://bnw62nr23ruvj" path="res://acteurs/effets/sorts/souffle_vent.tscn" id="9_souffle"]
 
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
@@ -51,3 +52,4 @@ lancable_a_tout_moment = true
 icone = "💨"
 niveau = 3
 description_amelioration = "Le vent souffle sur 160° et inflige 300 % des dégâts ; ensuite, il continue de souffler devant toi une fois par seconde pendant 3 s (200 % des dégâts)."
+scene_souffle = ExtResource("9_souffle")

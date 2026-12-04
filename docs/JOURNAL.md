@@ -3491,3 +3491,30 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   (`lerpf`, `move_toward`) ; c'est ce qui rend les barres fluides.
 - **Le temps réel** : `Time.get_ticks_msec()` avance même quand le jeu est ralenti, contrairement au
   `delta` de `_process()`.
+
+## Étape 191 : les effets visuels des sorts
+
+**Ce qu'on a fait**
+- Chaque sort lancé fait un **éclat** de sa couleur aux pieds du héros (anneau qui s'élargit, étincelles).
+- La **Boule de feu** a un halo et une traînée de flammes ; son explosion est une boule de flammes avec
+  des braises, de la fumée et une onde au sol qui montre jusqu'où elle a touché.
+- Le **Torrent** est une goutte allongée qui laisse des gouttelettes et éclabousse en touchant.
+- La **Bourrasque** souffle des traits de vent qui filent dans le cône, avec des bouffées de poussière.
+- La **Surcharge** entoure le héros de petits éclairs qui crépitent et d'une lueur violette.
+
+**Notions apprises**
+- **Les particules (CPUParticles3D)** : un nœud qui fait naître plein de petites images. On règle combien
+  (`amount`), combien de temps elles vivent (`lifetime`), d'où elles partent (`emission_shape`), dans
+  quelle direction et à quelle vitesse, la pesanteur (`gravity`), le freinage (`damping`), leur taille
+  au fil de leur vie (une courbe, `Curve`) et leur couleur (un dégradé, `Gradient`).
+- **Une seule fois ou en continu** : `one_shot` pour une explosion (toutes d'un coup grâce à
+  `explosiveness`), en continu pour une traînée.
+- **Coordonnées du monde** (`local_coords` décoché) : les particules restent là où elles sont nées, même si
+  le projectile avance ; c'est ce qui dessine une traînée. Quand le projectile disparaît, on garde sa
+  traînée un instant (`reparent()` : changer un nœud de parent sans le recréer).
+- **Le mélange additif** (`blend_mode` ADD) : la couleur s'ajoute à ce qu'il y a derrière, comme de la
+  lumière ; le noir devient donc invisible.
+- **Une image fabriquée en code** (`GradientTexture2D` en cercles) : un rond doux, sans fichier à importer.
+- **Un effet réglable dans l'éditeur** : les explosions sont des scènes (`acteurs/effets/sorts/`) dont on
+  peut changer les particules à la main ; le script `EffetPonctuel` les lance puis les efface.
+

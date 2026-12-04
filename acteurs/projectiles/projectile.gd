@@ -13,6 +13,10 @@ const GROUPE: StringName = &"projectiles"
 
 ## Vitesse de rotation de la forme, en degrés par seconde (un shuriken qui tourne).
 @export var rotation_forme: float = 0.0
+## L'effet montré à l'impact (explosion de la boule de feu, éclaboussure du Torrent...) : une
+## scène EffetPonctuel. S'il y en a un, il remplace le disque de l'explosion.
+## (Sa traînée, s'il en a une, est le nœud CPUParticles3D « Trainee » de sa scène.)
+@export var scene_impact: PackedScene
 
 # Réglés par celui qui tire, avant d'ajouter le projectile à la salle.
 var attaque: Attaque
@@ -41,9 +45,13 @@ var distance_parcourue: float = 0.0
 var a_touche: bool = false
 # Les cibles déjà traversées (projectile perforant).
 var deja_touches: Array[Node3D] = []
+# Vrai quand sa traînée a été allumée (une seule fois).
+var trainee_allumee: bool = false
 
 # get_node_or_null : le nœud « Forme » s'il existe (sinon null, sans erreur).
 @onready var forme: Node3D = get_node_or_null("Forme") as Node3D
+# Sa traînée de particules (nœud « Trainee » de sa scène), s'il en a une.
+@onready var trainee: CPUParticles3D = get_node_or_null("Trainee") as CPUParticles3D
 
 
 func _ready() -> void:
@@ -55,6 +63,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_allumer_la_trainee()
 	_faire_tourner_la_forme(delta)
 	# En orbite : il tourne autour du projectile central (tant qu'il vole encore).
 	if is_instance_valid(centre_orbite) and not centre_orbite.a_touche:
@@ -69,7 +78,17 @@ func _physics_process(delta: float) -> void:
 	distance_parcourue += pas
 	# Trop loin : il disparaît.
 	if distance_parcourue >= attaque.portee_projectile:
-		queue_free()
+		_disparaitre()
+
+
+# La traînée ne s'allume qu'au premier pas du projectile : celui qui tire le place APRÈS l'avoir
+# ajouté à la salle, et ses premières particules naîtraient sinon là où il a été créé.
+func _allumer_la_trainee() -> void:
+	if trainee_allumee or a_touche:
+		return
+	trainee_allumee = true
+	if trainee != null:
+		trainee.emitting = true
 
 
 func _faire_tourner_la_forme(delta: float) -> void:
@@ -92,14 +111,14 @@ func _quand_un_corps_entre(corps: Node3D) -> void:
 		else:
 			_toucher(corps, direction)
 		_apres_impact(corps)
-		queue_free()
+		_disparaitre()
 	elif corps is StaticBody3D:
 		# Un mur, un pilier : le projectile s'y écrase (et explose s'il le peut).
 		a_touche = true
 		if attaque.rayon_explosion > 0.0:
 			_exploser()
 		_apres_impact(null)
-		queue_free()
+		_disparaitre()
 
 
 # Crée les projectiles en orbite autour de celui-ci (appelé par le lanceur, une fois
@@ -122,6 +141,10 @@ func creer_satellites() -> void:
 # Ajoutés « en différé » (call_deferred) : on est au milieu d'un calcul de collisions.
 func _apres_impact(cible: Node3D) -> void:
 	var salle := get_parent()
+	# L'effet de l'impact (ex. l'éclaboussure du Torrent). Pour une explosion, il est déjà
+	# montré par _afficher_explosion(), à la taille de l'explosion.
+	if attaque.rayon_explosion <= 0.0:
+		EffetPonctuel.creer(scene_impact, salle, global_position)
 	if attaque.scene_zone_impact != null:
 		var zone := attaque.scene_zone_impact.instantiate() as ZoneElement
 		zone.element = attaque.elements[0] if not attaque.elements.is_empty() else null
@@ -163,6 +186,18 @@ func _copier_reglages(nouveau: Projectile, son_attaque: Attaque) -> void:
 func dissiper(couleur: Color) -> void:
 	a_touche = true
 	ChiffreDegats.afficher_texte(self, "Dissipé", couleur)
+	_disparaitre()
+
+
+# Le projectile s'en va. Sa traînée (des particules laissées derrière lui) reste un instant :
+# on la confie à la salle, elle arrête d'en lancer, et disparaît quand les dernières sont
+# éteintes. (Une traînée est en coordonnées du monde : les particules restent où elles sont.)
+func _disparaitre() -> void:
+	trainee_allumee = true
+	if is_instance_valid(trainee) and trainee.get_parent() == self and get_parent() != null:
+		trainee.reparent(get_parent())
+		trainee.emitting = false
+		get_tree().create_timer(trainee.lifetime).timeout.connect(trainee.queue_free)
 	queue_free()
 
 
@@ -215,9 +250,14 @@ func _creer_coup(sens: Vector3) -> Coup:
 	return coup
 
 
-# Un disque de la couleur de l'attaque, qui grandit puis s'efface.
+# L'effet de l'impact à la taille de l'explosion (ex. la boule de feu : flammes, braises,
+# onde au sol jusqu'au bord de la zone touchée). Sans effet : un disque de la couleur de
+# l'attaque, qui grandit puis s'efface.
 func _afficher_explosion() -> void:
 	Ressenti.quand_explosion()
+	if scene_impact != null:
+		EffetPonctuel.creer(scene_impact, get_parent(), global_position, attaque.rayon_explosion)
+		return
 	var disque := MeshInstance3D.new()
 	var forme_disque := CylinderMesh.new()
 	forme_disque.top_radius = attaque.rayon_explosion

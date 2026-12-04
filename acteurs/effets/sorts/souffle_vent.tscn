@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bnw62nr23ruvj"]
+
+[ext_resource type="Script" uid="uid://ble2d80m8stp1" path="res://acteurs/effets/souffle_vent.gd" id="1_souffle"]
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bouffee"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_bouffee"]
+material = SubResource("StandardMaterial3D_bouffee")
+
+[sub_resource type="Curve" id="Curve_bouffee"]
+max_value = 2.0
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 1.4), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_bouffee"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[node name="SouffleVent" type="Node3D"]
+script = ExtResource("1_souffle")
+
+[node name="Bouffees" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
+cast_shadow = 0
+amount = 14
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.8
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_bouffee")
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 0, -1)
+spread = 30.0
+gravity = Vector3(0, 0.5, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 12.0
+damping_min = 10.0
+damping_max = 10.0
+scale_amount_min = 0.7
+scale_amount_max = 1.1
+scale_amount_curve = SubResource("Curve_bouffee")
+color = Color(0.85, 1, 0.92, 1)
+color_ramp = SubResource("Gradient_bouffee")

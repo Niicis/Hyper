@@ -353,6 +353,19 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   tactile (recharge circulaire, utilisations, éclat quand il est prêt). Animations en temps réel
   (`Time.get_ticks_msec()`), car `Engine.time_scale` change (Ressenti). `mouse_filter` PASS sans `accept_event()` sur les clics : le
   `ScrollContainer` parent défile au doigt. Tweens d'interface : `set_ignore_time_scale(true)` (Ressenti).
+- Effets des sorts (étape 191) : `EffetPonctuel` (`acteurs/effets/effet_ponctuel.gd`, scènes dans
+  `acteurs/effets/sorts/` : particules `CPUParticles3D` enfants réglées dans la scène + éclair, onde au sol,
+  lueur ; `EffetPonctuel.creer(scene, parent, lieu, taille, teinte)`, `taille_reference` agrandit les
+  particules). `Projectile.scene_impact` (explosion à la taille de `rayon_explosion`, sinon à l'impact ;
+  remplace le disque) ; traînée = nœud `CPUParticles3D` « Trainee » (`emitting = false` dans la scène,
+  allumée au 1er pas de physique, confiée à la salle par `_disparaitre()` : tout `queue_free()` d'un
+  projectile passe par `_disparaitre()`). Éclat au lancer : `LanceurSort.SCENE_ECLAT_LANCER` (teinte
+  `Sort.couleur`). `Sort.scene_souffle` (`SouffleVent`, Bourrasque, appelé par `_frapper_zone()`).
+  Surcharge : `aura_surcharge.tscn` (`AuraElectrique`) en `Statut.scene_pendant`. Images/matériaux en code :
+  `MateriauxEffets` (`systemes/visuel/`). Rendu Compatibility : CPUParticles3D, matériaux unshaded,
+  pas de `GeometryInstance3D.transparency` (ignorée) : un matériau par forme dont on anime l'alpha.
+  Un CPUParticles3D émet DÈS son entrée dans l'arbre (et à `emitting = true`, `restart()`) : placer le
+  nœud AVANT `add_child` (`top_level` + `position`).
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
 - Coup débloqué : `interface/notification_nouveaute.gd` (nœud du HUD, en haut à droite, écoute

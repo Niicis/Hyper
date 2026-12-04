@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://x0y13i4jti5o"]
+
+[ext_resource type="Script" uid="uid://cqqkggpi330nx" path="res://acteurs/effets/effet_ponctuel.gd" id="1_effet"]
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lumiere"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_lumiere"]
+material = SubResource("StandardMaterial3D_lumiere")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fumee"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_fumee"]
+material = SubResource("StandardMaterial3D_fumee")
+
+[sub_resource type="Curve" id="Curve_flammes"]
+_data = [Vector2(0, 0.45), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.55), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_flammes"]
+offsets = PackedFloat32Array(0, 0.18, 0.45, 0.75, 1)
+colors = PackedColorArray(1, 0.97, 0.8, 1, 1, 0.78, 0.3, 1, 1, 0.42, 0.1, 0.9, 0.6, 0.15, 0.05, 0.5, 0.2, 0.05, 0.02, 0)
+
+[sub_resource type="Curve" id="Curve_fumee"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fumee"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.4, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_braises"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.7, 0.25, 1, 1, 0.3, 0.05, 0)
+
+[node name="ImpactFeu" type="Node3D"]
+script = ExtResource("1_effet")
+duree = 1.3
+taille_reference = 2.5
+part_flash = 0.55
+couleur_flash = Color(1, 0.9, 0.6, 0.95)
+duree_flash = 0.22
+couleur_onde = Color(1, 0.55, 0.2, 0.9)
+duree_onde = 0.32
+part_lueur = 0.9
+couleur_lueur = Color(1, 0.45, 0.12, 0.55)
+duree_lueur = 0.6
+
+[node name="Fumee" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 8
+lifetime = 1.1
+one_shot = true
+explosiveness = 0.6
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_fumee")
+emission_shape = 1
+emission_sphere_radius = 0.5
+direction = Vector3(0, 1, 0)
+spread = 60.0
+gravity = Vector3(0, 1.2, 0)
+initial_velocity_min = 0.8
+initial_velocity_max = 1.8
+damping_min = 1.0
+damping_max = 1.0
+scale_amount_min = 1.2
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_fumee")
+color = Color(0.16, 0.13, 0.12, 1)
+color_ramp = SubResource("Gradient_fumee")
+
+[node name="Flammes" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 22
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.92
+lifetime_randomness = 0.35
+mesh = SubResource("QuadMesh_lumiere")
+emission_shape = 1
+emission_sphere_radius = 0.35
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 3, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 7.0
+damping_min = 7.0
+damping_max = 9.0
+scale_amount_min = 0.9
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("Curve_flammes")
+color_ramp = SubResource("Gradient_flammes")
+
+[node name="Braises" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 18
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.95
+lifetime_randomness = 0.5
+mesh = SubResource("QuadMesh_lumiere")
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 1, 0)
+spread = 75.0
+gravity = Vector3(0, -12, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 9.0
+damping_min = 0.5
+damping_max = 0.5
+scale_amount_min = 0.12
+scale_amount_max = 0.22
+color_ramp = SubResource("Gradient_braises")

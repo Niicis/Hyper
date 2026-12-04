@@ -240,6 +240,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - Interface en jeu (étape 190) : tailles, couleurs et vitesses (traînée de vie, battement sous 30 %)
   réglées sans voir le jeu. L'expérience n'affiche plus ses nombres (seulement l'anneau) : à remettre
   si besoin. Les boutons tactiles (attaque, roulade...) gardent leur dessin d'avant.
+- Effets des sorts (étape 191) : nombres de particules, tailles, couleurs et durées réglés sans voir le
+  jeu (scènes de `acteurs/effets/sorts/`). À surveiller sur iPhone : la Boule de feu niv. 3 fait
+  jusqu'à 12 explosions d'un coup. Pas encore d'effet pour les projectiles des ennemis, les orbes
+  d'eau, la Tempête de fuego ni les coups de l'arme ; pas de son.
 
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous

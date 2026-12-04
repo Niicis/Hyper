@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
 [ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="4_vent"]
 [ext_resource type="Resource" uid="uid://dwdopkvwlacym" path="res://donnees/sorts/bourrasque_2.tres" id="5_suivant"]
+[ext_resource type="PackedScene" uid="uid://bnw62nr23ruvj" path="res://acteurs/effets/sorts/souffle_vent.tscn" id="9_souffle"]
 
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
@@ -33,3 +34,4 @@ recharge = 5.0
 lancable_a_tout_moment = true
 icone = "💨"
 niveau_suivant = ExtResource("5_suivant")
+scene_souffle = ExtResource("9_souffle")

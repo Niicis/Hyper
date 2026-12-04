@@ -46,6 +46,9 @@ extends Resource
 @export var lancable_a_tout_moment: bool = false
 ## Son élément, pour le ranger chez le maître d'armes. Vide = l'élément de son attaque.
 @export var element: Element
+## Sort de zone : le dessin montré à chaque fois qu'il frappe devant le joueur (une scène
+## SouffleVent, ex. les traits de vent de la Bourrasque). Vide = seulement la zone au sol.
+@export var scene_souffle: PackedScene
 
 @export_group("Niveaux")
 ## Son niveau (1, 2 ou 3). Chaque niveau est un fichier à part (ex. boule_de_feu_2.tres).

@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://ctgv2edbxhfll"]
+
+[ext_resource type="Script" uid="uid://cqqkggpi330nx" path="res://acteurs/effets/effet_ponctuel.gd" id="1_effet"]
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lumiere"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_lumiere"]
+material = SubResource("StandardMaterial3D_lumiere")
+
+[sub_resource type="Gradient" id="Gradient_etincelles"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[node name="LancerSort" type="Node3D"]
+script = ExtResource("1_effet")
+duree = 0.8
+taille_reference = 1.6
+part_flash = 0.35
+couleur_flash = Color(1, 1, 1, 0.85)
+duree_flash = 0.25
+hauteur_flash = 1.1
+couleur_onde = Color(1, 1, 1, 0.9)
+duree_onde = 0.35
+part_lueur = 0.6
+couleur_lueur = Color(1, 1, 1, 0.45)
+duree_lueur = 0.4
+
+[node name="Etincelles" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 18
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.85
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_lumiere")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.1
+emission_ring_radius = 0.55
+emission_ring_inner_radius = 0.35
+direction = Vector3(0, 1, 0)
+spread = 12.0
+gravity = Vector3(0, -3, 0)
+initial_velocity_min = 2.5
+initial_velocity_max = 4.5
+damping_min = 1.0
+damping_max = 2.0
+scale_amount_min = 0.12
+scale_amount_max = 0.2
+color_ramp = SubResource("Gradient_etincelles")

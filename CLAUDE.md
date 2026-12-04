@@ -340,6 +340,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`PanelContainer`), boutons, onglets, barres. Variantes (`theme_type_variation`) : `Titre`, `SousTitre`,
   `Section` (titres de section), `Explication` (texte d'aide), `BoutonPrincipal`. Un nouveau menu : PAS de
   `theme_override_styles/panel` ni de couleur de texte « en dur » : utiliser le thème et ses variantes.
+  Cartes de choix du HUD : `CarteChoix extends PanelContainer` (`interface/carte_choix.gd`, signal `pressed`,
+  `disabled`, `remplir(categorie, icone, nom, texte, couleur, couleur_bis)`, `ajouter_ligne(texte, variation)`,
+  `animer_apparition(rang)` ; variations `Carte`, `CarteActive`, `CarteEteinte`, `CarteCategorie`,
+  `CarteNom`, `CarteTexte`, `CartePrix`). `mouse_filter` PASS sans `accept_event()` sur les clics : le
+  `ScrollContainer` parent défile au doigt. Tweens d'interface : `set_ignore_time_scale(true)` (Ressenti).
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
 - Coup débloqué : `interface/notification_nouveaute.gd` (nœud du HUD, en haut à droite, écoute

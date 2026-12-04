@@ -41,7 +41,6 @@ const OPACITE_CARTES_DEPART: float = 0.25
 const COULEUR_MORT: Color = Color(0.95, 0.2, 0.2)
 const COULEUR_VICTOIRE: Color = Color(1, 0.85, 0.3)
 const COULEUR_TEXTE: Color = Color(0.91, 0.875, 0.8)
-const COULEUR_GRISEE: Color = Color(0.48, 0.45, 0.5)
 # Le bouton « abandonner » du menu Pause (il faut appuyer deux fois pour confirmer).
 const TEXTE_ABANDON: String = "Abandonner la partie"
 const TEXTE_ABANDON_CONFIRMER: String = "Sûr ? Appuie encore pour abandonner"
@@ -520,7 +519,7 @@ func _afficher_choix(
 	get_viewport().gui_release_focus()
 	_montrer_attente_choix()
 	ecran_niveau.visible = true
-	_remplir_cartes()
+	_remplir_cartes(true)
 
 
 func _choix_possible() -> bool:
@@ -535,8 +534,8 @@ func _montrer_attente_choix() -> void:
 		controle.modulate.a = opacite
 
 
-# (Re)crée une carte par offre.
-func _remplir_cartes() -> void:
+# (Re)crée une carte par offre. « animer » : les cartes apparaissent l'une après l'autre.
+func _remplir_cartes(animer := false) -> void:
 	for ancienne in cartes.get_children():
 		cartes.remove_child(ancienne)
 		ancienne.queue_free()
@@ -561,6 +560,9 @@ func _remplir_cartes() -> void:
 		cartes.add_child(carte)
 		# bind() : quand on clique, _choisir_bonus recevra ce bonus-là.
 		carte.pressed.connect(_choisir_bonus.bind(bonus))
+	if animer:
+		for rang in cartes.get_child_count():
+			(cartes.get_child(rang) as CarteChoix).animer_apparition(rang)
 	if _choix_possible():
 		_donner_focus()
 
@@ -568,94 +570,90 @@ func _remplir_cartes() -> void:
 # La première carte possible reçoit le « focus » : on peut choisir au clavier ou à la manette.
 func _donner_focus() -> void:
 	for carte in cartes.get_children():
-		var bouton := carte as Button
-		if bouton != null and not bouton.disabled:
-			bouton.grab_focus.call_deferred()
+		var carte_choix := carte as CarteChoix
+		if carte_choix != null and not carte_choix.disabled:
+			# Au tactile, le focus est donné sans être montré (pas de carte déjà en avant).
+			carte_choix.grab_focus.call_deferred(Ecran.tactile)
 			return
 	if bouton_partir.visible:
 		bouton_partir.grab_focus.call_deferred()
 
 
-# Fabrique un bouton « carte » pour un bonus : son nom, sa description, sa couleur.
-func _creer_carte(bonus: Bonus) -> Button:
-	var carte := Button.new()
-	# Écran large : cartes côte à côte ; écran étroit : cartes plus larges, l'une sous l'autre.
+# Une carte vide (voir CarteChoix), à la taille de l'écran : sur un écran large,
+# les cartes sont côte à côte ; sur un écran étroit, plus larges, l'une sous l'autre.
+func _nouvelle_carte(largeur_ecran_large := 280.0) -> CarteChoix:
+	var carte := CarteChoix.new()
 	if Ecran.est_etroit():
 		carte.custom_minimum_size = Vector2(minf(440.0, Ecran.largeur() - 60.0), 130)
 	else:
-		carte.custom_minimum_size = Vector2(280, 190)
-	# En haut, la catégorie en majuscules (SORT, OBJET, ÉLÉMENT), puis le nom et la description.
-	var texte := "%s\n%s\n\n%s" % [
-		bonus.categorie().to_upper(), bonus.nom_avec_icone(), bonus.description
-	]
-	if not bonus.texte_prerequis().is_empty():
-		texte += "\n✨ Débloqué par : %s" % bonus.texte_prerequis()
-	if bonus is BonusSort and joueur.lanceur_sort.sort != null:
-		texte += "\n(remplace : %s)" % joueur.lanceur_sort.sort.nom_avec_icone()
-	if mode_choix == ModeChoix.BOUTIQUE:
-		var prix := (bonus as Objet).prix if bonus is Objet else 0
-		if not bonus.est_disponible(joueur):
-			texte += "\n\nDéjà acheté"
-			carte.disabled = true
-		elif joueur.or_possede < prix:
-			texte += "\n\nPrix : %d or (pas assez d'or)" % prix
-			carte.disabled = true
-		else:
-			texte += "\n\nPrix : %d or" % prix
-	carte.text = texte
-	# La carte d'un élément combiné (Vents ardents) a ses deux couleurs (voir _styliser_carte).
-	var couleur_bis := Color(0, 0, 0, 0)
-	if bonus.element_du_bonus() != null:
-		couleur_bis = bonus.element_du_bonus().couleur_secondaire
-	_styliser_carte(carte, bonus.couleur, couleur_bis)
+		carte.custom_minimum_size = Vector2(largeur_ecran_large, 190)
 	return carte
 
 
-# La carte d'un élément (1re étape de la montée de niveau) : son nom, ce qu'il fait,
-# et combien d'améliorations il propose encore.
-func _creer_carte_element(element: Element) -> Button:
-	var carte := Button.new()
-	if Ecran.est_etroit():
-		carte.custom_minimum_size = Vector2(minf(440.0, Ecran.largeur() - 60.0), 130)
-	else:
-		carte.custom_minimum_size = Vector2(280, 190)
+# La carte d'un bonus : sa catégorie (SORT, OBJET, AMÉLIORATION...), son emoji, son nom,
+# sa description, et en dessous ses prérequis, ce qu'il remplace ou son prix.
+func _creer_carte(bonus: Bonus) -> CarteChoix:
+	var carte := _nouvelle_carte()
+	# La carte d'un élément combiné (Vents ardents) a ses deux couleurs.
+	var couleur_bis := Color(0, 0, 0, 0)
+	if bonus.element_du_bonus() != null:
+		couleur_bis = bonus.element_du_bonus().couleur_secondaire
+	carte.remplir(
+		bonus.categorie().to_upper(), bonus.icone_affichee(), bonus.nom, bonus.description,
+		bonus.couleur, couleur_bis
+	)
+	if not bonus.texte_prerequis().is_empty():
+		carte.ajouter_ligne("✨ Débloqué par : %s" % bonus.texte_prerequis())
+	if bonus is BonusSort and joueur.lanceur_sort.sort != null:
+		carte.ajouter_ligne("Remplace : %s" % joueur.lanceur_sort.sort.nom_avec_icone())
+	if mode_choix == ModeChoix.BOUTIQUE:
+		var prix := (bonus as Objet).prix if bonus is Objet else 0
+		if not bonus.est_disponible(joueur):
+			carte.ajouter_ligne("Déjà acheté", &"CartePrix")
+			carte.disabled = true
+		elif joueur.or_possede < prix:
+			carte.ajouter_ligne("💰 %d or (pas assez d'or)" % prix, &"CartePrix")
+			carte.disabled = true
+		else:
+			carte.ajouter_ligne("💰 %d or" % prix, &"CartePrix")
+	return carte
+
+
+# La carte d'un élément (1re étape de la montée de niveau) : son nom et combien
+# d'améliorations il propose encore. (Ce qu'il fait est expliqué dans le Lexique.)
+func _creer_carte_element(element: Element) -> CarteChoix:
+	var carte := _nouvelle_carte()
 	var nombre := 0
 	for bonus in catalogue.disponibles_pour(joueur.bonus_obtenus, joueur):
 		if bonus.element_du_bonus() == element:
 			nombre += 1
 	var reste := "1 amélioration possible" if nombre == 1 else "%d améliorations possibles" % nombre
-	# (Ce que fait l'élément est expliqué dans le Lexique du menu Pause.)
 	var nom_categorie := "COMBINAISON ÉLÉMENTAIRE" if element.est_combine() else "ÉLÉMENT"
-	carte.text = "%s\n%s\n\n%s" % [nom_categorie, element.nom_avec_icone(), reste]
-	_styliser_carte(carte, element.couleur, element.couleur_secondaire)
+	carte.remplir(
+		nom_categorie, element.icone, element.nom, reste, element.couleur,
+		element.couleur_secondaire
+	)
 	return carte
 
 
 # La carte « Général » (1re étape de la montée de niveau), à côté des éléments.
-func _creer_carte_generale() -> Button:
-	var carte := Button.new()
-	if Ecran.est_etroit():
-		carte.custom_minimum_size = Vector2(minf(440.0, Ecran.largeur() - 60.0), 130)
-	else:
-		carte.custom_minimum_size = Vector2(280, 190)
-	carte.text = "BONUS SIMPLES\n%s Général\n\n%s\n\n%s" % [
-		ICONE_GENERAL, "Vie, dégâts, vitesse, recharge, portée...", "Souvent cumulables"
-	]
-	_styliser_carte(carte, COULEUR_GENERAL)
+func _creer_carte_generale() -> CarteChoix:
+	var carte := _nouvelle_carte()
+	carte.remplir(
+		"BONUS SIMPLES", ICONE_GENERAL, "Général", "Vie, dégâts, vitesse, recharge, portée...",
+		COULEUR_GENERAL
+	)
+	carte.ajouter_ligne("Souvent cumulables")
 	return carte
 
 
 # La carte de l'amélioration du sort : son prochain niveau et ce qu'il apporte.
-func _creer_carte_sort(version: Sort) -> Button:
-	var carte := Button.new()
-	if Ecran.est_etroit():
-		carte.custom_minimum_size = Vector2(minf(440.0, Ecran.largeur() - 60.0), 130)
-	else:
-		carte.custom_minimum_size = Vector2(320, 190)
-	carte.text = "SORT — NIVEAU %d\n%s\n\n%s" % [
-		version.niveau, version.nom_avec_icone(), version.description_amelioration
-	]
-	_styliser_carte(carte, version.couleur)
+func _creer_carte_sort(version: Sort) -> CarteChoix:
+	var carte := _nouvelle_carte(320.0)
+	carte.remplir(
+		"SORT — NIVEAU %d" % version.niveau, version.icone, version.nom,
+		version.description_amelioration, version.couleur
+	)
 	return carte
 
 
@@ -664,38 +662,6 @@ func _choisir_amelioration_sort() -> void:
 		return
 	joueur.lanceur_sort.ameliorer()
 	_fermer_choix()
-
-
-# L'apparence commune des cartes : texte de la couleur donnée, cadre de la même couleur.
-# « couleur_bis » (facultative) : la 2e couleur d'un élément combiné ; le texte la prend,
-# et elle brille autour du cadre (qui garde la 1re couleur).
-func _styliser_carte(carte: Button, couleur: Color, couleur_bis := Color(0, 0, 0, 0)) -> void:
-	carte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	carte.add_theme_font_size_override("font_size", 17)
-	var deux_couleurs := couleur_bis.a > 0.0
-	carte.add_theme_color_override("font_color", couleur_bis if deux_couleurs else couleur)
-	carte.add_theme_color_override("font_hover_color", Color.WHITE)
-	carte.add_theme_color_override("font_focus_color", Color.WHITE)
-	carte.add_theme_color_override("font_disabled_color", COULEUR_GRISEE)
-	# Un cadre de la couleur de la carte (une « StyleBox »).
-	var cadre := StyleBoxFlat.new()
-	cadre.bg_color = Color(0.1, 0.1, 0.13, 0.95)
-	cadre.border_color = couleur
-	cadre.set_border_width_all(3)
-	cadre.set_corner_radius_all(10)
-	cadre.set_content_margin_all(14)
-	if deux_couleurs:
-		# Une lueur (une ombre colorée) de la 2e couleur, autour du cadre de la 1re.
-		cadre.shadow_color = Color(couleur_bis, 0.7)
-		cadre.shadow_size = 6
-	carte.add_theme_stylebox_override("normal", cadre)
-	carte.add_theme_stylebox_override("disabled", cadre)
-	# Survolée ou sélectionnée : le même cadre, un peu plus clair.
-	var cadre_actif := cadre.duplicate() as StyleBoxFlat
-	cadre_actif.bg_color = Color(0.2, 0.2, 0.26, 0.98)
-	carte.add_theme_stylebox_override("hover", cadre_actif)
-	carte.add_theme_stylebox_override("focus", cadre_actif)
-	carte.add_theme_stylebox_override("pressed", cadre_actif)
 
 
 # L'or rapporté en vendant le bonus de ce niveau, ou le trésor de ce coffre.

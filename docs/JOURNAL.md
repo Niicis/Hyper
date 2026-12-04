@@ -3427,3 +3427,30 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   dans la police de secours.
 - **Préparer une police** : on peut n'en garder que les caractères utiles (plus léger pour le web),
   choisir une graisse, et même l'agrandir, avec l'outil `fonttools`.
+
+## Étape 188 : des cartes de choix animées
+
+**Ce qu'on a fait**
+- Les cartes de la montée de niveau, des trésors, de la boutique et de l'amélioration du sort sont
+  refaites dans le style Grimoire : un bandeau de la couleur de l'élément en haut (deux couleurs pour une
+  combinaison), la catégorie en petites capitales, un médaillon rond avec l'emoji, le nom en lettres
+  gravées, la description, puis les prérequis, ce que le sort remplace ou le prix.
+- Elles apparaissent l'une après l'autre en grandissant, grossissent un peu au survol (ou quand on les
+  choisit au clavier / à la manette) avec une lueur de leur couleur, et un reflet de lumière les traverse.
+- Sur téléphone, on peut maintenant faire défiler la liste en glissant le doigt sur une carte.
+
+**Notions apprises**
+- **Un contrôle fait maison** : `CarteChoix` est un `PanelContainer` (un cadre qui prend la taille de ce
+  qu'il contient) avec son propre signal `pressed`, comme un bouton. Un `Button` ne grandit pas avec ce
+  qu'on met dedans : d'où ce choix.
+- **`_draw()`** : une fonction où l'on dessine soi-même (rectangles, polygones). Le bandeau, le filet doré
+  et le reflet sont dessinés ainsi ; `queue_redraw()` demande de redessiner.
+- **Un Tween** anime une propriété d'un nœud (transparence, taille) en douceur. `set_delay()` le fait
+  attendre, `from()` dit d'où partir, `TRANS_BACK` le fait dépasser un peu puis revenir (effet « ressort »).
+  `set_ignore_time_scale(true)` : il avance même quand le jeu est ralenti.
+- **Le pivot** (`pivot_offset`) : le point autour duquel un contrôle grossit ou tourne ; au centre de la
+  carte, elle grossit « sur place ».
+- **Le filtre de souris « Pass »** : la carte reçoit le toucher, puis le laisse aussi à son parent (la
+  liste qui défile). On ne choisit la carte que si le doigt n'a presque pas bougé.
+- **Le focus caché** : `grab_focus(true)` donne le focus (pour la manette) sans le montrer ; au tactile,
+  aucune carte n'est mise en avant avant qu'on la touche.

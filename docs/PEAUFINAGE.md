@@ -230,6 +230,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   titres en Cinzel plus larges qu'avant (un titre trop long passe à la ligne). Les interrupteurs des
   options gardent le dessin de Godot (teinté d'or). Les chiffres de dégâts au-dessus des ennemis gardent
   la police de Godot.
+- Cartes de choix (étape 188, `interface/carte_choix.gd`) : vitesse des animations, force du reflet et
+  de la lueur, taille du médaillon, réglés sans avoir vu le jeu tourner. Idée : une petite animation
+  quand on choisit une carte (aujourd'hui, l'écran se ferme tout de suite).
 
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous

@@ -858,6 +858,15 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   gravées dorées (police Cinzel), texte couleur parchemin dans une écriture de livre ancien (Alegreya),
   boutons sombres à cadre doré (plus clair au survol, contour lumineux quand on les choisit à la manette).
   La couleur des éléments reste celle des cartes et des noms (feu orange, eau bleue...).
+- **Les cartes de choix** (étape 188 ; montée de niveau, trésor, boutique, amélioration du sort) :
+  cadre sombre à bordure dorée, **bandeau de la couleur** de l'élément en haut (deux moitiés pour une
+  combinaison), catégorie en petites capitales de la même couleur, **médaillon rond** avec l'emoji,
+  nom en lettres gravées, description, puis les lignes en plus (« Débloqué par », « Remplace », prix 💰).
+  Elles **apparaissent l'une après l'autre** (fondu + elles grandissent), **grossissent un peu** et
+  s'entourent d'une lueur de leur couleur quand on les survole (souris) ou qu'on les choisit au clavier
+  ou à la manette, et un **reflet de lumière** les traverse. Au tactile : pas d'effet de survol, et on
+  peut faire défiler la liste en glissant le doigt sur une carte (le toucher ne choisit que si le doigt
+  n'a pas glissé). Carte éteinte (déjà achetée, pas assez d'or) : grisée.
 
 ---
 

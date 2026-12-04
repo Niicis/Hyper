@@ -92,7 +92,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Ambiance lumineuse des mondes : soleil, ombres colorées, brume, flammes qui brillent et
     éclairent, particules dans l'air, vignette (étape 186).
   - [x] Style « Grimoire » de tous les menus : thème sombre et doré, polices Cinzel et Alegreya (étape 187).
-  - [ ] Cartes de choix animées, Collectionneuse et menu Pause, interface en jeu, effets des sorts.
+  - [x] Cartes de choix animées (montée de niveau, trésor, boutique) : médaillon, bandeau de couleur,
+    apparition, survol, reflet (étape 188).
+  - [ ] Collectionneuse et menu Pause, interface en jeu, effets des sorts.
   - [ ] Décor du hub et de la salle d'essai.
   - [ ] Modèles des créatures (loups, golem, corbeau, spectre, élémentaires, Vampire...) : Blender.
 - **Peaufinage** : on reprend ensemble **tous** les sujets mis de côté dans `docs/PEAUFINAGE.md`

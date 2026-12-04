@@ -3518,3 +3518,27 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Un effet réglable dans l'éditeur** : les explosions sont des scènes (`acteurs/effets/sorts/`) dont on
   peut changer les particules à la main ; le script `EffetPonctuel` les lance puis les efface.
 
+## Étape 192 : dix réglages (demande du 04/12/2026)
+
+**Ce qu'on a fait**
+- **M le Maudit** ne surgit plus jamais dans une salle où il y a une **fontaine**.
+- **Combat doré** : les ennemis lâchent **4 fois** plus d'or (3 avant).
+- **Marée haute** renforce aussi les **sorts d'eau** (le Torrent) : +20 % par prise.
+- Les **combinaisons élémentaires** (Vents ardents, Njord, Aquafulgur, Supersub) arrivent au **niveau 8**
+  dans les deux éléments (10 avant).
+- L'**aspiration** (anneaux verts au sol) est encore plus transparente.
+- La **lumière** est plus douce : moins de halo, des flammes de torches moins fortes.
+- Avec **Souplesse**, le héros esquive d'une **vraie roulade** : un tour complet vers l'avant.
+- La vague suivante arrive **10 s plus tard** (27 s au lieu de 17).
+- Les **maisons de monstres** sont 2 fois plus rares (une salle sur vingt).
+- Le **tableau de fin**, après une mort, dit **dans quelle salle** on est tombé (« Mort dans », « Salle »).
+
+**Notions apprises**
+- **Tourner autour d'un point** : pour faire tourner le modèle autour de sa taille (et pas de ses pieds),
+  on le ramène au point de rotation, on le tourne, puis on le remet en place : c'est ce que calcule
+  `Transform3D(base, pivot - base * pivot)`.
+- **Un groupe pour retrouver des nœuds** : chaque fontaine rejoint le groupe « fontaines » ; la partie
+  regarde si l'une d'elles est dans la salle (`is_ancestor_of` : « ce nœud est-il à l'intérieur de
+  celui-là ? »).
+- **Un paramètre facultatif** (`nom_salle: String = ""`) : on ajoute une information à une fonction sans
+  changer les endroits qui l'appellent déjà.

@@ -24,6 +24,8 @@ extends Bonus
 ## Roulade plus rapide (0.2 = 20 % plus vite : même distance, en moins de temps).
 ## Les prises s'additionnent : +20 %, +40 %...
 @export var rapidite_roulade: float = 0.0
+## Le personnage fait une vraie roulade (un tour complet vers l'avant) au lieu d'un pas d'esquive.
+@export var roulade_complete: bool = false
 ## Dégâts subis en moins (0.08 = 8 % de moins). Chaque prise réduit ce qui reste.
 @export var protection: float = 0.0
 ## Combo plus rapide (0.1 = 10 % plus vite). Les prises s'additionnent.
@@ -46,6 +48,8 @@ func appliquer(joueur: Joueur) -> void:
 	# Ex. deux prises de 8 % : 0,92 × 0,92 = 0,85 (15 % de recharge en moins).
 	joueur.facteur_recharge *= 1.0 - recharge
 	joueur.roulade.rapidite += rapidite_roulade
+	if roulade_complete:
+		joueur.roulade.roulade_complete = true
 	joueur.facteur_degats_subis *= 1.0 - protection
 	joueur.bonus_vitesse_combo += vitesse_combo
 	joueur.facteur_charge *= 1.0 - rapidite_charge

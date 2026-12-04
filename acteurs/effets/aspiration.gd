@@ -22,9 +22,9 @@ const DISTANCE_MIN_TORNADE: float = 0.3
 const DEVIATION: float = 120.0
 # Opacité des anneaux (étape 174 : un peu moins visibles) : le cercle fixe du bord, et les
 # anneaux qui se resserrent (du plus opaque, au bord, au moins opaque, au centre).
-const OPACITE_CERCLE: float = 0.15
-const OPACITE_ANNEAUX_MAX: float = 0.4
-const OPACITE_ANNEAUX_MIN: float = 0.06
+const OPACITE_CERCLE: float = 0.09
+const OPACITE_ANNEAUX_MAX: float = 0.24
+const OPACITE_ANNEAUX_MIN: float = 0.04
 
 ## Jusqu'où il aspire (rayon en mètres, vu de dessus).
 @export var rayon: float = 5.0

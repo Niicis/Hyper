@@ -16,5 +16,6 @@ nombre_epars = 5
 lueurs = "res://modeles/kaykit/donjon/lueurs_donjon.png"
 lueurs_kit_en_plus = "res://modeles/kaykit/cimetiere/lueurs_cimetiere.png"
 couleur_lumieres = Color(1, 0.58, 0.28, 1)
-energie_lumieres = 1.4
+energie_lumieres = 1.0
+force_lueurs = 2.0
 lumieres_max = 4

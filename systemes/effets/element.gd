@@ -34,7 +34,7 @@ extends Resource
 ## ce script en se fermant, voir l'étape 162 du journal.)
 @export var composants: Array[Resource] = []
 ## Le niveau qu'il faut atteindre dans CHACUN de ses composants pour qu'il soit proposé.
-@export var niveau_requis_composants: int = 10
+@export var niveau_requis_composants: int = 8
 ## Sa 2e couleur (celle du 2e élément combiné), sur ses cartes. Transparente = aucune.
 @export var couleur_secondaire: Color = Color(0, 0, 0, 0)
 

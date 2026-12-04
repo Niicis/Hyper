@@ -9,6 +9,8 @@ extends RefCounted
 const COULEUR_SECTION: Color = Color(1, 0.85, 0.35)
 const COULEUR_TEXTE: Color = Color(0.91, 0.875, 0.8)
 const COULEUR_ESSENCE: Color = Color(0.45, 0.85, 1.0)
+# Au-delà de ce nombre de lettres, la valeur d'une ligne peut passer à la ligne.
+const LONGUEUR_AVANT_RETOUR: int = 24
 
 
 # Remplit les deux colonnes du tableau avec les statistiques de la partie.
@@ -25,7 +27,14 @@ static func remplir(
 	var salle := "salle %d / %d" % [Statistiques.salle_atteinte, Statistiques.nombre_salles]
 	if Statistiques.boss_atteint:
 		salle = "boss"
-	_ajouter_ligne(colonne_gauche, "Atteint", "%s · %s" % [Statistiques.monde_atteint, salle])
+	var lieu := "%s · %s" % [Statistiques.monde_atteint, salle]
+	# Mort : on dit aussi dans quelle salle (ex. « Combat difficile · Maison de monstres »).
+	if joueur.est_mort:
+		_ajouter_ligne(colonne_gauche, "Mort dans", lieu)
+		if not Statistiques.nom_salle_atteinte.is_empty():
+			_ajouter_ligne(colonne_gauche, "Salle", Statistiques.nom_salle_atteinte)
+	else:
+		_ajouter_ligne(colonne_gauche, "Atteint", lieu)
 	_ajouter_ligne(colonne_gauche, "Niveau atteint", str(joueur.experience.niveau))
 	_ajouter_ligne(colonne_gauche, "Ennemis vaincus", str(Statistiques.ennemis_vaincus))
 	_ajouter_ligne(colonne_gauche, "Or gagné", str(Statistiques.or_gagne))
@@ -162,6 +171,12 @@ static func _ajouter_ligne(
 	etiquette_valeur.text = valeur
 	etiquette_valeur.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	etiquette_valeur.add_theme_font_size_override("font_size", 17)
+	# Un long texte (ex. le nom d'une salle avec son événement) passe à la ligne au lieu de
+	# sortir de l'écran : il prend plus de place que le nom, et se coupe entre les mots.
+	if valeur.length() > LONGUEUR_AVANT_RETOUR:
+		etiquette_valeur.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		etiquette_valeur.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		etiquette_valeur.size_flags_stretch_ratio = 2.0
 	ligne.add_child(etiquette_nom)
 	ligne.add_child(etiquette_valeur)
 	colonne.add_child(ligne)

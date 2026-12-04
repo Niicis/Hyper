@@ -6,10 +6,11 @@
 [resource]
 script = ExtResource("1_script")
 categorie_attaques = &"eau"
+element_des_sorts = ExtResource("2_element")
 multiplicateur = 1.2
 element_requis = ExtResource("2_element")
 nom = "Marée haute"
-description = "Tes gouttes d'eau et tes orbes d'eau font 20 % de dégâts en plus. Jusqu'à 3 fois (+20 % par prise)."
+description = "Tes gouttes d'eau, tes orbes d'eau et tes sorts d'eau font 20 % de dégâts en plus. Jusqu'à 3 fois (+20 % par prise)."
 couleur = Color(0.45, 0.75, 1, 1)
 icone = "💎"
 element_des_bonus_requis = ExtResource("2_element")

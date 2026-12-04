@@ -22,6 +22,9 @@ extends Node
 # Rapidité de la roulade (bonus général « Souplesse ») : 1,2 = 20 % plus rapide (même distance,
 # parcourue en moins de temps). Chaque prise ajoute 0,2 : 1,2 puis 1,4...
 var rapidite: float = 1.0
+# Vraie roulade (bonus général « Souplesse ») : le modèle 3D fait un tour complet vers l'avant
+# (sans elle, il fait un pas d'esquive). La capsule, elle, fait toujours le tour.
+var roulade_complete: bool = false
 # La durée de la roulade en cours (calculée au début : rapidité, bonus comme Vent arrière).
 var duree_en_cours: float = 0.35
 
@@ -83,6 +86,13 @@ func _commencer() -> void:
 	Exploits.ajouter("roulades")
 	for objet in joueur.objets:
 		objet.debut_roulade(joueur)
+
+
+# Où en est la roulade en cours : 0 au début, 1 à la fin (0 hors roulade).
+func avancee() -> float:
+	if not en_cours:
+		return 0.0
+	return clampf(temps / duree_en_cours, 0.0, 1.0)
 
 
 func _avancer(delta: float) -> void:

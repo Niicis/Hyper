@@ -20,6 +20,8 @@ signal bonus_ajoute
 const FREINAGE_RECUL: float = 25.0
 const COULEUR_BLESSE: Color = Color(1.0, 0.35, 0.35)
 const COULEUR_ANTI_SOIN: Color = Color(0.75, 0.35, 1.0)
+# Hauteur (m) du point autour duquel le modèle tourne pendant une vraie roulade (Souplesse).
+const HAUTEUR_PIVOT_ROULADE: float = 0.8
 
 ## Vitesse de déplacement, en mètres par seconde.
 @export var vitesse: float = 6.0
@@ -534,6 +536,9 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 		modele_anime.arreter_action()
 	roulait = roulade.en_cours
 	modele_anime.mettre_a_jour(delta, Vector2(velocity.x, velocity.z).length())
+	# Avec Souplesse : une vraie roulade, un tour complet vers l'avant autour de la taille.
+	if roulade.roulade_complete:
+		modele_anime.pivoter_en_avant(TAU * roulade.avancee(), HAUTEUR_PIVOT_ROULADE)
 	if temps_flash > 0.0:
 		modele_anime.voiler(Color(COULEUR_BLESSE, 0.55))
 	elif invulnerable:

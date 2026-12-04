@@ -356,7 +356,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🗡 Puissance | **+8 % de dégâts** aux coups de l'**arme** (corps à corps et arme de jet ; depuis l'étape 111, plus les sorts ni les effets des éléments) |
   | 👢 Agilité | **+6 % de vitesse** de déplacement |
   | ⏳ Concentration | recharge de la spéciale et du sort **8 % plus courte** (chaque prise réduit ce qui reste : 0,92 × 0,92…) |
-  | 🌿 Souplesse (étape 119) | roulade **20 % plus rapide** (même distance en moins de temps) — **une seule fois** depuis l'étape 150 (avant : cumulable) |
+  | 🌿 Souplesse (étape 119) | roulade **20 % plus rapide** (même distance en moins de temps) — **une seule fois** depuis l'étape 150 (avant : cumulable). Depuis l'étape 192 (demande du 04/12/2026), le héros esquive d'une **vraie roulade** : un tour complet vers l'avant, ramassé en boule (sans Souplesse : un pas d'esquive) |
   | 🌟 Maîtrise élémentaire (étape 103) | **+15 % de dégâts aux sorts** et aux **effets indirects des éléments** (brûlure et autres dégâts dans le temps, gouttes, orbes, éclats) |
   | 🛡 Peau dure (étape 145, après 3 Vigueur) | **8 % de dégâts subis en moins** (chaque prise réduit ce qui reste : 0,92 × 0,92…) |
   | 🔪 Cadence (étape 145 ; étape 150 : après **5 Agilité**) | coups du **combo 20 % plus rapides** — **une seule fois** (avant l'étape 150 : 10 % cumulables, après 2 Puissance) |
@@ -389,7 +389,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🌊 Ressac 2 (étape 152, après Ressac) | l'eau | Chaque **orbe d'eau ramassée** soigne de **1 PV de plus** |
   | ✨ Pas de l'éclair | la foudre | La roulade revient **30 % plus vite** ; chaque roulade lance un éclair (« Charge éclair ») sur l'ennemi le plus proche (10 m) : **1 charge de foudre** et, depuis l'étape 176, **15 dégâts** (coup du joueur, partie -1) |
   | ✨ Pas de l'éclair 2 (étape 176, après Pas de l'éclair) | la foudre | L'éclair de la roulade touche **1 ennemi de plus** (les 2 plus proches), fait **15 dégâts de plus** (30), **compte comme un projectile** (Lentille du mage...) et va **2 fois plus loin** (20 m). Carte `AmeliorationRouladeRenfort` |
-  | 💎 Marée haute (étape 114) | l'eau | Les **gouttes** et les **orbes d'eau** font **+20 % de dégâts** |
+  | 💎 Marée haute (étape 114) | l'eau | Les **gouttes** et les **orbes d'eau** font **+20 % de dégâts** ; depuis l'étape 192 (demande du 04/12/2026), les **sorts d'eau** aussi (le Torrent et ses éclats) |
   | ☀ Fournaise (étape 114) | le feu | **Tous les dégâts de feu** font **+20 %** (étape 164 ; avant : seulement la brûlure) : les coups qui portent le feu (cartes de feu et des Vents ardents, Boule de feu...), la brûlure, la Combustion et la Tempête de fuego |
   | 💜 Haute tension (étape 114) | la foudre | Les **éclairs** (Arc électrique) font **+20 % de dégâts** |
   | 💣 Combustion (étape 148, après Combo de feu) | le feu | Un ennemi qui **atteint le maximum de brûlures explose** : **20 dégâts** à lui et aux ennemis à 3,5 m, et ses voisins prennent **3 brûlures** (ils peuvent exploser à leur tour) — **incompatible avec Doux foyer** (étape 156) |
@@ -454,32 +454,32 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   seuils (« ne touche pas encore à l'élément vent »). **Étape 155** : chaque **objet** possédé compte aussi
   **+1** dans le niveau de sa famille (ex. l'Écaille de dragon : +1 Feu ; pas les améliorations, déjà
   comptées comme cartes).
-- **Combinaison élémentaire** (étape 158, demande du 03/12/2026) : quand le joueur atteint le **niveau 10
-  dans deux éléments**, il débloque leur **combinaison** : un **nouvel élément** aux **couleurs des deux**
+- **Combinaison élémentaire** (étape 158, demande du 03/12/2026) : quand le joueur atteint le **niveau 8
+  dans deux éléments** (10 avant l'étape 192, demande du 04/12/2026), il débloque leur **combinaison** : un **nouvel élément** aux **couleurs des deux**
   (cartes au cadre de la 1re couleur, texte et lueur de la 2e), proposé **en premier** à la montée de niveau
   suivante avec l'annonce « Combinaison élémentaire : ... ! », puis tiré au hasard comme les autres.
   Ses cartes posent **les deux éléments à la fois**. D'abord une seule (choix : commencer par
   Feu + Vent), puis **💧💨 Njord** (Eau + Vent, étape 168) **💧⚡ Aquafulgur** (Eau + Foudre, étape 171) et **💨⚡ Supersub** (Vent + Foudre, étape 172). Nommée **🔥💨 Vents ardents** à l'étape 159 (« Incendie » à l'étape 158) :
-  | 🔥💨 Vents ardents (Feu niveau 10 + Vent niveau 10) | Effet |
+  | 🔥💨 Vents ardents (Feu niveau 8 + Vent niveau 8) | Effet |
   |---|---|
   | Combo ardent | **tous les coups** du combo portent le feu ET le vent (Brûlure ; les premiers attirent, le dernier repousse) ; le dernier pose **2 Brûlures** |
   | Tourbillon ardent | l'attaque chargée porte le feu ET le vent ; **2 Brûlures** |
   | Estoc ardent | la spéciale porte le feu ET le vent ; **2 Brûlures** |
   | 🌪 Tempête de fuego (étape 159) | donne la réaction **Tempête de fuego** (tornade de feu, voir « Réactions élémentaires ») |
   | 🌋 Tempête de fuego 2 (après Tempête de fuego) | la tornade laisse une **traînée de feu** (zones de feu tous les 0,8 m) qui reste **toute la vie de la tornade et 2 s après** |
-  | 💧💨 Njord (Eau niveau 10 + Vent niveau 10 ; étape 168, demande du 03/12/2026) | Effet |
+  | 💧💨 Njord (Eau niveau 8 + Vent niveau 8 ; étape 168, demande du 03/12/2026) | Effet |
   |---|---|
   | Combo de Njord | **tous les coups** du combo portent l'eau ET le vent (Mouillé ; les premiers attirent, le dernier repousse) ; le dernier pose **2 Mouillé** |
   | Tourbillon de Njord | l'attaque chargée porte l'eau ET le vent ; **2 Mouillé** |
   | Estoc de Njord | la spéciale porte l'eau ET le vent ; **2 Mouillé** |
   | 🌀 Typhon mystique | quand le joueur lance son sort (**n'importe lequel**) et qu'il y a **au moins une orbe d'eau** sur le terrain, **toutes** les orbes d'eau volent vers lui et **tourbillonnent** autour de lui (cercle de 2 m, 1 tour par seconde). Chaque orbe inflige **20 dégâts par tour** à chaque ennemi touché (au plus 1 coup par tour et par ennemi ; sans recul, sinon chaque coup donnerait un Vent arrière). Pendant le typhon, les orbes sont **indestructibles** : elles ne soignent pas, ne s'évaporent pas, n'explosent pas (Torrent 3). Durée : **3 s + 1 s par Vent arrière** porté au lancer, puis **+1 s à chaque nouveau Vent arrière** reçu. À la fin, les orbes restent où elles sont et reprennent leur vie normale (leur temps de vie était arrêté). Un sort relancé pendant le typhon y ajoute les nouvelles orbes |
-  | 💧⚡ Aquafulgur (Eau niveau 10 + Foudre niveau 10 ; étape 171, demande du 03/12/2026) | Effet |
+  | 💧⚡ Aquafulgur (Eau niveau 8 + Foudre niveau 8 ; étape 171, demande du 03/12/2026) | Effet |
   |---|---|
   | Combo d'Aquafulgur | **tous les coups** du combo portent l'eau ET la foudre ; le dernier pose **2 Mouillé et 2 charges de foudre** |
   | Tourbillon d'Aquafulgur | l'attaque chargée porte l'eau ET la foudre ; **2 Mouillé, 2 charges** |
   | Estoc d'Aquafulgur | la spéciale porte l'eau ET la foudre ; **2 Mouillé, 2 charges** |
   | 🐉 Kirin | les **orbes d'eau** ont **3 vies** au lieu de disparaître au 1er contact. **Chaque contact** (le joueur qui la ramasse : soin, comme avant ; un monstre qui la touche : dégâts, comme avant) lui enlève **1 vie** et lui donne **1 charge de foudre** (« Foudre ×n » au-dessus d'elle). **Au 3e contact** (3 charges), elle lance un **éclair** sur un **ennemi au hasard** (30 dégâts + 1 charge de foudre), puis disparaît. Après chaque contact : **1 s de pause** (elle rapetisse et regrossit, rien ne la touche). Choix du 03/12/2026 : l'éclair part à 3 charges (et pas 5), sinon une orbe à 3 vies ne l'atteignait jamais ; les éclairs ne visent que les ennemis |
-  | 💨⚡ Supersub (Vent niveau 10 + Foudre niveau 10 ; étape 172, demande du 03/12/2026) | Effet |
+  | 💨⚡ Supersub (Vent niveau 8 + Foudre niveau 8 ; étape 172, demande du 03/12/2026) | Effet |
   |---|---|
   | Combo Supersub | **tous les coups** du combo portent le vent ET la foudre (charges ; les premiers attirent, le dernier repousse) ; le dernier pose **2 charges de foudre** |
   | Tourbillon Supersub | l'attaque chargée porte le vent ET la foudre ; **2 charges** |
@@ -488,8 +488,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   Les améliorations d'un élément combiné (Tempête de fuego, Typhon mystique, Kirin, Supersub) sont proposées dès que la
   combinaison est débloquée.
   Le « +1 Brûlure » du dernier coup est un ajout (sinon une carte n'apportait rien à un joueur qui a déjà
-  le feu et le vent sur cette partie) : à confirmer. **Attention** : aujourd'hui le vent n'a que **10 choses**
-  en tout (6 cartes + 4 objets) : il faut toutes les avoir pour le niveau 10 (voir `docs/PEAUFINAGE.md`).
+  le feu et le vent sur cette partie) : à confirmer. **Attention** : le vent n'a que **12 choses** en tout
+  (cartes + objets) : il en faut 8 sur 12 pour le niveau 8 (voir `docs/PEAUFINAGE.md`).
   Le niveau demandé est un réglage de l'élément combiné (`niveau_requis_composants`).
 - **Combo en 3 niveaux** (étape 151) pour l'**eau**, le **feu** et la **foudre** (pas encore le vent) :
   | Niveau | Effet |
@@ -546,7 +546,7 @@ tourbillon qui **attire tout ce qui est à 5 m autour de lui** : les **autres en
 au recul ; ils s'arrêtent à 1,3 m), les **projectiles des ennemis** (déviés vers lui, puis **avalés** à 0,8 m) et
 les **Tempêtes de fuego** (elles viennent sur lui). Il continue d'agir normalement. Anneaux vert pâle au sol qui
 se resserrent (un peu plus transparents depuis l'étape 174, où l'aspiration est aussi **2 fois moins forte**, projectiles
-compris). Posée par **Tourbillon de vent 2** (attaque chargée de vent) et l'objet **🌑 Siphon** (3e coup du combo).
+compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Posée par **Tourbillon de vent 2** (attaque chargée de vent) et l'objet **🌑 Siphon** (3e coup du combo).
 
 ### Déroulement d'une partie
 - Depuis le hub, le portail lance une partie, qui traverse **trois mondes** (étapes 20 et 36) :
@@ -572,7 +572,7 @@ compris). Posée par **Tourbillon de vent 2** (attaque chargée de vent) et l'ob
   d'Essence) arrive quand le boss du dernier monde est vaincu.
   Depuis l'étape 163 (demande du 03/12/2026) : **tous les ennemis font 20 % de dégâts en plus** (réglage
   « Facteur Degats » de chaque ennemi, 1,2 ; boss compris ; en plus de la difficulté qui monte), et **une vague
-  qui n'est pas vaincue en 17 s** (7 s à l'étape 163, +10 s à l'étape 169) est rejointe par **la vague suivante** (s'il en reste une) : on ne peut plus
+  qui n'est pas vaincue en 27 s** (7 s à l'étape 163, +10 s aux étapes 169 et 192) est rejointe par **la vague suivante** (s'il en reste une) : on ne peut plus
   prendre son temps.
 - Mondes : `donnees/mondes/*.tres` (salles, boss, matériaux du décor, ciel, lumière).
 - **Portes** (étape 82) : une porte reste **terne** pendant sa 1re seconde (elle ne marche pas encore), puis
@@ -588,7 +588,7 @@ compris). Posée par **Tourbillon de vent 2** (attaque chargée de vent) et l'ob
   | Combat difficile | 3 vagues (3, 3, 4 ennemis), expérience ×1,5 | moyenne |
   | Fontaine de soin | pas de combat, rend 50 % des PV (une fois) | faible |
   | Salle au trésor | 2 vagues, puis un coffre : 1 objet parmi 3 | faible |
-  | Combat doré (étape 107 ; le Combat de sagesse, créé à l'étape 120, a été supprimé à l'étape 137) | des ennemis comme un combat normal (vagues de 2 et 3), qui lâchent **3 fois plus d'or** (2 fois avant l'étape 174) | poids 1,5 |
+  | Combat doré (étape 107 ; le Combat de sagesse, créé à l'étape 120, a été supprimé à l'étape 137) | des ennemis comme un combat normal (vagues de 2 et 3), qui lâchent **4 fois plus d'or** (2 fois avant l'étape 174, 3 fois avant l'étape 192) | poids 1,5 |
   | **Coffre-fort de Midas** (étape 108, salle spéciale) | pas de combat : **2 coffres au trésor** + le **trésor de Midas** (coffre doré : on choisit **n'importe quel objet** du catalogue des trésors, pas encore possédé, dans une liste ; « Plus tard » pour revenir) | **1 chance sur 20** de remplacer une porte (jamais la porte du boss) |
 - Une fontaine compte comme une des 6 salles : c'est un choix entre se soigner et gagner de l'expérience.
 - Les salles de combat utilisent l'un des 3 plans (piliers, couloirs, salle ouverte), tiré au hasard.
@@ -599,7 +599,7 @@ compris). Posée par **Tourbillon de vent 2** (attaque chargée de vent) et l'ob
 
 ### Événements de salle : la maison de monstres (étape 44)
 - En entrant dans une salle de **combat** (combat, combat difficile, salle au trésor ; **pas** la salle du
-  boss ni la fontaine), la partie tire les événements : **1 chance sur 10** d'une **maison de monstres**.
+  boss ni la fontaine), la partie tire les événements : **1 chance sur 20** d'une **maison de monstres** (1 sur 10 avant l'étape 192).
 - Elle s'annonce **en rouge** en grand (« MAISON DE MONSTRES ! ») et dans le menu Pause (titre de la salle).
 - Chaque vague a **deux fois plus d'ennemis**. Après la dernière vague, le **mini-boss du monde** surgit
   (au point d'apparition le plus éloigné du joueur, annoncé en rouge) ; la salle est finie quand il est vaincu.
@@ -621,7 +621,8 @@ compris). Posée par **Tourbillon de vent 2** (attaque chargée de vent) et l'ob
   oui/non, annonce, couleur), liste « Evenements » de la partie ; `Monde.mini_boss`.
 
 ### M le Maudit : l'embuscade au départ (étape 88, choix du 01/12/2026)
-- Quand le joueur touche une porte pour quitter une salle (n'importe laquelle sauf celle du boss), il y a
+- Quand le joueur touche une porte pour quitter une salle (n'importe laquelle sauf celle du boss, ni, depuis
+  l'étape 192 (demande du 04/12/2026), une salle où se trouve une **fontaine**), il y a
   **1 chance sur 80** (1 sur 20 avant l'étape 173, 1 sur 40 à l'étape 173) que **M le Maudit** surgisse : les portes **disparaissent** et « **« M le Maudit » vous
   attaque !** » s'affiche **en grand et en rouge**. Une seule chance par salle.
 - M (grande capsule violet sombre, qui luit) : **1000 PV** × le multiplicateur du monde et de la difficulté
@@ -666,6 +667,9 @@ compris). Posée par **Tourbillon de vent 2** (attaque chargée de vent) et l'ob
 ### Fin de partie : le tableau de statistiques
 Affiché après la mort **et** après la victoire, avant le retour au hub.
 - **Résumé** : durée (les pauses ne comptent pas), salle atteinte, niveau atteint, ennemis vaincus.
+  Après une **mort** (étape 192, demande du 04/12/2026) : « **Mort dans** » (monde, salle 3 / 6) et
+  « **Salle** » = le nom de la salle où le joueur est tombé, avec son événement (ex. « Combat difficile ·
+  Maison de monstres », « Combat doré · M le Maudit »).
 - **Combat** : dégâts infligés (coups + brûlures), dégâts subis, soins reçus **hors fontaine**,
   temps passé par les ennemis à être étourdis **par un élément** (pas l'interruption à chaque coup).
 - **Éléments** (ceux des bonus choisis ; depuis l'étape 167, aussi ceux des améliorations et la famille des
@@ -892,6 +896,8 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   du cône en se courbant, avec des bouffées de poussière. La **Surcharge** entoure le héros de **petits
   éclairs** qui crépitent, d'étincelles et d'une lueur violette qui bat à ses pieds, tant qu'elle dure.
   Les projectiles des ennemis gardent leur dessin.
+- **Lumière plus douce** (étape 192, demande du 04/12/2026) : moins de halo (glow) dans les trois mondes,
+  flammes des torches moins lumineuses (lumières −30 %, lueur des flammes et taches au sol plus discrètes).
 
 ---
 

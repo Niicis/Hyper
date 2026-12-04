@@ -11,6 +11,9 @@ extends Node3D
 
 ## Durée (s) du fondu entre deux animations (pour passer de l'une à l'autre en douceur).
 const FONDU: float = 0.12
+## Pendant une roulade (pivoter_en_avant), le modèle se ramasse en boule : au milieu du tour,
+## il ne fait plus que 70 % de sa taille (sa tête ne passe pas sous le sol).
+const TAILLE_EN_BOULE: float = 0.7
 
 # Les fichiers de modèles déjà chargés (chemin -> PackedScene). Sans cette mémoire, Godot
 # oublierait un modèle dès que le dernier ennemi qui l'utilise disparaît, et devrait le relire
@@ -34,6 +37,8 @@ var temps_action: float = 0.0
 var est_mort: bool = false
 # Sa taille normale (pour le faire grandir quand il apparaît, ou rétrécir quand il meurt).
 var echelle_normale: Vector3 = Vector3.ONE
+# Le modèle chargé (le fichier .glb), seul enfant de ce nœud : c'est lui qui tourne en roulade.
+var instance_modele: Node3D = null
 
 
 # Crée le modèle décrit par cette fiche et l'ajoute sous « parent ».
@@ -70,6 +75,7 @@ static func _charger(fichier: String) -> PackedScene:
 
 
 func _preparer(instance: Node3D) -> void:
+	instance_modele = instance
 	echelle_normale = Vector3.ONE * description.echelle
 	scale = echelle_normale
 	if description.demi_tour:
@@ -231,8 +237,30 @@ func arreter_action() -> void:
 	temps_action = 0.0
 
 
+# Fait tourner le modèle vers l'avant, autour d'un point à « hauteur » mètres du sol
+# (ex. au niveau de la taille) : angle = 0 -> debout, TAU (un tour complet) -> debout aussi.
+# Entre les deux, il se ramasse en boule (TAILLE_EN_BOULE). Sert à la roulade du joueur.
+func pivoter_en_avant(angle: float, hauteur: float) -> void:
+	if instance_modele == null:
+		return
+	if is_zero_approx(angle):
+		instance_modele.transform = Transform3D.IDENTITY
+		return
+	# Le modèle regarde vers +Z dans son fichier (demi_tour) : « vers l'avant » = tourner
+	# autour de l'axe X dans le sens positif (le haut du corps part vers +Z).
+	var sens := 1.0 if description.demi_tour else -1.0
+	# sin(angle / 2) : 0 au début, 1 au milieu du tour, 0 à la fin.
+	var taille := lerpf(1.0, TAILLE_EN_BOULE, sin(angle / 2.0))
+	var base := Basis(Vector3.RIGHT, angle * sens).scaled(Vector3.ONE * taille)
+	# Le point autour duquel il tourne, dans l'espace de ce nœud (qui a déjà l'échelle du modèle).
+	var pivot := Vector3(0.0, hauteur / maxf(description.echelle, 0.01), 0.0)
+	# Tourner autour du pivot = le ramener à l'origine, tourner, puis le remettre en place.
+	instance_modele.transform = Transform3D(base, pivot - base * pivot)
+
+
 # Il tombe (animation de mort), et ne bouge plus.
 func mourir() -> void:
+	pivoter_en_avant(0.0, 0.0)
 	if lecteur != null and lecteur.has_animation(description.anim_mort):
 		lecteur.get_animation(description.anim_mort).loop_mode = Animation.LOOP_NONE
 		_jouer(description.anim_mort, 1.0)

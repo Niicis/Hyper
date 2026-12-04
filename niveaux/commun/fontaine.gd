@@ -3,6 +3,8 @@
 # partie de ses points de vie, une seule fois, puis elle s'éteint.
 extends Area3D
 
+## Groupe de toutes les fontaines (M le Maudit ne surgit pas dans leur salle).
+const GROUPE: StringName = &"fontaines"
 const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 const COULEUR_VIDE: Color = Color(0.35, 0.35, 0.4)
 
@@ -17,6 +19,7 @@ var materiau_eau := StandardMaterial3D.new()
 
 
 func _ready() -> void:
+	add_to_group(GROUPE)
 	materiau_eau.albedo_color = COULEUR_SOIN
 	materiau_eau.emission_enabled = true
 	materiau_eau.emission = COULEUR_SOIN

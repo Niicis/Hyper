@@ -162,12 +162,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   Plus tard : des sons d'impact, des particules (étincelles, poussière).
 
 ## Combinaisons élémentaires (étape 158)
-- Les **Vents ardents** (Feu + Vent, « Incendie » à l'étape 158) demandent le **niveau 10** en Feu et en
-  Vent. Le vent n'a que **12 choses** en tout depuis l'étape 160 (Combo, Tourbillon 1, 2, 3 et Estoc de vent,
+- Les **Vents ardents** (Feu + Vent, « Incendie » à l'étape 158) demandent le **niveau 8** en Feu et en
+  Vent (10 avant l'étape 192 : toutes les combinaisons sont passées au niveau 8, demande du 04/12/2026).
+  Le vent n'a que **12 choses** en tout depuis l'étape 160 (Combo, Tourbillon 1, 2, 3 et Estoc de vent,
   Collision, Vent arrière, Coupe-vent, et les objets Aimant brutal, Œil du cyclone, Plume du vent, Roulade
-  tempête) : il en faut 10 sur 12. À décider :
-  baisser le niveau demandé (`niveau_requis_composants` dans `donnees/elements/vents_ardents.tres`) ou ajouter
-  des cartes de vent (ex. un combo de vent en 3 niveaux).
+  tempête) : il en faut 8 sur 12. À voir en partie si c'est encore trop dur ; sinon, ajouter des cartes
+  de vent (ex. un combo de vent en 3 niveaux).
 - L'emoji (🔥💨) et le « +1 Brûlure » sur le dernier coup de ses cartes sont des
   propositions, à confirmer. Autres combinaisons (Eau + Foudre...) à imaginer.
 
@@ -188,10 +188,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - Supersub (étape 172) : il faut 10 étourdissements pour entrer dans l'état, et un ennemi « résiste »
   10 s après avoir été étourdi : à voir si c'est trop long à remplir. Seul le statut Étourdi compte (pas
   Sonné). Les lames (10 dégâts) profitent des bonus du joueur ; leur dessin (éclair, entaille) est simple.
-  Comme les Vents ardents et Njord, il faut le niveau 10 en Vent.
-- Njord (étape 168) : comme les Vents ardents, il faut le niveau 10 en Vent, soit presque toutes les cartes
-  et objets du vent.
-- Vagues pressées (étape 163) : 17 s avant la vague suivante (7 s avant l'étape 169), et ennemis +20 % de dégâts : à vérifier en partie
+  Comme les Vents ardents et Njord, il faut le niveau 8 en Vent (10 avant l'étape 192).
+- Njord (étape 168) : comme les Vents ardents, il faut le niveau 8 en Vent (10 avant l'étape 192), soit
+  8 des 12 cartes et objets du vent.
+- Vagues pressées (étape 163) : 27 s avant la vague suivante (7 s avant l'étape 169, 17 s avant l'étape 192), et ennemis +20 % de dégâts : à vérifier en partie
   (difficulté, surtout dans la maison de monstres où les vagues sont doublées).
 
 ## Habillage (jalon 6)
@@ -244,6 +244,11 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   jeu (scènes de `acteurs/effets/sorts/`). À surveiller sur iPhone : la Boule de feu niv. 3 fait
   jusqu'à 12 explosions d'un coup. Pas encore d'effet pour les projectiles des ennemis, les orbes
   d'eau, la Tempête de fuego ni les coups de l'arme ; pas de son.
+- Vraie roulade avec Souplesse (étape 192) : le modèle tourne autour d'un point à 0,8 m du sol et se
+  ramasse à 70 % de sa taille au milieu du tour (`Joueur.HAUTEUR_PIVOT_ROULADE`,
+  `ModeleAnime.TAILLE_EN_BOULE`). L'animation « Dodge_Forward » du Chevalier continue en même temps (le
+  modèle KayKit n'a pas d'animation de roulade) : à revoir en le voyant (tête qui touche le sol ?).
+- Lumière baissée (étape 192) : halo, flammes et lueurs des torches réglés au jugé, à revoir ensemble.
 
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous

@@ -42,7 +42,7 @@ func _ready() -> void:
 	var carre := QuadMesh.new()
 	carre.size = Vector2.ONE * 1.5 * taille
 	halo.mesh = carre
-	halo.material_override = _materiau(Color(couleur, 0.45), true)
+	halo.material_override = _materiau(Color(couleur, 0.3), true)
 	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(halo)
 	# La tache au sol : posée à plat juste au-dessus du sol, un peu vers le centre.
@@ -50,7 +50,7 @@ func _ready() -> void:
 	var plaque := PlaneMesh.new()
 	plaque.size = Vector2.ONE * 5.0 * taille
 	tache.mesh = plaque
-	tache.material_override = _materiau(Color(couleur, 0.3), false)
+	tache.material_override = _materiau(Color(couleur, 0.2), false)
 	tache.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var recul := clampf(hauteur * 0.6, 0.0, 1.2)
 	tache.position = vers_le_centre * recul + Vector3.DOWN * (hauteur - 0.03)

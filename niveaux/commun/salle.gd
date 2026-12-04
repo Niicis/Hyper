@@ -20,7 +20,7 @@ const GROUPE: StringName = &"salle"
 # Les ennemis n'apparaissent pas à moins de cette distance du joueur (s'il y a d'autres points).
 const DISTANCE_APPARITION_MIN: float = 5.0
 # Si une vague n'est pas vaincue au bout de ce temps (s), la suivante arrive quand même.
-const DELAI_VAGUE_SUIVANTE: float = 17.0
+const DELAI_VAGUE_SUIVANTE: float = 27.0
 
 ## Où le joueur arrive dans la salle.
 @export var point_depart: Marker3D

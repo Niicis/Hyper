@@ -12,11 +12,11 @@
 script = ExtResource("1_script")
 nom = "Combat doré"
 description = "Des ennemis à vaincre
-Or × 3"
+Or × 4"
 couleur = Color(1, 0.82, 0.25, 1)
 plans = Array[PackedScene]([ExtResource("2_arene_piliers"), ExtResource("3_arene_couloirs"), ExtResource("4_arene_ouverte")])
 ennemis = Array[PackedScene]([ExtResource("e_corbeau"), ExtResource("e_corbeau"), ExtResource("e_corbeau"), ExtResource("e_spectre"), ExtResource("e_spectre"), ExtResource("e_necro")])
 vagues = Array[int]([2, 3])
 multiplicateur_experience = 1.0
-multiplicateur_or = 3.0
+multiplicateur_or = 4.0
 poids = 1.5

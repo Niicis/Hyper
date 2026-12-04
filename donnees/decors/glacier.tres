@@ -13,5 +13,6 @@ objets_par_10_m = 2.5
 objets_aux_murs = PackedStringArray("torche_murale", "banniere_bleue", "banniere_fine_bleue")
 lueurs = "res://modeles/kaykit/donjon/lueurs_glacier.png"
 couleur_lumieres = Color(1, 0.66, 0.4, 1)
-energie_lumieres = 1.0
+energie_lumieres = 0.7
+force_lueurs = 2.0
 portee_lumieres = 5.5

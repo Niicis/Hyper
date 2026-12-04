@@ -105,6 +105,10 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   (réactions entre éléments, équilibrage, ressenti des coups…). On peut avancer cette étape si besoin.
   - ~~Sujets 39 à 53 (ennemis, apparition, calcul de chemin, archer, ressenti des coups, portes)~~
     (étapes 73 à 82, 01/12/2026). Reste : les sujets 1 à 38.
+  - [x] Réglages du 04/12/2026 (étape 192) : M le Maudit jamais avec une fontaine, Combat doré ×4,
+    Marée haute sur les sorts d'eau, combinaisons au niveau 8, aspiration et lumière plus discrètes,
+    vraie roulade avec Souplesse, vagues 10 s plus tard, maisons de monstres 2 fois plus rares,
+    salle de la mort dans le tableau de fin.
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

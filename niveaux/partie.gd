@@ -121,7 +121,6 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	type_actuel = type
 	maudit_tente = false
 	portes.clear()
-	Statistiques.noter_salle(numero_salle, type == monde.type_boss)
 	# 1. On retire l'ancienne salle (avec ses portes), et les pièges posés par le joueur.
 	for ancienne in conteneur_salle.get_children():
 		conteneur_salle.remove_child(ancienne)
@@ -145,9 +144,10 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	if type != monde.type_boss and salles_par_ennemi_en_plus > 0:
 		# floori : on arrondit vers le bas (0 à 4 salles : 0 ; 5 à 9 : 1...).
 		salle_actuelle.ennemis_en_plus_par_vague = floori(progression / float(salles_par_ennemi_en_plus))
-	# Un événement de salle ? (une maison de monstres, une fois sur dix...)
+	# Un événement de salle ? (une maison de monstres, une fois sur vingt...)
 	evenement_actuel = _tirer_evenement(type)
 	salle_actuelle.evenement = evenement_actuel
+	Statistiques.noter_salle(numero_salle, type == monde.type_boss, _nom_salle())
 	if evenement_actuel != null and evenement_actuel.avec_mini_boss:
 		salle_actuelle.mini_boss = monde.mini_boss
 	# Les couleurs du monde (le Glacier : sol et murs de glace...).
@@ -185,6 +185,14 @@ func _titre_salle() -> String:
 	if evenement_actuel != null:
 		titre += "  —  %s !" % evenement_actuel.nom
 	return titre
+
+
+# Le nom de la salle pour le tableau de fin : son type, et son événement s'il y en a un
+# (ex. « Combat difficile · Maison de monstres »).
+func _nom_salle() -> String:
+	if evenement_actuel == null:
+		return type_actuel.nom
+	return "%s · %s" % [type_actuel.nom, evenement_actuel.nom]
 
 
 # Un événement pour cette salle ? Seulement une salle de combat (avec des vagues),
@@ -390,9 +398,12 @@ func _quand_porte_franchie(type: TypeSalle) -> void:
 
 # --- M le Maudit : l'embuscade au départ d'une salle -----------------------------------
 
-# Une seule chance par salle (chance_maudit), jamais dans la salle du boss.
+# Une seule chance par salle (chance_maudit), jamais dans la salle du boss,
+# ni dans une salle où se trouve une fontaine.
 func _le_maudit_surgit() -> bool:
 	if maudit_tente or scene_maudit == null or type_actuel == monde.type_boss:
+		return false
+	if _salle_a_une_fontaine():
 		return false
 	maudit_tente = true
 	if hasard.randf() >= chance_maudit:
@@ -401,12 +412,21 @@ func _le_maudit_surgit() -> bool:
 	return true
 
 
+# Vrai si une fontaine (groupe « fontaines », voir fontaine.gd) est dans la salle actuelle.
+func _salle_a_une_fontaine() -> bool:
+	for fontaine in get_tree().get_nodes_in_group(&"fontaines"):
+		if salle_actuelle.is_ancestor_of(fontaine):
+			return true
+	return false
+
+
 # Les portes disparaissent, l'annonce s'affiche en grand et en rouge, et M surgit loin du
 # joueur. Ses PV suivent ceux des ennemis de la salle (monde, difficulté qui monte).
 func _lancer_maudit() -> void:
 	retirer_portes()
 	hud.annoncer("« M le Maudit » vous attaque !", COULEUR_MAUDIT, TAILLE_ANNONCE_MAUDIT)
 	_afficher("%s  —  M le Maudit surgit !" % _titre_salle())
+	Statistiques.noter_salle(numero_salle, false, "%s · M le Maudit" % _nom_salle())
 	maudit = scene_maudit.instantiate() as Ennemi
 	maudit.renforcer_vie(salle_actuelle.multiplicateur_vie)
 	maudit.multiplicateur_degats = salle_actuelle.multiplicateur_degats

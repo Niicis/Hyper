@@ -52,7 +52,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Ennemi.multiplicateur_degats` (à transmettre à tout ennemi qu'on fait apparaître ; appliqué dans
   `Joueur.recevoir_coup` / `subir_degats_statut`, fois `Ennemi.facteur_degats` = 1,2 par défaut, M le Maudit 2,4,
   via `Joueur._multiplicateur_de()`), `salles_par_ennemi_en_plus` → `Salle.ennemis_en_plus_par_vague`).
-  Vague suivante au plus tard `Salle.DELAI_VAGUE_SUIVANTE` (17 s) après la précédente. Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
+  Vague suivante au plus tard `Salle.DELAI_VAGUE_SUIVANTE` (27 s) après la précédente. Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
   PointDepart / PointsApparition / PointsPortes). Types de salle : `donnees/salles/*.tres` (`TypeSalle`).
   Événements de salle : `EvenementSalle` (`donnees/evenements/`, liste `evenements` de la partie), tirés
   par `partie._tirer_evenement()` ; `EvenementSalle.coffre_sans_tresor` (coffre de statistique,
@@ -63,7 +63,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `_ouvrir_portes()` / `types_portes` pour les rouvrir ; `Maudit extends Boss` (`acteurs/ennemis/maudit.gd`),
   `ZoneMaudite`, élément `malediction.tres` → statut `anti_soin.tres` (`Statut.bloque_soins`,
   `Statuts.bloque_les_soins()`) ; `Joueur.soigner()` renvoie les PV rendus (0 si pas de soin ; afficher
-  ce nombre, il compte `Joueur.soin_en_plus`) ; `Salle.point_loin_de()`.
+  ce nombre, il compte `Joueur.soin_en_plus`) ; `Salle.point_loin_de()`. Jamais dans une salle avec une
+  fontaine (groupe `&"fontaines"`, `partie._salle_a_une_fontaine()`). Tableau de fin : `Statistiques.noter_salle(
+  numero, est_boss, nom_salle)` → `nom_salle_atteinte` (« Mort dans » / « Salle » si le joueur est mort).
 - Hub : Voyageur D.D (`acteurs/pnj/voyageur.gd`, objets retirés : `ObjetsRetires`, filtrés dans
   `CatalogueBonus.disponibles_pour`) ; Zango le Dozo (bestiaire lu dans les `Monde` ; chaque ennemi a un
   `nom_bestiaire` : le remplir pour tout nouvel ennemi). `Attaque.categorie` (ex. &"eau") et
@@ -191,7 +193,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   effet fait en code dans `acteurs/effets/epee_damocles.gd`, coup à partie -1).
 - Crochet `quand_cumuls_max(joueur, ennemi, statut)` (appelé par `Statuts.appliquer` quand un malus du
   joueur VIENT d'atteindre son maximum ; poser d'autres statuts via `call_deferred`) : `AmeliorationCombustion`,
-  `AmeliorationReactionChaine`. `AmeliorationDegats.element_des_coups` (Fournaise : coups de feu, via `modifier_coup`) ; la brûlure de
+  `AmeliorationReactionChaine`. `AmeliorationDegats.element_des_coups` (Fournaise : coups de feu, via `modifier_coup`) et `element_des_sorts` (Marée haute : coups des sorts d'eau, `Coup.par_sort`) ; la brûlure de
   `TornadeFeu` et de `AmeliorationCombustion` suit aussi `Joueur.multiplicateurs_statuts`. Chandelle :
   `Joueur.cumuls_max_en_plus` (+5). `Joueur.reductions_selon_statut` (tag -> part en moins, Eau lourde,
   `_reduction_contre()`), `Joueur.bonus_degats_par_cumul` (Statut -> bonus, Champ électrique, lu par
@@ -260,7 +262,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Transformateur `ObjetVitesseAttaque`, `Joueur.part_vitesse_en_vitesse_attaque` × vitesse de déplacement).
 - Sort d'amélioration : `Sort.statut_lanceur` (attaque vide), posé sur le joueur. `Statut.facteur_vitesse`
   peut dépasser 1 ; `Statut.facteur_vitesse_attaque` accélère les phases des coups du joueur.
-  Roulade : `charges` / `charges_max` (objet `ObjetRouladeSupplementaire`).
+  Roulade : `charges` / `charges_max` (objet `ObjetRouladeSupplementaire`), `avancee()` (0 à 1) ; vraie roulade du
+  modèle si `Roulade.roulade_complete` (`BonusGeneral.roulade_complete`, Souplesse) : `ModeleAnime.pivoter_en_avant(angle,
+  hauteur)` (tourne le .glb autour d'un point, `TAU` = un tour ; 0 = remis droit), appelé par `Joueur._animer_modele()`.
 - Objets : crochet `quand_ennemi_deplace(joueur, ennemi)` (via `Objet.notifier_ennemi_deplace()`, appelé par
   `Ennemi.recevoir_coup` si le coup déplace, et par `Ennemi.repousser(vitesse, source)`) ; `quand_soigne`.
   Statuts : `Statut.element_des_coups` (Surcharge → foudre, lu par `Joueur.preparer_coup`),

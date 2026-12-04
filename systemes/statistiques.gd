@@ -17,6 +17,9 @@ var monde_atteint: String = ""
 var numero_monde: int = 0
 var nombre_salles: int = 0
 var boss_atteint: bool = false
+# Le nom de la dernière salle atteinte (ex. « Combat difficile · Maison de monstres ») :
+# affiché dans le tableau de fin si le joueur y est mort.
+var nom_salle_atteinte: String = ""
 var ennemis_vaincus: int = 0
 var or_gagne: int = 0
 var essence_gagnee: int = 0
@@ -53,6 +56,7 @@ func commencer(salles: int) -> void:
 	numero_monde = 0
 	nombre_salles = salles
 	boss_atteint = false
+	nom_salle_atteinte = ""
 	ennemis_vaincus = 0
 	or_gagne = 0
 	essence_gagnee = 0
@@ -90,13 +94,18 @@ func noter_monde(nom: String, salles: int) -> void:
 	nombre_salles = salles
 	salle_atteinte = 0
 	boss_atteint = false
+	nom_salle_atteinte = ""
 
 
-func noter_salle(numero: int, est_boss: bool) -> void:
+# On entre dans une salle (ou elle change : M le Maudit surgit). « nom_salle » : son nom
+# complet, avec son événement (vide = on garde le nom d'avant).
+func noter_salle(numero: int, est_boss: bool, nom_salle: String = "") -> void:
 	if not partie_en_cours:
 		return
 	salle_atteinte = numero
 	boss_atteint = est_boss
+	if not nom_salle.is_empty():
+		nom_salle_atteinte = nom_salle
 	# Les exploits sont sauvegardés à chaque salle (si le jeu est fermé en pleine partie).
 	Exploits.sauvegarder_si_besoin()
 

@@ -335,6 +335,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`systemes/visuel/lueur_decor.gd` : halo, tache au sol, `OmniLight3D` pour `DecorMonde.lumieres_max`
   flammes au plus, à 4 m les unes des autres, coupée par `Options.lumieres_torches`). Ce qui brille :
   masques d'émission `DecorMonde.lueurs` / `lueurs_kit_en_plus` (`lueurs_*.png`, noir = rien) × `force_lueurs`.
+- Thème des menus : `interface/theme_grimoire.tres` (réglage du projet `gui/theme/custom`) : polices
+  `interface/polices/texte.ttf`, `texte_gras.ttf` (boutons), `titres.ttf` (emojis en secours), panneaux
+  (`PanelContainer`), boutons, onglets, barres. Variantes (`theme_type_variation`) : `Titre`, `SousTitre`,
+  `Section` (titres de section), `Explication` (texte d'aide), `BoutonPrincipal`. Un nouveau menu : PAS de
+  `theme_override_styles/panel` ni de couleur de texte « en dur » : utiliser le thème et ses variantes.
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
 - Coup débloqué : `interface/notification_nouveaute.gd` (nœud du HUD, en haut à droite, écoute

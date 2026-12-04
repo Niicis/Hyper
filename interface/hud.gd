@@ -40,8 +40,8 @@ const DELAI_AVANT_CHOIX: float = 0.7
 const OPACITE_CARTES_DEPART: float = 0.25
 const COULEUR_MORT: Color = Color(0.95, 0.2, 0.2)
 const COULEUR_VICTOIRE: Color = Color(1, 0.85, 0.3)
-const COULEUR_TEXTE: Color = Color(0.9, 0.9, 0.95)
-const COULEUR_GRISEE: Color = Color(0.5, 0.5, 0.55)
+const COULEUR_TEXTE: Color = Color(0.91, 0.875, 0.8)
+const COULEUR_GRISEE: Color = Color(0.48, 0.45, 0.5)
 # Le bouton « abandonner » du menu Pause (il faut appuyer deux fois pour confirmer).
 const TEXTE_ABANDON: String = "Abandonner la partie"
 const TEXTE_ABANDON_CONFIRMER: String = "Sûr ? Appuie encore pour abandonner"
@@ -203,7 +203,9 @@ func _adapter_a_l_ecran() -> void:
 	# Écran étroit : les cartes et les colonnes du tableau s'empilent (« vertical »).
 	cartes.vertical = etroit
 	colonnes.vertical = etroit
+	# Titres en lettres gravées (thème Grimoire), larges : plus petits sur un écran étroit.
 	titre_niveau.add_theme_font_size_override("font_size", 44 if etroit else 60)
+	titre_fin.add_theme_font_size_override("font_size", 40 if etroit else 60)
 	# Le menu Pause (et son inventaire) prend la largeur de l'écran, sans dépasser.
 	boite_pause.custom_minimum_size.x = minf(LARGEUR_PAUSE_MAX, Ecran.largeur() - MARGES_PAUSE)
 	if ecran_niveau.visible:

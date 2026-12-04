@@ -10,8 +10,8 @@ class_name Inventaire
 extends TabContainer
 
 const COULEUR_SECTION: Color = Color(1, 0.85, 0.35)
-const COULEUR_TEXTE: Color = Color(0.9, 0.9, 0.95)
-const COULEUR_GRISEE: Color = Color(0.5, 0.5, 0.55)
+const COULEUR_TEXTE: Color = Color(0.91, 0.875, 0.8)
+const COULEUR_GRISEE: Color = Color(0.48, 0.45, 0.5)
 
 ## Le contenu de l'onglet « Lexique » (donnees/lexique.tres).
 @export var lexique: Lexique
@@ -172,8 +172,9 @@ func _ajouter_definition(titre: String, texte: String, couleur: Color) -> void:
 func _ajouter_titre(liste: VBoxContainer, texte: String) -> void:
 	var titre := Label.new()
 	titre.text = texte
+	# Variante « Section » du thème : lettres gravées dorées.
+	titre.theme_type_variation = &"Section"
 	titre.add_theme_font_size_override("font_size", 20)
-	titre.add_theme_color_override("font_color", COULEUR_SECTION)
 	# Un peu d'espace au-dessus des titres (sauf le premier).
 	if liste.get_child_count() > 0:
 		var espace := Control.new()

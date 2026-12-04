@@ -853,6 +853,11 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   vacille, et quelques-unes (3 ou 4 par salle, loin les unes des autres) **éclairent vraiment** autour
   d'elles : des îlots de lumière chaude dans une lumière froide. Les bords de l'écran sont doucement
   assombris (vignette teintée). Option « Lumières des torches » pour couper les vraies lumières.
+- **Les menus : style « Grimoire »** (étape 187, choix du 03/12/2026 parmi 3 maquettes : Grimoire,
+  Parchemin, Toon) : panneaux sombres (bleu nuit presque noir) à **bordure dorée**, titres en lettres
+  gravées dorées (police Cinzel), texte couleur parchemin dans une écriture de livre ancien (Alegreya),
+  boutons sombres à cadre doré (plus clair au survol, contour lumineux quand on les choisit à la manette).
+  La couleur des éléments reste celle des cartes et des noms (feu orange, eau bleue...).
 
 ---
 

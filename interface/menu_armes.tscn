@@ -4,36 +4,6 @@
 [ext_resource type="Resource" uid="uid://5a5elrycdlox" path="res://donnees/armes/catalogue.tres" id="2_catalogue"]
 [ext_resource type="Resource" uid="uid://ltjijswrd4hy" path="res://donnees/sorts/catalogue.tres" id="3_sorts"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panneau"]
-content_margin_left = 28.0
-content_margin_top = 18.0
-content_margin_right = 28.0
-content_margin_bottom = 20.0
-bg_color = Color(0.08, 0.07, 0.06, 0.95)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.85, 0.35, 0.6)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fond_barre"]
-bg_color = Color(0.15, 0.15, 0.18, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_barre"]
-bg_color = Color(1, 0.75, 0.25, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-
 [node name="MenuArmes" type="CanvasLayer"]
 visible = false
 process_mode = 3
@@ -67,7 +37,6 @@ size_flags_vertical = 3
 [node name="Panneau" type="PanelContainer" parent="Defilement/Centre"]
 layout_mode = 2
 mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_panneau")
 
 [node name="Boite" type="VBoxContainer" parent="Defilement/Centre/Panneau"]
 custom_minimum_size = Vector2(720, 0)
@@ -76,9 +45,7 @@ theme_override_constants/separation = 10
 
 [node name="Titre" type="Label" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
+theme_type_variation = &"Titre"
 theme_override_font_sizes/font_size = 32
 text = "Maître d'armes"
 horizontal_alignment = 1
@@ -118,20 +85,19 @@ autowrap_mode = 3
 [node name="BarreProgression" type="ProgressBar" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
 custom_minimum_size = Vector2(0, 14)
 layout_mode = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_fond_barre")
-theme_override_styles/fill = SubResource("StyleBoxFlat_barre")
 show_percentage = false
 
 [node name="BoutonEquiper" type="Button" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
 custom_minimum_size = Vector2(280, 46)
 layout_mode = 2
+theme_type_variation = &"BoutonPrincipal"
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 18
 text = "Partir avec cette arme"
 
 [node name="TitreCombo" type="Label" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_type_variation = &"Section"
 theme_override_font_sizes/font_size = 20
 text = "Ton combo (3 coups maximum)"
 
@@ -142,7 +108,7 @@ alignment = 1
 
 [node name="TitreCoups" type="Label" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_type_variation = &"Section"
 theme_override_font_sizes/font_size = 20
 text = "Coups de l'arme"
 
@@ -159,7 +125,7 @@ theme_override_constants/separation = 10
 
 [node name="TitreSorts" type="Label" parent="Defilement/Centre/Panneau/Boite/PageSorts"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_type_variation = &"Section"
 theme_override_font_sizes/font_size = 20
 text = "Les sorts (un seul à la fois ; d'autres se trouvent dans les trésors)"
 autowrap_mode = 3
@@ -170,7 +136,7 @@ theme_override_constants/separation = 8
 
 [node name="Aide" type="Label" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
+theme_type_variation = &"Explication"
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -189,5 +155,6 @@ text = "Retirer le coup"
 [node name="BoutonFermer" type="Button" parent="Defilement/Centre/Panneau/Boite/Actions"]
 custom_minimum_size = Vector2(160, 46)
 layout_mode = 2
+theme_type_variation = &"BoutonPrincipal"
 theme_override_font_sizes/font_size = 18
 text = "Fermer"

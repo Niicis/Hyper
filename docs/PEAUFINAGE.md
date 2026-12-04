@@ -225,6 +225,11 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   différents sur la version web (rendu plus simple). Le hub, la salle d'essai et les salles de boss
   n'ont pas d'ambiance à eux (idée : une lumière plus dramatique pour les boss). Les lueurs sont réglées
   au jugé, sans avoir vu le jeu tourner : à revoir ensemble.
+- Thème Grimoire des menus (étape 187, `interface/theme_grimoire.tres`) : couleurs, épaisseur des cadres,
+  taille des polices (Alegreya agrandie de 16 % : à revoir si le texte paraît trop gros ou trop petit),
+  titres en Cinzel plus larges qu'avant (un titre trop long passe à la ligne). Les interrupteurs des
+  options gardent le dessin de Godot (teinté d'or). Les chiffres de dégâts au-dessus des ennemis gardent
+  la police de Godot.
 
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous

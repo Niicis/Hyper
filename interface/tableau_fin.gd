@@ -7,7 +7,7 @@ class_name TableauFin
 extends RefCounted
 
 const COULEUR_SECTION: Color = Color(1, 0.85, 0.35)
-const COULEUR_TEXTE: Color = Color(0.9, 0.9, 0.95)
+const COULEUR_TEXTE: Color = Color(0.91, 0.875, 0.8)
 const COULEUR_ESSENCE: Color = Color(0.45, 0.85, 1.0)
 
 
@@ -140,8 +140,8 @@ static func _vider(colonne: VBoxContainer) -> void:
 static func _ajouter_section(colonne: VBoxContainer, titre: String) -> void:
 	var etiquette := Label.new()
 	etiquette.text = titre
+	etiquette.theme_type_variation = &"Section"
 	etiquette.add_theme_font_size_override("font_size", 21)
-	etiquette.add_theme_color_override("font_color", COULEUR_SECTION)
 	if colonne.get_child_count() > 0:
 		etiquette.custom_minimum_size.y = 40
 		etiquette.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM

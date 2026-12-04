@@ -28,22 +28,6 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panneau"]
-content_margin_left = 28.0
-content_margin_top = 20.0
-content_margin_right = 28.0
-content_margin_bottom = 24.0
-bg_color = Color(0.07, 0.07, 0.1, 0.92)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.85, 0.35, 0.6)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
 [node name="Hud" type="CanvasLayer"]
 process_mode = 3
 script = ExtResource("1_hud")
@@ -250,17 +234,15 @@ theme_override_constants/separation = 20
 
 [node name="Titre" type="Label" parent="EcranNiveau/Defilement/Centre/Boite"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 10
+theme_type_variation = &"Titre"
 theme_override_font_sizes/font_size = 60
 text = "Niveau 2 !"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="SousTitre" type="Label" parent="EcranNiveau/Defilement/Centre/Boite"]
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
+theme_type_variation = &"SousTitre"
 theme_override_font_sizes/font_size = 24
 text = "Choisis un bonus"
 horizontal_alignment = 1
@@ -274,7 +256,6 @@ alignment = 1
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.7, 0.85, 1, 1)
 theme_override_font_sizes/font_size = 16
 text = "Relancer"
 
@@ -289,6 +270,7 @@ text = "Prendre de l'or à la place"
 [node name="BoutonPartir" type="Button" parent="EcranNiveau/Defilement/Centre/Boite"]
 custom_minimum_size = Vector2(220, 52)
 layout_mode = 2
+theme_type_variation = &"BoutonPrincipal"
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 20
 text = "Partir"
@@ -332,17 +314,15 @@ theme_override_constants/separation = 18
 
 [node name="Titre" type="Label" parent="EcranFin/Defilement/Centre/Boite"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.2, 0.2, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 10
+theme_type_variation = &"Titre"
 theme_override_font_sizes/font_size = 60
 text = "Tu es mort"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Panneau" type="PanelContainer" parent="EcranFin/Defilement/Centre/Boite"]
 layout_mode = 2
 mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_panneau")
 
 [node name="Colonnes" type="BoxContainer" parent="EcranFin/Defilement/Centre/Boite/Panneau"]
 layout_mode = 2
@@ -361,6 +341,7 @@ theme_override_constants/separation = 4
 [node name="BoutonHub" type="Button" parent="EcranFin/Defilement/Centre/Boite"]
 custom_minimum_size = Vector2(280, 56)
 layout_mode = 2
+theme_type_variation = &"BoutonPrincipal"
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
 text = "Retour au hub"
@@ -400,7 +381,6 @@ size_flags_vertical = 3
 
 [node name="Panneau" type="PanelContainer" parent="EcranPause/Defilement/Centre"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_panneau")
 
 [node name="Boite" type="VBoxContainer" parent="EcranPause/Defilement/Centre/Panneau"]
 custom_minimum_size = Vector2(400, 0)
@@ -409,16 +389,14 @@ theme_override_constants/separation = 16
 
 [node name="Titre" type="Label" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
+theme_type_variation = &"Titre"
 theme_override_font_sizes/font_size = 44
 text = "Pause"
 horizontal_alignment = 1
 
 [node name="TexteLieu" type="Label" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
+theme_type_variation = &"Explication"
 theme_override_font_sizes/font_size = 17
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -486,7 +464,7 @@ text = "Aide à la visée (tactile)"
 
 [node name="ExplicationAideVisee" type="Label" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
+theme_type_variation = &"Explication"
 theme_override_font_sizes/font_size = 15
 text = "Au doigt : si tu attaques ou lances ton sort sans diriger le joystick, ton personnage se tourne vers l'ennemi le plus proche."
 autowrap_mode = 3
@@ -505,7 +483,7 @@ text = "Lumières des torches"
 
 [node name="ExplicationLumieres" type="Label" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
+theme_type_variation = &"Explication"
 theme_override_font_sizes/font_size = 15
 text = "Les torches et les bougies éclairent vraiment autour d'elles. Décoche si le jeu rame."
 autowrap_mode = 3
@@ -513,6 +491,7 @@ autowrap_mode = 3
 [node name="BoutonReprendre" type="Button" parent="EcranPause/Defilement/Centre/Panneau/Boite"]
 custom_minimum_size = Vector2(240, 52)
 layout_mode = 2
+theme_type_variation = &"BoutonPrincipal"
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 22
 text = "Reprendre"

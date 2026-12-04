@@ -3402,3 +3402,28 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   La vignette en est un : plus on va vers les coins, plus c'est sombre.
 - **Le « tonemap »** : la façon de ramener les lumières très fortes vers des couleurs affichables
   sans que tout devienne blanc.
+
+## Étape 187 : le style « Grimoire » des menus
+
+**Ce qu'on a fait**
+- Trois maquettes de style ont été dessinées (Grimoire, Parchemin, Toon) ; la personne a choisi **Grimoire**.
+- Tous les menus du jeu changent d'un coup : montée de niveau, trésors, boutique, menu Pause (et ses
+  onglets), Collectionneuse, maître d'armes, pupitre de la salle d'essai, boîtes de dialogue, fin de partie.
+  Panneaux sombres à bordure dorée, titres en lettres gravées dorées, texte couleur parchemin, boutons
+  à cadre doré, onglets et barres de défilement assortis.
+- Deux nouvelles polices (gratuites, licence OFL) : **Cinzel** pour les titres, **Alegreya** pour le texte.
+
+**Notions apprises**
+- **Un thème (Theme)** : un fichier qui dit à quoi ressemble chaque sorte de contrôle (bouton, panneau,
+  texte, onglet...). On le donne au projet entier (Projet > Paramètres du projet > GUI > Theme > Custom) :
+  tous les menus le suivent, sans toucher à chacun.
+- **Les « overrides »** (réglages propres à un nœud) passent avant le thème. On a retiré les cadres et
+  couleurs posés à la main dans chaque menu, pour que le thème s'applique partout.
+- **Une variante de type (theme_type_variation)** : une version d'un contrôle dans le thème, par exemple
+  « Titre » = un Label en lettres gravées dorées. On l'écrit sur le nœud (inspecteur : Theme > Type Variation).
+- **Une StyleBox** : la « boîte » dessinée derrière un contrôle : couleur de fond, bordure, coins arrondis,
+  ombre, marges intérieures. Un bouton en a une par état : normal, survolé, appuyé, désactivé, choisi.
+- **Une police de secours (fallback)** : quand une police n'a pas un caractère (un emoji), Godot le cherche
+  dans la police de secours.
+- **Préparer une police** : on peut n'en garder que les caractères utiles (plus léger pour le web),
+  choisir une graisse, et même l'agrandir, avec l'outil `fonttools`.

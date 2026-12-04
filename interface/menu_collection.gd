@@ -10,7 +10,6 @@
 class_name MenuCollection
 extends CanvasLayer
 
-const COULEUR_SECTION: Color = Color(0.45, 0.85, 1.0)
 const COULEUR_DEBLOQUE: Color = Color(0.55, 0.9, 0.55)
 const COULEUR_TROP_CHER: Color = Color(0.55, 0.55, 0.6)
 const COULEUR_MYSTERE: Color = Color(0.75, 0.65, 0.95)
@@ -88,8 +87,8 @@ func _rafraichir(message: String) -> void:
 			continue
 		var titre := Label.new()
 		titre.text = section
+		titre.theme_type_variation = &"Section"
 		titre.add_theme_font_size_override("font_size", 22)
-		titre.add_theme_color_override("font_color", COULEUR_SECTION)
 		liste.add_child(titre)
 		for deblocage in deblocages:
 			var bouton := _creer_bouton(deblocage)

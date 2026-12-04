@@ -8,8 +8,8 @@
 # - la taille de l'interface : au tactile, tout est affiché plus gros.
 # Quand l'un de ces réglages change, le signal « disposition_changee » prévient
 # l'interface et la caméra, qui se réorganisent.
-# Il ajoute aussi la police des emojis (icônes des sorts et des objets) à la police
-# par défaut : sans elle, la version web afficherait des carrés vides.
+# Il ajoute aussi la police des emojis (icônes des sorts et des objets) aux polices
+# du jeu : sans elle, la version web afficherait des carrés vides.
 extends Node
 
 signal disposition_changee
@@ -36,15 +36,24 @@ func _ready() -> void:
 	_mettre_a_jour()
 
 
-# Une « police de secours » : quand la police par défaut n'a pas un caractère
-# (un emoji), Godot le cherche dans ses polices de secours.
+# Une « police de secours » : quand une police n'a pas un caractère (un emoji), Godot le
+# cherche dans ses polices de secours. On l'ajoute à la police par défaut de Godot et à
+# toutes celles du thème du jeu (interface/theme_grimoire.tres, qui les a déjà en principe).
 func _ajouter_police_emojis() -> void:
 	var emojis := load(POLICE_EMOJIS) as Font
-	var police := ThemeDB.fallback_font
-	if emojis == null or police == null:
+	if emojis == null:
 		return
-	var secours := police.fallbacks
-	if not emojis in secours:
+	var polices: Array[Font] = [ThemeDB.fallback_font]
+	var theme_du_jeu := ThemeDB.get_project_theme()
+	if theme_du_jeu != null:
+		polices.append(theme_du_jeu.default_font)
+		for type in theme_du_jeu.get_font_type_list():
+			for nom in theme_du_jeu.get_font_list(type):
+				polices.append(theme_du_jeu.get_font(nom, type))
+	for police in polices:
+		if police == null or police == emojis or emojis in police.fallbacks:
+			continue
+		var secours := police.fallbacks
 		secours.append(emojis)
 		police.fallbacks = secours
 

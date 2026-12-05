@@ -177,6 +177,13 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 20
 text = "Partir"
 
+[node name="BoutonMenuPause" type="Button" parent="EcranNiveau/Defilement/Centre/Boite"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+text = "Menu Pause"
+
 [node name="EcranFin" type="Control" parent="."]
 visible = false
 layout_mode = 3

@@ -162,11 +162,11 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   Plus tard : des sons d'impact, des particules (étincelles, poussière).
 
 ## Combinaisons élémentaires (étape 158)
-- Les **Vents ardents** (Feu + Vent, « Incendie » à l'étape 158) demandent le **niveau 8** en Feu et en
-  Vent (10 avant l'étape 192 : toutes les combinaisons sont passées au niveau 8, demande du 04/12/2026).
+- Les **Vents ardents** (Feu + Vent, « Incendie » à l'étape 158) demandent le **niveau 7** en Feu et en
+  Vent (10 avant l'étape 192, 8 à l'étape 192, 7 depuis l'étape 193 : demandes des 04 et 05/12/2026).
   Le vent n'a que **12 choses** en tout depuis l'étape 160 (Combo, Tourbillon 1, 2, 3 et Estoc de vent,
   Collision, Vent arrière, Coupe-vent, et les objets Aimant brutal, Œil du cyclone, Plume du vent, Roulade
-  tempête) : il en faut 8 sur 12. À voir en partie si c'est encore trop dur ; sinon, ajouter des cartes
+  tempête) : il en faut 7 sur 12. À voir en partie si c'est encore trop dur ; sinon, ajouter des cartes
   de vent (ex. un combo de vent en 3 niveaux).
 - L'emoji (🔥💨) et le « +1 Brûlure » sur le dernier coup de ses cartes sont des
   propositions, à confirmer. Autres combinaisons (Eau + Foudre...) à imaginer.
@@ -188,9 +188,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - Supersub (étape 172) : il faut 10 étourdissements pour entrer dans l'état, et un ennemi « résiste »
   10 s après avoir été étourdi : à voir si c'est trop long à remplir. Seul le statut Étourdi compte (pas
   Sonné). Les lames (10 dégâts) profitent des bonus du joueur ; leur dessin (éclair, entaille) est simple.
-  Comme les Vents ardents et Njord, il faut le niveau 8 en Vent (10 avant l'étape 192).
-- Njord (étape 168) : comme les Vents ardents, il faut le niveau 8 en Vent (10 avant l'étape 192), soit
-  8 des 12 cartes et objets du vent.
+  Comme les Vents ardents et Njord, il faut le niveau 7 en Vent (10 avant l'étape 192).
+- Njord (étape 168) : comme les Vents ardents, il faut le niveau 7 en Vent (10 avant l'étape 192), soit
+  7 des 12 cartes et objets du vent.
 - Vagues pressées (étape 163) : 27 s avant la vague suivante (7 s avant l'étape 169, 17 s avant l'étape 192), et ennemis +20 % de dégâts : à vérifier en partie
   (difficulté, surtout dans la maison de monstres où les vagues sont doublées).
 
@@ -249,6 +249,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   `ModeleAnime.TAILLE_EN_BOULE`). L'animation « Dodge_Forward » du Chevalier continue en même temps (le
   modèle KayKit n'a pas d'animation de roulade) : à revoir en le voyant (tête qui touche le sol ?).
 - Lumière baissée (étape 192) : halo, flammes et lueurs des torches réglés au jugé, à revoir ensemble.
+- Interruption à chaque coup (étape 193) : un combo rapide, la Surcharge ou des orbes peuvent bloquer un
+  ennemi normal sans qu'il puisse jamais attaquer. À surveiller : si c'est trop facile, ajouter une
+  « résistance » de quelques dixièmes de seconde après une interruption (`Ennemi._est_interrompu_par()`).
 
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous

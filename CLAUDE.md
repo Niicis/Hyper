@@ -88,6 +88,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (ex. `elementaire_feu.tscn`). `TypeSalle.ennemis` : liste tirée au hasard (répéter = plus fréquent).
   Ennemi « fantôme » : `traverse_les_obstacles`, `intangible_pendant_preparation`, `opacite` (Spectre) ;
   `Ennemi.peut_etre_touche()`, `s_effondrer()`, `multiplicateur_vie_invocations` (boss et `Necromancien`).
+  Interruption (`Ennemi._est_interrompu_par(coup)`) : tout coup du joueur pendant PREPARATION/ACTIVE, ou un gros
+  coup (`Coup.interrompt`), si `interrompu_par_les_coups` (faux : boss, mini-boss, Maudit, golem de glace).
 - Objets (`Objet extends Bonus`) : FAMILLE `Objet.famille` (un `Element` ; vide = Neutre), à remplir pour
   tout nouvel objet ; `nom_famille()`, `titre_famille()`, tri `Objet.avant(a, b)`. Crochets `modifier_coup`, `quand_ennemi_vaincu`, `debut_roulade`,
   `pendant_roulade` ; le joueur les appelle (`Joueur.preparer_coup()` pour TOUT coup du joueur : épée,
@@ -378,6 +380,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `progression.gd` est à 20 fonctions publiques (limite gdlint) : ajouter plutôt des fonctions privées.
 - `interface/hud.gd` approche la limite de 1000 lignes de gdlint : avant d'y ajouter beaucoup, en extraire
   une partie dans un script à part (comme `inventaire.gd`, `tableau_fin.gd` = tableau de fin de partie).
+  Menu Pause ouvrable depuis l'écran de choix (`Hud.pause_sur_choix`, bouton `BoutonMenuPause` ; fermer la
+  pause rouvre le choix sans relancer le jeu).
   `Hud.offrir_bonus_general()` : 3 bonus généraux au choix (après boss de monde, mini-boss, M le Maudit),
   file `generaux_en_attente` traitée dans `_fermer_choix()` comme `niveaux_en_attente`.
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

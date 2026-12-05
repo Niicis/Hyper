@@ -61,8 +61,10 @@ const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 @export var nom_bestiaire: String = ""
 
 @export_group("Résistance")
-## Si vrai, les gros coups du joueur (attaque chargée, spéciale, dernier coup du combo)
-## interrompent son attaque et l'étourdissent un instant.
+## Si vrai, les coups du joueur l'interrompent : tout coup qui le touche PENDANT son attaque
+## (préparation ou frappe) l'arrête net (étape 193), et les gros coups (attaque chargée,
+## spéciale, dernier coup du combo) l'étourdissent un instant même hors attaque.
+## Faux pour les boss, les mini-boss, M le Maudit et le golem de glace.
 @export var interrompu_par_les_coups: bool = true
 ## Si vrai, les coups qui étourdissent (Coup de pommeau) l'étourdissent, même s'il résiste
 ## aux interruptions (boss, mini-boss, M le Maudit). Faux pour le golem de glace.
@@ -523,8 +525,9 @@ func recevoir_coup(coup: Coup) -> void:
 		Ressenti.quand_coup_porte(coup)
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
 	recul = sens * coup.recul * (1.0 - resistance_recul)
-	# Un gros coup interrompt son attaque et l'étourdit un court instant (sauf s'il résiste).
-	if interrompu_par_les_coups and coup.interrompt:
+	# Un coup du joueur pendant son attaque l'interrompt, et un gros coup l'étourdit un court
+	# instant même s'il n'attaquait pas (sauf s'il résiste : boss, mini-boss, golem).
+	if _est_interrompu_par(coup):
 		_changer_etat(Etat.ETOURDI)
 	# Une réaction élémentaire (ex. du vent sur 10 Brûlures : Tempête de fuego), avant les
 	# dégâts : elle a lieu même si ce coup le termine.
@@ -555,6 +558,16 @@ func recevoir_coup(coup: Coup) -> void:
 		(coup.source as Joueur).notifier_coup_porte(self, coup)
 		if _coup_deplace(coup):
 			Objet.notifier_ennemi_deplace(coup.source as Joueur, self)
+
+
+# Vrai si ce coup arrête ce qu'il fait : un gros coup, ou n'importe quel coup du joueur
+# (arme, sort, projectile, orbe...) qui le touche pendant qu'il prépare ou porte son attaque.
+func _est_interrompu_par(coup: Coup) -> bool:
+	if not interrompu_par_les_coups:
+		return false
+	if coup.interrompt:
+		return true
+	return coup.source is Joueur and (etat == Etat.PREPARATION or etat == Etat.ACTIVE)
 
 
 # Les réactions élémentaires que le joueur a prises (cartes AmeliorationReaction, ex. Tempête

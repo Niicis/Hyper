@@ -41,7 +41,9 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 - **Aide à la visée** (activée par défaut) : si l'on attaque ou lance son sort sans diriger le joystick,
   le personnage se tourne vers l'ennemi le plus proche (à moins de 7 m pour l'arme, 14 m pour le sort).
   Option « Aide à la visée (tactile) » dans le menu Pause, onglet « Options », sauvegardée.
-- **Menu Pause** : Échap, Start, ou le bouton « II » en haut à droite au tactile.
+- **Menu Pause** : Échap, Start, ou le bouton « II » en haut à droite au tactile. Depuis l'étape 193
+  (demande du 05/12/2026), il s'ouvre aussi **pendant le choix d'un bonus** (Échap, Start ou le bouton
+  « Menu Pause » sous les cartes), pour consulter son inventaire ; en le fermant, on revient au choix.
   Un 3e onglet, **« Lexique »** (étape 116, 02/12/2026) : tout ce qu'il faut savoir, par catégories (les bases,
   éléments, statuts, salles, événements, personnages du hub, bonus et objets). Les éléments y sont expliqués à
   partir de leur fichier ; le reste est écrit dans `donnees/lexique.tres`, **complété à chaque nouveauté**.
@@ -454,32 +456,32 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   seuils (« ne touche pas encore à l'élément vent »). **Étape 155** : chaque **objet** possédé compte aussi
   **+1** dans le niveau de sa famille (ex. l'Écaille de dragon : +1 Feu ; pas les améliorations, déjà
   comptées comme cartes).
-- **Combinaison élémentaire** (étape 158, demande du 03/12/2026) : quand le joueur atteint le **niveau 8
-  dans deux éléments** (10 avant l'étape 192, demande du 04/12/2026), il débloque leur **combinaison** : un **nouvel élément** aux **couleurs des deux**
+- **Combinaison élémentaire** (étape 158, demande du 03/12/2026) : quand le joueur atteint le **niveau 7
+  dans deux éléments** (10 avant l'étape 192, 8 à l'étape 192, 7 depuis l'étape 193 : demande du 05/12/2026), il débloque leur **combinaison** : un **nouvel élément** aux **couleurs des deux**
   (cartes au cadre de la 1re couleur, texte et lueur de la 2e), proposé **en premier** à la montée de niveau
   suivante avec l'annonce « Combinaison élémentaire : ... ! », puis tiré au hasard comme les autres.
   Ses cartes posent **les deux éléments à la fois**. D'abord une seule (choix : commencer par
   Feu + Vent), puis **💧💨 Njord** (Eau + Vent, étape 168) **💧⚡ Aquafulgur** (Eau + Foudre, étape 171) et **💨⚡ Supersub** (Vent + Foudre, étape 172). Nommée **🔥💨 Vents ardents** à l'étape 159 (« Incendie » à l'étape 158) :
-  | 🔥💨 Vents ardents (Feu niveau 8 + Vent niveau 8) | Effet |
+  | 🔥💨 Vents ardents (Feu niveau 7 + Vent niveau 7) | Effet |
   |---|---|
   | Combo ardent | **tous les coups** du combo portent le feu ET le vent (Brûlure ; les premiers attirent, le dernier repousse) ; le dernier pose **2 Brûlures** |
   | Tourbillon ardent | l'attaque chargée porte le feu ET le vent ; **2 Brûlures** |
   | Estoc ardent | la spéciale porte le feu ET le vent ; **2 Brûlures** |
   | 🌪 Tempête de fuego (étape 159) | donne la réaction **Tempête de fuego** (tornade de feu, voir « Réactions élémentaires ») |
   | 🌋 Tempête de fuego 2 (après Tempête de fuego) | la tornade laisse une **traînée de feu** (zones de feu tous les 0,8 m) qui reste **toute la vie de la tornade et 2 s après** |
-  | 💧💨 Njord (Eau niveau 8 + Vent niveau 8 ; étape 168, demande du 03/12/2026) | Effet |
+  | 💧💨 Njord (Eau niveau 7 + Vent niveau 7 ; étape 168, demande du 03/12/2026) | Effet |
   |---|---|
   | Combo de Njord | **tous les coups** du combo portent l'eau ET le vent (Mouillé ; les premiers attirent, le dernier repousse) ; le dernier pose **2 Mouillé** |
   | Tourbillon de Njord | l'attaque chargée porte l'eau ET le vent ; **2 Mouillé** |
   | Estoc de Njord | la spéciale porte l'eau ET le vent ; **2 Mouillé** |
   | 🌀 Typhon mystique | quand le joueur lance son sort (**n'importe lequel**) et qu'il y a **au moins une orbe d'eau** sur le terrain, **toutes** les orbes d'eau volent vers lui et **tourbillonnent** autour de lui (cercle de 2 m, 1 tour par seconde). Chaque orbe inflige **20 dégâts par tour** à chaque ennemi touché (au plus 1 coup par tour et par ennemi ; sans recul, sinon chaque coup donnerait un Vent arrière). Pendant le typhon, les orbes sont **indestructibles** : elles ne soignent pas, ne s'évaporent pas, n'explosent pas (Torrent 3). Durée : **3 s + 1 s par Vent arrière** porté au lancer, puis **+1 s à chaque nouveau Vent arrière** reçu. À la fin, les orbes restent où elles sont et reprennent leur vie normale (leur temps de vie était arrêté). Un sort relancé pendant le typhon y ajoute les nouvelles orbes |
-  | 💧⚡ Aquafulgur (Eau niveau 8 + Foudre niveau 8 ; étape 171, demande du 03/12/2026) | Effet |
+  | 💧⚡ Aquafulgur (Eau niveau 7 + Foudre niveau 7 ; étape 171, demande du 03/12/2026) | Effet |
   |---|---|
   | Combo d'Aquafulgur | **tous les coups** du combo portent l'eau ET la foudre ; le dernier pose **2 Mouillé et 2 charges de foudre** |
   | Tourbillon d'Aquafulgur | l'attaque chargée porte l'eau ET la foudre ; **2 Mouillé, 2 charges** |
   | Estoc d'Aquafulgur | la spéciale porte l'eau ET la foudre ; **2 Mouillé, 2 charges** |
   | 🐉 Kirin | les **orbes d'eau** ont **3 vies** au lieu de disparaître au 1er contact. **Chaque contact** (le joueur qui la ramasse : soin, comme avant ; un monstre qui la touche : dégâts, comme avant) lui enlève **1 vie** et lui donne **1 charge de foudre** (« Foudre ×n » au-dessus d'elle). **Au 3e contact** (3 charges), elle lance un **éclair** sur un **ennemi au hasard** (30 dégâts + 1 charge de foudre), puis disparaît. Après chaque contact : **1 s de pause** (elle rapetisse et regrossit, rien ne la touche). Choix du 03/12/2026 : l'éclair part à 3 charges (et pas 5), sinon une orbe à 3 vies ne l'atteignait jamais ; les éclairs ne visent que les ennemis |
-  | 💨⚡ Supersub (Vent niveau 8 + Foudre niveau 8 ; étape 172, demande du 03/12/2026) | Effet |
+  | 💨⚡ Supersub (Vent niveau 7 + Foudre niveau 7 ; étape 172, demande du 03/12/2026) | Effet |
   |---|---|
   | Combo Supersub | **tous les coups** du combo portent le vent ET la foudre (charges ; les premiers attirent, le dernier repousse) ; le dernier pose **2 charges de foudre** |
   | Tourbillon Supersub | l'attaque chargée porte le vent ET la foudre ; **2 charges** |
@@ -489,7 +491,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   combinaison est débloquée.
   Le « +1 Brûlure » du dernier coup est un ajout (sinon une carte n'apportait rien à un joueur qui a déjà
   le feu et le vent sur cette partie) : à confirmer. **Attention** : le vent n'a que **12 choses** en tout
-  (cartes + objets) : il en faut 8 sur 12 pour le niveau 8 (voir `docs/PEAUFINAGE.md`).
+  (cartes + objets) : il en faut 7 sur 12 pour le niveau 7 (voir `docs/PEAUFINAGE.md`).
   Le niveau demandé est un réglage de l'élément combiné (`niveau_requis_composants`).
 - **Combo en 3 niveaux** (étape 151) pour l'**eau**, le **feu** et la **foudre** (pas encore le vent) :
   | Niveau | Effet |
@@ -553,7 +555,7 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   1. **Les Ruines** : 6 salles, puis le **mini-boss** ;
   2. le mini-boss vaincu, un **portail** mène au **Glacier** (sol gris-bleu, murs bleu sombre, piliers
      de glace pâle, ciel froid ; couleurs choisies pour bien voir la salle et les monstres) :
-     on y arrive dans une **fontaine de soin**, puis 6 salles (fontaine comprise) et le **boss du Glacier** ;
+     on y arrive dans une **fontaine de soin**, puis **7 salles** (fontaine comprise ; 6 avant l'étape 193, demande du 05/12/2026) et le **boss du Glacier** ;
   3. le loup-garou vaincu, un portail mène à **la Crypte** (étape 36 : sol de pierre sombre, murs presque
      noirs, tombeaux de pierre pâle verdâtre, ciel violet et brume verte, lumière de lune verdâtre) :
      une fontaine, 6 salles et le **Gardien de la Crypte**. Pas d'élément Ombre pour l'instant (choix du
@@ -589,7 +591,7 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   | Fontaine de soin | pas de combat, rend 50 % des PV (une fois) | faible |
   | Salle au trésor | 2 vagues, puis un coffre : 1 objet parmi 3 | faible |
   | Combat doré (étape 107 ; le Combat de sagesse, créé à l'étape 120, a été supprimé à l'étape 137) | des ennemis comme un combat normal (vagues de 2 et 3), qui lâchent **4 fois plus d'or** (2 fois avant l'étape 174, 3 fois avant l'étape 192) | poids 1,5 |
-  | **Coffre-fort de Midas** (étape 108, salle spéciale) | pas de combat : **2 coffres au trésor** + le **trésor de Midas** (coffre doré : on choisit **n'importe quel objet** du catalogue des trésors, pas encore possédé, dans une liste ; « Plus tard » pour revenir) | **1 chance sur 20** de remplacer une porte (jamais la porte du boss) |
+  | **Coffre-fort de Midas** (étape 108, salle spéciale) | pas de combat : **2 coffres au trésor** + le **trésor de Midas** (coffre doré : on choisit **n'importe quel objet** du catalogue des trésors, pas encore possédé, dans une liste ; « Plus tard » pour revenir) | **1 chance sur 40** de remplacer une porte (jamais la porte du boss ; 1 sur 20 avant l'étape 193) |
 - Une fontaine compte comme une des 6 salles : c'est un choix entre se soigner et gagner de l'expérience.
 - Les salles de combat utilisent l'un des 3 plans (piliers, couloirs, salle ouverte), tiré au hasard.
 - Le joueur garde sa vie, son niveau et ses bonus d'une salle à l'autre ; tout repart à zéro au hub.
@@ -642,7 +644,7 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
 - Pour le tester : bac à sable (pupitre → Maudit), ou « Chance Maudit » à 1 dans `niveaux/partie.tscn`.
 
 ### La salle du Parieur (étape 109, choix du 01/12/2026)
-- **Salle spéciale** : **1 chance sur 20** de remplacer une porte (jamais celle du boss). Pas d'ennemis au départ ;
+- **Salle spéciale** : **1 chance sur 40** (1 sur 20 avant l'étape 193) de remplacer une porte (jamais celle du boss). Pas d'ennemis au départ ;
   au milieu, **le Parieur** (capsule violette, chapeau noir, un dé doré). Les portes sont ouvertes : on peut partir.
 - Il propose une partie de **pierre-feuille-ciseaux** (Pierre bat Ciseaux, Ciseaux bat Feuille, Feuille bat
   Pierre ; égalité : on rejoue) :
@@ -655,7 +657,7 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
 - Pour le tester : bac à sable, pupitre → « Poser : Parieur ».
 
 ### La salle du Frère de sang (étape 154, demande du 03/12/2026)
-- **Salle spéciale rare**, comme le Parieur : **1 chance sur 20** de remplacer une porte (jamais celle du
+- **Salle spéciale rare**, comme le Parieur : **1 chance sur 40** (1 sur 20 avant l'étape 193) de remplacer une porte (jamais celle du
   boss). Pas d'ennemis ; au milieu, **le Frère de sang** : le même modèle que le joueur, mais **tout noir**,
   avec une **cape rouge** (et une lame sombre aux reflets rouges).
 - Quand on lui parle, il offre **2 améliorations**. Chacune se choisit **comme une montée de niveau** :
@@ -817,6 +819,11 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   l'arme de jet : le 3e lancer). Les premiers coups du combo, les sorts, les orbes et les gouttes font leurs
   dégâts sans l'interrompre. Les boss et le golem ne sont jamais interrompus ; l'étourdissement de la
   foudre marche toujours.
+- **Depuis l'étape 193** (demande du 05/12/2026) : **tout coup du joueur** (arme, sort, projectile, orbe,
+  éclair...) qui touche un ennemi **pendant son attaque** (préparation ou frappe) l'**interrompt** (même
+  court étourdissement). Les gros coups l'étourdissent toujours aussi hors attaque. Les dégâts dans le temps
+  (brûlure...) n'interrompent pas. Toujours pas les **boss, mini-boss, M le Maudit** ni le **golem de glace**
+  (choix du 05/12/2026 : il garde sa résistance).
 
 ### Direction artistique (étape 182, choix du 03/12/2026)
 - **Style « toon » avec contour** (dessin animé) : la lumière en **aplats nets** (une partie éclairée,

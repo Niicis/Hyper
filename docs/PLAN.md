@@ -109,6 +109,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     Marée haute sur les sorts d'eau, combinaisons au niveau 8, aspiration et lumière plus discrètes,
     vraie roulade avec Souplesse, vagues 10 s plus tard, maisons de monstres 2 fois plus rares,
     salle de la mort dans le tableau de fin.
+  - [x] Réglages du 05/12/2026 (étape 193) : combinaisons au niveau 7, salles spéciales 2 fois plus rares,
+    ennemis interrompus à chaque coup pendant leur attaque, une salle de plus dans le Glacier, menu Pause
+    pendant le choix d'un bonus.
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

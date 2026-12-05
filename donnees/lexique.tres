@@ -22,9 +22,9 @@ texte = "Combo : appui court (jusqu'à 3 coups qui s'enchaînent). Attaque charg
 [sub_resource type="Resource" id="Entree_1"]
 script = ExtResource("2_entree")
 categorie = "Les bases"
-titre = "Les gros coups"
+titre = "Interrompre les ennemis"
 icone = ""
-texte = "L'attaque chargée, la spéciale et le dernier coup du combo interrompent l'attaque d'un ennemi (pas des boss). Les autres coups ne l'arrêtent pas : esquive !"
+texte = "Tout coup qui touche un ennemi PENDANT son attaque (quand il prend son élan ou frappe) l'interrompt : arme, sort, projectile, orbe... Les gros coups (attaque chargée, spéciale, dernier coup du combo) l'étourdissent un instant même s'il n'attaquait pas. Jamais les boss, les mini-boss, M le Maudit ni le golem de glace : contre eux, esquive !"
 
 [sub_resource type="Resource" id="Entree_2"]
 script = ExtResource("2_entree")
@@ -164,21 +164,21 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Boss du monde"
 icone = "👑"
-texte = "Après 6 salles, une seule porte mène au boss. Sa mort termine la salle : ses créatures tombent avec lui, un coffre de statistique t'offre un bonus général au choix, et un portail mène au monde suivant."
+texte = "Après 6 salles (7 dans le Glacier), une seule porte mène au boss. Sa mort termine la salle : ses créatures tombent avec lui, un coffre de statistique t'offre un bonus général au choix, et un portail mène au monde suivant."
 
 [sub_resource type="Resource" id="Entree_22"]
 script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Coffre-fort de Midas"
 icone = "💰"
-texte = "Une fois sur vingt derrière une porte : 2 coffres, et le trésor de Midas, où tu choisis n'importe quel objet."
+texte = "Une fois sur quarante derrière une porte : 2 coffres, et le trésor de Midas, où tu choisis n'importe quel objet."
 
 [sub_resource type="Resource" id="Entree_23"]
 script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Le Parieur"
 icone = ""
-texte = "Une fois sur vingt derrière une porte : pierre-feuille-ciseaux. Gagne : un trésor, ou quitte ou double. Perds : des mini-boss à vaincre."
+texte = "Une fois sur quarante derrière une porte : pierre-feuille-ciseaux. Gagne : un trésor, ou quitte ou double. Perds : des mini-boss à vaincre."
 
 [sub_resource type="Resource" id="Entree_24"]
 script = ExtResource("2_entree")
@@ -305,7 +305,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Le Frère de sang"
 icone = ""
-texte = "Une fois sur vingt derrière une porte : ton double tout noir, à la cape rouge. Parle-lui : il t'offre 2 améliorations, à choisir comme une montée de niveau (une seule fois)."
+texte = "Une fois sur quarante derrière une porte : ton double tout noir, à la cape rouge. Parle-lui : il t'offre 2 améliorations, à choisir comme une montée de niveau (une seule fois)."
 
 [sub_resource type="Resource" id="Entree_41"]
 script = ExtResource("2_entree")
@@ -340,7 +340,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Combinaison élémentaire"
 icone = "✨"
-texte = "Quand tu atteins le NIVEAU 8 dans deux éléments, tu débloques leur combinaison : un nouvel élément aux couleurs des deux, proposé à la montée de niveau suivante (puis au hasard, comme les autres). Ses cartes posent les deux éléments à la fois. Pour l'instant : 🔥💨 Vents ardents (Feu + Vent), 💧💨 Njord (Eau + Vent) et 💧⚡ Aquafulgur (Eau + Foudre) et 💨⚡ Supersub (Vent + Foudre)."
+texte = "Quand tu atteins le NIVEAU 7 dans deux éléments, tu débloques leur combinaison : un nouvel élément aux couleurs des deux, proposé à la montée de niveau suivante (puis au hasard, comme les autres). Ses cartes posent les deux éléments à la fois. Pour l'instant : 🔥💨 Vents ardents (Feu + Vent), 💧💨 Njord (Eau + Vent) et 💧⚡ Aquafulgur (Eau + Foudre) et 💨⚡ Supersub (Vent + Foudre)."
 
 [sub_resource type="Resource" id="Entree_46"]
 script = ExtResource("2_entree")

@@ -13,4 +13,4 @@ couleur = Color(0.85, 0.45, 0.95, 1)
 plans = Array[PackedScene]([ExtResource("2_arene_ouverte")])
 scene_pnj = ExtResource("3_parieur")
 poids = 0.0
-chance_speciale = 0.05
+chance_speciale = 0.025

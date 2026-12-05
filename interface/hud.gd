@@ -77,6 +77,9 @@ var generaux_en_attente: int = 0
 var cadeaux_en_attente: int = 0
 var titre_cadeaux: String = ""
 var choix_en_cours: bool = false
+# Vrai si le menu Pause a été ouvert depuis l'écran de choix (étape 193) : en le fermant, on
+# revient au choix (le jeu reste arrêté).
+var pause_sur_choix: bool = false
 var mode_choix: ModeChoix = ModeChoix.NIVEAU
 # Les offres affichées (la boutique les réaffiche après chaque achat).
 var offres_affichees: Array[Bonus] = []
@@ -109,6 +112,7 @@ var temps_avant_choix: float = 0.0
 @onready var bouton_partir: Button = $EcranNiveau/Defilement/Centre/Boite/BoutonPartir
 @onready var bouton_vendre: Button = $EcranNiveau/Defilement/Centre/Boite/BoutonVendre
 @onready var bouton_relancer: Button = $EcranNiveau/Defilement/Centre/Boite/BoutonRelancer
+@onready var bouton_menu_pause: Button = $EcranNiveau/Defilement/Centre/Boite/BoutonMenuPause
 @onready var annonce: Label = $Annonce
 @onready var ecran_fin: Control = $EcranFin
 @onready var titre_fin: Label = $EcranFin/Defilement/Centre/Boite/Titre
@@ -146,6 +150,7 @@ func _ready() -> void:
 	bouton_partir.pressed.connect(_partir_boutique)
 	bouton_vendre.pressed.connect(_prendre_or)
 	bouton_relancer.pressed.connect(_relancer)
+	bouton_menu_pause.pressed.connect(ouvrir_pause)
 	bouton_reprendre.pressed.connect(fermer_pause)
 	bouton_abandonner.pressed.connect(_abandonner)
 	case_aide_visee.toggled.connect(Options.definir_aide_visee)
@@ -788,17 +793,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-# Pas de pause par-dessus un autre écran (choix d'un bonus, menu, fin de partie),
-# ni une fois mort.
+# Pas de pause par-dessus un autre écran (menu, fin de partie), ni une fois mort. Seule
+# exception : l'écran de choix d'un bonus (on peut consulter son inventaire avant de choisir).
 func _pause_possible() -> bool:
 	var mort := joueur != null and joueur.est_mort
-	return not get_tree().paused and not ecran_fin.visible and not mort
+	var libre := not get_tree().paused or ecran_niveau.visible
+	return libre and not ecran_fin.visible and not mort
 
 
 func ouvrir_pause() -> void:
 	if not _pause_possible():
 		return
 	get_tree().paused = true
+	# Ouvert depuis l'écran de choix : on le cache le temps de la pause (il revient ensuite).
+	pause_sur_choix = ecran_niveau.visible
+	ecran_niveau.visible = false
 	# set_pressed_no_signal : on coche la case sans déclencher « toggled ».
 	case_aide_visee.set_pressed_no_signal(Options.aide_visee)
 	case_tremblement.set_pressed_no_signal(Options.tremblement_ecran)
@@ -819,11 +828,21 @@ func _abandonner() -> void:
 		bouton_abandonner.text = TEXTE_ABANDON_CONFIRMER
 		return
 	Statistiques.terminer()
+	# Abandon depuis l'écran de choix : ce choix n'aura pas lieu.
+	pause_sur_choix = false
+	choix_en_cours = false
 	_afficher_fin("Partie abandonnée", COULEUR_TEXTE)
 
 
 func fermer_pause() -> void:
 	ecran_pause.visible = false
+	# Ouvert depuis l'écran de choix : on y revient, et le jeu reste arrêté.
+	if pause_sur_choix:
+		pause_sur_choix = false
+		ecran_niveau.visible = true
+		if _choix_possible():
+			_donner_focus()
+		return
 	# À la fin de l'image : la touche utilisée pour fermer ne déclenche rien d'autre.
 	get_tree().set_deferred("paused", false)
 

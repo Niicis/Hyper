@@ -3542,3 +3542,20 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   celui-là ? »).
 - **Un paramètre facultatif** (`nom_salle: String = ""`) : on ajoute une information à une fonction sans
   changer les endroits qui l'appellent déjà.
+
+## Étape 193 : réglages du 05/12/2026
+
+**Ce qu'on a fait**
+- Les **combinaisons élémentaires** demandent maintenant le **niveau 7** dans les deux éléments.
+- Le **coffre-fort de Midas**, le **Parieur** et le **Frère de sang** sont 2 fois plus rares (1 porte sur 40).
+- **Tout coup du joueur interrompt un ennemi qui attaque** (pas les boss, les mini-boss, M le Maudit ni le
+  golem de glace).
+- Le **Glacier** a **une salle de plus** avant son boss (7 au lieu de 6).
+- On peut ouvrir le **menu Pause pendant le choix d'un bonus** (Échap, Start ou le bouton « Menu Pause »),
+  pour regarder son inventaire avant de choisir.
+
+**Notions apprises**
+- **Mémoriser d'où l'on vient** : la variable `pause_sur_choix` retient que la pause a été ouverte depuis
+  l'écran de choix ; en la fermant, on rouvre ce choix au lieu de relancer le jeu.
+- **Une fonction qui répond par vrai ou faux** (`_est_interrompu_par(coup)`) rend une règle à plusieurs
+  conditions facile à lire et à changer à un seul endroit.

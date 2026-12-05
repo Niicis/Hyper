@@ -15,4 +15,4 @@ contient_tresor = true
 nombre_coffres = 2
 coffre_en_plus = ExtResource("3_coffre_midas")
 poids = 0.0
-chance_speciale = 0.05
+chance_speciale = 0.025

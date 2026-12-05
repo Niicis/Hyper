@@ -1,0 +1,246 @@
+[gd_scene format=3 uid="uid://bpb5x61m521hd"]
+
+[ext_resource type="Script" uid="uid://dje0utqldqisj" path="res://niveaux/commun/salle.gd" id="1_salle"]
+
+[sub_resource type="StandardMaterial3D" id="Materiau_sol"]
+albedo_color = Color(0.42, 0.38, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="Materiau_mur"]
+albedo_color = Color(0.55, 0.53, 0.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="Materiau_obstacle"]
+albedo_color = Color(0.4, 0.38, 0.42, 1)
+
+[sub_resource type="BoxMesh" id="Boite_sol_1"]
+material = SubResource("Materiau_sol")
+size = Vector3(24, 1, 8)
+
+[sub_resource type="BoxShape3D" id="Collision_sol_1"]
+size = Vector3(24, 1, 8)
+
+[sub_resource type="BoxMesh" id="Boite_sol_2"]
+material = SubResource("Materiau_sol")
+size = Vector3(14, 1, 13)
+
+[sub_resource type="BoxShape3D" id="Collision_sol_2"]
+size = Vector3(14, 1, 13)
+
+[sub_resource type="BoxMesh" id="Boite_mur_3"]
+material = SubResource("Materiau_mur")
+size = Vector3(26, 2, 1)
+
+[sub_resource type="BoxShape3D" id="Collision_mur_3"]
+size = Vector3(26, 2, 1)
+
+[sub_resource type="BoxMesh" id="Boite_mur_4"]
+material = SubResource("Materiau_mur")
+size = Vector3(1, 2, 8)
+
+[sub_resource type="BoxShape3D" id="Collision_mur_4"]
+size = Vector3(1, 2, 8)
+
+[sub_resource type="BoxMesh" id="Boite_mur_5"]
+material = SubResource("Materiau_mur")
+size = Vector3(6, 2, 1)
+
+[sub_resource type="BoxShape3D" id="Collision_mur_5"]
+size = Vector3(6, 2, 1)
+
+[sub_resource type="BoxMesh" id="Boite_mur_6"]
+material = SubResource("Materiau_mur")
+size = Vector3(1, 2, 13)
+
+[sub_resource type="BoxShape3D" id="Collision_mur_6"]
+size = Vector3(1, 2, 13)
+
+[sub_resource type="BoxMesh" id="Boite_mur_7"]
+material = SubResource("Materiau_mur")
+size = Vector3(16, 2, 1)
+
+[sub_resource type="BoxShape3D" id="Collision_mur_7"]
+size = Vector3(16, 2, 1)
+
+[sub_resource type="BoxMesh" id="Boite_obstacle_8"]
+material = SubResource("Materiau_obstacle")
+size = Vector3(1.2, 2.5, 1.2)
+
+[sub_resource type="BoxShape3D" id="Collision_obstacle_8"]
+size = Vector3(1.2, 2.5, 1.2)
+
+[sub_resource type="BoxMesh" id="Boite_obstacle_9"]
+material = SubResource("Materiau_obstacle")
+size = Vector3(1, 1.2, 3)
+
+[sub_resource type="BoxShape3D" id="Collision_obstacle_9"]
+size = Vector3(1, 1.2, 3)
+
+[node name="Salle" type="Node3D" node_paths=PackedStringArray("point_depart", "points_apparition", "points_portes")]
+script = ExtResource("1_salle")
+point_depart = NodePath("PointDepart")
+points_apparition = NodePath("PointsApparition")
+points_portes = NodePath("PointsPortes")
+
+[node name="Sol" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Forme" type="MeshInstance3D" parent="Sol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+mesh = SubResource("Boite_sol_1")
+
+[node name="Collision" type="CollisionShape3D" parent="Sol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+shape = SubResource("Collision_sol_1")
+
+[node name="Forme2" type="MeshInstance3D" parent="Sol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
+mesh = SubResource("Boite_sol_2")
+
+[node name="Collision2" type="CollisionShape3D" parent="Sol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
+shape = SubResource("Collision_sol_2")
+
+[node name="Murs" type="Node3D" parent="."]
+
+[node name="Mur1" type="StaticBody3D" parent="Murs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -11.5)
+
+[node name="Forme" type="MeshInstance3D" parent="Murs/Mur1"]
+mesh = SubResource("Boite_mur_3")
+
+[node name="Collision" type="CollisionShape3D" parent="Murs/Mur1"]
+shape = SubResource("Collision_mur_3")
+
+[node name="Mur2" type="StaticBody3D" parent="Murs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 1, -7)
+
+[node name="Forme" type="MeshInstance3D" parent="Murs/Mur2"]
+mesh = SubResource("Boite_mur_4")
+
+[node name="Collision" type="CollisionShape3D" parent="Murs/Mur2"]
+shape = SubResource("Collision_mur_4")
+
+[node name="Mur3" type="StaticBody3D" parent="Murs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1, -7)
+
+[node name="Forme" type="MeshInstance3D" parent="Murs/Mur3"]
+mesh = SubResource("Boite_mur_4")
+
+[node name="Collision" type="CollisionShape3D" parent="Murs/Mur3"]
+shape = SubResource("Collision_mur_4")
+
+[node name="Mur4" type="StaticBody3D" parent="Murs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, -2.5)
+
+[node name="Forme" type="MeshInstance3D" parent="Murs/Mur4"]
+mesh = SubResource("Boite_mur_5")
+
+[node name="Collision" type="CollisionShape3D" parent="Murs/Mur4"]
+shape = SubResource("Collision_mur_5")
+
+[node name="Mur5" type="StaticBody3D" parent="Murs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, -2.5)
+
+[node name="Forme" type="MeshInstance3D" parent="Murs/Mur5"]
+mesh = SubResource("Boite_mur_5")
+
+[node name="Collision" type="CollisionShape3D" parent="Murs/Mur5"]
+shape = SubResource("Collision_mur_5")
+
+[node name="Mur6" type="StaticBody3D" parent="Murs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 1, 3.5)
+
+[node name="Forme" type="MeshInstance3D" parent="Murs/Mur6"]
+mesh = SubResource("Boite_mur_6")
+
+[node name="Collision" type="CollisionShape3D" parent="Murs/Mur6"]
+shape = SubResource("Collision_mur_6")
+
+[node name="Mur7" type="StaticBody3D" parent="Murs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1, 3.5)
+
+[node name="Forme" type="MeshInstance3D" parent="Murs/Mur7"]
+mesh = SubResource("Boite_mur_6")
+
+[node name="Collision" type="CollisionShape3D" parent="Murs/Mur7"]
+shape = SubResource("Collision_mur_6")
+
+[node name="Mur8" type="StaticBody3D" parent="Murs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 10.5)
+
+[node name="Forme" type="MeshInstance3D" parent="Murs/Mur8"]
+mesh = SubResource("Boite_mur_7")
+
+[node name="Collision" type="CollisionShape3D" parent="Murs/Mur8"]
+shape = SubResource("Collision_mur_7")
+
+[node name="Obstacles" type="Node3D" parent="."]
+
+[node name="Obstacle1" type="StaticBody3D" parent="Obstacles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.25, -7)
+
+[node name="Forme" type="MeshInstance3D" parent="Obstacles/Obstacle1"]
+mesh = SubResource("Boite_obstacle_8")
+
+[node name="Collision" type="CollisionShape3D" parent="Obstacles/Obstacle1"]
+shape = SubResource("Collision_obstacle_8")
+
+[node name="Obstacle2" type="StaticBody3D" parent="Obstacles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.25, -7)
+
+[node name="Forme" type="MeshInstance3D" parent="Obstacles/Obstacle2"]
+mesh = SubResource("Boite_obstacle_8")
+
+[node name="Collision" type="CollisionShape3D" parent="Obstacles/Obstacle2"]
+shape = SubResource("Collision_obstacle_8")
+
+[node name="Obstacle3" type="StaticBody3D" parent="Obstacles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.6, 4)
+
+[node name="Forme" type="MeshInstance3D" parent="Obstacles/Obstacle3"]
+mesh = SubResource("Boite_obstacle_9")
+
+[node name="Collision" type="CollisionShape3D" parent="Obstacles/Obstacle3"]
+shape = SubResource("Collision_obstacle_9")
+
+[node name="Obstacle4" type="StaticBody3D" parent="Obstacles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.6, 4)
+
+[node name="Forme" type="MeshInstance3D" parent="Obstacles/Obstacle4"]
+mesh = SubResource("Boite_obstacle_9")
+
+[node name="Collision" type="CollisionShape3D" parent="Obstacles/Obstacle4"]
+shape = SubResource("Collision_obstacle_9")
+
+[node name="PointDepart" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.5)
+
+[node name="PointsApparition" type="Node3D" parent="."]
+
+[node name="Point1" type="Marker3D" parent="PointsApparition"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, -9.5)
+
+[node name="Point2" type="Marker3D" parent="PointsApparition"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -9.5)
+
+[node name="Point3" type="Marker3D" parent="PointsApparition"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, -4.5)
+
+[node name="Point4" type="Marker3D" parent="PointsApparition"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -4.5)
+
+[node name="Point5" type="Marker3D" parent="PointsApparition"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.5)
+
+[node name="Point6" type="Marker3D" parent="PointsApparition"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -1)
+
+[node name="Point7" type="Marker3D" parent="PointsApparition"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -1)
+
+[node name="PointsPortes" type="Node3D" parent="."]
+
+[node name="Porte1" type="Marker3D" parent="PointsPortes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -9.5)
+
+[node name="Porte2" type="Marker3D" parent="PointsPortes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -9.5)

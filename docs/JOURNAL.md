@@ -3690,3 +3690,26 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   une vraie roue de foire.
 - **`await`** : « attends ce signal » ; le forain attend que la roue s'arrête (`arretee`) avant de
   donner le lot.
+
+## Étape 201 : 10 plans de salle (05/12/2026)
+
+**Ce qu'on a fait**
+- **10 nouveaux plans de salle** pour les combats et les trésors des 3 mondes : la cour, la galerie, la
+  croix, les alcôves, l'équerre, les murets, la nef, l'éboulis, le T et le vestibule. Ils restent
+  presque carrés ou rectangulaires (des niches, une aile, une entrée), pour garder un bon gameplay.
+- Les salles **alternent** : un plan vu dans les 4 dernières salles n'est pas repris tout de suite.
+- **2 nouvelles arènes de boss** (la grande cour, la grande croix), très dégagées au milieu.
+- Le décor de chaque monde (dalles, murs, torches, objets) habille aussi les salles qui ne sont pas de
+  simples rectangles.
+
+**Notions apprises**
+- **Générer des fichiers avec un petit programme** : on décrit chaque salle en quelques lignes
+  (rectangles du sol, obstacles, repères) dans `outils/salles/generer_plans.py`, et le programme écrit
+  les scènes `.tscn`. Il calcule lui-même les murs tout autour du sol, vérifie que rien n'est mal placé
+  (repères sur le sol, coffres hors des piliers, centre libre) et dessine un aperçu de chaque plan.
+- **Un sol en plusieurs morceaux** : une salle en T = 2 rectangles (« Forme » et « Forme2 »). Le premier
+  reste le sol « principal » (son centre = le centre de la salle).
+- **« Tâter » de chaque côté** : pour savoir de quel côté un mur regarde, on teste si le point juste devant
+  chacune de ses faces est sur le sol. Plus sûr que « vers le centre » quand la salle a des coins rentrants.
+- **Éviter les répétitions** : on garde une petite liste des derniers plans tirés ; quand elle dépasse
+  4, on retire le plus ancien (`pop_front()`), comme une file d'attente.

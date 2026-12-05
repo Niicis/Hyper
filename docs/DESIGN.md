@@ -609,7 +609,27 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   | Combat doré (étape 107 ; le Combat de sagesse, créé à l'étape 120, a été supprimé à l'étape 137) | des ennemis comme un combat normal (vagues de 2 et 3), qui lâchent **4 fois plus d'or** (2 fois avant l'étape 174, 3 fois avant l'étape 192) | poids 1,5 |
   | **Coffre-fort de Midas** (étape 108, salle spéciale) | pas de combat : **2 coffres au trésor** + le **trésor de Midas** (coffre doré : on choisit **n'importe quel objet** du catalogue des trésors, pas encore possédé, dans une liste ; « Plus tard » pour revenir) | **1 chance sur 40** de remplacer une porte (jamais la porte du boss ; 1 sur 20 avant l'étape 193) |
 - Une fontaine compte comme une des 6 salles : c'est un choix entre se soigner et gagner de l'expérience.
-- Les salles de combat utilisent l'un des 3 plans (piliers, couloirs, salle ouverte), tiré au hasard.
+- **Plans de salle** (étape 201, demande du 05/12/2026) : les salles de combat (normal, difficile, doré) et
+  au trésor des **3 mondes** tirent au hasard l'un de **10 plans** (avant : 3 plans, piliers, couloirs et
+  salle ouverte, gardés pour les salles spéciales) ; les **4 derniers plans vus** ne sont pas repris
+  tout de suite (`Partie.PLANS_A_EVITER`), pour que les salles alternent. Formes variées mais qui restent
+  **à peu près carrées ou rectangulaires** (choix de la personne, pour le gameplay) :
+  | Plan | Forme |
+  |---|---|
+  | La cour | carré, 4 piliers en carré et 2 murets sur les côtés |
+  | La galerie | large rectangle, 2 rangées de piliers |
+  | La croix | rectangle avec une niche en haut (portes) et en bas (départ) |
+  | Les alcôves | rectangle avec une niche de chaque côté |
+  | L'équerre | grand rectangle + une aile en bas à droite (léger L) |
+  | Les murets | carré, 4 murets en coin (abris) autour d'une place |
+  | La nef | long rectangle vertical, 2 rangées de piliers |
+  | L'éboulis | rectangle, blocs de pierre tombés çà et là |
+  | Le T | large barre en haut (portes), tige en bas (départ) |
+  | Le vestibule | rectangle + petite entrée en bas (départ) |
+  Chaque monde les habille avec son propre décor (dalles, murs, objets : `Monde.decor`).
+  Les **salles de boss** (Ruines, Glacier, Crypte) tirent l'une de **3 arènes** très aérées : l'arène
+  carrée d'origine, **la grande cour** (piliers seulement près des murs) et **la grande croix** (coins
+  rentrés) ; le milieu reste vide sur 6 m (la course du loup-garou tourne à 8 m du centre).
 - Le joueur garde sa vie, son niveau et ses bonus d'une salle à l'autre ; tout repart à zéro au hub.
 - Les **créatures invoquées** (par un boss ou un nécromancien) ne donnent **ni Essence ni expérience** (étape 65).
 - Boss du dernier monde vaincu : écran **« Victoire ! »** puis retour au hub. Le tableau de fin indique

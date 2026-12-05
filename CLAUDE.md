@@ -60,6 +60,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `niveaux/commun/coffre_statistique.tscn` = coffre hérité, catalogue `catalogue_statistique.tres`,
   `titre`/`sous_titre` passés à `Hud.ouvrir_tresor`) ; `Salle.evenement` (vagues × n), `Salle.mini_boss` = `Monde.mini_boss`
   après la dernière vague (signal `mini_boss_apparu`). `Hud.annoncer(texte, couleur, taille)`.
+  Plans de salle générés (étape 201) : `outils/salles/generer_plans.py <projet> [--apercu <dossier>]`
+  (10 plans `salle_*.tscn` + `arene_boss_cour` / `arene_boss_croix` ; murs calculés autour du sol, garde les
+  UID) ; sol en plusieurs boîtes `Sol/Forme`, `Forme2`... (+ `Collision2`...), `Salle.limites_du_sol()` =
+  la boîte principale seulement ; `ConstructeurDecor` pave toutes les `Forme*` (`sols`, `_sur_le_sol()`,
+  normale d'un mur = côté où il y a du sol). `partie._tirer_plan()` évite les `PLANS_A_EVITER` derniers plans.
   M le Maudit : `partie._le_maudit_surgit()` au contact d'une porte (`chance_maudit`, `scene_maudit`),
   butin = rangée de coffres (`scene_coffre`, `scene_coffre_midas`, `scene_coffre_boss`) dans `_quand_maudit_vaincu()`,
   `_ouvrir_portes()` / `types_portes` pour les rouvrir ; `Maudit extends Boss` (`acteurs/ennemis/maudit.gd`),

@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="TypeSalle" format=3 uid="uid://b27fgclgpgym"]
 
 [ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="1_script"]
-[ext_resource type="PackedScene" uid="uid://2mw0mcclh5p1" path="res://niveaux/salles/arene_boss.tscn" id="2_arene_boss"]
+[ext_resource type="PackedScene" uid="uid://2mw0mcclh5p1" path="res://niveaux/salles/arene_boss.tscn" id="p_arene_boss"]
+[ext_resource type="PackedScene" uid="uid://bq4lk184c4s7t" path="res://niveaux/salles/arene_boss_cour.tscn" id="p_arene_boss_cour"]
+[ext_resource type="PackedScene" uid="uid://db5roihe5evgg" path="res://niveaux/salles/arene_boss_croix.tscn" id="p_arene_boss_croix"]
 [ext_resource type="PackedScene" uid="uid://cju1kb82nyxnl" path="res://acteurs/ennemis/vampire.tscn" id="e_boss"]
 
 [resource]
@@ -9,7 +11,7 @@ script = ExtResource("1_script")
 nom = "Vampire"
 description = "Le seigneur de la Crypte"
 couleur = Color(0.7, 1, 0.7, 1)
-plans = Array[PackedScene]([ExtResource("2_arene_boss")])
+plans = Array[PackedScene]([ExtResource("p_arene_boss"), ExtResource("p_arene_boss_cour"), ExtResource("p_arene_boss_croix")])
 ennemis = Array[PackedScene]([ExtResource("e_boss")])
 vagues = Array[int]([1])
 multiplicateur_experience = 1.0

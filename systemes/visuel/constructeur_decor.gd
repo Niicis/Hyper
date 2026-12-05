@@ -33,9 +33,10 @@ var hasard := RandomNumberGenerator.new()
 var copies: Dictionary = {}
 var materiaux_des_formes: Dictionary = {}
 var ombres_des_formes: Dictionary = {}
-# Le centre du sol (au niveau du sol) et le sol vu de dessus (x, z), sans ses bords.
+# Le centre du sol principal (au niveau du sol). Le sol vu de dessus (x, z) : un rectangle
+# par morceau (« Forme », puis « Forme2 », « Forme3 »... des salles en croix, en T...).
 var centre := Vector3.ZERO
-var interieur := Rect2()
+var sols: Array[Rect2] = []
 # Les murs du fond et des côtés (pas celui du bas de l'écran) : on y pose les objets.
 var murs_du_fond: Array[BandeDecor] = []
 # Les places prises au sol (x, z, rayon), et les obstacles vus de dessus.
@@ -152,35 +153,46 @@ func _piece_au_hasard(noms: PackedStringArray) -> PieceDecor:
 # --- Sol, murs, obstacles ---------------------------------------------------------------
 
 # Le sol : des dalles tirées au hasard, tournées d'un quart de tour au hasard, en damier.
-# Renvoie faux si la salle n'a pas de sol en boîte ou s'il n'y a pas de dalle.
+# Le sol principal (« Forme ») donne le centre de la salle ; les autres morceaux (« Forme2 »...)
+# sont pavés de la même façon. Renvoie faux si la salle n'a pas de sol en boîte ou pas de dalle.
 func _habiller_sol() -> bool:
 	var forme := salle.get_node_or_null(^"Sol/Forme") as MeshInstance3D
-	var reference := _piece_au_hasard(decor.dalles)
-	if forme == null or not forme.mesh is BoxMesh or reference == null:
+	if forme == null or not forme.mesh is BoxMesh or _piece_au_hasard(decor.dalles) == null:
 		return false
-	var taille := (forme.mesh as BoxMesh).size
-	var place := _place_dans_salle(forme)
+	var dessus := _paver(forme)
+	centre = Vector3(sols[0].get_center().x, dessus, sols[0].get_center().y)
+	for enfant in forme.get_parent().get_children():
+		var morceau := enfant as MeshInstance3D
+		if morceau != null and morceau != forme and String(morceau.name).begins_with("Forme"):
+			if morceau.mesh is BoxMesh:
+				_paver(morceau)
+	return true
+
+
+# Pave un morceau du sol (une boîte) et le note dans « sols ». Renvoie la hauteur de son dessus.
+func _paver(morceau: MeshInstance3D) -> float:
+	var taille := (morceau.mesh as BoxMesh).size
+	var place := _place_dans_salle(morceau)
 	var largeur := taille.x * place.basis.x.length()
 	var profondeur := taille.z * place.basis.z.length()
 	var dessus := place.origin.y + taille.y * place.basis.y.length() / 2.0
-	centre = Vector3(place.origin.x, dessus, place.origin.z)
-	interieur = Rect2(centre.x - largeur / 2.0, centre.z - profondeur / 2.0, largeur, profondeur)
-	interieur = interieur.grow(-1.5)
-	var cote := maxf(reference.boite.size.x, 0.5)
+	var coin := Vector2(place.origin.x - largeur / 2.0, place.origin.z - profondeur / 2.0)
+	sols.append(Rect2(coin, Vector2(largeur, profondeur)))
+	var cote := maxf(_piece_au_hasard(decor.dalles).boite.size.x, 0.5)
 	var nombre_x := maxi(1, roundi(largeur / cote))
 	var nombre_z := maxi(1, roundi(profondeur / cote))
 	var pas := Vector2(largeur / nombre_x, profondeur / nombre_z)
 	for i in nombre_x:
 		for j in nombre_z:
 			var dalle := _piece_au_hasard(decor.dalles)
-			var x := centre.x - largeur / 2.0 + (i + 0.5) * pas.x
-			var z := centre.z - profondeur / 2.0 + (j + 0.5) * pas.y
+			var x := coin.x + (i + 0.5) * pas.x
+			var z := coin.y + (j + 0.5) * pas.y
 			var tour := Basis(Vector3.UP, hasard.randi_range(0, 3) * PI / 2.0)
 			var base := tour * Basis.from_scale(Vector3(pas.x / cote, 1.0, pas.y / cote))
 			# Le dessus de chaque dalle est au niveau du sol (y = 0 dans le kit).
 			_ajouter(dalle, Transform3D(base, Vector3(x, dessus, z)), false, false)
-	forme.visible = false
-	return true
+	morceau.visible = false
+	return dessus
 
 
 # Les murs : des pièces de mur côte à côte, hautes sur le fond et les côtés,
@@ -322,6 +334,10 @@ func _eparpiller() -> void:
 			return
 		var rayon := Vector2(piece.boite.size.x, piece.boite.size.z).length() / 2.0
 		for _essai in ESSAIS:
+			# Un morceau du sol au hasard, sans ses bords (1,5 m) : loin des murs.
+			var interieur := sols[hasard.randi_range(0, sols.size() - 1)].grow(-1.5)
+			if not interieur.has_area():
+				continue
 			var x := hasard.randf_range(interieur.position.x, interieur.end.x)
 			var z := hasard.randf_range(interieur.position.y, interieur.end.y)
 			var point := Vector3(x, centre.y, z)
@@ -332,8 +348,11 @@ func _eparpiller() -> void:
 				break
 
 
-# Vrai si un objet de ce rayon peut être posé là (loin des places prises et des obstacles).
+# Vrai si un objet de ce rayon peut être posé là : sur le sol, loin des places prises
+# et des obstacles.
 func _est_libre(point: Vector3, rayon: float) -> bool:
+	if not _sur_le_sol(point):
+		return false
 	for prise in places_prises:
 		if Vector2(point.x - prise.x, point.z - prise.y).length() < rayon + prise.z:
 			return false
@@ -345,13 +364,31 @@ func _est_libre(point: Vector3, rayon: float) -> bool:
 
 # --- Outils -----------------------------------------------------------------------------
 
-# La boîte du sol d'une salle (dans le repère de la salle), vide s'il n'y en a pas.
+# La boîte qui entoure tout le sol d'une salle (tous ses morceaux « Forme », « Forme2 »...),
+# dans le repère de la salle ; vide s'il n'y en a pas.
 # Sert aussi à l'ambiance du monde (particules qui flottent au-dessus du sol).
 static func boite_du_sol(lieu: Node3D) -> AABB:
-	var forme := lieu.get_node_or_null(^"Sol/Forme") as MeshInstance3D
-	if forme == null or not forme.mesh is BoxMesh:
-		return AABB()
-	return _place_dans(forme, lieu) * forme.mesh.get_aabb()
+	var sol := lieu.get_node_or_null(^"Sol")
+	var boite := AABB()
+	var trouvee := false
+	if sol == null:
+		return boite
+	for enfant in sol.get_children():
+		var forme := enfant as MeshInstance3D
+		if forme == null or not String(forme.name).begins_with("Forme") or not forme.mesh is BoxMesh:
+			continue
+		var morceau := _place_dans(forme, lieu) * forme.mesh.get_aabb()
+		boite = boite.merge(morceau) if trouvee else morceau
+		trouvee = true
+	return boite
+
+
+# Vrai si ce point (vu de dessus) est sur un des morceaux du sol.
+func _sur_le_sol(point: Vector3) -> bool:
+	for morceau in sols:
+		if morceau.has_point(Vector2(point.x, point.z)):
+			return true
+	return false
 
 
 # La place d'un nœud dans le repère de la salle (la salle n'est pas encore dans la scène).
@@ -372,7 +409,7 @@ static func _place_dans(noeud: Node3D, lieu: Node) -> Transform3D:
 
 
 # La bande d'une boîte du plan (null si ce n'est pas une boîte). Sa normale regarde
-# le centre de la salle (pour un mur) ou la caméra (pour un obstacle).
+# le sol de la salle (pour un mur) ou la caméra (pour un obstacle).
 func _bande(forme: MeshInstance3D, vers_le_centre: bool) -> BandeDecor:
 	if forme == null or not forme.mesh is BoxMesh:
 		return null
@@ -394,6 +431,12 @@ func _bande(forme: MeshInstance3D, vers_le_centre: bool) -> BandeDecor:
 	if vers_le_centre:
 		cible = centre - bande.bas
 		cible.y = 0.0
+		# Un mur regarde le côté où il y a du sol : on tâte juste devant chacune de ses faces
+		# (utile dans les salles en croix ou en T, où le centre peut être « derrière » un mur).
+		var ecart := bande.epaisseur / 2.0 + 0.5
+		var devant := _sur_le_sol(bande.bas + normale * ecart)
+		if devant != _sur_le_sol(bande.bas - normale * ecart):
+			cible = normale if devant else -normale
 	if normale.dot(cible) < 0.0:
 		normale = -normale
 	bande.normale = normale

@@ -122,6 +122,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     du Frère de sang, 3 coffres pour M le Maudit.
   - [x] Objet Larme d'ondine (+50 PV) et améliorations générales Combativité et Focus (étape 199).
   - [x] Salle de la Loterie : le forain et sa grande roue, une fois par monde (étape 200).
+  - [x] 10 plans de salle variés (cour, galerie, croix, alcôves, équerre, murets, nef, éboulis, T,
+    vestibule) dans les 3 mondes, et 2 nouvelles arènes de boss aérées (étape 201).
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

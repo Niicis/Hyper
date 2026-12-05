@@ -13,6 +13,8 @@ extends Node3D
 # L'annonce de M le Maudit : en rouge, en grand.
 const COULEUR_MAUDIT: Color = Color(1.0, 0.15, 0.15)
 const TAILLE_ANNONCE_MAUDIT: int = 40
+## Nombre de derniers plans de salle qu'on évite de reprendre (s'il en reste d'autres).
+const PLANS_A_EVITER: int = 4
 
 ## Les mondes de la partie, dans l'ordre.
 @export var mondes: Array[Monde] = []
@@ -97,6 +99,8 @@ var maudit_tente: bool = false
 var maudit: Ennemi = null
 # Le tirage au hasard des portes et des plans de salle.
 var hasard := RandomNumberGenerator.new()
+# Les derniers plans de salle vus : on évite de les reprendre tout de suite (étape 201).
+var plans_recents: Array[PackedScene] = []
 # La Loterie : à partir de quelle salle terminée elle est proposée, et si on y est déjà allé
 # dans ce monde.
 var salle_loterie: int = 0
@@ -149,7 +153,7 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	get_tree().call_group(&"pieges", "queue_free")
 	get_tree().call_group(&"orbes", "queue_free")
 	# 2. On fabrique la nouvelle à partir d'un des plans possibles, tiré au hasard.
-	var plan: PackedScene = type.plans[hasard.randi_range(0, type.plans.size() - 1)]
+	var plan := _tirer_plan(type)
 	salle_actuelle = plan.instantiate() as Salle
 	salle_actuelle.type = type
 	salle_actuelle.salle_du_boss = type == monde.type_boss
@@ -331,6 +335,22 @@ func ouvrir_portes() -> void:
 
 
 # Le coffre (salle au trésor) et, parfois, le Shopper, entre les portes et l'entrée.
+# Un plan de salle tiré au hasard parmi ceux du type, si possible pas un des derniers vus :
+# les salles alternent (une salle en croix, puis une nef, puis une cour...).
+func _tirer_plan(type: TypeSalle) -> PackedScene:
+	var possibles: Array[PackedScene] = []
+	for plan in type.plans:
+		if not plans_recents.has(plan):
+			possibles.append(plan)
+	if possibles.is_empty():
+		possibles.assign(type.plans)
+	var plan := possibles[hasard.randi_range(0, possibles.size() - 1)]
+	plans_recents.append(plan)
+	if plans_recents.size() > PLANS_A_EVITER:
+		plans_recents.pop_front()
+	return plan
+
+
 func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 	if positions_portes.is_empty():
 		return

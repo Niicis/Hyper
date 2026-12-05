@@ -1,9 +1,16 @@
 [gd_resource type="Resource" script_class="TypeSalle" format=3 uid="uid://cn7ynt3crn651"]
 
 [ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="1_script"]
-[ext_resource type="PackedScene" uid="uid://2n63jamprw0d" path="res://niveaux/salles/arene_piliers.tscn" id="2_arene_piliers"]
-[ext_resource type="PackedScene" uid="uid://ddnmol3qlphny" path="res://niveaux/salles/arene_couloirs.tscn" id="3_arene_couloirs"]
-[ext_resource type="PackedScene" uid="uid://b62om7um6hvt3" path="res://niveaux/salles/arene_ouverte.tscn" id="4_arene_ouverte"]
+[ext_resource type="PackedScene" uid="uid://baq2gn7rowx58" path="res://niveaux/salles/salle_cour.tscn" id="p_salle_cour"]
+[ext_resource type="PackedScene" uid="uid://be6ilanni0r7" path="res://niveaux/salles/salle_galerie.tscn" id="p_salle_galerie"]
+[ext_resource type="PackedScene" uid="uid://lt4nfl0q0hf1" path="res://niveaux/salles/salle_croix.tscn" id="p_salle_croix"]
+[ext_resource type="PackedScene" uid="uid://dx334wmbd3re" path="res://niveaux/salles/salle_alcoves.tscn" id="p_salle_alcoves"]
+[ext_resource type="PackedScene" uid="uid://bxaf08s7tkqrw" path="res://niveaux/salles/salle_equerre.tscn" id="p_salle_equerre"]
+[ext_resource type="PackedScene" uid="uid://cpkx8s5jfb8n7" path="res://niveaux/salles/salle_murets.tscn" id="p_salle_murets"]
+[ext_resource type="PackedScene" uid="uid://bk4pjh3exwbio" path="res://niveaux/salles/salle_nef.tscn" id="p_salle_nef"]
+[ext_resource type="PackedScene" uid="uid://dly0u8jgpcog6" path="res://niveaux/salles/salle_eboulis.tscn" id="p_salle_eboulis"]
+[ext_resource type="PackedScene" uid="uid://bpb5x61m521hd" path="res://niveaux/salles/salle_t.tscn" id="p_salle_t"]
+[ext_resource type="PackedScene" uid="uid://c1co6cj23bx2l" path="res://niveaux/salles/salle_vestibule.tscn" id="p_salle_vestibule"]
 [ext_resource type="PackedScene" uid="uid://bqgmgunvqfkx6" path="res://acteurs/ennemis/corbeau.tscn" id="e_corbeau"]
 [ext_resource type="PackedScene" uid="uid://dexkgg0tqarns" path="res://acteurs/ennemis/spectre.tscn" id="e_spectre"]
 [ext_resource type="PackedScene" uid="uid://cu4f7b2a78ub8" path="res://acteurs/ennemis/necromancien.tscn" id="e_necro"]
@@ -14,7 +21,7 @@ nom = "Combat difficile"
 description = "Plus d'ennemis
 Expérience ×1,5"
 couleur = Color(1, 0.45, 0.25, 1)
-plans = Array[PackedScene]([ExtResource("2_arene_piliers"), ExtResource("3_arene_couloirs"), ExtResource("4_arene_ouverte")])
+plans = Array[PackedScene]([ExtResource("p_salle_cour"), ExtResource("p_salle_galerie"), ExtResource("p_salle_croix"), ExtResource("p_salle_alcoves"), ExtResource("p_salle_equerre"), ExtResource("p_salle_murets"), ExtResource("p_salle_nef"), ExtResource("p_salle_eboulis"), ExtResource("p_salle_t"), ExtResource("p_salle_vestibule")])
 ennemis = Array[PackedScene]([ExtResource("e_corbeau"), ExtResource("e_corbeau"), ExtResource("e_corbeau"), ExtResource("e_spectre"), ExtResource("e_spectre"), ExtResource("e_necro")])
 vagues = Array[int]([3, 3, 4])
 multiplicateur_experience = 1.5

@@ -131,6 +131,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs
     passent par une orbe, puis vers l'ennemi le plus proche) (étape 204).
   - [x] Objet vent Voile du zéphyr : invulnérabilité de la roulade +50 % (étape 205).
+  - [x] Collectionneuse rangée en onglets (Armes, Sorts, Objets) et sous-onglets par élément (étape 206).
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

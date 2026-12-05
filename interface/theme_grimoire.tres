@@ -356,6 +356,54 @@ expand_margin_top = 3.0
 expand_margin_right = 3.0
 expand_margin_bottom = 3.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sous_onglet"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.07, 0.06, 0.09, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.29, 0.2, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sous_onglet_survol"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.11, 0.095, 0.14, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.57, 0.25, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sous_onglet_choisi"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.2, 0.16, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.81, 0.42, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
 [resource]
 default_font = SubResource("FontVariation_texte")
 default_font_size = 16
@@ -390,6 +438,32 @@ BoutonRond/styles/hover = SubResource("StyleBoxFlat_rond_presse")
 BoutonRond/styles/hover_pressed = SubResource("StyleBoxFlat_rond_presse")
 BoutonRond/styles/normal = SubResource("StyleBoxFlat_rond")
 BoutonRond/styles/pressed = SubResource("StyleBoxFlat_rond_presse")
+Onglet/base_type = &"Button"
+Onglet/colors/font_color = Color(0.66, 0.62, 0.55, 1)
+Onglet/colors/font_focus_color = Color(1, 0.95, 0.84, 1)
+Onglet/colors/font_hover_color = Color(1, 0.95, 0.84, 1)
+Onglet/colors/font_hover_pressed_color = Color(0.95, 0.81, 0.42, 1)
+Onglet/colors/font_pressed_color = Color(0.95, 0.81, 0.42, 1)
+Onglet/font_sizes/font_size = 18
+Onglet/styles/focus = SubResource("StyleBoxFlat_focus")
+Onglet/styles/hover = SubResource("StyleBoxFlat_onglet_survol")
+Onglet/styles/hover_pressed = SubResource("StyleBoxFlat_onglet_choisi")
+Onglet/styles/normal = SubResource("StyleBoxFlat_onglet")
+Onglet/styles/pressed = SubResource("StyleBoxFlat_onglet_choisi")
+SousOnglet/base_type = &"Button"
+SousOnglet/colors/font_color = Color(0.72, 0.68, 0.6, 1)
+SousOnglet/colors/font_focus_color = Color(1, 0.95, 0.84, 1)
+SousOnglet/colors/font_hover_color = Color(1, 0.95, 0.84, 1)
+SousOnglet/colors/font_hover_pressed_color = Color(1, 0.91, 0.66, 1)
+SousOnglet/colors/font_pressed_color = Color(1, 0.91, 0.66, 1)
+SousOnglet/font_sizes/font_size = 16
+SousOnglet/styles/focus = SubResource("StyleBoxFlat_focus")
+SousOnglet/styles/hover = SubResource("StyleBoxFlat_sous_onglet_survol")
+SousOnglet/styles/hover_pressed = SubResource("StyleBoxFlat_sous_onglet_choisi")
+SousOnglet/styles/normal = SubResource("StyleBoxFlat_sous_onglet")
+SousOnglet/styles/pressed = SubResource("StyleBoxFlat_sous_onglet_choisi")
+PanneauOnglets/base_type = &"PanelContainer"
+PanneauOnglets/styles/panel = SubResource("StyleBoxFlat_onglets_panneau")
 CheckButton/colors/button_checked_color = Color(0.95, 0.81, 0.42, 1)
 CheckButton/colors/button_unchecked_color = Color(0.55, 0.52, 0.5, 1)
 CheckButton/colors/font_color = Color(0.93, 0.89, 0.8, 1)

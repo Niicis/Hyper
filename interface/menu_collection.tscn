@@ -53,7 +53,25 @@ theme_override_font_sizes/font_size = 22
 text = "Ton Essence : 0"
 horizontal_alignment = 1
 
-[node name="Liste" type="VBoxContainer" parent="Defilement/Centre/Panneau/Boite"]
+[node name="Onglets" type="HBoxContainer" parent="Defilement/Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Cadre" type="PanelContainer" parent="Defilement/Centre/Panneau/Boite"]
+layout_mode = 2
+theme_type_variation = &"PanneauOnglets"
+
+[node name="Contenu" type="VBoxContainer" parent="Defilement/Centre/Panneau/Boite/Cadre"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SousOnglets" type="HFlowContainer" parent="Defilement/Centre/Panneau/Boite/Cadre/Contenu"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+alignment = 1
+
+[node name="Liste" type="VBoxContainer" parent="Defilement/Centre/Panneau/Boite/Cadre/Contenu"]
 layout_mode = 2
 theme_override_constants/separation = 8
 

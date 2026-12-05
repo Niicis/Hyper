@@ -256,6 +256,14 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - L'Essence possédée s'affiche en haut de l'écran, à côté de l'or ; « Essence gagnée » apparaît
   dans le tableau de fin de partie.
 - Liste et prix : `donnees/collection/catalogue.tres` (ce qui n'y est pas est gratuit).
+- **Rangement du menu** (étape 206, demande du 05/12/2026 : plus lisible) : 3 **onglets** (Armes, Sorts,
+  Objets), puis pour les sorts et les objets des **sous-onglets par élément** (🔥 Feu, 💧 Eau, 💨 Vent,
+  ⚡ Foudre, Neutre ; seulement ceux qui ont quelque chose). Chaque onglet affiche « débloqués / en tout »
+  (« Objets 12/32 », ✨ devant s'il cache un exploit tout juste réussi). Dans un sous-onglet, les cartes
+  sont groupées sous des titres : **À débloquer**, **Exploits à réussir**, **Déjà débloqués** (cartes
+  plus petites). À l'ouverture, le menu s'ouvre sur l'onglet et l'élément où l'on peut **acheter quelque
+  chose tout de suite** (sinon où il reste quelque chose à débloquer). Choix faits sans demander : pas
+  de sous-onglet « Tout », pas de sous-onglets pour les armes (une seule à débloquer).
 - **Les exploits** (étape 144, demande du 02/12/2026) : la plupart des choses de la Collectionneuse
   demandent d'abord un **exploit**. Choix du 02/12/2026 : les exploits se **cumulent d'une partie à
   l'autre** ; une fois réussi, la chose **s'achète toujours en Essence** ; avant, elle s'affiche en

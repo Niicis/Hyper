@@ -3807,3 +3807,23 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   de changer la part d'invulnérabilité. Si un autre objet fait pareil un jour, les deux se cumulent.
 - **Faire durer un effet après la fin d'une action** : à la fin de la roulade, on calcule ce qui reste
   (`invulnerabilite_apres`) et on le décompte à chaque image, comme un petit chronomètre.
+
+## Étape 206 : la Collectionneuse rangée en onglets
+
+**Ce qu'on a fait**
+- Le menu de la Collectionneuse a maintenant **3 onglets** : **Armes**, **Sorts**, **Objets**. Pour les
+  sorts et les objets, des **sous-onglets par élément** (🔥 Feu, 💧 Eau, 💨 Vent, ⚡ Foudre, Neutre).
+- Chaque onglet dit où on en est : « Objets 12/32 » = 12 débloqués sur 32 (✨ devant s'il y a un exploit
+  tout juste réussi dedans).
+- Dans chaque sous-onglet, les cartes sont rangées sous trois titres : **À débloquer**, **Exploits à
+  réussir**, **Déjà débloqués** (ces dernières en plus petit).
+- À l'ouverture, le menu va tout seul là où on peut **acheter quelque chose** avec son Essence.
+
+**Notions apprises**
+- **Des onglets faits avec des boutons** : un bouton « à bascule » (`toggle_mode`) reste enfoncé quand on
+  appuie dessus ; dans un **`ButtonGroup`**, un seul bouton du groupe peut être enfoncé à la fois (comme
+  les boutons d'une vieille radio).
+- **`HFlowContainer`** : il range ses enfants en ligne et passe à la ligne suivante quand il n'y a plus de
+  place : sur un téléphone étroit, les sous-onglets se mettent sur deux lignes tout seuls.
+- **`filter()` avec une petite fonction** (`func(d) -> bool: return ...`) : garder seulement les éléments
+  d'une liste qui répondent « vrai » (ex. les objets de la famille Feu).

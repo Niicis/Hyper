@@ -7,6 +7,9 @@
 # (via l'autoload Progression) : ajouter quelque chose à débloquer = l'y ajouter.
 # Une chose peut demander un exploit (Deblocage.exploit) : tant qu'il n'est pas réussi,
 # elle s'affiche « ??? » avec l'exploit et la progression (autoload Exploits).
+# Rangement (étape 206) : un onglet par sorte (Armes, Sorts, Objets), puis, pour les sorts
+# et les objets, un sous-onglet par élément (Feu, Eau, Vent, Foudre, Neutre). Dans chacun,
+# les cartes sont groupées : à débloquer, exploits à réussir, déjà débloquées (plus petites).
 class_name MenuCollection
 extends CanvasLayer
 
@@ -20,19 +23,38 @@ const RANG_MAX_ANIME: int = 12
 # Largeur du contenu du menu, au plus ; et la place prise par les marges (panneau + écran).
 const LARGEUR_MAX: float = 720.0
 const MARGES: float = 88.0
+# La place prise par le cadre des onglets autour des cartes (marges + bordure).
+const MARGES_CADRE: float = 22.0
 const TEXTE_AIDE: String = (
 	"Dépense ton Essence pour débloquer de nouvelles choses. Les « ??? » demandent"
 	+ " d'abord un exploit, réussi en jouant (toutes parties confondues)."
 )
+# Les onglets, dans l'ordre ; et le titre des groupes de cartes, selon leur rang (_rang()).
+const SECTIONS: Array[String] = ["Armes", "Sorts", "Objets"]
+const TITRES_GROUPES: Array[String] = ["À débloquer", "Exploits à réussir", "Déjà débloqués"]
 
 var largeur_contenu: float = LARGEUR_MAX
 # Les exploits réussis depuis la dernière visite (chemins de leurs fichiers) : marqués ✨.
 var exploits_nouveaux := PackedStringArray()
+# L'onglet affiché (« Armes », « Sorts » ou « Objets ») et le sous-onglet (nom d'un élément :
+# « Feu »... ; vide pour les armes). Vide à l'ouverture : on choisit le plus intéressant.
+var section_choisie: String = ""
+var element_choisi: String = ""
+# Ce qui reçoit le focus après le prochain affichage : « onglet », « sous_onglet », ou vide
+# (la première carte).
+var focus_voulu: String = ""
+# Les 3 boutons d'onglets (section -> Button). Un « ButtonGroup » : un seul enfoncé à la fois.
+var boutons_onglets: Dictionary = {}
+var groupe_onglets := ButtonGroup.new()
+var groupe_sous_onglets := ButtonGroup.new()
 
 @onready var defilement: ScrollContainer = $Defilement
 @onready var boite: VBoxContainer = $Defilement/Centre/Panneau/Boite
 @onready var texte_essence: Label = $Defilement/Centre/Panneau/Boite/TexteEssence
-@onready var liste: VBoxContainer = $Defilement/Centre/Panneau/Boite/Liste
+@onready var onglets: HBoxContainer = $Defilement/Centre/Panneau/Boite/Onglets
+@onready var cadre_contenu: VBoxContainer = $Defilement/Centre/Panneau/Boite/Cadre/Contenu
+@onready var sous_onglets := cadre_contenu.get_node(^"SousOnglets") as HFlowContainer
+@onready var liste := cadre_contenu.get_node(^"Liste") as VBoxContainer
 @onready var aide: Label = $Defilement/Centre/Panneau/Boite/Aide
 @onready var bouton_fermer: Button = $Defilement/Centre/Panneau/Boite/BoutonFermer
 
@@ -41,6 +63,12 @@ func _ready() -> void:
 	visible = false
 	bouton_fermer.pressed.connect(fermer)
 	Ecran.disposition_changee.connect(_adapter_a_l_ecran)
+	for section in SECTIONS:
+		var bouton := _creer_onglet(section, &"Onglet", groupe_onglets)
+		bouton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bouton.pressed.connect(_choisir_section.bind(section))
+		onglets.add_child(bouton)
+		boutons_onglets[section] = bouton
 
 
 func est_ouvert() -> bool:
@@ -54,6 +82,8 @@ func ouvrir() -> void:
 	visible = true
 	# Les exploits réussis depuis la dernière visite : on les marque ✨, puis ils sont « vus ».
 	exploits_nouveaux = Exploits.nouveaux(true)
+	section_choisie = ""
+	focus_voulu = ""
 	_rafraichir.call_deferred(TEXTE_AIDE, true)
 
 
@@ -77,46 +107,239 @@ func _adapter_a_l_ecran() -> void:
 		_rafraichir.call_deferred(aide.text)
 
 
-# Reconstruit la liste, rangée en trois sections : armes, sorts, objets.
-# « animer » : les cartes apparaissent l'une après l'autre (à l'ouverture du menu).
+# Reconstruit l'affichage : les onglets (avec ce qui est débloqué : « 12/32 »), les
+# sous-onglets des éléments, puis les cartes de l'onglet et du sous-onglet choisis.
+# « animer » : les cartes apparaissent l'une après l'autre (ouverture, changement d'onglet).
 # « a_feter » : ce qu'on vient de débloquer ; sa carte fait une petite fête.
-# Appelée avec call_deferred : on ne supprime pas une carte au moment même où elle
-# signale qu'on vient de la choisir.
+# Appelée avec call_deferred : on ne supprime pas une carte (ou un onglet) au moment même où
+# elle signale qu'on vient de la choisir.
 func _rafraichir(message: String, animer := false, a_feter: Resource = null) -> void:
 	texte_essence.text = "💎 Ton Essence : %d" % Progression.essence()
+	if section_choisie.is_empty():
+		section_choisie = _section_de_depart()
+		element_choisi = _element_de_depart(section_choisie)
+	_mettre_a_jour_onglets()
+	_remplir_sous_onglets()
+	var carte_a_feter := _remplir_liste(animer, a_feter)
+	aide.text = message
+	_donner_le_focus()
+	if carte_a_feter != null:
+		_feter.call_deferred(carte_a_feter)
+
+
+# Les onglets : cachés s'ils sont vides ; leur texte dit combien de choses sont débloquées.
+func _mettre_a_jour_onglets() -> void:
+	for section in SECTIONS:
+		var bouton := boutons_onglets[section] as Button
+		var deblocages := _deblocages_de_la_section(section)
+		bouton.visible = not deblocages.is_empty()
+		bouton.text = _texte_onglet(section, deblocages)
+		bouton.set_pressed_no_signal(section == section_choisie)
+
+
+# Les sous-onglets : un par élément de l'onglet choisi (aucun pour les armes).
+func _remplir_sous_onglets() -> void:
+	for enfant in sous_onglets.get_children():
+		sous_onglets.remove_child(enfant)
+		enfant.queue_free()
+	var elements := _elements_de_la_section(section_choisie)
+	sous_onglets.visible = elements.size() > 1 or (elements.size() == 1 and elements[0] != "")
+	if not sous_onglets.visible:
+		return
+	var deblocages := _deblocages_de_la_section(section_choisie)
+	for element in elements:
+		var du_meme := deblocages.filter(func(d: Deblocage) -> bool: return _element_de(d) == element)
+		var bouton := _creer_onglet(element, &"SousOnglet", groupe_sous_onglets)
+		var titre := _titre_element(du_meme[0] as Deblocage)
+		bouton.text = _texte_onglet(titre, du_meme)
+		bouton.set_pressed_no_signal(element == element_choisi)
+		bouton.pressed.connect(_choisir_element.bind(element))
+		sous_onglets.add_child(bouton)
+
+
+# Les cartes de l'onglet et du sous-onglet choisis, groupées (à débloquer, exploits à
+# réussir, déjà débloquées), chaque groupe sous son titre. Renvoie la carte à fêter (ou null).
+func _remplir_liste(animer: bool, a_feter: Resource) -> CarteChoix:
 	for enfant in liste.get_children():
 		liste.remove_child(enfant)
 		enfant.queue_free()
-	var premier: CarteChoix = null
+	var deblocages := _deblocages_affiches()
 	var carte_a_feter: CarteChoix = null
-	var rang := 0
-	for section in ["Armes", "Sorts", "Objets"]:
-		var deblocages := _deblocages_de_la_section(section)
-		if deblocages.is_empty():
-			continue
-		var titre := Label.new()
-		titre.text = section
-		titre.theme_type_variation = &"Section"
-		titre.add_theme_font_size_override("font_size", 22)
-		liste.add_child(titre)
-		for deblocage in deblocages:
-			var carte := _creer_carte(deblocage)
-			liste.add_child(carte)
-			if animer:
-				carte.animer_apparition(mini(rang, RANG_MAX_ANIME), ECART_APPARITION)
-			rang += 1
-			if premier == null and carte.choisissable and not carte.disabled:
-				premier = carte
-			if a_feter != null and deblocage.contenu == a_feter:
-				carte_a_feter = carte
-	aide.text = message
-	# Le focus : on peut tout faire au clavier ou à la manette.
-	if premier != null:
-		premier.grab_focus.call_deferred(Ecran.tactile)
+	var groupe_actuel := -1
+	for rang in deblocages.size():
+		var deblocage := deblocages[rang]
+		var groupe := _rang(deblocage)
+		if groupe != groupe_actuel:
+			groupe_actuel = groupe
+			var nombre := deblocages.filter(func(d: Deblocage) -> bool: return _rang(d) == groupe).size()
+			liste.add_child(_titre_groupe("%s (%d)" % [TITRES_GROUPES[groupe], nombre]))
+		var carte := _creer_carte(deblocage)
+		# Déjà débloquée : une carte plus petite (il n'y a plus rien à faire avec).
+		if groupe == 2:
+			carte.rendre_compacte()
+		liste.add_child(carte)
+		if animer:
+			carte.animer_apparition(mini(rang, RANG_MAX_ANIME), ECART_APPARITION)
+		if a_feter != null and deblocage.contenu == a_feter:
+			carte_a_feter = carte
+	return carte_a_feter
+
+
+# Le focus (clavier, manette) : sur l'onglet qu'on vient de choisir, ou sur la 1re carte
+# qu'on peut prendre (sinon sur « Fermer »).
+func _donner_le_focus() -> void:
+	var cible: Control = bouton_fermer
+	if focus_voulu == "onglet":
+		cible = boutons_onglets[section_choisie] as Button
+	elif focus_voulu == "sous_onglet":
+		for bouton in sous_onglets.get_children():
+			if (bouton as Button).button_pressed:
+				cible = bouton as Button
 	else:
-		bouton_fermer.grab_focus.call_deferred()
-	if carte_a_feter != null:
-		_feter.call_deferred(carte_a_feter)
+		for enfant in liste.get_children():
+			var carte := enfant as CarteChoix
+			if carte != null and carte.choisissable and not carte.disabled:
+				cible = carte
+				break
+	focus_voulu = ""
+	cible.grab_focus.call_deferred(Ecran.tactile)
+
+
+func _choisir_section(section: String) -> void:
+	if section == section_choisie:
+		return
+	section_choisie = section
+	element_choisi = _element_de_depart(section)
+	focus_voulu = "onglet"
+	_rafraichir.call_deferred(aide.text, true)
+
+
+func _choisir_element(element: String) -> void:
+	if element == element_choisi:
+		return
+	element_choisi = element
+	focus_voulu = "sous_onglet"
+	_rafraichir.call_deferred(aide.text, true)
+
+
+# Un bouton d'onglet (« Onglet ») ou de sous-onglet (« SousOnglet », en forme de pastille).
+func _creer_onglet(nom: String, variation: StringName, groupe: ButtonGroup) -> Button:
+	var bouton := Button.new()
+	bouton.name = nom if not nom.is_empty() else "Aucun"
+	bouton.theme_type_variation = variation
+	bouton.toggle_mode = true
+	bouton.button_group = groupe
+	return bouton
+
+
+# « Objets 12/32 » : déjà débloqués / en tout ; ✨ devant s'il y a un exploit tout juste réussi.
+func _texte_onglet(titre: String, deblocages: Array) -> String:
+	var debloques := 0
+	var nouveau := false
+	for deblocage: Deblocage in deblocages:
+		if Progression.est_debloque_contenu(deblocage.contenu):
+			debloques += 1
+		if deblocage.exploit != null and deblocage.exploit.resource_path in exploits_nouveaux:
+			nouveau = true
+	var texte := "%s %d/%d" % [titre, debloques, deblocages.size()]
+	return "✨ " + texte if nouveau else texte
+
+
+func _titre_groupe(texte: String) -> Label:
+	var titre := Label.new()
+	titre.text = texte
+	titre.theme_type_variation = &"Section"
+	return titre
+
+
+# Ce qu'on affiche : l'onglet et le sous-onglet choisis.
+func _deblocages_affiches() -> Array[Deblocage]:
+	var resultat: Array[Deblocage] = []
+	for deblocage in _deblocages_de_la_section(section_choisie):
+		if _element_de(deblocage) == element_choisi:
+			resultat.append(deblocage)
+	return resultat
+
+
+# L'élément d'une chose à débloquer : celui d'un sort, la famille d'un objet (« Neutre »
+# s'il n'en a pas) ; vide pour une arme.
+func _element_de(deblocage: Deblocage) -> String:
+	var contenu := deblocage.contenu
+	if contenu is Sort:
+		var element := (contenu as Sort).element_du_sort()
+		return element.nom if element != null else "Neutre"
+	if contenu is Objet:
+		return (contenu as Objet).nom_famille()
+	return ""
+
+
+# Le titre d'un sous-onglet, avec l'emoji de l'élément : « 🔥 Feu », « Neutre ».
+func _titre_element(deblocage: Deblocage) -> String:
+	var contenu := deblocage.contenu
+	if contenu is Sort:
+		var element := (contenu as Sort).element_du_sort()
+		if element != null and not element.icone.is_empty():
+			return "%s %s" % [element.icone, element.nom]
+	if contenu is Objet:
+		return (contenu as Objet).titre_famille()
+	return _element_de(deblocage)
+
+
+# Les éléments présents dans un onglet, dans l'ordre habituel (Feu, Eau, Vent, Foudre, Neutre).
+func _elements_de_la_section(section: String) -> Array[String]:
+	var elements: Array[String] = []
+	for deblocage in _deblocages_de_la_section(section):
+		var element := _element_de(deblocage)
+		if not element in elements:
+			elements.append(element)
+	elements.sort_custom(
+		func(a: String, b: String) -> bool: return _rang_element(a) < _rang_element(b)
+	)
+	return elements
+
+
+func _rang_element(element: String) -> int:
+	var rang := Objet.ORDRE_FAMILLES.find(element)
+	return rang if rang >= 0 else Objet.ORDRE_FAMILLES.size()
+
+
+# À l'ouverture : l'onglet le plus intéressant (où l'on peut acheter quelque chose tout de
+# suite ; sinon où il reste quelque chose à débloquer ; sinon le premier).
+func _section_de_depart() -> String:
+	var meilleure := SECTIONS[0]
+	var meilleur_interet := -1
+	for section in SECTIONS:
+		var interet := _interet(_deblocages_de_la_section(section))
+		if interet > meilleur_interet:
+			meilleure = section
+			meilleur_interet = interet
+	return meilleure
+
+
+# Pareil pour le sous-onglet d'un onglet (vide pour les armes).
+func _element_de_depart(section: String) -> String:
+	var deblocages := _deblocages_de_la_section(section)
+	var meilleur := ""
+	var meilleur_interet := -1
+	for element in _elements_de_la_section(section):
+		var du_meme := deblocages.filter(func(d: Deblocage) -> bool: return _element_de(d) == element)
+		var interet := _interet(du_meme)
+		if interet > meilleur_interet:
+			meilleur = element
+			meilleur_interet = interet
+	return meilleur
+
+
+# 2 : on peut acheter quelque chose tout de suite ; 1 : il reste quelque chose à débloquer ;
+# 0 : tout est débloqué.
+func _interet(deblocages: Array) -> int:
+	var interet := 0
+	for deblocage: Deblocage in deblocages:
+		if _rang(deblocage) == 0 and Progression.essence() >= deblocage.prix:
+			return 2
+		if _rang(deblocage) < 2:
+			interet = 1
+	return interet
 
 
 # La carte de ce qu'on vient de débloquer : on la fait voir (la liste défile jusqu'à
@@ -162,7 +385,7 @@ func _rang(deblocage: Deblocage) -> int:
 func _creer_carte(deblocage: Deblocage) -> CarteChoix:
 	var contenu := deblocage.contenu
 	var carte := CarteChoix.new()
-	carte.custom_minimum_size.x = largeur_contenu
+	carte.custom_minimum_size.x = largeur_contenu - MARGES_CADRE
 	var debloque := Progression.est_debloque_contenu(contenu)
 	if not debloque and not Exploits.est_reussi(deblocage.exploit):
 		var exploit := deblocage.exploit

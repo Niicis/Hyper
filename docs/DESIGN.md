@@ -673,6 +673,28 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   doublon). Pendant leur combat, les **portes disparaissent** ; elles reviennent une fois tous vaincus.
 - Pour le tester : bac à sable, pupitre → « Poser : Parieur ».
 
+### La salle de la Loterie (étape 200, demande du 05/12/2026)
+- **Une fois par monde**, garantie avant le boss du monde. En entrant dans un monde, on tire au hasard
+  la salle terminée après laquelle elle est proposée (de la 1re à l'avant-dernière avant le boss) :
+  elle **remplace la dernière porte**. Si le joueur ne la prend pas, elle **revient** au choix suivant ;
+  au **dernier choix avant le boss**, si elle n'a toujours pas été visitée, c'est la **seule porte**.
+  Elle compte comme une salle (dans les « salles / N » du monde).
+- Pas d'ennemis : au milieu, **le forain** (le mage KayKit repeint en costume rouge et or, une baguette
+  en main) et sa **grande roue** (estrade rouge bordée d'or, roue en bois, cercle doré, ampoules qui
+  clignotent, aiguille rouge en haut, panneau « LA LOTERIE », trois ballons). La roue est un peu
+  penchée vers l'arrière pour bien se voir avec la caméra vue de haut.
+- **Un seul tirage gratuit** : on parle au forain (« Tourner la roue ! »), la roue fait 5 tours et
+  ralentit (4,5 s) jusqu'à un lot (7 parts, toutes aussi probables) :
+  | Part | Lot |
+  |---|---|
+  | ❤ Vigueur / 🗡 Puissance / 👢 Agilité / ⏳ Concentration | ce bonus général, **1 à 3 fois** (au hasard) |
+  | ⭐ +2 niv | **2 niveaux** (les montées de niveau habituelles ; la jauge garde ce qu'elle avait) |
+  | 🪙 300 | **300 pièces d'or** |
+  | 👑 Midas | un **trésor de Midas** (le coffre apparaît à la place de la roue) |
+- Le lot est annoncé en grand (« Loterie : ❤ Vigueur × 2 ! »), le forain lève les bras, puis la roue
+  **disparaît** (elle rétrécit dans un éclat doré). Les portes sont ouvertes dès l'arrivée.
+- Pour le tester : bac à sable, pupitre → « Poser : Loterie ».
+
 ### La salle du Frère de sang (étape 154, demande du 03/12/2026)
 - **Salle spéciale rare**, comme le Parieur : **1 chance sur 40** (1 sur 20 avant l'étape 193) de remplacer une porte (jamais celle du
   boss). Pas d'ennemis ; au milieu, **le Frère de sang** : le même modèle que le joueur, mais **tout noir**,

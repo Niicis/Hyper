@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://dfej6m4qv3uo6" path="res://interface/vignette.tscn" id="21_vignette"]
 [ext_resource type="PackedScene" uid="uid://bns7mhhwufyup" path="res://acteurs/pnj/marche_noir.tscn" id="22_marche_noir"]
 [ext_resource type="PackedScene" uid="uid://dv5ua2qu23jxc" path="res://niveaux/commun/coffre_midas.tscn" id="91_coffre_midas"]
+[ext_resource type="Resource" uid="uid://b400ldj62mct6" path="res://donnees/salles/loterie.tres" id="92_loterie"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -50,6 +51,7 @@ evenements = Array[ExtResource("13_evenement")]([ExtResource("14_maison")])
 scene_maudit = ExtResource("15_maudit")
 scene_coffre_midas = ExtResource("91_coffre_midas")
 types_speciaux = Array[ExtResource("16_type_salle")]([ExtResource("17_midas"), ExtResource("18_parieur"), ExtResource("20_frere_de_sang")])
+type_loterie = ExtResource("92_loterie")
 chance_boutique = 0.3
 scene_marche_noir = ExtResource("22_marche_noir")
 joueur = NodePath("Joueur")

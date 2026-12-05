@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://b1j3qwvr8mwh"]
+
+[ext_resource type="Script" uid="uid://ctgiexn2c0iec" path="res://acteurs/pnj/loterie.gd" id="1_loterie"]
+[ext_resource type="Script" uid="uid://uhhso0n0gf8o" path="res://acteurs/pnj/roue_loterie.gd" id="2_roue"]
+[ext_resource type="PackedScene" uid="uid://dwh2sp260oimq" path="res://acteurs/pnj/interaction.tscn" id="3_interaction"]
+[ext_resource type="PackedScene" uid="uid://cujh15ywjnu4i" path="res://interface/boite_dialogue.tscn" id="4_dialogue"]
+[ext_resource type="Resource" uid="uid://dv3g7w5np4b6j" path="res://donnees/modeles/forain.tres" id="5_modele"]
+[ext_resource type="PackedScene" uid="uid://dv5ua2qu23jxc" path="res://niveaux/commun/coffre_midas.tscn" id="6_midas"]
+[ext_resource type="Script" uid="uid://b7djisimqlxvb" path="res://systemes/progression/bonus.gd" id="7_bonus"]
+[ext_resource type="Resource" uid="uid://bxvcwjxj164tj" path="res://donnees/bonus/vigueur.tres" id="8_vigueur"]
+[ext_resource type="Resource" uid="uid://b6bceyhk50s6s" path="res://donnees/bonus/puissance.tres" id="9_puissance"]
+[ext_resource type="Resource" uid="uid://btsjiqd2tmpnr" path="res://donnees/bonus/agilite.tres" id="10_agilite"]
+[ext_resource type="Resource" uid="uid://csv72dsjjuwfn" path="res://donnees/bonus/concentration.tres" id="11_concentration"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_roue"]
+size = Vector3(3.2, 3.8, 1.7)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_forain"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_corps"]
+albedo_color = Color(0.85, 0.15, 0.15, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_corps"]
+material = SubResource("StandardMaterial3D_corps")
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chapeau"]
+albedo_color = Color(0.98, 0.76, 0.26, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_chapeau"]
+material = SubResource("StandardMaterial3D_chapeau")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ballon_rouge"]
+albedo_color = Color(0.92, 0.18, 0.2, 1)
+roughness = 0.08
+diffuse_mode = 3
+specular_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ballon_jaune"]
+albedo_color = Color(1, 0.8, 0.2, 1)
+roughness = 0.08
+diffuse_mode = 3
+specular_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ballon_bleu"]
+albedo_color = Color(0.2, 0.5, 0.95, 1)
+roughness = 0.08
+diffuse_mode = 3
+specular_mode = 2
+
+[sub_resource type="SphereMesh" id="SphereMesh_ballon"]
+radius = 0.28
+height = 0.66
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ficelle"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.95, 0.9, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ficelle"]
+material = SubResource("StandardMaterial3D_ficelle")
+top_radius = 0.008
+bottom_radius = 0.008
+height = 1.6
+
+[node name="Loterie" type="Node3D"]
+script = ExtResource("1_loterie")
+bonus_generaux = Array[ExtResource("7_bonus")]([ExtResource("8_vigueur"), ExtResource("9_puissance"), ExtResource("10_agilite"), ExtResource("11_concentration")])
+scene_coffre_midas = ExtResource("6_midas")
+scene_dialogue = ExtResource("4_dialogue")
+modele = ExtResource("5_modele")
+
+[node name="Roue" type="StaticBody3D" parent="."]
+script = ExtResource("2_roue")
+
+[node name="Collision" type="CollisionShape3D" parent="Roue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, -0.1)
+shape = SubResource("BoxShape3D_roue")
+
+[node name="Forain" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 0.9)
+
+[node name="Collision" type="CollisionShape3D" parent="Forain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_forain")
+
+[node name="Modele" type="Node3D" parent="Forain"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Corps" type="MeshInstance3D" parent="Forain/Modele"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_corps")
+
+[node name="Chapeau" type="MeshInstance3D" parent="Forain/Modele"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+mesh = SubResource("CylinderMesh_chapeau")
+
+[node name="Nom" type="Label3D" parent="Forain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.82, 0.3, 1)
+text = "Le forain"
+font_size = 36
+outline_size = 8
+
+[node name="Interaction" parent="Forain" instance=ExtResource("3_interaction")]
+texte_invite = "E ou B : tourner la roue"
+
+[node name="Ballons" type="Node3D" parent="."]
+
+[node name="Rouge" type="MeshInstance3D" parent="Ballons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, 2.45, 0.35)
+mesh = SubResource("SphereMesh_ballon")
+surface_material_override/0 = SubResource("StandardMaterial3D_ballon_rouge")
+
+[node name="Jaune" type="MeshInstance3D" parent="Ballons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 2.25, 0.55)
+mesh = SubResource("SphereMesh_ballon")
+surface_material_override/0 = SubResource("StandardMaterial3D_ballon_jaune")
+
+[node name="Bleu" type="MeshInstance3D" parent="Ballons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.75, 0.1)
+mesh = SubResource("SphereMesh_ballon")
+surface_material_override/0 = SubResource("StandardMaterial3D_ballon_bleu")
+
+[node name="Ficelle1" type="MeshInstance3D" parent="Ballons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, 1.35, 0.35)
+mesh = SubResource("CylinderMesh_ficelle")
+
+[node name="Ficelle2" type="MeshInstance3D" parent="Ballons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 1.15, 0.55)
+mesh = SubResource("CylinderMesh_ficelle")
+
+[node name="Ficelle3" type="MeshInstance3D" parent="Ballons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.65, 0.1)
+mesh = SubResource("CylinderMesh_ficelle")

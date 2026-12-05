@@ -76,6 +76,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   coffre-fort de Midas (`nombre_coffres`, `coffre_en_plus` = `coffre_midas.tscn`, coffre avec `tout_proposer`),
   Parieur (`scene_pnj` posé au centre du sol ; `acteurs/pnj/parieur.gd`), Frère de sang (`frere_de_sang.gd` :
   `Hud.offrir_ameliorations(nombre, titre)` = montées de niveau sans niveau ni sort, file `cadeaux_en_attente`).
+  Loterie (étape 200) : `Partie.type_loterie` (`donnees/salles/loterie.tres`), `salle_loterie` / `loterie_visitee`,
+  `partie._proposer_loterie()` (dernière porte, seule porte au dernier choix avant le boss) ; stand
+  `acteurs/pnj/loterie.tscn` (`loterie.gd` : lots, forain = `donnees/modeles/forain.tres`) + `RoueLoterie`
+  (`roue_loterie.gd`, construite en code : `remplir(lots)`, `tourner(index)` → signal `arretee`, `disparaitre()`).
   Marché noir (`acteurs/pnj/marche_noir.gd`, étape 196) : `Partie.scene_marche_noir` / `chance_marche_noir`
   (0,03), posé par `partie._placer_marchand()` comme le Shopper (`a_quelque_chose_a_vendre(joueur)`) ;
   `prix` (300) puis `Hud.offrir_ameliorations(1, ...)`.

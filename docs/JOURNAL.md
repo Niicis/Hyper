@@ -3670,3 +3670,23 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   `Amelioration` (les autres objets n'ont pas ce crochet).
 - **Réutiliser une fonction existante** : Focus appelle `ajouter_utilisations()`, déjà écrite pour le
   Parchemin d'écho.
+
+## Étape 200 : la salle de la Loterie (05/12/2026)
+
+**Ce qu'on a fait**
+- Une nouvelle salle, **une fois par monde** (toujours avant le boss) : **le forain** (un mage en
+  costume rouge et or) et sa **grande roue**. On lui parle : un tirage gratuit. La roue tourne, ralentit
+  et s'arrête sur un lot : Vigueur, Puissance, Agilité ou Concentration (1 à 3 fois), 2 niveaux,
+  300 pièces d'or ou un trésor de Midas. Puis la roue disparaît.
+- La Loterie remplace une porte à un moment tiré au hasard ; si on ne la prend pas, elle revient, et au
+  dernier choix avant le boss c'est la seule porte.
+
+**Notions apprises**
+- **Construire une forme en code** (`SurfaceTool`) : les parts colorées de la roue sont des triangles
+  (le centre + deux points du bord), avec une couleur par sommet.
+- **Les angles** : un point du cercle à l'angle θ est en (sin θ, cos θ) × rayon. Pour qu'une part
+  s'arrête sous l'aiguille, on calcule l'angle d'arrivée, puis on ajoute plusieurs tours complets.
+- **Un Tween qui ralentit** (`EASE_OUT`, `TRANS_QUART`) : rapide au début, très lent à la fin, comme
+  une vraie roue de foire.
+- **`await`** : « attends ce signal » ; le forain attend que la roue s'arrête (`arretee`) avant de
+  donner le lot.

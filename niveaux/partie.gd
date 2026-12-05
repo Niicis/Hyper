@@ -51,6 +51,10 @@ const TAILLE_ANNONCE_MAUDIT: int = 40
 ## Les salles spéciales (coffre-fort de Midas, Parieur...) : chacune remplace parfois une
 ## porte, avec sa « Chance Speciale ».
 @export var types_speciaux: Array[TypeSalle] = []
+## La Loterie (étape 200) : une fois par monde, à un moment tiré au hasard, elle remplace une
+## porte, et revient tant qu'on n'y est pas entré. Au dernier choix avant le boss, si on ne l'a
+## toujours pas visitée, c'est la seule porte.
+@export var type_loterie: TypeSalle
 @export_group("M le Maudit (embuscade au départ d'une salle)")
 ## Le boss qui surgit parfois quand on touche une porte pour partir.
 @export var scene_maudit: PackedScene
@@ -93,6 +97,10 @@ var maudit_tente: bool = false
 var maudit: Ennemi = null
 # Le tirage au hasard des portes et des plans de salle.
 var hasard := RandomNumberGenerator.new()
+# La Loterie : à partir de quelle salle terminée elle est proposée, et si on y est déjà allé
+# dans ce monde.
+var salle_loterie: int = 0
+var loterie_visitee: bool = false
 
 
 func _ready() -> void:
@@ -110,6 +118,9 @@ func _entrer_dans_monde(index: int) -> void:
 	index_monde = index
 	monde = mondes[index]
 	numero_salle = 0
+	# La Loterie sera proposée à la fin d'une salle tirée au hasard (pas la dernière avant le boss).
+	loterie_visitee = false
+	salle_loterie = hasard.randi_range(1, maxi(1, monde.nombre_salles - 1))
 	Statistiques.noter_monde(monde.nom, monde.nombre_salles)
 	if monde.environnement != null and environnement != null:
 		environnement.environment = monde.environnement
@@ -127,6 +138,8 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	numero_salle += 1
 	type_actuel = type
 	maudit_tente = false
+	if type == type_loterie:
+		loterie_visitee = true
 	portes.clear()
 	# 1. On retire l'ancienne salle (avec ses portes), et les pièges posés par le joueur.
 	for ancienne in conteneur_salle.get_children():
@@ -258,6 +271,7 @@ func _quand_salle_terminee() -> void:
 	else:
 		types = _tirer_types(2)
 		_ajouter_salles_speciales(types)
+		_proposer_loterie(types)
 		_afficher("Salle terminée ! Choisis ta prochaine salle.")
 	_placer_tresor_et_boutique(salle_actuelle.positions_portes())
 	types_portes = types
@@ -274,6 +288,19 @@ func _ajouter_salles_speciales(types: Array[TypeSalle]) -> void:
 		if special != null and not special in types and hasard.randf() < special.chance_speciale:
 			types[place] = special
 			place -= 1
+
+
+# La Loterie remplace la dernière porte, une fois arrivé à la salle tirée au hasard, et tant
+# qu'on n'y est pas entré. Au dernier choix avant le boss, c'est la seule porte : on la
+# visite forcément une fois par monde.
+func _proposer_loterie(types: Array[TypeSalle]) -> void:
+	if type_loterie == null or loterie_visitee or numero_salle < salle_loterie or types.is_empty():
+		return
+	if numero_salle >= monde.nombre_salles - 1:
+		types.clear()
+		types.append(type_loterie)
+	else:
+		types[types.size() - 1] = type_loterie
 
 
 # Les portes de la salle disparaissent (M le Maudit, combat du Parieur...).

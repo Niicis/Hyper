@@ -95,3 +95,15 @@ repeindre('mage_texture.png', 'mage_glace_texture.png', {
     (3, 1): ((0.52, 0.60, 0.72), (0.85, 0.90, 0.97)),   # métal du bâton -> argent
     (5, 1): ((0.42, 0.50, 0.62), (0.70, 0.78, 0.88)),   # bois du bâton -> bois givré
 })
+
+# Le forain de la Loterie (étape 200) : le mage en costume de fête, rouge vif et or, avec des
+# bordures crème, comme un présentateur de foire.
+repeindre('mage_texture.png', 'mage_forain_texture.png', {
+    (0, 1): ((0.45, 0.04, 0.06), (0.92, 0.16, 0.16)),   # robe violette -> rouge vif
+    (1, 1): ((0.45, 0.04, 0.06), (0.92, 0.16, 0.16)),
+    (7, 1): ((0.26, 0.03, 0.06), (0.56, 0.08, 0.12)),   # violet foncé -> bordeaux
+    (2, 1): ((0.70, 0.44, 0.05), (1.00, 0.86, 0.32)),   # cape rose -> or
+    (5, 0): ((0.82, 0.76, 0.62), (1.00, 0.97, 0.88)),   # bordures orange -> crème
+    (3, 2): ((0.10, 0.08, 0.10), (0.28, 0.24, 0.28)),   # jambes -> pantalon noir
+    (2, 0): ((0.15, 0.10, 0.05), (0.40, 0.28, 0.12)),   # yeux -> bruns
+})

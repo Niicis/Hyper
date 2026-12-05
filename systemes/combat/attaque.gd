@@ -91,6 +91,16 @@ const RAYON_CIBLE: float = 0.4
 ## Durée de ce statut, en secondes (0 = sa durée normale).
 @export var duree_statut_pose: float = 0.0
 
+@export_group("Sur le lanceur (Potion)")
+## Points de vie rendus au joueur quand le coup part (la Potion : 50). Étape 214.
+@export var soin_lanceur: float = 0.0
+## Statuts posés sur le joueur quand le coup part, pour leur durée (ex. Potion d'eau :
+## Régénération ; Potion de foudre : Célérité). Rempli par les cartes d'élément (étape 215).
+@export var statuts_lanceur: Array[Statut] = []
+## Si plus de 0 : la zone de chaque élément du coup qui en a une (le feu) est laissée sous le
+## joueur quand le coup part, pendant ce temps (s). Ex. Potion de feu : 10 s.
+@export var duree_zone_lanceur: float = 0.0
+
 @export_group("Mouvement")
 ## Distance parcourue en avant pendant le coup (0 = sur place ; négative = en reculant,
 ## ex. la Retraite tranchante).
@@ -178,6 +188,7 @@ func geste_reel() -> Geste:
 func copier() -> Attaque:
 	var copie := duplicate() as Attaque
 	copie.elements = elements.duplicate()
+	copie.statuts_lanceur = statuts_lanceur.duplicate()
 	copie.cumuls_par_element = cumuls_par_element.duplicate()
 	return copie
 

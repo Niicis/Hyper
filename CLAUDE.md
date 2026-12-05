@@ -169,6 +169,15 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Attaque.facteur_recul`, × la poussée dans `creer_coup`, ex. Tourbillon de vent 0,5). Tous les projectiles
   sont dans le groupe `Projectile.GROUPE` ; `Attaque.annule_projectiles` (Bourrasque) les dissipe. `Arme.taille_lame`
   et `couleur_lame` règlent l'arme tenue en main.
+- Spéciale au choix (étape 214) : `SpecialeArme` (`systemes/combat/speciale_arme.gd` : `attaque`, `recharge`,
+  `coups_pour_recharge` (recharge en COUPS qui touchent, 0 = en secondes), `coupe_combo`, `sorte` (&"potion"),
+  `icone`, `description`), liste `Arme.speciales` (la spéciale de base reste dans l'arme : `speciale_de_base()`),
+  `speciales_possibles()`, `speciale_choisie()` / `choisir_speciale()` (sauvée par chemin de fichier, clé
+  `speciale` de la section de l'arme : ne pas déplacer `donnees/armes/epee/potion.tres`), `equiper_speciale()`
+  sur la copie (`Arme.coups_recharge_speciale`, `Arme.sorte_speciale`), appelé par `CombatJoueur.charger_arme()`.
+  `CombatJoueur.coups_avant_speciale`, `compter_coup_pour_la_speciale(coup)` (aussi par le mannequin).
+  Effets sur le lanceur d'une attaque (Potion) : `Attaque.soin_lanceur`, `statuts_lanceur`, `duree_zone_lanceur`
+  (`CombatJoueur._effets_sur_le_lanceur()`, quand le coup part) ; une attaque de portée 0 ne frappe personne.
 - Les ressources (`epee.tres`, attaques des ennemis) sont partagées entre toutes les instances :
   le joueur travaille sur une copie de son arme (`Arme.copier()`, appelée dans `combat_joueur.gd`).
 - Chaîne des synergies : `Attaque.elements` -> `Coup.elements` -> la cible (composant `Statuts`)

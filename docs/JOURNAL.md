@@ -3970,3 +3970,21 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   il propose les objets de la relance.
 - **Paramètres par défaut** : `offrir_bonus_general(nombre = 1, titre = "Victoire sur le boss !")` garde
   les anciens appels tels quels, et la Loterie peut demander `(5, "🎰 Super bingo !")`.
+
+## Étape 214 : choisir l'attaque spéciale, et la Potion
+
+**Ce qu'on a fait**
+- Chez le maître d'armes, une nouvelle section **« Attaque spéciale (une au choix) »** : une carte par
+  spéciale de l'arme. Pour l'épée : l'**Estoc** (celle d'avant) ou la **🧪 Potion**. Le choix est sauvegardé.
+- La **Potion** ne frappe pas : le héros boit, et regagne **50 PV**. Elle ne se recharge pas avec le temps
+  mais avec les **coups** : 25 coups de l'arme qui touchent un ennemi. « Potion prête ! » s'affiche quand
+  c'est bon ; au téléphone, le bouton Spéciale montre combien de coups il manque.
+
+**Notions apprises**
+- **Une nouvelle sorte de ressource** (`SpecialeArme`) : un « paquet de réglages » (l'attaque, la recharge,
+  l'emoji...) qu'on range dans un fichier `.tres`. Ajouter une autre spéciale plus tard = un fichier de plus,
+  ajouté à la liste `speciales` de l'arme.
+- **Recharge en temps ou en événements** : le temps se compte dans `_physics_process` (on retire `delta`) ;
+  les coups se comptent à chaque fois qu'un coup touche (un « crochet » appelé par l'ennemi touché).
+- **Sauvegarder un choix par son chemin de fichier** : c'est ce qui reste stable d'une partie à l'autre
+  (d'où la règle : ne plus déplacer ce fichier).

@@ -165,7 +165,7 @@ func _mettre_a_jour_boutons() -> void:
 			eclat_sort = 1.0
 		sort_pret = pret
 	if joueur != null:
-		var en_recharge := joueur.combat.recharge_speciale > 0.0
+		var en_recharge := joueur.combat.progression_recharge_speciale() < 1.0
 		bouton_speciale.texte = "" if en_recharge else "Spéciale"
 	# Le bouton pour interagir n'apparaît qu'à côté de quelque chose (coffre, PNJ...).
 	var interaction := _interaction_proche()
@@ -305,9 +305,11 @@ func _draw() -> void:
 		return
 	_dessiner_charges_roulade()
 	# Les recharges : celle de l'attaque spéciale et celle du sort.
+	# (Une spéciale qui se recharge en coups, la Potion : le nombre de coups qui manquent.)
+	var coups := joueur.combat.coups_avant_speciale
 	_dessiner_recharge(
 		bouton_speciale, 1.0 - joueur.combat.progression_recharge_speciale(),
-		joueur.combat.recharge_speciale
+		joueur.combat.recharge_speciale, str(coups) if coups > 0 else ""
 	)
 	if bouton_sort.visible:
 		var lanceur := joueur.lanceur_sort
@@ -356,8 +358,11 @@ func _dessiner_bouton(bouton: BoutonTactile) -> void:
 
 # Une recharge en cours : une part sombre qui diminue (« reste » : de 1 juste après
 # l'utilisation à 0 quand c'est prêt), et les secondes restantes au milieu.
-func _dessiner_recharge(bouton: BoutonTactile, reste: float, secondes: float) -> void:
-	if not bouton.visible or reste <= 0.01 or secondes <= 0.0:
+# « texte » : écrit à la place des secondes s'il n'est pas vide (ex. les coups qui manquent).
+func _dessiner_recharge(
+	bouton: BoutonTactile, reste: float, secondes: float, texte: String = ""
+) -> void:
+	if not bouton.visible or reste <= 0.01 or (secondes <= 0.0 and texte.is_empty()):
 		return
 	var centre := bouton.centre
 	# Un « camembert » : le centre, puis des points le long de l'arc.
@@ -367,7 +372,7 @@ func _dessiner_recharge(bouton: BoutonTactile, reste: float, secondes: float) ->
 		var angle := debut + TAU * reste * i / 32.0
 		points.append(centre + Vector2.from_angle(angle) * bouton.rayon)
 	draw_colored_polygon(points, COULEUR_RECHARGE)
-	_ecrire(_texte_secondes(secondes), centre, 24, COULEUR_TEXTE)
+	_ecrire(texte if not texte.is_empty() else _texte_secondes(secondes), centre, 24, COULEUR_TEXTE)
 
 
 # Avec plusieurs roulades d'affilée (Plume du vent...) : un petit rond par roulade

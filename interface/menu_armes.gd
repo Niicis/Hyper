@@ -58,6 +58,8 @@ var coups_nouveaux := PackedStringArray()
 @onready var boite_emplacements: HBoxContainer = \
 	$Defilement/Centre/Panneau/Boite/PageArmes/Emplacements
 @onready var boite_coups: GridContainer = $Defilement/Centre/Panneau/Boite/PageArmes/Coups
+@onready var boite_speciales: GridContainer = \
+	$Defilement/Centre/Panneau/Boite/PageArmes/Speciales
 @onready var aide: Label = $Defilement/Centre/Panneau/Boite/Aide
 @onready var bouton_retirer: Button = $Defilement/Centre/Panneau/Boite/Actions/BoutonRetirer
 @onready var bouton_fermer: Button = $Defilement/Centre/Panneau/Boite/Actions/BoutonFermer
@@ -110,6 +112,7 @@ func _adapter_a_l_ecran() -> void:
 	largeur_contenu = minf(LARGEUR_MAX, Ecran.largeur() - MARGES)
 	boite.custom_minimum_size.x = largeur_contenu
 	boite_coups.columns = 1 if Ecran.est_etroit() else 2
+	boite_speciales.columns = boite_coups.columns
 	if visible:
 		_montrer_onglet(page_sorts.visible)
 
@@ -198,10 +201,22 @@ func _enregistrer(message: String) -> void:
 		if attaque != null:
 			combo.append(attaque)
 	Progression.definir_combo(arme, combo)
+	_recharger_arme_du_joueur()
+	_rafraichir.call_deferred(message)
+
+
+# Le joueur du hub reçoit tout de suite le nouveau réglage, s'il porte cette arme.
+func _recharger_arme_du_joueur() -> void:
 	var joueur := get_tree().get_first_node_in_group(&"joueur") as Joueur
 	if joueur != null and joueur.combat.arme_originale == arme:
 		joueur.combat.charger_arme()
-	_rafraichir.call_deferred(message)
+
+
+# Choisit l'attaque spéciale de l'arme (étape 214) : sauvegardée, et essayable tout de suite.
+func _choisir_speciale(speciale: SpecialeArme) -> void:
+	arme.choisir_speciale(speciale)
+	_recharger_arme_du_joueur()
+	_rafraichir.call_deferred("Attaque spéciale choisie : %s." % speciale.attaque.nom)
 
 
 # --- Affichage ----------------------------------------------------------------------
@@ -269,6 +284,13 @@ func _rafraichir(message: String) -> void:
 	_vider(boite_coups)
 	for coup in arme.coups:
 		boite_coups.add_child(_creer_carte_coup(coup, largeur_coup))
+
+	# Les attaques spéciales : celle de base (l'Estoc) et les autres (la Potion...).
+	_vider(boite_speciales)
+	var chemin_choisi := arme.speciale_choisie().resource_path
+	for speciale in arme.speciales_possibles():
+		var choisie := speciale.resource_path == chemin_choisi
+		boite_speciales.add_child(_creer_carte_speciale(speciale, choisie, largeur_coup))
 
 	aide.text = message
 	# Le focus revient sur l'emplacement choisi : on peut tout faire au clavier ou à la manette.
@@ -346,6 +368,25 @@ func _creer_carte_coup(coup: CoupDeblocable, largeur: float) -> CarteChoix:
 		carte.ajouter_ligne(attaque.description)
 	carte.choisie = dans_le_combo
 	carte.pressed.connect(_placer_coup.bind(attaque))
+	return carte
+
+
+# La carte d'une attaque spéciale : ce qu'elle fait et sa recharge. Choisie : cadre lumineux.
+func _creer_carte_speciale(speciale: SpecialeArme, choisie: bool, largeur: float) -> CarteChoix:
+	var carte := CarteChoix.new()
+	carte.custom_minimum_size.x = largeur
+	carte.rendre_compacte()
+	var attaque := speciale.attaque
+	var texte := speciale.description if not speciale.description.is_empty() else _decrire(attaque)
+	carte.remplir(
+		"SPÉCIALE CHOISIE" if choisie else "SPÉCIALE", speciale.icone, attaque.nom, texte,
+		COULEUR_CHOISIE if choisie else attaque.couleur_affichee()
+	)
+	if speciale.description.is_empty() and attaque.description != "":
+		carte.ajouter_ligne(attaque.description)
+	carte.ajouter_ligne(speciale.texte_recharge())
+	carte.choisie = choisie
+	carte.pressed.connect(_choisir_speciale.bind(speciale))
 	return carte
 
 

@@ -213,7 +213,7 @@ script = ExtResource("2_entree")
 categorie = "Personnages du hub"
 titre = "Le maître d'armes"
 icone = "⚔"
-texte = "Choisis ton arme, compose ton combo (les coups se débloquent en jouant) et ton sort de départ. Un « ! » au-dessus de lui (et « ⚔ ! » en haut à droite) : un nouveau coup t'attend."
+texte = "Choisis ton arme, compose ton combo (les coups se débloquent en jouant), choisis ton attaque spéciale (pour l'épée : l'Estoc ou la Potion) et ton sort de départ. Un « ! » au-dessus de lui (et « ⚔ ! » en haut à droite) : un nouveau coup t'attend."
 
 [sub_resource type="Resource" id="Entree_28"]
 script = ExtResource("2_entree")
@@ -419,7 +419,14 @@ titre = "Les plans de salle"
 icone = ""
 texte = "Les salles de combat et au trésor prennent l'une de 10 formes, tirée au hasard (sans reprendre les dernières vues) : la cour, la galerie, la croix, les alcôves, l'équerre, les murets, la nef, l'éboulis, le T et le vestibule. Chaque monde les habille à sa façon. Les boss se battent dans l'une de 3 grandes arènes, dégagées au milieu."
 
+[sub_resource type="Resource" id="Entree_57"]
+script = ExtResource("2_entree")
+categorie = "Les bases"
+titre = "La Potion"
+icone = "🧪"
+texte = "Une attaque spéciale de l'épée, à choisir chez le maître d'armes à la place de l'Estoc. Elle ne frappe pas : tu bois une potion qui te rend 50 PV. Elle se recharge en COUPS et non en secondes : il faut 25 coups de ton arme (combo ou attaque chargée) qui touchent un ennemi (sur le téléphone, le bouton affiche combien il en manque)."
+
 [resource]
 script = ExtResource("1_lexique")
 elements = Array[ExtResource("3_element")]([ExtResource("4_feu"), ExtResource("5_foudre"), ExtResource("6_vent"), ExtResource("7_eau"), ExtResource("9_vents_ardents"), ExtResource("10_njord"), ExtResource("11_aquafulgur"), ExtResource("12_supersub")])
-entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_54"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_52"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_55"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_53"), SubResource("Entree_41"), SubResource("Entree_42"), SubResource("Entree_43"), SubResource("Entree_44"), SubResource("Entree_45"), SubResource("Entree_46"), SubResource("Entree_47"), SubResource("Entree_48"), SubResource("Entree_49"), SubResource("Entree_50"), SubResource("Entree_56"), SubResource("Entree_51")])
+entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_15"), SubResource("Entree_54"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_52"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_31"), SubResource("Entree_55"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_53"), SubResource("Entree_41"), SubResource("Entree_42"), SubResource("Entree_43"), SubResource("Entree_44"), SubResource("Entree_45"), SubResource("Entree_46"), SubResource("Entree_47"), SubResource("Entree_48"), SubResource("Entree_49"), SubResource("Entree_50"), SubResource("Entree_56"), SubResource("Entree_51"), SubResource("Entree_57")])

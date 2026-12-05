@@ -28,6 +28,9 @@ const GROUPE_CIBLES: StringName = &"ennemis"
 # Angle de l'épée au repos (tenue sur le côté droit), en degrés.
 const ANGLE_REPOS: float = -70.0
 const COULEUR_CHARGE: Color = Color(1.0, 0.55, 0.1)
+# La couleur des soins (chiffres verts, éclat de la Potion).
+const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
+const COULEUR_RAPPEL: Color = Color(0.8, 0.8, 0.85)
 # Hauteur (m) d'où partent les projectiles, et distance devant le joueur.
 const HAUTEUR_TIR: float = 1.1
 const DISTANCE_TIR: float = 0.7
@@ -69,6 +72,9 @@ var demande_speciale: bool = false
 var en_charge: bool = false
 var charge: float = 0.0
 var recharge_speciale: float = 0.0
+# Spéciale qui se recharge en coups (la Potion, étape 214) : coups de l'arme qui touchent un
+# ennemi qu'il faut encore donner avant qu'elle soit prête (0 = prête).
+var coups_avant_speciale: int = 0
 # Les cibles déjà touchées par la frappe en cours (une seule fois chacune).
 var cibles_touchees: Array[Node3D] = []
 # La frappe en cours (0, puis 1... pour un coup à plusieurs frappes, ex. la Double entaille).
@@ -131,6 +137,9 @@ func charger_arme() -> void:
 	if arme_originale == null:
 		return
 	arme = arme_originale.copier()
+	# La spéciale choisie chez le maître d'armes (sinon celle de base : l'Estoc pour l'épée).
+	arme.equiper_speciale(arme_originale.speciale_choisie())
+	coups_avant_speciale = 0
 	var combo: Array[Attaque] = []
 	for attaque in Progression.combo_choisi(arme_originale):
 		combo.append(attaque.copier())
@@ -163,6 +172,10 @@ func _lire_commandes(delta: float) -> void:
 			return
 		if _peut_couper_le_combo():
 			demande_speciale = true
+		elif coups_avant_speciale > 0:
+			# Une spéciale qui se recharge en coups (la Potion) : on rappelle combien il en manque.
+			var texte := "Encore %d coup%s" % [coups_avant_speciale, "s" if coups_avant_speciale > 1 else ""]
+			ChiffreDegats.afficher_texte(joueur, texte, COULEUR_RAPPEL)
 
 	if Input.is_action_just_pressed("attaque"):
 		if etat == Etat.LIBRE:
@@ -214,7 +227,7 @@ func _attirer_pendant_charge() -> void:
 
 
 func _speciale_prete() -> bool:
-	return recharge_speciale <= 0.0 and arme.attaque_speciale != null
+	return recharge_speciale <= 0.0 and coups_avant_speciale <= 0 and arme.attaque_speciale != null
 
 
 # Vrai si l'attaque en cours est un coup du combo que la spéciale a le droit de couper.
@@ -238,7 +251,11 @@ func _lancer_speciale() -> void:
 	demande_suivante = false
 	demande_speciale = false
 	index_combo = 0
-	recharge_speciale = _duree_recharge_speciale()
+	# Recharge en coups qui touchent (la Potion) ou en secondes (l'Estoc...).
+	if arme.coups_recharge_speciale > 0:
+		coups_avant_speciale = _coups_recharge_speciale()
+	else:
+		recharge_speciale = _duree_recharge_speciale()
 	# Si un coup du combo se terminait, on le coupe net (comme la roulade).
 	joueur.elan = Vector3.ZERO
 	joueur.peut_tourner = true
@@ -268,8 +285,11 @@ func _lancer(attaque: Attaque, enchainable: bool, partie: Arme.Partie) -> void:
 	cibles_touchees.clear()
 	frappe_en_cours = 0
 	attaque_a_touche = false
-	# Les objets du joueur peuvent renforcer toute cette attaque (ex. la Force).
-	multiplicateur_degats = Objet.multiplicateur_attaque_lancee(joueur, false)
+	# Les objets du joueur peuvent renforcer toute cette attaque (ex. la Force). Une attaque
+	# sans dégâts (la Potion) ne dépense pas la Force.
+	multiplicateur_degats = 1.0
+	if attaque.degats > 0.0:
+		multiplicateur_degats = Objet.multiplicateur_attaque_lancee(joueur, false)
 	joueur.facteur_vitesse = attaque.facteur_deplacement
 	_changer_etat(Etat.PREPARATION)
 	attaque_lancee.emit(attaque)
@@ -304,6 +324,8 @@ func _avancer_attaque(delta: float) -> void:
 				# Le coup part : on fige l'orientation pendant qu'il frappe.
 				joueur.peut_tourner = false
 				_changer_etat(Etat.ACTIVE)
+				# La Potion : soin, statuts sur le joueur, zone sous ses pieds.
+				_effets_sur_le_lanceur(attaque)
 				# Un éclair sur les ennemis déjà marqués (Tourbillon de foudre).
 				if attaque.element_eclair != null:
 					_frapper_les_ennemis_marques(attaque.element_eclair)
@@ -360,6 +382,9 @@ func _passer_a_la_frappe_suivante(attaque: Attaque) -> void:
 
 
 func _toucher_les_cibles() -> void:
+	# Un coup sans portée (la Potion seule) ne frappe personne.
+	if attaque_en_cours.portee <= 0.0:
+		return
 	var direction := joueur.direction_regard()
 	# La zone peut être agrandie par un statut du joueur (Surcharge : × 2).
 	var echelle := _echelle_zone()
@@ -413,13 +438,16 @@ func _lancer_projectiles(attaque: Attaque) -> void:
 
 # Laisse au sol, autour du joueur, la zone de chaque élément de l'attaque qui en a une
 # (ex. le feu : une zone qui brûle les ennemis qui s'y trouvent).
-func _laisser_zones(attaque: Attaque) -> void:
+# « duree » : combien de temps elle reste (0 = la durée normale de la zone).
+func _laisser_zones(attaque: Attaque, duree: float = 0.0) -> void:
 	for element in attaque.elements:
 		if element.scene_zone == null:
 			continue
 		var zone := element.scene_zone.instantiate() as ZoneElement
 		zone.element = element
 		zone.source = joueur
+		if duree > 0.0:
+			zone.duree = duree
 		joueur.get_parent().add_child(zone)
 		zone.global_position = Vector3(joueur.global_position.x, 0.02, joueur.global_position.z)
 
@@ -462,6 +490,7 @@ func _quand_projectile_touche(cible: Node3D, lancer: Dictionary) -> void:
 # Une spéciale réglée ainsi (« Recharge Rendue Si Victoire », ex. l'Estoc de foudre) qui
 # achève l'ennemi est prête aussitôt.
 func quand_coup_porte(ennemi: Ennemi, coup: Coup) -> void:
+	compter_coup_pour_la_speciale(coup)
 	if coup.partie != Arme.Partie.SPECIALE or coup.attaque == null:
 		return
 	if not coup.attaque.recharge_rendue_si_victoire or ennemi.etat != Ennemi.Etat.MORT:
@@ -469,6 +498,39 @@ func quand_coup_porte(ennemi: Ennemi, coup: Coup) -> void:
 	if recharge_speciale > 0.0:
 		recharge_speciale = 0.0
 		ChiffreDegats.afficher_texte(joueur, "Spéciale prête !", coup.attaque.couleur_affichee())
+
+
+# Une spéciale qui se recharge en coups (la Potion) : chaque coup de l'arme (combo ou attaque
+# chargée, projectiles compris) qui touche un ennemi la rapproche d'être prête. (Appelée aussi
+# par le mannequin du hub.)
+func compter_coup_pour_la_speciale(coup: Coup) -> void:
+	if coups_avant_speciale <= 0:
+		return
+	if coup.partie != Arme.Partie.COMBO and coup.partie != Arme.Partie.CHARGEE:
+		return
+	coups_avant_speciale -= 1
+	if coups_avant_speciale == 0 and arme.attaque_speciale != null:
+		var speciale := arme.attaque_speciale
+		ChiffreDegats.afficher_texte(joueur, "%s prête !" % speciale.nom, speciale.couleur_affichee())
+
+
+# Ce que fait au joueur une attaque réglée pour cela (la Potion, étapes 214-215), au moment où
+# elle part : des points de vie rendus, des statuts posés sur lui (Régénération, Célérité...),
+# et la zone de ses éléments sous ses pieds (Potion de feu).
+func _effets_sur_le_lanceur(attaque: Attaque) -> void:
+	if attaque.soin_lanceur > 0.0:
+		var rendu := joueur.soigner(attaque.soin_lanceur)
+		if rendu > 0.0:
+			ChiffreDegats.afficher(joueur, rendu, COULEUR_SOIN)
+		EffetPonctuel.creer(
+			LanceurSort.SCENE_ECLAT_LANCER, joueur.get_parent(),
+			joueur.global_position + Vector3(0.0, 1.0, 0.0), 1.5, COULEUR_SOIN
+		)
+	for statut in attaque.statuts_lanceur:
+		if statut != null:
+			joueur.statuts.appliquer(statut, joueur)
+	if attaque.duree_zone_lanceur > 0.0:
+		_laisser_zones(attaque, attaque.duree_zone_lanceur)
 
 
 # Un éclair tombe du ciel sur chaque ennemi qui porte déjà l'élément (à n'importe quelle
@@ -490,7 +552,11 @@ func _frapper_les_ennemis_marques(element: Element) -> void:
 
 # De 0 (vient d'être lancée) à 1 (prête) : la recharge de l'attaque spéciale, pour l'affichage.
 func progression_recharge_speciale() -> float:
-	if arme == null or arme.recharge_speciale <= 0.0:
+	if arme == null:
+		return 1.0
+	if arme.coups_recharge_speciale > 0:
+		return clampf(1.0 - float(coups_avant_speciale) / _coups_recharge_speciale(), 0.0, 1.0)
+	if arme.recharge_speciale <= 0.0:
 		return 1.0
 	return clampf(1.0 - recharge_speciale / _duree_recharge_speciale(), 0.0, 1.0)
 
@@ -503,6 +569,11 @@ func _duree_charge() -> float:
 
 func _duree_recharge_speciale() -> float:
 	return arme.recharge_speciale * joueur.facteur_recharge
+
+
+# Les coups qui touchent nécessaires (la Potion : 25), moins avec les bonus « recharge ».
+func _coups_recharge_speciale() -> int:
+	return maxi(ceili(arme.coups_recharge_speciale * joueur.facteur_recharge), 1)
 
 
 # Distance de tir du combo (0 pour une arme de corps à corps) : sert à l'aide à la visée.

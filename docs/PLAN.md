@@ -137,6 +137,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Surcharge : zone des coups de l'arme 2 fois plus grande, illuminée de petits éclairs (étape 209).
   - [x] 2 salles de plus dans chaque monde : Ruines 8, Glacier 11, Crypte 11 (étape 212).
   - [x] Loterie : 3 nouveaux lots, Super bingo, Choix supplémentaire, Carte de fidélité (étape 213).
+  - [x] Maître d'armes : choix de l'attaque spéciale ; nouvelle spéciale de l'épée, la Potion (étape 214).
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

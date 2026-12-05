@@ -94,6 +94,21 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 L'estoc peut **couper le combo** : appuyé pendant un coup du combo, il part dès que ce coup a frappé ;
 appuyé juste après, il coupe la fin du coup (réglage « Spéciale coupe combo » de l'arme).
 
+**Attaque spéciale au choix (étape 214, demande du 05/12/2026)** : chez le maître d'armes, section
+« Attaque spéciale (une au choix) », on choisit la spéciale de l'arme (sauvegardé, par arme) :
+| Spéciale (épée) | Effet | Recharge |
+|---|---|---|
+| Estoc (de base) | bond de 4 m vers l'avant, 32,5 dégâts | 2,5 s |
+| 🧪 **Potion** | ne frappe pas : le héros boit une potion, **+50 PV** (éclat vert) | **25 coups qui touchent un ennemi** |
+- La recharge **en coups** compte les coups de l'arme (combo et attaque chargée, projectiles compris) qui
+  touchent un ennemi ; **un coup = un ennemi touché** (un coup qui touche 3 ennemis compte 3). Les sorts,
+  orbes et dégâts dans le temps ne comptent pas. Le mannequin du hub compte aussi (pour l'essayer).
+  Les bonus « recharge » réduisent le nombre de coups (arrondi au-dessus).
+- La Potion est prête en début de partie. « Potion prête ! » s'affiche quand elle se recharge ; appuyer
+  trop tôt affiche « Encore N coups ». Au tactile, le bouton Spéciale affiche le nombre de coups qui manquent.
+- La Potion est disponible **dès le départ** (pas de déblocage). L'arme de jet n'a pour l'instant que son Piège.
+- Données : `SpecialeArme` (`donnees/armes/epee/potion.tres`), liste `Arme.speciales`.
+
 ### Deuxième arme : l'arme de jet (`donnees/armes/jet.tres`)
 Une arme à distance : shurikens et kunai lancés dans la direction où l'on regarde.
 | Partie | Attaque | Dégâts | Description |

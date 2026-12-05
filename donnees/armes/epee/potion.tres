@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SpecialeArme" format=3 uid="uid://54g2hxjb8jbp"]
+
+[ext_resource type="Script" uid="uid://d2nslux2r5fay" path="res://systemes/combat/speciale_arme.gd" id="1_speciale"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+
+[sub_resource type="Resource" id="Attaque_potion"]
+script = ExtResource("2_attaque")
+nom = "Potion"
+description = "Rend 50 PV."
+degats = 0.0
+recul = 0.0
+portee = 0.0
+angle = 0.0
+duree_preparation = 0.2
+duree_active = 0.1
+duree_recuperation = 0.3
+soin_lanceur = 50.0
+facteur_deplacement = 0.5
+couleur = Color(0.35, 1, 0.55, 1)
+geste = 7
+
+[resource]
+script = ExtResource("1_speciale")
+sorte = &"potion"
+icone = "🧪"
+description = "Tu bois une potion : +50 PV."
+attaque = SubResource("Attaque_potion")
+coups_pour_recharge = 25

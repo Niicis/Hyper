@@ -15,6 +15,8 @@
 [ext_resource type="Resource" uid="uid://d14ahshlxumnp" path="res://donnees/armes/epee/retraite_tranchante.tres" id="15_retraite_tranchante"]
 [ext_resource type="Resource" uid="uid://b3sa6bjglu18g" path="res://donnees/armes/epee/coup_de_pommeau.tres" id="16_coup_de_pommeau"]
 [ext_resource type="Resource" uid="uid://cqfy7v8btudqp" path="res://donnees/armes/epee/traversee.tres" id="17_traversee"]
+[ext_resource type="Script" uid="uid://d2nslux2r5fay" path="res://systemes/combat/speciale_arme.gd" id="29_speciale"]
+[ext_resource type="Resource" uid="uid://54g2hxjb8jbp" path="res://donnees/armes/epee/potion.tres" id="30_potion"]
 
 [sub_resource type="Resource" id="Coup_taille"]
 script = ExtResource("3_coup_deblocable")
@@ -119,3 +121,4 @@ duree_charge = 0.45
 attaque_speciale = SubResource("Resource_estoc")
 recharge_speciale = 2.5
 speciale_coupe_combo = true
+speciales = Array[ExtResource("29_speciale")]([ExtResource("30_potion")])

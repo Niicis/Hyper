@@ -118,6 +118,18 @@ theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 8
 columns = 2
 
+[node name="TitreSpeciales" type="Label" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
+layout_mode = 2
+theme_type_variation = &"Section"
+theme_override_font_sizes/font_size = 20
+text = "Attaque spéciale (une au choix)"
+
+[node name="Speciales" type="GridContainer" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 8
+columns = 2
+
 [node name="PageSorts" type="VBoxContainer" parent="Defilement/Centre/Panneau/Boite"]
 visible = false
 layout_mode = 2

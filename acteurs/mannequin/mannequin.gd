@@ -38,6 +38,10 @@ func recevoir_coup(coup: Coup) -> void:
 	temps_flash = 0.12
 	# Comme sur un ennemi : micro-pause (et tremblement pour un gros coup).
 	Ressenti.quand_coup_porte(coup)
+	# Une spéciale qui se recharge en coups (la Potion) se recharge aussi sur le mannequin :
+	# on peut l'essayer au hub.
+	if coup.source is Joueur:
+		(coup.source as Joueur).combat.compter_coup_pour_la_speciale(coup)
 	total += coup.degats
 	temps_sans_coup = 0.0
 	# « %d » est remplacé par le nombre : "Total : 40".

@@ -3848,3 +3848,18 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   la 2e case ne compte que si les 1res sont égales (comme l'ordre alphabétique, lettre par lettre).
 - **Les données décident** : le menu ne connaît aucun objet par son nom ; il lit la liste de la
   Collectionneuse. Ajouter une ligne à cette liste suffit pour qu'un objet apparaisse dans le bon onglet.
+
+## Étape 208 : les dégâts de tous les sorts doublés
+
+**Ce qu'on a fait**
+- **Boule de feu** : 60 dégâts (au lieu de 30), et ses éclats (niveau 3) 24 au lieu de 12.
+- **Bourrasque** : 32 dégâts (niveau 2 : 64, puis 32 par souffle ; niveau 3 : 96, puis 64 par souffle).
+- **Torrent** : 30 dégâts par jet, à tous les niveaux.
+- La Surcharge ne fait pas de dégâts elle-même : rien à doubler. Les gouttes qui jaillissent des orbes
+  (Torrent niveau 3) viennent du Mouillé, partagé avec d'autres effets : elles ne changent pas.
+
+**Notions apprises**
+- **Les chiffres sont dans les données** : on n'a touché à aucun script, seulement la ligne `degats = ...`
+  de chaque fichier de sort (`donnees/sorts/*.tres`). C'est l'intérêt d'une architecture « data-driven ».
+- **Une attaque peut en contenir d'autres** : un sort de niveau 3 décrit son coup principal, mais aussi ses
+  éclats ou ses souffles d'écho, chacun avec ses propres dégâts : il faut penser à tous les doubler.

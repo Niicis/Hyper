@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_eclat"]
 script = ExtResource("2_attaque")
 nom = "Éclat de feu"
-degats = 12.0
+degats = 24.0
 recul = 3.0
 portee = 0.4
 angle = 40.0
@@ -29,7 +29,7 @@ couleur = Color(1, 0.42, 0.12, 1)
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
 nom = "Boule de feu"
-degats = 30.0
+degats = 60.0
 recul = 6.0
 portee = 0.6
 angle = 40.0

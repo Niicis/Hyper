@@ -133,6 +133,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Objet vent Voile du zéphyr : invulnérabilité de la roulade +50 % (étape 205).
   - [x] Collectionneuse rangée en onglets (Armes, Sorts, Objets) et sous-onglets par élément (étape 206).
   - [x] Collectionneuse : onglet « À acheter », Voile du zéphyr et Larme d'ondine à débloquer (étape 207).
+  - [x] Dégâts de tous les sorts doublés (étape 208).
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
 nom = "Bourrasque"
-degats = 16.0
+degats = 32.0
 recul = 8.0
 portee = 5.0
 angle = 70.0

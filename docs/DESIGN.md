@@ -153,9 +153,9 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   sable, les sorts restent dans la liste pour les tester.
 | Sort | Effet | Recharge |
 |---|---|---|
-| 🔥 **Boule de feu** | Projectile qui explose à l'impact : **30 dégâts** (20 avant l'étape 89) et brûlure dans un rayon de 2,5 m | **12 s** (4 avant l'étape 89) |
-| 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : 16 dégâts (8 avant l'étape 203 : dégâts doublés à tous les niveaux, demande du 05/12/2026) et très fort recul. **Dissipe les projectiles ennemis** présents dans le cône. **Étape 155** : se lance **à tout moment**, même pendant une roulade, une attaque ou une spéciale, **sans les couper** (pas quand on est étourdi) | 5 s |
-| 💧 **Torrent** | Jet d'eau : **15 dégâts** (10 avant l'étape 198) et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | 4 s |
+| 🔥 **Boule de feu** | Projectile qui explose à l'impact : **60 dégâts** (30 avant l'étape 208 : dégâts de tous les sorts doublés, demande du 05/12/2026 ; 20 avant l'étape 89) et brûlure dans un rayon de 2,5 m | **12 s** (4 avant l'étape 89) |
+| 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : **32 dégâts** (16 avant l'étape 208, 8 avant l'étape 203 : dégâts doublés deux fois, demandes du 05/12/2026) et très fort recul. **Dissipe les projectiles ennemis** présents dans le cône. **Étape 155** : se lance **à tout moment**, même pendant une roulade, une attaque ou une spéciale, **sans les couper** (pas quand on est étourdi) | 5 s |
+| 💧 **Torrent** | Jet d'eau : **30 dégâts** (15 avant l'étape 208, 10 avant l'étape 198) et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | 4 s |
 | 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 5 s** (le personnage prend une teinte violette). Depuis l'étape 102, pendant la Surcharge, **chaque coup pose 1 charge de foudre en plus** (ou la foudre, si le coup n'en avait pas). Depuis l'étape 127 (demande du 02/12/2026), **tous les coups gagnent 10 % de la vitesse de déplacement en dégâts** : dégâts × (1 + 0,1 × vitesse par rapport à la normale) ; ex. +30 % de vitesse → +13 % de dégâts (niveau 3 : +14 % ; plus avec l'Agilité ou la Fureur) | 16 s (12 avant l'étape 56) |
 - **Images** : chaque sort et chaque objet a un **emoji** (cartes, menus, bouton tactile du sort).
 - **Niveaux des sorts** (étapes 58 à 62, demandés le 30/11/2026) : niveau 2 au niveau 10 du joueur, niveau 3 au
@@ -163,9 +163,9 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 
   | Sort | Niveau 2 | Niveau 3 |
   |---|---|---|
-  | 🔥 Boule de feu | **2 boules en plus tournent** autour de la première (1,1 m) | En plus : **explosion plus grande** (3,5 m au lieu de 2,5), **zone de feu** au sol (3 s), et chaque boule **se divise en 3 éclats** (12 dégâts depuis l'étape 89, petite explosion) qui s'éloignent de la cible (ils ne se divisent pas) |
+  | 🔥 Boule de feu | **2 boules en plus tournent** autour de la première (1,1 m) | En plus : **explosion plus grande** (3,5 m au lieu de 2,5), **zone de feu** au sol (3 s), et chaque boule **se divise en 3 éclats** (24 dégâts depuis l'étape 208, 12 avant ; petite explosion) qui s'éloignent de la cible (ils ne se divisent pas) |
   | 🌩 Surcharge | Vitesse d'attaque **+40 %** (au lieu de 30) ; chaque ennemi vaincu pendant l'effet le **prolonge de 1 s** | Attaque **+50 %**, déplacement **+40 %** ; chaque ennemi vaincu le **prolonge de 2 s** |
-  | 💨 Bourrasque | Vent sur **180°**, **200 %** des dégâts (16) ; puis le vent **souffle encore 2 fois** (1 par seconde, devant le joueur, 100 % = 8 dégâts, dissipe aussi les projectiles) | Vent sur **160°**, **300 %** (24) ; puis **3 souffles** (1 par seconde, 200 % = 16) |
+  | 💨 Bourrasque | Vent sur **180°**, **200 %** des dégâts (64 depuis l'étape 208) ; puis le vent **souffle encore 2 fois** (1 par seconde, devant le joueur, 100 % = 32 dégâts, dissipe aussi les projectiles) | Vent sur **160°**, **300 %** (96) ; puis **3 souffles** (1 par seconde, 200 % = 64) |
   | 💧 Torrent | **2 cumuls** de Mouillé par jet ; **1 orbe d'eau derrière** le joueur au lancer, et **2 à côté de l'ennemi touché** | **4 cumuls** ; 1 orbe derrière, **3 autour** de l'ennemi touché ; **3 s après chaque lancer, toutes les orbes d'eau explosent**, chacune en **3 gouttes** (6 dégâts) vers les ennemis les plus proches |
 
 ### Objets

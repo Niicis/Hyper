@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
 nom = "Torrent"
-degats = 15.0
+degats = 30.0
 recul = 5.0
 portee = 0.6
 angle = 40.0

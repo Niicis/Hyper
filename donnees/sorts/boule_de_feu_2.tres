@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
 nom = "Boule de feu"
-degats = 30.0
+degats = 60.0
 recul = 6.0
 portee = 0.6
 angle = 40.0

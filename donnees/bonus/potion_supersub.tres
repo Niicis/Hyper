@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BonusPotion" format=3 uid="uid://xage1tema46f"]
+
+[ext_resource type="Script" uid="uid://dvpeo0ldgt081" path="res://systemes/progression/bonus_potion.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://baynq5r784lrj" path="res://donnees/elements/supersub.tres" id="2_element"]
+[ext_resource type="Resource" uid="uid://bgrqacf8ysi0l" path="res://donnees/bonus/supersub_speciale.tres" id="3_estoc"]
+[ext_resource type="Resource" uid="uid://hhibhfr71pcf" path="res://donnees/statuts/celerite.tres" id="4_statut"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_element")
+partie = 2
+cumuls_en_plus_dernier_coup = 1
+remplace = ExtResource("3_estoc")
+statut_joueur = ExtResource("4_statut")
+rayon_poussee = 4.0
+nom = "Potion Supersub"
+description = "La Potion porte le vent ET la foudre : +50 PV, Célérité (+20 % de vitesse pendant 5 s), et les ennemis autour de toi sont repoussés (2 charges de foudre)."
+couleur = Color(0.7, 1, 0.85, 1)

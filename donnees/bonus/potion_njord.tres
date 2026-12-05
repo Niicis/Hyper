@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BonusPotion" format=3 uid="uid://bsxxb36ftql6l"]
+
+[ext_resource type="Script" uid="uid://dvpeo0ldgt081" path="res://systemes/progression/bonus_potion.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://drs7dhl7rxkjq" path="res://donnees/elements/njord.tres" id="2_element"]
+[ext_resource type="Resource" uid="uid://dsp10555witjw" path="res://donnees/bonus/njord_speciale.tres" id="3_estoc"]
+[ext_resource type="Resource" uid="uid://m0otao3i7uf5" path="res://donnees/statuts/regeneration.tres" id="4_statut"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_element")
+partie = 2
+cumuls_en_plus_dernier_coup = 1
+remplace = ExtResource("3_estoc")
+statut_joueur = ExtResource("4_statut")
+rayon_poussee = 4.0
+nom = "Potion de Njord"
+description = "La Potion porte l'eau ET le vent : +50 PV, Régénération (2 PV/s pendant 10 s), et les ennemis autour de toi sont repoussés (2 Mouillé)."
+couleur = Color(0.3, 0.6, 1, 1)

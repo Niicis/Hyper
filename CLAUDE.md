@@ -178,6 +178,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `CombatJoueur.coups_avant_speciale`, `compter_coup_pour_la_speciale(coup)` (aussi par le mannequin).
   Effets sur le lanceur d'une attaque (Potion) : `Attaque.soin_lanceur`, `statuts_lanceur`, `duree_zone_lanceur`
   (`CombatJoueur._effets_sur_le_lanceur()`, quand le coup part) ; une attaque de portée 0 ne frappe personne.
+  Cartes de la spéciale selon sa sorte (étape 215) : `BonusElement.sorte_de_speciale()` (vide) doit valoir
+  `Arme.sorte_speciale` (filtré dans `BonusElement.est_disponible`) ; `BonusPotion extends BonusElement`
+  (`remplace` = la carte de l'Estoc, `statut_joueur`, `duree_zone`, `rayon_poussee` ; « potion »).
+  Prérequis : `Bonus._prises_de()` compte aussi `bonus_remplace()` ; texte via `nom_dans_prerequis()`.
+  `Statut.soin_par_seconde` (Régénération, soin par `Statuts._soigner_porteur()`) ; Célérité = `facteur_vitesse`.
+  Un coup à 0 dégât n'affiche pas de chiffre (`Ennemi.recevoir_coup`).
 - Les ressources (`epee.tres`, attaques des ennemis) sont partagées entre toutes les instances :
   le joueur travaille sur une copie de son arme (`Arme.copier()`, appelée dans `combat_joueur.gd`).
 - Chaîne des synergies : `Attaque.elements` -> `Coup.elements` -> la cible (composant `Statuts`)

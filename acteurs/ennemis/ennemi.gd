@@ -515,7 +515,9 @@ func recevoir_coup(coup: Coup) -> void:
 	dernier_attaquant = coup.source
 	if coup.source is Joueur:
 		Statistiques.noter_coup_porte(coup)
-	ChiffreDegats.afficher(self, coup.degats, Color.WHITE)
+	# (Un coup sans dégâts, ex. la poussée de la Potion de vent : pas de « 0 » affiché.)
+	if coup.degats > 0.0:
+		ChiffreDegats.afficher(self, coup.degats, Color.WHITE)
 	temps_flash = 0.12
 	# Son modèle accuse le coup, s'il n'est pas en train d'attaquer.
 	if modele_anime != null and etat == Etat.POURSUITE:

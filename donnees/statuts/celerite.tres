@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://hhibhfr71pcf"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Célérité"
+tag = &"celerite"
+couleur = Color(0.7, 0.6, 1, 1)
+duree = 5.0
+facteur_vitesse = 1.2
+cumuls_max = 1

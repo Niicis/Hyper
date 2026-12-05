@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BonusPotion" format=3 uid="uid://dj3enkpjrdw1w"]
+
+[ext_resource type="Script" uid="uid://dvpeo0ldgt081" path="res://systemes/progression/bonus_potion.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="2_element"]
+[ext_resource type="Resource" uid="uid://uxmhi3obwq" path="res://donnees/bonus/vent_speciale.tres" id="3_estoc"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_element")
+partie = 2
+remplace = ExtResource("3_estoc")
+rayon_poussee = 4.0
+nom = "Potion de vent"
+description = "La Potion rend 50 PV et repousse tous les ennemis autour de toi."
+couleur = Color(0.7, 1, 0.85, 1)

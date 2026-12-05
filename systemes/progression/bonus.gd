@@ -85,7 +85,7 @@ func element_du_bonus() -> Element:
 # Le joueur a-t-il pris, pendant cette partie, les bonus qu'il faut avant celui-ci ?
 # (Voir le groupe « Prérequis » de l'Inspecteur.)
 func prerequis_remplis(joueur: Joueur) -> bool:
-	if bonus_requis != null and joueur.bonus_obtenus.count(bonus_requis) < prises_requises:
+	if bonus_requis != null and _prises_de(joueur, bonus_requis) < prises_requises:
 		return false
 	if element_des_bonus_requis != null:
 		if niveau_element(joueur, element_des_bonus_requis) < nombre_bonus_element_requis:
@@ -95,6 +95,28 @@ func prerequis_remplis(joueur: Joueur) -> bool:
 		if pris in bonus_incompatibles or self in pris.bonus_incompatibles:
 			return false
 	return true
+
+
+# Combien de fois le joueur a pris ce bonus. Une carte qui en remplace une autre compte comme
+# elle (étape 215 : la Potion de vent compte comme l'Estoc de vent, voir BonusPotion.remplace).
+static func _prises_de(joueur: Joueur, requis: Bonus) -> int:
+	var prises := 0
+	for pris in joueur.bonus_obtenus:
+		if pris == requis or pris.bonus_remplace() == requis:
+			prises += 1
+	return prises
+
+
+# La carte que celle-ci remplace (null le plus souvent ; une Potion élémentaire : l'Estoc du
+# même élément). Les classes filles peuvent remplacer cette fonction.
+func bonus_remplace() -> Bonus:
+	return null
+
+
+# Le nom de ce bonus dans la ligne « Débloqué par » d'une autre carte (ex. « 💨 Estoc de vent
+# ou sa Potion »). Les classes filles peuvent remplacer cette fonction.
+func nom_dans_prerequis() -> String:
+	return nom_avec_icone()
 
 
 # Le NIVEAU d'un élément pour le joueur : chaque carte de cet élément prise pendant la partie
@@ -129,7 +151,7 @@ static func combinaison_debloquee(joueur: Joueur, element: Element) -> bool:
 func texte_prerequis() -> String:
 	var morceaux := PackedStringArray()
 	if bonus_requis != null:
-		var texte := bonus_requis.nom_avec_icone()
+		var texte := bonus_requis.nom_dans_prerequis()
 		if prises_requises > 1:
 			texte += " × %d" % prises_requises
 		morceaux.append(texte)

@@ -361,11 +361,14 @@ func _physics_process(delta: float) -> void:
 		if actif == null:
 			continue  # déjà retiré (le personnage est peut-être mort entre-temps)
 		actif.temps_restant -= delta
-		if actif.statut.degats_par_seconde > 0.0:
+		if actif.statut.degats_par_seconde > 0.0 or actif.statut.soin_par_seconde > 0.0:
 			actif.temps_avant_degats -= delta
 			if actif.temps_avant_degats <= 0.0:
 				actif.temps_avant_degats += INTERVALLE_DEGATS
-				_infliger_degats(actif)
+				if actif.statut.degats_par_seconde > 0.0:
+					_infliger_degats(actif)
+				if actif.statut.soin_par_seconde > 0.0:
+					_soigner_porteur(actif)
 		if actif.temps_restant <= 0.0 or _perd_un_cumul(actif, delta):
 			_retirer(tag)
 	_mettre_a_jour_textes()
@@ -403,6 +406,16 @@ func _infliger_degats(actif: StatutActif) -> void:
 		# Un malus du joueur qui agit sur un ennemi : ses objets peuvent réagir (ex. la Sangsue).
 		if is_instance_valid(actif.source) and actif.source is Joueur and porteur is Ennemi:
 			Objet.notifier_statut_agit(actif.source as Joueur, porteur as Ennemi, actif.statut, montant)
+
+
+# Un statut qui soigne (Régénération) : le joueur qui le porte regagne des points de vie.
+func _soigner_porteur(actif: StatutActif) -> void:
+	var joueur := get_parent() as Joueur
+	if joueur == null:
+		return
+	var rendu := joueur.soigner(actif.statut.soin_par_seconde * INTERVALLE_DEGATS)
+	if rendu > 0.0:
+		ChiffreDegats.afficher(joueur, rendu, actif.statut.couleur)
 
 
 # Prolonge un statut actif de quelques secondes (ex. la Surcharge, à chaque ennemi vaincu).

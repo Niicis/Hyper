@@ -3988,3 +3988,23 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   les coups se comptent à chaque fois qu'un coup touche (un « crochet » appelé par l'ennemi touché).
 - **Sauvegarder un choix par son chemin de fichier** : c'est ce qui reste stable d'une partie à l'autre
   (d'où la règle : ne plus déplacer ce fichier).
+
+## Étape 215 : les potions élémentaires
+
+**Ce qu'on a fait**
+- Avec la Potion comme spéciale, les cartes d'élément de la spéciale deviennent des **potions** :
+  🔥 zone de feu sous toi (10 s), 💧 Régénération (2 PV/s pendant 10 s), ⚡ Célérité (+20 % de vitesse, 5 s),
+  💨 les ennemis autour de toi sont repoussés. Les combinaisons (Njord, Supersub, Vents ardents) font les deux.
+- Les cartes de l'Estoc ne sont plus proposées avec la Potion (et inversement). Coupe-vent et Pas de l'éclair,
+  qui demandaient un Estoc, acceptent aussi sa Potion.
+- Deux nouveaux statuts sur le joueur : **Régénération** (un statut qui soigne, nouveau réglage
+  « Soin Par Seconde ») et **Célérité**.
+
+**Notions apprises**
+- **Une classe fille qui ajoute des effets** : `BonusPotion extends BonusElement`. `super(joueur)` fait d'abord
+  tout ce que fait une carte d'élément (poser l'élément), puis on ajoute les effets de la potion.
+- **Remplacer une fonction pour changer un comportement** : `sorte_de_speciale()` renvoie « » pour une carte
+  d'Estoc et « potion » pour une carte de potion ; la même règle (« la carte doit être de la même sorte que la
+  spéciale équipée ») choisit alors les bonnes cartes, sans liste à tenir à jour.
+- **Un « 0 » qu'on n'affiche pas** : la poussée de la Potion de vent est un coup sans dégâts ; l'ennemi
+  n'affiche un chiffre que si les dégâts sont plus grands que 0.

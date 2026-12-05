@@ -16,6 +16,9 @@ extends Resource
 @export_group("Effets")
 ## Dégâts infligés chaque seconde tant que le statut dure (0 = aucun).
 @export var degats_par_seconde: float = 0.0
+## Points de vie RENDUS par seconde au joueur qui porte ce statut (ex. Régénération de la
+## Potion d'eau : 2). Comme les dégâts, ils arrivent une fois par seconde. Étape 215.
+@export var soin_par_seconde: float = 0.0
 ## Si vrai, la cible ne peut plus bouger ni attaquer.
 @export var immobilise: bool = false
 ## Après ce statut, un ENNEMI y « résiste » (ne peut plus le recevoir) pendant ce temps, en

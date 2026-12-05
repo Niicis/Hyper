@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BonusPotion" format=3 uid="uid://2tvx2qjogooi"]
+
+[ext_resource type="Script" uid="uid://dvpeo0ldgt081" path="res://systemes/progression/bonus_potion.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="2_element"]
+[ext_resource type="Resource" uid="uid://dpkv87jxkkmx2" path="res://donnees/bonus/feu_speciale.tres" id="3_estoc"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_element")
+partie = 2
+remplace = ExtResource("3_estoc")
+duree_zone = 10.0
+nom = "Potion de feu"
+description = "La Potion rend 50 PV et laisse une zone de feu sous toi pendant 10 s."
+couleur = Color(1, 0.42, 0.12, 1)

@@ -52,8 +52,26 @@ func categorie() -> String:
 
 # Les cartes d'un élément combiné (Vents ardents) ne sont proposées qu'une fois la combinaison
 # débloquée : niveau 10 dans chacun de ses éléments (voir Bonus.combinaison_debloquee).
+# Les cartes de la spéciale dépendent de la spéciale choisie (étape 215) : celles de l'Estoc
+# pour une attaque, celles de la Potion (BonusPotion) pour la Potion.
 func est_disponible(joueur: Joueur) -> bool:
+	if partie == Arme.Partie.SPECIALE and joueur != null and joueur.combat.arme != null:
+		if joueur.combat.arme.sorte_speciale != sorte_de_speciale():
+			return false
 	return element == null or combinaison_debloquee(joueur, element)
+
+
+# La sorte de spéciale pour laquelle cette carte est faite : vide = une attaque (l'Estoc...).
+# BonusPotion renvoie « potion ».
+func sorte_de_speciale() -> StringName:
+	return &""
+
+
+# Dans la ligne « Débloqué par » (ex. Coupe-vent) : la carte de l'Estoc, ou celle de la Potion.
+func nom_dans_prerequis() -> String:
+	if partie == Arme.Partie.SPECIALE:
+		return "%s ou sa Potion" % nom_avec_icone()
+	return nom_avec_icone()
 
 
 # Le prérequis écrit sur la carte, avec celui de la combinaison s'il y en a une.

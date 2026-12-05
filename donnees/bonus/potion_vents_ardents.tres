@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BonusPotion" format=3 uid="uid://bmb4p2y2w1wra"]
+
+[ext_resource type="Script" uid="uid://dvpeo0ldgt081" path="res://systemes/progression/bonus_potion.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://r0cco7x17ahs" path="res://donnees/elements/vents_ardents.tres" id="2_element"]
+[ext_resource type="Resource" uid="uid://c2vqfdio5asuv" path="res://donnees/bonus/vents_ardents_speciale.tres" id="3_estoc"]
+
+[resource]
+script = ExtResource("1_script")
+element = ExtResource("2_element")
+partie = 2
+cumuls_en_plus_dernier_coup = 1
+remplace = ExtResource("3_estoc")
+duree_zone = 10.0
+rayon_poussee = 4.0
+nom = "Potion ardente"
+description = "La Potion porte le feu ET le vent : +50 PV, une zone de feu sous toi (10 s), et les ennemis autour de toi sont repoussés (2 Brûlures)."
+couleur = Color(1, 0.42, 0.12, 1)

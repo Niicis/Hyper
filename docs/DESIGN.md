@@ -585,6 +585,23 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   - **Tourbillon de foudre** (attaque chargée) : quand elle part, un **éclair** tombe sur **tous les ennemis
     qui ont déjà au moins 1 charge de foudre**, à n'importe quelle distance, et leur ajoute **1 charge**
     (sans dégâts ; à 5 charges, l'ennemi est étourdi comme d'habitude).
+- **Potions élémentaires (étape 215, demande du 05/12/2026)** : quand la spéciale choisie est la **Potion**,
+  les cartes d'élément de la spéciale sont **remplacées** par des cartes « Potion » (les cartes de l'Estoc ne
+  sont plus proposées, et inversement). La Potion rend toujours ses **50 PV**, puis :
+  | Carte | Effet en plus quand on boit |
+  |---|---|
+  | 🔥 Potion de feu | une **zone de feu** sous le joueur pendant **10 s** (elle brûle les ennemis ; les objets de zone de feu marchent) |
+  | 💧 Potion d'eau | **Régénération** : **2 PV par seconde** pendant **10 s** (20 PV en tout) |
+  | ⚡ Potion de foudre | **Célérité** : **+20 % de vitesse de déplacement** pendant **5 s** |
+  | 💨 Potion de vent | les ennemis à **4 m** autour du joueur sont **repoussés** (coup sans dégâts, qui porte le vent) |
+  | Potion de Njord (eau + vent) | Régénération + poussée ; les ennemis repoussés sont **mouillés** (2 Mouillé) |
+  | Potion Supersub (vent + foudre) | Célérité + poussée ; **2 charges de foudre** aux ennemis repoussés |
+  | Potion ardente (feu + vent) | zone de feu + poussée ; **2 Brûlures** aux ennemis repoussés |
+  - Plusieurs cartes Potion se cumulent (ex. Potion d'eau + Potion de vent : Régénération + poussée qui mouille).
+  - Elles comptent pour le **niveau d'élément** comme les cartes de l'Estoc. Une carte qui demande un Estoc
+    (**Coupe-vent** : Estoc de vent ; **Pas de l'éclair** : Estoc de foudre) accepte aussi **sa Potion**
+    (« Débloqué par : 💨 Estoc de vent ou sa Potion »).
+  - Données : `BonusPotion` (`donnees/bonus/potion_*.tres`), statuts `regeneration.tres`, `celerite.tres`.
 - **Réaction feu + foudre : aucune pour l'instant**, reportée au peaufinage (`docs/PEAUFINAGE.md`).
 - **Réactions élémentaires (étape 157, demande du 03/12/2026)** : un coup d'un élément sur un ennemi qui porte
   beaucoup de cumuls d'un statut **consomme** ces cumuls et fait apparaître un effet. Toujours actives à

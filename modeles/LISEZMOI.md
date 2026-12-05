@@ -27,6 +27,9 @@
   - `oreilles_loup.glb` : deux oreilles pointues faites pour le jeu, posées sur la tête du barbare
     (Loup-garou) par la fiche (`objet_tete`, os `head`).
   - Préparés par `outils/modeles/preparer_creatures.py` (mis en mètres, animations triées, repeints).
+    `golem.glb` et `oreilles_loup.glb` n'ont pas d'image (donc pas de coordonnées de texture) : leurs
+    `.import` ont `meshes/ensure_tangents=false` (sinon Godot affiche « UVs are required to generate
+    tangents »).
 
 Ces modèles sont provisoires : ils seront remplacés par ceux faits dans Blender.
 

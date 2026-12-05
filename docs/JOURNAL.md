@@ -3754,3 +3754,20 @@ corrige tout : `emission_operator = EMISSION_OP_MULTIPLY`. Les salles (Ruines, C
 profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Notion** : lire le code de Godot lui-même (il est public) quand un réglage ne fait pas ce qu'on
   croit : la formule de la lueur y est écrite noir sur blanc.
+
+## Étape 203 : réglages (bouton Pause, Fureur, Bourrasque, Roulade tempête)
+
+**Ce qu'on a fait**
+- Pendant une montée de niveau (et tout écran de choix), le bouton du **menu Pause** est maintenant un
+  rond « II » **en haut à droite**, à la même place qu'en jeu (avant : un bouton sous les cartes).
+- Le **Loup-garou** (boss du Glacier) gagne **1 cumul de Fureur** par loup vaincu, au lieu de 2.
+- La **Bourrasque** fait **deux fois plus de dégâts** à tous ses niveaux (16, puis 32 et 48 ; ses
+  souffles suivants aussi).
+- La **Roulade tempête** va **1,5 fois plus loin** (6 m) au lieu de 2 fois.
+
+**Notions apprises**
+- **Les ancres** (`anchor_left`, `anchor_right`...) : elles accrochent un bouton à un bord de l'écran.
+  Ancré à droite (1,0) avec des décalages négatifs (`offset_left = -74`), le bouton reste collé au coin
+  haut-droit, quelle que soit la largeur de l'écran.
+- **Une variante du thème** (`BoutonRond`) : un style de bouton rond (coins arrondis à la moitié de sa
+  taille) rangé dans le thème, réutilisable par n'importe quel bouton via `theme_type_variation`.

@@ -1,7 +1,7 @@
 # objet_roulade_repousse.gd
 # Objet de roulade : les ennemis que le joueur traverse en roulant sont repoussés
 # sur les côtés (une seule fois chacun par roulade). La roulade peut aussi aller plus loin
-# (ex. la « Roulade tempête » : 2 fois plus loin, depuis l'étape 95).
+# (ex. la « Roulade tempête » : 1,5 fois plus loin, depuis l'étape 203).
 class_name ObjetRouladeRepousse
 extends Objet
 

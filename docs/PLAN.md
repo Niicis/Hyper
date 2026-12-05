@@ -126,6 +126,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     vestibule) dans les 3 mondes, et 2 nouvelles arènes de boss aérées (étape 201).
   - [x] Hub agrandi et rond : clairière en ruines, statue en or du héros, un décor propre à chaque
     personnage (étape 202).
+  - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
+    loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

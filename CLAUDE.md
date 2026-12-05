@@ -386,7 +386,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Thème des menus : `interface/theme_grimoire.tres` (réglage du projet `gui/theme/custom`) : polices
   `interface/polices/texte.ttf`, `texte_gras.ttf` (boutons), `titres.ttf` (emojis en secours), panneaux
   (`PanelContainer`), boutons, onglets, barres. Variantes (`theme_type_variation`) : `Titre`, `SousTitre`,
-  `Section` (titres de section), `Explication` (texte d'aide), `BoutonPrincipal`. Un nouveau menu : PAS de
+  `Section` (titres de section), `Explication` (texte d'aide), `BoutonPrincipal`, `BoutonRond` (rond « II »
+  du menu Pause sur l'écran de choix, en haut à droite comme le bouton tactile). Un nouveau menu : PAS de
   `theme_override_styles/panel` ni de couleur de texte « en dur » : utiliser le thème et ses variantes.
   Cartes de choix du HUD : `CarteChoix extends PanelContainer` (`interface/carte_choix.gd`, signal `pressed`,
   `disabled`, `remplir(categorie, icone, nom, texte, couleur, couleur_bis)`, `ajouter_ligne(texte, variation)`,

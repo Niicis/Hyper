@@ -43,7 +43,8 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
   Option « Aide à la visée (tactile) » dans le menu Pause, onglet « Options », sauvegardée.
 - **Menu Pause** : Échap, Start, ou le bouton « II » en haut à droite au tactile. Depuis l'étape 193
   (demande du 05/12/2026), il s'ouvre aussi **pendant le choix d'un bonus** (Échap, Start ou le bouton
-  « Menu Pause » sous les cartes), pour consulter son inventaire ; en le fermant, on revient au choix.
+  « II » en haut à droite, à la même place qu'en jeu depuis l'étape 203), pour consulter son inventaire ;
+  en le fermant, on revient au choix.
   Un 3e onglet, **« Lexique »** (étape 116, 02/12/2026) : tout ce qu'il faut savoir, par catégories (les bases,
   éléments, statuts, salles, événements, personnages du hub, bonus et objets). Les éléments y sont expliqués à
   partir de leur fichier ; le reste est écrit dans `donnees/lexique.tres`, **complété à chaque nouveauté**.
@@ -153,7 +154,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | Sort | Effet | Recharge |
 |---|---|---|
 | 🔥 **Boule de feu** | Projectile qui explose à l'impact : **30 dégâts** (20 avant l'étape 89) et brûlure dans un rayon de 2,5 m | **12 s** (4 avant l'étape 89) |
-| 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : 8 dégâts et très fort recul. **Dissipe les projectiles ennemis** présents dans le cône. **Étape 155** : se lance **à tout moment**, même pendant une roulade, une attaque ou une spéciale, **sans les couper** (pas quand on est étourdi) | 5 s |
+| 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : 16 dégâts (8 avant l'étape 203 : dégâts doublés à tous les niveaux, demande du 05/12/2026) et très fort recul. **Dissipe les projectiles ennemis** présents dans le cône. **Étape 155** : se lance **à tout moment**, même pendant une roulade, une attaque ou une spéciale, **sans les couper** (pas quand on est étourdi) | 5 s |
 | 💧 **Torrent** | Jet d'eau : **15 dégâts** (10 avant l'étape 198) et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | 4 s |
 | 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 5 s** (le personnage prend une teinte violette). Depuis l'étape 102, pendant la Surcharge, **chaque coup pose 1 charge de foudre en plus** (ou la foudre, si le coup n'en avait pas). Depuis l'étape 127 (demande du 02/12/2026), **tous les coups gagnent 10 % de la vitesse de déplacement en dégâts** : dégâts × (1 + 0,1 × vitesse par rapport à la normale) ; ex. +30 % de vitesse → +13 % de dégâts (niveau 3 : +14 % ; plus avec l'Agilité ou la Fureur) | 16 s (12 avant l'étape 56) |
 - **Images** : chaque sort et chaque objet a un **emoji** (cartes, menus, bouton tactile du sort).
@@ -212,7 +213,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 🌑 Siphon (étape 165, demande du 03/12/2026) | Combo | Le **3e coup du combo** donne l'**Aspiration** (2 s) à l'ennemi touché | 70 |
 | 🌀 Œil du cyclone | Élémentaire | (Vent : recul +50 % jusqu'à l'étape 164, retiré à la demande du 03/12/2026.) **Étape 155** : un ennemi que le joueur déplace et qui heurte aussitôt un mur ou un autre ennemi est **Sonné 0,5 s** (immobilisé ; à part de l'Étourdi : ni bloqué par sa résistance de 10 s, ni ne la déclenche) | 60 |
 | 👢 Bottes de braise | Roulade | La roulade laisse une traînée de feu | 100 |
-| 🌪 Roulade tempête | Roulade | La roulade va **2 fois plus loin** (8 m, en 0,49 s au lieu de 0,35 : étape 95) et repousse les ennemis traversés | 80 |
+| 🌪 Roulade tempête | Roulade | La roulade va **1,5 fois plus loin** (6 m, en 0,42 s au lieu de 0,35 ; étape 203, demande du 05/12/2026 ; avant : 2 fois, 8 m en 0,49 s depuis l'étape 95) et repousse les ennemis traversés | 80 |
 | 🧤 Gantelets de force | Roulade | Chaque roulade donne **1 cumul de Force** (10 au plus, perdus 5 s après le dernier gagné, affichés « Force 3/10 » au-dessus du joueur). **Chaque attaque de l'arme** (combo, chargée ou spéciale ; **pas les sorts**, étape 45) en dépense **un seul** (étape 64 ; avant : tous) : **+30 % de dégâts** sur tous ses coups (projectiles compris) | 90 |
 | 🪶 Plume du vent | Roulade | **1 roulade de plus d'affilée** (2 roulades, puis elles reviennent une par une) | 90 |
 
@@ -813,7 +814,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
     la ligne (environ 2,5 m de large). Il faut sortir de la ligne sur le côté.
   - **Fureur** (étape 86, choix du 01/12/2026) : chaque fois qu'un de ses loups est vaincu, il gagne
     **1 cumul de Fureur** : **+15 % de vitesse de déplacement et d'attaque** par cumul (**10 au plus**,
-    soit +150 %). Depuis l'étape 101, la Fureur **perd 1 cumul toutes les 3 s** (avant : jusqu'à la fin du combat) ; depuis l'étape 126, **chaque cumul gagné relance ces 3 s** (rien n'est perdu dans les 3 s qui suivent un gain), et le loup-garou gagne **2 cumuls par loup vaincu** (demande du 02/12/2026). Il rougit et affiche « Fureur ! ». À double tranchant :
+    soit +150 %). Depuis l'étape 101, la Fureur **perd 1 cumul toutes les 3 s** (avant : jusqu'à la fin du combat) ; depuis l'étape 126, **chaque cumul gagné relance ces 3 s** (rien n'est perdu dans les 3 s qui suivent un gain), et le loup-garou gagne **2 cumuls par loup vaincu** (demande du 02/12/2026), puis de nouveau **1 seul** depuis l'étape 203 (demande du 05/12/2026 : deux fois moins). Il rougit et affiche « Fureur ! ». À double tranchant :
     tuer ses loups le rend plus dangereux.
   - son allure (étape 80, formes simples) : il court **penché en avant, par petits bonds** ; avant la ruée
     il se **ramasse** (tassé, de plus en plus penché) ; pendant le bond il s'**étire presque à

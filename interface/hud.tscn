@@ -177,12 +177,19 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 20
 text = "Partir"
 
-[node name="BoutonMenuPause" type="Button" parent="EcranNiveau/Defilement/Centre/Boite"]
-custom_minimum_size = Vector2(200, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 16
-text = "Menu Pause"
+[node name="BoutonMenuPause" type="Button" parent="EcranNiveau"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -74.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = 74.0
+grow_horizontal = 0
+theme_type_variation = &"BoutonRond"
+text = "II"
 
 [node name="EcranFin" type="Control" parent="."]
 visible = false

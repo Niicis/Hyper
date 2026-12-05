@@ -8,11 +8,11 @@
 script = ExtResource("1_script")
 force = 12.0
 rayon = 1.6
-multiplicateur_distance = 2.0
-multiplicateur_duree = 1.4
+multiplicateur_distance = 1.5
+multiplicateur_duree = 1.2
 prix = 80
 famille = ExtResource("f_famille")
 nom = "Roulade tempête"
-description = "Ta roulade va 2 fois plus loin et repousse les ennemis que tu traverses."
+description = "Ta roulade va 1,5 fois plus loin et repousse les ennemis que tu traverses."
 couleur = Color(0.7, 1, 0.85, 1)
 icone = "🌪"

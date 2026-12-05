@@ -142,6 +142,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - Performances sur téléphone (fluidité, batterie, chauffe), poids de l'application.
   - [x] Moins d'à-coups : les shaders déjà fabriqués sont gardés (gardien `GardeMateriaux`), et la carte
     de navigation d'un plan de salle n'est calculée qu'une fois (étape 210).
+  - [x] Préchauffage à l'entrée d'un monde (écran « Chargement… ») et fondu au noir entre deux salles ;
+    les sortes de matériaux vues sont notées pour être préparées dès la partie suivante (étape 211).
 - Tests par d'autres joueurs : TestFlight (Apple), test fermé (Google Play).
 - Accessibilité : taille du texte, éléments reconnaissables autrement que par la couleur.
 - **C'est fini quand** le jeu tourne bien sur un téléphone moyen et que les testeurs n'ont plus de problème bloquant.

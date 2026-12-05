@@ -610,6 +610,9 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
      30/11/2026). Ennemis **de la Crypte** depuis l'étape 52 (corbeaux, spectres, nécromanciens) ;
      son boss est le **Vampire** (étape 55).
   Le joueur garde tout d'un monde à l'autre (niveau, objets, or, sort).
+- **Changement de salle** (étape 211, pour la fluidité) : court **fondu au noir** (0,15 s), la salle se
+  construit à l'abri, puis l'écran revient (0,25 s) ; les vagues attendent la fin du fondu. À l'entrée
+  d'un monde : écran noir **« Chargement… »** le temps de préparer les modèles et les shaders du monde.
 - **Expérience selon le monde** (étape 198, demande du 05/12/2026) : les ennemis du Glacier donnent
   **+50 %** d'expérience (× 1,5), ceux de la Crypte **+100 %** (× 2), boss et M le Maudit compris
   (`Monde.multiplicateur_experience`). Zango le Dozo affiche l'expérience déjà multipliée.

@@ -337,7 +337,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Fluidité (étape 210) : autoload `GardeMateriaux` (`systemes/visuel/garde_materiaux.gd`) garde une copie de
   chaque sorte de matériau 3D (signal `node_added`) pour que Godot ne jette pas son shader (sinon il le
   recompile, à-coup sur WebGL). Un matériau posé PLUS TARD sur un objet (overlay de flash, voile...) :
-  appeler `GardeMateriaux.garder(materiau)` à sa création.
+  appeler `GardeMateriaux.garder(materiau)` à sa création. Étape 211 : recettes notées dans
+  `user://materiaux_vus.json` ; `GardeMateriaux.prechauffer(camera, modeles, sources)` (await) dessine
+  chaque sorte pas encore dessinée devant la caméra (groupe avec/sans lampe, simple + MultiMesh),
+  `garder_depuis(sources)` lit les ressources et scènes citées (SceneState, sans instancier).
+  `partie._entrer_dans_monde()` (écran « Chargement… ») et `_changer_de_salle()` (fondu) passent par le
+  `Rideau` (`interface/rideau.gd`, CanvasLayer 90 fait en code) et `_finir_le_changement()` ;
+  `Salle.en_attente` retient les vagues ; `changement_en_cours` évite de partir deux fois.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

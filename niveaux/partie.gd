@@ -15,6 +15,10 @@ const COULEUR_MAUDIT: Color = Color(1.0, 0.15, 0.15)
 const TAILLE_ANNONCE_MAUDIT: int = 40
 ## Nombre de derniers plans de salle qu'on évite de reprendre (s'il en reste d'autres).
 const PLANS_A_EVITER: int = 4
+# Le rideau noir entre deux salles (étape 211) : fondu au noir, puis retour (secondes).
+const DUREE_FERMETURE: float = 0.15
+const DUREE_OUVERTURE: float = 0.25
+const DUREE_OUVERTURE_MONDE: float = 0.4
 
 ## Les mondes de la partie, dans l'ordre.
 @export var mondes: Array[Monde] = []
@@ -105,6 +109,10 @@ var plans_recents: Array[PackedScene] = []
 # dans ce monde.
 var salle_loterie: int = 0
 var loterie_visitee: bool = false
+# L'écran noir des changements de salle et de monde (construit en code, voir rideau.gd).
+var rideau: Rideau = null
+# Vrai pendant un changement de salle ou de monde : on ne part pas deux fois.
+var changement_en_cours: bool = false
 
 
 func _ready() -> void:
@@ -113,12 +121,19 @@ func _ready() -> void:
 	hasard.randomize()
 	Jeu.en_partie = true
 	Statistiques.commencer(mondes[0].nombre_salles)
+	rideau = Rideau.new()
+	add_child(rideau)
 	# On attend que toute la scène soit prête avant de construire la première salle.
 	_entrer_dans_monde.call_deferred(0)
 
 
 # Entre dans un monde : son décor (ciel, lumière), puis sa première salle.
+# Tout se passe derrière l'écran noir « Chargement… » (rideau), le temps du préchauffage.
 func _entrer_dans_monde(index: int) -> void:
+	changement_en_cours = true
+	rideau.fermer_tout_de_suite(true)
+	# On laisse le jeu afficher l'écran noir avant le gros du travail.
+	await get_tree().process_frame
 	index_monde = index
 	monde = mondes[index]
 	numero_salle = 0
@@ -136,6 +151,83 @@ func _entrer_dans_monde(index: int) -> void:
 	elif vignette != null:
 		vignette.regler(Color.BLACK, 0.0)
 	_entrer_dans_salle(monde.type_premiere_salle)
+	# Ce qu'on prépare : le monde (ses salles, ses ennemis...), le catalogue des bonus (sorts,
+	# éléments, objets...), l'arme du joueur, et les scènes de la partie (coffres, portail...).
+	var sources: Array[Resource] = [monde, scene_portail, scene_coffre, scene_coffre_boss]
+	sources.append_array([scene_coffre_midas, scene_maudit, scene_shopper, scene_marche_noir])
+	sources.append_array(types_speciaux)
+	sources.append_array(evenements)
+	if hud != null:
+		sources.append(hud.catalogue)
+	if joueur != null and joueur.combat != null:
+		sources.append(joueur.combat.arme)
+	await _finir_le_changement(_modeles_du_monde(), DUREE_OUVERTURE_MONDE, sources)
+
+
+# Passe dans la salle suivante : fondu au noir, construction de la salle, retour.
+func _changer_de_salle(type: TypeSalle) -> void:
+	changement_en_cours = true
+	await rideau.fermer(DUREE_FERMETURE)
+	_entrer_dans_salle(type)
+	var aucun_modele: Array[DescriptionModele] = []
+	var aucune_source: Array[Resource] = []
+	await _finir_le_changement(aucun_modele, DUREE_OUVERTURE, aucune_source)
+
+
+# La nouvelle salle est construite derrière l'écran noir : on prépare les shaders
+# (GardeMateriaux.prechauffer, rapide s'il n'y a rien de nouveau), on laisse le jeu dessiner
+# une image de la salle à l'abri des regards, puis on rouvre le rideau. Les vagues d'ennemis
+# attendent jusque-là (Salle.en_attente).
+func _finir_le_changement(
+	modeles: Array[DescriptionModele], duree_ouverture: float, sources: Array[Resource]
+) -> void:
+	var salle := salle_actuelle
+	salle.en_attente = true
+	await GardeMateriaux.prechauffer(camera, modeles, sources)
+	await get_tree().process_frame
+	if is_instance_valid(salle):
+		salle.en_attente = false
+	changement_en_cours = false
+	rideau.ouvrir(duree_ouverture)
+
+
+# Les modèles 3D des ennemis de ce monde (salles, boss, mini-boss, M le Maudit, et les
+# créatures qu'ils invoquent), préparés derrière l'écran « Chargement… ».
+func _modeles_du_monde() -> Array[DescriptionModele]:
+	var scenes: Array[PackedScene] = [monde.mini_boss, scene_maudit]
+	var types: Array[TypeSalle] = [monde.type_premiere_salle, monde.type_boss]
+	types.append_array(monde.types_au_choix)
+	for type in types:
+		if type != null:
+			scenes.append_array(type.ennemis)
+	var modeles: Array[DescriptionModele] = []
+	var vues: Array[PackedScene] = []
+	# La liste grandit pendant la boucle (les créatures invoquées) : on avance avec un numéro.
+	var index := 0
+	while index < scenes.size():
+		var scene := scenes[index]
+		index += 1
+		if scene == null or vues.has(scene):
+			continue
+		vues.append(scene)
+		# instantiate() sans add_child : on lit les réglages de l'ennemi, sans le faire jouer.
+		var noeud := scene.instantiate()
+		if noeud is Ennemi:
+			var fiche := (noeud as Ennemi).modele
+			if fiche != null and not modeles.has(fiche):
+				modeles.append(fiche)
+			# Les créatures qu'il invoque (un boss, un nécromancien) ont leur modèle aussi.
+			var creatures: Variant = noeud.get("creatures")
+			if creatures is Array:
+				for creature: Variant in creatures:
+					if creature is PackedScene:
+						scenes.append(creature)
+			var squelette: Variant = noeud.get("scene_squelette")
+			if squelette is PackedScene:
+				scenes.append(squelette)
+		# free() : détruit tout de suite ce nœud qui n'est pas entré dans le jeu.
+		noeud.free()
+	return modeles
 
 
 func _entrer_dans_salle(type: TypeSalle) -> void:
@@ -443,6 +535,9 @@ func _ouvrir_portail_monde_suivant() -> void:
 
 
 func _quand_portail_monde_franchi() -> void:
+	if changement_en_cours:
+		return
+	changement_en_cours = true
 	# call_deferred : comme pour une porte (pas pendant le calcul de la physique).
 	_entrer_dans_monde.call_deferred(index_monde + 1)
 
@@ -465,12 +560,15 @@ func _tirer_types(nombre: int) -> Array[TypeSalle]:
 
 
 func _quand_porte_franchie(type: TypeSalle) -> void:
+	if changement_en_cours:
+		return
 	# Parfois, M le Maudit surgit au moment de partir.
 	if _le_maudit_surgit():
 		return
+	changement_en_cours = true
 	# call_deferred : on change de salle juste après, pas pendant le calcul de la physique
 	# (on ne retire pas une zone de détection au moment même où elle détecte quelque chose).
-	_entrer_dans_salle.call_deferred(type)
+	_changer_de_salle.call_deferred(type)
 
 
 # --- M le Maudit : l'embuscade au départ d'une salle -----------------------------------

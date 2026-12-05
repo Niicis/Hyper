@@ -50,6 +50,9 @@ var vagues_lancees: int = 0
 # Le temps (s) depuis l'arrivée de la dernière vague.
 var temps_depuis_vague: float = 0.0
 var est_terminee: bool = false
+# Vrai pendant que la partie prépare la salle derrière l'écran noir (étape 211) :
+# les vagues d'ennemis attendent.
+var en_attente: bool = false
 
 
 func _ready() -> void:
@@ -61,7 +64,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if est_terminee or type == null:
+	if est_terminee or type == null or en_attente:
 		return
 	# Il reste des ennemis : la vague en cours n'est pas finie. Mais au bout de 7 s, la
 	# vague suivante (s'il y en a une) arrive quand même : il faut se dépêcher.

@@ -3911,3 +3911,30 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   souvent dans leur `_ready()` (juste après leur arrivée) qu'ils reçoivent leurs matériaux.
 - **Un cache** (variable `static`) : on garde un résultat long à calculer (la carte de navigation) pour
   le réutiliser au lieu de le recalculer.
+
+## Étape 211 : préchauffage derrière l'écran « Chargement… », fondu entre les salles
+
+**Ce qu'on a fait**
+- **Entrée d'un monde** (début de partie, portail) : un écran noir « Chargement… » s'affiche. Derrière, le
+  jeu prépare le monde : il charge les **modèles 3D** de tous ses ennemis (boss, mini-boss, M le Maudit,
+  créatures invoquées comprises), cherche les matériaux des sorts, objets, projectiles et effets dans les
+  fichiers, puis **dessine une fois chaque sorte de matériau** devant la caméra. Les shaders sont donc
+  fabriqués pendant l'écran noir, pas en plein combat. Puis l'écran revient en fondu.
+- **Changement de salle** : court **fondu au noir**, la salle se construit à l'abri des regards, puis
+  l'écran revient. Les ennemis attendent la fin du fondu pour arriver.
+- Le gardien note chaque sorte de matériau vue dans un fichier (`user://materiaux_vus.json`) : à la
+  partie suivante, même les effets fabriqués en code (éclairs, auras...) sont préparés dès le départ.
+
+**Notions apprises**
+- **Préchauffer** : on ne peut pas éviter la fabrication d'un shader, mais on peut choisir QUAND elle a
+  lieu : pendant un écran de chargement plutôt qu'en plein jeu.
+- **Une scène se lit sans être fabriquée** : `PackedScene.get_state()` donne les réglages écrits dans le
+  fichier (`SceneState`), ce qui permet d'y trouver des matériaux sans faire apparaître la scène (un
+  projectile fabriqué « pour voir » se mettrait à voler !).
+- **Parcourir des données liées** avec une **pile** : on part de quelques ressources (un monde, le
+  catalogue des bonus), on lit ce qu'elles citent, qu'on ajoute à la pile, et ainsi de suite. Une liste
+  « déjà vues » évite de tourner en rond.
+- **Des fonctions qui attendent** (`await`) : `await get_tree().process_frame` attend l'image suivante ;
+  une fonction qui contient `await` peut elle-même être attendue (`await rideau.fermer(0.15)`).
+- **JSON** : un format de texte simple pour enregistrer des listes et des dictionnaires dans un fichier
+  (`JSON.stringify` pour écrire, `JSON.parse_string` pour relire).

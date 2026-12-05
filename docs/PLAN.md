@@ -114,6 +114,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     pendant le choix d'un bonus.
   - [x] Vrais coffres 3D (étape 194) : trésor, statistique et trésor de Midas (grand, doré, sur un socle).
   - [x] Frère de sang = le chevalier du héros repeint en noir, cape rouge (étape 195).
+  - [x] Shopper du marché noir : améliorations de niveau à 300 or (étape 196).
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

@@ -74,6 +74,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   coffre-fort de Midas (`nombre_coffres`, `coffre_en_plus` = `coffre_midas.tscn`, coffre avec `tout_proposer`),
   Parieur (`scene_pnj` posé au centre du sol ; `acteurs/pnj/parieur.gd`), Frère de sang (`frere_de_sang.gd` :
   `Hud.offrir_ameliorations(nombre, titre)` = montées de niveau sans niveau ni sort, file `cadeaux_en_attente`).
+  Marché noir (`acteurs/pnj/marche_noir.gd`, étape 196) : `Partie.scene_marche_noir` / `chance_marche_noir`
+  (0,03), posé par `partie._placer_marchand()` comme le Shopper (`a_quelque_chose_a_vendre(joueur)`) ;
+  `prix` (300) puis `Hud.offrir_ameliorations(1, ...)`.
   `TypeSalle.multiplicateur_or`
   (Combat doré). Partie dans le groupe `partie` : `retirer_portes()` / `ouvrir_portes()`.
   Boîte de dialogue réutilisable : `interface/boite_dialogue.tscn` (`BoiteDialogue.montrer(titre, message,
@@ -312,7 +315,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   vitesse)`, `jouer_action(nom, duree, prioritaire)`, `jouer_attaque(attaque, vitesse_attaque)`,
   `mourir()`, `voiler(couleur)` (material_overlay), `montrer_objets(identifiant_arme)`.
   `DescriptionModele.texture` : autre image des couleurs (modèle repeint, ex. Frère de sang =
-  `chevalier_noir_texture.png`, `outils/modeles/repeindre_chevalier.py`) ; PNJ animé : `ModeleAnime.creer()`
+  `chevalier_noir_texture.png`, `outils/modeles/repeindre_textures.py`) ; PNJ animé : `ModeleAnime.creer()`
   + `mettre_a_jour(delta, 0.0)` dans `_process` (`frere_de_sang.gd`). Geste d'un coup :
   `Attaque.geste` / `geste_reel()` (AUTOMATIQUE = d'après la zone). Joueur : export `modele`,
   `_creer_modele()` cache `Corps`, signaux `CombatJoueur.attaque_lancee` / `arme_chargee`,

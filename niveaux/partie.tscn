@@ -21,6 +21,7 @@
 [ext_resource type="Resource" uid="uid://brkoaljya84yg" path="res://donnees/salles/frere_de_sang.tres" id="20_frere_de_sang"]
 [ext_resource type="PackedScene" uid="uid://b51oj87dma53p" path="res://niveaux/commun/coffre_statistique.tscn" id="19_coffre_boss"]
 [ext_resource type="PackedScene" uid="uid://dfej6m4qv3uo6" path="res://interface/vignette.tscn" id="21_vignette"]
+[ext_resource type="PackedScene" uid="uid://bns7mhhwufyup" path="res://acteurs/pnj/marche_noir.tscn" id="22_marche_noir"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -48,6 +49,7 @@ evenements = Array[ExtResource("13_evenement")]([ExtResource("14_maison")])
 scene_maudit = ExtResource("15_maudit")
 types_speciaux = Array[ExtResource("16_type_salle")]([ExtResource("17_midas"), ExtResource("18_parieur"), ExtResource("20_frere_de_sang")])
 chance_boutique = 0.3
+scene_marche_noir = ExtResource("22_marche_noir")
 joueur = NodePath("Joueur")
 camera = NodePath("Camera")
 hud = NodePath("Hud")

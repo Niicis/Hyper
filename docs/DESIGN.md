@@ -312,6 +312,14 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - Le **Shopper** (PNJ marchand) apparaît **au hasard** (30 % de chance ; **jamais dans la toute première
   salle** de la partie, étape 47) quand une salle est terminée,
   dans **toutes les salles sauf celle du mini-boss**. Il propose 3 objets ; on peut en acheter plusieurs.
+- Le **Shopper du marché noir** (étape 196, demande du 05/12/2026) : un marchand encapuchonné (le voleur
+  KayKit repeint en violet sombre, boucle dorée, lueur violette au sol). Il apparaît **10 fois plus
+  rarement** que le Shopper (**3 %** de chance, mêmes salles, jamais dans la première salle), à côté du
+  Shopper si celui-ci est là. Il vend des **améliorations de niveau** à **300 or l'une**, **autant qu'on
+  veut** : chacune se choisit **comme une montée de niveau** (2 éléments ou « Général », puis 1 bonus parmi
+  3, relance et « prendre de l'or » possibles), **sans gagner de niveau** et sans l'amélioration du sort
+  (comme les cadeaux du Frère de sang). S'il ne reste plus aucun bonus à proposer, il ne vend rien (et ne
+  vient pas). Pour le tester : bac à sable, pupitre → « Poser : Marche Noir ».
 - **Salle au trésor** : un type de salle derrière les portes, avec des ennemis (2 vagues). Une fois
   vaincus, un **coffre** apparaît : on choisit **1 trésor parmi 3** (des objets ; plus de sorts depuis l'étape 91).
   Ou bien on prend de l'or à la place : bouton « Prendre de l'or à la place », **10 or × le niveau

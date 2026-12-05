@@ -3595,3 +3595,18 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Un personnage qui ne bouge pas peut quand même être animé** : on appelle `mettre_a_jour(delta, 0.0)`
   à chaque image (vitesse 0 = animation de repos).
 
+## Étape 196 : le Shopper du marché noir (05/12/2026)
+
+**Ce qu'on a fait**
+- Un nouveau marchand, **très rare** (3 % des salles terminées, 10 fois moins que le Shopper) : le
+  **marché noir**, encapuchonné en violet sombre. Il vend des **améliorations de niveau, 300 or l'une**,
+  autant qu'on veut : chacune se choisit comme une montée de niveau, sans gagner de niveau.
+
+**Notions apprises**
+- **Réutiliser plutôt que réécrire** : l'écran « montée de niveau sans niveau » existait déjà pour le
+  Frère de sang (`Hud.offrir_ameliorations`) ; le marché noir n'a qu'à faire payer, puis l'appeler.
+- **Extraire une fonction** (`_placer_marchand`) : le Shopper et le marché noir se posent de la même
+  façon ; une seule fonction, deux appels.
+- **Vérifier avant de faire payer** : s'il n'y a plus rien à proposer, le marchand ne vend rien (on ne
+  paie jamais pour un écran vide).
+

@@ -27,6 +27,10 @@ const TAILLE_ANNONCE_MAUDIT: int = 40
 @export var scene_shopper: PackedScene
 ## Chance (de 0 à 1) que le Shopper apparaisse à la fin d'une salle.
 @export_range(0.0, 1.0) var chance_boutique: float = 0.3
+## Le Shopper du marché noir (étape 196) : il vend des améliorations (300 or l'une).
+@export var scene_marche_noir: PackedScene
+## Chance qu'il apparaisse à la fin d'une salle (10 fois moins que le Shopper).
+@export_range(0.0, 1.0) var chance_marche_noir: float = 0.03
 
 ## Essence donnée en plus quand on gagne la partie (mini-boss vaincu).
 @export var prime_victoire: int = 25
@@ -331,18 +335,34 @@ func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 		salle_actuelle.add_child(coffre)
 		coffre.global_position = milieu + Vector3(0.0, 0.0, 3.5)
 		_afficher("Salle terminée ! Ouvre le coffre, puis choisis ta prochaine salle.")
-	# Pas de Shopper dans la toute première salle de la partie (on n'a encore rien gagné).
-	var premiere_salle := index_monde == 0 and numero_salle == 1
-	if scene_shopper != null and not premiere_salle and hasard.randf() < chance_boutique:
-		var shopper := scene_shopper.instantiate() as Node3D
-		# Rien à vendre (aucun objet débloqué chez la Collectionneuse) : il ne vient pas.
-		var a_vendre: bool = shopper.call("a_quelque_chose_a_vendre", joueur)
-		if not a_vendre:
-			shopper.free()
-			return
-		salle_actuelle.add_child(shopper)
-		shopper.global_position = milieu + Vector3(0.0, 0.0, 1.6)
-		_afficher("Le Shopper est là ! Parle-lui pour acheter des objets.")
+	# Pas de marchand dans la toute première salle de la partie (on n'a encore rien gagné).
+	if index_monde == 0 and numero_salle == 1:
+		return
+	var shopper_venu := false
+	if hasard.randf() < chance_boutique:
+		shopper_venu = _placer_marchand(scene_shopper, milieu + Vector3(0.0, 0.0, 1.6))
+		if shopper_venu:
+			_afficher("Le Shopper est là ! Parle-lui pour acheter des objets.")
+	# Le marché noir : à côté du Shopper s'il est là, sinon à sa place.
+	if hasard.randf() < chance_marche_noir:
+		var ecart := 2.5 if shopper_venu else 0.0
+		if _placer_marchand(scene_marche_noir, milieu + Vector3(-ecart, 0.0, 1.6)):
+			_afficher("Psst... Le marché noir est là ! Des améliorations, 300 or l'une.")
+
+
+# Pose un marchand (Shopper, marché noir) à cet endroit de la salle, s'il a quelque chose à
+# vendre (sinon il ne vient pas). Renvoie vrai s'il est venu.
+func _placer_marchand(scene: PackedScene, lieu: Vector3) -> bool:
+	if scene == null:
+		return false
+	var marchand := scene.instantiate() as Node3D
+	var a_vendre: bool = marchand.call("a_quelque_chose_a_vendre", joueur)
+	if not a_vendre:
+		marchand.free()
+		return false
+	salle_actuelle.add_child(marchand)
+	marchand.global_position = lieu
+	return true
 
 
 # Le boss d'un monde est vaincu (et ce n'est pas le dernier monde) : un portail

@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://bns7mhhwufyup"]
+
+[ext_resource type="Script" uid="uid://c8jk58q6l1qcb" path="res://acteurs/pnj/marche_noir.gd" id="1_marche"]
+[ext_resource type="PackedScene" uid="uid://dwh2sp260oimq" path="res://acteurs/pnj/interaction.tscn" id="2_interaction"]
+[ext_resource type="PackedScene" uid="uid://cujh15ywjnu4i" path="res://interface/boite_dialogue.tscn" id="3_dialogue"]
+[ext_resource type="Resource" uid="uid://dxlcxvvf52k2s" path="res://donnees/modeles/marchand_noir.tres" id="4_modele"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_corps"]
+albedo_color = Color(0.16, 0.08, 0.24, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_corps"]
+material = SubResource("StandardMaterial3D_corps")
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_capuche"]
+albedo_color = Color(0.08, 0.04, 0.12, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_capuche"]
+material = SubResource("StandardMaterial3D_capuche")
+top_radius = 0.05
+bottom_radius = 0.5
+height = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bourse"]
+albedo_color = Color(1, 0.8, 0.3, 1)
+emission_enabled = true
+emission = Color(1, 0.7, 0.2, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_bourse"]
+material = SubResource("StandardMaterial3D_bourse")
+radius = 0.16
+height = 0.3
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aura"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.6, 0.25, 1, 0.35)
+albedo_texture = SubResource("GradientTexture2D_rond")
+disable_receive_shadows = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_aura"]
+material = SubResource("StandardMaterial3D_aura")
+size = Vector2(2.6, 2.6)
+
+[node name="MarcheNoir" type="StaticBody3D"]
+script = ExtResource("1_marche")
+scene_dialogue = ExtResource("3_dialogue")
+modele = ExtResource("4_modele")
+
+[node name="Aura" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_aura")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_corps")
+
+[node name="Modele" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Corps" type="MeshInstance3D" parent="Modele"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_corps")
+
+[node name="Capuche" type="MeshInstance3D" parent="Modele"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+mesh = SubResource("CylinderMesh_capuche")
+
+[node name="Bourse" type="MeshInstance3D" parent="Modele"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.8, -0.35)
+mesh = SubResource("SphereMesh_bourse")
+
+[node name="Nom" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.55, 1, 1)
+text = "Marché noir"
+font_size = 36
+outline_size = 8
+
+[node name="Interaction" parent="." instance=ExtResource("2_interaction")]
+texte_invite = "E ou B : marchander"

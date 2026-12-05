@@ -101,7 +101,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Boîte de dialogue réutilisable : `interface/boite_dialogue.tscn` (`BoiteDialogue.montrer(titre, message,
   choix, rappel)`). `Salle.points_loin_de(position, nombre)`.
 - Calcul de chemin : `CarteNavigation extends NavigationRegion3D` (`niveaux/commun/`), ajoutée par
-  `Salle._ready()` (et posée dans le bac à sable), calculée depuis les StaticBody3D du lieu ;
+  `Salle._ready()` (et posée dans le bac à sable), calculée depuis les StaticBody3D du lieu (gardée par plan
+  dans `CarteNavigation.cartes_calculees` : rien de solide ne doit être ajouté au plan avant son `add_child`) ;
   `Ennemi.direction_vers(point, delta)` (à utiliser pour tout déplacement vers un point) ;
   `_direction_de_fuite()`, `_voit_la_cible()` / `_vue_degagee()` ; abri des tireurs : `Ennemi.duree_abri`,
   `_commencer_abri()` (à appeler quand le tir part), `_vitesse_vers_abri()`, `temps_a_l_abri`.
@@ -333,6 +334,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Statuts.facteur_vitesse_attaque()` (`Ennemi._rythme_attaque()`). Vampire = `vampire.gd extends Boss` (nuée : `attaque_nuee`
   enchaînée avec `attaque_frappe` via `_changer_etat`). Un boss tire des projectiles en éventail si son
   attaque a `scene_projectile` ; `Attaque.vol_de_vie` + `Ennemi.voler_vie()` (aussi par les projectiles). Zone en rectangle : `Attaque.largeur_rectangle`. `Hud.annoncer(texte)` pour un message.
+- Fluidité (étape 210) : autoload `GardeMateriaux` (`systemes/visuel/garde_materiaux.gd`) garde une copie de
+  chaque sorte de matériau 3D (signal `node_added`) pour que Godot ne jette pas son shader (sinon il le
+  recompile, à-coup sur WebGL). Un matériau posé PLUS TARD sur un objet (overlay de flash, voile...) :
+  appeler `GardeMateriaux.garder(materiau)` à sa création.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

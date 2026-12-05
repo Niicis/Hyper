@@ -5,8 +5,14 @@
 # obstacles, au lieu de foncer tout droit dans un pilier (voir Ennemi.direction_vers).
 # Elle se calcule toute seule à son arrivée dans la scène, à partir des formes de
 # collision des StaticBody3D de son parent (et de leurs enfants).
+# Le calcul prend du temps : depuis l'étape 210, la carte d'un plan de salle est calculée
+# une seule fois, puis gardée et réutilisée la prochaine fois qu'on tombe sur ce plan.
 class_name CarteNavigation
 extends NavigationRegion3D
+
+# Les cartes déjà calculées : chemin du plan (fichier .tscn du lieu) -> NavigationMesh.
+# « static » : partagé par toutes les cartes, et gardé pendant toute la séance de jeu.
+static var cartes_calculees: Dictionary = {}
 
 ## Rayon d'un ennemi « moyen » : la carte garde cette distance avec les murs et les obstacles.
 @export var rayon_ennemi: float = 0.5
@@ -17,6 +23,14 @@ extends NavigationRegion3D
 func _ready() -> void:
 	var lieu := get_parent()
 	if lieu == null:
+		return
+	# Ce plan a déjà sa carte ? On la reprend telle quelle. (Le lieu ne reçoit ses murs et
+	# obstacles que de son fichier : même plan = même carte. Les portes, coffres et
+	# personnages arrivent après ce calcul et n'en font pas partie.)
+	var cle := "%s %.2f %.2f" % [lieu.scene_file_path, rayon_ennemi, hauteur_ennemi]
+	var deja_la := not lieu.scene_file_path.is_empty() and cartes_calculees.has(cle)
+	if deja_la:
+		navigation_mesh = cartes_calculees[cle] as NavigationMesh
 		return
 	var maillage := NavigationMesh.new()
 	# On lit les formes de collision des corps immobiles (sol, murs, piliers).
@@ -33,3 +47,5 @@ func _ready() -> void:
 	NavigationServer3D.parse_source_geometry_data(maillage, geometrie, lieu)
 	NavigationServer3D.bake_from_source_geometry_data(maillage, geometrie)
 	navigation_mesh = maillage
+	if not lieu.scene_file_path.is_empty():
+		cartes_calculees[cle] = maillage

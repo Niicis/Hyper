@@ -3884,3 +3884,30 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   naître les petits éclairs au hasard DANS la zone.
 - **Réutiliser du code** : le dessin en zigzag de l'éclair a été mis à part (`_zigzag`), puis utilisé par
   le grand éclair ET par les petits éclairs, avec d'autres réglages (plus fins, plus brefs).
+
+## Étape 210 : moins d'à-coups (shaders gardés, carte de navigation gardée)
+
+**Ce qu'on a fait**
+- Le jeu se figeait un instant à certains moments : Surcharge, nouvelle salle, apparition des ennemis,
+  premier boss... La cause la plus probable : la **fabrication des shaders** (voir plus bas).
+- Nouveau « gardien » `GardeMateriaux` (autoload) : chaque fois qu'un objet 3D arrive dans le jeu, il
+  regarde ses matériaux et garde de côté **une copie de chaque sorte de matériau**, pour toute la séance.
+  Ainsi, Godot ne jette plus les shaders : chacun n'est fabriqué **qu'une seule fois**. Avant, le cercle
+  d'apparition (ou l'aura de Surcharge) refabriquait son shader à CHAQUE vague (ou activation).
+- La **carte de navigation** (le chemin des ennemis) d'un plan de salle n'est plus recalculée à chaque
+  fois : elle est gardée et réutilisée la prochaine fois qu'on tombe sur ce plan.
+- Rien ne change à l'écran : c'est seulement plus fluide (surtout à partir de la 2e fois).
+
+**Notions apprises**
+- **Shader** : le petit programme que la carte graphique exécute pour dessiner un matériau. Godot le
+  « compile » (le traduit pour la carte graphique) la première fois qu'il dessine ce matériau. Sur
+  téléphone et dans un navigateur (WebGL), ça peut prendre une fraction de seconde : le jeu se fige.
+- **Des matériaux partagent un shader** : deux matériaux avec les mêmes cases cochées (transparence,
+  « sans lumière »...) mais des couleurs différentes utilisent le même shader ; la couleur lui est
+  simplement donnée. Quand plus AUCUN matériau ne s'en sert, Godot le jette pour libérer de la place.
+- **Le signal `node_added`** de l'arbre de scène : émis pour chaque nœud qui arrive dans le jeu. Un
+  autoload peut l'écouter pour « surveiller » tout ce qui apparaît, sans toucher aux autres scripts.
+- **`call_deferred()`** : on attend la fin de l'image pour examiner les objets arrivés, car c'est
+  souvent dans leur `_ready()` (juste après leur arrivée) qu'ils reçoivent leurs matériaux.
+- **Un cache** (variable `static`) : on garde un résultat long à calculer (la carte de navigation) pour
+  le réutiliser au lieu de le recalculer.

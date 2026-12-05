@@ -87,6 +87,8 @@ func _preparer(instance: Node3D) -> void:
 	# Le voile : une couleur qui ne tient pas compte de la lumière, transparente.
 	materiau_voile.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	materiau_voile.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	# Posé plus tard (voiler) : on le montre tout de suite au gardien des shaders (étape 210).
+	GardeMateriaux.garder(materiau_voile)
 	lecteur = instance.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if lecteur == null:
 		return

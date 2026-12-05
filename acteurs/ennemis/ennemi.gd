@@ -830,6 +830,8 @@ func _materiau_flash() -> StandardMaterial3D:
 		materiau_flash.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		materiau_flash.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		materiau_flash.albedo_color = Color(1.0, 1.0, 1.0, 0.7)
+		# Posé seulement pendant le flash : on le montre au gardien des shaders (étape 210).
+		GardeMateriaux.garder(materiau_flash)
 	return materiau_flash
 
 

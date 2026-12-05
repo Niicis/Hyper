@@ -24,6 +24,7 @@ Exploits="*res://systemes/progression/exploits.gd"
 Ecran="*res://systemes/ecran.gd"
 Options="*res://systemes/options.gd"
 Ressenti="*res://systemes/ressenti.gd"
+GardeMateriaux="*res://systemes/visuel/garde_materiaux.gd"
 
 [display]
 

@@ -3745,3 +3745,12 @@ beaucoup : seuil 1,25), deux fois moins de brume (0,012 → 0,006, et plus sombr
 doux (1,05 → 0,95) et un peu plus de contraste. Le **halo** (« glow ») fait déborder la lumière des choses
 très claires : les sapins jaune pâle, en plein soleil, en étaient délavés.
 
+
+**Correctif (décor tout blanc)** : sur la version web, les arbres, l'arche, les dalles... étaient tout
+blancs. La cause : la lueur des pièces du décor. On voulait « blanc × l'image des lueurs » (noir = ne
+brille pas), mais Godot, par défaut, **ajoute** la couleur et l'image (`emission_operator = ADD`) :
+blanc + noir = blanc, donc tout le décor brillait en blanc (et le halo débordait sur l'herbe). Une ligne
+corrige tout : `emission_operator = EMISSION_OP_MULTIPLY`. Les salles (Ruines, Crypte, Glacier) en
+profitent aussi : seules les flammes et les cristaux brillent maintenant.
+- **Notion** : lire le code de Godot lui-même (il est public) quand un réglage ne fait pas ce qu'on
+  croit : la formule de la lueur y est écrite noir sur blanc.

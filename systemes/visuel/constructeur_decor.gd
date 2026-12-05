@@ -534,7 +534,11 @@ func _materiau(forme: Mesh, piece: PieceDecor, contour: bool) -> Material:
 		copie.albedo_texture = load(decor.palette) as Texture2D
 	if not lueurs.is_empty():
 		# La lumière émise : blanche × l'image des lueurs (noire = rien) × la force.
+		# « MULTIPLY » : la couleur est MULTIPLIÉE par l'image. Par défaut (« ADD »), Godot
+		# l'ajoute : blanc + image = tout le décor brillait en blanc (bug corrigé après
+		# l'étape 202).
 		copie.emission_enabled = true
+		copie.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
 		copie.emission = Color.WHITE
 		copie.emission_texture = load(lueurs) as Texture2D
 		copie.emission_energy_multiplier = decor.force_lueurs

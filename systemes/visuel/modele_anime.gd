@@ -112,12 +112,16 @@ func _attacher(instance: Node3D, fichier: String, nom_os: String) -> void:
 	attache.add_child(scene.instantiate())
 
 
-# Chaque matériau du modèle est copié une fois, passé en style toon avec un contour,
-# puis posé sur toutes les formes qui l'utilisaient.
+# Chaque matériau du modèle est copié une fois (avec l'autre image des couleurs, s'il y en
+# a une), passé en style toon avec un contour, puis posé sur toutes les formes qui l'utilisaient.
 func _preparer_materiaux(instance: Node3D) -> void:
 	# Le contour est gonflé dans la taille du fichier : on compense l'échelle du modèle
 	# pour garder la même épaisseur à l'écran que les autres personnages.
 	var epaisseur := StyleToon.EPAISSEUR_CONTOUR / maxf(description.echelle, 0.01)
+	# Une autre image des couleurs (modèle repeint), si la fiche en donne une.
+	var image: Texture2D = null
+	if not description.texture.is_empty() and ResourceLoader.exists(description.texture):
+		image = load(description.texture) as Texture2D
 	var copies: Dictionary = {}
 	for trouve in instance.find_children("*", "MeshInstance3D", true, false):
 		var forme := trouve as MeshInstance3D
@@ -130,6 +134,8 @@ func _preparer_materiaux(instance: Node3D) -> void:
 				continue
 			if not copies.has(source):
 				var copie := source.duplicate() as BaseMaterial3D
+				if image != null and copie.albedo_texture != null:
+					copie.albedo_texture = image
 				StyleToon.habiller(copie, epaisseur)
 				copies[source] = copie
 				materiaux.append(copie)

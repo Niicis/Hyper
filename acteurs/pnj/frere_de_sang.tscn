@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ci4e6ov0vtgbu" path="res://acteurs/pnj/frere_de_sang.gd" id="1_frere"]
 [ext_resource type="PackedScene" uid="uid://dwh2sp260oimq" path="res://acteurs/pnj/interaction.tscn" id="2_interaction"]
 [ext_resource type="PackedScene" uid="uid://cujh15ywjnu4i" path="res://interface/boite_dialogue.tscn" id="3_dialogue"]
+[ext_resource type="Resource" uid="uid://ce8v7qauaqks4" path="res://donnees/modeles/frere_de_sang.tres" id="4_modele"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
 radius = 0.4
@@ -45,9 +46,39 @@ emission_energy_multiplier = 0.6
 material = SubResource("StandardMaterial3D_lame")
 size = Vector3(0.08, 1.0, 0.06)
 
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aura"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.9, 0.08, 0.1, 0.35)
+albedo_texture = SubResource("GradientTexture2D_rond")
+disable_receive_shadows = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_aura"]
+material = SubResource("StandardMaterial3D_aura")
+size = Vector2(2.6, 2.6)
+
 [node name="FrereDeSang" type="StaticBody3D"]
 script = ExtResource("1_frere")
 scene_dialogue = ExtResource("3_dialogue")
+modele = ExtResource("4_modele")
+
+[node name="Aura" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_aura")
 
 [node name="Collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

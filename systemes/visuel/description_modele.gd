@@ -11,6 +11,9 @@ extends Resource
 @export_file("*.glb", "*.gltf", "*.tscn") var fichier: String = ""
 ## Taille du modèle (1 = la taille du fichier).
 @export var echelle: float = 1.0
+## Une autre image des couleurs du modèle (vide = celle du fichier) : le même modèle,
+## repeint (ex. le Frère de sang : le chevalier du héros en noir, avec une cape rouge).
+@export_file("*.png") var texture: String = ""
 ## Faire faire demi-tour au modèle : les modèles glTF regardent vers +Z, nos personnages vers -Z.
 @export var demi_tour: bool = true
 ## Les objets du modèle à toujours cacher (épées, boucliers en trop...).

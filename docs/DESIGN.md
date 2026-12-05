@@ -659,7 +659,10 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
 ### La salle du Frère de sang (étape 154, demande du 03/12/2026)
 - **Salle spéciale rare**, comme le Parieur : **1 chance sur 40** (1 sur 20 avant l'étape 193) de remplacer une porte (jamais celle du
   boss). Pas d'ennemis ; au milieu, **le Frère de sang** : le même modèle que le joueur, mais **tout noir**,
-  avec une **cape rouge** (et une lame sombre aux reflets rouges).
+  avec une **cape rouge** (et une lame sombre aux reflets rouges). Depuis l'étape 195 (demande du
+  05/12/2026) : le **vrai modèle du héros** (le chevalier), repeint : armure d'acier noirci, cape et
+  tabard rouge sang, visage blême, épée et bouclier noirs à bords rouges, avec une **lueur rouge** au sol.
+  Il **lève le bras** quand on accepte son pacte.
 - Quand on lui parle, il offre **2 améliorations**. Chacune se choisit **comme une montée de niveau** :
   2 éléments ou la carte « Général », puis 1 bonus parmi 3 (relance et « prendre de l'or » possibles).
   On ne gagne **pas de niveau**, et il n'y a **jamais l'amélioration du sort**. Il ne les donne **qu'une

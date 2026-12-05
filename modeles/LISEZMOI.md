@@ -6,6 +6,8 @@
   de citer l'auteur ; on le cite quand même, par politesse). Licences d'origine : `kaykit/LICENCE_*.txt`.
   - « KayKit : Adventurers Character Pack 1.0 » : `chevalier.glb` (le héros), `barbare.glb` (ennemi de
     base, boss des Ruines), `voleur_capuche.glb` (archer), `mage.glb` (M le Maudit).
+    `chevalier_noir_texture.png` : la texture du chevalier repeinte pour le Frère de sang (armure noire,
+    cape rouge), faite par `outils/modeles/repeindre_chevalier.py` ; une fiche la donne dans `texture`.
   - « KayKit Character Pack : Skeletons 1.0 » : `squelette_guerrier.glb` (squelette, Champion des
     Ruines), `squelette_mage.glb` (nécromancien), `squelette_sbire.glb` (Colosse d'os), et leurs armes à
     part : `lame_squelette.glb`, `hache_squelette.glb`, `baton_squelette.glb`, `bouclier_squelette.glb`

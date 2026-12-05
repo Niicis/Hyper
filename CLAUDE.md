@@ -310,7 +310,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   pendant le jeu, `echelle`, `objets_caches`, `objets_des_armes`, noms d'animations, `moment_du_coup`).
   `ModeleAnime.creer(parent, fiche)` (null si pas de fichier : garder la capsule) : `mettre_a_jour(delta,
   vitesse)`, `jouer_action(nom, duree, prioritaire)`, `jouer_attaque(attaque, vitesse_attaque)`,
-  `mourir()`, `voiler(couleur)` (material_overlay), `montrer_objets(identifiant_arme)`. Geste d'un coup :
+  `mourir()`, `voiler(couleur)` (material_overlay), `montrer_objets(identifiant_arme)`.
+  `DescriptionModele.texture` : autre image des couleurs (modèle repeint, ex. Frère de sang =
+  `chevalier_noir_texture.png`, `outils/modeles/repeindre_chevalier.py`) ; PNJ animé : `ModeleAnime.creer()`
+  + `mettre_a_jour(delta, 0.0)` dans `_process` (`frere_de_sang.gd`). Geste d'un coup :
   `Attaque.geste` / `geste_reel()` (AUTOMATIQUE = d'après la zone). Joueur : export `modele`,
   `_creer_modele()` cache `Corps`, signaux `CombatJoueur.attaque_lancee` / `arme_chargee`,
   `CombatJoueur.passer_lame_en_trainee()`. `joueur.gd` est à 20 fonctions publiques : fonctions privées.

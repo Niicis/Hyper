@@ -3581,3 +3581,17 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **`process_mode = ALWAYS`** : ce nœud continue de bouger même quand le jeu est en pause (les étincelles
   et le couvercle s'animent derrière l'écran de choix).
 
+## Étape 195 : le vrai Frère de sang (05/12/2026)
+
+**Ce qu'on a fait**
+- Le **Frère de sang** n'est plus une capsule : c'est **le modèle du héros** (le chevalier), **repeint** :
+  armure noire, cape rouge sang, visage blême, épée et bouclier noirs. Une lueur rouge l'entoure au sol,
+  et il lève le bras quand on accepte son pacte.
+
+**Notions apprises**
+- **Repeindre un modèle sans le refaire** : on garde ses formes et ses animations, on change seulement
+  son image des couleurs (sa *texture*). La fiche du modèle (`DescriptionModele`) a maintenant un réglage
+  `texture` pour ça : le même chevalier sert au héros et à son double.
+- **Un personnage qui ne bouge pas peut quand même être animé** : on appelle `mettre_a_jour(delta, 0.0)`
+  à chaque image (vitesse 0 = animation de repos).
+

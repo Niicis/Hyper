@@ -3739,3 +3739,9 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **La transparence** d'un matériau (`transparency` + l'alpha de sa couleur) : pour que la statue
   s'efface doucement, on fait varier son opacité un peu à chaque image (`move_toward`).
 
+**Réglage (après essai)** : l'image du hub était un peu floue et trop lumineuse, et des sapins paraissaient
+blancs. Dans `donnees/ambiances/hub.tres` : moins de halo (0,5 → 0,25, et seulement sur ce qui brille
+beaucoup : seuil 1,25), deux fois moins de brume (0,012 → 0,006, et plus sombre), un soleil un peu plus
+doux (1,05 → 0,95) et un peu plus de contraste. Le **halo** (« glow ») fait déborder la lumière des choses
+très claires : les sapins jaune pâle, en plein soleil, en étaient délavés.
+

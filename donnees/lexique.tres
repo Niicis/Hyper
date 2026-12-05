@@ -164,7 +164,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Boss du monde"
 icone = "👑"
-texte = "Après 6 salles dans les Ruines (9 dans le Glacier et la Crypte), une seule porte mène au boss. Sa mort termine la salle : ses créatures tombent avec lui, un coffre de statistique t'offre un bonus général au choix, et un portail mène au monde suivant."
+texte = "Après 8 salles dans les Ruines (11 dans le Glacier et la Crypte), une seule porte mène au boss. Sa mort termine la salle : ses créatures tombent avec lui, un coffre de statistique t'offre un bonus général au choix, et un portail mène au monde suivant."
 
 [sub_resource type="Resource" id="Entree_22"]
 script = ExtResource("2_entree")

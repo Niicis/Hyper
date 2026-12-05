@@ -3938,3 +3938,14 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   une fonction qui contient `await` peut elle-même être attendue (`await rideau.fermer(0.15)`).
 - **JSON** : un format de texte simple pour enregistrer des listes et des dictionnaires dans un fichier
   (`JSON.stringify` pour écrire, `JSON.parse_string` pour relire).
+
+## Étape 212 : 2 salles de plus dans chaque monde
+
+**Ce qu'on a fait**
+- Chaque monde a **2 salles de plus** avant le boss : les Ruines 8 (au lieu de 6), le Glacier et la
+  Crypte 11 (au lieu de 9). La fiche du Lexique sur les boss est à jour.
+
+**Notions apprises**
+- **Un seul chiffre à changer** : le nombre de salles est un réglage du fichier de chaque monde
+  (`nombre_salles` dans `donnees/mondes/*.tres`). Tout le reste (Loterie tirée parmi les salles,
+  compteur « salle / N », porte unique vers le boss) s'adapte tout seul.

@@ -600,13 +600,13 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
 
 ### Déroulement d'une partie
 - Depuis le hub, le portail lance une partie, qui traverse **trois mondes** (étapes 20 et 36) :
-  1. **Les Ruines** : 6 salles, puis le **mini-boss** ;
+  1. **Les Ruines** : **8 salles** (6 avant l'étape 212), puis le **mini-boss** ;
   2. le mini-boss vaincu, un **portail** mène au **Glacier** (sol gris-bleu, murs bleu sombre, piliers
      de glace pâle, ciel froid ; couleurs choisies pour bien voir la salle et les monstres) :
-     on y arrive dans une **fontaine de soin**, puis **9 salles** (fontaine comprise ; 6 avant l'étape 193, 7 avant l'étape 198, demandes du 05/12/2026) et le **boss du Glacier** ;
+     on y arrive dans une **fontaine de soin**, puis **11 salles** (fontaine comprise ; 6 avant l'étape 193, 7 avant l'étape 198, 9 avant l'étape 212, demandes du 05/12/2026) et le **boss du Glacier** ;
   3. le loup-garou vaincu, un portail mène à **la Crypte** (étape 36 : sol de pierre sombre, murs presque
      noirs, tombeaux de pierre pâle verdâtre, ciel violet et brume verte, lumière de lune verdâtre) :
-     une fontaine, **9 salles** (6 avant l'étape 198) et le **Gardien de la Crypte**. Pas d'élément Ombre pour l'instant (choix du
+     une fontaine, **11 salles** (6 avant l'étape 198, 9 avant l'étape 212) et le **Gardien de la Crypte**. Pas d'élément Ombre pour l'instant (choix du
      30/11/2026). Ennemis **de la Crypte** depuis l'étape 52 (corbeaux, spectres, nécromanciens) ;
      son boss est le **Vampire** (étape 55).
   Le joueur garde tout d'un monde à l'autre (niveau, objets, or, sort).
@@ -646,7 +646,7 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   | Salle au trésor | 2 vagues, puis un coffre : 1 objet parmi 3 | faible |
   | Combat doré (étape 107 ; le Combat de sagesse, créé à l'étape 120, a été supprimé à l'étape 137) | des ennemis comme un combat normal (vagues de 2 et 3), qui lâchent **4 fois plus d'or** (2 fois avant l'étape 174, 3 fois avant l'étape 192) | poids 1,5 |
   | **Coffre-fort de Midas** (étape 108, salle spéciale) | pas de combat : **2 coffres au trésor** + le **trésor de Midas** (coffre doré : on choisit **n'importe quel objet** du catalogue des trésors, pas encore possédé, dans une liste ; « Plus tard » pour revenir) | **1 chance sur 40** de remplacer une porte (jamais la porte du boss ; 1 sur 20 avant l'étape 193) |
-- Une fontaine compte comme une des 6 salles : c'est un choix entre se soigner et gagner de l'expérience.
+- Une fontaine compte comme une des salles du monde : c'est un choix entre se soigner et gagner de l'expérience.
 - **Plans de salle** (étape 201, demande du 05/12/2026) : les salles de combat (normal, difficile, doré) et
   au trésor des **3 mondes** tirent au hasard l'un de **10 plans** (avant : 3 plans, piliers, couloirs et
   salle ouverte, gardés pour les salles spéciales) ; les **4 derniers plans vus** ne sont pas repris

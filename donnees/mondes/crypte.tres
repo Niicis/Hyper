@@ -42,7 +42,7 @@ tonemap_mode = 2
 [resource]
 script = ExtResource("1_script")
 nom = "La Crypte"
-nombre_salles = 9
+nombre_salles = 11
 type_premiere_salle = ExtResource("5_fontaine")
 types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine"), ExtResource("6_tresor"), ExtResource("8_combat_dore")])
 type_boss = ExtResource("7_boss")

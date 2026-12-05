@@ -76,6 +76,8 @@ var generaux_en_attente: int = 0
 # et le titre de leur écran de choix.
 var cadeaux_en_attente: int = 0
 var titre_cadeaux: String = ""
+# Le titre de l'écran des bonus généraux en attente (boss vaincu, Super bingo de la Loterie).
+var titre_generaux: String = ""
 var choix_en_cours: bool = false
 # Vrai si le menu Pause a été ouvert depuis l'écran de choix (étape 193) : en le fermant, on
 # revient au choix (le jeu reste arrêté).
@@ -94,6 +96,8 @@ var general_propose: bool = false
 var general_choisi: bool = false
 # Le catalogue du coffre ouvert (pour relancer les trésors).
 var catalogue_tresor_actuel: CatalogueBonus = null
+# Le catalogue du marchand ouvert (pour relancer la boutique, étape 213).
+var catalogue_boutique: CatalogueBonus = null
 # Relances qu'il reste (le HUD est recréé à chaque partie : on repart à 3).
 var relances_restantes: int = RELANCES_PAR_PARTIE
 # Temps restant avant de pouvoir choisir (0 = on peut choisir).
@@ -402,11 +406,14 @@ func _afficher_bonus_generaux(titre: String = "") -> void:
 # Appelée par la partie après un boss ou un mini-boss vaincu : 3 bonus généraux au choix,
 # comme la carte « Général » d'une montée de niveau. Si un autre choix est ouvert (le
 # niveau gagné en même temps), elle attend son tour.
-func offrir_bonus_general() -> void:
+# « nombre » : combien de choix à la suite (5 : « Super bingo » de la Loterie, étape 213).
+func offrir_bonus_general(nombre: int = 1, titre: String = "Victoire sur le boss !") -> void:
 	if joueur == null or joueur.est_mort:
 		return
-	generaux_en_attente += 1
-	if not choix_en_cours:
+	generaux_en_attente += nombre
+	titre_generaux = titre
+	# (S'il n'y a plus rien à proposer, _proposer_general n'ouvre rien : on passe au suivant.)
+	while generaux_en_attente > 0 and not choix_en_cours:
 		_proposer_general()
 
 
@@ -414,7 +421,7 @@ func _proposer_general() -> void:
 	generaux_en_attente -= 1
 	if catalogue == null or _bonus_generaux().is_empty():
 		return
-	_afficher_bonus_generaux("Victoire sur le boss !")
+	_afficher_bonus_generaux(titre_generaux)
 
 
 # Appelée par un coffre : choisir 1 trésor parmi 3 (sorts et objets).
@@ -440,10 +447,28 @@ func ouvrir_tresor(
 
 
 # Appelée par le Shopper : ses objets, à acheter avec de l'or.
-func ouvrir_boutique(offres: Array[Bonus]) -> void:
+# « catalogue_du_marchand » : pour tirer d'autres objets si le joueur relance la boutique
+# (lot « Choix supplémentaire » de la Loterie). ATTENTION : « offres » est la liste du
+# marchand lui-même ; une relance la remplit avec les nouveaux objets (il les garde).
+func ouvrir_boutique(offres: Array[Bonus], catalogue_du_marchand: CatalogueBonus = null) -> void:
 	if joueur == null or choix_en_cours:
 		return
+	catalogue_boutique = catalogue_du_marchand
 	_afficher_choix(ModeChoix.BOUTIQUE, "Boutique du Shopper", "", offres)
+
+
+# Le prix d'un objet de la boutique, avec la réduction de la « Carte de fidélité ».
+func _prix_boutique(bonus: Bonus) -> int:
+	if not bonus is Objet:
+		return 0
+	return roundi((bonus as Objet).prix * joueur.facteur_prix_boutique)
+
+
+# Les relances qu'il reste pour cet écran : celles de la boutique (Loterie), ou les 3 de la partie.
+func _relances_du_mode() -> int:
+	if mode_choix == ModeChoix.BOUTIQUE:
+		return joueur.relances_boutique if catalogue_boutique != null else 0
+	return relances_restantes
 
 
 func _afficher_choix(
@@ -461,13 +486,14 @@ func _afficher_choix(
 	# Montée de niveau ou coffre : on peut prendre de l'or au lieu du bonus ou du trésor.
 	bouton_vendre.visible = mode != ModeChoix.BOUTIQUE
 	bouton_vendre.text = "Prendre de l'or à la place (+%d or)" % _or_de_vente()
-	# Relancer : pour les niveaux et les trésors (pas la boutique), tant qu'il en reste.
-	bouton_relancer.visible = mode != ModeChoix.BOUTIQUE and mode != ModeChoix.SORT
-	bouton_relancer.disabled = relances_restantes <= 0
-	if relances_restantes > 0:
-		bouton_relancer.text = "Relancer (%d restante%s)" % [
-			relances_restantes, "s" if relances_restantes > 1 else ""
-		]
+	# Relancer : pour les niveaux et les trésors, tant qu'il en reste ; pour la boutique,
+	# seulement avec les relances gagnées à la Loterie (« Choix supplémentaire »).
+	var relances := _relances_du_mode()
+	bouton_relancer.visible = mode != ModeChoix.SORT \
+		and (mode != ModeChoix.BOUTIQUE or relances > 0)
+	bouton_relancer.disabled = relances <= 0
+	if relances > 0:
+		bouton_relancer.text = "🔄 Relancer (%d restante%s)" % [relances, "s" if relances > 1 else ""]
 	else:
 		bouton_relancer.text = "Plus de relance"
 	# On ne peut pas choisir tout de suite (voir DELAI_AVANT_CHOIX). Aucun bouton n'a
@@ -498,6 +524,10 @@ func _remplir_cartes(animer := false) -> void:
 		ancienne.queue_free()
 	if mode_choix == ModeChoix.BOUTIQUE:
 		sous_titre_choix.text = "Ton or : %d" % joueur.or_possede
+		# Carte de fidélité (Loterie) : les prix affichés sont déjà réduits.
+		if joueur.facteur_prix_boutique < 1.0:
+			var reduction := roundi((1.0 - joueur.facteur_prix_boutique) * 100.0)
+			sous_titre_choix.text += "   🎫 Prix -%d %%" % reduction
 	if mode_choix == ModeChoix.ELEMENT:
 		for element in elements_affiches:
 			var carte_element := _creer_carte_element(element)
@@ -564,7 +594,7 @@ func _creer_carte(bonus: Bonus) -> CarteChoix:
 	if bonus is BonusSort and joueur.lanceur_sort.sort != null:
 		carte.ajouter_ligne("Remplace : %s" % joueur.lanceur_sort.sort.nom_avec_icone())
 	if mode_choix == ModeChoix.BOUTIQUE:
-		var prix := (bonus as Objet).prix if bonus is Objet else 0
+		var prix := _prix_boutique(bonus)
 		if not bonus.est_disponible(joueur):
 			carte.ajouter_ligne("Déjà acheté", &"CartePrix")
 			carte.disabled = true
@@ -646,7 +676,7 @@ func _choisir_bonus(bonus: Bonus) -> void:
 		return
 	if mode_choix == ModeChoix.BOUTIQUE:
 		# Achat : on paie, on reçoit l'objet, et la boutique reste ouverte.
-		var prix := (bonus as Objet).prix if bonus is Objet else 0
+		var prix := _prix_boutique(bonus)
 		if not bonus.est_disponible(joueur) or not joueur.depenser_or(prix):
 			return
 		joueur.appliquer_bonus(bonus)
@@ -657,11 +687,15 @@ func _choisir_bonus(bonus: Bonus) -> void:
 	_fermer_choix()
 
 
-# « Relancer » : un nouveau tirage des cartes affichées (3 relances par partie).
+# « Relancer » : un nouveau tirage des cartes affichées (3 relances par partie ; la boutique
+# a ses propres relances, gagnées à la Loterie).
 func _relancer() -> void:
-	if not _choix_possible() or relances_restantes <= 0:
+	if not _choix_possible() or _relances_du_mode() <= 0:
 		return
-	relances_restantes -= 1
+	if mode_choix == ModeChoix.BOUTIQUE:
+		joueur.relances_boutique -= 1
+	else:
+		relances_restantes -= 1
 	# call_deferred : on ne remplace pas les cartes pendant que le bouton signale le clic.
 	_effectuer_relance.call_deferred()
 
@@ -693,6 +727,15 @@ func _effectuer_relance() -> void:
 			var tresors := catalogue_tresor_actuel.disponibles_pour(aucun, joueur)
 			_melanger_en_evitant(tresors, offres_affichees)
 			_afficher_choix(ModeChoix.TRESOR, titre, sous_titre, tresors.slice(0, NOMBRE_DE_CHOIX))
+		ModeChoix.BOUTIQUE:
+			# D'autres objets du marchand (pas ceux déjà achetés, ni, si possible, ceux affichés).
+			var aucun: Array[Bonus] = []
+			var objets := catalogue_boutique.disponibles_pour(aucun, joueur)
+			_melanger_en_evitant(objets, offres_affichees)
+			var nombre := maxi(offres_affichees.size(), NOMBRE_DE_CHOIX)
+			# assign() : on remplit la liste du marchand lui-même (voir ouvrir_boutique).
+			offres_affichees.assign(objets.slice(0, nombre))
+			_afficher_choix(ModeChoix.BOUTIQUE, titre, sous_titre, offres_affichees)
 
 
 # Mélange la liste au hasard, puis met en premier ceux qui ne sont pas dans « a_eviter ».

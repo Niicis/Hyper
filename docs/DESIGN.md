@@ -742,13 +742,16 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   clignotent, aiguille rouge en haut, panneau « LA LOTERIE », trois ballons). La roue est un peu
   penchée vers l'arrière pour bien se voir avec la caméra vue de haut.
 - **Un seul tirage gratuit** : on parle au forain (« Tourner la roue ! »), la roue fait 5 tours et
-  ralentit (4,5 s) jusqu'à un lot (7 parts, toutes aussi probables) :
+  ralentit (4,5 s) jusqu'à un lot (10 parts depuis l'étape 213, toutes aussi probables) :
   | Part | Lot |
   |---|---|
   | ❤ Vigueur / 🗡 Puissance / 👢 Agilité / ⏳ Concentration | ce bonus général, **1 à 3 fois** (au hasard) |
   | ⭐ +2 niv | **2 niveaux** (les montées de niveau habituelles ; la jauge garde ce qu'elle avait) |
   | 🪙 300 | **300 pièces d'or** |
   | 👑 Midas | un **trésor de Midas** (le coffre apparaît à la place de la roue) |
+  | 🎰 Bingo | **Super bingo** : **5 améliorations générales**, choisies l'une après l'autre (3 cartes « Général » à chaque fois, comme après un boss) — étape 213 |
+  | 🔄 +3 | **Choix supplémentaire** : **3 relances de la boutique** du Shopper, pour cette partie (bouton « 🔄 Relancer » dans la boutique : de nouveaux objets, à garder si on revient) — étape 213 |
+  | 🎫 -30% | **Carte de fidélité** : les objets du Shopper coûtent **30 % moins cher** pour cette partie (une 2e carte réduit encore : -30 % du nouveau prix) — étape 213 |
 - Le lot est annoncé en grand (« Loterie : ❤ Vigueur × 2 ! »), le forain lève les bras, puis la roue
   **disparaît** (elle rétrécit dans un éclat doré). Les portes sont ouvertes dès l'arrivée.
 - Pour le tester : bac à sable, pupitre → « Poser : Loterie ».

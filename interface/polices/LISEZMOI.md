@@ -12,7 +12,7 @@ du système : sans cette police, ils s'afficheraient comme des carrés vides. L'
 l'ajoute en « police de secours » de la police par défaut au démarrage.
 
 Emojis inclus :
-🔥💨⚡❄🧊🌀🌪💧🌊☠🦠💀🗡⚔🏹🛡🪓🔪🔨🪄🔮💎💰🪙🏆👑💍📿🧪⚗🍀🌿🌱🍄🌙⭐🌟✨☀🌩💥🎯❤💚💙💜🩸⏳⌛🔋🧲🪶🦴👢🧤🎒🗝🕯📜💣🧨🌋🪨🐉🕸🦇👁🌑🌞🧿⛓🪤🩹⚙
+🔥💨⚡❄🧊🌀🌪💧🌊☠🦠💀🗡⚔🏹🛡🪓🔪🔨🪄🔮💎💰🪙🏆👑💍📿🧪⚗🍀🌿🌱🍄🌙⭐🌟✨☀🌩💥🎯❤💚💙💜🩸⏳⌛🔋🧲🪶🦴👢🧤🎒🗝🕯📜💣🧨🌋🪨🐉🕸🦇👁🌑🌞🧿⛓🪤🩹⚙🎰🔄🎫
 
 Pour en ajouter : prendre la police complète (paquet Ubuntu `fonts-noto-color-emoji`), puis
 `pyftsubset NotoColorEmoji.ttf --unicodes-file=codes.txt --output-file=emoji.ttf --no-layout-closure`

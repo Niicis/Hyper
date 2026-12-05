@@ -193,7 +193,9 @@ func _construire_parts(lots: Array[Dictionary]) -> void:
 		var milieu := angle + part / 2.0
 		var dehors := Vector3(sin(milieu), cos(milieu), 0.0)
 		_etiquette(lots[i]["icone"], 56, dehors * 1.12, milieu)
-		_etiquette(lots[i]["texte"], 28, dehors * 0.72, milieu)
+		# Plus de 8 lots : les parts sont plus étroites, le texte un peu plus petit.
+		var taille_texte := roundi(28.0 * minf(1.0, 8.0 / nombre_lots))
+		_etiquette(lots[i]["texte"], taille_texte, dehors * 0.72, milieu)
 
 
 # Un texte posé sur la roue : son « haut » regarde vers le bord (comme sur une vraie roue).

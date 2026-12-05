@@ -93,6 +93,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `partie._proposer_loterie()` (dernière porte, seule porte au dernier choix avant le boss) ; stand
   `acteurs/pnj/loterie.tscn` (`loterie.gd` : lots, forain = `donnees/modeles/forain.tres`) + `RoueLoterie`
   (`roue_loterie.gd`, construite en code : `remplir(lots)`, `tourner(index)` → signal `arretee`, `disparaitre()`).
+  Lots de l'étape 213 : Super bingo (`Hud.offrir_bonus_general(nombre, titre)`), boutique pour la partie
+  (`Joueur.relances_boutique`, `Joueur.facteur_prix_boutique`, prix via `Hud._prix_boutique()`,
+  `Hud.ouvrir_boutique(offres, catalogue)` : la relance remplit la liste du marchand).
   Marché noir (`acteurs/pnj/marche_noir.gd`, étape 196) : `Partie.scene_marche_noir` / `chance_marche_noir`
   (0,03), posé par `partie._placer_marchand()` comme le Shopper (`a_quelque_chose_a_vendre(joueur)`) ;
   `prix` (300) puis `Hud.offrir_ameliorations(1, ...)`.

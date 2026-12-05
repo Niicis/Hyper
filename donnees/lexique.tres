@@ -326,7 +326,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "La loterie"
 icone = "🍀"
-texte = "Une fois par monde, à un moment tiré au hasard, une porte mène à la Loterie (elle revient tant que tu n'y es pas entré ; au dernier choix avant le boss, c'est la seule porte). Le forain t'offre UN tirage gratuit de sa grande roue : Vigueur, Puissance, Agilité ou Concentration (1 à 3 fois), 2 niveaux, 300 pièces d'or ou un trésor de Midas. Après le tirage, la roue disparaît."
+texte = "Une fois par monde, à un moment tiré au hasard, une porte mène à la Loterie (elle revient tant que tu n'y es pas entré ; au dernier choix avant le boss, c'est la seule porte). Le forain t'offre UN tirage gratuit de sa grande roue : Vigueur, Puissance, Agilité ou Concentration (1 à 3 fois), 2 niveaux, 300 pièces d'or, un trésor de Midas, le SUPER BINGO (5 améliorations générales à choisir), « Choix supplémentaire » (3 relances de la boutique du Shopper pour la partie) ou la « Carte de fidélité » (objets du Shopper 30 % moins chers pour la partie). Après le tirage, la roue disparaît."
 
 [sub_resource type="Resource" id="Entree_41"]
 script = ExtResource("2_entree")

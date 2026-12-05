@@ -80,6 +80,10 @@ var facteur_degats_subis: float = 1.0
 var bonus_vitesse_combo: float = 0.0
 var facteur_charge: float = 1.0
 var facteur_or: float = 1.0
+# Boutique du Shopper, pour cette partie (lots de la Loterie, étape 213) : relances des offres
+# (« Choix supplémentaire » : +3) et prix multipliés par ce facteur (« Carte de fidélité » : 0,7).
+var relances_boutique: int = 0
+var facteur_prix_boutique: float = 1.0
 # Améliorations élémentaires : les ennemis qui portent ces statuts frappent moins fort
 # ({ tag -> part en moins }, ex. { &"mouille": 0.15 } : Eau lourde) ; les coups du joueur font
 # plus de dégâts selon les cumuls d'un statut sur l'ennemi ({ Statut -> bonus par cumul },

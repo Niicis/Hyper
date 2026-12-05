@@ -5,19 +5,22 @@
 # - un bonus général (Vigueur, Puissance, Agilité ou Concentration), 1 à 3 fois ;
 # - 2 niveaux (les montées de niveau habituelles, avec leurs choix) ;
 # - 300 pièces d'or ;
-# - un trésor de Midas (le coffre apparaît à la place de la roue).
+# - un trésor de Midas (le coffre apparaît à la place de la roue) ;
+# - le « Super bingo » : 5 améliorations générales à choisir, l'une après l'autre (étape 213) ;
+# - « Choix supplémentaire » : 3 relances de la boutique du Shopper, pour cette partie ;
+# - « Carte de fidélité » : les objets du Shopper coûtent 30 % moins cher, pour cette partie.
 # Après le tirage, la roue disparaît.
 extends Node3D
 
 # Les sortes de lots de la roue.
-enum Lot { BONUS, NIVEAUX, OR, MIDAS }
+enum Lot { BONUS, NIVEAUX, OR, MIDAS, SUPER_BINGO, RELANCES, FIDELITE }
 
 const TITRE: String = "Le forain"
 ## Les couleurs des parts de la roue (une par lot, dans l'ordre).
 const COULEURS: Array[Color] = [
 	Color(0.88, 0.16, 0.16), Color(0.98, 0.74, 0.12), Color(0.16, 0.45, 0.88),
 	Color(0.2, 0.68, 0.3), Color(0.6, 0.26, 0.78), Color(0.96, 0.5, 0.1), Color(0.1, 0.66, 0.68),
-	Color(0.9, 0.35, 0.6),
+	Color(0.9, 0.35, 0.6), Color(0.45, 0.78, 0.18), Color(0.3, 0.3, 0.85), Color(0.85, 0.6, 0.35),
 ]
 const COULEUR_ANNONCE: Color = Color(1.0, 0.82, 0.3)
 
@@ -29,6 +32,13 @@ const COULEUR_ANNONCE: Color = Color(1.0, 0.82, 0.3)
 @export var nombre_niveaux: int = 2
 ## Pièces d'or de la part « or ».
 @export var or_gagne: int = 300
+## « Super bingo » : nombre d'améliorations générales à choisir.
+@export var nombre_bingo: int = 5
+## « Choix supplémentaire » : relances de la boutique du Shopper gagnées (pour la partie).
+@export var relances_boutique: int = 3
+## « Carte de fidélité » : part du prix en moins chez le Shopper (0,3 = -30 %), pour la partie.
+## Une 2e carte réduit encore les prix (-30 % du nouveau prix).
+@export_range(0.0, 0.9) var reduction_fidelite: float = 0.3
 ## Le trésor de Midas (niveaux/commun/coffre_midas.tscn).
 @export var scene_coffre_midas: PackedScene
 ## La boîte de dialogue (interface/boite_dialogue.tscn).
@@ -71,7 +81,8 @@ func _process(delta: float) -> void:
 		ballons.position.y = sin(temps * 1.6) * 0.08
 
 
-# La liste des lots : un par bonus général, puis les niveaux, l'or et le trésor de Midas.
+# La liste des lots : un par bonus général, puis les niveaux, l'or, le trésor de Midas,
+# le Super bingo, les relances de la boutique et la carte de fidélité.
 func _preparer_lots() -> void:
 	for bonus in bonus_generaux:
 		if bonus != null:
@@ -90,6 +101,19 @@ func _preparer_lots() -> void:
 		lots.append({
 			"genre": Lot.MIDAS, "icone": "👑", "texte": "Midas", "nom": "Un trésor de Midas",
 		})
+	lots.append({
+		"genre": Lot.SUPER_BINGO, "icone": "🎰", "texte": "Bingo",
+		"nom": "SUPER BINGO : %d améliorations générales" % nombre_bingo,
+	})
+	lots.append({
+		"genre": Lot.RELANCES, "icone": "🔄", "texte": "+%d" % relances_boutique,
+		"nom": "Choix supplémentaire : %d relances chez le Shopper" % relances_boutique,
+	})
+	var pourcentage := roundi(reduction_fidelite * 100.0)
+	lots.append({
+		"genre": Lot.FIDELITE, "icone": "🎫", "texte": "-%d%%" % pourcentage,
+		"nom": "Carte de fidélité : -%d %% chez le Shopper" % pourcentage,
+	})
 	for i in lots.size():
 		lots[i]["couleur"] = COULEURS[i % COULEURS.size()]
 
@@ -106,8 +130,11 @@ func _parler() -> void:
 			noms.append(bonus.nom)
 	var message := "Approchez, approchez ! Un tirage GRATUIT de la grande roue !\n" \
 		+ "Un seul, et la roue s'en va...\n" \
-		+ "À gagner : %s (1 à %d fois !), %d niveaux, %d 🪙 ou un trésor de Midas !" \
-		% [", ".join(noms), prises_max_bonus, nombre_niveaux, or_gagne]
+		+ "À gagner : %s (1 à %d fois !), %d niveaux, %d 🪙, un trésor de Midas,\n" \
+		% [", ".join(noms), prises_max_bonus, nombre_niveaux, or_gagne] \
+		+ "le SUPER BINGO (%d améliorations générales !), %d relances chez le Shopper " \
+		% [nombre_bingo, relances_boutique] \
+		+ "ou une carte de fidélité (-%d %% chez le Shopper) !" % roundi(reduction_fidelite * 100.0)
 	var choix := PackedStringArray(["Tourner la roue !", "Plus tard"])
 	dialogue.montrer(TITRE, message, choix, _quand_choisi)
 
@@ -169,5 +196,12 @@ func _donner_lot(lot: Dictionary) -> void:
 			joueur.gagner_or(or_gagne)
 		Lot.MIDAS:
 			texte = "👑 Un trésor de Midas !"
+		Lot.SUPER_BINGO:
+			if hud != null:
+				hud.offrir_bonus_general(nombre_bingo, "🎰 Super bingo !")
+		Lot.RELANCES:
+			joueur.relances_boutique += relances_boutique
+		Lot.FIDELITE:
+			joueur.facteur_prix_boutique *= 1.0 - reduction_fidelite
 	if hud != null:
 		hud.annoncer("Loterie : " + texte, COULEUR_ANNONCE)

@@ -3949,3 +3949,24 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Un seul chiffre à changer** : le nombre de salles est un réglage du fichier de chaque monde
   (`nombre_salles` dans `donnees/mondes/*.tres`). Tout le reste (Loterie tirée parmi les salles,
   compteur « salle / N », porte unique vers le boss) s'adapte tout seul.
+
+## Étape 213 : 3 nouveaux lots à la Loterie
+
+**Ce qu'on a fait**
+- La grande roue a maintenant **10 parts** (au lieu de 7) :
+  - 🎰 **Super bingo** : 5 améliorations générales, choisies l'une après l'autre (3 cartes à chaque fois) ;
+  - 🔄 **Choix supplémentaire** : 3 relances de la boutique du Shopper pour la partie (nouveau bouton
+    « 🔄 Relancer » dans la boutique, visible seulement si on a gagné ces relances) ;
+  - 🎫 **Carte de fidélité** : les objets du Shopper coûtent 30 % moins cher pour la partie (le sous-titre
+    de la boutique le rappelle : « 🎫 Prix -30 % »).
+- Les 3 emojis 🎰 🔄 🎫 ont été ajoutés à la police des emojis du jeu.
+
+**Notions apprises**
+- **Ranger l'état « de la partie » sur le joueur** : le joueur est recréé à chaque partie. Deux variables
+  (`relances_boutique`, `facteur_prix_boutique`) suffisent donc pour un effet qui dure « seulement pour cette
+  run » : à la partie suivante, elles repartent à 0 et à 1.
+- **Une liste est partagée, pas copiée** : en GDScript, donner un `Array` à une fonction donne la MÊME
+  liste. La boutique remplit avec `assign()` la liste du Shopper lui-même : quand on revient lui parler,
+  il propose les objets de la relance.
+- **Paramètres par défaut** : `offrir_bonus_general(nombre = 1, titre = "Victoire sur le boss !")` garde
+  les anciens appels tels quels, et la Loterie peut demander `(5, "🎰 Super bingo !")`.

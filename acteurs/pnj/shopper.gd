@@ -35,4 +35,4 @@ func _ouvrir_boutique() -> void:
 	if offres.is_empty():
 		var aucun: Array[Bonus] = []
 		offres = catalogue.tirer(nombre_offres, aucun, joueur)
-	hud.ouvrir_boutique(offres)
+	hud.ouvrir_boutique(offres, catalogue)

@@ -182,12 +182,12 @@ func _construire_parts(lots: Array[Dictionary]) -> void:
 	parts.mesh = outil.commit()
 	parts.material_override = materiau
 	disque.add_child(parts)
-	var trait := BoxMesh.new()
-	trait.size = Vector3(0.05, RAYON - 0.2, 0.04)
+	var separation := BoxMesh.new()
+	separation.size = Vector3(0.05, RAYON - 0.2, 0.04)
 	for i in nombre_lots:
 		var angle := i * part
 		var direction := Vector3(sin(angle), cos(angle), 0.0)
-		var forme := _forme(disque, trait, COULEUR_OR, direction * (RAYON + 0.2) / 2.0 \
+		var forme := _forme(disque, separation, COULEUR_OR, direction * (RAYON + 0.2) / 2.0 \
 			+ Vector3(0.0, 0.0, 0.11), Vector3(0.0, 0.0, -angle), false)
 		forme.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var milieu := angle + part / 2.0

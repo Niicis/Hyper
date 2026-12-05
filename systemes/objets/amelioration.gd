@@ -36,3 +36,17 @@ func a_l_element_requis(joueur: Joueur) -> bool:
 		if element_requis in joueur.combat.arme.elements_de_la_partie(partie):
 			return true
 	return false
+
+
+# Crochet : la salle vient d'être terminée (tous les ennemis vaincus). Ne fait rien ici ;
+# ex. Combativité (AmeliorationSoinFinSalle) y soigne le joueur.
+func quand_salle_terminee(_joueur: Joueur) -> void:
+	pass
+
+
+# La partie prévient les améliorations du joueur que la salle est terminée.
+# « static » : on l'appelle sur la classe, Amelioration.notifier_salle_terminee(joueur).
+static func notifier_salle_terminee(joueur: Joueur) -> void:
+	for objet in joueur.objets:
+		if objet is Amelioration:
+			(objet as Amelioration).quand_salle_terminee(joueur)

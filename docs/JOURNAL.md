@@ -3653,3 +3653,20 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   chaque ennemi qu'elle fait apparaître (comme les PV et les dégâts).
 - **Une boucle pour placer une rangée d'objets** : on calcule l'écart entre deux coffres et le milieu de la
   rangée, puis chaque coffre se place à « milieu − demi-rangée + numéro × écart ».
+
+## Étape 199 : Larme d'ondine, Combativité et Focus (05/12/2026)
+
+**Ce qu'on a fait**
+- Un nouvel objet d'eau, **Larme d'ondine** 💧 : +50 PV maximum (dans les coffres et chez le Shopper).
+- Deux améliorations générales (carte « Général », une fois chacune) :
+  - **Combativité** 🌱, après 2 Vigueur : +30 PV maximum, et +20 PV à la fin de chaque salle ;
+  - **Focus** 👁, après 2 Concentration : une utilisation de plus pour le sort (s'il est offensif).
+
+**Notions apprises**
+- **Un nouveau « crochet »** : `quand_salle_terminee()` ne fait rien dans `Amelioration` ; Combativité
+  le remplace. La partie n'a qu'à prévenir toutes les améliorations du joueur à la fin d'une salle :
+  une future amélioration « fin de salle » n'aura rien à changer dans la partie.
+- **`is`** (« est-ce un ... ? ») : dans la liste des objets du joueur, on ne prévient que ceux qui sont des
+  `Amelioration` (les autres objets n'ont pas ce crochet).
+- **Réutiliser une fonction existante** : Focus appelle `ajouter_utilisations()`, déjà écrite pour le
+  Parchemin d'écho.

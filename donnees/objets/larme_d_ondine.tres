@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ObjetVieMax" format=3 uid="uid://cngcsvgkb52gq"]
+
+[ext_resource type="Script" uid="uid://bcbwsmke7xa1t" path="res://systemes/objets/objet_vie_max.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="f_famille"]
+
+[resource]
+script = ExtResource("1_script")
+vie_max = 50.0
+prix = 90
+famille = ExtResource("f_famille")
+nom = "Larme d'ondine"
+description = "+50 points de vie maximum (et 50 PV soignés tout de suite)."
+couleur = Color(0.4, 0.75, 1, 1)
+icone = "💧"

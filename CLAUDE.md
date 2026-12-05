@@ -195,6 +195,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Améliorations générales à effet (cochées `dans_general`, une fois) : `AmeliorationSecondSouffle`
   (signal `points_changes`, salle notée par `set_meta` sur le joueur ; groupe `Salle.GROUPE`),
   `AmeliorationStatutRoulade` (Élan : statut après la roulade), `AmeliorationRechargeVictoire`,
+  `AmeliorationSoinFinSalle` (Combativité : crochet `Amelioration.quand_salle_terminee()`, appelé par
+  `partie._quand_salle_terminee()` via le static `Amelioration.notifier_salle_terminee(joueur)`),
+  `AmeliorationUtilisationSort` (Focus), objet `ObjetVieMax` (Larme d'ondine),
   `AmeliorationSoifDeSang` (coups de l'arme comptés par `set_meta` sur le joueur, soin tous les 3),
   `AmeliorationDamocles` (compte les coups de l'arme par ennemi via `set_meta`, pose `EpeeDamocles`,
   effet fait en code dans `acteurs/effets/epee_damocles.gd`, coup à partie -1).

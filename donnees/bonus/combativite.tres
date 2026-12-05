@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AmeliorationSoinFinSalle" format=3 uid="uid://d1hap4em35r7e"]
+
+[ext_resource type="Script" uid="uid://dfhwxwvudlk2" path="res://systemes/objets/amelioration_soin_fin_salle.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bxvcwjxj164tj" path="res://donnees/bonus/vigueur.tres" id="2_ref"]
+
+[resource]
+script = ExtResource("1_script")
+bonus_requis = ExtResource("2_ref")
+vie_max = 30.0
+soin_fin_salle = 20.0
+nom = "Combativité"
+description = "+30 points de vie maximum (et 30 PV soignés tout de suite). À la fin de chaque salle, tu regagnes 20 PV."
+couleur = Color(0.95, 0.45, 0.35, 1)
+icone = "🌱"
+dans_general = true
+prises_requises = 2

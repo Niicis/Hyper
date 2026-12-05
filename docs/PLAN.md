@@ -120,6 +120,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Réglages du 05/12/2026 (étape 198) : Torrent 15 dégâts, 5 objets retirables chez le Voyageur,
     expérience × 1,5 au Glacier et × 2 dans la Crypte, 9 salles dans ces deux mondes, 3 améliorations
     du Frère de sang, 3 coffres pour M le Maudit.
+  - [x] Objet Larme d'ondine (+50 PV) et améliorations générales Combativité et Focus (étape 199).
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

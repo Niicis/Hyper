@@ -236,6 +236,9 @@ func _quand_vague_lancee(numero: int, total: int) -> void:
 
 
 func _quand_salle_terminee() -> void:
+	# Les améliorations qui agissent à la fin d'une salle (ex. Combativité : +20 PV).
+	if not joueur.est_mort:
+		Amelioration.notifier_salle_terminee(joueur)
 	if type_actuel == monde.type_boss:
 		if index_monde < mondes.size() - 1:
 			# La récompense du boss : 3 bonus généraux au choix (en plus de son coffre).

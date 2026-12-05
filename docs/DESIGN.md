@@ -174,7 +174,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et chez le voyageur D.D :
 - 🔥 **Feu** : Bottes de braise, Braise contagieuse, Braises tenaces, Chandelle infernale, Cœur de volcan,
   Écaille de dragon, Lame ardente ;
-- 💧 **Eau** : Amulette des marées, Anneau des marées, Fiole d'averse, Source vive ;
+- 💧 **Eau** : Amulette des marées, Anneau des marées, Fiole d'averse, Source vive, Larme d'ondine ;
 - 💨 **Vent** : Œil du cyclone, Roulade tempête, Plume du vent, Aimant brutal, Siphon ;
 - ⚡ **Foudre** : Arc électrique, Conducteur, Boucle d'Enel, Mjölnir, Transformateur ;
 - **Neutre** : Baguette vorace, Baume du guérisseur, Coupe du vainqueur, Éclat de rage, Gantelets de force,
@@ -205,6 +205,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 🧲 Aimant brutal (étape 104) | Effet déclenché | Chaque ennemi **déplacé** par le joueur (repoussé ou attiré par le vent : combo, Bourrasque ; poussé par la Roulade tempête ; ou un coup de recul 14 ou plus) subit **20 dégâts** | 90 |
 | 💍 Anneau des marées (étape 113) | Effet déclenché | Quand le **dernier coup du combo** touche un ennemi, **3 gouttes d'eau** jaillissent de lui (pour chaque ennemi touché) et filent vers les ennemis les plus proches | 90 |
 | 💙 Source vive (étape 85) | Effet déclenché | À **chaque soin reçu** (orbe, Sangsue, Coupe, Vigueur...), une **goutte d'eau** jaillit du joueur et file vers l'ennemi le plus proche (6 dégâts ; 15 m au plus ; une goutte toutes les 0,3 s au plus) | 90 |
+| 💧 Larme d'ondine (étape 199, demande du 05/12/2026) | Eau | **+50 PV maximum** (et 50 PV soignés tout de suite) | 90 |
 | 🩹 Baume du guérisseur (étape 118) | Soin | **Chaque soin reçu rend 1 PV de plus** (orbes d'eau, fontaine, Coupe, Sangsue, Vigueur...) ; le « +PV » affiché en tient compte | 70 |
 | 🪄 Baguette vorace | Sort | Chaque ennemi que le joueur **achève** retire de l'attente de son sort **30 % de la recharge totale** (ex. Boule de feu, 12 s : 3,6 s de moins ; depuis l'étape 90, avant : 1 utilisation rendue) | 90 |
 | 📜 Parchemin d'écho | Sort | Les **sorts offensifs** ont **une utilisation de plus** (Torrent : 3 ; boule de feu, bourrasque : 2). Sans effet sur un sort d'amélioration (Surcharge) ; proposé seulement si le sort actuel est offensif | 90 |
@@ -375,6 +376,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 💚 Second souffle (étape 146, après 5 Vigueur) | la **1re fois par salle** que la vie passe **sous 30 %**, **+25 PV** — une fois |
   | 🏹 Élan (étape 146, après 3 Agilité) | **après chaque roulade, +15 % de vitesse pendant 2 s** — une fois |
   | 🦇 Soif de sang (étape 179, après 5 Puissance ; demande du 03/12/2026) | **tous les 3 coups de l'arme qui touchent** (combo, chargée, spéciale ; un coup qui achève compte aussi), **+1 % de la vie max + 10 % des dégâts du coup** qui déclenche le soin. Sorts et effets des éléments ne comptent pas — une fois |
+  | 🌱 Combativité (étape 199, après 2 Vigueur ; demande du 05/12/2026) | **+30 PV maximum** (et 30 PV soignés tout de suite) ; **à la fin de chaque salle** (tous les ennemis vaincus, boss compris ; aussi les salles sans combat), **+20 PV** — une fois |
+  | 👁 Focus (étape 199, après 2 Concentration ; demande du 05/12/2026) | le sort gagne **une utilisation de plus** d'affilée (comme le Parchemin d'écho, et ils s'ajoutent) ; proposé seulement si le sort est **offensif** (pas la Surcharge) — une fois |
   | 🍀 Récupération (étape 146, après 5 Concentration) | chaque ennemi achevé **raccourcit de 1 s** l'attente de la **spéciale** — une fois |
   | ⚔ Épée de Damoclès (étape 147, après 10 Puissance) | au **3e coup de l'arme sur un même ennemi**, une épée apparaît au-dessus de lui ; **3 s plus tard elle tombe : 100 dégâts** (fixes). Puis le compte repart (une épée à la fois par ennemi). Sorts et effets des éléments ne comptent pas — une fois. Modèle (étape 153) : pointe, rainure sombre, garde dorée à boules, gemme rouge, poignée de cuir, pommeau |
   Dégâts et vitesse s'additionnent (+8 %, +16 %, +24 %…). Ils ne complètent pas les cartes d'un élément :
@@ -429,6 +432,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 💚 Second souffle | ❤ Vigueur × 5 |
   | 🏹 Élan | 👢 Agilité × 3 |
   | 🍀 Récupération | ⏳ Concentration × 5 |
+  | 🌱 Combativité | ❤ Vigueur × 2 |
+  | 👁 Focus | ⏳ Concentration × 2 |
   | ⚔ Épée de Damoclès | 🗡 Puissance × 10 |
   | 🦇 Soif de sang | 🗡 Puissance × 5 |
   | 🎯 Allonge | 🗡 Puissance × 2 |

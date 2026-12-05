@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ObjetInvulnerabiliteRoulade" format=3 uid="uid://ckvatr5pbonlj"]
+
+[ext_resource type="Script" uid="uid://h78ok6hfpmjk" path="res://systemes/objets/objet_invulnerabilite_roulade.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="f_famille"]
+
+[resource]
+script = ExtResource("1_script")
+multiplicateur = 1.5
+prix = 90
+famille = ExtResource("f_famille")
+nom = "Voile du zéphyr"
+description = "Pendant ta roulade, tu restes invulnérable 50 % plus longtemps : toute la roulade, et un court instant après."
+couleur = Color(0.78, 0.95, 1, 1)
+icone = "💨"

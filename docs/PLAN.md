@@ -130,6 +130,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs
     passent par une orbe, puis vers l'ennemi le plus proche) (étape 204).
+  - [x] Objet vent Voile du zéphyr : invulnérabilité de la roulade +50 % (étape 205).
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

@@ -293,7 +293,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Transformateur `ObjetVitesseAttaque`, `Joueur.part_vitesse_en_vitesse_attaque` × vitesse de déplacement).
 - Sort d'amélioration : `Sort.statut_lanceur` (attaque vide), posé sur le joueur. `Statut.facteur_vitesse`
   peut dépasser 1 ; `Statut.facteur_vitesse_attaque` accélère les phases des coups du joueur.
-  Roulade : `charges` / `charges_max` (objet `ObjetRouladeSupplementaire`), `avancee()` (0 à 1) ; vraie roulade du
+  Roulade : `charges` / `charges_max` (objet `ObjetRouladeSupplementaire`), `avancee()` (0 à 1),
+  `facteur_invulnerabilite` (objet `ObjetInvulnerabiliteRoulade`, Voile du zéphyr ; au-delà de la roulade,
+  `invulnerabilite_apres`) ; vraie roulade du
   modèle si `Roulade.roulade_complete` (`BonusGeneral.roulade_complete`, Souplesse) : `ModeleAnime.pivoter_en_avant(angle,
   hauteur)` (tourne le .glb autour d'un point, `TAU` = un tour ; 0 = remis droit), appelé par `Joueur._animer_modele()`.
 - Objets : crochet `quand_ennemi_deplace(joueur, ennemi)` (via `Objet.notifier_ennemi_deplace()`, appelé par

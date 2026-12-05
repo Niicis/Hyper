@@ -27,6 +27,11 @@ var rapidite: float = 1.0
 var roulade_complete: bool = false
 # La durée de la roulade en cours (calculée au début : rapidité, bonus comme Vent arrière).
 var duree_en_cours: float = 0.35
+# Durée de l'invulnérabilité multipliée par ce nombre (objet Voile du zéphyr : 1,5 = +50 %).
+# Ce qui dépasse la fin de la roulade continue juste après elle.
+var facteur_invulnerabilite: float = 1.0
+# L'invulnérabilité qui reste après la fin de la roulade (secondes).
+var invulnerabilite_apres: float = 0.0
 
 var en_cours: bool = false
 var temps: float = 0.0
@@ -45,6 +50,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_finir_l_invulnerabilite(delta)
 	# Hors roulade, les charges utilisées reviennent une par une.
 	if not en_cours and charges < charges_max:
 		recharge_restante -= delta
@@ -82,6 +88,7 @@ func _commencer() -> void:
 	duree_en_cours = duree_reelle()
 	en_cours = true
 	temps = 0.0
+	invulnerabilite_apres = 0.0
 	deja_touches.clear()
 	Exploits.ajouter("roulades")
 	for objet in joueur.objets:
@@ -99,7 +106,7 @@ func _avancer(delta: float) -> void:
 	temps += delta
 	var progression := clampf(temps / duree_en_cours, 0.0, 1.0)
 	joueur.elan = direction * (distance / duree_en_cours)
-	joueur.invulnerable = progression < part_invulnerable
+	joueur.invulnerable = temps < _duree_invulnerable()
 	# Animation : le corps fait un tour complet vers l'avant.
 	joueur.corps.rotation.x = -TAU * progression
 	# Les objets de roulade (traînée de feu...) agissent pendant qu'on roule.
@@ -122,10 +129,27 @@ func arreter() -> void:
 		return
 	en_cours = false
 	joueur.elan = Vector3.ZERO
-	joueur.invulnerable = false
+	# Une invulnérabilité plus longue que la roulade (Voile du zéphyr) continue un peu après.
+	invulnerabilite_apres = 0.0 if joueur.est_mort else maxf(_duree_invulnerable() - temps, 0.0)
+	joueur.invulnerable = invulnerabilite_apres > 0.0
 	joueur.peut_tourner = true
 	joueur.facteur_vitesse = 1.0
 	joueur.corps.rotation.x = 0.0
 	# Le compte à rebours pour récupérer la roulade commence (s'il ne tourne pas déjà).
 	if recharge_restante <= 0.0:
 		recharge_restante = recharge
+
+
+# Combien de temps (s) on est invulnérable, depuis le début de la roulade en cours.
+func _duree_invulnerable() -> float:
+	return part_invulnerable * duree_en_cours * facteur_invulnerabilite
+
+
+# Après la roulade : le reste de l'invulnérabilité s'écoule, puis on redevient vulnérable
+# (sauf si une Traversée, qui rend aussi invulnérable, a commencé entre-temps).
+func _finir_l_invulnerabilite(delta: float) -> void:
+	if invulnerabilite_apres <= 0.0 or en_cours:
+		return
+	invulnerabilite_apres -= delta
+	if invulnerabilite_apres <= 0.0 and not joueur.combat.traversee_en_cours:
+		joueur.invulnerable = false

@@ -3793,3 +3793,17 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   autres.
 - **Une réaction en chaîne qui s'arrête toute seule** : chaque éclair coûte 3 charges et n'en donne
   qu'une ; il y a donc forcément de moins en moins d'éclairs.
+
+## Étape 205 : objet vent « Voile du zéphyr »
+
+**Ce qu'on a fait**
+- Nouvel objet de la famille **Vent** : le **Voile du zéphyr** 💨 (90 or chez le Shopper, ou dans les
+  coffres). Pendant la roulade, on reste **invulnérable 50 % plus longtemps**.
+- Sans lui, on est invulnérable pendant les 80 % du début de la roulade. Avec lui : 120 %, c'est-à-dire
+  toute la roulade, et encore un tout petit instant après (le héros reste blanchi pendant ce temps).
+
+**Notions apprises**
+- **Un multiplicateur plutôt qu'une valeur** : l'objet multiplie `facteur_invulnerabilite` (× 1,5) au lieu
+  de changer la part d'invulnérabilité. Si un autre objet fait pareil un jour, les deux se cumulent.
+- **Faire durer un effet après la fin d'une action** : à la fin de la roulade, on calcule ce qui reste
+  (`invulnerabilite_apres`) et on le décompte à chaque image, comme un petit chronomètre.

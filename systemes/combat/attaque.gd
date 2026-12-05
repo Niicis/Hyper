@@ -223,9 +223,11 @@ func longueur_couloir() -> float:
 # dans la zone de l'attaque, devant « lanceur » dans la direction donnée.
 # Détruit les projectiles qui visent « groupe_vise » (ex. « joueur » : ceux des ennemis)
 # et qui sont dans la zone de l'attaque. Renvoie le nombre de projectiles détruits.
-func annuler_projectiles(lanceur: Node3D, direction: Vector3, groupe_vise: StringName) -> int:
+# « echelle » : la zone est agrandie d'autant (ex. 2 pendant la Surcharge du joueur).
+func annuler_projectiles(lanceur: Node3D, direction: Vector3, groupe_vise: StringName,
+		echelle := 1.0) -> int:
 	var nombre := 0
-	for noeud in trouver_cibles(lanceur, direction, Projectile.GROUPE):
+	for noeud in trouver_cibles(lanceur, direction, Projectile.GROUPE, echelle):
 		var projectile := noeud as Projectile
 		if projectile != null and projectile.groupe_cibles == groupe_vise and not projectile.a_touche:
 			projectile.dissiper(couleur_affichee())
@@ -233,8 +235,13 @@ func annuler_projectiles(lanceur: Node3D, direction: Vector3, groupe_vise: Strin
 	return nombre
 
 
-func trouver_cibles(lanceur: Node3D, direction: Vector3, groupe: StringName) -> Array[Node3D]:
+# « echelle » : la zone est agrandie d'autant, en portée et en largeur (1 = normale ; 2 pendant
+# la Surcharge du joueur, étape 209). L'angle de l'arc ne change pas.
+func trouver_cibles(lanceur: Node3D, direction: Vector3, groupe: StringName,
+		echelle := 1.0) -> Array[Node3D]:
 	var resultat: Array[Node3D] = []
+	var portee_zone := portee * echelle
+	var largeur_zone := largeur_rectangle * echelle
 	# On travaille « vu de dessus » : on ignore la hauteur (axe Y).
 	var devant := Vector3(direction.x, 0.0, direction.z).normalized()
 	# Le côté droit : perpendiculaire à « devant », à l'horizontale (pour le rectangle).
@@ -245,17 +252,17 @@ func trouver_cibles(lanceur: Node3D, direction: Vector3, groupe: StringName) -> 
 			continue
 		var vers_cible := cible.global_position - lanceur.global_position
 		vers_cible.y = 0.0
-		if largeur_rectangle > 0.0:
+		if largeur_zone > 0.0:
 			# Rectangle : assez devant (mais pas derrière), et pas trop sur le côté.
 			var en_avant := vers_cible.dot(devant)
 			var de_cote := absf(vers_cible.dot(droite))
-			var dedans := en_avant >= -RAYON_CIBLE and en_avant <= portee + RAYON_CIBLE
-			if dedans and de_cote <= largeur_rectangle / 2.0 + RAYON_CIBLE:
+			var dedans := en_avant >= -RAYON_CIBLE and en_avant <= portee_zone + RAYON_CIBLE
+			if dedans and de_cote <= largeur_zone / 2.0 + RAYON_CIBLE:
 				resultat.append(cible)
 			continue
 		var distance := vers_cible.length()
 		# Trop loin ?
-		if distance > portee + RAYON_CIBLE:
+		if distance > portee_zone + RAYON_CIBLE:
 			continue
 		# Collée à nous : touchée quel que soit l'angle.
 		if distance < 0.01:

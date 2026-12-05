@@ -134,6 +134,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Collectionneuse rangée en onglets (Armes, Sorts, Objets) et sous-onglets par élément (étape 206).
   - [x] Collectionneuse : onglet « À acheter », Voile du zéphyr et Larme d'ondine à débloquer (étape 207).
   - [x] Dégâts de tous les sorts doublés (étape 208).
+  - [x] Surcharge : zone des coups de l'arme 2 fois plus grande, illuminée de petits éclairs (étape 209).
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

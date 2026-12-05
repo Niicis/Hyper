@@ -3863,3 +3863,24 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   de chaque fichier de sort (`donnees/sorts/*.tres`). C'est l'intérêt d'une architecture « data-driven ».
 - **Une attaque peut en contenir d'autres** : un sort de niveau 3 décrit son coup principal, mais aussi ses
   éclats ou ses souffles d'écho, chacun avec ses propres dégâts : il faut penser à tous les doubler.
+
+## Étape 209 : la Surcharge agrandit la zone des coups
+
+**Ce qu'on a fait**
+- Pendant la **Surcharge** (à tous ses niveaux), la **zone touchée par les coups de l'arme est 2 fois
+  plus grande** : elle porte 2 fois plus loin, et un coup en rectangle est aussi 2 fois plus large.
+  Les projectiles et les pièges de l'arme (jet) sont 2 fois plus gros.
+- Quand un coup frappe, la zone dessinée au sol **s'illumine** (couleur violette de la Surcharge, qui
+  clignote un peu) et **crépite de petits éclairs**. La lame (ou sa traînée) s'allonge pendant l'attaque.
+- Les sorts ne changent pas (seulement les coups de l'arme).
+
+**Notions apprises**
+- **Un paramètre facultatif** : `trouver_cibles(lanceur, direction, groupe, echelle := 1.0)`. Si on ne
+  donne pas `echelle`, elle vaut 1 : les ennemis, qui utilisent la même fonction, ne changent pas.
+- **Agrandir un dessin sans le refaire** : la zone au sol est un `MeshInstance3D` ; changer son `scale`
+  (sur X et Z seulement, pour qu'elle reste plate) l'étire, au lieu de fabriquer une nouvelle forme.
+- **`to_global()`** : transforme un point « vu depuis la zone » (devant elle, à 1 m) en position dans le
+  monde, en tenant compte de sa place, de son orientation et de son échelle. Pratique pour faire
+  naître les petits éclairs au hasard DANS la zone.
+- **Réutiliser du code** : le dessin en zigzag de l'éclair a été mis à part (`_zigzag`), puis utilisé par
+  le grand éclair ET par les petits éclairs, avec d'autres réglages (plus fins, plus brefs).

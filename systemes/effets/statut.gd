@@ -45,6 +45,12 @@ extends Resource
 @export var renvoi_degats_par_cumul: float = 0.0
 ## Multiplie la vitesse de la roulade du joueur (ex. 1,05 : 5 % plus rapide, même distance).
 @export_range(0.1, 3.0) var facteur_vitesse_roulade: float = 1.0
+## Multiplie la taille de la zone touchée par les coups de l'ARME du joueur qui le porte
+## (2 = deux fois plus grande : portée et largeur ; ses projectiles aussi). Ex. la Surcharge.
+@export_range(0.1, 4.0) var facteur_zone_coups: float = 1.0
+## Si coché : pendant ce statut, la zone des coups du joueur s'illumine de petits éclairs
+## (de la couleur du statut). Ex. la Surcharge.
+@export var eclairs_zone_coups: bool = false
 
 @export_group("Cumuls")
 ## Nombre maximum de cumuls (« stacks »). 1 = pas de cumul.

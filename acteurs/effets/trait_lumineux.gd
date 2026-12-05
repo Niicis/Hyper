@@ -5,6 +5,8 @@
 # TraitLumineux.eclair(parent, depart, arrivee, couleur) dessine un vrai ÉCLAIR : une ligne
 # brisée en zigzag, avec un cœur presque blanc, un halo coloré, un éclat au point d'arrivée,
 # et un petit clignotement.
+# TraitLumineux.petit_eclair(parent, depart, arrivee, couleur) : un éclair plus fin et plus bref,
+# sans éclat (la zone des coups qui grésille pendant la Surcharge, étape 209).
 class_name TraitLumineux
 extends MeshInstance3D
 
@@ -17,6 +19,15 @@ const DUREE_ECLAIR: float = 0.45
 const EPAISSEUR_HALO: float = 0.26
 const EPAISSEUR_COEUR: float = 0.07
 const RAYON_ECLAT: float = 0.4
+# Les petits éclairs : moins de morceaux, plus fins, plus brefs.
+const MORCEAUX_PETIT_ECLAIR: int = 4
+const DUREE_PETIT_ECLAIR: float = 0.22
+const EPAISSEUR_HALO_PETIT: float = 0.1
+const EPAISSEUR_COEUR_PETIT: float = 0.035
+
+# Les deux matériaux d'un éclair (halo coloré, cœur presque blanc), pour l'animer.
+var materiau_halo: StandardMaterial3D
+var materiau_coeur: StandardMaterial3D
 
 
 static func tracer(parent: Node, depart: Vector3, arrivee: Vector3, couleur: Color) -> void:
@@ -35,9 +46,52 @@ static func tracer(parent: Node, depart: Vector3, arrivee: Vector3, couleur: Col
 
 
 static func eclair(parent: Node, depart: Vector3, arrivee: Vector3, couleur: Color) -> void:
+	var ecart := minf(ECART_ECLAIR, depart.distance_to(arrivee) * 0.12)
+	var epaisseurs := Vector2(EPAISSEUR_HALO, EPAISSEUR_COEUR)
+	var racine := _zigzag(parent, depart, arrivee, couleur, MORCEAUX_ECLAIR, ecart, epaisseurs)
+	if racine == null:
+		return
+	var halo := racine.materiau_halo
+	var coeur := racine.materiau_coeur
+	var lumiere_eclat := _materiau(Color(couleur, 0.8), true)
+	var eclat := racine._ajouter_eclat(arrivee, lumiere_eclat)
+	# L'animation : un clignotement rapide (s'éteint, se rallume), puis tout s'efface.
+	var animation := racine.create_tween()
+	animation.tween_property(coeur, "albedo_color:a", 0.2, 0.05)
+	animation.parallel().tween_property(halo, "albedo_color:a", 0.15, 0.05)
+	animation.tween_property(coeur, "albedo_color:a", 1.0, 0.05)
+	animation.parallel().tween_property(halo, "albedo_color:a", 0.6, 0.05)
+	var fin := DUREE_ECLAIR - 0.1
+	animation.tween_property(coeur, "albedo_color:a", 0.0, fin)
+	animation.parallel().tween_property(halo, "albedo_color:a", 0.0, fin)
+	animation.parallel().tween_property(eclat, "scale", Vector3.ONE * 1.8, fin)
+	animation.parallel().tween_property(lumiere_eclat, "albedo_color:a", 0.0, fin)
+	animation.tween_callback(racine.queue_free)
+
+
+static func petit_eclair(parent: Node, depart: Vector3, arrivee: Vector3, couleur: Color) -> void:
+	# Des coudes bien marqués (un quart de la longueur) : un petit éclair doit grésiller.
+	var ecart := depart.distance_to(arrivee) * 0.25
+	var epaisseurs := Vector2(EPAISSEUR_HALO_PETIT, EPAISSEUR_COEUR_PETIT)
+	var racine := _zigzag(parent, depart, arrivee, couleur, MORCEAUX_PETIT_ECLAIR, ecart, epaisseurs)
+	if racine == null:
+		return
+	# Il s'efface tout de suite, sans clignoter.
+	var animation := racine.create_tween()
+	var duree := DUREE_PETIT_ECLAIR
+	animation.tween_property(racine.materiau_coeur, "albedo_color:a", 0.0, duree)
+	animation.parallel().tween_property(racine.materiau_halo, "albedo_color:a", 0.0, duree)
+	animation.tween_callback(racine.queue_free)
+
+
+# Dessine la ligne brisée d'un éclair (sans l'animer) : « morceaux » morceaux, coudes décalés
+# de « ecart » mètres au plus, épaisseurs du halo (x) et du cœur (y). Renvoie son nœud (null si
+# rien à dessiner) ; ses matériaux sont dans materiau_halo et materiau_coeur.
+static func _zigzag(parent: Node, depart: Vector3, arrivee: Vector3, couleur: Color,
+		morceaux: int, ecart: float, epaisseurs: Vector2) -> TraitLumineux:
 	var longueur := depart.distance_to(arrivee)
 	if parent == null or longueur < 0.01:
-		return
+		return null
 	var racine := TraitLumineux.new()
 	racine.top_level = true
 	racine.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -53,9 +107,8 @@ static func eclair(parent: Node, depart: Vector3, arrivee: Vector3, couleur: Col
 	var dessus := direction.cross(cote).normalized()
 	# Les points du zigzag : départ, des coudes décalés au hasard, arrivée.
 	var points: Array[Vector3] = [depart]
-	var ecart := minf(ECART_ECLAIR, longueur * 0.12)
-	for i in range(1, MORCEAUX_ECLAIR):
-		var sur_la_ligne := depart.lerp(arrivee, float(i) / MORCEAUX_ECLAIR)
+	for i in range(1, morceaux):
+		var sur_la_ligne := depart.lerp(arrivee, float(i) / morceaux)
 		points.append(
 			sur_la_ligne + cote * randf_range(-ecart, ecart) + dessus * randf_range(-ecart, ecart)
 		)
@@ -66,22 +119,11 @@ static func eclair(parent: Node, depart: Vector3, arrivee: Vector3, couleur: Col
 	var coeur := _materiau(couleur.lerp(Color.WHITE, 0.75), false)
 	coeur.no_depth_test = true
 	for i in points.size() - 1:
-		racine._ajouter_morceau(points[i], points[i + 1], EPAISSEUR_HALO, halo)
-		racine._ajouter_morceau(points[i], points[i + 1], EPAISSEUR_COEUR, coeur)
-	var lumiere_eclat := _materiau(Color(couleur, 0.8), true)
-	var eclat := racine._ajouter_eclat(arrivee, lumiere_eclat)
-	# L'animation : un clignotement rapide (s'éteint, se rallume), puis tout s'efface.
-	var animation := racine.create_tween()
-	animation.tween_property(coeur, "albedo_color:a", 0.2, 0.05)
-	animation.parallel().tween_property(halo, "albedo_color:a", 0.15, 0.05)
-	animation.tween_property(coeur, "albedo_color:a", 1.0, 0.05)
-	animation.parallel().tween_property(halo, "albedo_color:a", 0.6, 0.05)
-	var fin := DUREE_ECLAIR - 0.1
-	animation.tween_property(coeur, "albedo_color:a", 0.0, fin)
-	animation.parallel().tween_property(halo, "albedo_color:a", 0.0, fin)
-	animation.parallel().tween_property(eclat, "scale", Vector3.ONE * 1.8, fin)
-	animation.parallel().tween_property(lumiere_eclat, "albedo_color:a", 0.0, fin)
-	animation.tween_callback(racine.queue_free)
+		racine._ajouter_morceau(points[i], points[i + 1], epaisseurs.x, halo)
+		racine._ajouter_morceau(points[i], points[i + 1], epaisseurs.y, coeur)
+	racine.materiau_halo = halo
+	racine.materiau_coeur = coeur
+	return racine
 
 
 # Un matériau lumineux (pas d'ombre, transparent). « additif » : sa couleur s'ajoute à ce qu'il

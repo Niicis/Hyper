@@ -361,10 +361,12 @@ func _passer_a_la_frappe_suivante(attaque: Attaque) -> void:
 
 func _toucher_les_cibles() -> void:
 	var direction := joueur.direction_regard()
+	# La zone peut être agrandie par un statut du joueur (Surcharge : × 2).
+	var echelle := _echelle_zone()
 	# Une attaque qui dissipe les projectiles ennemis (réglage « Annule Projectiles »).
 	if attaque_en_cours.annule_projectiles:
-		attaque_en_cours.annuler_projectiles(joueur, direction, &"joueur")
-	for cible in attaque_en_cours.trouver_cibles(joueur, direction, GROUPE_CIBLES):
+		attaque_en_cours.annuler_projectiles(joueur, direction, &"joueur", echelle)
+	for cible in attaque_en_cours.trouver_cibles(joueur, direction, GROUPE_CIBLES, echelle):
 		# Chaque cible n'est touchée qu'une fois par attaque.
 		if cible in cibles_touchees:
 			continue
@@ -387,7 +389,7 @@ func _toucher_les_cibles() -> void:
 			joueur.preparer_coup(coup, partie_en_cours, numero_coup)
 			cible.call("recevoir_coup", coup)
 	# Les tornades de feu dans la zone sont poussées comme les ennemis (une fois par attaque).
-	for tornade in attaque_en_cours.trouver_cibles(joueur, direction, TornadeFeu.GROUPE):
+	for tornade in attaque_en_cours.trouver_cibles(joueur, direction, TornadeFeu.GROUPE, echelle):
 		if not tornade in cibles_touchees:
 			cibles_touchees.append(tornade)
 			(tornade as TornadeFeu).pousser(joueur, attaque_en_cours, partie_en_cours, numero_coup)
@@ -432,6 +434,9 @@ func _poser_objet(attaque: Attaque) -> void:
 
 
 func _preparer_projectile(projectile: Projectile, attaque: Attaque, lancer: Dictionary) -> void:
+	# Pendant la Surcharge, les projectiles (et les pièges) de l'arme sont 2 fois plus gros :
+	# leur forme de collision grandit avec eux.
+	projectile.scale = Vector3.ONE * _echelle_zone()
 	projectile.attaque = attaque
 	projectile.source = joueur
 	projectile.groupe_cibles = GROUPE_CIBLES
@@ -525,16 +530,26 @@ func _mettre_a_jour_visuel() -> void:
 
 	# La zone au sol (seulement pour les coups au corps à corps) : celle de l'attaque
 	# chargée quand elle est prête, celle du coup en cours pendant qu'il frappe.
+	# Pendant la Surcharge : zone 2 fois plus grande, et elle s'illumine de petits éclairs
+	# quand le coup frappe. La lame (ou sa traînée) s'allonge aussi pendant l'attaque.
+	var echelle := _echelle_zone()
 	var chargee := arme.attaque_chargee
-	if en_charge and progression_charge >= 1.0 and chargee != null:
+	var charge_prete := en_charge and progression_charge >= 1.0 and chargee != null
+	var coup_actif := (
+		not charge_prete and etat == Etat.ACTIVE and attaque_en_cours.est_au_corps_a_corps()
+	)
+	visuel_arc.electrifier(_couleur_eclairs_zone() if coup_actif else Color.TRANSPARENT)
+	if charge_prete:
 		if chargee.est_au_corps_a_corps():
-			visuel_arc.montrer(chargee, 0.15)
+			visuel_arc.montrer(chargee, 0.15, false, echelle)
 		else:
 			visuel_arc.cacher()
-	elif etat == Etat.ACTIVE and attaque_en_cours.est_au_corps_a_corps():
-		visuel_arc.montrer(attaque_en_cours, 0.45)
+	elif coup_actif:
+		visuel_arc.montrer(attaque_en_cours, 0.45, false, echelle)
 	else:
 		visuel_arc.cacher()
+	var echelle_lame := echelle if attaque_en_cours != null or en_charge else 1.0
+	pivot_epee.scale = Vector3(echelle_lame, 1.0, echelle_lame)
 
 	# L'épée : au repos sur le côté, puis elle balaie l'arc de l'attaque.
 	var angle_epee := deg_to_rad(ANGLE_REPOS)
@@ -562,6 +577,22 @@ func _mettre_a_jour_visuel() -> void:
 				# Après un nombre pair de frappes, la lame est revenue à son point de départ.
 				angle_epee = fin if maxi(attaque_en_cours.nombre_frappes, 1) % 2 == 1 else debut
 	pivot_epee.rotation.y = angle_epee
+
+
+# La taille de la zone des coups de l'arme : 1 = normale ; × facteur_zone_coups des statuts
+# du joueur (2 pendant la Surcharge, étape 209).
+func _echelle_zone() -> float:
+	return joueur.statuts.produit(&"facteur_zone_coups")
+
+
+# La couleur des petits éclairs sur la zone des coups : celle du premier statut du joueur qui
+# en demande (Statut.eclairs_zone_coups : la Surcharge) ; transparente sinon (pas d'éclairs).
+func _couleur_eclairs_zone() -> Color:
+	for valeur in joueur.statuts.actifs.values():
+		var statut := (valeur as Statuts.StatutActif).statut
+		if statut.eclairs_zone_coups:
+			return Color(statut.couleur, 1.0)
+	return Color.TRANSPARENT
 
 
 # Le héros a un modèle 3D qui tient sa propre arme : la lame devient une traînée lumineuse

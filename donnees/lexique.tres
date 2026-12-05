@@ -101,7 +101,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Surcharge"
 icone = "🌩"
-texte = "Ton sort de foudre : plus rapide (déplacement et attaque), chaque coup pose une charge de foudre de plus, et tes coups gagnent 10 % de ta vitesse de déplacement en dégâts (ex. 30 % plus vite : +13 % de dégâts ; avec l'Agilité ou la Fureur, encore plus)."
+texte = "Ton sort de foudre : plus rapide (déplacement et attaque), chaque coup pose une charge de foudre de plus, et tes coups gagnent 10 % de ta vitesse de déplacement en dégâts (ex. 30 % plus vite : +13 % de dégâts ; avec l'Agilité ou la Fureur, encore plus). Et la zone de tes coups d'arme est 2 fois plus grande (tes projectiles aussi) : au sol, elle s'illumine de petits éclairs."
 
 [sub_resource type="Resource" id="Entree_13"]
 script = ExtResource("2_entree")

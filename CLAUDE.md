@@ -307,6 +307,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Statuts : `Statut.element_des_coups` (Surcharge → foudre, lu par `Joueur.preparer_coup`),
   `Statut.degats_selon_vitesse` (Surcharge : 10 % de `Joueur._facteur_vitesse_deplacement()` en dégâts),
   `perte_cumul_intervalle` (Fureur), `Joueur.facteur_degats_indirects` (sorts, partie -1, dégâts dans le temps).
+  Zone des coups (étape 209) : `Statut.facteur_zone_coups` (Surcharge 2, lu par `CombatJoueur._echelle_zone()`
+  = `statuts.produit`) → `Attaque.trouver_cibles(..., echelle)` / `annuler_projectiles(..., echelle)` (portée et
+  largeur × echelle), `VisuelArc.montrer(..., echelle)` (scale X/Z), `projectile.scale` dans `_preparer_projectile`,
+  lame (`pivot_epee.scale`) ; `Statut.eclairs_zone_coups` → `VisuelArc.electrifier(couleur)` (avant `montrer`,
+  `Color.TRANSPARENT` = rien ; petits éclairs `TraitLumineux.petit_eclair()`, dans `current_scene`).
 - Objets : crochets `quand_coup_porte(joueur, ennemi, coup)` (après un coup du joueur sur un ennemi vivant)
   et `quand_statut_pose(joueur, ennemi, statut)` (appelé par `Statuts.appliquer`), `quand_statut_agit(joueur,
   ennemi, statut, degats)` (chaque dégât d'un malus du joueur, via `Objet.notifier_statut_agit()`) ;

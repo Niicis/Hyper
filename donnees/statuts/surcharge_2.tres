@@ -18,4 +18,6 @@ cumuls_max = 1
 element_des_coups = ExtResource("2_foudre")
 cumuls_element_des_coups = 1
 degats_selon_vitesse = 0.1
+facteur_zone_coups = 2.0
+eclairs_zone_coups = true
 scene_pendant = ExtResource("9_aura")

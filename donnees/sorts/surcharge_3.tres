@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Surcharge"
-description = "La foudre parcourt ton corps : tu te déplaces 40 % et tu attaques 50 % plus vite pendant 5 s. Chaque ennemi vaincu prolonge l'effet de 2 s. Tes coups gagnent 10 % de ta vitesse de déplacement en dégâts (+14 % à 40 % de vitesse en plus)."
+description = "La foudre parcourt ton corps : tu te déplaces 40 % et tu attaques 50 % plus vite pendant 5 s. Chaque ennemi vaincu prolonge l'effet de 2 s. Tes coups gagnent 10 % de ta vitesse de déplacement en dégâts (+14 % à 40 % de vitesse en plus). La zone de tes coups est 2 fois plus grande et crépite de petits éclairs."
 couleur = Color(0.8, 0.7, 1, 1)
 statut_lanceur = ExtResource("2_statut")
 prolongation_par_victoire = 2.0

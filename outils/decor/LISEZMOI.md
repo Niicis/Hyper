@@ -21,4 +21,6 @@ python3 outils/decor/construire_kits.py <dossier des packs> <dossier du projet>
 - Flammes : `kit.piece(..., lumieres=[(position, taille), ...])` ajoute les repères `lumiere_N` ; les
   flammes des bougies du cimetière sont ajoutées ici (une par mèche, fonction `flamme`). La fonction
   `lueurs(...)` écrit les masques de ce qui brille (`lueurs_*.png`, même grille que les palettes).
+- Les coffres (étape 194) : `python3 outils/decor/construire_coffres.py <dossier des packs> <dossier du projet>`
+  écrit `modeles/kaykit/donjon/coffres.glb` et les palettes `palette_midas.png`, `palette_statistique.png`.
 - Après une reconstruction, ouvrir Godot : il réimporte les fichiers (committer les `.import` s'ils changent).

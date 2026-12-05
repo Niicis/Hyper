@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://cyui3j8h6ol2o" path="res://niveaux/commun/coffre.gd" id="1_coffre"]
 [ext_resource type="Resource" uid="uid://xrrs1ne6phm4" path="res://donnees/bonus/catalogue_tresor.tres" id="2_catalogue"]
 [ext_resource type="PackedScene" uid="uid://dwh2sp260oimq" path="res://acteurs/pnj/interaction.tscn" id="3_interaction"]
+[ext_resource type="Script" uid="uid://v2vjw8w36ryj" path="res://systemes/visuel/modele_coffre.gd" id="4_modele"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_coffre"]
-size = Vector3(1.2, 0.9, 0.8)
+size = Vector3(1.2, 0.9, 1.0)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_caisse"]
 albedo_color = Color(0.5, 0.32, 0.15, 1)
@@ -24,6 +25,49 @@ emission_energy_multiplier = 0.6
 material = SubResource("StandardMaterial3D_couvercle")
 size = Vector3(1.25, 0.2, 0.85)
 
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lueur"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 0.78, 0.35, 0.3)
+albedo_texture = SubResource("GradientTexture2D_rond")
+disable_receive_shadows = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lueur"]
+material = SubResource("StandardMaterial3D_lueur")
+size = Vector2(2.6, 2.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_etincelle"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_etincelle"]
+material = SubResource("StandardMaterial3D_etincelle")
+
+[sub_resource type="Gradient" id="Gradient_apparait"]
+offsets = PackedFloat32Array(0, 0.2, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_jaillit"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.9, 1, 1, 1, 0)
+
 [node name="Coffre" type="StaticBody3D"]
 script = ExtResource("1_coffre")
 catalogue = ExtResource("2_catalogue")
@@ -39,6 +83,57 @@ mesh = SubResource("BoxMesh_caisse")
 [node name="Couvercle" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 mesh = SubResource("BoxMesh_couvercle")
+
+[node name="Modele" type="Node3D" parent="."]
+script = ExtResource("4_modele")
+
+[node name="Lueur" type="MeshInstance3D" parent="Modele"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_lueur")
+
+[node name="Etincelles" type="CPUParticles3D" parent="Modele"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+cast_shadow = 0
+amount = 7
+lifetime = 1.8
+lifetime_randomness = 0.3
+local_coords = true
+mesh = SubResource("QuadMesh_etincelle")
+emission_shape = 3
+emission_box_extents = Vector3(0.6, 0.3, 0.5)
+direction = Vector3(0, 1, 0)
+spread = 15.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 0.7
+scale_amount_min = 0.08
+scale_amount_max = 0.15
+color = Color(1, 0.85, 0.4, 1)
+color_ramp = SubResource("Gradient_apparait")
+
+[node name="Jaillissement" type="CPUParticles3D" parent="Modele"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+cast_shadow = 0
+emitting = false
+amount = 30
+lifetime = 1.0
+one_shot = true
+explosiveness = 0.9
+lifetime_randomness = 0.3
+local_coords = true
+mesh = SubResource("QuadMesh_etincelle")
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 1, 0)
+spread = 35.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 3.5
+initial_velocity_max = 6.0
+scale_amount_min = 0.1
+scale_amount_max = 0.18
+color = Color(1, 0.85, 0.4, 1)
+color_ramp = SubResource("Gradient_jaillit")
 
 [node name="Etiquette" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)

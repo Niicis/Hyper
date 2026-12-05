@@ -303,19 +303,22 @@ func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 	milieu /= positions_portes.size()
 	if type_actuel.contient_tresor and scene_coffre != null:
 		# Une maison de monstres dans une salle au trésor : un coffre de plus (côte à côte).
-		# Le coffre spécial de la salle (trésor de Midas) se met au bout de la rangée.
+		# Le coffre spécial de la salle (trésor de Midas, plus grand, sur son socle) prend
+		# la place du milieu, et les coffres s'écartent un peu plus pour lui faire de la place.
 		var nombre := type_actuel.nombre_coffres
 		if evenement_actuel != null:
 			nombre += evenement_actuel.coffres_en_plus
+		var ecart := 3.0
 		if type_actuel.coffre_en_plus != null:
 			nombre += 1
+			ecart = 3.6
 		for i in nombre:
 			var scene := scene_coffre
-			if i == nombre - 1 and type_actuel.coffre_en_plus != null:
+			if i == floori(nombre / 2.0) and type_actuel.coffre_en_plus != null:
 				scene = type_actuel.coffre_en_plus
 			var coffre := scene.instantiate() as Node3D
 			salle_actuelle.add_child(coffre)
-			var decalage_x := (i - (nombre - 1) / 2.0) * 3.0
+			var decalage_x := (i - (nombre - 1) / 2.0) * ecart
 			coffre.global_position = milieu + Vector3(decalage_x, 0.0, 3.5)
 		if nombre > 1:
 			_afficher("Salle terminée ! Ouvre les %d coffres, puis choisis ta prochaine salle." % nombre)

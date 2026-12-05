@@ -31,6 +31,15 @@ Ces modèles sont provisoires : ils seront remplacés par ceux faits dans Blende
 - **Ce qui brille** : `lueurs_donjon.png`, `lueurs_glacier.png`, `lueurs_cimetiere.png` ont la même
   disposition que les palettes : une case noire ne brille pas, une case en couleur brille de cette couleur.
 
+### Les coffres (étape 194)
+- `kaykit/donjon/coffres.glb` : le coffre du pack « KayKit Dungeon Remastered 1.0 » (`coffre` +
+  `couvercle`, et `coffre_or` + `couvercle_or` rempli de pièces), un `socle` de pierre à deux marches et
+  des tas de pièces (`pieces_petit`, `pieces_moyen`, `pieces_grand`). Le couvercle est rangé dans le
+  repère de sa charnière (le jeu le fait basculer autour). Posé par `ModeleCoffre`
+  (`systemes/visuel/modele_coffre.gd`).
+- Palettes : `palette_donjon.png` (trésor : bois et fer), `palette_midas.png` (or, pourpre et marbre),
+  `palette_statistique.png` (argent et bleu nuit).
+
 ## Comment ils ont été préparés
 Les fichiers d'origine (.gltf) ont été allégés avant d'être ajoutés ici :
 - seules les animations utilisées par le jeu sont gardées (repos, marche, course, roulade, coup reçu,

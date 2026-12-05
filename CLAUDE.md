@@ -330,6 +330,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   l'écran (normale vers -Z) = muret bas. `DecorMonde.palette` remplace la texture des pièces du kit principal.
   Objets jamais près de `PointsPortes`, `PointDepart` ni du centre. Kits refaits par `outils/decor/construire_kits.py`
   (dalles : dessus à y = 0 ; pièces accrochées : dos à z min, hauteur prévue pour un mur de 4 m).
+- Coffres 3D (étape 194) : nœud `Modele` (`ModeleCoffre`, `systemes/visuel/modele_coffre.gd`) de `coffre.tscn`,
+  pièces du kit `modeles/kaykit/donjon/coffres.glb` (`outils/decor/construire_coffres.py` ; couvercle dans le
+  repère de sa charnière, `ModeleCoffre.CHARNIERE`), `palette` par coffre (`palette_midas.png`,
+  `palette_statistique.png`), `echelle`, `piece_socle`/`hauteur_socle`, `nombre_tas` ; enfants animés s'ils
+  existent : `Lueur`, `Etincelles`, `Jaillissement` (au `ouvrir()`), `Rayon` (`rayon_lumiere.gdshader`).
+  `process_mode` ALWAYS. Boîtes `Caisse`/`Couvercle` cachées si `construit` (sinon gardées). Le coffre spécial
+  d'une salle (`coffre_en_plus`) est au milieu de la rangée (`partie._placer_tresor_et_boutique`).
 - Ambiance lumineuse : `Monde.ambiance` (`AmbianceMonde`, `systemes/visuel/ambiance_monde.gd`, fiches
   `donnees/ambiances/*.tres`) : `appliquer(environnement, soleil, vignette)` dans `partie._entrer_dans_monde`
   (copie de l'Environment : lumière ambiante en couleur, brume, glow, tonemap Filmic, réglages de couleurs ;

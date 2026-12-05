@@ -607,7 +607,7 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   (au point d'apparition le plus éloigné du joueur, annoncé en rouge) ; la salle est finie quand il est vaincu.
 - Dans une **salle au trésor**, une maison de monstres donne **2 coffres** à la fin (étape 46).
 - Ailleurs, elle donne un **coffre au trésor** (étape 99 ; de l'étape 75 à 98 : un coffre de statistique). Le
-  coffre de statistique existe toujours (pupitre du bac à sable) : un coffre gris et doré,
+  coffre de statistique existe toujours (pupitre du bac à sable) : un coffre argent et bleu nuit,
   « Statistique », qui propose **3 bonus généraux** (Vigueur, Puissance, Agilité, Concentration) : on en
   choisit 1 (ou de l'or, ou une relance, comme un coffre au trésor). Dans une salle au trésor, pas de coffre de
   statistique : les 2 coffres au trésor restent.
@@ -905,6 +905,14 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   Les projectiles des ennemis gardent leur dessin.
 - **Lumière plus douce** (étape 192, demande du 04/12/2026) : moins de halo (glow) dans les trois mondes,
   flammes des torches moins lumineuses (lumières −30 %, lueur des flammes et taches au sol plus discrètes).
+- **Les coffres** (étape 194, demande du 05/12/2026) : de vrais coffres 3D (KayKit) en style toon, dont le
+  couvercle **bascule vers l'arrière** à l'ouverture, avec un **jaillissement d'étincelles**. Tant qu'il est
+  fermé, un coffre a une **lueur au sol** qui respire doucement et quelques étincelles qui montent.
+  **Coffre au trésor** : bois brun cerclé de fer, lueur dorée discrète. **Trésor de Midas** : bien plus
+  prestigieux : un coffre **plus grand**, **or et pourpre**, rempli de pièces, posé sur un **socle de
+  marbre** à deux marches, entouré de **tas de pièces d'or**, sous un **rayon de lumière dorée**, avec une
+  grande lueur et beaucoup d'étincelles ; il est **au milieu** des autres coffres de la salle (plus
+  écartés). **Coffre de statistique** : argent et bleu nuit, lueur et étincelles bleutées.
 
 ---
 

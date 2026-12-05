@@ -4,6 +4,8 @@
 # Le coffre de statistique (coffre_statistique.tscn) est le même coffre, avec un autre
 # catalogue (les bonus généraux) et d'autres couleurs. Le trésor de Midas
 # (coffre_midas.tscn) propose TOUS les trésors du catalogue, dans une liste.
+# Son allure (étape 194) : le nœud « Modele » (ModeleCoffre) pose un vrai coffre 3D ; les
+# boîtes Caisse et Couvercle ne servent plus que si ce modèle ne se charge pas.
 extends StaticBody3D
 
 const COULEUR_OUVERT: Color = Color(0.35, 0.3, 0.25)
@@ -27,10 +29,15 @@ var dialogue: BoiteDialogue = null
 @onready var interaction: Interactif = $Interaction
 @onready var couvercle: MeshInstance3D = $Couvercle
 @onready var etiquette: Label3D = $Etiquette
+@onready var modele: ModeleCoffre = get_node_or_null("Modele") as ModeleCoffre
 
 
 func _ready() -> void:
 	interaction.interagi.connect(_ouvrir)
+	# Le vrai coffre 3D remplace les deux boîtes (gardées s'il ne s'est pas construit).
+	if modele != null and modele.construit:
+		($Caisse as Node3D).visible = false
+		couvercle.visible = false
 
 
 func _ouvrir() -> void:
@@ -44,12 +51,16 @@ func _ouvrir() -> void:
 	hud.ouvrir_tresor(catalogue, titre, sous_titre)
 
 
-# Le coffre est ouvert : on ne peut plus s'en servir ; le couvercle pivote vers l'arrière
-# et devient terne.
+# Le coffre est ouvert : on ne peut plus s'en servir ; le couvercle bascule vers l'arrière
+# (animé par le modèle 3D ; sans lui, la boîte du couvercle pivote et devient terne).
 func _marquer_ouvert() -> void:
 	ouvert = true
 	interaction.actif = false
 	etiquette.text = "Coffre ouvert"
+	if modele != null:
+		modele.ouvrir()
+		if modele.construit:
+			return
 	var materiau := StandardMaterial3D.new()
 	materiau.albedo_color = COULEUR_OUVERT
 	couvercle.material_override = materiau

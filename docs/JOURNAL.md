@@ -3559,3 +3559,25 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   l'écran de choix ; en la fermant, on rouvre ce choix au lieu de relancer le jeu.
 - **Une fonction qui répond par vrai ou faux** (`_est_interrompu_par(coup)`) rend une règle à plusieurs
   conditions facile à lire et à changer à un seul endroit.
+
+## Étape 194 : de vrais coffres (05/12/2026)
+
+**Ce qu'on a fait**
+- Les coffres sont maintenant de **vrais coffres 3D** (pack KayKit) au lieu de deux boîtes. Le couvercle
+  **bascule** quand on l'ouvre, et des **étincelles jaillissent**. Fermé, un coffre a une lueur au sol
+  et quelques étincelles qui montent.
+- **Trésor** : bois et fer. **Statistique** : argent et bleu nuit. **Trésor de Midas** : bien plus grand,
+  or et pourpre, plein de pièces, sur un **socle de marbre**, entouré de **tas de pièces d'or**, sous un
+  **rayon de lumière dorée** ; il est au milieu des coffres de la salle.
+
+**Notions apprises**
+- **Une palette** : une seule petite image contient toutes les couleurs des pièces KayKit (une case par
+  matière). En la repeignant (le fer devient de l'or, le bois devient pourpre), on obtient un autre
+  coffre sans toucher à sa forme.
+- **Une charnière** : le couvercle est rangé dans un nœud vide placé à l'endroit de la charnière ; il
+  suffit de faire tourner ce nœud (`rotation.x`) pour que le couvercle s'ouvre comme un vrai.
+- **Un shader** (`rayon_lumiere.gdshader`) : un petit programme qui dit au GPU comment colorier chaque
+  point d'une forme ; ici, un cylindre de lumière qui s'efface en montant et sur ses bords.
+- **`process_mode = ALWAYS`** : ce nœud continue de bouger même quand le jeu est en pause (les étincelles
+  et le couvercle s'animent derrière l'écran de choix).
+

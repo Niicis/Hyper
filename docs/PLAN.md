@@ -115,6 +115,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Vrais coffres 3D (étape 194) : trésor, statistique et trésor de Midas (grand, doré, sur un socle).
   - [x] Frère de sang = le chevalier du héros repeint en noir, cape rouge (étape 195).
   - [x] Shopper du marché noir : améliorations de niveau à 300 or (étape 196).
+  - [x] Modèles 3D du Glacier (étape 197) : loup des glaces, loup alpha, golem de glace, esprit du
+    blizzard et Loup-garou (debout, oreilles pointues).
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

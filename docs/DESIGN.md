@@ -855,9 +855,16 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   (bâton) ; boss des Ruines = chef barbare géant (grande hache ; il pousse un cri de guerre pour appeler
   ses renforts) ; Champion des Ruines = squelette guerrier géant (épée et bouclier) ; Colosse d'os =
   squelette géant (hache) ; M le Maudit = mage géant (bâton). Les squelettes **sortent de terre** quand
-  ils apparaissent et **s'effondrent en tas d'os** à leur mort. Les autres créatures (loups, golem,
-  corbeau, spectre, esprit du blizzard, élémentaires, loup-garou, Vampire) gardent leur forme simple en
-  style toon, en attendant leurs modèles (Blender).
+  ils apparaissent et **s'effondrent en tas d'os** à leur mort. Les autres créatures (corbeau, spectre,
+  élémentaires, Vampire) gardent leur forme simple en style toon, en attendant leurs modèles (Blender).
+- **Les créatures du Glacier** (étape 197, choix du 05/12/2026) : **loup des glaces** = un loup à
+  quatre pattes, pelage gris-bleu glacé, yeux bleus lumineux ; **loup alpha** (mini-boss) = le même loup,
+  bien plus grand, pelage sombre, yeux ambre ; **golem de glace** = un robot de glace (bleu glace, blanc
+  givré, bleu nuit), qui saute en apparaissant et garde sa résistance aux coups ; **esprit du blizzard**
+  = un mage de glace (robe blanche et bleue, peau pâle, yeux et bâton de glace) ; **Loup-garou** (boss)
+  = une bête **debout** (le barbare couvert de fourrure sombre, oreilles pointues, yeux jaunes), qui
+  **hurle** (bras levés) pour appeler la meute. Les loups n'ont pas d'animation d'attaque : ils
+  bondissent en courant.
 - Lisibilité des ennemis avec un modèle : un **voile rouge** monte sur eux pendant qu'ils préparent leur
   coup (comme la couleur d'alerte des capsules), un voile de la couleur de leurs statuts, un **flash
   blanc** quand ils sont touchés ; un boss énervé **brille** de la couleur de sa colère.

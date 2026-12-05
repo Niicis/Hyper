@@ -1,0 +1,11 @@
+Golem de glace (golem.glb)
+==========================
+
+D'après le modèle « RobotExpressive » :
+- Modèle : Tomás Laulhé (Quaternius), domaine public (CC0 1.0).
+- Modifications : Don McCurdy (expressions du visage, conversion glTF).
+
+Modifications pour Hyper (outils/modeles/preparer_creatures.py) : échelle remise à 1,
+couleurs de glace, animations Idle, Walking, Running, Punch, Death et Jump gardées.
+
+Oreilles du Loup-garou (oreilles_loup.glb) : faites pour Hyper (preparer_creatures.py).

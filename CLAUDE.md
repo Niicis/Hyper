@@ -323,11 +323,16 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Ennemis : export `Ennemi.modele` (pas si `opacite < 1` ou intangible), `modele_anime` ; animé par
   `Ennemi._animer_modele()` (appelé par `_mettre_a_jour_visuel()` : geste au début de PREPARATION, réaction
   en ETOURDI, voiles), `apparaitre()`, `mourir()` + rétrécissement après 0,7 s, `faire_briller()` (boss
-  énervé). Scènes héritées sans modèle : `modele = null` (corbeau, golem, loups, spectre, esprit, loup-garou,
-  loup alpha, Vampire) : tout nouvel ennemi hérité doit dire s'il garde le modèle de sa scène de base.
+  énervé). Scènes héritées sans modèle : `modele = null` (corbeau, spectre, Vampire) : tout nouvel ennemi
+  hérité doit dire s'il garde le modèle de sa scène de base. Glacier (étape 197) : fiches `loup_glaces`,
+  `loup_alpha` (`modeles/creatures/loup.glb`, renard repeint, sans animation d'attaque : gestes = « Run »),
+  `golem_glace` (`golem.glb`, robot repeint, couleurs dans les matériaux), `esprit_blizzard` (mage repeint),
+  `loup_garou` (barbare repeint + `objet_tete` = `oreilles_loup.glb` ; `anim_estoc` vide : la course et
+  la ruée gardent les animations de déplacement), faits par `outils/modeles/preparer_creatures.py`
+  (un modèle doit être en MÈTRES et sans échelle cachée dans son squelette, sinon le contour toon grossit).
   `Geste.INVOCATION` / `ECRASEMENT` posés à la main (`geste = 7` / `6`) sur les invocations et ondes.
   Armes à part : `DescriptionModele.objet_main_droite` / `objet_main_gauche` (BoneAttachment3D sur
-  `os_main_*`). Les fichiers chargés sont gardés dans `ModeleAnime._scenes_chargees`.
+  `os_main_*`), `objet_tete` (sur `os_tete`). Les fichiers chargés sont gardés dans `ModeleAnime._scenes_chargees`.
 - Décor des salles : `Monde.decor` (`DecorMonde`, `systemes/visuel/decor_monde.gd`, fiches `donnees/decors/*.tres`)
   → `ConstructeurDecor` (`constructeur_decor.gd`), appelé à la fin de `Monde.habiller()` avant `add_child` :
   pièces des kits (`modeles/kaykit/donjon/pieces_donjon.glb`, `cimetiere/pieces_cimetiere.glb` : un nœud racine

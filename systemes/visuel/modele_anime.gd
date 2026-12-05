@@ -82,6 +82,7 @@ func _preparer(instance: Node3D) -> void:
 		rotation.y = PI
 	_attacher(instance, description.objet_main_droite, description.os_main_droite)
 	_attacher(instance, description.objet_main_gauche, description.os_main_gauche)
+	_attacher(instance, description.objet_tete, description.os_tete)
 	_preparer_materiaux(instance)
 	# Le voile : une couleur qui ne tient pas compte de la lumière, transparente.
 	materiau_voile.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -96,8 +97,9 @@ func _preparer(instance: Node3D) -> void:
 	_jouer(description.anim_repos, 1.0)
 
 
-# Ajoute un objet à part (une épée, un bouclier...) sur un os du squelette (une main) :
-# un BoneAttachment3D suit cet os pendant les animations, et l'objet avec lui.
+# Ajoute un objet à part (une épée, un bouclier, des oreilles...) sur un os du squelette
+# (une main, la tête) : un BoneAttachment3D suit cet os pendant les animations, et l'objet
+# avec lui.
 func _attacher(instance: Node3D, fichier: String, nom_os: String) -> void:
 	var scene := _charger(fichier)
 	var squelettes := instance.find_children("*", "Skeleton3D", true, false)

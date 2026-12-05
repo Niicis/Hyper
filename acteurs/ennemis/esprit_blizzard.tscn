@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
 [ext_resource type="Resource" uid="uid://ci2jt7pkjfnuu" path="res://donnees/elements/givre.tres" id="4_givre"]
 [ext_resource type="PackedScene" uid="uid://bu4ns2axpe542" path="res://acteurs/projectiles/eclat_glace.tscn" id="5_eclat"]
+[ext_resource type="Resource" uid="uid://ct4fdp15byh8b" path="res://donnees/modeles/esprit_blizzard.tres" id="6_modele"]
 
 [sub_resource type="Resource" id="Attaque_eclat"]
 script = ExtResource("2_attaque")
@@ -24,7 +25,7 @@ portee_projectile = 15.0
 couleur = Color(0.6, 0.85, 1, 1)
 
 [node name="EspritDuBlizzard" instance=ExtResource("1_base")]
-modele = null
+modele = ExtResource("6_modele")
 attaque = SubResource("Attaque_eclat")
 couleur = Color(0.82, 0.7, 1, 1)
 experience_donnee = 12.0

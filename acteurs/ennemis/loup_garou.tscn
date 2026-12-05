@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://ci2jt7pkjfnuu" path="res://donnees/elements/givre.tres" id="4_givre"]
 [ext_resource type="PackedScene" uid="uid://dlj54hnswvttj" path="res://acteurs/ennemis/loup_glaces.tscn" id="5_loup"]
 [ext_resource type="Resource" uid="uid://b3xxxbt204i2h" path="res://donnees/statuts/fureur.tres" id="6_fureur"]
+[ext_resource type="Resource" uid="uid://cxbu12xjeka5q" path="res://donnees/modeles/loup_garou.tres" id="7_modele"]
 
 [sub_resource type="Resource" id="Attaque_morsure"]
 script = ExtResource("2_attaque")
@@ -36,6 +37,7 @@ elements = Array[ExtResource("3_element")]([ExtResource("4_givre")])
 avancee = 0.0
 facteur_deplacement = 0.0
 couleur = Color(0.6, 0.85, 1, 1)
+geste = 5
 
 [sub_resource type="Resource" id="Attaque_appel"]
 script = ExtResource("2_attaque")
@@ -84,7 +86,7 @@ radius = 1.05
 height = 3.4
 
 [node name="LoupGarou" instance=ExtResource("1_base")]
-modele = null
+modele = ExtResource("7_modele")
 vitesse = 3.25
 vitesse_rotation = 4.5
 couleur = Color(0.42, 0.34, 0.27, 1)

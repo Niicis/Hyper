@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://cxbu12xjeka5q"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/kaykit/barbare.glb"
+echelle = 1.55
+texture = "res://modeles/kaykit/barbare_loup_texture.png"
+objets_caches = PackedStringArray("1H_Axe_Offhand", "Barbarian_Round_Shield", "1H_Axe", "2H_Axe", "Mug", "Barbarian_Hat")
+objet_tete = "res://modeles/creatures/oreilles_loup.glb"
+anim_invocation = "Cheer"
+anim_taille = "Unarmed_Melee_Attack_Punch_A"
+anim_balayage = "2H_Melee_Attack_Slice"
+anim_estoc = ""
+anim_tournoiement = "Cheer"
+anim_lancer = "Spellcast_Shoot"
+anim_ecrasement = "2H_Melee_Attack_Chop"

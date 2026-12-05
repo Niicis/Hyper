@@ -56,3 +56,42 @@ repeindre('voleur_texture.png', 'voleur_noir_texture.png', {
     (7, 1): ((0.03, 0.02, 0.04), (0.12, 0.10, 0.14)),   # bottes -> noires
     (1, 0): ((0.04, 0.03, 0.05), (0.14, 0.12, 0.16)),   # cheveux -> noirs
 })
+
+# Le Loup-garou, boss du Glacier (étape 197) : le barbare couvert d'une fourrure sombre,
+# des yeux jaunes qui brillent, des haillons bleu nuit et du givre.
+repeindre('barbare_texture.png', 'barbare_loup_texture.png', {
+    (0, 0): ((0.20, 0.17, 0.19), (0.42, 0.37, 0.40)),   # peau -> fourrure gris-brun
+    (1, 0): ((0.06, 0.05, 0.07), (0.22, 0.19, 0.22)),   # cheveux et barbe -> fourrure noire
+    (2, 0): ((0.95, 0.62, 0.05), (1.00, 0.92, 0.35)),   # yeux -> jaunes, lumineux
+    (6, 0): ((0.12, 0.08, 0.07), (0.28, 0.19, 0.16)),   # cuir -> cuir sombre
+    (5, 1): ((0.12, 0.08, 0.07), (0.28, 0.19, 0.16)),
+    (0, 1): ((0.08, 0.11, 0.18), (0.22, 0.30, 0.44)),   # tissu bleu -> haillons bleu nuit
+    (1, 1): ((0.08, 0.11, 0.18), (0.22, 0.30, 0.44)),
+    (2, 1): ((0.60, 0.70, 0.82), (0.90, 0.95, 1.00)),   # bordures claires -> givre
+    (3, 0): ((0.14, 0.15, 0.18), (0.36, 0.38, 0.44)),   # métal -> fer noirci
+    (7, 0): ((0.08, 0.07, 0.08), (0.22, 0.19, 0.21)),   # cuir foncé, cape -> presque noir
+    (7, 1): ((0.10, 0.09, 0.11), (0.26, 0.23, 0.26)),   # bottes
+    (3, 2): ((0.10, 0.09, 0.11), (0.30, 0.26, 0.29)),   # jambes -> fourrure sombre
+    (7, 2): ((0.20, 0.17, 0.19), (0.42, 0.37, 0.40)),   # bandes des bras -> fourrure
+})
+
+# L'Esprit du blizzard (étape 197) : le mage en blanc et bleu glace, la peau pâle, des yeux
+# et un bâton qui brillent comme la glace.
+repeindre('mage_texture.png', 'mage_glace_texture.png', {
+    (0, 1): ((0.58, 0.70, 0.86), (0.90, 0.96, 1.00)),   # robe violette -> blanc bleuté
+    (1, 1): ((0.58, 0.70, 0.86), (0.90, 0.96, 1.00)),
+    (7, 1): ((0.28, 0.42, 0.64), (0.55, 0.72, 0.90)),   # violet foncé -> bleu glace
+    (2, 1): ((0.10, 0.30, 0.60), (0.35, 0.62, 0.92)),   # cape rose -> bleu profond
+    (5, 0): ((0.55, 0.80, 0.95), (0.85, 0.97, 1.00)),   # bordures orange -> argent bleuté
+    (3, 0): ((0.52, 0.60, 0.72), (0.85, 0.90, 0.97)),   # métal -> argent
+    (4, 0): ((0.52, 0.60, 0.72), (0.85, 0.90, 0.97)),
+    (0, 0): ((0.60, 0.70, 0.84), (0.86, 0.92, 1.00)),   # peau -> pâle, bleutée
+    (7, 2): ((0.60, 0.70, 0.84), (0.86, 0.92, 1.00)),   # mains
+    (1, 0): ((0.76, 0.84, 0.95), (0.96, 0.98, 1.00)),   # cheveux -> blancs
+    (2, 0): ((0.20, 0.70, 1.00), (0.65, 0.95, 1.00)),   # yeux -> bleu glace lumineux
+    (2, 2): ((0.35, 0.80, 1.00), (0.78, 0.97, 1.00)),   # pierres -> glace
+    (6, 2): ((0.40, 0.85, 1.00), (0.82, 0.98, 1.00)),   # pierre du bâton -> glace
+    (3, 2): ((0.28, 0.38, 0.54), (0.50, 0.62, 0.78)),   # jambes -> gris-bleu
+    (3, 1): ((0.52, 0.60, 0.72), (0.85, 0.90, 0.97)),   # métal du bâton -> argent
+    (5, 1): ((0.42, 0.50, 0.62), (0.70, 0.78, 0.88)),   # bois du bâton -> bois givré
+})

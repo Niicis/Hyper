@@ -1,0 +1,13 @@
+Loup des glaces, loup alpha (loup.glb, loup_*_texture.png)
+==========================================================
+
+D'après le modèle « Fox » des exemples glTF de Khronos (glTF-Sample-Assets) :
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox
+
+- Modèle : PixelMannen, domaine public (CC0 1.0).
+- Squelette et animations (rigging & animation) : tomkranis, licence Creative Commons
+  Attribution 4.0 International (CC BY 4.0) : https://creativecommons.org/licenses/by/4.0/
+- Conversion glTF : @AsoboStudio et @scurest, licence CC BY 4.0.
+
+Modifications pour Hyper (outils/modeles/preparer_creatures.py) : mis en mètres, texture
+repeinte (loup des glaces, loup alpha), animations Survey, Walk et Run gardées.

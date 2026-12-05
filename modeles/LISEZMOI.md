@@ -9,10 +9,24 @@
     `chevalier_noir_texture.png` : la texture du chevalier repeinte pour le Frère de sang (armure noire,
     cape rouge), et `voleur_noir_texture.png` : le voleur repeint en violet sombre pour le marché noir.
     Faites par `outils/modeles/repeindre_textures.py` ; une fiche les donne dans `texture`.
+    Pour le Glacier (étape 197) : `barbare_loup_texture.png` (le Loup-garou : fourrure sombre, yeux
+    jaunes) et `mage_glace_texture.png` (l'Esprit du blizzard : blanc et bleu glace).
   - « KayKit Character Pack : Skeletons 1.0 » : `squelette_guerrier.glb` (squelette, Champion des
     Ruines), `squelette_mage.glb` (nécromancien), `squelette_sbire.glb` (Colosse d'os), et leurs armes à
     part : `lame_squelette.glb`, `hache_squelette.glb`, `baton_squelette.glb`, `bouclier_squelette.glb`
     (posées dans la main par la fiche : `objet_main_droite` / `objet_main_gauche`).
+
+- `creatures/` (étape 197) : les créatures du Glacier, à partir de deux modèles libres (licences dans
+  `creatures/LICENCE_*.txt`) :
+  - `loup.glb` : le renard « Fox » des exemples glTF de Khronos (modèle CC0 de PixelMannen ; squelette
+    et animations de tomkranis et conversion glTF d'AsoboStudio et scurest, **CC BY 4.0 : il faut les
+    citer**, c'est fait dans `LICENCE_loup.txt`). Repeint en loup : `loup_glace_texture.png` (loup des
+    glaces, yeux bleus) et `loup_alpha_texture.png` (loup alpha, plus sombre, yeux ambre).
+  - `golem.glb` : le robot « RobotExpressive » de Quaternius (CC0), en couleurs de glace (sans texture :
+    les couleurs sont dans ses matériaux).
+  - `oreilles_loup.glb` : deux oreilles pointues faites pour le jeu, posées sur la tête du barbare
+    (Loup-garou) par la fiche (`objet_tete`, os `head`).
+  - Préparés par `outils/modeles/preparer_creatures.py` (mis en mètres, animations triées, repeints).
 
 Ces modèles sont provisoires : ils seront remplacés par ceux faits dans Blender.
 

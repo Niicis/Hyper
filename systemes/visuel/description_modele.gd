@@ -33,6 +33,10 @@ extends Resource
 ## Le nom de l'os de chaque main, dans le squelette du modèle.
 @export var os_main_droite: String = "handslot.r"
 @export var os_main_gauche: String = "handslot.l"
+## Un objet à part posé sur la tête (vide = rien). Ex. les oreilles du Loup-garou.
+@export_file("*.glb", "*.gltf", "*.tscn") var objet_tete: String = ""
+## Le nom de l'os de la tête, dans le squelette du modèle.
+@export var os_tete: String = "head"
 
 @export_group("Déplacements")
 @export var anim_repos: String = "Idle"

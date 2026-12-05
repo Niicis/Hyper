@@ -3610,3 +3610,27 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Vérifier avant de faire payer** : s'il n'y a plus rien à proposer, le marchand ne vend rien (on ne
   paie jamais pour un écran vide).
 
+## Étape 197 : les créatures du Glacier ont leurs modèles (05/12/2026)
+
+**Ce qu'on a fait**
+- Les ennemis du 2e monde ne sont plus des capsules :
+  - **loup des glaces** : un vrai loup à quatre pattes, gris-bleu glacé, yeux bleus ;
+  - **loup alpha** (mini-boss) : le même loup, beaucoup plus grand et plus sombre, yeux ambre ;
+  - **golem de glace** : un robot de glace qui saute en arrivant (il garde sa résistance aux coups) ;
+  - **esprit du blizzard** : un mage de glace, blanc et bleu ;
+  - **Loup-garou** (boss) : une bête debout, fourrure sombre, oreilles pointues, yeux jaunes ; il lève
+    les bras pour hurler quand il appelle la meute.
+- Le loup vient d'un renard gratuit (exemples glTF de Khronos), le golem d'un robot gratuit (Quaternius) :
+  ils sont repeints aux couleurs du Glacier par un petit programme (`outils/modeles/preparer_creatures.py`).
+
+**Notions apprises**
+- **Les unités d'un modèle** : le renard était en centimètres (1,5 m de long = 150 unités) et le robot
+  cachait une échelle × 100 dans son squelette. On les remet en **mètres**, sans rien changer à leur
+  allure : sinon le contour du style toon (épais de quelques centimètres) devient 100 fois trop gros.
+- **Les licences** : « CC0 » = libre, sans rien à faire ; « CC BY » = libre **à condition de citer les
+  auteurs**. Le squelette du renard est en CC BY : leurs noms sont dans `modeles/creatures/LICENCE_loup.txt`.
+- **Accrocher un objet à un os** : les oreilles du Loup-garou sont un petit modèle à part, posé sur l'os
+  de la tête (`objet_tete`) : elles suivent la tête dans toutes les animations.
+- **Un modèle sans animation d'attaque** : le loup n'en a pas ; il bondit avec son animation de course.
+  Et quand le Loup-garou court autour de la salle, on ne joue pas de geste (`anim_estoc` vide) : il garde
+  l'animation de course, à la bonne vitesse.

@@ -220,7 +220,7 @@ script = ExtResource("2_entree")
 categorie = "Personnages du hub"
 titre = "La Collectionneuse"
 icone = "🔮"
-texte = "Dépense ton Essence pour débloquer de nouvelles armes, de nouveaux sorts et de nouveaux objets. Les « ??? » demandent d'abord un exploit (voir « Les exploits »). Un « ! » au-dessus d'elle : un exploit vient d'être réussi. Son menu est rangé en onglets (Armes, Sorts, Objets), puis par élément ; « 12/32 » = déjà débloqués / en tout."
+texte = "Dépense ton Essence pour débloquer de nouvelles armes, de nouveaux sorts et de nouveaux objets. Les « ??? » demandent d'abord un exploit (voir « Les exploits »). Un « ! » au-dessus d'elle : un exploit vient d'être réussi. Son menu est rangé en onglets (Armes, Sorts, Objets), puis par élément ; « 12/32 » = déjà débloqués / en tout. Le premier onglet, « 💎 À acheter », réunit tout ce que tu peux acheter maintenant, du moins cher au plus cher."
 
 [sub_resource type="Resource" id="Entree_29"]
 script = ExtResource("2_entree")

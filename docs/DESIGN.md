@@ -216,7 +216,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 🌪 Roulade tempête | Roulade | La roulade va **1,5 fois plus loin** (6 m, en 0,42 s au lieu de 0,35 ; étape 203, demande du 05/12/2026 ; avant : 2 fois, 8 m en 0,49 s depuis l'étape 95) et repousse les ennemis traversés | 80 |
 | 🧤 Gantelets de force | Roulade | Chaque roulade donne **1 cumul de Force** (10 au plus, perdus 5 s après le dernier gagné, affichés « Force 3/10 » au-dessus du joueur). **Chaque attaque de l'arme** (combo, chargée ou spéciale ; **pas les sorts**, étape 45) en dépense **un seul** (étape 64 ; avant : tous) : **+30 % de dégâts** sur tous ses coups (projectiles compris) | 90 |
 | 🪶 Plume du vent | Roulade | **1 roulade de plus d'affilée** (2 roulades, puis elles reviennent une par une) | 90 |
-| 💨 Voile du zéphyr (étape 205, demande du 05/12/2026) | Roulade (Vent) | L'**invulnérabilité de la roulade dure 50 % plus longtemps** : 80 % de la roulade normalement, 120 % avec l'objet (toute la roulade, puis encore 0,07 s après, pendant laquelle le héros reste blanchi). Disponible dès le départ (pas chez la Collectionneuse), comme la Larme d'ondine | 90 |
+| 💨 Voile du zéphyr (étape 205, demande du 05/12/2026) | Roulade (Vent) | L'**invulnérabilité de la roulade dure 50 % plus longtemps** : 80 % de la roulade normalement, 120 % avec l'objet (toute la roulade, puis encore 0,07 s après, pendant laquelle le héros reste blanchi). Disponible dès le départ jusqu'à l'étape 207 ; depuis, à débloquer chez la Collectionneuse (35 Essence) | 90 |
 
 ### Progression entre les parties : l'Essence et la Collectionneuse (étape 15)
 - **L'Essence** est la monnaie **permanente**. Elle est lâchée par les ennemis vaincus **pendant une
@@ -247,6 +247,11 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Baguette vorace | 40 |
   | Écaille de dragon, Cœur de volcan, Source vive, Marteau sonnant, Chandelle infernale, Éclat de rage, Aimant brutal, Anneau des marées, Baume du guérisseur | 35 |
   | Sort Surcharge | 40 |
+  | Siphon, Boucle d'Enel, Mjölnir, Coup de grâce, Transformateur | 35 |
+  | Larme d'ondine, Voile du zéphyr (étape 207, demande du 05/12/2026) | 35 |
+- **Règle (demande du 05/12/2026)** : **chaque nouvelle arme, chaque nouveau sort et chaque nouvel objet
+  est ajouté à la Collectionneuse** (`donnees/collection/catalogue.tres`), pour que ses onglets soient
+  toujours complets. Seuls l'épée et la Boule de feu (le départ) n'y sont pas.
 - **Au départ** : l'épée et le sort Boule de feu seulement, **aucun objet**. Les bonus d'éléments
   (cartes de niveau) restent tous disponibles.
 - Ce qui n'est pas débloqué n'apparaît ni dans les coffres ni chez le Shopper, et ne peut pas être
@@ -264,6 +269,13 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   plus petites). À l'ouverture, le menu s'ouvre sur l'onglet et l'élément où l'on peut **acheter quelque
   chose tout de suite** (sinon où il reste quelque chose à débloquer). Choix faits sans demander : pas
   de sous-onglet « Tout », pas de sous-onglets pour les armes (une seule à débloquer).
+- **Onglet « 💎 À acheter »** (étape 207, demande du 05/12/2026) : le **premier onglet** réunit tout ce
+  qu'on peut acheter maintenant (exploit réussi, pas encore débloqué), armes, sorts et objets mélangés,
+  **sans sous-onglets** : groupés par sorte (Armes, Sorts, Objets), du moins cher au plus cher. Son
+  texte dit combien il y en a (« 💎 À acheter (5) ») ; caché s'il n'y a rien. Ce qu'on vient d'acheter
+  y reste jusqu'à la fermeture du menu, en bas, sous « Tout juste débloqués » (pour voir sa carte faire
+  la fête). Il s'ouvre en premier dès qu'il y a quelque chose à acheter. Sur un téléphone, le nombre de
+  chaque onglet passe sous son titre, pour que les 4 onglets tiennent sur la largeur.
 - **Les exploits** (étape 144, demande du 02/12/2026) : la plupart des choses de la Collectionneuse
   demandent d'abord un **exploit**. Choix du 02/12/2026 : les exploits se **cumulent d'une partie à
   l'autre** ; une fois réussi, la chose **s'achète toujours en Essence** ; avant, elle s'affiche en

@@ -139,6 +139,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`Deblocage` = contenu + prix ; absent = gratuit), `Progression.est_debloque_contenu()` (sauvé par
   chemin du fichier : ne pas déplacer ces fichiers), filtré dans `CatalogueBonus.tirer()` via
   `Bonus.contenu_a_debloquer()`, et dans `arme_choisie()` / `sort_de_depart()`.
+  **RÈGLE (demande du 05/12/2026)** : CHAQUE nouvelle arme, nouveau sort, nouvel objet → un `Deblocage`
+  dans `donnees/collection/catalogue.tres` (35 Essence par défaut pour un objet), pour que les onglets de
+  la Collectionneuse (À acheter / Armes / Sorts / Objets, sous-onglets par élément = famille de l'objet,
+  élément du sort) restent complets ; ils se remplissent tout seuls depuis ce catalogue.
 - Autoload `Statistiques` : tout nouvel évènement à compter passe par `Statistiques.noter_...()`
   (sans effet hors partie). Tout soin du joueur passe par `Joueur.soigner(montant, depuis_fontaine)`.
 - Groupes utilisés : `joueur` (cible des ennemis, retiré à la mort), `ennemis` (cibles du joueur ;
@@ -395,7 +399,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Section` (titres de section), `Explication` (texte d'aide), `BoutonPrincipal`, `BoutonRond` (rond « II »
   du menu Pause sur l'écran de choix, en haut à droite comme le bouton tactile), `Onglet` / `SousOnglet`
   (boutons à bascule dans un `ButtonGroup`) + `PanneauOnglets` (cadre sous les onglets) : modèle =
-  `menu_collection.gd` (étape 206 : onglets Armes / Sorts / Objets, sous-onglets par élément). Un nouveau menu : PAS de
+  `menu_collection.gd` (étape 206 : onglets Armes / Sorts / Objets, sous-onglets par élément ; étape 207 :
+  1er onglet `SECTION_ACHATS` « À acheter », texte d'onglet sur 2 lignes si `Ecran.est_etroit()`). Un nouveau menu : PAS de
   `theme_override_styles/panel` ni de couleur de texte « en dur » : utiliser le thème et ses variantes.
   Cartes de choix du HUD : `CarteChoix extends PanelContainer` (`interface/carte_choix.gd`, signal `pressed`,
   `disabled`, `remplir(categorie, icone, nom, texte, couleur, couleur_bis)`, `ajouter_ligne(texte, variation)`,

@@ -3827,3 +3827,24 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   place : sur un téléphone étroit, les sous-onglets se mettent sur deux lignes tout seuls.
 - **`filter()` avec une petite fonction** (`func(d) -> bool: return ...`) : garder seulement les éléments
   d'une liste qui répondent « vrai » (ex. les objets de la famille Feu).
+
+## Étape 207 : la Collectionneuse, onglet « À acheter » et Voile du zéphyr
+
+**Ce qu'on a fait**
+- Le **Voile du zéphyr** 💨 et la **Larme d'ondine** 💧 sont maintenant chez la Collectionneuse
+  (35 Essence chacun) : il faut les débloquer avant de les trouver dans les coffres ou chez le Shopper.
+- Un nouvel onglet, le premier : **💎 À acheter**. Il réunit tout ce qu'on peut acheter tout de suite
+  (armes, sorts et objets mélangés), rangé par sorte, du moins cher au plus cher. Ce qu'on vient
+  d'acheter y reste en bas (« Tout juste débloqués ») jusqu'à ce qu'on ferme le menu.
+- Sur un téléphone, le nombre de chaque onglet passe sous son titre (« Objets » puis « 12/34 »), pour
+  que les 4 onglets tiennent.
+- Nouvelle règle : chaque nouvelle arme, chaque nouveau sort et chaque nouvel objet ira chez la
+  Collectionneuse. Les onglets se remplissent tout seuls à partir de sa liste.
+
+**Notions apprises**
+- **Un retour à la ligne dans un texte** : `"\n"` dans une chaîne de caractères veut dire « passe à la
+  ligne ». Un bouton l'affiche sur deux lignes.
+- **Trier avec plusieurs critères** : on compare deux petits tableaux `[sorte, prix, nom]` case par case ;
+  la 2e case ne compte que si les 1res sont égales (comme l'ordre alphabétique, lettre par lettre).
+- **Les données décident** : le menu ne connaît aucun objet par son nom ; il lit la liste de la
+  Collectionneuse. Ajouter une ligne à cette liste suffit pour qu'un objet apparaisse dans le bon onglet.

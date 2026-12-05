@@ -154,7 +154,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 |---|---|---|
 | 🔥 **Boule de feu** | Projectile qui explose à l'impact : **30 dégâts** (20 avant l'étape 89) et brûlure dans un rayon de 2,5 m | **12 s** (4 avant l'étape 89) |
 | 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : 8 dégâts et très fort recul. **Dissipe les projectiles ennemis** présents dans le cône. **Étape 155** : se lance **à tout moment**, même pendant une roulade, une attaque ou une spéciale, **sans les couper** (pas quand on est étourdi) | 5 s |
-| 💧 **Torrent** | Jet d'eau : 10 dégâts et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | 4 s |
+| 💧 **Torrent** | Jet d'eau : **15 dégâts** (10 avant l'étape 198) et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | 4 s |
 | 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 5 s** (le personnage prend une teinte violette). Depuis l'étape 102, pendant la Surcharge, **chaque coup pose 1 charge de foudre en plus** (ou la foudre, si le coup n'en avait pas). Depuis l'étape 127 (demande du 02/12/2026), **tous les coups gagnent 10 % de la vitesse de déplacement en dégâts** : dégâts × (1 + 0,1 × vitesse par rapport à la normale) ; ex. +30 % de vitesse → +13 % de dégâts (niveau 3 : +14 % ; plus avec l'Agilité ou la Fureur) | 16 s (12 avant l'étape 56) |
 - **Images** : chaque sort et chaque objet a un **emoji** (cartes, menus, bouton tactile du sort).
 - **Niveaux des sorts** (étapes 58 à 62, demandés le 30/11/2026) : niveau 2 au niveau 10 du joueur, niveau 3 au
@@ -290,7 +290,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 
 ### Le hub : le Voyageur D.D et Zango le Dozo (étape 115, 02/12/2026)
 - **Le voyageur D.D** (capsule brune, sac à dos) liste tous les objets des trésors : on peut en **retirer
-  jusqu'à 3** de ses parties. Un objet retiré n'est plus proposé **nulle part** (coffres, Shopper, trésor de
+  jusqu'à 5** de ses parties (3 avant l'étape 198). Un objet retiré n'est plus proposé **nulle part** (coffres, Shopper, trésor de
   Midas). On peut changer sa sélection quand on veut ; elle est **sauvegardée** (section « voyageur »).
   **Étape 153** : comme chez la Collectionneuse, un objet dont l'**exploit n'est pas réussi** s'affiche
   « 🗝 ??? » (ni nom ni famille) et ne peut pas être retiré ; un objet dont l'exploit est réussi mais pas
@@ -563,13 +563,16 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   1. **Les Ruines** : 6 salles, puis le **mini-boss** ;
   2. le mini-boss vaincu, un **portail** mène au **Glacier** (sol gris-bleu, murs bleu sombre, piliers
      de glace pâle, ciel froid ; couleurs choisies pour bien voir la salle et les monstres) :
-     on y arrive dans une **fontaine de soin**, puis **7 salles** (fontaine comprise ; 6 avant l'étape 193, demande du 05/12/2026) et le **boss du Glacier** ;
+     on y arrive dans une **fontaine de soin**, puis **9 salles** (fontaine comprise ; 6 avant l'étape 193, 7 avant l'étape 198, demandes du 05/12/2026) et le **boss du Glacier** ;
   3. le loup-garou vaincu, un portail mène à **la Crypte** (étape 36 : sol de pierre sombre, murs presque
      noirs, tombeaux de pierre pâle verdâtre, ciel violet et brume verte, lumière de lune verdâtre) :
-     une fontaine, 6 salles et le **Gardien de la Crypte**. Pas d'élément Ombre pour l'instant (choix du
+     une fontaine, **9 salles** (6 avant l'étape 198) et le **Gardien de la Crypte**. Pas d'élément Ombre pour l'instant (choix du
      30/11/2026). Ennemis **de la Crypte** depuis l'étape 52 (corbeaux, spectres, nécromanciens) ;
      son boss est le **Vampire** (étape 55).
   Le joueur garde tout d'un monde à l'autre (niveau, objets, or, sort).
+- **Expérience selon le monde** (étape 198, demande du 05/12/2026) : les ennemis du Glacier donnent
+  **+50 %** d'expérience (× 1,5), ceux de la Crypte **+100 %** (× 2), boss et M le Maudit compris
+  (`Monde.multiplicateur_experience`). Zango le Dozo affiche l'expérience déjà multipliée.
   Les ennemis sont plus solides dans les mondes suivants (étape 39, `Monde.multiplicateur_vie_ennemis`) :
   **PV × 1,5** dans le Glacier, **× 2** dans la Crypte. Pas les boss (PV réglés à la main), mais bien les
   créatures qu'ils invoquent.
@@ -648,7 +651,8 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
 - **Toutes ses attaques posent l'Anti-soin** (élément « Malédiction ») : **aucun soin pendant 4 s**, renouvelé à
   chaque coup reçu (orbes, objets, fontaine : « Anti-soin » s'affiche à la place du « +PV »).
 - Vaincu : un court ralenti, puis un **coffre au trésor** là où il est tombé, et **les portes reviennent**
-  (les mêmes choix qu'avant).
+  (les mêmes choix qu'avant). **Étape 198** (demande du 05/12/2026) : **trois coffres** côte à côte au lieu
+  d'un : le coffre au trésor, un **trésor de Midas** (au milieu) et un **coffre de statistique**.
 - Pour le tester : bac à sable (pupitre → Maudit), ou « Chance Maudit » à 1 dans `niveaux/partie.tscn`.
 
 ### La salle du Parieur (étape 109, choix du 01/12/2026)
@@ -671,7 +675,7 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   05/12/2026) : le **vrai modèle du héros** (le chevalier), repeint : armure d'acier noirci, cape et
   tabard rouge sang, visage blême, épée et bouclier noirs à bords rouges, avec une **lueur rouge** au sol.
   Il **lève le bras** quand on accepte son pacte.
-- Quand on lui parle, il offre **2 améliorations**. Chacune se choisit **comme une montée de niveau** :
+- Quand on lui parle, il offre **3 améliorations** (2 avant l'étape 198). Chacune se choisit **comme une montée de niveau** :
   2 éléments ou la carte « Général », puis 1 bonus parmi 3 (relance et « prendre de l'or » possibles).
   On ne gagne **pas de niveau**, et il n'y a **jamais l'amélioration du sort**. Il ne les donne **qu'une
   fois** (on ne peut plus lui parler ensuite).

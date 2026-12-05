@@ -39,7 +39,11 @@ func _quand_monde_choisi(index: int) -> void:
 		var note := "Les ennemis ordinaires ont %s fois leurs PV de base ici, puis +5 %% par salle " \
 			% String.num(monde.multiplicateur_vie_ennemis, 1) + "traversée. Boss : PV fixes. " \
 			+ "Les dégâts de tous montent de 2 % par salle traversée."
-		_montrer_liste(monde.nom, _scenes_du_monde(monde), monde.multiplicateur_vie_ennemis, note)
+		if monde.multiplicateur_experience != 1.0:
+			note += " Ici, l'expérience est multipliée par %s (déjà comptée)." \
+				% String.num(monde.multiplicateur_experience, 1)
+		_montrer_liste(monde.nom, _scenes_du_monde(monde), monde.multiplicateur_vie_ennemis, note,
+			monde.multiplicateur_experience)
 	elif index == mondes.size():
 		var note := "PV de base (× le multiplicateur du monde où il surgit). Les mini-boss des " \
 			+ "trois mondes peuvent aussi surgir chez le Parieur."
@@ -48,11 +52,12 @@ func _quand_monde_choisi(index: int) -> void:
 
 # Une page du bestiaire : une ligne par ennemi.
 func _montrer_liste(
-	titre: String, scenes: Array[PackedScene], multiplicateur: float, note: String
+	titre: String, scenes: Array[PackedScene], multiplicateur: float, note: String,
+	multiplicateur_xp: float = 1.0
 ) -> void:
 	var lignes := PackedStringArray()
 	for scene in scenes:
-		lignes.append(_ligne(scene, multiplicateur))
+		lignes.append(_ligne(scene, multiplicateur, multiplicateur_xp))
 	var message := "\n".join(lignes) + "\n\n" + note
 	_montrer(titre, message, PackedStringArray(["Retour", "Fermer"]), _quand_page_fermee)
 
@@ -63,12 +68,13 @@ func _quand_page_fermee(index: int) -> void:
 
 
 # « Loup des glaces — PV 90 — XP 10 » (on fabrique l'ennemi un instant pour lire ses réglages).
-func _ligne(scene: PackedScene, multiplicateur: float) -> String:
+# multiplicateur_xp : l'expérience du monde (Monde.multiplicateur_experience).
+func _ligne(scene: PackedScene, multiplicateur: float, multiplicateur_xp: float) -> String:
 	var ennemi := scene.instantiate() as Ennemi
 	var pv: float = (ennemi.get_node("PointsDeVie") as PointsDeVie).maximum
 	if not ennemi is Boss:
 		pv *= multiplicateur
-	var xp := roundi(ennemi.experience_donnee)
+	var xp := roundi(ennemi.experience_donnee * multiplicateur_xp)
 	var ligne := "%s — PV %d — XP %d" % [ennemi.nom_bestiaire, roundi(pv), xp]
 	ennemi.free()
 	return ligne

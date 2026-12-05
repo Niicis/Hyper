@@ -43,12 +43,13 @@ tonemap_mode = 2
 [resource]
 script = ExtResource("1_script")
 nom = "Le Glacier"
-nombre_salles = 7
+nombre_salles = 9
 type_premiere_salle = ExtResource("5_fontaine")
 types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine"), ExtResource("6_tresor"), ExtResource("8_combat_dore")])
 type_boss = ExtResource("7_boss")
 mini_boss = ExtResource("20_mini_boss")
 multiplicateur_vie_ennemis = 1.5
+multiplicateur_experience = 1.5
 materiau_sol = SubResource("Materiau_sol")
 materiau_murs = SubResource("Materiau_murs")
 materiau_obstacles = SubResource("Materiau_obstacles")

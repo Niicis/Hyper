@@ -33,6 +33,8 @@ const DELAI_VAGUE_SUIVANTE: float = 27.0
 var type: TypeSalle = null
 # Les points de vie des ennemis sont multipliés par ce nombre (réglé par la partie, selon le monde).
 var multiplicateur_vie: float = 1.0
+# L'expérience des ennemis de ce monde (Monde.multiplicateur_experience, réglé par la partie).
+var multiplicateur_experience: float = 1.0
 # Les dégâts des ennemis sont multipliés par ce nombre (réglé par la partie : la difficulté monte).
 var multiplicateur_degats: float = 1.0
 # Ennemis en plus dans chaque vague (la difficulté monte pendant la partie ; réglé par la partie).
@@ -154,7 +156,7 @@ func _points_loin_du_joueur() -> Array[Node]:
 func _faire_apparaitre(scene: PackedScene, position_apparition: Vector3) -> Ennemi:
 	# instantiate() fabrique un nouvel exemplaire de la scène.
 	var ennemi := scene.instantiate() as Ennemi
-	ennemi.experience_donnee *= type.multiplicateur_experience
+	ennemi.experience_donnee *= type.multiplicateur_experience * multiplicateur_experience
 	ennemi.or_donne = roundi(ennemi.or_donne * type.multiplicateur_or)
 	# Plus de points de vie dans les mondes suivants ; un boss garde les siens, mais
 	# les créatures invoquées (par un boss ou un nécromancien) sont renforcées.

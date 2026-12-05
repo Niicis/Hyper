@@ -117,6 +117,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Shopper du marché noir : améliorations de niveau à 300 or (étape 196).
   - [x] Modèles 3D du Glacier (étape 197) : loup des glaces, loup alpha, golem de glace, esprit du
     blizzard et Loup-garou (debout, oreilles pointues).
+  - [x] Réglages du 05/12/2026 (étape 198) : Torrent 15 dégâts, 5 objets retirables chez le Voyageur,
+    expérience × 1,5 au Glacier et × 2 dans la Crypte, 9 salles dans ces deux mondes, 3 améliorations
+    du Frère de sang, 3 coffres pour M le Maudit.
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

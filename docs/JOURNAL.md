@@ -3634,3 +3634,22 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
 - **Un modèle sans animation d'attaque** : le loup n'en a pas ; il bondit avec son animation de course.
   Et quand le Loup-garou court autour de la salle, on ne joue pas de geste (`anim_estoc` vide) : il garde
   l'animation de course, à la bonne vitesse.
+
+## Étape 198 : réglages du 05/12 (Torrent, Voyageur, mondes, Frère de sang, M le Maudit) (05/12/2026)
+
+**Ce qu'on a fait**
+- **Torrent** : 15 dégâts par jet (10 avant), aux trois niveaux du sort.
+- **Voyageur D.D** : on peut retirer jusqu'à **5 objets** (3 avant).
+- **Expérience** : les ennemis du Glacier en donnent **+50 %**, ceux de la Crypte **+100 %** (boss compris).
+- **Plus de salles** : 9 salles avant le boss au Glacier (7 avant) et dans la Crypte (6 avant).
+- **Frère de sang** : 3 améliorations au lieu de 2.
+- **M le Maudit** vaincu laisse **trois coffres** : le coffre au trésor, un trésor de Midas et un coffre de
+  statistique.
+
+**Notions apprises**
+- **Un réglage par monde** (`Monde.multiplicateur_experience`) plutôt qu'un réglage par ennemi : on change
+  un seul nombre dans `glacier.tres` et tous les ennemis du monde suivent.
+- **Passer un réglage de proche en proche** : le monde le donne à la partie, la partie à la salle, la salle à
+  chaque ennemi qu'elle fait apparaître (comme les PV et les dégâts).
+- **Une boucle pour placer une rangée d'objets** : on calcule l'écart entre deux coffres et le milieu de la
+  rangée, puis chaque coffre se place à « milieu − demi-rangée + numéro × écart ».

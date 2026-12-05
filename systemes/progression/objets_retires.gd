@@ -1,5 +1,6 @@
 # objets_retires.gd
-# Les objets que le joueur a RETIRÉS de ses parties chez le Voyageur D.D (hub) : jusqu'à 3.
+# Les objets que le joueur a RETIRÉS de ses parties chez le Voyageur D.D (hub) : jusqu'à 5
+# (3 avant l'étape 198).
 # Ils ne sont plus proposés nulle part (coffres, Shopper, trésor de Midas : voir
 # CatalogueBonus.disponibles_pour). Sauvegardés avec la progression (section « voyageur »),
 # par chemin du fichier de l'objet : ne pas déplacer ces fichiers.
@@ -7,7 +8,7 @@
 class_name ObjetsRetires
 extends RefCounted
 
-const MAXIMUM: int = 3
+const MAXIMUM: int = 5
 const SECTION: String = "voyageur"
 const CLE: String = "objets_retires"
 

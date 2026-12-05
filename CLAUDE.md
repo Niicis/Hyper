@@ -47,7 +47,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Une partie = `niveaux/partie.tscn` (garde Joueur, Camera, Hud) ; `partie.gd` remplace le plan de salle
   enfant de `SalleActuelle`. Elle enchaîne des MONDES (`Monde`, `donnees/mondes/*.tres` : salles, boss,
   matériaux appliqués aux nœuds Sol/Murs/Obstacles des plans, ciel, lumière, `multiplicateur_vie_ennemis`
-  appliqué par la salle via `Ennemi.renforcer_vie()` avant `add_child`, sauf aux boss ; difficulté qui monte
+  appliqué par la salle via `Ennemi.renforcer_vie()` avant `add_child`, sauf aux boss ; `Monde.multiplicateur_experience`
+  → `Salle.multiplicateur_experience` (× `experience_donnee` de chaque ennemi, boss et Maudit compris) ; difficulté qui monte
   à chaque salle : `Partie.bonus_vie_par_salle`, `bonus_degats_par_salle` → `Salle.multiplicateur_degats` →
   `Ennemi.multiplicateur_degats` (à transmettre à tout ennemi qu'on fait apparaître ; appliqué dans
   `Joueur.recevoir_coup` / `subir_degats_statut`, fois `Ennemi.facteur_degats` = 1,2 par défaut, M le Maudit 2,4,
@@ -60,6 +61,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `titre`/`sous_titre` passés à `Hud.ouvrir_tresor`) ; `Salle.evenement` (vagues × n), `Salle.mini_boss` = `Monde.mini_boss`
   après la dernière vague (signal `mini_boss_apparu`). `Hud.annoncer(texte, couleur, taille)`.
   M le Maudit : `partie._le_maudit_surgit()` au contact d'une porte (`chance_maudit`, `scene_maudit`),
+  butin = rangée de coffres (`scene_coffre`, `scene_coffre_midas`, `scene_coffre_boss`) dans `_quand_maudit_vaincu()`,
   `_ouvrir_portes()` / `types_portes` pour les rouvrir ; `Maudit extends Boss` (`acteurs/ennemis/maudit.gd`),
   `ZoneMaudite`, élément `malediction.tres` → statut `anti_soin.tres` (`Statut.bloque_soins`,
   `Statuts.bloque_les_soins()`) ; `Joueur.soigner()` renvoie les PV rendus (0 si pas de soin ; afficher

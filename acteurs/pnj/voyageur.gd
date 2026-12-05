@@ -1,6 +1,6 @@
 # voyageur.gd
 # Le Voyageur D.D, un personnage du hub. Il liste tous les objets du jeu (ceux des trésors) :
-# le joueur peut en choisir jusqu'à 3 à RETIRER de ses parties (on ne les trouve plus nulle
+# le joueur peut en choisir jusqu'à 5 à RETIRER de ses parties (on ne les trouve plus nulle
 # part). On peut changer sa sélection quand on veut. Voir ObjetsRetires.
 # Comme chez la Collectionneuse, un objet dont l'exploit n'est pas réussi reste un mystère
 # (« 🗝 ??? ») : on ne voit ni son nom ni sa famille.
@@ -27,7 +27,7 @@ func _ready() -> void:
 	interaction.interagi.connect(_montrer.bind(""))
 
 
-# « avant » : un petit message en tête (ex. « Tu en as déjà retiré 3 »).
+# « avant » : un petit message en tête (ex. « Tu en as déjà retiré 5 »).
 func _montrer(avant: String) -> void:
 	if catalogue == null or scene_dialogue == null:
 		return

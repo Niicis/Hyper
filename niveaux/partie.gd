@@ -58,6 +58,9 @@ const TAILLE_ANNONCE_MAUDIT: int = 40
 ## une fois sur 20 avant l'étape 173, sur 40 à l'étape 173).
 ## Jamais dans la salle du boss.
 @export_range(0.0, 1.0) var chance_maudit: float = 0.0125
+## Son butin en plus du coffre au trésor (étape 198) : un trésor de Midas (au milieu) et un
+## coffre de statistique (scene_coffre_boss).
+@export var scene_coffre_midas: PackedScene
 @export_group("")
 
 @export_group("Nœuds de la scène")
@@ -145,6 +148,7 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	salle_actuelle.multiplicateur_vie = monde.multiplicateur_vie_ennemis \
 		* (1.0 + bonus_vie_par_salle * progression)
 	salle_actuelle.multiplicateur_degats = 1.0 + bonus_degats_par_salle * progression
+	salle_actuelle.multiplicateur_experience = monde.multiplicateur_experience
 	if type != monde.type_boss and salles_par_ennemi_en_plus > 0:
 		# floori : on arrondit vers le bas (0 à 4 salles : 0 ; 5 à 9 : 1...).
 		salle_actuelle.ennemis_en_plus_par_vague = floori(progression / float(salles_par_ennemi_en_plus))
@@ -453,6 +457,7 @@ func _lancer_maudit() -> void:
 	maudit = scene_maudit.instantiate() as Ennemi
 	maudit.renforcer_vie(salle_actuelle.multiplicateur_vie)
 	maudit.multiplicateur_degats = salle_actuelle.multiplicateur_degats
+	maudit.experience_donnee *= monde.multiplicateur_experience
 	salle_actuelle.add_child(maudit)
 	maudit.global_position = salle_actuelle.point_loin_de(joueur.global_position)
 	maudit.reset_physics_interpolation()
@@ -466,17 +471,26 @@ func _quand_maudit_vaincu() -> void:
 	await get_tree().create_timer(1.0).timeout
 	if joueur.est_mort or not is_instance_valid(salle_actuelle):
 		return
-	if scene_coffre != null:
-		# Pas collé à un mur : on le garde à 1,5 m des bords du sol.
-		var sol := Salle.limites_du_sol(salle_actuelle.point_depart, 1.5)
-		if sol.has_area():
-			lieu.x = clampf(lieu.x, sol.position.x, sol.end.x)
-			lieu.z = clampf(lieu.z, sol.position.y, sol.end.y)
-		var coffre := scene_coffre.instantiate() as Node3D
+	# Son butin (étape 198) : un coffre au trésor, un trésor de Midas (au milieu) et un coffre
+	# de statistique, côte à côte.
+	var butin: Array[PackedScene] = []
+	for scene: PackedScene in [scene_coffre, scene_coffre_midas, scene_coffre_boss]:
+		if scene != null:
+			butin.append(scene)
+	var ecart := 3.6
+	var demi_rangee := ecart * (butin.size() - 1) / 2.0
+	# Pas collés à un mur : on les garde à 1,5 m des bords du sol (plus la demi-rangée).
+	var sol := Salle.limites_du_sol(salle_actuelle.point_depart, 1.5)
+	if sol.has_area():
+		if sol.size.x > demi_rangee * 2.0:
+			lieu.x = clampf(lieu.x, sol.position.x + demi_rangee, sol.end.x - demi_rangee)
+		lieu.z = clampf(lieu.z, sol.position.y, sol.end.y)
+	for i in butin.size():
+		var coffre := butin[i].instantiate() as Node3D
 		salle_actuelle.add_child(coffre)
-		coffre.global_position = Vector3(lieu.x, 0.0, lieu.z)
+		coffre.global_position = Vector3(lieu.x - demi_rangee + i * ecart, 0.0, lieu.z)
 	ouvrir_portes()
-	_afficher("M le Maudit est vaincu ! Ouvre son coffre, puis choisis ta prochaine salle.")
+	_afficher("M le Maudit est vaincu ! Ouvre ses coffres, puis choisis ta prochaine salle.")
 	# Comme après un boss : 3 bonus généraux au choix.
 	hud.offrir_bonus_general()
 

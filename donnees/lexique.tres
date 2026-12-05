@@ -52,7 +52,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "La difficulté"
 icone = ""
-texte = "Chaque salle traversée donne +5 % de PV aux ennemis et +2 % à leurs dégâts (boss compris), et un ennemi de plus par vague toutes les 4 salles. Les PV des ennemis sont aussi multipliés selon le monde (× 1,5 au Glacier, × 2 dans la Crypte)."
+texte = "Chaque salle traversée donne +5 % de PV aux ennemis et +2 % à leurs dégâts (boss compris), et un ennemi de plus par vague toutes les 4 salles. Les PV des ennemis sont aussi multipliés selon le monde (× 1,5 au Glacier, × 2 dans la Crypte), tout comme l'expérience qu'ils donnent (× 1,5 au Glacier, × 2 dans la Crypte)."
 
 [sub_resource type="Resource" id="Entree_6"]
 script = ExtResource("2_entree")
@@ -164,7 +164,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Boss du monde"
 icone = "👑"
-texte = "Après 6 salles (7 dans le Glacier), une seule porte mène au boss. Sa mort termine la salle : ses créatures tombent avec lui, un coffre de statistique t'offre un bonus général au choix, et un portail mène au monde suivant."
+texte = "Après 6 salles dans les Ruines (9 dans le Glacier et la Crypte), une seule porte mène au boss. Sa mort termine la salle : ses créatures tombent avec lui, un coffre de statistique t'offre un bonus général au choix, et un portail mène au monde suivant."
 
 [sub_resource type="Resource" id="Entree_22"]
 script = ExtResource("2_entree")
@@ -192,7 +192,7 @@ script = ExtResource("2_entree")
 categorie = "Événements"
 titre = "M le Maudit"
 icone = "💀"
-texte = "Une fois sur quatre-vingts, quand tu touches une porte pour partir (jamais dans une salle avec une fontaine) : les portes disparaissent et M le Maudit attaque (zones, rayon, téléportations, Anti-soin). Vaincu : un coffre, et les portes reviennent."
+texte = "Une fois sur quatre-vingts, quand tu touches une porte pour partir (jamais dans une salle avec une fontaine) : les portes disparaissent et M le Maudit attaque (zones, rayon, téléportations, Anti-soin). Vaincu : trois coffres (un trésor, un trésor de Midas et un coffre de statistique), et les portes reviennent."
 
 [sub_resource type="Resource" id="Entree_26"]
 script = ExtResource("2_entree")
@@ -227,7 +227,7 @@ script = ExtResource("2_entree")
 categorie = "Personnages du hub"
 titre = "Le voyageur D.D"
 icone = "🎒"
-texte = "Retire jusqu'à 3 objets de tes parties : on ne les trouve plus nulle part. Les objets encore à découvrir restent des « ??? »."
+texte = "Retire jusqu'à 5 objets de tes parties : on ne les trouve plus nulle part. Les objets encore à découvrir restent des « ??? »."
 
 [sub_resource type="Resource" id="Entree_30"]
 script = ExtResource("2_entree")
@@ -260,7 +260,7 @@ Le NIVEAU d'un élément (visible dans ce menu, onglet Améliorations) : chaque 
 Certaines améliorations n'apparaissent qu'à partir d'un niveau d'élément (la carte l'indique : « ✨ Débloqué par ») :
 Le Combo 3 (eau, feu, foudre) demande aussi le niveau 5 de son élément.
 Eau : Ressac (Vague chargée + niveau 4), Ressac 2 (après Ressac : +1 PV par orbe d'eau), Marée haute (niveau 3 ; gouttes, orbes et sorts d'eau : +20 %), Eau lourde (niveau 8). Feu : Combustion (Combo de feu 1 + niveau 4), Fournaise (niveau 5), Doux foyer (Tourbillon de feu + niveau 4 ; pas avec Combustion), Doux foyer 2 (après Doux foyer). Foudre : Pas de l'éclair (Estoc de foudre + niveau 3 ; ta roulade lance un éclair de 15 dégâts), Pas de l'éclair 2 (après Pas de l'éclair + niveau 4 : 2 cibles, 30 dégâts, 20 m), Haute tension (niveau 5), Champ électrique (Tourbillon de foudre + niveau 6), Réaction en chaîne (niveau 8).
-Feu : Combustion : au maximum de brûlures, l'ennemi explose et enflamme ses voisins. Eau : Eau lourde : les ennemis mouillés frappent 15 % moins fort. Foudre : Réaction en chaîne : un ennemi étourdi par la foudre envoie 2 charges à son voisin ; Champ électrique : +3 % de dégâts par charge de foudre sur l'ennemi. Vent : Collision (après Tourbillon de vent) : un ennemi déplacé qui heurte un mur ou un autre ennemi subit 10 dégâts ; Vent arrière (après Combo de vent) : chaque ennemi déplacé te rend 15 % plus rapide 2 s (3 fois au plus) ; Coupe-vent (après Estoc de vent) : un ennemi déplacé est Fragilisé (+20 % de dégâts subis, 2 s) ; Tourbillon de vent 2 (après Tourbillon de vent) : les ennemis touchés par l'attaque chargée de vent sont Sonnés 0,5 s ; Tourbillon de vent 3 (après le 2) : 1 Vent arrière par ennemi touché. Vents ardents (combinaison Feu 10 + Vent 10) : Tempête de fuego, puis Tempête de fuego 2. Njord (combinaison Eau 10 + Vent 10) : Typhon mystique. Aquafulgur (combinaison Eau 10 + Foudre 10) : Kirin. Supersub (combinaison Vent 10 + Foudre 10) : Supersub."
+Feu : Combustion : au maximum de brûlures, l'ennemi explose et enflamme ses voisins. Eau : Eau lourde : les ennemis mouillés frappent 15 % moins fort. Foudre : Réaction en chaîne : un ennemi étourdi par la foudre envoie 2 charges à son voisin ; Champ électrique : +3 % de dégâts par charge de foudre sur l'ennemi. Vent : Collision (après Tourbillon de vent) : un ennemi déplacé qui heurte un mur ou un autre ennemi subit 10 dégâts ; Vent arrière (après Combo de vent) : chaque ennemi déplacé te rend 15 % plus rapide 2 s (3 fois au plus) ; Coupe-vent (après Estoc de vent) : un ennemi déplacé est Fragilisé (+20 % de dégâts subis, 2 s) ; Tourbillon de vent 2 (après Tourbillon de vent) : les ennemis touchés par l'attaque chargée de vent sont Sonnés 0,5 s ; Tourbillon de vent 3 (après le 2) : 1 Vent arrière par ennemi touché. Vents ardents (combinaison Feu 7 + Vent 7) : Tempête de fuego, puis Tempête de fuego 2. Njord (combinaison Eau 7 + Vent 7) : Typhon mystique. Aquafulgur (combinaison Eau 7 + Foudre 7) : Kirin. Supersub (combinaison Vent 7 + Foudre 7) : Supersub."
 
 [sub_resource type="Resource" id="Entree_34"]
 script = ExtResource("2_entree")
@@ -312,7 +312,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Le Frère de sang"
 icone = ""
-texte = "Une fois sur quarante derrière une porte : ton double, un chevalier en armure noire à la cape rouge sang. Parle-lui : il t'offre 2 améliorations, à choisir comme une montée de niveau (une seule fois)."
+texte = "Une fois sur quarante derrière une porte : ton double, un chevalier en armure noire à la cape rouge sang. Parle-lui : il t'offre 3 améliorations, à choisir comme une montée de niveau (une seule fois)."
 
 [sub_resource type="Resource" id="Entree_41"]
 script = ExtResource("2_entree")

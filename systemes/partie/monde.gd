@@ -21,6 +21,9 @@ extends Resource
 ## Les points de vie des ennemis de ce monde sont multipliés par ce nombre (1,5 = + 50 %).
 ## Pas ceux du boss (réglés à la main), mais bien ceux des créatures qu'il invoque.
 @export var multiplicateur_vie_ennemis: float = 1.0
+## L'expérience donnée par les ennemis de ce monde (boss compris) est multipliée par ce
+## nombre (1,5 = + 50 %). Étape 198 : Glacier 1,5, Crypte 2.
+@export var multiplicateur_experience: float = 1.0
 
 @export_group("Décor")
 ## Matériaux qui remplacent ceux des plans de salle (vide = garder ceux du plan).

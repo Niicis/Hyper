@@ -3771,3 +3771,25 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   haut-droit, quelle que soit la largeur de l'écran.
 - **Une variante du thème** (`BoutonRond`) : un style de bouton rond (coins arrondis à la moitié de sa
   taille) rangé dans le thème, réutilisable par n'importe quel bouton via `theme_type_variation`.
+
+## Étape 204 : Aquafulgur = Kirin puis Kirin 2
+
+**Ce qu'on a fait**
+- **Aquafulgur** (Eau + Foudre) n'a plus que deux cartes : **Kirin** puis **Kirin 2**. Les trois autres
+  (Combo, Tourbillon et Estoc d'Aquafulgur) sont retirées. Ces cartes sont **proposées seules** : la
+  première fois qu'on choisit Aquafulgur, Kirin est le seul choix.
+- **Kirin** rend les orbes d'eau **noires** (avec une lueur violette) et **50 % plus grosses**.
+- **Kirin 2** (nouvelle carte) : chaque **éclair** passe d'abord par l'orbe d'eau la plus proche (même
+  très loin) et lui donne **1 charge de foudre**, puis file vers l'**ennemi le plus proche du héros**.
+  Une orbe à 3 charges lance à son tour un éclair : on peut avoir de belles réactions en chaîne !
+
+**Notions apprises**
+- **Un réglage dans les données** (`Element.cartes_seules`) plutôt qu'un « si c'est Aquafulgur » dans le
+  code : demain, un autre élément pourra faire pareil en cochant une case.
+- **Copier une ressource partagée** (`shape.duplicate()`) : toutes les orbes partagent la même forme de
+  collision ; pour en grossir UNE, on lui donne sa propre copie.
+- **`call_deferred`** : l'orbe chargée par l'éclair réagit « un peu plus tard » (à la fin de l'image).
+  Sinon, un éclair lancerait un éclair qui lancerait un éclair... tous en même temps, les uns dans les
+  autres.
+- **Une réaction en chaîne qui s'arrête toute seule** : chaque éclair coûte 3 charges et n'en donne
+  qu'une ; il y a donc forcément de moins en moins d'éclairs.

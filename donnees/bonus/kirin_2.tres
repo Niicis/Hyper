@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AmeliorationRelaisEclair" format=3 uid="uid://ct5ycqtmxyh50"]
+
+[ext_resource type="Script" uid="uid://5d6oshf3rnaw" path="res://systemes/objets/amelioration_relais_eclair.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bb5lhmsqk1es8" path="res://donnees/elements/aquafulgur.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://cxsjri45xxabx" path="res://donnees/bonus/kirin.tres" id="3_ref"]
+
+[resource]
+script = ExtResource("1_script")
+element_requis = ExtResource("2_ref")
+bonus_requis = ExtResource("3_ref")
+nom = "Kirin 2"
+description = "Chacun de tes éclairs passe d'abord par l'orbe d'eau la plus proche (aussi loin soit-elle) et lui donne 1 charge de foudre, puis file vers l'ennemi le plus proche de toi. Une orbe à 3 charges lance à son tour un éclair."
+couleur = Color(0.3, 0.6, 1, 1)
+icone = "🐉"

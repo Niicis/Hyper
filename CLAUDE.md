@@ -269,7 +269,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (tout sort lancé) et `Statuts.statut_applique` (Vent arrière reçu = +1 s). Orbe capturée :
   `OrbeEau.capturer()` / `liberer()` / `capturee` (ni usure, ni soin, ni coup, ni `exploser`).
 - Éclair (30 dégâts + 1 charge de foudre, `donnees/attaques/eclair.tres`) : `Eclair.frapper(joueur, cible,
-  attaque, depart)`, `Eclair.depuis_le_ciel()`, `Eclair.ennemi_au_hasard()` (`acteurs/effets/eclair.gd`).
+  attaque, depart, orbe_depart)`, `Eclair.depuis_le_ciel()`, `Eclair.ennemi_au_hasard()` (`acteurs/effets/eclair.gd`).
+  Kirin 2 (`AmeliorationRelaisEclair.de(joueur)`, étape 204) : détour par `OrbeEau.la_plus_proche()`, qui reçoit
+  `OrbeEau.charger(n)` (différé), puis vers l'ennemi le plus proche du joueur. Kirin : orbes noires × 1,5
+  (`AmeliorationKirin.couleur_orbe` / `taille_orbe`, `OrbeEau.echelle`). `Element.cartes_seules` (Aquafulgur) :
+  à la montée de niveau, pas de cartes sans élément pour compléter (`Hud._bonus_de_l_element`).
   `ObjetStatutPose` (quand le joueur pose un statut, ex. Étourdi : statut sur le joueur et/ou éclair,
   via `call_deferred`) : Boucle d'Enel, Mjölnir. Kirin : `AmeliorationKirin` (réglages seuls), lue par
   l'orbe (`OrbeEau._kirin()` dans `lanceur.objets`) ; `OrbeEau._apres_contact()` remplace `queue_free()`

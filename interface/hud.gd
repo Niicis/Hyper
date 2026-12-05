@@ -344,6 +344,9 @@ func _bonus_de_l_element(element: Element, a_eviter: Array = []) -> Array[Bonus]
 	_melanger_en_evitant(de_l_element, a_eviter)
 	_melanger_en_evitant(sans_element, a_eviter)
 	var offres := de_l_element.slice(0, NOMBRE_DE_CHOIX)
+	# Un élément aux « cartes seules » (Aquafulgur) : on ne complète pas.
+	if element.cartes_seules:
+		return offres
 	for bonus in sans_element:
 		if offres.size() >= NOMBRE_DE_CHOIX:
 			break

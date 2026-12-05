@@ -9,6 +9,8 @@
 # Avec l'amélioration Kirin (étape 171), elle a 3 vies : chaque contact (joueur ou monstre) lui
 # en enlève une et lui donne 1 charge de foudre ; au 3e, elle lance un éclair sur un ennemi au
 # hasard, puis disparaît. Après chaque contact, elle fait une pause d'1 s (elle regrossit).
+# Depuis l'étape 204, Kirin la rend NOIRE et 50 % plus grosse ; avec Kirin 2, les éclairs du
+# joueur passent par elle et la chargent (charger()).
 # Le Typhon mystique peut la « capturer » : elle tourne alors autour du joueur, sans pouvoir
 # être ramassée, ni s'user, ni exploser, jusqu'à la fin du typhon.
 class_name OrbeEau
@@ -45,19 +47,24 @@ var pause_restante: float = 0.0
 var pause_totale: float = 1.0
 # Le texte « Foudre ×2 » au-dessus d'elle (créé à la 1re charge).
 var etiquette_charges: Label3D = null
+# Sa taille (1 = normale ; 1,5 avec Kirin).
+var echelle: float = 1.0
 
 @onready var forme: Node3D = $Forme
 
 
 func _ready() -> void:
 	add_to_group(&"orbes")
-	forme.scale = Vector3.ONE * taille_depart
+	var kirin := _kirin()
+	if kirin != null:
+		_prendre_l_apparence_de_kirin(kirin)
+	forme.scale = Vector3.ONE * taille_depart * echelle
 
 
 func _physics_process(delta: float) -> void:
 	if capturee:
 		# Son temps de vie ne s'écoule pas ; elle est à sa taille normale, un peu plus haute.
-		forme.scale = Vector3.ONE
+		forme.scale = Vector3.ONE * echelle
 		forme.position.y = 0.8
 		return
 	temps += delta
@@ -68,15 +75,15 @@ func _physics_process(delta: float) -> void:
 		return
 	if temps < delai_armement:
 		# Pas encore active : elle grossit jusqu'à sa taille normale.
-		forme.scale = Vector3.ONE * lerpf(taille_depart, 1.0, temps / delai_armement)
+		forme.scale = Vector3.ONE * lerpf(taille_depart, 1.0, temps / delai_armement) * echelle
 		return
 	if pause_restante > 0.0:
 		# Kirin : la pause après un contact ; elle regrossit jusqu'à sa taille normale.
 		pause_restante -= delta
 		var avancee := 1.0 - pause_restante / maxf(pause_totale, 0.01)
-		forme.scale = Vector3.ONE * lerpf(taille_depart, 1.0, clampf(avancee, 0.0, 1.0))
+		forme.scale = Vector3.ONE * lerpf(taille_depart, 1.0, clampf(avancee, 0.0, 1.0)) * echelle
 		return
-	forme.scale = Vector3.ONE
+	forme.scale = Vector3.ONE * echelle
 	for corps in get_overlapping_bodies():
 		if corps is Joueur and not (corps as Joueur).est_mort:
 			_soigner(corps as Joueur)
@@ -137,11 +144,61 @@ func _kirin() -> AmeliorationKirin:
 
 
 # Un éclair part de l'orbe vers un ennemi au hasard (30 dégâts et 1 charge de foudre).
+# (Avec Kirin 2, il passe d'abord par une AUTRE orbe : voir Eclair.frapper.)
 func _lancer_eclair(kirin: AmeliorationKirin) -> void:
 	var cible := Eclair.ennemi_au_hasard(get_tree())
 	if cible != null:
 		var depart := global_position + Vector3(0.0, 1.0, 0.0)
-		Eclair.frapper(lanceur as Joueur, cible, kirin.attaque_eclair, depart)
+		Eclair.frapper(lanceur as Joueur, cible, kirin.attaque_eclair, depart, self)
+
+
+# Kirin 2 : un éclair passe par elle et lui donne des charges de foudre (sans lui enlever de
+# vie). Assez de charges : elle lance à son tour un éclair.
+func charger(nombre: int) -> void:
+	if capturee or is_queued_for_deletion():
+		return
+	var kirin := _kirin()
+	if kirin == null:
+		return
+	charges += nombre
+	if charges >= kirin.charges_pour_eclair:
+		charges = 0
+		_lancer_eclair(kirin)
+	_afficher_charges()
+
+
+# Kirin : l'orbe devient noire (un matériau rien qu'à elle, avec une lueur violette pour la
+# voir sur un sol sombre) et plus grosse, ainsi que la zone où on la touche.
+func _prendre_l_apparence_de_kirin(kirin: AmeliorationKirin) -> void:
+	echelle = kirin.taille_orbe
+	var materiau := StandardMaterial3D.new()
+	materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	materiau.albedo_color = kirin.couleur_orbe
+	materiau.emission_enabled = true
+	materiau.emission = kirin.lueur_orbe
+	materiau.emission_energy_multiplier = 0.8
+	(forme as MeshInstance3D).material_override = materiau
+	# La forme de la zone est partagée par toutes les orbes : on en fait une copie.
+	var zone := $Zone as CollisionShape3D
+	var cylindre := zone.shape.duplicate() as CylinderShape3D
+	cylindre.radius *= echelle
+	zone.shape = cylindre
+
+
+# L'orbe d'eau la plus proche de ce point (null s'il n'y en a pas), sauf « exclue » et celles
+# qu'un Typhon mystique fait tourner (Kirin 2 : l'orbe par laquelle passe un éclair).
+static func la_plus_proche(arbre: SceneTree, point: Vector3, exclue: Node = null) -> OrbeEau:
+	var meilleure: OrbeEau = null
+	var distance_min := INF
+	for noeud in arbre.get_nodes_in_group(&"orbes"):
+		var orbe := noeud as OrbeEau
+		if orbe == null or orbe == exclue or orbe.capturee or orbe.is_queued_for_deletion():
+			continue
+		var distance := orbe.global_position.distance_to(point)
+		if distance < distance_min:
+			distance_min = distance
+			meilleure = orbe
+	return meilleure
 
 
 # « Foudre ×2 » au-dessus de l'orbe (caché quand elle n'a plus de charge).

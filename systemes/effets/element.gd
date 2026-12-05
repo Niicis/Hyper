@@ -37,6 +37,9 @@ extends Resource
 @export var niveau_requis_composants: int = 7
 ## Sa 2e couleur (celle du 2e élément combiné), sur ses cartes. Transparente = aucune.
 @export var couleur_secondaire: Color = Color(0, 0, 0, 0)
+## Vrai : à la montée de niveau, seules SES cartes sont proposées (pas de cartes sans
+## élément pour compléter jusqu'à 3). Ex. Aquafulgur : Kirin, seul, puis Kirin 2 (étape 204).
+@export var cartes_seules: bool = false
 
 @export_group("Orbes")
 ## Si renseigné : tous les « Coups Par Orbe » coups de cet élément qui touchent, une orbe

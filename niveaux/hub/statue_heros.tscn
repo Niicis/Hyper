@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://cmghdtj44g3qe"]
+
+[ext_resource type="Script" uid="uid://csusdu0e4xjr7" path="res://niveaux/hub/statue_heros.gd" id="1_statue"]
+[ext_resource type="Resource" uid="uid://ov751nnudjef" path="res://donnees/modeles/statue_heros.tres" id="2_modele"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_statue"]
+height = 4.0
+radius = 1.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pierre"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.6, 0.57, 0.52, 1)
+roughness = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pierre_claire"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.76, 0.72, 0.65, 1)
+roughness = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_or"]
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.95, 0.72, 0.25, 1)
+metallic_specular = 0.8
+roughness = 0.08
+emission_enabled = true
+emission = Color(1, 0.75, 0.3, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_marche"]
+material = SubResource("StandardMaterial3D_pierre")
+top_radius = 2.2
+bottom_radius = 2.3
+height = 0.3
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+material = SubResource("StandardMaterial3D_pierre")
+top_radius = 1.6
+bottom_radius = 1.75
+height = 0.5
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fut"]
+material = SubResource("StandardMaterial3D_pierre_claire")
+top_radius = 1.2
+bottom_radius = 1.2
+height = 0.9
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bandeau"]
+material = SubResource("StandardMaterial3D_or")
+top_radius = 1.27
+bottom_radius = 1.27
+height = 0.14
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_haut"]
+material = SubResource("StandardMaterial3D_pierre")
+top_radius = 1.45
+bottom_radius = 1.3
+height = 0.25
+radial_segments = 8
+rings = 1
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_etincelle"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_etincelle"]
+material = SubResource("StandardMaterial3D_etincelle")
+
+[sub_resource type="Gradient" id="Gradient_vie"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="StatueHeros" type="StaticBody3D"]
+script = ExtResource("1_statue")
+modele = ExtResource("2_modele")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("CylinderShape3D_statue")
+
+[node name="Socle" type="Node3D" parent="."]
+
+[node name="Marche" type="MeshInstance3D" parent="Socle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("CylinderMesh_marche")
+
+[node name="Base" type="MeshInstance3D" parent="Socle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("CylinderMesh_base")
+
+[node name="Fut" type="MeshInstance3D" parent="Socle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("CylinderMesh_fut")
+
+[node name="Bandeau" type="MeshInstance3D" parent="Socle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+mesh = SubResource("CylinderMesh_bandeau")
+
+[node name="Haut" type="MeshInstance3D" parent="Socle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, 0)
+mesh = SubResource("CylinderMesh_haut")
+
+[node name="Plaque" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 1.24)
+pixel_size = 0.006
+modulate = Color(1, 0.84, 0.4, 1)
+outline_modulate = Color(0.22, 0.13, 0.03, 1)
+text = "AU HÉROS
+qui revient toujours"
+font_size = 40
+outline_size = 10
+
+[node name="Modele" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.945, 0)
+
+[node name="Etincelles" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+cast_shadow = 0
+amount = 26
+lifetime = 2.5
+preprocess = 2.5
+lifetime_randomness = 0.4
+mesh = SubResource("QuadMesh_etincelle")
+emission_shape = 1
+emission_sphere_radius = 1.7
+direction = Vector3(0, 1, 0)
+spread = 60.0
+gravity = Vector3(0, 0.12, 0)
+initial_velocity_min = 0.05
+initial_velocity_max = 0.25
+scale_amount_min = 0.06
+scale_amount_max = 0.14
+color = Color(1, 0.85, 0.4, 0.9)
+color_ramp = SubResource("Gradient_vie")

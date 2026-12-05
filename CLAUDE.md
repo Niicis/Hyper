@@ -73,6 +73,14 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   ce nombre, il compte `Joueur.soin_en_plus`) ; `Salle.point_loin_de()`. Jamais dans une salle avec une
   fontaine (groupe `&"fontaines"`, `partie._salle_a_une_fontaine()`). Tableau de fin : `Statistiques.noter_salle(
   numero, est_boss, nom_salle)` → `nom_salle_atteinte` (« Mort dans » / « Salle » si le joueur est mort).
+- Hub = clairière ronde (étape 202) : `niveaux/hub/clairiere.gd` (`Clairiere`, construit tout en code au
+  `_ready` : herbe en `Image`, bordure invisible à `rayon` + 0,6, place pavée, chemins, colonnes, forêt,
+  décor de chaque PNJ PLACÉ D'APRÈS LEUR POSITION (exports), `graine` fixe ; `places_prises` évite les
+  chevauchements ; RIEN DE HAUT AU SUD, côté caméra, `_au_sud()`), fiches `donnees/decors/hub.tres` et
+  `donnees/ambiances/hub.tres` (feuilles `niveaux/ambiances/feuilles.tscn`). Pièces posées à la main via
+  `ConstructeurDecor.poser(nom, place, contour, ombre)` / `boite_de(nom)` / `terminer()`. Statue au centre :
+  `niveaux/hub/statue_heros.tscn` (`StatueHeros`, fiche `statue_heros.tres` = chevalier + `chevalier_or_texture.png`,
+  pose figée, transparente si le héros est derrière). Nouveau PNJ du hub : lui ajouter un export et un décor.
 - Hub : Voyageur D.D (`acteurs/pnj/voyageur.gd`, objets retirés : `ObjetsRetires`, filtrés dans
   `CatalogueBonus.disponibles_pour`) ; Zango le Dozo (bestiaire lu dans les `Monde` ; chaque ennemi a un
   `nom_bestiaire` : le remplir pour tout nouvel ennemi). `Attaque.categorie` (ex. &"eau") et
@@ -354,7 +362,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   boîtes `Sol/Forme`, `Murs/*/Forme`, `Obstacles/*/Forme` (cachées, collisions gardées). Mur du bas de
   l'écran (normale vers -Z) = muret bas. `DecorMonde.palette` remplace la texture des pièces du kit principal.
   Objets jamais près de `PointsPortes`, `PointDepart` ni du centre. Kits refaits par `outils/decor/construire_kits.py`
-  (dalles : dessus à y = 0 ; pièces accrochées : dos à z min, hauteur prévue pour un mur de 4 m).
+  (dalles : dessus à y = 0 ; pièces accrochées : dos à z min, hauteur prévue pour un mur de 4 m ;
+  `mur_ruine`, `muret_ruine`, `eboulis` partent de leur origine vers +x ; arbres, `arche`, `chemin_*`,
+  `poteau_lanterne` (bras vers +z), étagères, fioles, malles... ajoutés à l'étape 202 pour le hub).
 - Coffres 3D (étape 194) : nœud `Modele` (`ModeleCoffre`, `systemes/visuel/modele_coffre.gd`) de `coffre.tscn`,
   pièces du kit `modeles/kaykit/donjon/coffres.glb` (`outils/decor/construire_coffres.py` ; couvercle dans le
   repère de sa charnière, `ModeleCoffre.CHARNIERE`), `palette` par coffre (`palette_midas.png`,

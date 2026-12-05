@@ -362,6 +362,36 @@ func _est_libre(point: Vector3, rayon: float) -> bool:
 	return true
 
 
+# --- Pour un lieu qui n'est pas une salle (le hub, étape 202) ---------------------------
+# Pas de plan en boîtes : on pose soi-même chaque pièce (poser), puis on dessine tout
+# d'un coup (terminer). Le centre du lieu est son origine (pour l'éclairage des flammes).
+
+## Pose une pièce des kits (par son nom) à cette place, dans le repère du lieu.
+## Renvoie faux si cette pièce n'existe pas.
+func poser(nom: String, place: Transform3D, contour: bool = true, ombre: bool = true) -> bool:
+	_lire_kit(decor.kit)
+	_lire_kit(decor.kit_en_plus)
+	var piece := _piece(nom)
+	if piece == null:
+		return false
+	_ajouter(piece, place, contour, ombre)
+	return true
+
+
+## La boîte d'une pièce des kits (sa taille et sa place autour de son origine),
+## vide si elle n'existe pas.
+func boite_de(nom: String) -> AABB:
+	_lire_kit(decor.kit)
+	_lire_kit(decor.kit_en_plus)
+	var piece := _piece(nom)
+	return piece.boite if piece != null else AABB()
+
+
+## Dessine toutes les pièces posées (nœud « Decor » du lieu) et allume leurs flammes.
+func terminer() -> void:
+	_allumer_les_flammes(_creer_les_formes())
+
+
 # --- Outils -----------------------------------------------------------------------------
 
 # La boîte qui entoure tout le sol d'une salle (tous ses morceaux « Forme », « Forme2 »...),

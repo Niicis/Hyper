@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DecorMonde" format=3 uid="uid://cfxvy784rw50g"]
+
+[ext_resource type="Script" uid="uid://dy8is25l1dr3j" path="res://systemes/visuel/decor_monde.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+kit_en_plus = "res://modeles/kaykit/cimetiere/pieces_cimetiere.glb"
+lueurs = "res://modeles/kaykit/donjon/lueurs_donjon.png"
+lueurs_kit_en_plus = "res://modeles/kaykit/cimetiere/lueurs_cimetiere.png"
+force_lueurs = 2.0
+couleur_lumieres = Color(1, 0.7, 0.4, 1)
+energie_lumieres = 1.2
+portee_lumieres = 5.0
+lumieres_max = 4

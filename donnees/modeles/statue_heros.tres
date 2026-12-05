@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://ov751nnudjef"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/kaykit/chevalier.glb"
+echelle = 1.6
+texture = "res://modeles/kaykit/chevalier_or_texture.png"
+objets_caches = PackedStringArray("1H_Sword_Offhand", "2H_Sword", "Badge_Shield", "Rectangle_Shield", "Spike_Shield")
+objets_des_armes = {
+"epee": "1H_Sword"
+}

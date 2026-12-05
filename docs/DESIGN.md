@@ -344,6 +344,20 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - À la mort : le personnage s'effondre, le message **« Tu es mort »** s'affiche avec un bouton
   **Retour au hub**.
 - Le **hub** est le lieu de départ : on s'y entraîne (mannequin) et un portail lance une partie.
+- **Étape 202 (05/12/2026) : la clairière en ruines.** Le hub devient une **grande clairière ronde**
+  (26 m de diamètre où l'on marche, au lieu d'une salle carrée de 14 m) : de l'herbe, des arbres d'automne
+  (dorés, roux, quelques arbres morts) et des rochers tout autour, des feuilles qui tombent, une lumière
+  d'après-midi dorée. Au centre, une **place pavée** et une **grande statue en or du héros** (le chevalier,
+  épée levée, sur un socle de pierre à bandeau doré, plaque « Au héros qui revient toujours », étincelles
+  dorées) ; elle devient **transparente** quand le héros passe derrière. Un **cercle de colonnes en ruines**
+  (hauts piliers au nord, tronçons et murets bas au sud, côté caméra). Des **chemins de pierres** partent
+  de la place vers chaque personnage. Chacun a **son décor** : le maître d'armes un pilier chargé d'armes
+  et un mur aux armes dorées ; la Collectionneuse des étagères de fioles et des tas de pièces ; le Voyageur
+  ses malles et une lanterne ; Zango un autel aux bougies, un crâne sur un poteau, des os ; le mannequin un
+  enclos ; le portail des parties une **grande arche** entre deux lanternes ; la salle d'essai un banc.
+  Placement : portail des parties au nord, Collectionneuse et maître d'armes de part et d'autre, Voyageur à
+  l'ouest, mannequin à l'est, Zango et la salle d'essai au sud ; on arrive par le sud.
+  Rien de haut au sud (entre la caméra et le héros) : seulement des rochers, des murets et de petits arbres.
 - Une salle vidée de ses ennemis allume un portail de retour au hub (en attendant l'enchaînement
   de plusieurs salles, au jalon 2).
 

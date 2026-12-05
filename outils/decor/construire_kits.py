@@ -80,6 +80,15 @@ PIECES = [
     ('banniere_rouge', 'banner_patternA_red'), ('banniere_fine_rouge', 'banner_thin_red'),
     ('banniere_bleue', 'banner_patternC_blue'), ('banniere_fine_bleue', 'banner_thin_blue'),
     ('banniere_verte', 'banner_thin_green'),
+    # Le hub (étape 202) : ruines, armes, malles, étagères...
+    ('colonne_cassee', 'column'), ('pilier_armes', 'pillar_decorated'), ('eboulis_grand', 'rubble_large'),
+    ('eboulis', 'rubble_half'), ('armes_murales', 'sword_shield'), ('armes_murales_or', 'sword_shield_gold'),
+    ('malle', 'trunk_large_A'), ('petite_malle', 'trunk_medium_B'), ('etageres', 'shelves'),
+    ('etagere_bougies', 'shelf_small_candles'), ('bouteille_verte', 'bottle_A_labeled_green'),
+    ('bouteille_brune', 'bottle_B_brown'), ('tas_pieces', 'coin_stack_large'),
+    ('pieces_moyen', 'coin_stack_medium'), ('petite_table', 'table_small_decorated_A'),
+    ('caisses_tonneaux', 'box_stacked'), ('tabouret', 'stool'), ('mur_ruine', 'wall_half'),
+    ('muret_ruine', 'barrier_colum_half'),
 ]
 for nom, src in PIECES:
     # Les dalles : le dessus de la pierre (y = 0,05 dans le pack) ramené à y = 0 (le niveau du sol).
@@ -126,7 +135,16 @@ for nom, src in [('pierre_tombale', 'gravestone'), ('tombe', 'grave_A'), ('stele
                  ('stele_b', 'gravemarker_B'), ('cercueil', 'coffin'), ('os_a', 'bone_A'), ('os_b', 'bone_B'),
                  ('os_c', 'bone_C'), ('crane', 'skull'), ('crane_bougie', 'skull_candle'),
                  ('bougies_cimetiere', 'candle_triple'), ('lanterne', 'lantern_standing'),
-                 ('autel', 'shrine_candles'), ('cage_thoracique', 'ribcage')]:
+                 ('autel', 'shrine_candles'), ('cage_thoracique', 'ribcage'),
+                 # Le hub (étape 202) : la clairière (arbres, arche, chemins, lanternes...).
+                 ('sapin_or_grand', 'tree_pine_yellow_large'), ('sapin_or_moyen', 'tree_pine_yellow_medium'),
+                 ('sapin_or_petit', 'tree_pine_yellow_small'), ('sapin_roux_grand', 'tree_pine_orange_large'),
+                 ('sapin_roux_moyen', 'tree_pine_orange_medium'), ('sapin_roux_petit', 'tree_pine_orange_small'),
+                 ('arbre_mort_grand', 'tree_dead_large'), ('arbre_mort_moyen', 'tree_dead_medium'),
+                 ('arbre_mort_petit', 'tree_dead_small'), ('arche', 'arch'), ('banc', 'bench'),
+                 ('poteau_lanterne', 'post_lantern'), ('poteau_crane', 'post_skull'),
+                 ('chemin_a', 'path_A'), ('chemin_b', 'path_B'), ('chemin_c', 'path_C'), ('chemin_d', 'path_D'),
+                 ('cloture_cassee', 'fence_broken'), ('sanctuaire', 'shrine'), ('plaque', 'plaque')]:
     js, _ = charger(f'{H}/{src}.gltf')
     assert len(js.get('materials', [])) == 1, src
     prims = kit2.prims_de(f'{H}/{src}.gltf')
@@ -137,7 +155,7 @@ for nom, src in [('pierre_tombale', 'gravestone'), ('tombe', 'grave_A'), ('stele
             prims.append(flamme((x, y - 0.005, z), largeur * 0.85, largeur * 2.7, U_FLAMME, 0.78, 0.97))
             hauts.append((x, y + largeur * 1.2, z))
         lumieres = [(np.mean(hauts, axis=0), BOUGIES[nom])]
-    elif nom == 'lanterne':
+    elif nom in ('lanterne', 'poteau_lanterne'):
         mini, maxi = boite(kit2.prims_de(f'{H}/{src}.gltf', est_verre))
         lumieres = [((mini + maxi) / 2, 0.7)]
     kit2.piece(nom, prims, lumieres=lumieres)

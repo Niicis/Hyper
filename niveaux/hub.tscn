@@ -10,12 +10,17 @@
 [ext_resource type="Script" uid="uid://c5nt7i4w1he2m" path="res://interface/message_lieu.gd" id="90_message"]
 [ext_resource type="PackedScene" uid="uid://c121jb4mxxdx8" path="res://acteurs/pnj/voyageur.tscn" id="91_voyageur"]
 [ext_resource type="PackedScene" uid="uid://bevh5q5ps2gic" path="res://acteurs/pnj/zango.tscn" id="92_zango"]
+[ext_resource type="Script" uid="uid://c0jdpbtnl1x8o" path="res://niveaux/hub/clairiere.gd" id="93_clairiere"]
+[ext_resource type="Resource" uid="uid://cfxvy784rw50g" path="res://donnees/decors/hub.tres" id="94_decor"]
+[ext_resource type="Resource" uid="uid://cv082dypedafo" path="res://donnees/ambiances/hub.tres" id="95_ambiance"]
+[ext_resource type="PackedScene" uid="uid://cmghdtj44g3qe" path="res://niveaux/hub/statue_heros.tscn" id="96_statue"]
+[ext_resource type="PackedScene" uid="uid://dfej6m4qv3uo6" path="res://interface/vignette.tscn" id="97_vignette"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
-sky_top_color = Color(0.32, 0.42, 0.62, 1)
-sky_horizon_color = Color(0.66, 0.68, 0.72, 1)
-ground_bottom_color = Color(0.2, 0.18, 0.16, 1)
-ground_horizon_color = Color(0.66, 0.68, 0.72, 1)
+sky_top_color = Color(0.36, 0.5, 0.72, 1)
+sky_horizon_color = Color(0.82, 0.76, 0.64, 1)
+ground_bottom_color = Color(0.22, 0.2, 0.14, 1)
+ground_horizon_color = Color(0.82, 0.76, 0.64, 1)
 
 [sub_resource type="Sky" id="Sky_ciel"]
 sky_material = SubResource("ProceduralSkyMaterial_ciel")
@@ -26,32 +31,19 @@ sky = SubResource("Sky_ciel")
 ambient_light_source = 3
 tonemap_mode = 2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sol"]
-albedo_color = Color(0.5, 0.44, 0.36, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_herbe"]
+albedo_color = Color(0.42, 0.54, 0.22, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_sol"]
-material = SubResource("StandardMaterial3D_sol")
-size = Vector3(14, 1, 14)
+[sub_resource type="CylinderMesh" id="CylinderMesh_herbe"]
+material = SubResource("StandardMaterial3D_herbe")
+top_radius = 34.0
+bottom_radius = 34.0
+height = 1.0
+radial_segments = 64
+rings = 1
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sol"]
-size = Vector3(14, 1, 14)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pierre"]
-albedo_color = Color(0.62, 0.6, 0.56, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_mur_long"]
-material = SubResource("StandardMaterial3D_pierre")
-size = Vector3(16, 2, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_mur_long"]
-size = Vector3(16, 2, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_mur_cote"]
-material = SubResource("StandardMaterial3D_pierre")
-size = Vector3(1, 2, 14)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_mur_cote"]
-size = Vector3(1, 2, 14)
+size = Vector3(34, 1, 34)
 
 [node name="Hub" type="Node3D"]
 
@@ -61,89 +53,72 @@ environment = SubResource("Environment_hub")
 [node name="Soleil" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.819152, 0.469846, -0.32899, 0, 0.573576, 0.819152, 0.573576, -0.67101, 0.469846, 0, 10, 0)
 shadow_enabled = true
+directional_shadow_max_distance = 50.0
 
 [node name="Sol" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
-[node name="Forme" type="MeshInstance3D" parent="Sol"]
-mesh = SubResource("BoxMesh_sol")
+[node name="Herbe" type="MeshInstance3D" parent="Sol"]
+mesh = SubResource("CylinderMesh_herbe")
 
 [node name="Collision" type="CollisionShape3D" parent="Sol"]
 shape = SubResource("BoxShape3D_sol")
 
-[node name="Murs" type="Node3D" parent="."]
-
-[node name="MurNord" type="StaticBody3D" parent="Murs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -7.5)
-
-[node name="Forme" type="MeshInstance3D" parent="Murs/MurNord"]
-mesh = SubResource("BoxMesh_mur_long")
-
-[node name="Collision" type="CollisionShape3D" parent="Murs/MurNord"]
-shape = SubResource("BoxShape3D_mur_long")
-
-[node name="MurSud" type="StaticBody3D" parent="Murs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 7.5)
-
-[node name="Forme" type="MeshInstance3D" parent="Murs/MurSud"]
-mesh = SubResource("BoxMesh_mur_long")
-
-[node name="Collision" type="CollisionShape3D" parent="Murs/MurSud"]
-shape = SubResource("BoxShape3D_mur_long")
-
-[node name="MurOuest" type="StaticBody3D" parent="Murs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 1, 0)
-
-[node name="Forme" type="MeshInstance3D" parent="Murs/MurOuest"]
-mesh = SubResource("BoxMesh_mur_cote")
-
-[node name="Collision" type="CollisionShape3D" parent="Murs/MurOuest"]
-shape = SubResource("BoxShape3D_mur_cote")
-
-[node name="MurEst" type="StaticBody3D" parent="Murs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1, 0)
-
-[node name="Forme" type="MeshInstance3D" parent="Murs/MurEst"]
-mesh = SubResource("BoxMesh_mur_cote")
-
-[node name="Collision" type="CollisionShape3D" parent="Murs/MurEst"]
-shape = SubResource("BoxShape3D_mur_cote")
+[node name="StatueHeros" parent="." instance=ExtResource("96_statue")]
 
 [node name="Mannequin" parent="." instance=ExtResource("3_mannequin")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -1.5)
 
 [node name="PortailPartie" parent="." instance=ExtResource("4_portail")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -3.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.5)
 destination = 0
 texte = "Commencer une partie"
 
 [node name="PortailEssai" parent="." instance=ExtResource("4_portail")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 5.5)
 destination = 3
 texte = "Salle d'essai"
 couleur = Color(0.75, 1, 0.8, 1)
 
 [node name="MaitreArmes" parent="." instance=ExtResource("6_maitre")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -6.5)
 
 [node name="Collectionneuse" parent="." instance=ExtResource("7_collectionneuse")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -6.5)
 
 [node name="Voyageur" parent="." instance=ExtResource("91_voyageur")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -5.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, -0.5)
 
 [node name="Zango" parent="." instance=ExtResource("92_zango")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -1.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 5.5)
+
+[node name="Clairiere" type="Node3D" parent="." node_paths=PackedStringArray("environnement", "soleil", "vignette", "herbe", "maitre_armes", "collectionneuse", "voyageur", "zango", "mannequin", "portail_partie", "portail_essai")]
+script = ExtResource("93_clairiere")
+decor = ExtResource("94_decor")
+ambiance = ExtResource("95_ambiance")
+environnement = NodePath("../Environnement")
+soleil = NodePath("../Soleil")
+vignette = NodePath("../Vignette")
+herbe = NodePath("../Sol/Herbe")
+maitre_armes = NodePath("../MaitreArmes")
+collectionneuse = NodePath("../Collectionneuse")
+voyageur = NodePath("../Voyageur")
+zango = NodePath("../Zango")
+mannequin = NodePath("../Mannequin")
+portail_partie = NodePath("../PortailPartie")
+portail_essai = NodePath("../PortailEssai")
 
 [node name="Joueur" parent="." instance=ExtResource("1_joueur")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.5)
 
 [node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("cible")]
-transform = Transform3D(1, 0, 0, 0, 0.6, 0.8, 0, -0.8, 0.6, 0, 12, 12)
+transform = Transform3D(1, 0, 0, 0, 0.6, 0.8, 0, -0.8, 0.6, 0, 12, 19.5)
 current = true
 fov = 50.0
 script = ExtResource("2_camera")
 cible = NodePath("../Joueur")
+
+[node name="Vignette" parent="." instance=ExtResource("97_vignette")]
 
 [node name="Hud" parent="." instance=ExtResource("5_hud")]
 

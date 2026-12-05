@@ -107,3 +107,13 @@ repeindre('mage_texture.png', 'mage_forain_texture.png', {
     (3, 2): ((0.10, 0.08, 0.10), (0.28, 0.24, 0.28)),   # jambes -> pantalon noir
     (2, 0): ((0.15, 0.10, 0.05), (0.40, 0.28, 0.12)),   # yeux -> bruns
 })
+
+# La statue du héros, au milieu du hub (étape 202) : le chevalier tout en or.
+# Toutes les cases deviennent dorées (des reliefs gardés par le dégradé de chaque case) ;
+# la cape et le tabard un peu plus foncés, la peau (le visage) un peu plus claire.
+OR = ((0.42, 0.27, 0.05), (1.00, 0.86, 0.42))
+statue = {(c, l): OR for c in range(8) for l in range(4)}
+statue[(0, 1)] = ((0.34, 0.19, 0.03), (0.80, 0.56, 0.15))   # cape
+statue[(1, 1)] = ((0.34, 0.19, 0.03), (0.80, 0.56, 0.15))   # tabard
+statue[(0, 0)] = ((0.60, 0.44, 0.12), (1.00, 0.90, 0.55))   # peau
+repeindre('chevalier_texture.png', 'chevalier_or_texture.png', statue)

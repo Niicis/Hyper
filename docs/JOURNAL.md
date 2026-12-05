@@ -3713,3 +3713,29 @@ pas être fabriquée par un appel comme `PackedStringArray([...])`. On écrit ma
   chacune de ses faces est sur le sol. Plus sûr que « vers le centre » quand la salle a des coins rentrants.
 - **Éviter les répétitions** : on garde une petite liste des derniers plans tirés ; quand elle dépasse
   4, on retire le plus ancien (`pop_front()`), comme une file d'attente.
+
+## Étape 202 : la clairière du hub (05/12/2026)
+
+**Ce qu'on a fait**
+- Le hub devient une **grande clairière ronde en ruines** : herbe, arbres d'automne, rochers, colonnes
+  brisées, chemins de pierres et feuilles qui tombent.
+- Au centre : une **grande statue en or du héros**, sur un socle de pierre. Elle devient transparente
+  quand on passe derrière, pour ne jamais cacher le héros.
+- **Chaque personnage a son coin** : armes pour le maître d'armes, étagères de fioles pour la
+  Collectionneuse, malles pour le Voyageur, trophées de monstres pour Zango, enclos du mannequin, grande
+  arche pour le portail des parties.
+
+**Notions apprises**
+- **Construire un décor en code** : au lieu de placer 200 pièces à la main dans l'éditeur, le script
+  `clairiere.gd` les pose avec des règles (« un arbre tous les 3 m autour du cercle », « une colonne là où
+  il n'y a rien »). Un **nombre de départ** (`graine`) rend le hasard toujours identique : la clairière
+  est la même à chaque visite.
+- **Réserver des places** : chaque chose posée note sa place et sa taille ; avant de poser autre chose,
+  on vérifie que c'est libre (la distance entre deux centres doit dépasser la somme des rayons).
+- **Une image créée en code** (`Image`, `ImageTexture`) : l'herbe est dessinée pixel par pixel (trois
+  verts en vagues + un peu de hasard + des fleurs), donc pas de fichier image à importer.
+- **Figer une animation** : `play()`, puis `seek()` (aller à un instant précis), puis `pause()` : la
+  statue garde la pose du héros qui lève son épée.
+- **La transparence** d'un matériau (`transparency` + l'alpha de sa couleur) : pour que la statue
+  s'efface doucement, on fait varier son opacité un peu à chaque image (`move_toward`).
+

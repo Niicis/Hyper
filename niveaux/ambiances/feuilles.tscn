@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://4vu70gngt16s"]
+
+[ext_resource type="Script" uid="uid://yi1tg7833bwe" path="res://systemes/visuel/particules_ambiance.gd" id="1_particules"]
+
+[sub_resource type="Gradient" id="Gradient_feuille"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_feuille"]
+gradient = SubResource("Gradient_feuille")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_feuille"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_feuille")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_feuille"]
+material = SubResource("StandardMaterial3D_feuille")
+size = Vector2(1, 0.55)
+
+[sub_resource type="Gradient" id="Gradient_teintes"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.78, 0.25, 1, 0.95, 0.5, 0.15, 1, 0.75, 0.25, 0.12, 1)
+
+[sub_resource type="Gradient" id="Gradient_vie"]
+offsets = PackedFloat32Array(0, 0.15, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Feuilles" type="CPUParticles3D"]
+cast_shadow = 0
+amount = 40
+lifetime = 8.0
+preprocess = 8.0
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_feuille")
+emission_shape = 3
+direction = Vector3(0, -1, 0)
+spread = 40.0
+gravity = Vector3(0.06, -0.12, 0.03)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.3
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+angle_max = 360.0
+scale_amount_min = 0.12
+scale_amount_max = 0.2
+color_ramp = SubResource("Gradient_vie")
+color_initial_ramp = SubResource("Gradient_teintes")
+script = ExtResource("1_particules")
+densite = 5.0
+hauteur_min = 0.8
+hauteur_max = 6.0

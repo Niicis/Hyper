@@ -4071,3 +4071,26 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Réutiliser un statut** : le Bouclier de feu existait déjà (Doux foyer). L'objet le pose avec une durée
   plus longue (`duree_en_plus` de `Statuts.appliquer`) au lieu d'en créer un nouveau.
 
+
+## Correctif : le hub s'arrêtait au lancement depuis l'éditeur (PC)
+
+**Ce qu'on a vu**
+- Sur PC (F5 dans Godot), le hub restait nu : héros en capsule, ni arbres, ni chemins, ni barre de vie.
+  Le Débogueur montrait une flèche jaune dans `interface/vignette.gd` : le jeu était **en pause sur une erreur**.
+  Sur le téléphone, tout allait bien.
+
+**La cause**
+- Godot prépare les nœuds d'une scène **dans l'ordre de l'arbre** (`_ready()` de haut en bas). Dans
+  `hub.tscn`, le nœud `Clairiere` est **au-dessus** de `Vignette`. La Clairière demandait donc à la vignette
+  de se régler (`regler()`) avant que la vignette ait rempli sa variable `@onready var voile` : elle était
+  encore vide (`null`), d'où l'erreur.
+- La correction : `regler()` cherche le voile au moment où on l'appelle (`get_node_or_null(^"Voile")`).
+  Les enfants d'une scène existent dès sa création ; seules les variables `@onready` attendent le `_ready()`.
+
+**Notions apprises**
+- **`@onready` n'est rempli qu'au `_ready()` du nœud.** Une fonction qu'un AUTRE nœud peut appeler tôt ne doit
+  pas compter dessus.
+- **Version de l'éditeur ≠ version exportée** : lancé depuis l'éditeur, le jeu **s'arrête** à la première
+  erreur de script (pour qu'on la voie). La version web, elle, saute la fonction en erreur et continue : c'est
+  pour ça que le téléphone ne montrait rien. Le panneau **Débogueur → Erreurs** est le premier endroit où
+  regarder quand le jeu se fige.

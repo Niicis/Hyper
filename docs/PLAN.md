@@ -139,7 +139,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Loterie : 3 nouveaux lots, Super bingo, Choix supplémentaire, Carte de fidélité (étape 213).
   - [x] Maître d'armes : choix de l'attaque spéciale ; nouvelle spéciale de l'épée, la Potion (étape 214).
   - [x] Cartes d'élément de la spéciale adaptées à la Potion : 7 potions élémentaires (étape 215).
-  - [ ] Un 2e niveau pour chaque Potion élémentaire (propositions à valider).
+  - [ ] Un 2e niveau pour chaque Potion élémentaire (mis de côté le 06/12/2026 : propositions dans PEAUFINAGE.md).
   - [x] Potion : recharge en 50 coups (au lieu de 25). Kirin refait : les orbes d'eau forment un nuage noir
     (pluie qui soigne dès 10 orbes, foudroiements de 200 dégâts à 15, 20, 25, 30, 35 orbes, puis il se
     dissipe ; 30 s d'attente) ; Kirin 2 = nuage de 45 orbes, 300 dégâts, pluie de 10 PV/s (étape 216).

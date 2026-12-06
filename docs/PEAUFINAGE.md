@@ -49,6 +49,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Montée de niveau en deux étapes** (étape 48) : 2 éléments proposés (sur 4, depuis l'étape 53) ; les bonus sans élément
   (Allonge) ne viennent qu'en complément. À revoir : nombre d'éléments, place des bonus généraux.
 - **Plus de 6 niveaux** dans une partie : réglé à l'étape 72 (la carte « Général » est toujours proposée).
+- **2e niveau des Potions élémentaires** (proposé le 05/12/2026, mis de côté le 06/12/2026 : « pour l'instant
+  n'applique pas ») : Potion de feu 2 (zone 50 % plus grande, +20 % de dégâts dedans) ; Potion d'eau 2
+  (Régénération 4 PV/s + une orbe d'eau) ; Potion de foudre 2 (Célérité +40 %, +20 % de vitesse d'attaque,
+  éclair sur les 3 ennemis les plus proches) ; Potion de vent 2 (poussée 6 m, Sonné, projectiles proches
+  dissipés) ; Potion de Njord 2 (Régénération 15 s, 5 PV par ennemi repoussé) ; Potion Supersub 2 (3 cumuls de
+  Supersub) ; Potion ardente 2 (3 brûlures aux repoussés, zone de feu qui suit le joueur 5 s).
 
 ## Maîtrise des armes
 - **Seuils de déblocage** des coups (30, 80, 150, 250) volontairement rapides pour les tests : à ralentir.

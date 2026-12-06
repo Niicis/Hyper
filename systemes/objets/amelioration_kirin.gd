@@ -8,8 +8,8 @@
 # - à 35 orbes (son maximum), après son dernier foudroiement, il se dissipe.
 # Un nouveau nuage ne peut commencer à se former que 30 s après la fin du précédent : pendant
 # ce temps, les orbes d'eau restent au sol, normales (soin ou dégâts au contact).
-# Kirin 2 est une 2e carte de la même sorte, aux réglages plus forts (45 orbes au plus, donc
-# 7 foudroiements, de 300 dégâts ; pluie de 10 PV par seconde) : c'est la DERNIÈRE carte Kirin
+# Kirin 2 est une 2e carte de la même sorte, aux réglages plus forts (50 orbes au plus, donc
+# 8 foudroiements, de 300 dégâts ; pluie de 10 PV par seconde) : c'est la DERNIÈRE carte Kirin
 # prise qui règle le nuage.
 # Ce fichier ne contient que les RÉGLAGES : le nuage lui-même est le nœud NuageKirin
 # (acteurs/effets/nuage_kirin.gd), ajouté au joueur quand il prend la carte.

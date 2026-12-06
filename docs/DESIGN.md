@@ -199,7 +199,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | Objet | Catégorie | Effet | Prix |
 |---|---|---|---|
 | 🏆 Coupe du vainqueur | Effet déclenché | Chaque ennemi vaincu rend 4 PV | 80 |
-| 🗡 Lame ardente | Effet déclenché | Le 3e coup du combo enflamme | 100 |
+| 🗡 Lame ardente (refaite à l'étape 218, demande du 06/12/2026) | Effet déclenché | **Tous les 6 coups de l'arme qui touchent** (combo, chargée, spéciale ; un coup qui touche 3 ennemis compte 3 fois), le joueur reçoit le **Bouclier de feu pendant 3 s** (le même que Doux foyer : dégâts directs reçus ET infligés -30 %). Choix du 06/12/2026 : 6 coups, 3 s, même bouclier. Avant l'étape 218 : le 3e coup du combo enflammait | 100 |
 | 🦠 Braise contagieuse | Effet déclenché | Un ennemi qui meurt passe ses brûlures à l'ennemi le plus proche (8 m) | 80 |
 | 🩸 Sangsue | Effet déclenché | Chaque malus posé sur un ennemi (brûlure, charge de foudre, étourdissement) rend **1 PV**, et (étape 54) **chaque dégât qu'un malus inflige ensuite** (chaque seconde de brûlure) rend aussi **1 PV** | 90 |
 | ⚡ Arc électrique | Effet déclenché | Toucher un ennemi chargé de foudre : les **2 ennemis les plus proches** de lui subissent **5 dégâts** (étape 169 ; avant : le plus proche, 1 dégât par charge ; sans étourdir, sans réaction en chaîne) | 90 |
@@ -223,7 +223,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 💙 Source vive (étape 85) | Effet déclenché | À **chaque soin reçu** (orbe, Sangsue, Coupe, Vigueur...), une **goutte d'eau** jaillit du joueur et file vers l'ennemi le plus proche (6 dégâts ; 15 m au plus ; une goutte toutes les 0,3 s au plus) | 90 |
 | 💧 Larme d'ondine (étape 199, demande du 05/12/2026) | Eau | **+50 PV maximum** (et 50 PV soignés tout de suite) | 90 |
 | 🩹 Baume du guérisseur (étape 118) | Soin | **Chaque soin reçu rend 1 PV de plus** (orbes d'eau, fontaine, Coupe, Sangsue, Vigueur...) ; le « +PV » affiché en tient compte | 70 |
-| 🪄 Baguette vorace | Sort | Chaque ennemi que le joueur **achève** retire de l'attente de son sort **30 % de la recharge totale** (ex. Boule de feu, 12 s : 3,6 s de moins ; depuis l'étape 90, avant : 1 utilisation rendue) | 90 |
+| 🪄 Baguette vorace | Sort | Chaque ennemi que le joueur **achève** retire de l'attente de son sort **10 % de la recharge totale** (ex. Boule de feu, 12 s : 1,2 s de moins ; étape 218, demande du 06/12/2026 ; 30 % de l'étape 90 à l'étape 217 ; avant : 1 utilisation rendue) | 90 |
 | 📜 Parchemin d'écho | Sort | Les **sorts offensifs** ont **une utilisation de plus** (Torrent : 3 ; boule de feu, bourrasque : 2). Sans effet sur un sort d'amélioration (Surcharge) ; proposé seulement si le sort actuel est offensif | 90 |
 | 🌑 Siphon (étape 165, demande du 03/12/2026) | Combo | Le **3e coup du combo** donne l'**Aspiration** (2 s) à l'ennemi touché | 70 |
 | 🌀 Œil du cyclone | Élémentaire | (Vent : recul +50 % jusqu'à l'étape 164, retiré à la demande du 03/12/2026.) **Étape 155** : un ennemi que le joueur déplace et qui heurte aussitôt un mur ou un autre ennemi est **Sonné 0,5 s** (immobilisé ; à part de l'Étourdi : ni bloqué par sa résistance de 10 s, ni ne la déclenche) | 60 |
@@ -419,18 +419,18 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 👢 Agilité | **+6 % de vitesse** de déplacement |
   | ⏳ Concentration | recharge de la spéciale et du sort **8 % plus courte** (chaque prise réduit ce qui reste : 0,92 × 0,92…) |
   | 🌿 Souplesse (étape 119) | roulade **20 % plus rapide** (même distance en moins de temps) — **une seule fois** depuis l'étape 150 (avant : cumulable). Depuis l'étape 192 (demande du 04/12/2026), le héros esquive d'une **vraie roulade** : un tour complet vers l'avant, ramassé en boule (sans Souplesse : un pas d'esquive) |
-  | 🌟 Maîtrise élémentaire (étape 103) | **+15 % de dégâts aux sorts** et aux **effets indirects des éléments** (brûlure et autres dégâts dans le temps, gouttes, orbes, éclats) |
+  | 🌟 Maîtrise élémentaire (étape 103) | **+15 % de dégâts aux sorts** et aux **effets indirects des éléments** (brûlure et autres dégâts dans le temps, gouttes, orbes, éclats) — **3 fois au plus** depuis l'étape 218 (demande du 06/12/2026 ; avant : sans limite) |
   | 🛡 Peau dure (étape 145, après 3 Vigueur) | **8 % de dégâts subis en moins** (chaque prise réduit ce qui reste : 0,92 × 0,92…) |
-  | 🔪 Cadence (étape 145 ; étape 150 : après **5 Agilité**) | coups du **combo 20 % plus rapides** — **une seule fois** (avant l'étape 150 : 10 % cumulables, après 2 Puissance) |
+  | 🔪 Cadence (étape 145 ; après **3 Agilité** depuis l'étape 218, 5 de l'étape 150 à 217) | coups du **combo 20 % plus rapides** — **une seule fois** (avant l'étape 150 : 10 % cumulables, après 2 Puissance) |
   | 🧨 Charge rapide (étape 145, après 1 Concentration) | **attaque chargée prête 25 % plus vite** — **une seule fois** |
   | ~~💰 Avarice~~ (étape 145, dès le départ ; **supprimée à l'étape 169**, demande du 03/12/2026) | ~~+25 % d'or ramassé — une seule fois~~ |
   | 💚 Second souffle (étape 146, après 5 Vigueur) | la **1re fois par salle** que la vie passe **sous 30 %**, **+25 PV** — une fois |
-  | 🏹 Élan (étape 146, après 3 Agilité) | **après chaque roulade, +15 % de vitesse pendant 2 s** — une fois |
+  | 🏹 Élan (étape 146, après **5 Agilité** depuis l'étape 218 ; avant : 3) | **après chaque roulade, +15 % de vitesse pendant 2 s** — une fois |
   | 🦇 Soif de sang (étape 179, après 5 Puissance ; demande du 03/12/2026) | **tous les 3 coups de l'arme qui touchent** (combo, chargée, spéciale ; un coup qui achève compte aussi), **+1 % de la vie max + 10 % des dégâts du coup** qui déclenche le soin. Sorts et effets des éléments ne comptent pas — une fois |
   | 🌱 Combativité (étape 199, après 2 Vigueur ; demande du 05/12/2026) | **+30 PV maximum** (et 30 PV soignés tout de suite) ; **à la fin de chaque salle** (tous les ennemis vaincus, boss compris ; aussi les salles sans combat), **+20 PV** — une fois |
   | 👁 Focus (étape 199, après 2 Concentration ; demande du 05/12/2026) | le sort gagne **une utilisation de plus** d'affilée (comme le Parchemin d'écho, et ils s'ajoutent) ; proposé seulement si le sort est **offensif** (pas la Surcharge) — une fois |
   | 🍀 Récupération (étape 146, après 5 Concentration) | chaque ennemi achevé **raccourcit de 1 s** l'attente de la **spéciale** — une fois |
-  | ⚔ Épée de Damoclès (étape 147, après 10 Puissance) | au **3e coup de l'arme sur un même ennemi**, une épée apparaît au-dessus de lui ; **3 s plus tard elle tombe : 100 dégâts** (fixes). Puis le compte repart (une épée à la fois par ennemi). Sorts et effets des éléments ne comptent pas — une fois. Modèle (étape 153) : pointe, rainure sombre, garde dorée à boules, gemme rouge, poignée de cuir, pommeau |
+  | ⚔ Épée de Damoclès (étape 147, après **7 Puissance** depuis l'étape 218 ; avant : 10) | au **3e coup de l'arme sur un même ennemi**, une épée apparaît au-dessus de lui ; **3 s plus tard elle tombe : 100 dégâts** (fixes). Puis le compte repart (une épée à la fois par ennemi). Sorts et effets des éléments ne comptent pas — une fois. Modèle (étape 153) : pointe, rainure sombre, garde dorée à boules, gemme rouge, poignée de cuir, pommeau |
   Dégâts et vitesse s'additionnent (+8 %, +16 %, +24 %…). Ils ne complètent pas les cartes d'un élément :
   ils ont leur propre carte. Une longue partie propose donc toujours quelque chose.
 - **Amélioration du sort** (étape 58) : aux **niveaux 10 et 20**, à la place du choix d'élément, une seule
@@ -478,14 +478,14 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   |---|---|
   | 🌿 Souplesse | 👢 Agilité × 3 |
   | 🛡 Peau dure | ❤ Vigueur × 3 |
-  | 🔪 Cadence | 👢 Agilité × 5 |
+  | 🔪 Cadence | 👢 Agilité × 3 (étape 218) |
   | 🧨 Charge rapide | ⏳ Concentration × 1 |
   | 💚 Second souffle | ❤ Vigueur × 5 |
-  | 🏹 Élan | 👢 Agilité × 3 |
+  | 🏹 Élan | 👢 Agilité × 5 (étape 218) |
   | 🍀 Récupération | ⏳ Concentration × 5 |
   | 🌱 Combativité | ❤ Vigueur × 2 |
   | 👁 Focus | ⏳ Concentration × 2 |
-  | ⚔ Épée de Damoclès | 🗡 Puissance × 10 |
+  | ⚔ Épée de Damoclès | 🗡 Puissance × 7 (étape 218) |
   | 🦇 Soif de sang | 🗡 Puissance × 5 |
   | 🎯 Allonge | 🗡 Puissance × 2 |
   | 🌟 Maîtrise élémentaire | ⏳ Concentration × 2 |
@@ -543,7 +543,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   |---|---|
   | ~~Combo / Tourbillon / Estoc d'Aquafulgur~~ | **retirés à l'étape 204** (demande du 05/12/2026) : Aquafulgur n'a plus que Kirin et Kirin 2, **proposées seules** (pas de cartes sans élément pour compléter, `Element.cartes_seules`) : Kirin est donc le **premier et unique choix** la 1re fois qu'on choisit Aquafulgur |
   | 🐉 Kirin (refait à l'étape 216, demande du 06/12/2026) | les orbes d'eau du joueur **s'envolent** (après 0,3 s au sol) et forment au-dessus de lui un **énorme nuage noir** qui le suit (même d'une salle à l'autre) et **grossit avec chaque orbe** (**35 au plus** ; le nombre d'orbes est écrit au milieu du nuage). Dès **10 orbes** : **pluie** sur le terrain, **+5 PV par seconde** au joueur jusqu'à la fin du nuage. À **15 orbes, puis toutes les 5 orbes** (20, 25, 30, 35) : **foudroiement**, un gros éclair bleu qui tombe sur l'ennemi qui a **le plus d'ennemis autour de lui** (à égalité, le plus proche du joueur) : **200 dégâts** + 1 charge de foudre à **chaque ennemi dans 3,5 m** (coup du joueur : ses bonus comptent). **Après le 5e foudroiement** (à 35 orbes), le nuage **se dissipe**. Un nouveau nuage ne peut commencer à se former que **30 s après la fin** du précédent ; pendant ce temps (et quand le nuage est plein), les orbes restent **au sol, normales** (soin ou dégâts au contact). Choix du 06/12/2026 : éclairs à 15, 20, 25, 30, 35 (pas à 10) ; orbes normales pendant l'attente. Choix faits sans demander : un foudroiement sans ennemi à toucher **attend** le prochain ennemi ; 0,6 s au moins entre deux foudroiements ; une orbe en route ne soigne ni ne blesse, et le Typhon mystique ne la capture pas. Avant l'étape 216 : orbes noires à 3 vies qui lançaient un éclair de 30 dégâts au 3e contact |
-  | 🐉 Kirin 2 (après Kirin ; refait à l'étape 216, demande du 06/12/2026) | le nuage peut contenir **45 orbes** (au lieu de 35), donc **7 foudroiements** (à 15, 20, ..., 45 orbes) avant de se dissiper ; foudroiements à **300 dégâts** (au lieu de 200) ; pluie à **10 PV par seconde** (au lieu de 5). (Avant l'étape 216 : chaque éclair du joueur passait par l'orbe d'eau la plus proche et la chargeait.) |
+  | 🐉 Kirin 2 (après Kirin ; refait à l'étape 216, demande du 06/12/2026) | le nuage peut contenir **50 orbes** (au lieu de 35 ; 45 à l'étape 216, 50 depuis l'étape 218), donc **8 foudroiements** (à 15, 20, ..., 50 orbes) avant de se dissiper ; foudroiements à **300 dégâts** (au lieu de 200) ; pluie à **10 PV par seconde** (au lieu de 5). (Avant l'étape 216 : chaque éclair du joueur passait par l'orbe d'eau la plus proche et la chargeait.) |
   | 💨⚡ Supersub (Vent niveau 7 + Foudre niveau 7 ; étape 172, demande du 03/12/2026) | Effet |
   |---|---|
   | Combo Supersub | **tous les coups** du combo portent le vent ET la foudre (charges ; les premiers attirent, le dernier repousse) ; le dernier pose **2 charges de foudre** |

@@ -5,9 +5,9 @@
 [resource]
 script = ExtResource("1_script")
 utilisations = 0
-reduction_recharge = 0.3
+reduction_recharge = 0.1
 prix = 90
 nom = "Baguette vorace"
-description = "Chaque ennemi que tu achèves raccourcit l'attente de ton sort de 30 % de sa recharge (ex. Boule de feu : 3,6 s de moins)."
+description = "Chaque ennemi que tu achèves raccourcit l'attente de ton sort de 10 % de sa recharge (ex. Boule de feu : 1,2 s de moins)."
 couleur = Color(0.8, 0.6, 1, 1)
 icone = "🪄"

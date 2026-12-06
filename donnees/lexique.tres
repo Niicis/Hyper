@@ -274,9 +274,9 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Les bonus généraux"
 icone = "⭐"
-texte = "Derrière la carte « Général » : Vigueur, Puissance (arme), Agilité, Concentration, Maîtrise élémentaire (sorts et effets des éléments) : cumulables sans limite. Souplesse (roulade 20 % plus rapide, et une vraie roulade) et Allonge : une fois.
-Au début de la partie, seuls Vigueur, Puissance, Agilité et Concentration sont proposés. Souplesse arrive après 3 Agilité, Cadence (combo 20 % plus rapide, une fois) après 5 Agilité, Allonge après 2 Puissance, Maîtrise élémentaire après 2 Concentration, Charge rapide (attaque chargée plus vite prête) après 1 Concentration, Peau dure (dégâts subis réduits) après 3 Vigueur.
-Une seule fois chacune : Élan (après une roulade, +15 % de vitesse 2 s) après 3 Agilité, Second souffle (+25 PV sous 30 % de vie, une fois par salle) après 5 Vigueur, Récupération (chaque ennemi achevé : spéciale 1 s plus tôt) après 5 Concentration, Épée de Damoclès (au 3e coup de ton arme sur un ennemi, une épée tombe sur lui 3 s plus tard : 100 dégâts) après 10 Puissance, Soif de sang (tous les 3 coups de ton arme qui touchent : +1 % de ta vie max + 10 % des dégâts du coup) après 5 Puissance. Combativité (+30 PV max, et +20 PV à la fin de chaque salle) après 2 Vigueur. Focus (une utilisation de plus pour un sort offensif) après 2 Concentration.
+texte = "Derrière la carte « Général » : Vigueur, Puissance (arme), Agilité, Concentration : cumulables sans limite ; Maîtrise élémentaire (sorts et effets des éléments) : 3 fois au plus. Souplesse (roulade 20 % plus rapide, et une vraie roulade) et Allonge : une fois.
+Au début de la partie, seuls Vigueur, Puissance, Agilité et Concentration sont proposés. Souplesse arrive après 3 Agilité, Cadence (combo 20 % plus rapide, une fois) après 3 Agilité, Allonge après 2 Puissance, Maîtrise élémentaire après 2 Concentration, Charge rapide (attaque chargée plus vite prête) après 1 Concentration, Peau dure (dégâts subis réduits) après 3 Vigueur.
+Une seule fois chacune : Élan (après une roulade, +15 % de vitesse 2 s) après 5 Agilité, Second souffle (+25 PV sous 30 % de vie, une fois par salle) après 5 Vigueur, Récupération (chaque ennemi achevé : spéciale 1 s plus tôt) après 5 Concentration, Épée de Damoclès (au 3e coup de ton arme sur un ennemi, une épée tombe sur lui 3 s plus tard : 100 dégâts) après 7 Puissance, Soif de sang (tous les 3 coups de ton arme qui touchent : +1 % de ta vie max + 10 % des dégâts du coup) après 5 Puissance. Combativité (+30 PV max, et +20 PV à la fin de chaque salle) après 2 Vigueur. Focus (une utilisation de plus pour un sort offensif) après 2 Concentration.
 Après chaque boss, mini-boss et M le Maudit vaincus : 3 bonus généraux au choix, comme avec la carte « Général »."
 
 [sub_resource type="Resource" id="Entree_35"]
@@ -340,7 +340,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Bouclier de feu"
 icone = ""
-texte = "Sur toi, dans un sol enflammé (amélioration Doux foyer) : les dégâts directs que tu reçois ET ceux que tu infliges sont réduits de 30 %. Il dure encore 1 s après avoir quitté la zone."
+texte = "Sur toi, dans un sol enflammé (amélioration Doux foyer), ou pendant 3 s tous les 6 coups de ton arme qui touchent (objet Lame ardente) : les dégâts directs que tu reçois ET ceux que tu infliges sont réduits de 30 %. Avec Doux foyer, il dure encore 1 s après avoir quitté la zone."
 
 [sub_resource type="Resource" id="Entree_43"]
 script = ExtResource("2_entree")
@@ -403,7 +403,7 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Kirin 2"
 icone = "🐉"
-texte = "2e carte des 💧⚡ Aquafulgur (après Kirin, proposée seule). Ton nuage de Kirin devient plus grand et plus fort : il peut contenir 45 orbes au lieu de 35, donc il foudroie 7 fois (à 15, 20, 25, 30, 35, 40 et 45 orbes) avant de se dissiper. Ses foudroiements font 300 dégâts (au lieu de 200) et sa pluie soigne 10 PV par seconde (au lieu de 5)."
+texte = "2e carte des 💧⚡ Aquafulgur (après Kirin, proposée seule). Ton nuage de Kirin devient plus grand et plus fort : il peut contenir 50 orbes au lieu de 35, donc il foudroie 8 fois (à 15, 20, 25, 30, 35, 40, 45 et 50 orbes) avant de se dissiper. Ses foudroiements font 300 dégâts (au lieu de 200) et sa pluie soigne 10 PV par seconde (au lieu de 5)."
 
 [sub_resource type="Resource" id="Entree_51"]
 script = ExtResource("2_entree")

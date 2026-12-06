@@ -14,4 +14,4 @@ description = "Au 3e coup de ton arme sur un même ennemi, une épée apparaît 
 couleur = Color(0.95, 0.4, 0.35, 1)
 icone = "⚔"
 dans_general = true
-prises_requises = 10
+prises_requises = 7

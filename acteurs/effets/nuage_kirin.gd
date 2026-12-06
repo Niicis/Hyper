@@ -31,7 +31,7 @@ const DECALAGE: Vector3 = Vector3(0.0, 5.5, -0.6)
 const DOUCEUR: float = 2.5
 # Plus loin que ça (le joueur est passé dans une autre salle), il le rejoint d'un coup.
 const DISTANCE_SAUT: float = 10.0
-# Sa taille : TAILLE_DEPART + TAILLE_PAR_ORBE par orbe (35 orbes : 2,25 ; 45 orbes : 2,75).
+# Sa taille : TAILLE_DEPART + TAILLE_PAR_ORBE par orbe (35 orbes : 2,25 ; 50 orbes : 3).
 const TAILLE_DEPART: float = 0.5
 const TAILLE_PAR_ORBE: float = 0.05
 const DUREE_DISSIPATION: float = 1.5

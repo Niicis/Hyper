@@ -7,7 +7,8 @@
 script = ExtResource("1_script")
 degats_indirects = 0.15
 nom = "Maîtrise élémentaire"
-description = "+15 % de dégâts à tes sorts et aux effets de tes éléments (brûlure, gouttes, orbes, éclats...). Cumulable : tu peux le reprendre autant de fois que tu veux."
+description = "+15 % de dégâts à tes sorts et aux effets de tes éléments (brûlure, gouttes, orbes, éclats...). Cumulable 3 fois au plus (+45 %)."
+prises_max = 3
 couleur = Color(0.95, 0.88, 0.65, 1)
 icone = "🌟"
 bonus_requis = ExtResource("9_requis")

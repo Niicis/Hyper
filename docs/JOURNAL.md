@@ -4047,3 +4047,27 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   la récupération donne au joueur une ouverture pour contre-attaquer, sans rendre le bond plus facile à voir.
 - **Une scène héritée profite du changement** : le loup alpha et le Loup-garou font apparaître la scène du
   loup des glaces ; modifier cette scène change tous les loups qu'ils appellent.
+
+## Étape 218 : réglages de cartes et nouvelle Lame ardente
+
+**Ce qu'on a fait**
+- La recharge de la Potion (50 coups) et le nuage de Kirin étaient déjà faits à l'étape 216 : rien n'a changé.
+- **Kirin 2** : le nuage peut contenir **50 orbes** (au lieu de 45), donc 8 foudroiements (à 15, 20, ... 50 orbes).
+  Les foudroiements restent à 300 dégâts et la pluie à 10 PV par seconde.
+- **Maîtrise élémentaire** : on ne peut plus la prendre que **3 fois** (+45 % au plus).
+- Prérequis : **Cadence** après 3 Agilité (au lieu de 5), **Élan** après 5 Agilité (au lieu de 3),
+  **Épée de Damoclès** après 7 Puissance (au lieu de 10).
+- **Baguette vorace** : chaque ennemi achevé retire 10 % de la recharge du sort (au lieu de 30 %).
+- **Lame ardente** refaite : tous les 6 coups de ton arme qui touchent un ennemi, tu reçois le **Bouclier de
+  feu pendant 3 s** (le même que Doux foyer : dégâts directs reçus ET infligés -30 %).
+
+**Notions apprises**
+- **Changer un réglage sans toucher au code** : la plupart de ces changements sont des nombres dans des
+  fichiers `.tres` (`prises_requises`, `prises_max`, `reduction_recharge`, `orbes_max`). C'est l'intérêt
+  d'une architecture « data-driven » : le code lit ces nombres, on les règle dans l'Inspecteur de Godot.
+- **Changer l'effet d'un objet = changer sa classe** : la Lame ardente utilise maintenant une nouvelle
+  classe, `ObjetStatutTousLesCoups`. Son fichier garde le même nom et le même UID : la sauvegarde
+  (déblocage chez la Collectionneuse) et les catalogues la retrouvent sans rien changer.
+- **Réutiliser un statut** : le Bouclier de feu existait déjà (Doux foyer). L'objet le pose avec une durée
+  plus longue (`duree_en_plus` de `Statuts.appliquer`) au lieu d'en créer un nouveau.
+

@@ -13,4 +13,4 @@ description = "Après chaque roulade, tu te déplaces 15 % plus vite pendant 2 s
 couleur = Color(0.6, 1, 0.8, 1)
 icone = "🏹"
 dans_general = true
-prises_requises = 3
+prises_requises = 5

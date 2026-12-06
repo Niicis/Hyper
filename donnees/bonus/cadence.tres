@@ -12,4 +12,4 @@ nom = "Cadence"
 description = "Les coups de ton combo sont 20 % plus rapides."
 couleur = Color(1, 0.7, 0.55, 1)
 icone = "🔪"
-prises_requises = 5
+prises_requises = 3

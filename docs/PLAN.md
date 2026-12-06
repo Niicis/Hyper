@@ -145,6 +145,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     dissipe ; 30 s d'attente) ; Kirin 2 = nuage de 45 orbes, 300 dégâts, pluie de 10 PV/s (étape 216).
   - [x] Loups des glaces moins pressés : 1,6 s de récupération après le bond au lieu de 0,6 s (étape 217).
   - [ ] Image de l'écran « Chargement… » (à choisir plus tard : voir PEAUFINAGE.md).
+  - [x] Réglages : Kirin 2 = nuage de 50 orbes ; Maîtrise élémentaire 3 fois au plus ; Cadence après 3 Agilité,
+    Élan après 5, Épée de Damoclès après 7 Puissance ; Baguette vorace 10 % ; Lame ardente refaite (Bouclier de
+    feu 3 s tous les 6 coups) (étape 218).
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

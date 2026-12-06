@@ -1,8 +1,9 @@
 # objet_sort_sur_victoire.gd
 # Objet : chaque ennemi que le joueur achève l'aide à retrouver son sort : il rend des
 # utilisations (sans dépasser le maximum) et/ou raccourcit l'attente de la recharge.
-# Exemple : la « Baguette vorace » (donnees/objets/baguette_vorace.tres : 30 % de la
-# recharge en moins par ennemi vaincu, depuis l'étape 90 ; avant : 1 utilisation).
+# Exemple : la « Baguette vorace » (donnees/objets/baguette_vorace.tres : 10 % de la
+# recharge en moins par ennemi vaincu depuis l'étape 218 ; 30 % depuis l'étape 90 ;
+# avant : 1 utilisation).
 class_name ObjetSortSurVictoire
 extends Objet
 

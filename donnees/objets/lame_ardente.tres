@@ -1,15 +1,17 @@
-[gd_resource type="Resource" script_class="ObjetElementCoupFinal" format=3 uid="uid://ba15j5r0o80mp"]
+[gd_resource type="Resource" script_class="ObjetStatutTousLesCoups" format=3 uid="uid://ba15j5r0o80mp"]
 
-[ext_resource type="Script" uid="uid://bdbfc3caf1f42" path="res://systemes/objets/objet_element_coup_final.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://0c1821hi5tja" path="res://systemes/objets/objet_statut_tous_les_coups.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://c3jjdre55yo3r" path="res://donnees/statuts/bouclier_de_feu.tres" id="2_statut"]
 [ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="3_element"]
 
 [resource]
 script = ExtResource("1_script")
-element = ExtResource("3_element")
-numero_du_coup = 3
+coups_necessaires = 6
+statut = ExtResource("2_statut")
+duree = 3.0
 prix = 100
 famille = ExtResource("3_element")
 nom = "Lame ardente"
-description = "Le 3e coup du combo enflamme les ennemis (brûlure)."
+description = "Tous les 6 coups de ton arme qui touchent un ennemi, tu reçois le Bouclier de feu pendant 3 s : dégâts directs reçus ET infligés -30 %."
 couleur = Color(1, 0.42, 0.12, 1)
 icone = "🗡"

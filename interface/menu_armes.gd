@@ -38,7 +38,7 @@ var combo_edite: Array = []
 var emplacement_choisi: int = 0
 # La largeur du contenu, adaptée à l'écran.
 var largeur_contenu: float = LARGEUR_MAX
-# Onglet « Sorts » : le sous-onglet ouvert (l'élément dont on voit les sorts ; null = « Autres »).
+# Onglet « Sorts » : le sous-onglet ouvert (l'élément dont on voit les sorts ; null = « Neutre »).
 var element_affiche: Element = null
 var sous_onglet_choisi: bool = false
 # Les coups débloqués que le joueur n'avait pas encore vus (marqués « Nouveau » dans ce menu).
@@ -393,7 +393,11 @@ func _creer_carte_speciale(speciale: SpecialeArme, choisie: bool, largeur: float
 # Un sous-onglet : le nom de l'élément (avec son emoji), enfoncé et coloré s'il est ouvert.
 func _creer_sous_onglet(element: Element) -> Button:
 	var bouton := Button.new()
-	bouton.text = element.nom_avec_icone() if element != null else "Autres"
+	# Sans élément : les sorts neutres (Fouet de l'Osa, étape 219).
+	bouton.text = (
+		element.nom_avec_icone() if element != null
+		else "%s %s" % [Bonus.ICONE_NEUTRE, Bonus.NOM_NEUTRE]
+	)
 	bouton.custom_minimum_size = Vector2(110, 44)
 	bouton.add_theme_font_size_override("font_size", 18)
 	# toggle_mode : le bouton peut rester « enfoncé » (celui de l'onglet ouvert).

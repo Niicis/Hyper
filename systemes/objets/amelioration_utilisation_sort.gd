@@ -1,6 +1,6 @@
 # amelioration_utilisation_sort.gd
 # Amélioration générale « Focus » : le sort du joueur gagne une utilisation d'affilée, comme
-# avec le Parchemin d'écho (ObjetUtilisationSort), mais proposée sur la carte « Général ».
+# avec le Parchemin d'écho (ObjetUtilisationSort), mais proposée sur la carte « Élément neutre ».
 # Seulement pour un sort OFFENSIF (pas la Surcharge) : sinon elle ne servirait à rien.
 class_name AmeliorationUtilisationSort
 extends Amelioration

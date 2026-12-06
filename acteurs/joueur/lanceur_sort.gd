@@ -14,6 +14,8 @@ signal sort_lance(sort: Sort)
 
 # L'éclat de lumière à chaque sort lancé (un anneau et des étincelles de la couleur du sort).
 const SCENE_ECLAT_LANCER: PackedScene = preload("res://acteurs/effets/sorts/lancer_sort.tscn")
+## Couleur du chiffre d'un soin donné par le sort (Fouet de l'Osa).
+const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 
 ## La liste des sorts (pour retrouver le sort de départ choisi).
 @export var catalogue: CatalogueSorts
@@ -168,6 +170,11 @@ func lancer() -> void:
 	if sort.statut_lanceur != null:
 		joueur.statuts.appliquer(sort.statut_lanceur, joueur)
 		ChiffreDegats.afficher_texte(joueur, sort.statut_lanceur.nom, sort.couleur)
+	# Un soin d'une part de la vie maximum (Fouet de l'Osa : 10 %).
+	if sort.part_soin_lanceur > 0.0:
+		var rendu := joueur.soigner(joueur.points_de_vie.maximum * sort.part_soin_lanceur)
+		if rendu > 0.0:
+			ChiffreDegats.afficher_texte(joueur, "+%d PV" % roundi(rendu), COULEUR_SOIN)
 	var attaque := sort.attaque
 	if attaque == null:
 		return

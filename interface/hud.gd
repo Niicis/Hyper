@@ -26,9 +26,8 @@ const DELAI_ECRAN_MORT: float = 1.2
 const NOMBRE_DE_CHOIX: int = 3
 # Montée de niveau : nombre d'éléments proposés à la 1re étape.
 const NOMBRE_D_ELEMENTS: int = 2
-# La carte « Général » (bonus simples et cumulables : vie, dégâts...), à côté des éléments.
-const ICONE_GENERAL: String = "⭐"
-const COULEUR_GENERAL: Color = Color(0.95, 0.88, 0.65)
+# La carte « Élément neutre » (ancienne carte « Élément neutre » : bonus simples et cumulables, vie,
+# dégâts...), à côté des éléments. Son nom, son emoji et sa couleur : Bonus.NOM_NEUTRE...
 # Tous les combien de niveaux le sort peut s'améliorer (10 : aux niveaux 10 et 20).
 const NIVEAUX_PAR_AMELIORATION_SORT: int = 10
 # Relances (nouveau tirage des cartes, niveaux et trésors) permises pendant une partie.
@@ -91,7 +90,7 @@ var elements_affiches: Array[Element] = []
 var element_choisi: Element = null
 # Les combinaisons élémentaires déjà annoncées pendant cette partie.
 var combinaisons_annoncees: Array[Element] = []
-# 1re étape : la carte « Général » est-elle proposée ? 2e étape : a-t-elle été choisie ?
+# 1re étape : la carte « Élément neutre » est-elle proposée ? 2e étape : a-t-elle été choisie ?
 var general_propose: bool = false
 var general_choisi: bool = false
 # Le catalogue du coffre ouvert (pour relancer les trésors).
@@ -252,7 +251,7 @@ func _quand_niveau_gagne(_niveau: int) -> void:
 
 # Une montée de niveau se fait en deux étapes :
 # 1. choisir un élément parmi 2 tirés au hasard (ceux qui ont encore des bonus à prendre),
-#    ou la carte « Général » ;
+#    ou la carte « Élément neutre » ;
 # 2. choisir 1 amélioration parmi 3 de cet élément (voir _choisir_element),
 #    ou 1 bonus général parmi 3 (voir _choisir_general).
 func _proposer_niveau() -> void:
@@ -270,7 +269,7 @@ func _proposer_niveau() -> void:
 
 
 # Appelée par un personnage (le Frère de sang) : « nombre » améliorations au choix, chacune
-# comme une montée de niveau (élément ou Général, puis 1 bonus parmi 3), sans gagner de niveau
+# comme une montée de niveau (élément ou Neutre, puis 1 bonus parmi 3), sans gagner de niveau
 # et sans l'amélioration du sort. Elles attendent leur tour si un autre choix est ouvert.
 func offrir_ameliorations(nombre: int, titre: String) -> void:
 	if joueur == null or joueur.est_mort:
@@ -387,7 +386,7 @@ func _bonus_generaux(a_eviter: Array = []) -> Array[Bonus]:
 	return generaux.slice(0, NOMBRE_DE_CHOIX)
 
 
-# 1re étape : la carte « Général » choisie : on propose 3 bonus généraux (2e étape).
+# 1re étape : la carte « Élément neutre » choisie : on propose 3 bonus généraux (2e étape).
 func _choisir_general() -> void:
 	if not _choix_possible():
 		return
@@ -398,13 +397,13 @@ func _choisir_general() -> void:
 func _afficher_bonus_generaux(titre: String = "") -> void:
 	element_choisi = null
 	general_choisi = true
-	var sous_titre := "Choisis une amélioration : %s Général" % ICONE_GENERAL
+	var sous_titre := "Choisis une amélioration : %s %s" % [Bonus.ICONE_NEUTRE, Bonus.NOM_NEUTRE]
 	var en_haut := titre if not titre.is_empty() else titre_niveau.text
 	_afficher_choix(ModeChoix.NIVEAU, en_haut, sous_titre, _bonus_generaux())
 
 
 # Appelée par la partie après un boss ou un mini-boss vaincu : 3 bonus généraux au choix,
-# comme la carte « Général » d'une montée de niveau. Si un autre choix est ouvert (le
+# comme la carte « Élément neutre » d'une montée de niveau. Si un autre choix est ouvert (le
 # niveau gagné en même temps), elle attend son tour.
 # « nombre » : combien de choix à la suite (5 : « Super bingo » de la Loterie, étape 213).
 func offrir_bonus_general(nombre: int = 1, titre: String = "Victoire sur le boss !") -> void:
@@ -623,14 +622,15 @@ func _creer_carte_element(element: Element) -> CarteChoix:
 	return carte
 
 
-# La carte « Général » (1re étape de la montée de niveau), à côté des éléments.
+# La carte « Élément neutre » (1re étape de la montée de niveau), à côté des éléments.
+# Ex. « ÉLÉMENT · ⭐ Neutre · niveau 4 ».
 func _creer_carte_generale() -> CarteChoix:
 	var carte := _nouvelle_carte()
 	carte.remplir(
-		"BONUS SIMPLES", ICONE_GENERAL, "Général", "Vie, dégâts, vitesse, recharge, portée...",
-		COULEUR_GENERAL
+		"ÉLÉMENT", Bonus.ICONE_NEUTRE, Bonus.NOM_NEUTRE,
+		"Vie, dégâts, vitesse, recharge, portée...", Bonus.COULEUR_NEUTRE
 	)
-	carte.ajouter_ligne("Souvent cumulables")
+	carte.ajouter_ligne("Niveau %d · souvent cumulables" % Bonus.niveau_neutre(joueur))
 	return carte
 
 

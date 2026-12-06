@@ -3,8 +3,8 @@
 # (vie, dégâts, vitesse, recharge, roulade), sans élément.
 # Contrairement aux autres bonus, on peut le prendre plusieurs fois (autant
 # qu'on veut, sauf si « prises_max » le limite) : chaque prise s'ajoute aux précédentes.
-# On le trouve derrière la carte « Général » de la 1re étape de la montée de niveau
-# (voir hud.gd).
+# On le trouve derrière la carte « Élément neutre » (ancienne carte « Général », étape 219)
+# de la 1re étape de la montée de niveau (voir hud.gd). Chaque prise = +1 niveau neutre.
 class_name BonusGeneral
 extends Bonus
 
@@ -57,7 +57,7 @@ func appliquer(joueur: Joueur) -> void:
 
 
 func categorie() -> String:
-	return "Général"
+	return Bonus.NOM_NEUTRE
 
 
 func est_cumulable() -> bool:

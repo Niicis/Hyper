@@ -117,17 +117,29 @@ func _ajouter_niveaux_elements(joueur: Joueur) -> void:
 	for objet in joueur.objets:
 		if not objet is Amelioration and objet.famille != null and not objet.famille in elements:
 			elements.append(objet.famille)
-	if elements.is_empty():
+	# L'élément neutre (étape 219) : ses cartes prises (Vigueur, Puissance...).
+	var niveau_neutre := Bonus.niveau_neutre(joueur)
+	if elements.is_empty() and niveau_neutre == 0:
 		return
 	_ajouter_titre(liste_ameliorations, "Niveaux d'élément")
 	for element in elements:
-		var ligne := Label.new()
-		ligne.add_theme_font_size_override("font_size", 17)
-		ligne.text = "%s : niveau %d" % [
-			element.nom_avec_icone(), Bonus.niveau_element(joueur, element)
-		]
-		ligne.add_theme_color_override("font_color", element.couleur)
-		liste_ameliorations.add_child(ligne)
+		_ajouter_niveau(
+			"%s : niveau %d" % [element.nom_avec_icone(), Bonus.niveau_element(joueur, element)],
+			element.couleur
+		)
+	if niveau_neutre > 0:
+		_ajouter_niveau(
+			"%s %s : niveau %d" % [Bonus.ICONE_NEUTRE, Bonus.NOM_NEUTRE, niveau_neutre],
+			Bonus.COULEUR_NEUTRE
+		)
+
+
+func _ajouter_niveau(texte: String, couleur: Color) -> void:
+	var ligne := Label.new()
+	ligne.add_theme_font_size_override("font_size", 17)
+	ligne.text = texte
+	ligne.add_theme_color_override("font_color", couleur)
+	liste_ameliorations.add_child(ligne)
 
 
 # L'onglet « Lexique » : les éléments (lus dans leurs fichiers), puis chaque entrée, rangée

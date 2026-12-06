@@ -4094,3 +4094,25 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   erreur de script (pour qu'on la voie). La version web, elle, saute la fonction en erreur et continue : c'est
   pour ça que le téléphone ne montrait rien. Le panneau **Débogueur → Erreurs** est le premier endroit où
   regarder quand le jeu se fige.
+
+## Étape 219 : l'élément neutre et le sort Fouet de l'Osa
+
+**Ce qu'on a fait**
+- La carte « ⭐ Général » de la montée de niveau s'appelle maintenant **« ⭐ Neutre »** (catégorie « ÉLÉMENT »).
+  Elle a un **niveau** comme les autres éléments : le nombre de cartes neutres prises (Vigueur ×3 = 3 niveaux).
+  Il est écrit sur la carte, dans le menu Pause (onglet Améliorations) et dans le tableau de fin.
+- Une carte peut maintenant demander un niveau neutre (`niveau_neutre_requis`) : ce sera le cas de Buddy (niveau 7).
+- Nouveau sort neutre, **🌟 Fouet de l'Osa** : il soigne de 10 % de la vie maximum, puis donne pendant 7 s
+  +10 % de vitesse d'attaque, de vitesse de déplacement et de dégâts. Recharge : 30 s. On le débloque chez la
+  Collectionneuse (40 Essence, après avoir lancé 60 sorts), puis on le choisit chez le maître d'armes
+  (onglet Sorts, sous-onglet « ⭐ Neutre »).
+
+**Notions apprises**
+- **Une constante partagée** : le nom « Neutre », son emoji et sa couleur sont écrits UNE fois dans `bonus.gd`
+  (`const NOM_NEUTRE`...). Le HUD, l'inventaire et le maître d'armes les lisent : pour renommer plus tard, un
+  seul endroit à changer.
+- **Une fonction `static`** (`Bonus.niveau_neutre(joueur)`) se lance sans avoir de bonus sous la main : elle
+  appartient à la classe, pas à un fichier `.tres` en particulier.
+- **Réutiliser un mécanisme** : le Fouet est un « sort d'amélioration » comme la Surcharge (un statut posé sur
+  le joueur). Il a suffi d'un nouveau statut (`fouet_de_l_osa.tres`) et d'un réglage en plus pour le soin
+  (`Sort.part_soin_lanceur`).

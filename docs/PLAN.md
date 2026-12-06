@@ -148,6 +148,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Réglages : Kirin 2 = nuage de 50 orbes ; Maîtrise élémentaire 3 fois au plus ; Cadence après 3 Agilité,
     Élan après 5, Épée de Damoclès après 7 Puissance ; Baguette vorace 10 % ; Lame ardente refaite (Bouclier de
     feu 3 s tous les 6 coups) (étape 218).
+  - [x] Élément neutre (ancienne carte « Général », avec son niveau) et sort neutre Fouet de l'Osa (étape 219).
+  - [ ] Buddy : allié mini-chevalier de l'élément neutre (niveau 7), qui évolue aux niveaux neutres 14 et 21 (étape 220).
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

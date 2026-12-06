@@ -2,7 +2,7 @@
 # Le Shopper du marché noir (étape 196, demande du 05/12/2026) : un marchand encapuchonné qui
 # apparaît très rarement quand une salle est terminée (10 fois plus rarement que le Shopper).
 # Il vend des AMÉLIORATIONS : chacune se choisit comme une montée de niveau (un élément ou
-# « Général », puis 1 bonus parmi 3), sans gagner de niveau. 300 or l'une, autant qu'on veut
+# « Neutre », puis 1 bonus parmi 3), sans gagner de niveau. 300 or l'une, autant qu'on veut
 # tant qu'on a l'or.
 extends StaticBody3D
 

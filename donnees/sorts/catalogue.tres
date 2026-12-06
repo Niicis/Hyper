@@ -6,7 +6,8 @@
 [ext_resource type="Resource" uid="uid://dbbfrfol1xm2i" path="res://donnees/sorts/bourrasque.tres" id="4_bourrasque"]
 [ext_resource type="Resource" uid="uid://clvlgqebs3i00" path="res://donnees/sorts/surcharge.tres" id="5_surcharge"]
 [ext_resource type="Resource" uid="uid://bpbwkb6mllbnk" path="res://donnees/sorts/torrent.tres" id="6_torrent"]
+[ext_resource type="Resource" uid="uid://bi46h125thto7" path="res://donnees/sorts/fouet_de_l_osa.tres" id="7_fouet"]
 
 [resource]
 script = ExtResource("1_script")
-sorts = Array[ExtResource("2_sort")]([ExtResource("3_boule_de_feu"), ExtResource("4_bourrasque"), ExtResource("5_surcharge"), ExtResource("6_torrent")])
+sorts = Array[ExtResource("2_sort")]([ExtResource("3_boule_de_feu"), ExtResource("4_bourrasque"), ExtResource("5_surcharge"), ExtResource("6_torrent"), ExtResource("7_fouet")])

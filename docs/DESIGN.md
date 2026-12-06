@@ -172,6 +172,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 | 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : **32 dégâts** (16 avant l'étape 208, 8 avant l'étape 203 : dégâts doublés deux fois, demandes du 05/12/2026) et très fort recul. **Dissipe les projectiles ennemis** présents dans le cône. **Étape 155** : se lance **à tout moment**, même pendant une roulade, une attaque ou une spéciale, **sans les couper** (pas quand on est étourdi) | 5 s |
 | 💧 **Torrent** | Jet d'eau : **30 dégâts** (15 avant l'étape 208, 10 avant l'étape 198) et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | 4 s |
 | 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 5 s** (le personnage prend une teinte violette). Depuis l'étape 102, pendant la Surcharge, **chaque coup pose 1 charge de foudre en plus** (ou la foudre, si le coup n'en avait pas). Depuis l'étape 127 (demande du 02/12/2026), **tous les coups gagnent 10 % de la vitesse de déplacement en dégâts** : dégâts × (1 + 0,1 × vitesse par rapport à la normale) ; ex. +30 % de vitesse → +13 % de dégâts (niveau 3 : +14 % ; plus avec l'Agilité ou la Fureur). **Étape 209** (demande du 05/12/2026), à tous les niveaux : la **zone touchée par les coups de l'arme est 2 fois plus grande** (portée et largeur ×2, même angle ; projectiles et pièges de l'arme 2 fois plus gros) ; quand un coup frappe, la zone au sol **s'illumine** (couleur de la Surcharge, clignote) et **crépite de petits éclairs**, et la lame (ou sa traînée) s'allonge pendant l'attaque. Pas les sorts | 16 s (12 avant l'étape 56) |
+| 🌟 **Fouet de l'Osa** (étape 219, demande du 06/12/2026) | **Sort neutre** (sans élément, sous-onglet « ⭐ Neutre » du maître d'armes) d'amélioration : à chaque lancer, **soigne de 10 % de la vie maximum**, puis pendant **7 s** : **+10 % de vitesse d'attaque**, **+10 % de vitesse de déplacement**, **+10 % de dégâts** (statut « Fouet de l'Osa » : `facteur_vitesse_attaque`, `facteur_vitesse`, `facteur_degats_infliges` ; soin par `Sort.part_soin_lanceur`). Choix du 06/12/2026 : 7 s, 30 s de recharge. Pas encore de niveaux 2 et 3 | **30 s** |
 - **Images** : chaque sort et chaque objet a un **emoji** (cartes, menus, bouton tactile du sort).
 - **Niveaux des sorts** (étapes 58 à 62, demandés le 30/11/2026) : niveau 2 au niveau 10 du joueur, niveau 3 au
   niveau 20 (voir « Amélioration du sort » plus bas).
@@ -262,6 +263,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Baguette vorace | 40 |
   | Écaille de dragon, Cœur de volcan, Source vive, Marteau sonnant, Chandelle infernale, Éclat de rage, Aimant brutal, Anneau des marées, Baume du guérisseur | 35 |
   | Sort Surcharge | 40 |
+  | Sort Fouet de l'Osa (étape 219 ; exploit : lancer 60 sorts) | 40 |
   | Siphon, Boucle d'Enel, Mjölnir, Coup de grâce, Transformateur | 35 |
   | Larme d'ondine, Voile du zéphyr (étape 207, demande du 05/12/2026) | 35 |
 - **Règle (demande du 05/12/2026)** : **chaque nouvelle arme, chaque nouveau sort et chaque nouvel objet
@@ -409,8 +411,13 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
      cartes « Amélioration ») : il en choisit **1**. S'il en reste moins de 3, on complète avec les bonus
      sans élément (ex. Allonge).
   Quand plus aucun élément n'a de bonus, on revient à 3 bonus au hasard (ceux qui restent).
+- **Élément neutre** (étape 219, demande du 06/12/2026) : la carte « ⭐ Général » s'appelle désormais
+  **« ⭐ Neutre »** (catégorie « ÉLÉMENT », comme les autres). Le **niveau neutre** = le nombre de cartes
+  prises derrière elle (chaque prise d'un bonus cumulable compte ; `Bonus.niveau_neutre()`), affiché sur la
+  carte, dans le menu Pause et le tableau de fin. Une carte peut le demander (`Bonus.niveau_neutre_requis`,
+  ex. Buddy : niveau 7). Les objets sans famille (« Neutre » chez la Collectionneuse) ne le comptent pas.
 - **Bonus simples** (étape 72, choix du 01/12/2026) : à la 1re étape, à côté des 2 éléments, une 3e carte
-  **« ⭐ Général »** (toujours là) mène à 3 bonus généraux tirés parmi 4. Ils sont **cumulables sans
+  **« ⭐ Général »** (« ⭐ Neutre » depuis l'étape 219 ; toujours là) mène à 3 bonus généraux tirés parmi 4. Ils sont **cumulables sans
   limite** (on peut reprendre le même autant de fois qu'on veut ; l'inventaire affiche « ×3 ») :
   | Bonus | Effet (par prise) |
   |---|---|

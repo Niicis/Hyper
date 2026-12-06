@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Sort" format=3 uid="uid://bi46h125thto7"]
+
+[ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bsowpm5nockr7" path="res://donnees/statuts/fouet_de_l_osa.tres" id="2_statut"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Fouet de l'Osa"
+description = "Sort neutre : tu te soignes de 10 % de ta vie maximum, puis pendant 7 s tu attaques 10 % plus vite, tu te déplaces 10 % plus vite et tes coups font 10 % de dégâts en plus."
+couleur = Color(1, 0.85, 0.45, 1)
+icone = "🌟"
+statut_lanceur = ExtResource("2_statut")
+part_soin_lanceur = 0.1
+recharge = 30.0

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://bsowpm5nockr7"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Fouet de l'Osa"
+tag = &"fouet_de_l_osa"
+couleur = Color(1, 0.85, 0.45, 1)
+duree = 7.0
+facteur_vitesse = 1.1
+facteur_vitesse_attaque = 1.1
+facteur_degats_infliges = 1.1
+cumuls_max = 1

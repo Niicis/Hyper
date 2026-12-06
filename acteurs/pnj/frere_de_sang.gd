@@ -2,7 +2,7 @@
 # Le Frère de sang, le personnage de la salle du même nom (salle spéciale rare, comme le
 # Parieur). Il ressemble au joueur, mais tout noir, avec une cape rouge. Quand on lui parle,
 # il offre 3 améliorations : chacune se choisit comme une montée de niveau (un élément ou
-# « Général », puis 1 bonus parmi 3), sans gagner de niveau. Il ne les donne qu'une fois.
+# « Neutre », puis 1 bonus parmi 3), sans gagner de niveau. Il ne les donne qu'une fois.
 extends StaticBody3D
 
 const NOMBRE_AMELIORATIONS: int = 3

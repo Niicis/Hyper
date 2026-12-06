@@ -6,14 +6,20 @@
 class_name Bonus
 extends Resource
 
+## L'élément NEUTRE (étape 219, ancienne carte « Général ») : ce n'est pas un fichier Element,
+## mais la carte des bonus simples (Vigueur, Puissance...) et des améliorations rangées avec eux.
+const NOM_NEUTRE: String = "Neutre"
+const ICONE_NEUTRE: String = "⭐"
+const COULEUR_NEUTRE: Color = Color(0.95, 0.88, 0.65)
+
 @export var nom: String = "Bonus"
 @export_multiline var description: String = ""
 @export var couleur: Color = Color(1, 1, 1)
 ## Son « image » : un emoji (ex. 🏆). Il doit faire partie de la police des emojis
 ## (voir interface/polices/LISEZMOI.md).
 @export var icone: String = ""
-## Si coché : ce bonus de niveau est rangé derrière la carte « Général » (avec les bonus
-## simples), et non avec un élément. Ex. l'amélioration Allonge.
+## Si coché : ce bonus de niveau est rangé derrière la carte « Élément neutre » (avec les
+## bonus simples), et non avec un élément. Ex. l'amélioration Allonge.
 @export var dans_general: bool = false
 
 @export_group("Prérequis")
@@ -28,6 +34,9 @@ extends Resource
 @export var element_des_bonus_requis: Element
 ## Le niveau de cet élément qu'il faut avoir atteint.
 @export var nombre_bonus_element_requis: int = 0
+## Ce bonus n'est proposé qu'à partir de ce niveau de l'élément NEUTRE (0 = aucun).
+## Le niveau neutre = le nombre de cartes neutres prises (voir niveau_neutre). Ex. Buddy : 7.
+@export var niveau_neutre_requis: int = 0
 ## Bonus INCOMPATIBLES : si l'un d'eux a été pris, celui-ci n'est plus proposé, et
 ## inversement (il suffit de l'écrire d'un seul côté). Ex. Doux foyer : Combustion.
 ## (N'y mettre QUE des bonus : « Array[Resource] » et pas « Array[Bonus] », voir
@@ -63,7 +72,7 @@ func categorie() -> String:
 	return "Bonus"
 
 
-# Ce bonus est-il proposé derrière la carte « Général » de la montée de niveau ?
+# Ce bonus est-il proposé derrière la carte « Élément neutre » de la montée de niveau ?
 # (Les bonus généraux : toujours ; les autres : si « dans_general » est coché.)
 func est_general() -> bool:
 	return dans_general
@@ -90,6 +99,8 @@ func prerequis_remplis(joueur: Joueur) -> bool:
 	if element_des_bonus_requis != null:
 		if niveau_element(joueur, element_des_bonus_requis) < nombre_bonus_element_requis:
 			return false
+	if niveau_neutre(joueur) < niveau_neutre_requis:
+		return false
 	# Incompatible avec un bonus déjà pris (dans un sens ou dans l'autre) : il faut choisir.
 	for pris in joueur.bonus_obtenus:
 		if pris in bonus_incompatibles or self in pris.bonus_incompatibles:
@@ -136,6 +147,17 @@ static func niveau_element(joueur: Joueur, element: Element) -> int:
 	return niveau
 
 
+# Le niveau de l'élément NEUTRE (étape 219) : le nombre de cartes prises derrière la carte
+# « Élément neutre » (bonus simples, pris plusieurs fois = compté à chaque fois, et
+# améliorations rangées avec eux). « static » : Bonus.niveau_neutre(joueur).
+static func niveau_neutre(joueur: Joueur) -> int:
+	var niveau := 0
+	for pris in joueur.bonus_obtenus:
+		if pris.est_general():
+			niveau += 1
+	return niveau
+
+
 # Peut-on proposer cet élément au joueur ? Toujours pour un élément simple ; un élément
 # COMBINÉ (Vents ardents) seulement s'il a atteint le niveau requis dans chacun de ses
 # composants (Feu 10 et Vent 10). « static » : Bonus.combinaison_debloquee(joueur, element).
@@ -159,6 +181,9 @@ func texte_prerequis() -> String:
 		# Ex. « 💧 Eau niveau 5 ».
 		var element := element_des_bonus_requis.nom_avec_icone()
 		morceaux.append("%s niveau %d" % [element, nombre_bonus_element_requis])
+	if niveau_neutre_requis > 0:
+		# Ex. « ⭐ Neutre niveau 7 ».
+		morceaux.append("%s %s niveau %d" % [ICONE_NEUTRE, NOM_NEUTRE, niveau_neutre_requis])
 	return ", ".join(morceaux)
 
 

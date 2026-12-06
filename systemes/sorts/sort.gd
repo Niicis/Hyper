@@ -19,6 +19,9 @@ extends Resource
 @export var attaque: Attaque
 ## Sort d'amélioration : le statut posé sur le joueur qui lance le sort.
 @export var statut_lanceur: Statut
+## Soin du lanceur à chaque lancer : une part de sa vie maximum (0,1 = 10 % ; 0 = pas de soin).
+## Ex. le Fouet de l'Osa (sort neutre, étape 219).
+@export_range(0.0, 1.0, 0.01) var part_soin_lanceur: float = 0.0
 ## Sort de zone : après le sort, des « échos » frappent encore devant le joueur, un toutes les
 ## « Intervalle Echos » secondes (ex. Bourrasque niv. 2 : 2 échos, 1 par seconde),
 ## avec « Attaque Echo ».

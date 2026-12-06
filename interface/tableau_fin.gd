@@ -68,12 +68,17 @@ static func remplir(
 
 	_ajouter_section(colonne_droite, "Éléments")
 	var elements := _elements_choisis(joueur)
-	if elements.is_empty():
+	var niveau_neutre := Bonus.niveau_neutre(joueur)
+	if elements.is_empty() and niveau_neutre == 0:
 		_ajouter_ligne(colonne_droite, "Aucun élément choisi", "")
 	for element in elements:
 		# Ex. « Feu · niv. 7 » (le niveau de l'élément : ses cartes et objets ; étape 167).
 		var nom := "%s · niv. %d" % [element.nom, Bonus.niveau_element(joueur, element)]
 		_ajouter_ligne(colonne_droite, nom, _decrire_element(element), element.couleur)
+	if niveau_neutre > 0:
+		# L'élément neutre (étape 219) : ses cartes prises (Vigueur, Puissance...).
+		var nom_neutre := "%s · niv. %d" % [Bonus.NOM_NEUTRE, niveau_neutre]
+		_ajouter_ligne(colonne_droite, nom_neutre, "", Bonus.COULEUR_NEUTRE)
 
 	_ajouter_section(colonne_droite, "Bonus, sorts et objets")
 	if joueur.bonus_obtenus.is_empty():

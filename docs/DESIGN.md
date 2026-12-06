@@ -416,6 +416,28 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   prises derrière elle (chaque prise d'un bonus cumulable compte ; `Bonus.niveau_neutre()`), affiché sur la
   carte, dans le menu Pause et le tableau de fin. Une carte peut le demander (`Bonus.niveau_neutre_requis`,
   ex. Buddy : niveau 7). Les objets sans famille (« Neutre » chez la Collectionneuse) ne le comptent pas.
+- **🛡 Buddy** (étape 220, demande du 06/12/2026) : carte « Buddy ! » de l'élément neutre (une seule prise),
+  **demande le niveau neutre 7**. Un **petit chevalier blanc et or** (le modèle du héros, en petit, repeint ;
+  choix « Mini-chevalier ») se bat à côté du joueur, le suit d'une salle à l'autre et le rejoint s'il est
+  à plus de 18 m. Il fonce sur l'ennemi le plus proche de lui **parmi ceux à moins de 10 m du joueur**.
+  Il **attire les ennemis** (choix du 06/12/2026) : un ennemi vise Buddy s'il est **plus près de lui que du
+  joueur (d'au moins 1 m)** ; ses coups et les tirs ennemis le touchent (avec le bonus de dégâts des salles).
+  **Il évolue** avec le niveau neutre (paliers 7, 14, 21) ; son combo « Bête de combat » (choix du 06/12/2026)
+  ne contient que les coups débloqués :
+
+  | Niveau de Buddy | Niveau neutre | Vie | Dégâts | Taille | Coups du combo |
+  |---|---|---|---|---|---|
+  | 1 | 7 (la carte) | 80 | ×1 | ×1 | **Bond griffu** : bondit sur l'ennemi (de 4,5 m) et le lacère de 3 griffures de lumière, 12 dégâts |
+  | 2 | 14 | 120 | ×1,25 | ×1,15 | + **Toupie** : tourne sur lui-même, 2 frappes de 8 dégâts tout autour (2 m) |
+  | 3 | 21 | 160 | ×1,5 | ×1,3 | + **Écrasement** : saute haut et retombe, onde de choc de 22 dégâts (2,6 m), gros recul, **étourdit 1 s** |
+
+  Quand il évolue : annonce « Buddy évolue ! », éclat doré, vie rendue. Pause de 0,7 s entre deux combos.
+  Seul l'Écrasement interrompt les ennemis. Ses victoires rapportent **expérience, or et Essence au joueur**
+  (comme si le joueur les avait vaincus) ; ses coups ne déclenchent PAS les objets ni les éléments du joueur.
+  **Vaincu**, il disparaît et **revient 30 s plus tard** à côté du joueur, avec toute sa vie.
+  Choix faits sans demander : vie, dégâts et tailles ci-dessus ; barre de vie et « Buddy niv. N » au-dessus
+  de sa tête ; il ne reçoit pas de recul ; il ne prend pas les dégâts des ondes de choc et zones des boss
+  (seulement leurs coups et projectiles).
 - **Bonus simples** (étape 72, choix du 01/12/2026) : à la 1re étape, à côté des 2 éléments, une 3e carte
   **« ⭐ Général »** (« ⭐ Neutre » depuis l'étape 219 ; toujours là) mène à 3 bonus généraux tirés parmi 4. Ils sont **cumulables sans
   limite** (on peut reprendre le même autant de fois qu'on veut ; l'inventaire affiche « ×3 ») :

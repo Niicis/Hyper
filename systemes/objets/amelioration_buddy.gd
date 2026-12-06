@@ -1,0 +1,53 @@
+# amelioration_buddy.gd
+# Carte « Buddy ! » de l'élément neutre (étape 220, demande du 06/12/2026) : un petit chevalier
+# allié, blanc et or, se bat à côté du joueur. Il demande le niveau neutre 7, et il ÉVOLUE avec
+# le niveau neutre (paliers 7, 14 et 21) :
+# - niveau 1 (dès la carte) : seulement le 1er coup de son combo, le Bond griffu ;
+# - niveau 2 (niveau neutre 14) : + la Toupie, et il est plus solide et plus fort ;
+# - niveau 3 (niveau neutre 21) : + l'Écrasement.
+# Il peut mourir : il revient 30 s plus tard, à côté du joueur.
+# Cette carte ne contient que les RÉGLAGES ; Buddy lui-même est le nœud Buddy
+# (acteurs/allies/buddy.gd), ajouté au joueur par appliquer().
+class_name AmeliorationBuddy
+extends Amelioration
+
+@export_group("Buddy")
+## Sa fiche de modèle 3D (le chevalier du héros, en petit, repeint en blanc et or).
+@export var modele: DescriptionModele
+## Son combo : 3 coups, dans l'ordre. Il n'a que les premiers tant qu'il n'a pas évolué.
+@export var combo: Array[Attaque] = []
+## Le niveau neutre qu'il faut pour chacun de ses niveaux (1, 2 puis 3).
+@export var paliers: Array[int] = [7, 14, 21]
+## Ses points de vie à chaque niveau.
+@export var vie_par_niveau: Array[float] = [80.0, 120.0, 160.0]
+## Ses dégâts à chaque niveau (1 = les dégâts écrits dans ses attaques).
+@export var degats_par_niveau: Array[float] = [1.0, 1.25, 1.5]
+## Sa taille à chaque niveau (il grandit quand il évolue).
+@export var taille_par_niveau: Array[float] = [1.0, 1.15, 1.3]
+## Temps (s) avant qu'il revienne, une fois vaincu.
+@export var duree_retour: float = 30.0
+
+
+func appliquer(joueur: Joueur) -> void:
+	# super() : la carte est rangée avec les objets du joueur (inventaire).
+	super(joueur)
+	Buddy.ajouter(joueur, self)
+
+
+# Le niveau de Buddy (1, 2 ou 3) pour le niveau neutre actuel du joueur : le dernier palier
+# atteint (jamais plus que le nombre de coups de son combo).
+func niveau_pour(joueur: Joueur) -> int:
+	var niveau_neutre := Bonus.niveau_neutre(joueur)
+	var niveau := 1
+	for i in paliers.size():
+		if niveau_neutre >= paliers[i]:
+			niveau = i + 1
+	return clampi(niveau, 1, maxi(combo.size(), 1))
+
+
+# Un réglage « par niveau » (vie, dégâts, taille) : la case de ce niveau, ou la dernière
+# si la liste est plus courte. « static » : AmeliorationBuddy.selon_niveau(liste, 2, 1.0).
+static func selon_niveau(liste: Array[float], niveau: int, defaut: float) -> float:
+	if liste.is_empty():
+		return defaut
+	return liste[clampi(niveau - 1, 0, liste.size() - 1)]

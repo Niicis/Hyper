@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AmeliorationBuddy" format=3 uid="uid://cd33dkavnuo7y"]
+
+[ext_resource type="Script" uid="uid://cfkjdkvm734jw" path="res://systemes/objets/amelioration_buddy.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://br6denlrldm8q" path="res://donnees/modeles/buddy.tres" id="2_modele"]
+[ext_resource type="Resource" uid="uid://bjj7hqutfwciq" path="res://donnees/allies/buddy/bond_griffu.tres" id="3_bond"]
+[ext_resource type="Resource" uid="uid://cve7s6eiesl1p" path="res://donnees/allies/buddy/toupie.tres" id="4_toupie"]
+[ext_resource type="Resource" uid="uid://bi842ovkx8d1g" path="res://donnees/allies/buddy/ecrasement.tres" id="5_ecrasement"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="6_attaque"]
+
+[resource]
+script = ExtResource("1_script")
+modele = ExtResource("2_modele")
+combo = Array[ExtResource("6_attaque")]([ExtResource("3_bond"), ExtResource("4_toupie"), ExtResource("5_ecrasement")])
+paliers = Array[int]([7, 14, 21])
+vie_par_niveau = Array[float]([80.0, 120.0, 160.0])
+degats_par_niveau = Array[float]([1.0, 1.25, 1.5])
+taille_par_niveau = Array[float]([1.0, 1.15, 1.3])
+duree_retour = 30.0
+nom = "Buddy !"
+description = "Un petit chevalier blanc et or se bat à tes côtés : il fonce sur les ennemis proches et les attire à lui. Il évolue avec ton niveau neutre. Niveau 1 : Bond griffu (il bondit et lacère). Niveau neutre 14 : + Toupie, plus solide et plus fort. Niveau neutre 21 : + Écrasement (onde de choc qui étourdit). Vaincu, il revient 30 s plus tard."
+couleur = Color(1, 0.86, 0.45, 1)
+icone = "🛡"
+dans_general = true
+niveau_neutre_requis = 7

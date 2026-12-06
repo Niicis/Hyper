@@ -1,0 +1,664 @@
+# buddy.gd
+# Buddy, le compagnon de l'élément neutre (étape 220, demande du 06/12/2026) : un petit
+# chevalier blanc et or qui suit le joueur et se bat à ses côtés. Réglages : la carte
+# « Buddy ! » (AmeliorationBuddy, donnees/bonus/buddy.tres).
+# - Il suit le joueur. Dès qu'un ennemi est près du joueur, il fonce dessus et l'attaque.
+# - Son combo a 3 coups, débloqués quand il évolue (niveau neutre 14, puis 21) :
+#   1. Bond griffu : il bondit sur l'ennemi et le lacère (3 griffures de lumière) ;
+#   2. Toupie : il tourne sur lui-même, sa lame frappe 2 fois tout autour de lui ;
+#   3. Écrasement : il saute très haut et retombe : onde de choc qui repousse et étourdit.
+# - Les ennemis plus près de lui que du joueur le prennent pour cible (Ennemi._choisir_cible) :
+#   il peut mourir. Il revient alors 30 s plus tard, à côté du joueur.
+# Il suit le joueur d'une salle à l'autre : c'est un enfant du joueur, mais « top_level »
+# (sa position ne suit pas celle du joueur : il se déplace tout seul).
+class_name Buddy
+extends CharacterBody3D
+
+enum Etat { SUIVRE, POURSUITE, PREPARATION, ACTIVE, RECUPERATION, KO }
+
+const NOM_NOEUD: String = "Buddy"
+## Groupe des alliés du joueur : les ennemis peuvent les viser et les toucher.
+const GROUPE: StringName = &"allies"
+const COULEUR: Color = Color(1.0, 0.86, 0.45)
+const COULEUR_DEGATS_RECUS: Color = Color(1.0, 0.45, 0.4)
+## Il n'attaque que les ennemis à moins de cette distance (m) du JOUEUR : il ne part pas loin.
+const RAYON_CHASSE: float = 10.0
+## Distance (m) à laquelle il lance chaque coup de son combo (le bond part de loin).
+const DISTANCES_COUPS: Array[float] = [4.5, 1.6, 2.2]
+## Il ne colle pas l'ennemi de plus près que ça (m) quand il attend.
+const DISTANCE_CONTACT: float = 1.2
+const VITESSE: float = 6.5
+## Loin du joueur : il court plus vite pour le rattraper.
+const VITESSE_RATTRAPAGE: float = 9.5
+const VITESSE_ROTATION: float = 14.0
+## Sa place à côté du joueur (un peu en arrière, côté caméra) ; il y retourne s'il s'en écarte.
+const DECALAGE_SUIVI: Vector3 = Vector3(1.3, 0.0, 0.8)
+const DISTANCE_SUIVI: float = 1.8
+## Trop loin du joueur (coincé derrière un mur...) : il le rejoint d'un coup.
+const DISTANCE_TELEPORTATION: float = 18.0
+## Après un changement de salle, il attend un instant (que le joueur soit placé) puis le rejoint.
+const ATTENTE_NOUVELLE_SALLE: float = 0.3
+## Pause (s) après la fin de son combo, avant d'en recommencer un.
+const PAUSE_APRES_COMBO: float = 0.7
+## Hauteur (m) de ses sauts : le bond, l'écrasement.
+const HAUTEUR_BOND: float = 0.9
+const HAUTEUR_ECRASEMENT: float = 2.6
+## Le bond s'arrête à cette distance (m) de l'ennemi.
+const ARRET_DEVANT_CIBLE: float = 0.9
+const TREMBLEMENT_ECRASEMENT: float = 0.15
+const INTERVALLE_CHEMIN: float = 0.3
+const DISTANCE_POINT_ATTEINT: float = 0.4
+const INTERVALLE_NIVEAU: float = 0.5
+const DUREE_FLASH: float = 0.12
+## Sa barre de vie et son nom, au-dessus de sa tête.
+const HAUTEUR_BARRE: float = 1.45
+const LARGEUR_BARRE: float = 0.8
+
+var joueur: Joueur
+var reglages: AmeliorationBuddy
+var niveau: int = 0
+var etat: Etat = Etat.SUIVRE
+var temps_dans_etat: float = 0.0
+var cible: Ennemi = null
+## Le coup du combo en cours : 0, 1 ou 2.
+var numero_coup: int = 0
+var attaque_en_cours: Attaque = null
+var cibles_touchees: Array[Node3D] = []
+var frappes_faites: int = 0
+var pause_restante: float = 0.0
+var en_route: bool = false
+var vie_max: float = 80.0
+var vie: float = 80.0
+var temps_avant_retour: float = 0.0
+var temps_flash: float = 0.0
+var temps_avant_niveau: float = 0.0
+## Le saut en cours (bond, écrasement) : d'où, vers où (à plat), et sa hauteur.
+var depart_saut: Vector3 = Vector3.ZERO
+var arrivee_saut: Vector3 = Vector3.ZERO
+var hauteur_saut: float = 0.0
+## La salle où il est : si elle change, il rejoint le joueur.
+var salle_connue: Node = null
+var attente_rejoindre: float = 0.0
+var chemin := PackedVector3Array()
+var index_chemin: int = 0
+var temps_avant_chemin: float = 0.0
+
+var modele_anime: ModeleAnime = null
+## Porte le modèle : sa hauteur suit les sauts, son échelle la taille de Buddy.
+var pivot: Node3D
+var collision: CollisionShape3D
+var visuel_arc: VisuelArc
+var etiquette: Label3D
+var forme_barre: QuadMesh
+var barre: Node3D
+
+
+# Ajoute Buddy au joueur (une seule fois : une 2e carte change seulement ses réglages).
+static func ajouter(le_joueur: Joueur, ses_reglages: AmeliorationBuddy) -> void:
+	var existant := de(le_joueur)
+	if existant != null:
+		existant.reglages = ses_reglages
+		return
+	var buddy := Buddy.new()
+	buddy.name = NOM_NOEUD
+	buddy.joueur = le_joueur
+	buddy.reglages = ses_reglages
+	buddy.top_level = true
+	le_joueur.add_child(buddy)
+
+
+# Le Buddy du joueur, ou null s'il n'a pas la carte.
+static func de(le_joueur: Node) -> Buddy:
+	if not is_instance_valid(le_joueur):
+		return null
+	return le_joueur.get_node_or_null(NodePath(NOM_NOEUD)) as Buddy
+
+
+func _ready() -> void:
+	_construire()
+	# Il ne pousse pas le joueur, et le joueur ne le pousse pas.
+	add_collision_exception_with(joueur)
+	joueur.add_collision_exception_with(self)
+	salle_connue = get_tree().get_first_node_in_group(Salle.GROUPE)
+	global_position = _place_pres_du_joueur()
+	reset_physics_interpolation()
+	_changer_niveau(reglages.niveau_pour(joueur))
+	vie = vie_max
+	_mettre_a_jour_barre()
+	_apparaitre()
+
+
+func _physics_process(delta: float) -> void:
+	if not is_instance_valid(joueur) or reglages == null:
+		return
+	temps_flash = maxf(temps_flash - delta, 0.0)
+	if etat == Etat.KO:
+		_attendre_retour(delta)
+		return
+	_verifier_niveau(delta)
+	if _rejoindre_le_joueur_si_besoin(delta):
+		return
+	temps_dans_etat += delta
+	var vitesse_voulue := Vector3.ZERO
+	match etat:
+		Etat.SUIVRE, Etat.POURSUITE:
+			vitesse_voulue = _se_deplacer(delta)
+		Etat.PREPARATION:
+			vitesse_voulue = _preparer_le_coup(delta)
+		Etat.ACTIVE:
+			_frapper()
+			if temps_dans_etat >= attaque_en_cours.duree_active:
+				_changer_etat(Etat.RECUPERATION)
+		Etat.RECUPERATION:
+			if temps_dans_etat >= attaque_en_cours.duree_recuperation:
+				_coup_suivant()
+	velocity.x = vitesse_voulue.x
+	velocity.z = vitesse_voulue.z
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	move_and_slide()
+	_mettre_a_jour_visuel(delta)
+
+
+# --- Coups reçus -------------------------------------------------------------------------
+
+# Appelée par une attaque ennemie qui le touche (comme pour le joueur).
+func recevoir_coup(coup: Coup) -> void:
+	if etat == Etat.KO:
+		return
+	var degats := coup.degats
+	# Les ennemis frappent plus fort au fil de la partie (comme contre le joueur).
+	if is_instance_valid(coup.source) and coup.source is Ennemi:
+		var ennemi := coup.source as Ennemi
+		degats *= ennemi.multiplicateur_degats * ennemi.facteur_degats
+	_subir(degats)
+
+
+# Les dégâts dans le temps (s'il en reçoit un jour) : de simples dégâts.
+func subir_degats_statut(montant: float, _statut: Statut, _source: Node3D) -> void:
+	if etat != Etat.KO:
+		_subir(montant)
+
+
+# Peut-on le toucher ? Pas quand il est K.O. (il a disparu).
+func peut_etre_touche() -> bool:
+	return etat != Etat.KO
+
+
+func _subir(degats: float) -> void:
+	if degats <= 0.0:
+		return
+	vie = maxf(vie - degats, 0.0)
+	temps_flash = DUREE_FLASH
+	ChiffreDegats.afficher(self, degats, COULEUR_DEGATS_RECUS)
+	_mettre_a_jour_barre()
+	if vie <= 0.0:
+		_tomber()
+
+
+# K.O. : il tombe, puis disparaît ; il reviendra dans « duree_retour » secondes.
+func _tomber() -> void:
+	_changer_etat(Etat.KO)
+	remove_from_group(GROUPE)
+	cible = null
+	temps_avant_retour = reglages.duree_retour
+	collision.set_deferred("disabled", true)
+	visuel_arc.cacher()
+	barre.visible = false
+	etiquette.visible = false
+	pivot.position.y = 0.0
+	ChiffreDegats.afficher_texte(
+		joueur, "Buddy est K.O. (retour dans %d s)" % roundi(temps_avant_retour), COULEUR
+	)
+	var animation := create_tween()
+	if modele_anime != null:
+		modele_anime.voiler(Color.TRANSPARENT)
+		modele_anime.mourir()
+		animation.tween_interval(0.8)
+	animation.tween_property(pivot, "scale", Vector3.ONE * 0.01, 0.3)
+	animation.tween_callback(func() -> void: pivot.visible = false)
+
+
+func _attendre_retour(delta: float) -> void:
+	temps_avant_retour -= delta
+	if temps_avant_retour <= 0.0:
+		_revenir()
+
+
+# Il revient à côté du joueur, avec toute sa vie (un modèle tout neuf : l'ancien est tombé).
+func _revenir() -> void:
+	vie = vie_max
+	_changer_etat(Etat.SUIVRE)
+	add_to_group(GROUPE)
+	collision.set_deferred("disabled", false)
+	global_position = _place_pres_du_joueur()
+	reset_physics_interpolation()
+	if modele_anime != null:
+		modele_anime.queue_free()
+	modele_anime = ModeleAnime.creer(pivot, reglages.modele)
+	if modele_anime != null:
+		modele_anime.montrer_objets("epee")
+	pivot.visible = true
+	pivot.scale = Vector3.ONE * _taille()
+	barre.visible = true
+	etiquette.visible = true
+	_mettre_a_jour_barre()
+	_apparaitre()
+	ChiffreDegats.afficher_texte(self, "Buddy est de retour !", COULEUR)
+
+
+# --- Déplacements --------------------------------------------------------------------------
+
+# Hors combat, il suit le joueur ; s'il y a un ennemi près du joueur, il fonce dessus.
+func _se_deplacer(delta: float) -> Vector3:
+	pause_restante = maxf(pause_restante - delta, 0.0)
+	if not _cible_valable(cible):
+		cible = _chercher_cible()
+		numero_coup = 0
+	if cible == null or joueur.est_mort:
+		etat = Etat.SUIVRE
+		return _suivre_le_joueur(delta)
+	etat = Etat.POURSUITE
+	var vers_cible := cible.global_position - global_position
+	vers_cible.y = 0.0
+	_tourner_vers(vers_cible, delta)
+	var distance := vers_cible.length()
+	var distance_du_coup := DISTANCES_COUPS[mini(numero_coup, DISTANCES_COUPS.size() - 1)]
+	if pause_restante <= 0.0 and distance <= distance_du_coup:
+		_commencer_coup()
+		return Vector3.ZERO
+	# Pendant sa pause après un combo, il reste au contact sans coller l'ennemi.
+	if distance <= DISTANCE_CONTACT:
+		return Vector3.ZERO
+	return _direction_vers(cible.global_position, delta) * VITESSE
+
+
+func _suivre_le_joueur(delta: float) -> Vector3:
+	var place := joueur.global_position + DECALAGE_SUIVI
+	var vers_place := place - global_position
+	vers_place.y = 0.0
+	var distance := vers_place.length()
+	# Il repart quand il s'est trop écarté, et s'arrête une fois à sa place.
+	if distance > DISTANCE_SUIVI:
+		en_route = true
+	elif distance < DISTANCE_POINT_ATTEINT:
+		en_route = false
+	if not en_route:
+		_tourner_vers(-joueur.global_transform.basis.z, delta)
+		return Vector3.ZERO
+	_tourner_vers(vers_place, delta)
+	var vitesse := VITESSE_RATTRAPAGE if distance > 5.0 else VITESSE
+	return _direction_vers(place, delta) * vitesse
+
+
+# Un ennemi qu'il peut attaquer : vivant, touchable, et pas trop loin du joueur.
+func _cible_valable(ennemi: Ennemi) -> bool:
+	if not is_instance_valid(ennemi) or not ennemi.is_in_group(&"ennemis"):
+		return false
+	if not ennemi.peut_etre_touche():
+		return false
+	return ennemi.global_position.distance_to(joueur.global_position) <= RAYON_CHASSE + 2.0
+
+
+# L'ennemi le plus proche de lui, parmi ceux qui sont près du joueur (null s'il n'y en a pas).
+func _chercher_cible() -> Ennemi:
+	var meilleure: Ennemi = null
+	var meilleure_distance := INF
+	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
+		var ennemi := noeud as Ennemi
+		if ennemi == null or not ennemi.peut_etre_touche():
+			continue
+		if ennemi.global_position.distance_to(joueur.global_position) > RAYON_CHASSE:
+			continue
+		var distance := global_position.distance_to(ennemi.global_position)
+		if distance < meilleure_distance:
+			meilleure = ennemi
+			meilleure_distance = distance
+	return meilleure
+
+
+# Nouvelle salle, ou trop loin du joueur : il le rejoint d'un coup (un instant après un
+# changement de salle, le temps que le joueur soit placé). Vrai pendant qu'il attend.
+func _rejoindre_le_joueur_si_besoin(delta: float) -> bool:
+	var salle := get_tree().get_first_node_in_group(Salle.GROUPE)
+	if salle != salle_connue:
+		salle_connue = salle
+		attente_rejoindre = ATTENTE_NOUVELLE_SALLE
+		cible = null
+		visuel_arc.cacher()
+	if attente_rejoindre > 0.0:
+		attente_rejoindre -= delta
+		if attente_rejoindre > 0.0:
+			return true
+		_rejoindre()
+		return false
+	if global_position.distance_to(joueur.global_position) > DISTANCE_TELEPORTATION:
+		_rejoindre()
+	return false
+
+
+func _rejoindre() -> void:
+	_changer_etat(Etat.SUIVRE)
+	cible = null
+	pivot.position.y = 0.0
+	chemin.clear()
+	global_position = _place_pres_du_joueur()
+	reset_physics_interpolation()
+	_apparaitre()
+
+
+# Sa place à côté du joueur, ramenée sur le sol où l'on marche (pas dans un mur).
+func _place_pres_du_joueur() -> Vector3:
+	var place := joueur.global_position + DECALAGE_SUIVI
+	var carte := get_world_3d().navigation_map
+	if NavigationServer3D.map_get_iteration_id(carte) > 0:
+		var proche := NavigationServer3D.map_get_closest_point(carte, place)
+		if proche.distance_to(place) < 3.0:
+			place = proche
+	return place
+
+
+# La direction à prendre pour aller vers « point » en contournant les obstacles (le chemin
+# de la carte de navigation de la salle, comme les ennemis ; sans carte : tout droit).
+func _direction_vers(point: Vector3, delta: float) -> Vector3:
+	var tout_droit := point - global_position
+	tout_droit.y = 0.0
+	temps_avant_chemin -= delta
+	if temps_avant_chemin <= 0.0:
+		temps_avant_chemin = INTERVALLE_CHEMIN
+		chemin = PackedVector3Array()
+		index_chemin = 0
+		var carte := get_world_3d().navigation_map
+		if NavigationServer3D.map_get_iteration_id(carte) > 0:
+			chemin = NavigationServer3D.map_get_path(carte, global_position, point, true)
+			index_chemin = 1
+	while index_chemin < chemin.size():
+		var vers_point := chemin[index_chemin] - global_position
+		vers_point.y = 0.0
+		if vers_point.length() > DISTANCE_POINT_ATTEINT:
+			return vers_point.normalized()
+		index_chemin += 1
+	return tout_droit.normalized()
+
+
+func _tourner_vers(direction: Vector3, delta: float) -> void:
+	if Vector2(direction.x, direction.z).length() < 0.01:
+		return
+	var angle := atan2(-direction.x, -direction.z)
+	rotation.y = lerp_angle(rotation.y, angle, clampf(VITESSE_ROTATION * delta, 0.0, 1.0))
+
+
+func _direction_regard() -> Vector3:
+	var devant := -global_transform.basis.z
+	devant.y = 0.0
+	return devant.normalized()
+
+
+# --- Le combo ------------------------------------------------------------------------------
+
+func _commencer_coup() -> void:
+	attaque_en_cours = reglages.combo[numero_coup]
+	cibles_touchees.clear()
+	frappes_faites = 0
+	hauteur_saut = 0.0
+	_changer_etat(Etat.PREPARATION)
+	if modele_anime != null:
+		modele_anime.jouer_attaque(attaque_en_cours)
+	var vers_cible := cible.global_position - global_position
+	vers_cible.y = 0.0
+	var arret := ARRET_DEVANT_CIBLE
+	match numero_coup:
+		0:
+			# Bond griffu : il saute sur l'ennemi.
+			_preparer_saut(vers_cible, arret, HAUTEUR_BOND)
+		2:
+			# Écrasement : il saute très haut, et retombe tout près de l'ennemi.
+			_preparer_saut(vers_cible, arret * 0.6, HAUTEUR_ECRASEMENT)
+
+
+func _preparer_saut(vers_cible: Vector3, arret: float, hauteur: float) -> void:
+	depart_saut = global_position
+	var distance := maxf(vers_cible.length() - arret, 0.0)
+	arrivee_saut = global_position + vers_cible.normalized() * distance
+	hauteur_saut = hauteur
+
+
+# Pendant la préparation : le saut (s'il y en a un). Renvoie la vitesse voulue.
+func _preparer_le_coup(delta: float) -> Vector3:
+	# Il garde l'ennemi en face (sauf en plein saut : il file tout droit).
+	if _cible_valable(cible) and hauteur_saut <= 0.0:
+		var vers_cible := cible.global_position - global_position
+		_tourner_vers(vers_cible, delta)
+	var duree := maxf(attaque_en_cours.duree_preparation, 0.01)
+	var avancement := clampf(temps_dans_etat / duree, 0.0, 1.0)
+	if hauteur_saut > 0.0:
+		pivot.position.y = _hauteur_du_saut(avancement) * hauteur_saut
+	if avancement >= 1.0:
+		pivot.position.y = 0.0
+		_changer_etat(Etat.ACTIVE)
+		_debut_de_la_frappe()
+		return Vector3.ZERO
+	if hauteur_saut <= 0.0:
+		return Vector3.ZERO
+	return (arrivee_saut - depart_saut) / duree
+
+
+# La forme du saut (0 au départ et à l'arrivée, 1 au plus haut). L'écrasement monte vite,
+# plane un peu, puis retombe d'un coup ; le bond est un arc simple.
+func _hauteur_du_saut(avancement: float) -> float:
+	if numero_coup != 2:
+		return sin(PI * avancement)
+	if avancement < 0.75:
+		return sin(avancement / 0.75 * PI / 2.0)
+	var chute := (avancement - 0.75) / 0.25
+	return 1.0 - chute * chute
+
+
+# Le coup part : son effet (griffures, éclat, onde de choc).
+func _debut_de_la_frappe() -> void:
+	var salle := joueur.get_parent()
+	var devant := _direction_regard()
+	match numero_coup:
+		0:
+			# 3 griffures de lumière en travers de l'ennemi (ou devant lui).
+			var centre := global_position + devant * 1.0 + Vector3.UP * 0.7
+			if _cible_valable(cible):
+				centre = cible.global_position + Vector3.UP * 0.9
+			var cote := devant.cross(Vector3.UP).normalized()
+			for i in 3:
+				var decalage := cote * (i - 1) * 0.22
+				var haut := centre + decalage + cote * 0.35 + Vector3.UP * 0.4
+				var bas := centre + decalage - cote * 0.35 - Vector3.UP * 0.4
+				TraitLumineux.tracer(salle, haut, bas, Color.WHITE)
+		1:
+			EffetPonctuel.creer(
+				LanceurSort.SCENE_ECLAT_LANCER, salle, global_position, -1.0, COULEUR
+			)
+		2:
+			var portee := attaque_en_cours.portee
+			DisqueExplosion.afficher(salle, global_position, portee, COULEUR)
+			EffetPonctuel.creer(
+				LanceurSort.SCENE_ECLAT_LANCER, salle, global_position, portee, COULEUR
+			)
+			Ressenti.secouer(TREMBLEMENT_ECRASEMENT)
+
+
+# Pendant la phase active : touche les ennemis dans la zone (« nombre_frappes » fois : la
+# Toupie frappe 2 fois ; chaque ennemi n'est touché qu'une fois par frappe).
+func _frapper() -> void:
+	var frappes := maxi(attaque_en_cours.nombre_frappes, 1)
+	var duree := maxf(attaque_en_cours.duree_active, 0.01)
+	var frappe := mini(int(temps_dans_etat / duree * frappes), frappes - 1)
+	if frappe >= frappes_faites:
+		frappes_faites = frappe + 1
+		cibles_touchees.clear()
+	var facteur := AmeliorationBuddy.selon_niveau(reglages.degats_par_niveau, niveau, 1.0)
+	for touche in attaque_en_cours.trouver_cibles(self, _direction_regard(), &"ennemis"):
+		if touche in cibles_touchees:
+			continue
+		cibles_touchees.append(touche)
+		var ennemi := touche as Ennemi
+		if ennemi == null or not ennemi.peut_etre_touche():
+			continue
+		var coup := attaque_en_cours.creer_coup(self, ennemi.global_position - global_position)
+		coup.degats *= facteur
+		# Seul un coup qui étourdit (l'Écrasement) coupe l'attaque des ennemis.
+		coup.interrompt = attaque_en_cours.statut_pose != null
+		ennemi.recevoir_coup(coup)
+
+
+# Le coup est fini : le suivant du combo (s'il l'a débloqué), sinon une pause.
+func _coup_suivant() -> void:
+	numero_coup += 1
+	if numero_coup >= mini(niveau, reglages.combo.size()) or not _cible_valable(cible):
+		numero_coup = 0
+		pause_restante = PAUSE_APRES_COMBO
+	_changer_etat(Etat.POURSUITE)
+
+
+func _changer_etat(nouvel_etat: Etat) -> void:
+	etat = nouvel_etat
+	temps_dans_etat = 0.0
+
+
+# --- Niveau (évolution) --------------------------------------------------------------------
+
+func _verifier_niveau(delta: float) -> void:
+	temps_avant_niveau -= delta
+	if temps_avant_niveau > 0.0:
+		return
+	temps_avant_niveau = INTERVALLE_NIVEAU
+	var nouveau := reglages.niveau_pour(joueur)
+	if nouveau != niveau:
+		_changer_niveau(nouveau)
+
+
+# Il passe à ce niveau : plus de vie (rendue en entier s'il évolue), plus grand, un coup de plus.
+func _changer_niveau(nouveau: int) -> void:
+	var evolue := niveau > 0 and nouveau > niveau
+	niveau = nouveau
+	vie_max = AmeliorationBuddy.selon_niveau(reglages.vie_par_niveau, niveau, 80.0)
+	vie = minf(vie, vie_max)
+	etiquette.text = "Buddy niv. %d" % niveau
+	if not evolue:
+		pivot.scale = Vector3.ONE * _taille()
+		return
+	vie = vie_max
+	_mettre_a_jour_barre()
+	var animation := create_tween()
+	animation.tween_property(pivot, "scale", Vector3.ONE * _taille(), 0.4) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	EffetPonctuel.creer(
+		LanceurSort.SCENE_ECLAT_LANCER, joueur.get_parent(), global_position, 2.0, COULEUR
+	)
+	var nouveau_coup := ""
+	if niveau - 1 < reglages.combo.size():
+		nouveau_coup = " Nouveau coup : %s" % reglages.combo[niveau - 1].nom
+	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
+	if hud != null:
+		hud.annoncer("Buddy évolue ! (niveau %d)%s" % [niveau, nouveau_coup], COULEUR)
+
+
+func _taille() -> float:
+	return AmeliorationBuddy.selon_niveau(reglages.taille_par_niveau, niveau, 1.0)
+
+
+# --- Dessin --------------------------------------------------------------------------------
+
+# Il apparaît (en arrivant, en revenant, en rejoignant le joueur) : un cercle doré au sol.
+func _apparaitre() -> void:
+	var cercle := CercleApparition.creer(COULEUR, 0.6)
+	add_child(cercle)
+	if modele_anime != null:
+		modele_anime.apparaitre(0.6)
+
+
+func _mettre_a_jour_visuel(delta: float) -> void:
+	if modele_anime != null:
+		modele_anime.mettre_a_jour(delta, Vector2(velocity.x, velocity.z).length())
+		var voile := Color(1.0, 1.0, 1.0, 0.6) if temps_flash > 0.0 else Color.TRANSPARENT
+		modele_anime.voiler(voile)
+	if etat == Etat.ACTIVE:
+		visuel_arc.montrer(attaque_en_cours, 0.45)
+	else:
+		visuel_arc.cacher()
+
+
+func _mettre_a_jour_barre() -> void:
+	var part := clampf(vie / maxf(vie_max, 1.0), 0.0, 1.0)
+	forme_barre.size.x = LARGEUR_BARRE * part
+	# La barre se vide vers la gauche : son centre glisse à gauche.
+	forme_barre.center_offset.x = -LARGEUR_BARRE * (1.0 - part) / 2.0
+
+
+# Fabrique Buddy : sa forme de collision, son modèle, sa zone au sol, son nom et sa barre.
+func _construire() -> void:
+	var forme := CapsuleShape3D.new()
+	forme.radius = 0.3
+	forme.height = 1.0
+	collision = CollisionShape3D.new()
+	collision.shape = forme
+	collision.position.y = 0.5
+	add_child(collision)
+	pivot = Node3D.new()
+	add_child(pivot)
+	modele_anime = ModeleAnime.creer(pivot, reglages.modele)
+	if modele_anime != null:
+		modele_anime.montrer_objets("epee")
+	else:
+		# Pas de modèle (fichier absent) : une petite capsule dorée.
+		var corps := MeshInstance3D.new()
+		var capsule := CapsuleMesh.new()
+		capsule.radius = 0.3
+		capsule.height = 1.0
+		var materiau := StandardMaterial3D.new()
+		materiau.albedo_color = COULEUR
+		capsule.material = materiau
+		corps.mesh = capsule
+		corps.position.y = 0.5
+		pivot.add_child(corps)
+	visuel_arc = VisuelArc.new()
+	visuel_arc.position.y = 0.05
+	add_child(visuel_arc)
+	_construire_barre()
+	add_to_group(GROUPE)
+
+
+func _construire_barre() -> void:
+	barre = Node3D.new()
+	barre.position.y = HAUTEUR_BARRE
+	add_child(barre)
+	var fond := MeshInstance3D.new()
+	var forme_fond := QuadMesh.new()
+	forme_fond.size = Vector2(LARGEUR_BARRE + 0.06, 0.13)
+	fond.mesh = forme_fond
+	fond.material_override = _materiau_barre(Color(0.08, 0.06, 0.04, 0.85), 0)
+	barre.add_child(fond)
+	var remplie := MeshInstance3D.new()
+	forme_barre = QuadMesh.new()
+	forme_barre.size = Vector2(LARGEUR_BARRE, 0.08)
+	remplie.mesh = forme_barre
+	remplie.material_override = _materiau_barre(COULEUR, 1)
+	barre.add_child(remplie)
+	etiquette = Label3D.new()
+	etiquette.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	etiquette.no_depth_test = true
+	etiquette.font_size = 28
+	etiquette.outline_size = 8
+	etiquette.pixel_size = 0.01
+	etiquette.modulate = COULEUR
+	etiquette.position.y = HAUTEUR_BARRE + 0.22
+	add_child(etiquette)
+
+
+# Un matériau de barre : toujours face à la caméra, sans lumière, dessiné par-dessus le décor
+# (« priorite » : la partie pleine par-dessus le fond).
+static func _materiau_barre(couleur: Color, priorite: int) -> StandardMaterial3D:
+	var materiau := StandardMaterial3D.new()
+	materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	materiau.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	materiau.no_depth_test = true
+	materiau.render_priority = priorite
+	materiau.albedo_color = couleur
+	return materiau

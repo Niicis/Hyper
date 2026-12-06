@@ -12,8 +12,15 @@ extends CharacterBody3D
 # Sa machine à états (voir combat_joueur.gd pour l'explication).
 enum Etat { POURSUITE, PREPARATION, ACTIVE, RECUPERATION, ETOURDI, MORT }
 
-# L'ennemi frappe les nœuds du groupe « joueur ».
+# L'ennemi frappe les nœuds du groupe « joueur »...
 const GROUPE_CIBLES: StringName = &"joueur"
+# ... et ceux du groupe « allies » : les alliés du joueur (Buddy, étape 220).
+const GROUPE_ALLIES: StringName = &"allies"
+# Il choisit sa cible (le joueur ou un allié, le plus proche) toutes les 0,5 s.
+const INTERVALLE_CHOIX_CIBLE: float = 0.5
+# Un allié doit être plus proche que le joueur d'au moins 1 m pour l'attirer (sinon l'ennemi
+# hésiterait sans cesse entre les deux).
+const PREFERENCE_JOUEUR: float = 1.0
 const FREINAGE_RECUL: float = 20.0
 # Amélioration « Collision » : vitesse de recul minimale pour que le choc compte (m/s).
 const VITESSE_COLLISION: float = 3.0
@@ -119,6 +126,7 @@ var temps_flash: float = 0.0
 var cibles_touchees: Array[Node3D] = []
 # Le dernier à nous avoir fait des dégâts (il gagnera l'expérience).
 var dernier_attaquant: Node3D = null
+var temps_avant_choix_cible: float = 0.0
 # Les points de vie des créatures qu'il invoque (boss, nécromancien) sont multipliés par ce
 # nombre (réglé par la salle, selon le monde).
 var multiplicateur_vie_invocations: float = 1.0
@@ -206,12 +214,15 @@ func _physics_process(delta: float) -> void:
 	temps_dans_etat += delta * _rythme_attaque()
 	temps_a_l_abri = maxf(temps_a_l_abri - delta, 0.0)
 	temps_flash = maxf(temps_flash - delta, 0.0)
-	# On oublie la cible si elle a disparu ou n'est plus visable (joueur mort).
-	if cible != null and (not is_instance_valid(cible) or not cible.is_in_group(GROUPE_CIBLES)):
+	# On oublie la cible si elle a disparu ou n'est plus visable (joueur mort, allié K.O.).
+	if cible != null and (not is_instance_valid(cible) or not _est_visable(cible)):
 		cible = null
-	# On cherche le joueur s'il n'est pas encore trouvé.
-	if cible == null:
-		cible = get_tree().get_first_node_in_group(GROUPE_CIBLES) as Node3D
+	# Il cherche sa cible s'il n'en a pas, et la change peut-être toutes les 0,5 s pendant
+	# qu'il poursuit : le joueur, ou un allié (Buddy) s'il est plus proche.
+	temps_avant_choix_cible -= delta
+	if cible == null or (etat == Etat.POURSUITE and temps_avant_choix_cible <= 0.0):
+		temps_avant_choix_cible = INTERVALLE_CHOIX_CIBLE
+		cible = _choisir_cible()
 
 	# Immobilisé par un statut (étourdi...) : il reste sonné et son attaque est annulée.
 	# On remet l'état ETOURDI à zéro à chaque pas, tant que le statut dure.
@@ -458,7 +469,10 @@ func _debut_attaque_active() -> void:
 
 # Pendant le coup : touche les cibles dans la zone (corps à corps).
 func _toucher_les_cibles() -> void:
-	for touche in attaque_en_cours.trouver_cibles(self, direction_regard(), GROUPE_CIBLES):
+	var touches := attaque_en_cours.trouver_cibles(self, direction_regard(), GROUPE_CIBLES)
+	# Ses coups touchent aussi les alliés du joueur (Buddy).
+	touches.append_array(attaque_en_cours.trouver_cibles(self, direction_regard(), GROUPE_ALLIES))
+	for touche in touches:
 		if touche in cibles_touchees:
 			continue
 		cibles_touchees.append(touche)
@@ -693,12 +707,14 @@ func _verifier_collision(delta: float) -> void:
 
 
 # Vient-il de cogner un mur, un obstacle ou un autre ennemi EN FACE, dans le sens où il est
-# projeté ? (Pas le sol, ni le joueur, ni un mur qu'il ne fait que longer.)
+# projeté ? (Pas le sol, ni le joueur ou Buddy, ni un mur qu'il ne fait que longer.)
 func _heurte_un_obstacle() -> bool:
 	var sens := recul.normalized()
 	for i in get_slide_collision_count():
 		var collision := get_slide_collision(i)
-		if collision.get_collider() is Joueur:
+		# (Le joueur et ses alliés, comme Buddy, ne comptent pas.)
+		var heurte := collision.get_collider()
+		if heurte is Joueur or heurte is Buddy:
 			continue
 		var normale := collision.get_normal()
 		# Une surface presque verticale (mur, pilier, autre ennemi), qui lui barre la route.
@@ -739,8 +755,9 @@ func _mourir() -> void:
 	# Celui qui l'a terminé gagne de l'expérience (si c'est le joueur).
 	# Il lâche aussi ses pièces d'or, et prévient le joueur (pour ses objets) AVANT
 	# qu'on efface ses statuts : un objet peut s'en servir (ex. la braise contagieuse).
-	if is_instance_valid(dernier_attaquant) and dernier_attaquant is Joueur:
-		var joueur := dernier_attaquant as Joueur
+	# (Vaincu par Buddy, l'allié du joueur : c'est comme si le joueur l'avait vaincu.)
+	var joueur := _joueur_vainqueur()
+	if joueur != null:
 		joueur.experience.gagner(experience_donnee)
 		PieceOr.lancer(self, joueur, or_donne)
 		# Pas d'Essence dans la salle d'essai : elle ne compte que pendant une partie.
@@ -764,6 +781,42 @@ func _mourir() -> void:
 	else:
 		animation.tween_property(corps, "scale", Vector3(0.01, 0.01, 0.01), 0.3)
 	animation.tween_callback(queue_free)
+
+
+# Le joueur qui gagne la victoire : celui qui a porté le dernier coup, ou le joueur de
+# l'allié (Buddy) qui l'a porté. null si c'est autre chose (un piège, un autre ennemi...).
+func _joueur_vainqueur() -> Joueur:
+	if not is_instance_valid(dernier_attaquant):
+		return null
+	if dernier_attaquant is Joueur:
+		return dernier_attaquant as Joueur
+	var allie := dernier_attaquant as Buddy
+	if allie != null and is_instance_valid(allie.joueur):
+		return allie.joueur
+	return null
+
+
+# Peut-il viser ce nœud ? Le joueur (vivant) ou un allié (pas K.O.).
+func _est_visable(noeud: Node3D) -> bool:
+	return noeud.is_in_group(GROUPE_CIBLES) or noeud.is_in_group(GROUPE_ALLIES)
+
+
+# Sa cible : le joueur, ou l'allié le plus proche s'il est nettement plus près que le joueur
+# (Buddy attire les ennemis qui l'entourent). null si le joueur n'est plus là (mort).
+func _choisir_cible() -> Node3D:
+	var meilleure := get_tree().get_first_node_in_group(GROUPE_CIBLES) as Node3D
+	if meilleure == null:
+		return null
+	var meilleure_distance := global_position.distance_to(meilleure.global_position)
+	for noeud in get_tree().get_nodes_in_group(GROUPE_ALLIES):
+		var allie := noeud as Node3D
+		if allie == null:
+			continue
+		var distance := global_position.distance_to(allie.global_position) + PREFERENCE_JOUEUR
+		if distance < meilleure_distance:
+			meilleure = allie
+			meilleure_distance = distance
+	return meilleure
 
 
 func _mettre_a_jour_visuel() -> void:

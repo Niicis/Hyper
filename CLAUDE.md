@@ -220,6 +220,15 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Élément NEUTRE (étape 219) = l'ancienne carte « Général » (pas un fichier `Element`) : `Bonus.NOM_NEUTRE`,
   `ICONE_NEUTRE`, `COULEUR_NEUTRE` ; niveau neutre = `Bonus.niveau_neutre(joueur)` (cartes `est_general()` prises),
   prérequis `Bonus.niveau_neutre_requis`. Sort neutre = `Sort.element` vide (Fouet de l'Osa, `Sort.part_soin_lanceur`).
+- Allié Buddy (étape 220) : carte `AmeliorationBuddy` (`donnees/bonus/buddy.tres` : `modele`, `combo` =
+  `donnees/allies/buddy/*.tres`, listes `*_par_niveau`, `paliers` de niveau neutre, `niveau_pour(joueur)`),
+  `appliquer()` ajoute au joueur le nœud `Buddy` (`acteurs/allies/buddy.gd`, `CharacterBody3D` `top_level`,
+  `Buddy.de(joueur)`, modèle sous `pivot` = sauts et taille, `recevoir_coup` / `subir_degats_statut` /
+  `peut_etre_touche`, K.O. puis retour après `duree_retour`). Groupe des alliés `Ennemi.GROUPE_ALLIES` (&"allies") :
+  l'ennemi vise le plus proche (`Ennemi._choisir_cible()`, toutes les 0,5 s ; `_est_visable()`), son
+  `_toucher_les_cibles()` de base frappe aussi les alliés, et les projectiles visant le joueur touchent aussi
+  les alliés (`Projectile._cibles_possibles()`). Victoire d'un allié = victoire du joueur
+  (`Ennemi._joueur_vainqueur()`). Toute nouvelle façon pour un ennemi de frapper doit penser aux alliés.
 - Bonus généraux : `BonusGeneral extends Bonus` (`vie_max`, `degats`, `vitesse`, `recharge`, `protection`,
   `vitesse_combo`, `rapidite_charge`, `bonus_or`, `prises_max` : 0 = sans limite), carte « Général » de
   la montée de niveau ; `Bonus.est_cumulable()` (repris sans limite) ; côté joueur

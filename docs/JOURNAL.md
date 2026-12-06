@@ -4116,3 +4116,25 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Réutiliser un mécanisme** : le Fouet est un « sort d'amélioration » comme la Surcharge (un statut posé sur
   le joueur). Il a suffi d'un nouveau statut (`fouet_de_l_osa.tres`) et d'un réglage en plus pour le soin
   (`Sort.part_soin_lanceur`).
+
+## Étape 220 : Buddy, le compagnon de l'élément neutre
+
+**Ce qu'on a fait**
+- Nouvelle carte neutre **🛡 Buddy !** (il faut le niveau neutre 7) : un petit chevalier blanc et or se bat à
+  côté du héros. Il le suit, fonce sur les ennemis proches et les attire à lui (les ennemis plus près de lui que
+  du héros le prennent pour cible).
+- Il **évolue** avec le niveau neutre : au niveau 7 il n'a que le **Bond griffu** ; au niveau 14 il gagne la
+  **Toupie** (et plus de vie, de force, de taille) ; au niveau 21 l'**Écrasement** (onde de choc qui étourdit).
+- Il a une barre de vie. Vaincu, il revient **30 s plus tard**. Ses victoires rapportent expérience et or au héros.
+
+**Notions apprises**
+- **Un allié = un personnage qui n'est ni le joueur ni un ennemi.** Les ennemis ne connaissaient qu'une cible,
+  le groupe « joueur ». On a ajouté un 2e groupe, « allies » : l'ennemi choisit, toutes les 0,5 s, le plus proche
+  des deux (`Ennemi._choisir_cible()`), et ses coups touchent les deux groupes. Buddy n'a eu qu'à se mettre
+  dans ce groupe et à savoir « recevoir un coup » (`recevoir_coup`), comme le joueur.
+- **`top_level`** : Buddy est rangé SOUS le joueur (il le suit de salle en salle, comme le nuage de Kirin), mais
+  avec `top_level = true` sa position ne suit pas celle du joueur : il se déplace tout seul.
+- **Un saut sans physique** : le corps de Buddy reste au sol ; seul son modèle monte et descend (le nœud
+  « pivot »), selon une courbe (`sin`) calculée à chaque image. C'est plus simple et plus sûr qu'un vrai saut.
+- **Une liste par niveau** (`vie_par_niveau = [80, 120, 160]`) : pour changer l'équilibre, on modifie le
+  fichier `donnees/bonus/buddy.tres`, sans toucher au code.

@@ -203,7 +203,9 @@ func _disparaitre() -> void:
 
 # Une cible qu'on peut toucher maintenant ? (Un joueur en roulade ne l'est pas.)
 func _est_une_cible(corps: Node3D) -> bool:
-	if not corps.is_in_group(groupe_cibles):
+	# (Un tir d'ennemi touche aussi les alliés du joueur : Buddy.)
+	var allie_vise := groupe_cibles == Ennemi.GROUPE_CIBLES and corps.is_in_group(Ennemi.GROUPE_ALLIES)
+	if not corps.is_in_group(groupe_cibles) and not allie_vise:
 		return false
 	if corps.has_method("peut_etre_touche") and not corps.call("peut_etre_touche"):
 		return false
@@ -224,7 +226,7 @@ func _toucher(cible: Node3D, sens: Vector3) -> void:
 
 # Touche toutes les cibles dans le rayon d'explosion.
 func _exploser() -> void:
-	for noeud in get_tree().get_nodes_in_group(groupe_cibles):
+	for noeud in _cibles_possibles():
 		var cible := noeud as Node3D
 		if cible == null or not cible.has_method("recevoir_coup"):
 			continue
@@ -235,6 +237,15 @@ func _exploser() -> void:
 		if vers_cible.length() <= attaque.rayon_explosion + Attaque.RAYON_CIBLE:
 			_toucher(cible, vers_cible)
 	_afficher_explosion()
+
+
+# Les nœuds qu'il peut toucher : ceux du groupe visé ; un tir d'ennemi (qui vise le joueur)
+# touche aussi les alliés du joueur (Buddy).
+func _cibles_possibles() -> Array[Node]:
+	var cibles := get_tree().get_nodes_in_group(groupe_cibles)
+	if groupe_cibles == Ennemi.GROUPE_CIBLES:
+		cibles.append_array(get_tree().get_nodes_in_group(Ennemi.GROUPE_ALLIES))
+	return cibles
 
 
 # Fabrique le coup. Si c'est le joueur qui a tiré, ses objets peuvent le modifier.

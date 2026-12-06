@@ -117,3 +117,19 @@ statue[(0, 1)] = ((0.34, 0.19, 0.03), (0.80, 0.56, 0.15))   # cape
 statue[(1, 1)] = ((0.34, 0.19, 0.03), (0.80, 0.56, 0.15))   # tabard
 statue[(0, 0)] = ((0.60, 0.44, 0.12), (1.00, 0.90, 0.55))   # peau
 repeindre('chevalier_texture.png', 'chevalier_or_texture.png', statue)
+
+# Buddy, le compagnon de l'élément neutre (étape 220) : un mini-chevalier blanc nacré et or,
+# aux couleurs de la carte « ⭐ Neutre ». La peau et les cheveux restent ceux du héros.
+repeindre('chevalier_texture.png', 'chevalier_buddy_texture.png', {
+    (3, 0): ((0.55, 0.53, 0.50), (0.98, 0.97, 0.93)),   # armure (acier) -> blanc nacré
+    (7, 0): ((0.42, 0.40, 0.37), (0.82, 0.80, 0.75)),   # armure sombre -> gris perle
+    (4, 0): ((0.36, 0.34, 0.31), (0.70, 0.68, 0.63)),
+    (7, 1): ((0.36, 0.34, 0.31), (0.70, 0.68, 0.63)),
+    (2, 1): ((0.45, 0.43, 0.40), (0.86, 0.84, 0.79)),
+    (6, 0): ((0.45, 0.34, 0.18), (0.80, 0.66, 0.42)),   # cuir -> cuir clair
+    (0, 1): ((0.55, 0.36, 0.06), (1.00, 0.84, 0.36)),   # cape -> or
+    (1, 1): ((0.55, 0.36, 0.06), (1.00, 0.84, 0.36)),   # tabard -> or
+    (3, 1): ((0.50, 0.50, 0.52), (0.95, 0.95, 0.97)),   # épée et bouclier -> argent
+    (5, 1): ((0.52, 0.34, 0.05), (1.00, 0.82, 0.30)),   # poignée, bord du bouclier -> or
+    (6, 1): ((0.60, 0.40, 0.06), (1.00, 0.90, 0.45)),   # blason -> or clair
+})

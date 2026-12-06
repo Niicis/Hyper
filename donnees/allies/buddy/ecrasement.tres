@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://bi842ovkx8d1g"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://c8siwoosm41kr" path="res://donnees/statuts/etourdi.tres" id="2_etourdi"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Écrasement"
+description = "Buddy saute très haut et retombe : une onde de choc repousse et étourdit les ennemis autour de lui."
+degats = 22.0
+recul = 9.0
+portee = 2.6
+angle = 360.0
+duree_preparation = 0.45
+duree_active = 0.1
+duree_recuperation = 0.5
+statut_pose = ExtResource("2_etourdi")
+duree_statut_pose = 1.0
+couleur = Color(1, 0.86, 0.45, 1)
+geste = 6

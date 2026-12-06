@@ -100,6 +100,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Effets visuels des sorts : éclat au lancer, traînées, explosion de flammes, éclaboussure,
     traits de vent, aura électrique (étape 191).
   - [ ] Décor du hub et de la salle d'essai.
+  - [x] Monde 1 (les Ruines) en plein air : prairie et coins pavés, murs en ruine (colonnes, lierre, pans
+    effondrés), forêt derrière les murs, lumière de jour (étape 221, version A).
   - [ ] Modèles des créatures (loups, golem, corbeau, spectre, élémentaires, Vampire...) : Blender.
 - **Peaufinage** : on reprend ensemble **tous** les sujets mis de côté dans `docs/PEAUFINAGE.md`
   (réactions entre éléments, équilibrage, ressenti des coups…). On peut avancer cette étape si besoin.

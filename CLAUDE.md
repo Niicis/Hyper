@@ -442,6 +442,15 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`systemes/visuel/lueur_decor.gd` : halo, tache au sol, `OmniLight3D` pour `DecorMonde.lumieres_max`
   flammes au plus, à 4 m les unes des autres, coupée par `Options.lumieres_torches`). Ce qui brille :
   masques d'émission `DecorMonde.lueurs` / `lueurs_kit_en_plus` (`lueurs_*.png`, noir = rien) × `force_lueurs`.
+- Plein air (étape 221, Ruines) : `DecorMonde.plein_air` → `ConstructeurPleinAir extends ConstructeurDecor`
+  (`systemes/visuel/constructeur_plein_air.gd` : herbe = grand `PlaneMesh` « Herbe » + `materiau_herbe(hasard)`
+  partagé avec `Clairiere`, Sol caché ; coins pavés `coins`, `dalles_posees` ; chemins ; murs du fond en ruine
+  `_poser_les_ruines()` (variation de hauteur, `murs_effondres`, `colonnes_murs`, lierre accroché au HAUT de
+  chaque pan, repère = haut de la face avant) ; dehors `_planter_le_dehors()` : arbres sauf au sud et sauf
+  `_cacherait_le_sol()`, sinon `plantes_basses`). Exports du groupe « Plein air » (faux/vides par défaut) ;
+  `DecorMonde.piliers` (obstacles carrés au hasard). Copies du décor rangées par `[Mesh, ombre]`.
+  Pièces faites en code (`kit_decor.py` : `boule`, `buisson`, `touffe`, `lierre`, `arbre_feuillu`,
+  `changer_de_case`) ; verts peints dans les cases (3..6, 3) de `texture_cimetiere.png`.
 - Thème des menus : `interface/theme_grimoire.tres` (réglage du projet `gui/theme/custom`) : polices
   `interface/polices/texte.ttf`, `texte_gras.ttf` (boutons), `titres.ttf` (emojis en secours), panneaux
   (`PanelContainer`), boutons, onglets, barres. Variantes (`theme_type_variation`) : `Titre`, `SousTitre`,

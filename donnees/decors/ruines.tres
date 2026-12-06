@@ -4,11 +4,27 @@
 
 [resource]
 script = ExtResource("1_script")
-dalles = PackedStringArray("dalle", "dalle", "dalle", "dalle", "dalle", "dalle_cassee_a", "dalle_cassee_a", "dalle_cassee_b", "dalle_cassee_b", "dalle_herbes_a", "dalle_herbes_a", "dalle_herbes_b", "dalle_herbes_b", "terre_a", "terre_b", "terre_c")
-murs = PackedStringArray("mur", "mur", "mur", "mur", "mur_abime", "mur_arche")
-objets_au_sol = PackedStringArray("tonneau", "tonneau", "tonneaux", "gros_tonneau", "caisse", "caisse", "grosse_caisse", "caisses")
-objets_aux_murs = PackedStringArray("torche_murale", "torche_murale", "banniere_rouge", "banniere_fine_rouge")
+kit_en_plus = "res://modeles/kaykit/cimetiere/pieces_cimetiere.glb"
+dalles = PackedStringArray("dalle", "dalle", "dalle", "dalle", "dalle", "dalle", "dalle_cassee_a", "dalle_cassee_b")
+murs = PackedStringArray("mur", "mur", "mur", "mur_abime", "mur_arche")
+mur_devant = "muret_ruine"
+piliers = PackedStringArray("pilier", "colonne_cassee")
+muret = "muret_ruine"
+objets_au_sol = PackedStringArray("buisson_a", "buisson_b", "eboulis_petit", "buisson_a", "colonne_cassee")
+objets_par_10_m = 1.2
 lueurs = "res://modeles/kaykit/donjon/lueurs_donjon.png"
-couleur_lumieres = Color(1, 0.62, 0.32, 1)
-energie_lumieres = 0.85
 force_lueurs = 2.0
+lumieres_max = 0
+plein_air = true
+dalles_bord = PackedStringArray("dalle_cassee_a", "dalle_cassee_b", "dalle")
+pierres_chemin = PackedStringArray("chemin_a", "chemin_b", "chemin_c", "chemin_d")
+variation_hauteur_murs = 0.5
+murs_effondres = PackedStringArray("mur")
+chance_effondre = 0.2
+colonnes_murs = PackedStringArray("pilier", "pilier", "colonne_cassee")
+lierres = PackedStringArray("lierre_a", "lierre_b", "lierre_c")
+chance_lierre = 0.5
+touffes = PackedStringArray("touffe_a", "touffe_b")
+touffes_par_10_m2 = 1.2
+arbres = PackedStringArray("sapin_vert_grand", "sapin_vert_moyen", "arbre_feuillu_a", "arbre_feuillu_b", "sapin_or_grand", "sapin_vert_grand", "arbre_feuillu_a", "sapin_roux_moyen")
+plantes_basses = PackedStringArray("buisson_a", "buisson_b", "eboulis_petit", "touffe_a", "buisson_a")

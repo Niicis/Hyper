@@ -4138,3 +4138,29 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   « pivot »), selon une courbe (`sin`) calculée à chaque image. C'est plus simple et plus sûr qu'un vrai saut.
 - **Une liste par niveau** (`vie_par_niveau = [80, 120, 160]`) : pour changer l'équilibre, on modifie le
   fichier `donnees/bonus/buddy.tres`, sans toucher au code.
+
+## Étape 221 : les Ruines en plein air (monde 1)
+
+**Ce qu'on a fait**
+- Le monde 1 n'est plus un donjon : ce sont des **ruines à ciel ouvert**, en plein jour, « comme le hub ».
+  Le décor est posé tout seul sur chaque plan de salle : une **prairie** avec une place pavée au centre et
+  quelques coins pavés, des chemins de pierres plates depuis chaque porte, des **murs en ruine** (hauteurs
+  inégales, pans effondrés, colonnes, **lierre**), et dehors une **forêt** derrière les murs du fond et des
+  côtés. Au sud (vers la caméra), seulement des buissons et des pierres : rien ne cache le héros.
+- De nouvelles pièces 3D, faites en code (pas de fichier à dessiner) : **lierre**, **buissons**, **touffes
+  d'herbe**, **arbres feuillus**, **sapins verts** (les sapins jaunes du pack, repeints), petit tas de pierres.
+
+**Notions apprises**
+- **Une classe qui en prolonge une autre** (`ConstructeurPleinAir extends ConstructeurDecor`) : elle garde
+  tout le travail de la classe de départ (lire les kits, poser les pièces, les dessiner d'un coup) et
+  **remplace** seulement certaines fonctions (`_habiller_sol()`, `_habiller_murs()`, `construire()`).
+  La fiche du monde choisit laquelle utiliser (`DecorMonde.plein_air`).
+- **Une forme faite de nombres** : un buisson, c'est quelques « boules à facettes » (un icosaèdre = 20
+  triangles) un peu cabossées au hasard. La couleur vient d'une **case de la texture** : on a peint de
+  nouveaux verts dans des cases grises inutilisées, et les sapins verts sont les sapins jaunes dont les
+  faces vont chercher leur couleur dans une autre case.
+- **Penser à la caméra** : elle regarde depuis le sud et d'en haut, donc le haut d'un grand arbre se dessine
+  **au nord** de son pied. Un arbre n'est planté que si aucune partie du sol n'est juste au nord de lui
+  (`_cacherait_le_sol()`).
+- **Une même forme, avec ou sans ombre** : les arbres proches font une ombre, les arbres lointains non
+  (elle ne se verrait pas et coûterait cher). Les copies sont rangées par « forme + ombre ».

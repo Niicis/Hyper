@@ -34,11 +34,6 @@ const PETITS_ARBRES: Array[String] = ["sapin_or_petit", "sapin_roux_petit", "arb
 const ARBRES_MOYENS: Array[String] = [
 	"sapin_or_moyen", "sapin_roux_moyen", "sapin_or_petit", "sapin_roux_petit"
 ]
-## Les teintes de l'herbe (de la plus sombre à la plus claire) et la taille de son image.
-const TEINTES_HERBE: Array[Color] = [
-	Color(0.36, 0.47, 0.2), Color(0.42, 0.54, 0.22), Color(0.5, 0.6, 0.26)
-]
-const TAILLE_HERBE: int = 64
 
 ## Les pièces 3D du décor (les kits) et ce qui y brille.
 @export var decor: DecorMonde
@@ -95,33 +90,13 @@ func _ready() -> void:
 
 # --- Le sol et la bordure ----------------------------------------------------------------
 
-# Une image d'herbe faite ici (pas de fichier à importer) : trois verts en vagues,
-# avec un peu de hasard et quelques fleurs. Elle se répète sur tout le sol.
+# Une image d'herbe faite en code (pas de fichier à importer) : trois verts en vagues,
+# avec un peu de hasard et quelques fleurs. Elle se répète sur tout le sol. C'est la même
+# que dans les salles des Ruines (étape 221) : ConstructeurPleinAir.materiau_herbe().
 func _peindre_l_herbe() -> void:
 	if herbe == null:
 		return
-	var image := Image.create_empty(TAILLE_HERBE, TAILLE_HERBE, false, Image.FORMAT_RGB8)
-	for y in TAILLE_HERBE:
-		for x in TAILLE_HERBE:
-			var vague := sin(TAU * (2.0 * x + y) / TAILLE_HERBE)
-			vague += 0.7 * sin(TAU * (x - 3.0 * y) / TAILLE_HERBE)
-			vague += hasard.randf_range(-0.7, 0.7)
-			var rang := clampi(roundi(vague * 0.55 + 1.0), 0, TEINTES_HERBE.size() - 1)
-			image.set_pixel(x, y, TEINTES_HERBE[rang])
-	for i in 14:
-		var fleur := Color(1.0, 0.86, 0.35) if i % 2 == 0 else Color(0.96, 0.94, 0.86)
-		var coin := Vector2i(
-			hasard.randi_range(0, TAILLE_HERBE - 2), hasard.randi_range(0, TAILLE_HERBE - 2)
-		)
-		image.fill_rect(Rect2i(coin, Vector2i(2, 2)), fleur)
-	image.generate_mipmaps()
-	var materiau := StandardMaterial3D.new()
-	materiau.albedo_texture = ImageTexture.create_from_image(image)
-	# « triplanar » : l'image est plaquée vue de dessus, répétée tous les 1 / 0,15 m.
-	materiau.uv1_triplanar = true
-	materiau.uv1_scale = Vector3.ONE * 0.15
-	StyleToon.rendre_toon(materiau)
-	herbe.material_override = materiau
+	herbe.material_override = ConstructeurPleinAir.materiau_herbe(hasard)
 
 
 # Un anneau de murs invisibles tout autour de la partie où l'on marche.

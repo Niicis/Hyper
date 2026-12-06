@@ -115,15 +115,37 @@ kit.piece('pilier_glace', amas([
     (0.22, 0.75, 0.22, (0.10, 0, -0.48), -0.35, 0.10, 0.5),
     (0.18, 0.55, 0.18, (-0.38, 0, -0.32), -0.30, 0.35, 1.3),
 ]))
+# Étape 221 : un petit tas de pierres (l'éboulis en petit), à poser tel quel au sol.
+kit.piece('eboulis_petit', mettre_a_l_echelle(kit.prims_de(source('rubble_half')), 0.3))
 kit.ecrire(SORTIE_D + '/pieces_donjon.glb')
 shutil.copy(PACKS + '/KayKit-Dungeon-Remastered-1.0/LICENSE.txt' if os.path.exists(PACKS + '/KayKit-Dungeon-Remastered-1.0/LICENSE.txt') else D + '/../../LICENSE.txt', SORTIE_D + '/LICENCE_donjon.txt')
 
 # --- kit du cimetière (Halloween Bits) ----------------------------------------------
 th = Image.open(H + '/halloweenbits_texture.png').convert('RGB')
-th.resize((512, 512), Image.BILINEAR).save(SORTIE_H + '/texture_cimetiere.png', optimize=True)
 # Lueur : la case orange (colonne 2, ligne 3) = le verre de la lanterne et nos flammes.
 TH = np.asarray(th).astype(float) / 255.0
 lueurs(TH, {(2, 3): 0.8}, SORTIE_H + '/lueurs_cimetiere.png')
+# Étape 221 (ruines en plein air) : des verts peints dans des cases grises inutilisées de
+# la ligne 3 : sapins verts (3, 3), lierre (4, 3), herbe (5, 3), feuillage des arbres (6, 3).
+# Une case peinte va du clair (en haut) au sombre (en bas) ; celle des sapins garde les
+# nuances de la case d'origine des sapins jaunes (1, 1).
+CH, LH = TH.shape[1] // 8, TH.shape[0] // 4
+def degrade(B, case, sombre, clair, source=None):
+    c, l = case
+    if source is None:
+        t = np.linspace(1.0, 0.0, LH)[:, None] * np.ones((1, CH))
+    else:
+        zone = TH[source[1] * LH:(source[1] + 1) * LH, source[0] * CH:(source[0] + 1) * CH]
+        lum = zone @ np.array([0.299, 0.587, 0.114])
+        t = (lum - lum.min()) / max(lum.max() - lum.min(), 1e-6)
+    s = np.array(sombre); cl = np.array(clair)
+    B[l * LH:(l + 1) * LH, c * CH:(c + 1) * CH] = s + (cl - s) * t[..., None]
+VERTS = TH.copy()
+degrade(VERTS, (3, 3), (0.10, 0.27, 0.17), (0.26, 0.50, 0.26), source=(1, 1))
+degrade(VERTS, (4, 3), (0.12, 0.29, 0.11), (0.34, 0.58, 0.20))
+degrade(VERTS, (5, 3), (0.36, 0.48, 0.15), (0.64, 0.72, 0.30))
+degrade(VERTS, (6, 3), (0.18, 0.36, 0.13), (0.46, 0.66, 0.24))
+sauver(VERTS, SORTIE_H + '/texture_cimetiere.png')
 U_FLAMME = 0.31                     # au milieu de la case orange
 est_meche = lambda uv: 0.88 <= uv[0] <= 0.96 and 0.40 <= uv[1] <= 0.45
 est_verre = lambda uv: 0.25 <= uv[0] <= 0.375 and uv[1] >= 0.75
@@ -159,6 +181,20 @@ for nom, src in [('pierre_tombale', 'gravestone'), ('tombe', 'grave_A'), ('stele
         mini, maxi = boite(kit2.prims_de(f'{H}/{src}.gltf', est_verre))
         lumieres = [((mini + maxi) / 2, 0.7)]
     kit2.piece(nom, prims, lumieres=lumieres)
+# Étape 221 : la végétation des ruines en plein air (faite ici, voir kit_decor.py).
+for taille, anglais in (('grand', 'large'), ('moyen', 'medium'), ('petit', 'small')):
+    sapin = kit2.prims_de(f'{H}/tree_pine_yellow_{anglais}.gltf')
+    kit2.piece(f'sapin_vert_{taille}', changer_de_case(sapin, (1, 1), (3, 3)))
+kit2.piece('arbre_feuillu_a', arbre_feuillu(11, (6, 3), (7, 1), 1.0))
+kit2.piece('arbre_feuillu_b', arbre_feuillu(12, (6, 3), (7, 1), 0.8))
+kit2.piece('buisson_a', buisson(21, (6, 3), 1.0))
+kit2.piece('buisson_b', buisson(22, (4, 3), 0.75))
+kit2.piece('touffe_a', touffe(31, (5, 3)))
+kit2.piece('touffe_b', touffe(32, (5, 3), brins=5, hauteur=0.3))
+# Le lierre pend du haut des murs (repère : haut de la face avant du mur, voir lierre()).
+kit2.piece('lierre_a', lierre(41, (4, 3), brins=5, largeur=1.8, longueur=2.4))
+kit2.piece('lierre_b', lierre(42, (4, 3), brins=3, largeur=1.0, longueur=2.8))
+kit2.piece('lierre_c', lierre(43, (4, 3), brins=4, largeur=1.4, longueur=1.4))
 kit2.ecrire(SORTIE_H + '/pieces_cimetiere.glb')
 shutil.copy(PACKS + '/KayKit-Halloween-Bits-1.0/addons/kaykit_halloween_bits/Assets/LICENSE.txt', SORTIE_H + '/LICENCE_cimetiere.txt')
 print('kits construits')

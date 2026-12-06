@@ -206,3 +206,162 @@ def meches(prims, filtre_uv, ecart=0.06):
         P = np.vstack(tris)
         res.append((P[:, 0].mean(), P[:, 1].max(), P[:, 2].mean(), max(np.ptp(P[:, 0]), np.ptp(P[:, 2]))))
     return res
+
+
+# --- végétation faite ici (étape 221 : les ruines en plein air) -----------------------
+# Des formes simples à facettes (style KayKit). La couleur vient d'une case de la texture :
+# « u » au milieu de la case, « v » du haut (clair) au bas (sombre) de la case.
+
+def _icosaedre():
+    t = (1 + 5 ** 0.5) / 2
+    P = np.array([(-1, t, 0), (1, t, 0), (-1, -t, 0), (1, -t, 0), (0, -1, t), (0, 1, t), (0, -1, -t), (0, 1, -t),
+                  (t, 0, -1), (t, 0, 1), (-t, 0, -1), (-t, 0, 1)], float)
+    P /= np.linalg.norm(P, axis=1)[:, None]
+    F = [(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6),
+         (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10),
+         (8, 6, 7), (9, 8, 1)]
+    return P, F
+
+def _octaedre():
+    P = np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)], float)
+    F = [(0, 2, 4), (4, 2, 1), (1, 2, 5), (5, 2, 0), (4, 3, 0), (1, 3, 4), (5, 3, 1), (0, 3, 5)]
+    return P, F
+
+def boule(centre, rayons, case, hasard, forme='ico', tour=0.0, bosse=0.12):
+    """Une boule à facettes (feuillage, buisson, feuille) : un icosaèdre (20 faces) ou un
+    octaèdre (8 faces), un peu cabossé, étiré par « rayons » (x, y, z), tourné de « tour »
+    autour de la verticale. Couleur : la case (col, lig) de la texture, plus claire en haut."""
+    P, F = _icosaedre() if forme == 'ico' else _octaedre()
+    P = P * (1 + hasard.uniform(-bosse, bosse, (len(P), 1)))
+    P = P * np.array(rayons, float)
+    c, s = math.cos(tour), math.sin(tour)
+    P = P @ np.array([[c, 0, -s], [0, 1, 0], [s, 0, c]]).T + np.array(centre, float)
+    col, lig = case
+    u = (col + 0.5) / 8
+    hauts = P[:, 1]; bas, haut = hauts.min(), hauts.max()
+    def v_de(y):  # du clair (haut de la case) au sombre (bas de la case)
+        t = (haut - y) / max(haut - bas, 1e-6)
+        return (lig + 0.15 + 0.7 * t) / 4
+    Q, N, U = [], [], []
+    milieu = np.array(centre, float)
+    for a, b, d in F:
+        tri = [P[a], P[b], P[d]]
+        n = np.cross(tri[1] - tri[0], tri[2] - tri[0]); n /= max(np.linalg.norm(n), 1e-9)
+        if np.dot(n, (tri[0] + tri[1] + tri[2]) / 3 - milieu) < 0:
+            tri = [tri[0], tri[2], tri[1]]; n = -n
+        v = v_de((tri[0][1] + tri[1][1] + tri[2][1]) / 3)
+        Q += tri; N += [n, n, n]; U += [(u, v)] * 3
+    Q = np.array(Q)
+    return (Q, np.array(N), np.array(U), np.arange(len(Q)).reshape(-1, 3))
+
+def prisme(bas, haut, rayon_bas, rayon_haut, case, cotes=6, tour=0.0):
+    """Un tronc : un prisme à « cotes » côtés, du point « bas » au point « haut »."""
+    bas = np.array(bas, float); haut = np.array(haut, float)
+    col, lig = case; u = (col + 0.5) / 8
+    angles = [tour + 2 * math.pi * k / cotes for k in range(cotes)]
+    A = [bas + np.array([rayon_bas * math.cos(a), 0, rayon_bas * math.sin(a)]) for a in angles]
+    B = [haut + np.array([rayon_haut * math.cos(a), 0, rayon_haut * math.sin(a)]) for a in angles]
+    Q, N, U = [], [], []
+    axe = (bas + haut) / 2
+    for k in range(cotes):
+        k2 = (k + 1) % cotes
+        for tri, vs in (((A[k], B[k2], A[k2]), (0.8, 0.3, 0.8)), ((A[k], B[k], B[k2]), (0.8, 0.3, 0.3))):
+            n = np.cross(tri[1] - tri[0], tri[2] - tri[0]); n /= np.linalg.norm(n)
+            dehors = (tri[0] + tri[1] + tri[2]) / 3 - axe; dehors[1] = 0
+            if np.dot(n, dehors) < 0:
+                tri = (tri[0], tri[2], tri[1]); vs = (vs[0], vs[2], vs[1]); n = -n
+            Q += list(tri); N += [n, n, n]; U += [(u, (lig + v) / 4) for v in vs]
+    Q = np.array(Q)
+    return (Q, np.array(N), np.array(U), np.arange(len(Q)).reshape(-1, 3))
+
+def buisson(graine, case, largeur=1.0):
+    """Un buisson : 3 à 5 boules de feuillage serrées (environ 1 m de large, 0,7 m de haut)."""
+    h = np.random.default_rng(graine)
+    prims = [boule((0, 0.32 * largeur, 0), np.array([0.46, 0.38, 0.42]) * largeur, case, h, tour=h.uniform(0, 6))]
+    for k in range(h.integers(2, 5)):
+        a = h.uniform(0, 2 * math.pi); d = h.uniform(0.28, 0.4) * largeur; r = h.uniform(0.26, 0.34) * largeur
+        prims.append(boule((d * math.cos(a), r * 0.8, d * math.sin(a)), (r, r * 0.85, r), case, h, tour=h.uniform(0, 6)))
+    return prims
+
+def touffe(graine, case, brins=7, hauteur=0.4):
+    """Une touffe d'herbe : quelques brins fins (petites pyramides à 3 faces), penchés."""
+    h = np.random.default_rng(graine)
+    col, lig = case; u = (col + 0.5) / 8
+    Q, N, U = [], [], []
+    for k in range(brins):
+        a = 2 * math.pi * k / brins + h.uniform(-0.3, 0.3)
+        pied = np.array([math.cos(a), 0, math.sin(a)]) * h.uniform(0.02, 0.12)
+        haut = h.uniform(0.6, 1.0) * hauteur
+        pointe = pied + np.array([math.cos(a), 0, math.sin(a)]) * haut * h.uniform(0.25, 0.55) + np.array([0, haut, 0])
+        r = 0.035
+        base = [pied + np.array([r * math.cos(a + b), 0, r * math.sin(a + b)]) for b in (0.0, 2.1, 4.2)]
+        for i in range(3):
+            tri = [base[i], base[(i + 1) % 3], pointe]
+            n = np.cross(tri[1] - tri[0], tri[2] - tri[0]); n /= max(np.linalg.norm(n), 1e-9)
+            dehors = (tri[0] + tri[1]) / 2 - pied; dehors[1] = 0
+            if np.dot(n, dehors) < 0:
+                tri = [tri[0], tri[2], tri[1]]; n = -n
+            Q += tri; N += [n, n, n]
+            U += [(u, (lig + 0.85) / 4) if p is not pointe else (u, (lig + 0.15) / 4) for p in tri]
+    Q = np.array(Q)
+    return [(Q, np.array(N), np.array(U), np.arange(len(Q)).reshape(-1, 3))]
+
+def lierre(graine, case, brins, largeur, longueur, dessus=0.9):
+    """Du lierre qui pend du haut d'un mur. Repère : y = 0 au haut du mur, z = 0 contre sa
+    face avant (le lierre est devant, z > 0) ; il couvre aussi le dessus du mur (z < 0,
+    sur « dessus » m) d'un tapis bosselé, et pend en « brins » jusqu'à « longueur » m plus bas.
+    Ce sont des touffes de feuilles (boules aplaties) qui se chevauchent : vues de loin,
+    des masses vertes. (Fait pour des murs de 4 m, comme les autres pièces accrochées.)"""
+    h = np.random.default_rng(graine)
+    prims = []
+    # Sur le dessus du mur : de grosses touffes couchées, qui débordent un peu devant.
+    for _ in range(max(2, int(largeur * 2.5))):
+        r = h.uniform(0.28, 0.42)
+        x = h.uniform(-largeur / 2 + 0.2, largeur / 2 - 0.2)
+        z = h.uniform(-dessus + r * 0.6, 0.05)
+        prims.append(boule((x, h.uniform(0.04, 0.12), z), (r, h.uniform(0.12, 0.2), r), case, h,
+                           tour=h.uniform(0, 6)))
+    # Les brins qui pendent : des touffes de plus en plus petites vers le bas.
+    xs = np.linspace(-largeur / 2 + 0.2, largeur / 2 - 0.2, brins) + h.uniform(-0.12, 0.12, brins)
+    for x0 in xs:
+        fin = longueur * h.uniform(0.45, 1.0)
+        y = -0.1
+        x = x0
+        while -y < fin:
+            reste = 1.0 - (-y) / fin
+            r = (0.14 + 0.12 * reste) * h.uniform(0.85, 1.15)
+            x += h.uniform(-0.06, 0.06)
+            prims.append(boule((x, y, 0.1), (r, r * 1.1, 0.09), case, h, forme='octa',
+                               tour=h.uniform(-0.4, 0.4), bosse=0.15))
+            y -= r * h.uniform(1.1, 1.5)
+    return prims
+
+def arbre_feuillu(graine, case_feuilles, case_tronc, taille=1.0):
+    """Un arbre feuillu : un tronc à 6 côtés et une couronne de grosses boules de feuillage."""
+    h = np.random.default_rng(graine)
+    haut_tronc = 2.4 * taille
+    prims = [prisme((0, 0, 0), (0, haut_tronc, 0), 0.26 * taille, 0.18 * taille, case_tronc, tour=h.uniform(0, 1))]
+    prims.append(boule((0, haut_tronc + 0.9 * taille, 0), np.array([1.5, 1.25, 1.5]) * taille, case_feuilles, h,
+                       tour=h.uniform(0, 6)))
+    for k in range(3):
+        a = 2 * math.pi * k / 3 + h.uniform(-0.4, 0.4); d = h.uniform(0.85, 1.1) * taille
+        r = h.uniform(0.95, 1.15) * taille
+        prims.append(boule((d * math.cos(a), haut_tronc + h.uniform(0.2, 0.7) * taille, d * math.sin(a)),
+                           (r, r * 0.85, r), case_feuilles, h, tour=h.uniform(0, 6)))
+    return prims
+
+def changer_de_case(prims, de, vers):
+    """Les mêmes formes, avec les faces d'une case de la texture passées dans une autre case
+    (même place dans la case) : la même pièce, une autre couleur (ex. sapins verts)."""
+    res = []
+    for pos, nor, uv, idx in prims:
+        uv = uv.copy()
+        cases = np.floor(np.minimum(uv, 0.9999) * np.array([8, 4])).astype(int)
+        dans = (cases[:, 0] == de[0]) & (cases[:, 1] == de[1])
+        uv[dans] += np.array([(vers[0] - de[0]) / 8, (vers[1] - de[1]) / 4])
+        res.append((pos, nor, uv, idx))
+    return res
+
+def mettre_a_l_echelle(prims, echelle):
+    """Les mêmes formes, plus petites ou plus grandes (autour de l'origine)."""
+    return [(pos * echelle, nor, uv, idx) for pos, nor, uv, idx in prims]

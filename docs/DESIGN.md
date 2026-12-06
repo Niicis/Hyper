@@ -1029,7 +1029,7 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   tonneaux, bannières rouges), Glacier (glace bleue, piliers et amas de cristaux, bannières bleues), Crypte
   (pierre violacée, ardoise, tombes, cercueils, crânes à bougies, bannières vertes).
 - **L'ambiance lumineuse** (étape 186) : chaque monde a sa lumière. **Ruines** = fin d'après-midi (soleil
-  doré et bas, longues ombres bleutées, brume chaude, poussière dorée) ; **Glacier** = lumière froide et
+  doré et bas, longues ombres bleutées, brume chaude, poussière dorée ; **plein jour depuis l'étape 221**) ; **Glacier** = lumière froide et
   claire (ombres bleues, brume bleue, neige qui tombe) ; **Crypte** = clair de lune violet (brume au ras
   du sol, feux follets verts). Les flammes (torches, bougies, lanternes) **brillent** avec un halo qui
   vacille, et quelques-unes (3 ou 4 par salle, loin les unes des autres) **éclairent vraiment** autour
@@ -1084,6 +1084,24 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   marbre** à deux marches, entouré de **tas de pièces d'or**, sous un **rayon de lumière dorée**, avec une
   grande lueur et beaucoup d'étincelles ; il est **au milieu** des autres coffres de la salle (plus
   écartés). **Coffre de statistique** : argent et bleu nuit, lueur et étincelles bleutées.
+- **Les Ruines en plein air** (étape 221, version A choisie le 06/12/2026, « comme le hub ») : le monde 1
+  n'est plus un donjon mais des **ruines à ciel ouvert**, en plein jour. Le décor est posé tout seul sur
+  chaque plan de salle (les 10 salles, l'arène du boss et les salles spéciales) :
+  - le sol est une **prairie** (la même herbe que le hub, à perte de vue) : une **place pavée** au centre
+    (là où sont le coffre, la fontaine, le marchand...), quelques autres **coins pavés**, des dalles
+    cassées au bord (l'herbe pousse dans leurs creux), des **dalles perdues** dans l'herbe, des **chemins
+    de pierres plates** de chaque porte jusqu'à la place, des touffes d'herbe ;
+  - les **murs du fond et des côtés sont en ruine** : chaque pan a sa hauteur (jusqu'à moitié moins haut),
+    des **pans effondrés** (1 m), des **colonnes** dans le mur (environ tous les 6 m, pas devant une porte),
+    du **lierre** qui pend du haut des murs (un pan sur deux) ; le mur du bas de l'écran reste un **muret**
+    bas ; les obstacles sont des **piliers ou des colonnes brisées** et des murets en ruine ;
+  - **dehors**, une **forêt** derrière les murs du fond et des côtés (sapins verts, quelques sapins dorés et
+    roux, arbres feuillus ronds), que l'on voit en haut de l'écran ; **jamais de grand arbre au sud** ni là
+    où il cacherait une partie de la salle (vu de la caméra) : à la place, des buissons et des pierres ;
+  - contre les murs, des **buissons**, des petits tas de pierres et des tronçons de colonne (plus de
+    tonneaux ni de torches) ;
+  - **lumière de jour** (comme le hub : soleil clair, ombres bleutées douces, brume légère), et des
+    **feuilles qui tombent**. Le Glacier et la Crypte ne changent pas.
 
 ---
 

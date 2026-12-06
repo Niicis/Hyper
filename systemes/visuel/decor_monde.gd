@@ -32,6 +32,9 @@ extends Resource
 @export_group("Obstacles")
 ## La pièce des obstacles à peu près carrés (piliers) : étirée à la taille de l'obstacle.
 @export var pilier: String = "pilier"
+## Si cette liste n'est pas vide, les obstacles carrés prennent une de ses pièces au hasard
+## (au lieu de « pilier »).
+@export var piliers: PackedStringArray = []
 ## La pièce des obstacles longs (murets) : répétée sur leur longueur.
 @export var muret: String = "muret"
 
@@ -67,9 +70,52 @@ extends Resource
 ## Les autres flammes n'ont que leur halo et une tache de lumière au sol.
 @export_range(0, 8) var lumieres_max: int = 3
 
+@export_group("Plein air")
+## Vrai = des ruines à ciel ouvert (étape 221, monde 1) : un sol d'herbe avec des coins
+## pavés, des murs en ruine (hauteurs inégales, pans effondrés, colonnes, lierre) et,
+## dehors, une prairie avec des arbres (jamais au sud, pour ne pas cacher le héros).
+## Construit par ConstructeurPleinAir. Faux = le sol tout pavé, comme dans un donjon.
+@export var plein_air: bool = false
+## Les dalles du bord des coins pavés (cassées), un peu enfoncées : l'herbe pousse dans leurs creux.
+@export var dalles_bord: PackedStringArray = []
+## Rayon (m) de la place pavée au centre de la salle.
+@export var rayon_place: float = 3.8
+## Combien d'autres coins pavés (plus petits) pour 100 m² de sol.
+@export var coins_pavees_par_100_m2: float = 1.2
+## Les pierres plates des chemins, des portes et du point de départ jusqu'à la place.
+@export var pierres_chemin: PackedStringArray = []
+## Murs en ruine : chaque pan perd au hasard jusqu'à cette part de sa hauteur (0,5 = la moitié).
+@export_range(0.0, 0.9, 0.05) var variation_hauteur_murs: float = 0.0
+## Les pans effondrés : des murs bas, avec cette chance par pan, à cette hauteur (m).
+@export var murs_effondres: PackedStringArray = []
+@export_range(0.0, 1.0, 0.05) var chance_effondre: float = 0.0
+@export var hauteur_effondre: float = 1.0
+## Des colonnes dans les murs du fond et des côtés, à peu près tous les « ecart_colonnes » m,
+## larges de « largeur_colonnes » m (leur hauteur suit).
+@export var colonnes_murs: PackedStringArray = []
+@export var ecart_colonnes: float = 6.0
+@export var largeur_colonnes: float = 1.0
+## Le lierre qui pend du haut des murs, avec cette chance par pan de mur.
+@export var lierres: PackedStringArray = []
+@export_range(0.0, 1.0, 0.05) var chance_lierre: float = 0.0
+## Des touffes d'herbe sur le sol (sans contour ni ombre), combien pour 10 m² de sol.
+@export var touffes: PackedStringArray = []
+@export var touffes_par_10_m2: float = 1.0
+## Les arbres du dehors (derrière les murs du fond et des côtés), à peu près tous les
+## « ecart_arbres » m.
+@export var arbres: PackedStringArray = []
+@export var ecart_arbres: float = 3.4
+## Les plantes basses du dehors (buissons, pierres) : au sud, et là où un grand arbre
+## cacherait une partie de la salle.
+@export var plantes_basses: PackedStringArray = []
+
 
 # Construit le décor de cette salle (à appeler avant son entrée dans la scène).
 func construire(salle: Node) -> void:
 	var lieu := salle as Node3D
-	if lieu != null:
+	if lieu == null:
+		return
+	if plein_air:
+		ConstructeurPleinAir.new(self, lieu).construire()
+	else:
 		ConstructeurDecor.new(self, lieu).construire()

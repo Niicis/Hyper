@@ -29,10 +29,11 @@ static var _materiaux: Dictionary = {}
 var decor: DecorMonde
 var salle: Node3D
 var hasard := RandomNumberGenerator.new()
-# Les copies à poser, groupées par forme (Mesh -> Array de Transform3D), et leurs réglages.
+# Les copies à poser, groupées par forme et par ombre ([Mesh, ombre] -> Array de Transform3D),
+# et leur matériau. Une même forme peut avoir des copies avec ombre et d'autres sans
+# (ex. les arbres proches et les arbres lointains).
 var copies: Dictionary = {}
 var materiaux_des_formes: Dictionary = {}
-var ombres_des_formes: Dictionary = {}
 # Le centre du sol principal (au niveau du sol). Le sol vu de dessus (x, z) : un rectangle
 # par morceau (« Forme », puis « Forme2 », « Forme3 »... des salles en croix, en T...).
 var centre := Vector3.ZERO
@@ -171,13 +172,10 @@ func _habiller_sol() -> bool:
 
 # Pave un morceau du sol (une boîte) et le note dans « sols ». Renvoie la hauteur de son dessus.
 func _paver(morceau: MeshInstance3D) -> float:
-	var taille := (morceau.mesh as BoxMesh).size
-	var place := _place_dans_salle(morceau)
-	var largeur := taille.x * place.basis.x.length()
-	var profondeur := taille.z * place.basis.z.length()
-	var dessus := place.origin.y + taille.y * place.basis.y.length() / 2.0
-	var coin := Vector2(place.origin.x - largeur / 2.0, place.origin.z - profondeur / 2.0)
-	sols.append(Rect2(coin, Vector2(largeur, profondeur)))
+	var dessus := _mesurer(morceau)
+	var coin := sols[-1].position
+	var largeur := sols[-1].size.x
+	var profondeur := sols[-1].size.y
 	var cote := maxf(_piece_au_hasard(decor.dalles).boite.size.x, 0.5)
 	var nombre_x := maxi(1, roundi(largeur / cote))
 	var nombre_z := maxi(1, roundi(profondeur / cote))
@@ -193,6 +191,17 @@ func _paver(morceau: MeshInstance3D) -> float:
 			_ajouter(dalle, Transform3D(base, Vector3(x, dessus, z)), false, false)
 	morceau.visible = false
 	return dessus
+
+
+# Note un morceau du sol (une boîte) dans « sols », vu de dessus. Renvoie la hauteur de son dessus.
+func _mesurer(morceau: MeshInstance3D) -> float:
+	var taille := (morceau.mesh as BoxMesh).size
+	var place := _place_dans_salle(morceau)
+	var largeur := taille.x * place.basis.x.length()
+	var profondeur := taille.z * place.basis.z.length()
+	var coin := Vector2(place.origin.x - largeur / 2.0, place.origin.z - profondeur / 2.0)
+	sols.append(Rect2(coin, Vector2(largeur, profondeur)))
+	return place.origin.y + taille.y * place.basis.y.length() / 2.0
 
 
 # Les murs : des pièces de mur côte à côte, hautes sur le fond et les côtés,
@@ -233,13 +242,20 @@ func _habiller_obstacles() -> void:
 		var pose := false
 		if bande.longueur >= bande.epaisseur * RAPPORT_MURET:
 			pose = _poser_le_long(bande, PackedStringArray([decor.muret]), bande.hauteur)
-		elif _piece(decor.pilier) != null:
+		elif _piece_du_pilier() != null:
 			var axes := Basis(bande.le_long, Vector3.UP, bande.normale)
 			var dimensions := Vector3(bande.longueur, bande.hauteur, bande.epaisseur)
-			_poser_etiree(_piece(decor.pilier), bande.bas, axes, dimensions)
+			_poser_etiree(_piece_du_pilier(), bande.bas, axes, dimensions)
 			pose = true
 		if pose:
 			forme.visible = false
+
+
+# La pièce d'un obstacle carré : une des « piliers » au hasard, sinon « pilier ».
+func _piece_du_pilier() -> PieceDecor:
+	if not decor.piliers.is_empty():
+		return _piece_au_hasard(decor.piliers)
+	return _piece(decor.pilier)
 
 
 # Pose des pièces côte à côte sur toute la longueur de la bande, étirées pour la remplir.
@@ -500,11 +516,12 @@ func _poser_etiree(piece: PieceDecor, bas: Vector3, axes: Basis, dimensions: Vec
 func _ajouter(piece: PieceDecor, place: Transform3D, contour: bool, ombre: bool) -> void:
 	for i in piece.formes.size():
 		var forme := piece.formes[i]
-		if not copies.has(forme):
-			copies[forme] = []
-			materiaux_des_formes[forme] = _materiau(forme, piece, contour)
-			ombres_des_formes[forme] = ombre
-		(copies[forme] as Array).append(place * piece.places[i])
+		# La clé : la forme et son ombre (un tableau sert de clé, comparé par son contenu).
+		var cle := [forme, ombre]
+		if not copies.has(cle):
+			copies[cle] = []
+			materiaux_des_formes[cle] = _materiau(forme, piece, contour)
+		(copies[cle] as Array).append(place * piece.places[i])
 	for repere in piece.lumieres:
 		flammes.append(place * repere)
 
@@ -555,18 +572,18 @@ func _creer_les_formes() -> Node3D:
 	var conteneur := Node3D.new()
 	conteneur.name = "Decor"
 	salle.add_child(conteneur)
-	for forme in copies:
-		var places: Array = copies[forme]
+	for cle: Array in copies:
+		var places: Array = copies[cle]
 		var multi := MultiMesh.new()
 		multi.transform_format = MultiMesh.TRANSFORM_3D
-		multi.mesh = forme as Mesh
+		multi.mesh = cle[0] as Mesh
 		multi.instance_count = places.size()
 		for i in places.size():
 			multi.set_instance_transform(i, places[i] as Transform3D)
 		var dessin := MultiMeshInstance3D.new()
 		dessin.multimesh = multi
-		dessin.material_override = materiaux_des_formes[forme] as Material
-		if not ombres_des_formes[forme]:
+		dessin.material_override = materiaux_des_formes[cle] as Material
+		if not cle[1]:
 			dessin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		conteneur.add_child(dessin)
 	return conteneur

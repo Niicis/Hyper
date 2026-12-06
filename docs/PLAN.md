@@ -143,6 +143,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Potion : recharge en 50 coups (au lieu de 25). Kirin refait : les orbes d'eau forment un nuage noir
     (pluie qui soigne dès 10 orbes, foudroiements de 200 dégâts à 15, 20, 25, 30, 35 orbes, puis il se
     dissipe ; 30 s d'attente) ; Kirin 2 = nuage de 45 orbes, 300 dégâts, pluie de 10 PV/s (étape 216).
+  - [x] Loups des glaces moins pressés : 1,6 s de récupération après le bond au lieu de 0,6 s (étape 217).
+  - [ ] Image de l'écran « Chargement… » (à choisir plus tard : voir PEAUFINAGE.md).
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 

@@ -4032,3 +4032,18 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   mais il ne bouge pas automatiquement avec lui : il se place lui-même, en retard, pour un mouvement plus doux.
 - **Deux cartes, une seule classe** : Kirin et Kirin 2 sont deux fichiers `.tres` de la même classe
   `AmeliorationKirin`, avec des réglages différents. La dernière prise règle le nuage.
+
+## Étape 217 : des loups moins pressés
+
+**Ce qu'on a fait**
+- Les loups des glaces (Glacier) attaquaient trop vite : un bond toutes les 1,3 s. Après chaque bond, ils
+  reprennent maintenant leur souffle 1,6 s (au lieu de 0,6 s) : un bond toutes les 2,3 s au plus. Les loups
+  appelés par le loup alpha et le Loup-garou sont les mêmes : eux aussi sont plus lents.
+- L'idée d'une image sur l'écran « Chargement… » est notée dans le fichier de peaufinage (image à choisir).
+
+**Notions apprises**
+- **Le rythme d'une attaque** : chaque attaque a 3 phases (préparation : l'ennemi prend son élan ; active :
+  le coup part ; récupération : il se remet). Le temps entre deux attaques est la somme des trois. Allonger
+  la récupération donne au joueur une ouverture pour contre-attaquer, sans rendre le bond plus facile à voir.
+- **Une scène héritée profite du changement** : le loup alpha et le Loup-garou font apparaître la scène du
+  loup des glaces ; modifier cette scène change tous les loups qu'ils appellent.

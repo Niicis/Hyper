@@ -921,7 +921,7 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
 **Ennemis du Glacier** (étape 22) ; leur givre pose la **Gelure** sur le joueur (60 % de vitesse pendant 2 s) :
 | Ennemi | PV | Comportement | Essence |
 |---|---|---|---|
-| **Loup des glaces** (corps allongé, gris clair) | 72 | Rapide ; à 4,5 m, il **bondit** de 4 m vers le joueur (couloir annoncé au sol). | 2 |
+| **Loup des glaces** (corps allongé, gris clair) | 72 | Rapide ; à 4,5 m, il **bondit** de 4 m vers le joueur (couloir annoncé au sol). Après le bond, il reprend son souffle **1,6 s** (0,6 s avant l'étape 217, demande du 06/12/2026 : « ils attaquent trop rapidement ») : un bond toutes les **2,3 s** au plus (1,3 s avant). Vaut aussi pour les loups appelés par le loup alpha et le Loup-garou. | 2 |
 | **Golem de glace** (gros bloc cyan) | 288 | Lent, ni interrompu par les coups ni presque repoussé ; **frappe le sol** tout autour de lui (2,8 m) et pose la Gelure. | 3 |
 | **Esprit du blizzard** (mauve pâle, flottant) | 60 | Comme l'archer : garde ses distances et tire des **éclats de glace** qui posent la Gelure. | 2 |
 - Salles du Glacier : loups (souvent), esprits, golems (plus rares).

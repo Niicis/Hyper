@@ -166,6 +166,13 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - Les emojis servent d'images aux sorts et aux objets en attendant de vraies icônes. La police ne
   contient qu'une sélection d'emojis (voir `interface/polices/LISEZMOI.md`). Décision du 01/12/2026 :
   on garde les emojis pour l'instant ; les vraies icônes viendront avec le style graphique (modèles 3D).
+- **Image de l'écran « Chargement… »** (à l'entrée de chaque monde ; demande du 06/12/2026, image à choisir
+  plus tard) : une image FIXE (une animation avancerait par saccades pendant le préchauffage) ne ralentit
+  rien et n'allonge pas le chargement (lue une fois au lancement ; sur le web, quelques centaines de Ko de
+  plus à télécharger). Pistes : une image de la personne (illustration, logo) dans `interface/chargement/`
+  (committer aussi le `.import` créé par l'éditeur), ou une image par monde, ou un écran fait en code
+  (nom du monde en grand, fond aux couleurs du monde, astuce tirée du Lexique), ou l'image + le texte.
+  Le fondu au noir entre deux salles reste sans image. À brancher dans `interface/rideau.gd`.
 
 ## Ressenti (« game feel »)
 - Fait à l'étape 81, réglé à l'étape 106 (micro-pause et tremblement selon les dégâts : seuils 12 / 100 ;

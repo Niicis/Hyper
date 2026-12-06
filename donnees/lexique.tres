@@ -389,21 +389,21 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Éclair"
 icone = "⚡"
-texte = "Un éclair frappe un ennemi : 30 dégâts et 1 charge de foudre. Il compte comme un coup de foudre de ta part (tes bonus de foudre s'y appliquent). Lancé par l'objet Mjölnir (un éclair tombe sur chaque ennemi que tu étourdis) et par les orbes d'eau avec Kirin (vers un ennemi au hasard). Avec Kirin 2, chaque éclair passe d'abord par une orbe d'eau (qu'il charge), puis file vers l'ennemi le plus proche de toi."
+texte = "Un éclair frappe un ennemi : 30 dégâts et 1 charge de foudre. Il compte comme un coup de foudre de ta part (tes bonus de foudre s'y appliquent). Lancé par l'objet Mjölnir (un éclair tombe sur chaque ennemi que tu étourdis)."
 
 [sub_resource type="Resource" id="Entree_50"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Kirin"
 icone = "🐉"
-texte = "1re carte des 💧⚡ Aquafulgur (proposée seule). Tes orbes d'eau deviennent NOIRES et 50 % plus grosses, et ont 3 vies au lieu de disparaître au premier contact. Chaque contact (toi qui la ramasses : soin ; un monstre qui la touche : dégâts) lui enlève 1 vie et lui donne 1 charge de foudre (« Foudre ×2 » au-dessus d'elle). Au 3e contact, elle lance un éclair sur un ennemi au hasard (30 dégâts et 1 charge de foudre), puis disparaît. Après chaque contact, elle fait une pause d'1 s (elle rapetisse puis regrossit) : rien ne la touche pendant ce temps."
+texte = "1re carte des 💧⚡ Aquafulgur (proposée seule). Tes orbes d'eau s'envolent et forment au-dessus de toi un énorme NUAGE NOIR, qui te suit et grossit avec chaque orbe (35 au plus ; le nombre est écrit au milieu). Dès 10 orbes, il PLEUT : +5 PV par seconde jusqu'à la fin du nuage. À 15 orbes, puis à 20, 25, 30 et 35, le nuage FOUDROIE : un gros éclair bleu tombe là où il touchera le plus d'ennemis, 200 dégâts et 1 charge de foudre à chaque ennemi de la zone (s'il n'y a personne, il attend le prochain ennemi). Après son 5e foudroiement, il se dissipe. Un nouveau nuage ne peut se former que 30 s plus tard : en attendant, tes orbes d'eau restent au sol, normales."
 
 [sub_resource type="Resource" id="Entree_56"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Kirin 2"
 icone = "🐉"
-texte = "2e carte des 💧⚡ Aquafulgur (après Kirin, proposée seule). Chacun de tes éclairs (Kirin, Mjölnir...) passe d'abord par l'orbe d'eau la plus proche de son départ, aussi loin soit-elle : il lui donne 1 charge de foudre (sans lui enlever de vie). Puis il file vers l'ennemi le plus proche de toi. Une orbe qui atteint 3 charges lance à son tour un éclair, qui passe par une autre orbe..."
+texte = "2e carte des 💧⚡ Aquafulgur (après Kirin, proposée seule). Ton nuage de Kirin devient plus grand et plus fort : il peut contenir 45 orbes au lieu de 35, donc il foudroie 7 fois (à 15, 20, 25, 30, 35, 40 et 45 orbes) avant de se dissiper. Ses foudroiements font 300 dégâts (au lieu de 200) et sa pluie soigne 10 PV par seconde (au lieu de 5)."
 
 [sub_resource type="Resource" id="Entree_51"]
 script = ExtResource("2_entree")
@@ -424,7 +424,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "La Potion"
 icone = "🧪"
-texte = "Une attaque spéciale de l'épée, à choisir chez le maître d'armes à la place de l'Estoc. Elle ne frappe pas : tu bois une potion qui te rend 50 PV. Elle se recharge en COUPS et non en secondes : il faut 25 coups de ton arme (combo ou attaque chargée) qui touchent un ennemi (sur le téléphone, le bouton affiche combien il en manque)."
+texte = "Une attaque spéciale de l'épée, à choisir chez le maître d'armes à la place de l'Estoc. Elle ne frappe pas : tu bois une potion qui te rend 50 PV. Elle se recharge en COUPS et non en secondes : il faut 50 coups de ton arme (combo ou attaque chargée) qui touchent un ennemi (sur le téléphone, le bouton affiche combien il en manque)."
 
 [sub_resource type="Resource" id="Entree_58"]
 script = ExtResource("2_entree")

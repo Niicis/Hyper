@@ -93,12 +93,14 @@ func _quand_sort_lance(_sort: Sort) -> void:
 		ChiffreDegats.afficher_texte(joueur, reglages.nom, COULEUR)
 
 
-# Les orbes d'eau du terrain qui ne tournent pas déjà.
+# Les orbes d'eau du terrain qui ne tournent pas déjà (ni en route vers le nuage de Kirin).
 func _orbes_libres() -> Array[OrbeEau]:
 	var libres: Array[OrbeEau] = []
 	for noeud in get_tree().get_nodes_in_group(&"orbes"):
 		var orbe := noeud as OrbeEau
-		if orbe != null and not orbe.capturee and not orbe.is_queued_for_deletion():
+		if orbe == null or orbe.capturee or orbe.nuage != null:
+			continue
+		if not orbe.is_queued_for_deletion():
 			libres.append(orbe)
 	return libres
 

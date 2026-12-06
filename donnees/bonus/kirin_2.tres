@@ -1,14 +1,24 @@
-[gd_resource type="Resource" script_class="AmeliorationRelaisEclair" format=3 uid="uid://ct5ycqtmxyh50"]
+[gd_resource type="Resource" script_class="AmeliorationKirin" format=3 uid="uid://ct5ycqtmxyh50"]
 
-[ext_resource type="Script" uid="uid://5d6oshf3rnaw" path="res://systemes/objets/amelioration_relais_eclair.gd" id="1_script"]
-[ext_resource type="Resource" uid="uid://bb5lhmsqk1es8" path="res://donnees/elements/aquafulgur.tres" id="2_ref"]
-[ext_resource type="Resource" uid="uid://cxsjri45xxabx" path="res://donnees/bonus/kirin.tres" id="3_ref"]
+[ext_resource type="Script" uid="uid://d1dqun8irgmxc" path="res://systemes/objets/amelioration_kirin.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://61ig7g7fwhi0" path="res://donnees/attaques/foudroiement.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://bb5lhmsqk1es8" path="res://donnees/elements/aquafulgur.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://cxsjri45xxabx" path="res://donnees/bonus/kirin.tres" id="4_ref"]
 
 [resource]
 script = ExtResource("1_script")
-element_requis = ExtResource("2_ref")
-bonus_requis = ExtResource("3_ref")
+orbes_max = 45
+delai_entre_nuages = 30.0
+orbes_pour_pluie = 10
+soin_pluie_par_seconde = 10.0
+orbes_premier_foudroiement = 15
+orbes_entre_foudroiements = 5
+attaque_foudroiement = ExtResource("2_ref")
+degats_foudroiement = 300.0
+rayon_foudroiement = 3.5
+element_requis = ExtResource("3_ref")
+bonus_requis = ExtResource("4_ref")
 nom = "Kirin 2"
-description = "Chacun de tes éclairs passe d'abord par l'orbe d'eau la plus proche (aussi loin soit-elle) et lui donne 1 charge de foudre, puis file vers l'ennemi le plus proche de toi. Une orbe à 3 charges lance à son tour un éclair."
+description = "Ton nuage de Kirin peut contenir 45 orbes (au lieu de 35) : il foudroie donc 7 fois avant de se dissiper. Ses foudroiements font 300 dégâts (au lieu de 200) et sa pluie soigne 10 PV par seconde (au lieu de 5)."
 couleur = Color(0.3, 0.6, 1, 1)
 icone = "🐉"

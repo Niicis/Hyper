@@ -1,0 +1,394 @@
+# nuage_kirin.gd
+# Le NUAGE NOIR de l'amélioration Kirin (étape 216). Ce nœud est ajouté au joueur quand il prend
+# la carte (AmeliorationKirin.appliquer) ; il flotte au-dessus de lui et le suit en douceur.
+# - Les orbes d'eau du joueur s'envolent vers lui (voir OrbeEau) : chaque orbe arrivée le fait
+#   grossir (le nombre d'orbes est écrit au milieu du nuage).
+# - Dès « orbes_pour_pluie » orbes, il pleut : le joueur est soigné chaque seconde.
+# - À « orbes_premier_foudroiement » orbes, puis toutes les « orbes_entre_foudroiements », il
+#   FOUDROIE : un gros éclair bleu tombe là où il touchera le plus d'ennemis (large zone).
+#   S'il n'y a aucun ennemi à toucher, le foudroiement attend le prochain ennemi.
+# - Plein (« orbes_max ») et ses foudroiements tous tombés : il se dissipe. Il faut ensuite
+#   attendre « delai_entre_nuages » secondes avant qu'un nouveau nuage puisse se former
+#   (pendant ce temps, les orbes restent au sol, normales).
+# Le nuage suit le joueur d'une salle à l'autre : c'est un enfant du joueur, mais « top_level »
+# (il se place lui-même dans le monde au lieu de bouger avec le joueur).
+class_name NuageKirin
+extends Node3D
+
+# PRET : pas de nuage, le prochain peut se former. FORMATION : le nuage existe et grossit.
+# DISSIPATION : il disparaît. ATTENTE : le délai avant un nouveau nuage.
+enum Etat { PRET, FORMATION, DISSIPATION, ATTENTE }
+
+const NOM_NOEUD: String = "NuageKirin"
+const COULEUR_NUAGE: Color = Color(0.1, 0.1, 0.15)
+const COULEUR_FOUDRE: Color = Color(0.35, 0.65, 1.0)
+const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
+const COULEUR_PLUIE: Color = Color(0.6, 0.8, 1.0, 0.5)
+# Sa place par rapport au joueur : 5,5 m au-dessus, et un peu vers le haut de l'écran (-z),
+# pour ne jamais cacher le joueur à la caméra (qui le regarde depuis le bas de l'écran).
+const DECALAGE: Vector3 = Vector3(0.0, 5.5, -0.6)
+# Rapidité avec laquelle il suit le joueur (petit = il traîne derrière lui).
+const DOUCEUR: float = 2.5
+# Plus loin que ça (le joueur est passé dans une autre salle), il le rejoint d'un coup.
+const DISTANCE_SAUT: float = 10.0
+# Sa taille : TAILLE_DEPART + TAILLE_PAR_ORBE par orbe (35 orbes : 2,25 ; 45 orbes : 2,75).
+const TAILLE_DEPART: float = 0.5
+const TAILLE_PAR_ORBE: float = 0.05
+const DUREE_DISSIPATION: float = 1.5
+# Temps minimal (s) entre deux foudroiements (s'il en a plusieurs à lancer).
+const INTERVALLE_FOUDROIEMENTS: float = 0.6
+# Épaisseur du contour (style toon) des bouffées : elles sont agrandies, il grossit avec elles.
+const EPAISSEUR_CONTOUR: float = 0.035
+# Les « bouffées » (des boules) qui forment le nuage : x, y, z et rayon, en mètres, à la taille 1.
+const BOUFFEES: Array = [
+	Vector4(0.0, 0.15, 0.0, 0.65),
+	Vector4(-0.7, 0.0, 0.1, 0.5),
+	Vector4(0.75, 0.05, -0.05, 0.55),
+	Vector4(-1.2, -0.1, -0.1, 0.38),
+	Vector4(1.3, -0.08, 0.1, 0.38),
+	Vector4(0.3, 0.4, -0.2, 0.45),
+	Vector4(-0.35, 0.35, 0.15, 0.42),
+	Vector4(0.1, -0.15, 0.35, 0.45),
+	Vector4(-0.2, -0.1, -0.35, 0.45),
+]
+
+# Les réglages (la dernière carte Kirin prise).
+var reglages: AmeliorationKirin
+var joueur: Joueur
+var etat: Etat = Etat.PRET
+# Les orbes arrivées dans le nuage, et celles qui sont en route vers lui (leur place est gardée).
+var orbes: int = 0
+var orbes_en_vol: int = 0
+# Le nombre d'orbes du prochain foudroiement, et les foudroiements qui attendent un ennemi.
+var prochain_foudroiement: int = 0
+var foudroiements_en_attente: int = 0
+var temps_avant_foudroiement: float = 0.0
+# Pendant la pluie : le temps écoulé depuis le dernier soin.
+var temps_soin: float = 0.0
+# Le temps qui reste : de la dissipation, puis de l'attente avant un nouveau nuage.
+var temps_restant: float = 0.0
+# La taille affichée (elle rejoint en douceur la taille voulue), et l'éclat après une foudre.
+var taille: float = 0.0
+var eclat: float = 0.0
+var temps: float = 0.0
+
+var corps: Node3D
+var materiau: StandardMaterial3D
+var pluie: CPUParticles3D
+var etiquette: Label3D
+
+
+# Ajoute le nuage au joueur (une seule fois : une 2e carte Kirin change seulement ses réglages).
+static func ajouter(le_joueur: Joueur, ses_reglages: AmeliorationKirin) -> void:
+	var existant := de(le_joueur)
+	if existant != null:
+		existant.reglages = ses_reglages
+		return
+	var nuage := NuageKirin.new()
+	nuage.name = NOM_NOEUD
+	nuage.reglages = ses_reglages
+	nuage.top_level = true
+	le_joueur.add_child(nuage)
+
+
+# Le nuage du joueur, ou null s'il n'a pas la carte Kirin.
+static func de(le_joueur: Node) -> NuageKirin:
+	if not is_instance_valid(le_joueur):
+		return null
+	return le_joueur.get_node_or_null(NodePath(NOM_NOEUD)) as NuageKirin
+
+
+func _ready() -> void:
+	joueur = get_parent() as Joueur
+	_construire()
+	visible = false
+	global_position = _place_voulue()
+	reset_physics_interpolation()
+
+
+# Une orbe d'eau du joueur vient d'apparaître : le nuage l'accueille-t-il ? Si oui, sa place
+# est gardée (l'orbe s'envole vers lui), et le nuage commence à se former s'il n'existait pas.
+func accueillir_orbe() -> bool:
+	if reglages == null or joueur == null or joueur.est_mort:
+		return false
+	if etat == Etat.DISSIPATION or etat == Etat.ATTENTE:
+		return false
+	if orbes + orbes_en_vol >= reglages.orbes_max:
+		return false
+	if etat == Etat.PRET:
+		_commencer_formation()
+	orbes_en_vol += 1
+	return true
+
+
+# Une orbe arrive dans le nuage : il grossit, et c'est peut-être l'heure de la pluie ou d'un
+# foudroiement.
+func recevoir_orbe() -> void:
+	orbes_en_vol = maxi(orbes_en_vol - 1, 0)
+	if etat != Etat.FORMATION:
+		return
+	orbes += 1
+	eclat = maxf(eclat, 0.3)
+	while prochain_foudroiement <= orbes and prochain_foudroiement <= reglages.orbes_max:
+		foudroiements_en_attente += 1
+		prochain_foudroiement += maxi(reglages.orbes_entre_foudroiements, 1)
+	if orbes == reglages.orbes_pour_pluie:
+		ChiffreDegats.afficher_texte(joueur, "Pluie de Kirin", COULEUR_SOIN)
+	etiquette.text = "%d / %d" % [orbes, reglages.orbes_max]
+
+
+# Une orbe en route a disparu avant d'arriver (changement de salle...) : sa place est libérée.
+func orbe_perdue() -> void:
+	orbes_en_vol = maxi(orbes_en_vol - 1, 0)
+
+
+func _physics_process(delta: float) -> void:
+	if reglages == null or joueur == null:
+		return
+	match etat:
+		Etat.PRET:
+			return
+		Etat.ATTENTE:
+			temps_restant -= delta
+			if temps_restant <= 0.0:
+				etat = Etat.PRET
+			return
+	temps += delta
+	_suivre_le_joueur(delta)
+	if etat == Etat.DISSIPATION:
+		_dissiper(delta)
+		return
+	if joueur.est_mort:
+		_commencer_dissipation()
+		return
+	_animer(delta)
+	_faire_pleuvoir(delta)
+	_mettre_a_jour_foudroiements(delta)
+
+
+func _place_voulue() -> Vector3:
+	return joueur.global_position + DECALAGE
+
+
+func _suivre_le_joueur(delta: float) -> void:
+	var voulue := _place_voulue()
+	if global_position.distance_to(voulue) > DISTANCE_SAUT:
+		global_position = voulue
+		reset_physics_interpolation()
+		return
+	global_position = global_position.lerp(voulue, minf(1.0, DOUCEUR * delta))
+
+
+# Il grossit jusqu'à sa taille voulue, se balance un peu, et brille après une foudre.
+func _animer(delta: float) -> void:
+	var voulue := TAILLE_DEPART + TAILLE_PAR_ORBE * orbes
+	taille = move_toward(taille, voulue, delta * 1.5)
+	corps.scale = Vector3(taille, taille * 0.75, taille * 0.6)
+	corps.position.y = sin(temps * 1.5) * 0.15
+	corps.rotation.y = sin(temps * 0.3) * 0.15
+	eclat = maxf(eclat - delta * 3.0, 0.0)
+	materiau.emission_energy_multiplier = eclat * 2.5
+
+
+# La pluie (assez d'orbes) : un soin chaque seconde.
+func _faire_pleuvoir(delta: float) -> void:
+	if orbes < reglages.orbes_pour_pluie:
+		return
+	if not pluie.emitting:
+		pluie.emitting = true
+	temps_soin += delta
+	while temps_soin >= 1.0:
+		temps_soin -= 1.0
+		# Le « +PV » vert seulement si le joueur n'avait pas déjà toute sa vie.
+		var blesse := joueur.points_de_vie.actuels < joueur.points_de_vie.maximum
+		var rendu := joueur.soigner(reglages.soin_pluie_par_seconde)
+		if blesse and rendu > 0.0:
+			ChiffreDegats.afficher(joueur, rendu, COULEUR_SOIN)
+
+
+func _mettre_a_jour_foudroiements(delta: float) -> void:
+	temps_avant_foudroiement -= delta
+	if foudroiements_en_attente > 0 and temps_avant_foudroiement <= 0.0 and _foudroyer():
+		foudroiements_en_attente -= 1
+		temps_avant_foudroiement = INTERVALLE_FOUDROIEMENTS
+	# Plein, et toutes ses foudres sont tombées : il se dissipe.
+	var plein := orbes >= reglages.orbes_max and orbes_en_vol == 0
+	if plein and foudroiements_en_attente == 0:
+		_commencer_dissipation()
+
+
+# Un gros éclair bleu tombe sur l'ennemi qui a le plus d'ennemis autour de lui, et frappe tous
+# ceux qui sont dans la zone. Renvoie faux s'il n'y a personne à foudroyer.
+# (Pas de recul : il ne pousse pas les Tornades de fuego, inutile d'appeler TornadeFeu.pousser.)
+func _foudroyer() -> bool:
+	var cible := _meilleure_cible()
+	if cible == null:
+		return false
+	var point := cible.global_position
+	var parent := cible.get_parent()
+	var rayon := reglages.rayon_foudroiement
+	var depart := global_position + Vector3(0.0, -0.5, 0.0)
+	# Un éclair principal et deux branches qui tombent dans la zone.
+	TraitLumineux.eclair(parent, depart, point + Vector3(0.0, 0.3, 0.0), COULEUR_FOUDRE)
+	for i in 2:
+		var angle := randf() * TAU
+		var cote := Vector3(cos(angle), 0.1, sin(angle)) * rayon * 0.7
+		TraitLumineux.eclair(parent, depart, point + cote, COULEUR_FOUDRE)
+	DisqueExplosion.afficher(parent, point, rayon, COULEUR_FOUDRE)
+	Ressenti.quand_explosion()
+	eclat = 1.0
+	var attaque := reglages.attaque_foudroiement
+	if attaque == null:
+		return true
+	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
+		var ennemi := noeud as Ennemi
+		if ennemi == null or not is_instance_valid(ennemi) or not ennemi.peut_etre_touche():
+			continue
+		if _distance_au_sol(ennemi.global_position, point) > rayon:
+			continue
+		var coup := attaque.creer_coup(joueur, ennemi.global_position - point)
+		coup.degats = reglages.degats_foudroiement
+		# Un coup du joueur (partie -1 : ni l'arme ni un sort) : ses bonus et objets comptent.
+		joueur.preparer_coup(coup, -1, 0)
+		ennemi.recevoir_coup(coup)
+	return true
+
+
+# L'ennemi qui a le plus d'ennemis dans la zone autour de lui (à égalité, le plus proche du
+# joueur) ; null s'il n'y a aucun ennemi qu'on peut toucher.
+func _meilleure_cible() -> Ennemi:
+	var possibles: Array[Ennemi] = []
+	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
+		var ennemi := noeud as Ennemi
+		if ennemi != null and ennemi.peut_etre_touche():
+			possibles.append(ennemi)
+	var rayon := reglages.rayon_foudroiement
+	var meilleure: Ennemi = null
+	var meilleur_score := -INF
+	for ennemi in possibles:
+		var voisins := 0
+		for autre in possibles:
+			if _distance_au_sol(ennemi.global_position, autre.global_position) <= rayon:
+				voisins += 1
+		var score := voisins * 1000.0 - ennemi.global_position.distance_to(joueur.global_position)
+		if score > meilleur_score:
+			meilleur_score = score
+			meilleure = ennemi
+	return meilleure
+
+
+# La distance entre deux points vus de dessus (sans compter la hauteur : un corbeau en vol
+# est touché comme un ennemi au sol).
+static func _distance_au_sol(a: Vector3, b: Vector3) -> float:
+	return Vector2(a.x - b.x, a.z - b.z).length()
+
+
+func _commencer_formation() -> void:
+	etat = Etat.FORMATION
+	orbes = 0
+	orbes_en_vol = 0
+	foudroiements_en_attente = 0
+	prochain_foudroiement = reglages.orbes_premier_foudroiement
+	temps_soin = 0.0
+	taille = 0.0
+	_replacer_les_bouffees(1.0)
+	etiquette.text = "0 / %d" % reglages.orbes_max
+	etiquette.visible = true
+	global_position = _place_voulue()
+	reset_physics_interpolation()
+	visible = true
+
+
+func _commencer_dissipation() -> void:
+	etat = Etat.DISSIPATION
+	temps_restant = DUREE_DISSIPATION
+	pluie.emitting = false
+	etiquette.visible = false
+
+
+# Le nuage rétrécit et ses bouffées s'écartent, puis il disparaît : l'attente commence.
+func _dissiper(delta: float) -> void:
+	temps_restant -= delta
+	var avancee := clampf(1.0 - temps_restant / DUREE_DISSIPATION, 0.0, 1.0)
+	corps.scale = Vector3(taille, taille * 0.75, taille * 0.6) * (1.0 - avancee)
+	_replacer_les_bouffees(1.0 + avancee)
+	eclat = maxf(eclat - delta * 3.0, 0.0)
+	materiau.emission_energy_multiplier = eclat * 2.5
+	if temps_restant > 0.0:
+		return
+	visible = false
+	orbes = 0
+	foudroiements_en_attente = 0
+	etat = Etat.ATTENTE
+	temps_restant = reglages.delai_entre_nuages
+
+
+# Place les bouffées, plus ou moins écartées du centre (1 = leur place normale).
+func _replacer_les_bouffees(ecart: float) -> void:
+	for i in corps.get_child_count():
+		var valeurs: Vector4 = BOUFFEES[i]
+		(corps.get_child(i) as Node3D).position = Vector3(valeurs.x, valeurs.y, valeurs.z) * ecart
+
+
+# Construit le nuage (les bouffées), le compteur d'orbes et la pluie.
+func _construire() -> void:
+	corps = Node3D.new()
+	add_child(corps)
+	materiau = StandardMaterial3D.new()
+	materiau.albedo_color = COULEUR_NUAGE
+	# La lueur bleue (éteinte) qui s'allume un instant quand il foudroie.
+	materiau.emission_enabled = true
+	materiau.emission = COULEUR_FOUDRE
+	materiau.emission_energy_multiplier = 0.0
+	StyleToon.habiller(materiau, EPAISSEUR_CONTOUR)
+	var boule := SphereMesh.new()
+	boule.radius = 1.0
+	boule.height = 2.0
+	boule.radial_segments = 16
+	boule.rings = 8
+	for valeurs: Vector4 in BOUFFEES:
+		var bouffee := MeshInstance3D.new()
+		bouffee.mesh = boule
+		bouffee.material_override = materiau
+		bouffee.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		bouffee.position = Vector3(valeurs.x, valeurs.y, valeurs.z)
+		bouffee.scale = Vector3.ONE * valeurs.w
+		corps.add_child(bouffee)
+	etiquette = Label3D.new()
+	etiquette.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	etiquette.no_depth_test = true
+	etiquette.font_size = 36
+	etiquette.outline_size = 10
+	etiquette.pixel_size = 0.01
+	etiquette.modulate = COULEUR_FOUDRE
+	add_child(etiquette)
+	pluie = _creer_pluie()
+	add_child(pluie)
+
+
+# La pluie : des gouttes (de fins traits bleus) qui tombent d'une large zone sous le nuage.
+# Réglée AVANT d'être ajoutée (un CPUParticles3D émet dès son entrée dans le jeu).
+func _creer_pluie() -> CPUParticles3D:
+	var particules := CPUParticles3D.new()
+	particules.emitting = false
+	particules.amount = 220
+	particules.lifetime = 0.55
+	# Les gouttes déjà tombées ne suivent pas le nuage.
+	particules.local_coords = false
+	particules.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	particules.emission_box_extents = Vector3(7.0, 0.2, 6.0)
+	particules.direction = Vector3.DOWN
+	particules.spread = 2.0
+	particules.gravity = Vector3(0.0, -9.8, 0.0)
+	particules.initial_velocity_min = 9.0
+	particules.initial_velocity_max = 11.0
+	var goutte := BoxMesh.new()
+	goutte.size = Vector3(0.03, 0.45, 0.03)
+	var materiau_goutte := StandardMaterial3D.new()
+	materiau_goutte.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	materiau_goutte.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	materiau_goutte.albedo_color = COULEUR_PLUIE
+	goutte.material = materiau_goutte
+	particules.mesh = goutte
+	particules.position = Vector3(0.0, -0.3, 0.0)
+	return particules

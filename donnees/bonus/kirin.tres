@@ -1,17 +1,22 @@
 [gd_resource type="Resource" script_class="AmeliorationKirin" format=3 uid="uid://cxsjri45xxabx"]
 
 [ext_resource type="Script" uid="uid://d1dqun8irgmxc" path="res://systemes/objets/amelioration_kirin.gd" id="1_script"]
-[ext_resource type="Resource" uid="uid://kh3b138mlytv" path="res://donnees/attaques/eclair.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://61ig7g7fwhi0" path="res://donnees/attaques/foudroiement.tres" id="2_ref"]
 [ext_resource type="Resource" uid="uid://bb5lhmsqk1es8" path="res://donnees/elements/aquafulgur.tres" id="3_ref"]
 
 [resource]
 script = ExtResource("1_script")
-attaque_eclair = ExtResource("2_ref")
+orbes_max = 35
+delai_entre_nuages = 30.0
+orbes_pour_pluie = 10
+soin_pluie_par_seconde = 5.0
+orbes_premier_foudroiement = 15
+orbes_entre_foudroiements = 5
+attaque_foudroiement = ExtResource("2_ref")
+degats_foudroiement = 200.0
+rayon_foudroiement = 3.5
 element_requis = ExtResource("3_ref")
-vies = 3
-charges_pour_eclair = 3
-pause_apres_contact = 1.0
 nom = "Kirin"
-description = "Tes orbes d'eau deviennent noires et 50 % plus grosses, et ne disparaissent plus au premier contact : elles ont 3 vies. Chaque contact (toi : soin ; un monstre : dégâts) leur enlève 1 vie et leur donne 1 charge de foudre. Au 3e, l'orbe lance un éclair sur un ennemi au hasard (30 dégâts et 1 charge de foudre), puis disparaît. 1 s de pause entre deux contacts."
+description = "Tes orbes d'eau s'envolent et forment au-dessus de toi un énorme nuage noir, qui grossit avec chaque orbe (35 au plus). Dès 10 orbes, il pleut : +5 PV par seconde jusqu'à la fin du nuage. À 15 orbes, puis toutes les 5 orbes, le nuage foudroie les ennemis : un éclair bleu de 200 dégâts dans une grande zone. Après son 5e foudroiement, il se dissipe ; le suivant ne peut se former que 30 s plus tard (en attendant, tes orbes restent au sol)."
 couleur = Color(0.3, 0.6, 1, 1)
 icone = "🐉"

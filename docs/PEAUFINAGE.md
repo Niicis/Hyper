@@ -189,8 +189,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   ennemi déplacé donne un Vent arrière, donc +1 s : un joueur qui se bat au vent peut faire durer le typhon
   très longtemps (à surveiller). Les orbes ne soignent pas pendant le typhon. Les orbes créées par le sort
   lui-même (Torrent) ne sont pas capturées par ce lancer, seulement par le suivant.
-- Kirin (étape 171) : une orbe peut maintenant soigner 3 fois (3 contacts) : le soin des orbes est donc
-  triplé avec Kirin. La pause d'1 s entre deux contacts est à régler à l'usage.
+- Kirin (refait à l'étape 216) : il faut beaucoup d'orbes d'eau (35, une tous les 5 coups d'eau, plus celles
+  du Torrent) : à voir si le nuage se remplit assez vite. Un foudroiement sans ennemi à toucher attend le
+  prochain ennemi, et la pluie continue de soigner en attendant (même entre deux salles). Le nuage (boules
+  sombres en style toon), la pluie et l'éclair bleu sont simples : à embellir. Sur le web, la première
+  apparition du nuage peut provoquer un petit à-coup (ses matériaux ne sont préchauffés qu'à partir de la
+  partie suivante).
 - Supersub (étape 172) : il faut 10 étourdissements pour entrer dans l'état, et un ennemi « résiste »
   10 s après avoir été étourdi : à voir si c'est trop long à remplir. Seul le statut Étourdi compte (pas
   Sonné). Les lames (10 dégâts) profitent des bonus du joueur ; leur dessin (éclair, entaille) est simple.

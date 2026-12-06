@@ -4008,3 +4008,27 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   spéciale équipée ») choisit alors les bonnes cartes, sans liste à tenir à jour.
 - **Un « 0 » qu'on n'affiche pas** : la poussée de la Potion de vent est un coup sans dégâts ; l'ennemi
   n'affiche un chiffre que si les dégâts sont plus grands que 0.
+
+## Étape 216 : le nuage de Kirin
+
+**Ce qu'on a fait**
+- La Potion se recharge maintenant en **50 coups** qui touchent (au lieu de 25).
+- **Kirin** est refait : les orbes d'eau s'envolent et forment au-dessus du héros un **nuage noir** qui le
+  suit et grossit avec chaque orbe. Dès 10 orbes, il **pleut** (+5 PV par seconde). À 15, 20, 25, 30 et 35
+  orbes, il **foudroie** : un gros éclair bleu de 200 dégâts dans une large zone, là où il y a le plus
+  d'ennemis. Après le 5e, il se dissipe, et il faut attendre 30 s pour qu'un nouveau nuage se forme (en
+  attendant, les orbes restent au sol, normales).
+- **Kirin 2** renforce le nuage : 45 orbes (donc 7 foudroiements), 300 dégâts, pluie de 10 PV par seconde.
+  L'ancien Kirin 2 (les éclairs qui passaient par les orbes) est retiré.
+
+**Notions apprises**
+- **Une machine à états** : le nuage est toujours dans UN état (prêt, en formation, en train de se dissiper,
+  en attente). Chaque image, il fait ce que demande son état ; certains événements le font changer d'état
+  (35 orbes et plus de foudre à lancer → dissipation ; fin du délai de 30 s → prêt).
+- **Réserver une place** : quand une orbe part vers le nuage, il lui garde une place (`orbes_en_vol`) ; ainsi,
+  plusieurs orbes en route ne peuvent pas dépasser le maximum. Si l'orbe disparaît en route (changement de
+  salle), `_exit_tree()` (appelée quand un nœud quitte le jeu) rend sa place.
+- **`top_level`** : le nuage est un enfant du joueur (il le suit de salle en salle et disparaît avec lui),
+  mais il ne bouge pas automatiquement avec lui : il se place lui-même, en retard, pour un mouvement plus doux.
+- **Deux cartes, une seule classe** : Kirin et Kirin 2 sont deux fichiers `.tres` de la même classe
+  `AmeliorationKirin`, avec des réglages différents. La dernière prise règle le nuage.

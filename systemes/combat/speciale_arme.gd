@@ -24,7 +24,7 @@ extends Resource
 @export var coupe_combo: bool = false
 
 
-# Le texte de sa recharge, ex. « Recharge : 2,5 s » ou « Recharge : 25 coups qui touchent ».
+# Le texte de sa recharge, ex. « Recharge : 2,5 s » ou « Recharge : 50 coups qui touchent ».
 func texte_recharge() -> String:
 	if coups_pour_recharge > 0:
 		return "Recharge : %d coups qui touchent un ennemi" % coups_pour_recharge

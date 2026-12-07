@@ -449,7 +449,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 1. Ruines | ~780 | 9,4 | 9,4 |
   | 2. Glacier | ~3 500 | 19,3 | 18,2 |
   | 3. Crypte | ~8 000 | 28,8 | 23,5 |
-  | 4. (à créer) | ~13 800 | 37,7 | 27,2 |
+  | 4. Volcan (étape 237) | ~13 800 | 37,7 | 27,2 |
   | 5. (à créer) | ~20 900 | 46,2 | 30,2 |
   À revoir quand les mondes 4 et 5 existeront (voir PEAUFINAGE). Le lot « Niveaux » de la Loterie suit la
   nouvelle courbe (`Experience.necessaire_au_niveau()`).
@@ -650,8 +650,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 💧⚡ Aquafulgur (Eau niveau 7 + Foudre niveau 7 ; étape 171, demande du 03/12/2026) | Effet |
   |---|---|
   | ~~Combo / Tourbillon / Estoc d'Aquafulgur~~ | **retirés à l'étape 204** (demande du 05/12/2026) : Aquafulgur n'a plus que Kirin et Kirin 2, **proposées seules** (pas de cartes sans élément pour compléter, `Element.cartes_seules`) : Kirin est donc le **premier et unique choix** la 1re fois qu'on choisit Aquafulgur |
-  | 🐉 Kirin (refait à l'étape 216, demande du 06/12/2026) | les orbes d'eau du joueur **s'envolent** (après 0,3 s au sol) et forment au-dessus de lui un **énorme nuage noir** qui le suit (même d'une salle à l'autre) et **grossit avec chaque orbe** (**35 au plus** ; le nombre d'orbes est écrit au milieu du nuage). Dès **10 orbes** : **pluie** sur le terrain, **+5 PV par seconde** au joueur jusqu'à la fin du nuage. À **15 orbes, puis toutes les 5 orbes** (20, 25, 30, 35) : **foudroiement**, un gros éclair bleu qui tombe sur l'ennemi qui a **le plus d'ennemis autour de lui** (à égalité, le plus proche du joueur) : **200 dégâts** + 1 charge de foudre à **chaque ennemi dans 3,5 m** (coup du joueur : ses bonus comptent). **Après le 5e foudroiement** (à 35 orbes), le nuage **se dissipe**. Un nouveau nuage ne peut commencer à se former que **30 s après la fin** du précédent ; pendant ce temps (et quand le nuage est plein), les orbes restent **au sol, normales** (soin ou dégâts au contact). Choix du 06/12/2026 : éclairs à 15, 20, 25, 30, 35 (pas à 10) ; orbes normales pendant l'attente. Choix faits sans demander : un foudroiement sans ennemi à toucher **attend** le prochain ennemi ; 0,6 s au moins entre deux foudroiements ; une orbe en route ne soigne ni ne blesse, et le Typhon mystique ne la capture pas. Avant l'étape 216 : orbes noires à 3 vies qui lançaient un éclair de 30 dégâts au 3e contact |
-  | 🐉 Kirin 2 (après Kirin ; refait à l'étape 216, demande du 06/12/2026) | le nuage peut contenir **50 orbes** (au lieu de 35 ; 45 à l'étape 216, 50 depuis l'étape 218), donc **8 foudroiements** (à 15, 20, ..., 50 orbes) avant de se dissiper ; foudroiements à **300 dégâts** (au lieu de 200) ; pluie à **10 PV par seconde** (au lieu de 5). (Avant l'étape 216 : chaque éclair du joueur passait par l'orbe d'eau la plus proche et la chargeait.) |
+  | 🐉 Kirin (refait à l'étape 216, demande du 06/12/2026) | les orbes d'eau du joueur **s'envolent** (après 0,3 s au sol) et forment au-dessus de lui un **énorme nuage noir** qui le suit (même d'une salle à l'autre) et **grossit avec chaque orbe** (**35 au plus** ; le nombre d'orbes est écrit au milieu du nuage). Dès **10 orbes** : **pluie** sur le terrain, **+5 PV toutes les 2 s** au joueur jusqu'à la fin du nuage. À **15 orbes, puis toutes les 5 orbes** (20, 25, 30, 35) : **foudroiement**, un gros éclair bleu qui tombe sur l'ennemi qui a **le plus d'ennemis autour de lui** (à égalité, le plus proche du joueur) : **100 dégâts** + 1 charge de foudre à **chaque ennemi dans 3,5 m** (coup du joueur : ses bonus comptent). **Après le 5e foudroiement** (à 35 orbes), le nuage **se dissipe**. Un nouveau nuage ne peut commencer à se former que **30 s après la fin** du précédent ; pendant ce temps (et quand le nuage est plein), les orbes restent **au sol, normales** (soin ou dégâts au contact). Choix du 06/12/2026 : éclairs à 15, 20, 25, 30, 35 (pas à 10) ; orbes normales pendant l'attente. Choix faits sans demander : un foudroiement sans ennemi à toucher **attend** le prochain ennemi ; 0,6 s au moins entre deux foudroiements ; une orbe en route ne soigne ni ne blesse, et le Typhon mystique ne la capture pas. Avant l'étape 216 : orbes noires à 3 vies qui lançaient un éclair de 30 dégâts au 3e contact. **Étape 236 (demande du 07/12/2026)** : dégâts et soins **divisés par 2** (avant : 200 dégâts, 5 PV par seconde) ; le nuage est **un peu transparent** (alpha 0,55, sans contour noir : on voit le terrain à travers) et **plus haut** (8 m au-dessus du joueur et 2,5 m vers le haut de l'écran sur un téléphone debout, 6 m sur un écran large ; 5,5 m avant) |
+  | 🐉 Kirin 2 (après Kirin ; refait à l'étape 216, demande du 06/12/2026) | le nuage peut contenir **50 orbes** (au lieu de 35 ; 45 à l'étape 216, 50 depuis l'étape 218), donc **8 foudroiements** (à 15, 20, ..., 50 orbes) avant de se dissiper ; foudroiements à **150 dégâts** (au lieu de 100) ; pluie à **10 PV toutes les 2 s** (au lieu de 5) (étape 236 : divisés par 2, avant 300 dégâts et 10 PV par seconde). (Avant l'étape 216 : chaque éclair du joueur passait par l'orbe d'eau la plus proche et la chargeait.) |
   | 💨⚡ Supersub (Vent niveau 7 + Foudre niveau 7 ; étape 172, demande du 03/12/2026) | Effet |
   |---|---|
   | Combo Supersub | **tous les coups** du combo portent le vent ET la foudre (charges ; les premiers attirent, le dernier repousse) ; le dernier pose **2 charges de foudre** |
@@ -748,7 +748,7 @@ se resserrent (un peu plus transparents depuis l'étape 174, où l'aspiration es
 compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Posée par **Tourbillon de vent 2** (attaque chargée de vent) et l'objet **🌑 Siphon** (3e coup du combo).
 
 ### Déroulement d'une partie
-- Depuis le hub, le portail lance une partie, qui traverse **trois mondes** (étapes 20 et 36) :
+- Depuis le hub, le portail lance une partie, qui traverse **quatre mondes** (étapes 20, 36 et 237) :
   1. **Les Ruines** : **8 salles** (6 avant l'étape 212), puis le **mini-boss** ;
   2. le mini-boss vaincu, un **portail** mène au **Glacier** (sol gris-bleu, murs bleu sombre, piliers
      de glace pâle, ciel froid ; couleurs choisies pour bien voir la salle et les monstres) :
@@ -757,7 +757,37 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
      noirs, tombeaux de pierre pâle verdâtre, ciel violet et brume verte, lumière de lune verdâtre) :
      une fontaine, **11 salles** (6 avant l'étape 198, 9 avant l'étape 212) et le **Gardien de la Crypte**. Pas d'élément Ombre pour l'instant (choix du
      30/11/2026). Ennemis **de la Crypte** depuis l'étape 52 (corbeaux, spectres, nécromanciens) ;
-     son boss est le **Vampire** (étape 55).
+     son boss est le **Vampire** (étape 55) ;
+  4. le Vampire vaincu, un portail mène au **Volcan** (étape 237, demande du 07/12/2026 « crée le monde 4 avec
+     la même méthode que les autres mondes » ; thème choisi sans demander, à changer si besoin : le feu, à
+     l'opposé du Glacier) : basalte sombre, dalles **fissurées de lave** qui brillent, cristaux de magma (aussi
+     autour du pied des piliers), flaques de lave **décoratives** (sans dégât), rochers, braseros, fumerolles,
+     obsidienne ; ciel rouge sombre, brume rouge, **braises** qui montent. Une fontaine, **11 salles**, puis
+     son **gardien**. **PV × 2,5** et **expérience × 2,5**. C'est maintenant le dernier monde : sa victoire
+     termine la partie.
+     Ennemis **du Volcan** (étape 238, choisis sans demander) : tous leurs coups portent le **feu** (Brûlure) ;
+     - **Molosse de lave** (loup repeint basalte et lave) : rapide, bond + morsure ;
+     - **Pyromancien** (mage repeint cendre et flammes) : tireur, **boules de lave** lentes qui **explosent**
+       (rayon 1,8 m) sur le joueur ou sur un mur ;
+     - **Squelette calciné** : à sa mort, un **disque orange** se remplit au sol (1,1 s), puis il **explose**
+       (rayon 2,5 m) : joueur et alliés touchés (16 dégâts × la difficulté, sauf en roulade) ET **les autres
+       ennemis** (50 % de ses PV max ; vaincus = comptés pour le joueur). Pas d'explosion s'il s'effondre
+       (son mini-boss vaincu). Synergie voulue : l'achever au milieu des autres, réactions en chaîne ;
+     - mini-boss **Titan de magma** (golem repeint : basalte, articulations de lave qui brillent) : Poing de
+       magma (zone autour de lui), Ruée de lave ; énervé : **Séisme de magma** (onde de choc) et **Appel des
+       cendres** (2 Squelettes calcinés, 3 au plus), dont l'explosion le blesse aussi.
+     Boss **du Volcan : le Roi des cendres** (étape 239, attaques proposées puis validées le 07/12/2026, SANS le
+     « Choc thermique » : refusé) : le barbare en géant (× 1,75) d'obsidienne et de lave, marteau de forge.
+     4 800 PV (× 1,2 en partie). Phase 1 (4 attaques) :
+     - **Marteau de forge** (de près, bande de 2,2 m × 4,2 m devant lui, 26 dégâts) : une **fissure de lave**
+       (6 m × 1,6 m) reste **6 s** et pose 1 Brûlure toutes les 0,5 s à qui est dessus (pas en roulade) ;
+     - **Pluie de météores** (toutes les 13 s) : **5 cercles** (rayon 1,6 m), un sous le joueur, les autres
+       autour ; météores **1,5 s** plus tard (20 dégâts) ; chacun laisse un **rocher de basalte** (vrai mur)
+       **8 s**, sauf si quelqu'un est dessus. Les rochers arrêtent les projectiles (ceux du joueur aussi) ;
+     - **Charge du titan** (de loin, 10 m, 28 dégâts) : s'il heurte un **mur ou un rocher** de face, il est
+       **Sonné 2 s** (le statut Sonné prolongé) : la fenêtre pour frapper. Idée : se placer devant un rocher ;
+     - **Souffle ardent** (cône de 70°, 6,5 m, 14 dégâts) : **5 Brûlures** d'un coup.
+     Phase 2 (étape 240, à la moitié de sa vie) : Marée de lave, Geysers en spirale, Cœur en fusion.
   Le joueur garde tout d'un monde à l'autre (niveau, objets, or, sort).
 - **Changement de salle** (étape 211, pour la fluidité) : court **fondu au noir** (0,15 s), la salle se
   construit à l'abri, puis l'écran revient (0,25 s) ; les vagues attendent la fin du fondu. À l'entrée
@@ -776,7 +806,10 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   **+1 ennemi par vague toutes les 4 salles** (5 avant l'étape 70 ; jusqu'à +5). Pas dans la salle du boss.
   Depuis l'étape 124 (demande du 02/12/2026), les **dégâts des ennemis** montent aussi, très doucement :
   **+2 % par salle déjà traversée** (boss, mini-boss, M le Maudit et créatures invoquées compris ; coups,
-  projectiles, zones et dégâts dans le temps ; ex. 1er boss +12 %, 20e salle +40 %). La **victoire** (et sa prime
+  projectiles, zones et dégâts dans le temps ; ex. 1er boss +12 %, 20e salle +40 %).
+  **Étape 236 (demande du 07/12/2026, « augmente les dégâts de tous les ennemis de manière progressive »)** :
+  **+3 % par salle** au lieu de +2 % (choix fait sans demander : la 1re salle ne change pas, l'écart grandit à
+  mesure qu'on avance : 10e salle +30 % au lieu de +20 %, 20e +60 % au lieu de +40 %, 40e +120 % au lieu de +80 %). La **victoire** (et sa prime
   d'Essence) arrive quand le boss du dernier monde est vaincu.
   Depuis l'étape 163 (demande du 03/12/2026) : **tous les ennemis font 20 % de dégâts en plus** (réglage
   « Facteur Degats » de chaque ennemi, 1,2 ; boss compris ; en plus de la difficulté qui monte), et **une vague
@@ -1118,7 +1151,10 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   une porte, au départ ni au centre de la salle) et ne bloquent rien ; seuls des os, plats, sont éparpillés
   au milieu (Crypte). Un monde = une palette de couleurs + ses objets : Ruines (pierre grise, herbes, terre,
   tonneaux, bannières rouges), Glacier (glace bleue, piliers et amas de cristaux, bannières bleues), Crypte
-  (pierre violacée, ardoise, tombes, cercueils, crânes à bougies, bannières vertes).
+  (pierre violacée, ardoise, tombes, cercueils, crânes à bougies, bannières vertes), Volcan (étape 237 :
+  basalte, dalles fissurées de lave, cristaux de magma, flaques de lave, rochers, braseros, fumerolles,
+  obsidienne, cailloux ; kit à part `modeles/kaykit/volcan/pieces_volcan.glb`, fait en code par
+  `outils/decor/construire_volcan.py`).
 - **Piliers du Glacier (étape 233, demande du 07/12/2026)** : les obstacles carrés du Glacier étaient des amas de
   cristaux, pris pour du décor. Ce sont maintenant des **colonnes gelées pleines** (la colonne de pierre du kit,
   aux couleurs de glace), **1,4 fois plus hautes** que leur boîte (3,5 m, un peu plus que les murs), avec les
@@ -1132,7 +1168,8 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
 - **L'ambiance lumineuse** (étape 186) : chaque monde a sa lumière. **Ruines** = fin d'après-midi (soleil
   doré et bas, longues ombres bleutées, brume chaude, poussière dorée ; **plein jour depuis l'étape 221**) ; **Glacier** = lumière froide et
   claire (ombres bleues, brume bleue, neige qui tombe) ; **Crypte** = clair de lune violet (brume au ras
-  du sol, feux follets verts). Les flammes (torches, bougies, lanternes) **brillent** avec un halo qui
+  du sol, feux follets verts) ; **Volcan** (étape 237) = lumière orangée, ombres rouges, brume rouge sombre,
+  halo fort sur la lave, **braises** qui montent (`niveaux/ambiances/braises.tscn`). Les flammes (torches, bougies, lanternes) **brillent** avec un halo qui
   vacille, et quelques-unes (3 ou 4 par salle, loin les unes des autres) **éclairent vraiment** autour
   d'elles : des îlots de lumière chaude dans une lumière froide. Les bords de l'écran sont doucement
   assombris (vignette teintée). Option « Lumières des torches » pour couper les vraies lumières.

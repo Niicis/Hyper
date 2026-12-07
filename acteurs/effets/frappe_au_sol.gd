@@ -1,0 +1,144 @@
+# frappe_au_sol.gd
+# Une frappe ANNONCÉE au sol (Volcan, étape 239) :
+# - un disque se remplit au sol pendant « delai » secondes : c'est le signal pour s'écarter
+#   (ou rouler : la roulade rend invulnérable) ;
+# - puis tout ce qui est dessus est touché : le joueur et ses alliés (Buddy).
+# C'est la base de l'explosion du Squelette calciné et des météores du Roi des cendres.
+# « attente » : le disque n'apparaît qu'après ce temps (pour des frappes l'une après l'autre).
+# Avec une « source » (l'ennemi qui l'a lancée), elle est dans le groupe de ses effets : elle
+# disparaît s'il est vaincu (Ennemi._effacer_ses_effets), et ses dégâts suivent les siens
+# (la difficulté de la salle). Sans source, ses dégâts sont multipliés par « multiplicateur ».
+# Tout est fabriqué par le code : aucun fichier à importer.
+class_name FrappeAuSol
+extends Node3D
+
+# Temps (s) pour s'effacer après la frappe.
+const DUREE_EFFACEMENT: float = 0.35
+# Une cible est « dessus » si elle est à moins de rayon + cette marge (la moitié d'un corps).
+const MARGE_CORPS: float = 0.3
+# Les flammes de la frappe (les mêmes que l'impact de la boule de feu).
+const SCENE_IMPACT: PackedScene = preload("res://acteurs/effets/sorts/impact_feu.tscn")
+
+## La frappe contre le joueur et ses alliés (ses dégâts, ses éléments).
+var attaque: Attaque = null
+## L'ennemi qui l'a lancée (null : personne, ou il a déjà disparu).
+var source: Ennemi = null
+## Sans source : multiplicateur des dégâts (celui de l'ennemi, la difficulté de la salle).
+var multiplicateur: float = 1.0
+var rayon: float = 2.5
+var delai: float = 1.1
+## Temps (s) avant que le disque n'apparaisse.
+var attente: float = 0.0
+var couleur: Color = Color(1.0, 0.45, 0.1)
+## Faut-il secouer l'écran au moment de la frappe ?
+var secousse: bool = true
+
+var temps: float = 0.0
+var a_frappe: bool = false
+var materiau_disque := StandardMaterial3D.new()
+var materiau_remplissage := StandardMaterial3D.new()
+var disque: MeshInstance3D = null
+var remplissage: MeshInstance3D = null
+
+
+func _ready() -> void:
+	if source != null:
+		add_to_group(Ennemi.GROUPE_EFFETS)
+	for materiau: StandardMaterial3D in [materiau_disque, materiau_remplissage]:
+		materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	materiau_disque.albedo_color = Color(couleur.darkened(0.2), 0.3)
+	materiau_remplissage.albedo_color = Color(couleur, 0.5)
+	disque = _creer_disque(0.03, materiau_disque)
+	remplissage = _creer_disque(0.05, materiau_remplissage)
+	remplissage.scale = Vector3(0.01, 1.0, 0.01)
+	# Caché tant que l'attente n'est pas finie.
+	visible = attente <= 0.0
+
+
+func _physics_process(delta: float) -> void:
+	temps += delta
+	var ecoule := temps - attente
+	if ecoule < 0.0:
+		return
+	visible = true
+	if a_frappe:
+		# Elle s'efface : de plus en plus transparente, un peu plus grande.
+		var fin := clampf((ecoule - delai) / DUREE_EFFACEMENT, 0.0, 1.0)
+		materiau_remplissage.albedo_color.a = 0.85 * (1.0 - fin)
+		materiau_disque.albedo_color.a = 0.3 * (1.0 - fin)
+		remplissage.scale = Vector3.ONE * (1.0 + 0.3 * fin)
+		if fin >= 1.0:
+			queue_free()
+		return
+	# Le disque intérieur grandit jusqu'à la frappe, et clignote de plus en plus vite.
+	var avancement := clampf(ecoule / maxf(delai, 0.01), 0.0, 1.0)
+	remplissage.scale = Vector3(avancement, 1.0, avancement)
+	var clignotement := 0.5 + 0.5 * sin(ecoule * (8.0 + 20.0 * avancement))
+	materiau_remplissage.albedo_color.a = 0.35 + 0.3 * clignotement
+	_pendant_l_annonce(ecoule)
+	if ecoule >= delai:
+		_frapper()
+
+
+# À remplacer : ce qui se passe pendant l'annonce (ex. le météore qui tombe du ciel).
+# « ecoule » : le temps depuis l'apparition du disque.
+func _pendant_l_annonce(_ecoule: float) -> void:
+	pass
+
+
+# La frappe : des flammes, et le joueur et ses alliés qui sont dessus sont touchés.
+func _frapper() -> void:
+	a_frappe = true
+	materiau_remplissage.albedo_color = Color(couleur.lightened(0.5), 0.85)
+	if secousse:
+		Ressenti.quand_explosion()
+	EffetPonctuel.creer(SCENE_IMPACT, get_parent(), global_position, rayon)
+	if attaque == null:
+		return
+	var lanceur: Ennemi = source if is_instance_valid(source) else null
+	for groupe: StringName in [Ennemi.GROUPE_CIBLES, Ennemi.GROUPE_ALLIES]:
+		for noeud in get_tree().get_nodes_in_group(groupe):
+			var cible := noeud as Node3D
+			if not _peut_toucher(cible):
+				continue
+			var coup := attaque.creer_coup(lanceur, _sens_vers(cible))
+			# Avec un lanceur, le joueur applique lui-même son multiplicateur de dégâts.
+			if lanceur == null:
+				coup.degats *= multiplicateur
+			cible.call("recevoir_coup", coup)
+
+
+# Peut-elle toucher cette cible : sur le disque, et pas en roulade (ni intangible) ?
+func _peut_toucher(cible: Node3D, marge: float = MARGE_CORPS) -> bool:
+	if cible == null or not cible.has_method("recevoir_coup"):
+		return false
+	if cible.has_method("peut_etre_touche") and not cible.call("peut_etre_touche"):
+		return false
+	return _distance_a_plat(cible.global_position) <= rayon + marge
+
+
+# La distance (vue de dessus, sans la hauteur) entre ce point et le centre de la frappe.
+func _distance_a_plat(point: Vector3) -> float:
+	return Vector2(point.x - global_position.x, point.z - global_position.z).length()
+
+
+# La direction du recul : du centre de la frappe vers la cible.
+func _sens_vers(cible: Node3D) -> Vector3:
+	var sens := cible.global_position - global_position
+	sens.y = 0.0
+	return sens if sens.length() > 0.01 else Vector3.FORWARD
+
+
+func _creer_disque(hauteur: float, materiau: Material) -> MeshInstance3D:
+	var forme := CylinderMesh.new()
+	forme.top_radius = rayon
+	forme.bottom_radius = rayon
+	forme.height = 0.01
+	var maillage := MeshInstance3D.new()
+	maillage.mesh = forme
+	maillage.material_override = materiau
+	maillage.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	maillage.position.y = hauteur
+	add_child(maillage)
+	return maillage

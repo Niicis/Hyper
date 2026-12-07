@@ -79,8 +79,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Équilibrage** : dégâts et recharges des sorts, effets et prix des objets (doublés à l'étape 39 :
   60 à 100 or), or lâché par les ennemis, chance d'apparition du Shopper (30 %), fréquence des salles au trésor.
   Marché noir (étape 196) : prix d'une amélioration (300 or) et chance d'apparition (3 %) à équilibrer.
-- **Difficulté qui monte pendant la partie** (étapes 67, 70 et 124) : +5 % de PV et **+2 % de dégâts des
-  ennemis** par salle (étape 124 : +40 % vers la 20e salle), +1 ennemi par vague toutes les 4 salles ; PV de
+- **Difficulté qui monte pendant la partie** (étapes 67, 70, 124 et 236) : +5 % de PV et **+3 % de dégâts des
+  ennemis** par salle (+2 % de l'étape 124 à l'étape 235 ; étape 236 : +60 % vers la 20e salle), +1 ennemi par vague toutes les 4 salles ; PV de
   tous les ennemis **+20 %** (étape 123) ; boss et mini-boss × 1,5 PV et 25 % plus rapides ; avec une maison de monstres (vagues × 2), cela peut faire beaucoup d'ennemis.
 - **PV de tous les monstres doublés** (étape 84, boss compris : loup-garou 2700, Vampire 3000) : à surveiller,
   avec la difficulté qui monte pendant la partie (+5 % par salle) et le multiplicateur du monde.

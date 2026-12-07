@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b3p2rlfmsei4w"]
+
+[ext_resource type="PackedScene" uid="uid://bnw62nr23ruvj" path="res://acteurs/effets/sorts/souffle_vent.tscn" id="1_base"]
+
+[sub_resource type="Gradient" id="Gradient_flammes"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(1, 1, 0.6, 0, 1, 0.85, 0.4, 0.9, 1, 0.45, 0.1, 0.6, 0.5, 0.1, 0.05, 0)
+
+[node name="SouffleFeu" instance=ExtResource("1_base")]
+nombre_traits = 18
+couleur = Color(1, 0.55, 0.12, 0.85)
+duree_trait = 0.4
+longueur_trait = 1.8
+largeur_trait = 0.3
+hauteur_min = 0.5
+hauteur_max = 2.2
+
+[node name="Bouffees" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -0.8)
+amount = 28
+lifetime = 0.7
+gravity = Vector3(0, 1.5, 0)
+scale_amount_min = 1.1
+scale_amount_max = 1.7
+color = Color(1, 1, 1, 1)
+color_ramp = SubResource("Gradient_flammes")

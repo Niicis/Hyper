@@ -15,6 +15,7 @@ const MONDES: Array[String] = [
 	"res://donnees/mondes/ruines.tres",
 	"res://donnees/mondes/crypte.tres",
 	"res://donnees/mondes/glacier.tres",
+	"res://donnees/mondes/volcan.tres",
 ]
 const DOSSIER_PLANS: String = "res://niveaux/salles/"
 ## Au bout de tant de secondes, on quitte quoi qu'il arrive (même après une erreur).

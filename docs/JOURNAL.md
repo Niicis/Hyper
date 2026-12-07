@@ -4469,6 +4469,138 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Faire d'abord, défaire ensuite** : le nouveau modèle est créé AVANT de jeter l'ancien ; si le nouveau ne se
   charge pas, on garde l'ancien (rien ne casse).
 
+## Étape 236 : le nuage de Kirin plus discret, des ennemis qui frappent plus fort
+
+**Ce qu'on a fait**
+- Le **nuage de Kirin** est un peu **transparent** : on voit le terrain à travers. Il flotte **plus haut**
+  (8 m au lieu de 5,5 m sur un téléphone debout, et un peu plus vers le haut de l'écran ; 6 m sur un écran large).
+- Ses **dégâts et ses soins sont divisés par 2** : foudroiements de 100 dégâts (150 avec Kirin 2) ; la pluie
+  soigne 5 PV toutes les 2 secondes (10 PV avec Kirin 2).
+- Les **dégâts de tous les ennemis** montent de **3 % par salle traversée** (au lieu de 2 %) : rien ne change au
+  début, mais l'écart grandit à mesure qu'on avance (20e salle : +60 % au lieu de +40 %).
+
+**Notions apprises**
+- **La transparence** : la 4e valeur d'une couleur (`Color(r, g, b, a)`), « alpha », dit à quel point elle
+  cache ce qui est derrière (1 = opaque, 0 = invisible). Il faut aussi dire au matériau de la prendre en compte
+  (`transparency = TRANSPARENCY_ALPHA`).
+- **Pourquoi enlever le contour** : le contour du style toon est une coque noire un peu plus grosse, dessinée
+  derrière la forme. À travers un nuage transparent, on verrait cette coque noire : on la retire pour ce nuage.
+- **Où est-ce que ça tombe à l'écran ?** Téléphone debout, la caméra regarde plus vers le bas et voit bien plus
+  haut que sur un écran large. Une même hauteur ne donne donc pas la même place à l'écran : le nuage a deux
+  places (`DECALAGE` et `DECALAGE_PORTRAIT`), choisies avec `Ecran.portrait`.
+- **Afficher un nombre rond** : 2,5 PV par seconde s'afficherait « 3 ». On soigne plutôt 5 PV toutes les
+  2 secondes (`soin_pluie` + `intervalle_pluie`) : même total, chiffre juste.
+
+## Étape 237 : le 4e monde, le Volcan
+
+**Ce qu'on a fait**
+- Après le Vampire, un portail mène maintenant au **Volcan** : une fontaine, 11 salles, puis son gardien.
+  C'est le nouveau dernier monde : la victoire arrive quand son gardien tombe.
+- Son décor : basalte sombre, **dalles fissurées de lave** qui brillent, cristaux de magma (aussi au pied des
+  piliers), flaques de lave, rochers, braseros allumés, fumerolles, cristaux d'obsidienne ; ciel rouge sombre,
+  lumière orangée, brume rouge et **braises** qui montent dans l'air.
+- Ses ennemis ont **2,5 fois** leurs PV de base et rapportent **2,5 fois** plus d'expérience.
+- Pour l'instant, ses ennemis, son mini-boss et son gardien sont **provisoires** (ceux de la Crypte) :
+  les vrais arrivent aux étapes suivantes.
+
+**Notions apprises**
+- **Un monde = des fichiers de données** : le monde (`donnees/mondes/volcan.tres`), ses types de salle
+  (`donnees/salles/volcan/`), son décor (`donnees/decors/volcan.tres`) et son ambiance
+  (`donnees/ambiances/volcan.tres`), plus une ligne dans la liste « Mondes » de la partie (et de Zango).
+- **Fabriquer des pièces de décor en code** : un petit programme Python (`outils/decor/construire_volcan.py`)
+  assemble des formes simples (cristaux à 6 faces, boules cabossées, prismes) et les range dans un seul
+  fichier `.glb`, avec une petite image de couleurs (une grille de 8 × 4 cases). Chaque face prend sa couleur
+  dans une case : changer la case, c'est changer la couleur.
+- **Ce qui brille** : une 2e image (« lueurs »), noire partout sauf là où ça brille (lave, magma, flammes).
+  Le jeu s'en sert comme lumière émise par le matériau : la lave luit même dans l'ombre.
+- **Repeindre sans redessiner** : les murs et les dalles sont les mêmes pièces que dans la Crypte, avec
+  une autre palette (`palette_volcan.png`) : du basalte au lieu de la pierre grise.
+
+## Étape 238 : les ennemis du Volcan et son mini-boss
+
+**Ce qu'on a fait**
+- Le Volcan a maintenant ses propres ennemis (à la place de ceux de la Crypte), et leurs coups brûlent tous :
+  - le **Molosse de lave** : un loup de basalte au poitrail de lave, rapide, qui bondit et mord ;
+  - le **Pyromancien** : un mage en robe de cendre qui lance des **boules de lave** lentes ; elles
+    **explosent** en touchant le joueur ou un mur (se cacher juste derrière un mur ne suffit pas toujours) ;
+  - le **Squelette calciné** : à sa mort, un **disque orange** se remplit au sol pendant un peu plus d'une
+    seconde, puis il **explose**. L'explosion blesse le joueur (sauf en roulade)... mais aussi **les autres
+    ennemis** : l'achever au milieu de ses amis est une bonne idée (et un autre squelette calciné touché
+    explose à son tour : réaction en chaîne).
+- Le mini-boss du Volcan : le **Titan de magma**, un géant de basalte aux articulations de lave qui brillent.
+  Poing de magma (tout autour de lui), Ruée de lave ; énervé, **Séisme de magma** (onde de choc) et **Appel des
+  cendres** : des Squelettes calcinés... dont l'explosion le blesse aussi.
+- Les 4 nouveaux ennemis sont dans le pupitre de la salle d'essai.
+
+**Notions apprises**
+- **Réutiliser plutôt que tout refaire** : le molosse est le loup des glaces avec une autre image de couleurs,
+  le pyromancien est le mage, le squelette calciné est le squelette, le Titan est le golem. Seules les couleurs
+  changent (`outils/modeles/preparer_volcan.py` et `repeindre_textures.py`).
+- **Un matériau qui brille tout seul** : dans un fichier `.glb`, chaque matériau peut avoir une couleur
+  d'« émission » (`emissiveFactor`). Les pièces de lave du Titan brillent donc même dans l'ombre.
+- **Un effet qui survit à son lanceur** : les effets d'un ennemi (ondes, zones) disparaissent normalement avec
+  lui. L'explosion du squelette, elle, est posée dans la salle et n'est pas rangée avec ses effets : elle
+  arrive APRÈS sa mort. Elle garde ce qu'il lui faut (dégâts, difficulté, qui l'a vaincu) au moment où il meurt.
+- **`call_deferred`** : la mort peut arriver au milieu d'un calcul de la physique ; on ajoute alors le nouvel
+  objet « un tout petit peu plus tard », quand Godot a fini ce calcul.
+
+**Comment tester (éditeur Godot)**
+1. Lancer le jeu (F5), aller à la **salle d'essai**, ouvrir le **pupitre**.
+2. Faire apparaître « Squelette calcine » 2 ou 3 fois près de « Molosse lave », les grouper, puis vaincre un
+   squelette : un disque orange se remplit, puis explosion (flammes) ; le joueur dessus perd des PV et brûle,
+   les ennemis dessus aussi (chiffres de dégâts sur eux).
+3. Rouler pendant l'explosion : pas de dégât.
+4. « Pyromancien » : il garde ses distances et lance des boules de lave ; une boule qui frappe un mur près de
+   toi explose quand même.
+5. « Titan magma » : le frapper jusqu'à la moitié de ses PV : « Le Titan de magma s'énerve ! », il brille,
+   fait des ondes et appelle 2 squelettes calcinés.
+6. Chez **Zango**, onglet Bestiaire : le Volcan montre ses nouveaux ennemis.
+
+## Étape 239 : le boss du Volcan, le Roi des cendres (ses 4 premières attaques)
+
+**Ce qu'on a fait**
+- Le gardien provisoire du Volcan (une copie du Vampire) est remplacé par le **Roi des cendres** : le barbare
+  en géant, repeint en obsidienne et lave (barbe de flammes, yeux de braise), avec un **marteau de forge** fait
+  en code (manche de bois brûlé, tête d'obsidienne cerclée de lave qui brille).
+- Ses 4 attaques (sa seconde phase viendra à l'étape suivante) :
+  - **Marteau de forge** (de près) : il frappe le sol devant lui ; une **fissure de lave** reste 6 s et pose des
+    Brûlures à qui marche dessus (on peut la franchir en roulant) ;
+  - **Pluie de météores** : 5 cercles rouges au sol, dont un sous le joueur ; les météores tombent 1,5 s plus
+    tard et laissent des **rochers** pendant 8 s. Ce sont de vrais murs : on s'y cogne, les projectiles s'y
+    écrasent... et la charge du Roi aussi ;
+  - **Charge du titan** (de loin) : il fonce en ligne droite ; s'il heurte un mur ou un rocher de face, il est
+    **sonné 2 s** : c'est le moment de frapper. Astuce : se mettre devant un rocher ;
+  - **Souffle ardent** : un cône de flammes devant lui, qui pose 5 Brûlures d'un coup.
+- L'explosion du Squelette calciné et les météores partagent maintenant le même code : la **frappe au sol**
+  (`FrappeAuSol`), un disque qui se remplit puis frappe.
+
+**Notions apprises**
+- **L'héritage pour partager** : `ExplosionCalcinee` et `MeteoreVolcan` « héritent » de `FrappeAuSol`. Le disque,
+  son remplissage et les dégâts sont écrits une seule fois ; chacun ajoute seulement ce qui lui est propre
+  (les dégâts aux autres ennemis pour l'explosion, la boule qui tombe et le rocher pour le météore).
+- **Un « crochet » vide** : `FrappeAuSol._pendant_l_annonce()` ne fait rien ; le météore la remplace pour faire
+  tomber sa boule pendant l'annonce. C'est la même idée que les crochets des ennemis (`_choisir_attaque()`...).
+- **Un obstacle qui apparaît pendant le combat** : le rocher est un `StaticBody3D` (comme les murs) avec une
+  forme de collision (un cylindre). On ne déforme pas le corps physique lui-même (Godot n'aime pas ça) : on
+  anime seulement son dessin, rangé dans un nœud à part.
+- **Savoir ce qu'on a heurté** : après `move_and_slide()`, Godot donne la liste des chocs
+  (`get_slide_collision()`), avec ce qu'on a touché et la « normale » (la direction de la surface). Si la
+  surface est presque verticale et nous fait face, c'est un mur : le Roi est sonné.
+- **Une scène « héritée »** : `souffle_feu.tscn` reprend `souffle_vent.tscn` (la Bourrasque) en changeant
+  seulement ses couleurs et sa taille.
+
+**Comment tester (éditeur Godot)**
+1. Fermer Godot avant de récupérer la mise à jour (nouveaux `class_name`), puis le rouvrir.
+2. Lancer le jeu (F5), aller à la **salle d'essai**, ouvrir le **pupitre**, faire apparaître « Roi cendres ».
+3. Rester près de lui : une bande s'allume devant lui, il frappe le sol ; une fissure rouge reste 6 s. Marcher
+   dessus : des Brûlures apparaissent. La traverser en roulant : rien.
+4. Attendre la **Pluie de météores** (son texte s'affiche) : 5 cercles rouges, un sous toi ; s'écarter avant
+   la chute. Des colonnes de basalte restent 8 s : on ne peut pas les traverser.
+5. S'éloigner de lui (plus de 5 m) : il prépare sa **charge** (un couloir s'allume au sol). Se placer devant un
+   rocher ou un mur puis s'écarter au dernier moment : il s'écrase dessus, « Assommé ! » puis « Sonné ».
+6. À moyenne distance : le **Souffle ardent** (un cône orange au sol, puis des flammes) ; touché, tu as
+   5 Brûlures.
+7. Le frapper jusqu'à la moitié de ses PV : « Le Roi des cendres s'énerve ! », il brille et va plus vite.
 ## Étape 301 : le compteur d'images par seconde
 
 **Ce qu'on a fait** : une option « Images par seconde » dans Pause > Options. Cochée, elle affiche en haut à
@@ -4685,3 +4817,15 @@ Vérifié sur 7 salles.
   ils ne pouvaient donc pas voir ce bug. Un test doit imiter ce que font VRAIMENT les joueurs.
 - **Reproduire avant de corriger** : on a d'abord fait apparaître le bug exprès, puis vérifié qu'il
   disparaissait avec la correction.
+
+## Étapes 315 et 316 : le Volcan en coop, et des statuts communs
+
+**Ce qu'on a fait** : les nouveaux effets du Volcan (frappes au sol, météores et leurs rochers, fissures de
+lave, explosion des squelettes calcinés) sont recopiés sur les téléphones. Et les statuts des ennemis sont
+maintenant communs : chaque statut posé par un joueur part au serveur, qui additionne les cumuls de tout le
+monde et les renvoie à tous ; les dégâts des Brûlures ne sont comptés qu'une fois, par le serveur. Test :
+A puis B posent chacun 1 Brûlure sur le même ennemi : 2 Brûlures sur le serveur et chez les deux joueurs.
+
+**Notion apprise**
+- **Une seule source de vérité** : quand plusieurs appareils modifient la même chose (les statuts d'un
+  ennemi), un seul (le serveur) fait le compte et dit aux autres le résultat. Sinon chacun a sa version.

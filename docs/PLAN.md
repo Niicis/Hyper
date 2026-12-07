@@ -71,6 +71,14 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - ~~des bonus de niveau simples (PV, dégâts, vitesse, recharge), pour qu'une longue partie propose
     toujours des cartes~~ (étape 72 : carte « Général », bonus cumulables).
   - L'élément Ombre : **reporté au peaufinage** (décision du 01/12/2026).
+  4e monde, **le Volcan** (demande du 07/12/2026) :
+  - [x] la structure (11 salles, PV et expérience × 2,5) et le décor du Volcan (étape 237) ;
+  - [x] les ennemis du Volcan et son mini-boss (étape 238 : Molosse de lave, Pyromancien, Squelette calciné,
+    Titan de magma) ;
+  - [x] le boss du Volcan, le Roi des cendres : son modèle et ses 4 attaques (étape 239 : Marteau de forge
+    et sa fissure de lave, Pluie de météores et ses rochers, Charge du titan qui l'assomme contre un mur,
+    Souffle ardent) ;
+  - [ ] sa seconde phase : 3 attaques de plus (Marée de lave, Geysers en spirale, Cœur en fusion).
   (Étape 16 : 2 nouveaux objets, le mini-boss s'énerve, des emojis pour les sorts et objets.)
 - ~~Progression entre les parties : l'Essence (monnaie permanente) et la Collectionneuse (débloquer
   armes, sorts et objets).~~ (étape 15)
@@ -149,6 +157,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Piliers du Glacier en colonnes gelées plus hautes ; fontaines de soin plus belles (étape 233).
   - [x] Fouet de l'Osa : bonus et soin aussi pour tous les alliés présents (étape 234).
   - [x] 5 nouvelles tenues du héros et onglet « Sapologie » chez Zango pour en changer gratuitement (étape 235).
+  - [x] Nuage de Kirin un peu transparent et plus haut ; ses dégâts et ses soins divisés par 2 ; dégâts des
+    ennemis +3 % par salle traversée au lieu de +2 % (étape 236).
   - [x] Compteur d'images par seconde (option du menu Pause) pour mesurer la fluidité (étape 301).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
@@ -203,6 +213,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   de la salle (étape 313).
 - [x] Bug des ennemis « dehors et invincibles » trouvé et corrigé : les doublures des joueurs déclenchaient
   les portails du serveur (étape 314).
+- [x] Le Volcan de Noé en coop : frappes, météores, rochers, fissures, explosions (étape 315).
+- [x] Statuts des ennemis communs à tous les joueurs, dégâts des malus comptés une fois (étape 316).
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

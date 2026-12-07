@@ -3,7 +3,8 @@
 # la carte (AmeliorationKirin.appliquer) ; il flotte au-dessus de lui et le suit en douceur.
 # - Les orbes d'eau du joueur s'envolent vers lui (voir OrbeEau) : chaque orbe arrivée le fait
 #   grossir (le nombre d'orbes est écrit au milieu du nuage).
-# - Dès « orbes_pour_pluie » orbes, il pleut : le joueur est soigné chaque seconde.
+# - Dès « orbes_pour_pluie » orbes, il pleut : le joueur est soigné toutes les « intervalle_pluie »
+#   secondes.
 # - À « orbes_premier_foudroiement » orbes, puis toutes les « orbes_entre_foudroiements », il
 #   FOUDROIE : un gros éclair bleu tombe là où il touchera le plus d'ennemis (large zone).
 #   S'il n'y a aucun ennemi à toucher, le foudroiement attend le prochain ennemi.
@@ -20,13 +21,18 @@ extends Node3D
 enum Etat { PRET, FORMATION, DISSIPATION, ATTENTE }
 
 const NOM_NOEUD: String = "NuageKirin"
-const COULEUR_NUAGE: Color = Color(0.1, 0.1, 0.15)
+# Le nuage est un peu TRANSPARENT (alpha 0,55, étape 236) : on voit le terrain à travers.
+const COULEUR_NUAGE: Color = Color(0.1, 0.1, 0.15, 0.55)
 const COULEUR_FOUDRE: Color = Color(0.35, 0.65, 1.0)
 const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 const COULEUR_PLUIE: Color = Color(0.6, 0.8, 1.0, 0.5)
-# Sa place par rapport au joueur : 5,5 m au-dessus, et un peu vers le haut de l'écran (-z),
+# Sa place par rapport au joueur : au-dessus de lui, et un peu vers le haut de l'écran (-z),
 # pour ne jamais cacher le joueur à la caméra (qui le regarde depuis le bas de l'écran).
-const DECALAGE: Vector3 = Vector3(0.0, 5.5, -0.6)
+# Étape 236 : plus haut, pour mieux voir le terrain autour du joueur. Téléphone debout
+# (portrait) : la caméra voit bien plus haut, le nuage monte donc à 8 m (et 2,5 m vers le
+# haut de l'écran) ; écran large : 6 m (plus haut, il sortirait de l'écran).
+const DECALAGE: Vector3 = Vector3(0.0, 6.0, -0.6)
+const DECALAGE_PORTRAIT: Vector3 = Vector3(0.0, 8.0, -2.5)
 # Rapidité avec laquelle il suit le joueur (petit = il traîne derrière lui).
 const DOUCEUR: float = 2.5
 # Plus loin que ça (le joueur est passé dans une autre salle), il le rejoint d'un coup.
@@ -37,8 +43,6 @@ const TAILLE_PAR_ORBE: float = 0.05
 const DUREE_DISSIPATION: float = 1.5
 # Temps minimal (s) entre deux foudroiements (s'il en a plusieurs à lancer).
 const INTERVALLE_FOUDROIEMENTS: float = 0.6
-# Épaisseur du contour (style toon) des bouffées : elles sont agrandies, il grossit avec elles.
-const EPAISSEUR_CONTOUR: float = 0.035
 # Les « bouffées » (des boules) qui forment le nuage : x, y, z et rayon, en mètres, à la taille 1.
 const BOUFFEES: Array = [
 	Vector4(0.0, 0.15, 0.0, 0.65),
@@ -167,7 +171,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _place_voulue() -> Vector3:
-	return joueur.global_position + DECALAGE
+	var decalage := DECALAGE_PORTRAIT if Ecran.portrait else DECALAGE
+	return joueur.global_position + decalage
 
 
 func _suivre_le_joueur(delta: float) -> void:
@@ -190,18 +195,19 @@ func _animer(delta: float) -> void:
 	materiau.emission_energy_multiplier = eclat * 2.5
 
 
-# La pluie (assez d'orbes) : un soin chaque seconde.
+# La pluie (assez d'orbes) : un soin toutes les « intervalle_pluie » secondes.
 func _faire_pleuvoir(delta: float) -> void:
 	if orbes < reglages.orbes_pour_pluie:
 		return
 	if not pluie.emitting:
 		pluie.emitting = true
 	temps_soin += delta
-	while temps_soin >= 1.0:
-		temps_soin -= 1.0
+	var intervalle := maxf(reglages.intervalle_pluie, 0.1)
+	while temps_soin >= intervalle:
+		temps_soin -= intervalle
 		# Le « +PV » vert seulement si le joueur n'avait pas déjà toute sa vie.
 		var blesse := joueur.points_de_vie.actuels < joueur.points_de_vie.maximum
-		var rendu := joueur.soigner(reglages.soin_pluie_par_seconde)
+		var rendu := joueur.soigner(reglages.soin_pluie)
 		if blesse and rendu > 0.0:
 			ChiffreDegats.afficher(joueur, rendu, COULEUR_SOIN)
 
@@ -292,6 +298,7 @@ func _commencer_formation() -> void:
 	temps_soin = 0.0
 	taille = 0.0
 	_replacer_les_bouffees(1.0)
+	materiau.albedo_color = COULEUR_NUAGE
 	etiquette.text = "0 / %d" % reglages.orbes_max
 	etiquette.visible = true
 	global_position = _place_voulue()
@@ -312,6 +319,8 @@ func _dissiper(delta: float) -> void:
 	var avancee := clampf(1.0 - temps_restant / DUREE_DISSIPATION, 0.0, 1.0)
 	corps.scale = Vector3(taille, taille * 0.75, taille * 0.6) * (1.0 - avancee)
 	_replacer_les_bouffees(1.0 + avancee)
+	# Il s'efface en même temps.
+	materiau.albedo_color.a = COULEUR_NUAGE.a * (1.0 - avancee)
 	eclat = maxf(eclat - delta * 3.0, 0.0)
 	materiau.emission_energy_multiplier = eclat * 2.5
 	if temps_restant > 0.0:
@@ -336,11 +345,14 @@ func _construire() -> void:
 	add_child(corps)
 	materiau = StandardMaterial3D.new()
 	materiau.albedo_color = COULEUR_NUAGE
+	# Transparent (le rendu « Compatibility » du web demande la transparence dans le matériau).
+	materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	# La lueur bleue (éteinte) qui s'allume un instant quand il foudroie.
 	materiau.emission_enabled = true
 	materiau.emission = COULEUR_FOUDRE
 	materiau.emission_energy_multiplier = 0.0
-	StyleToon.habiller(materiau, EPAISSEUR_CONTOUR)
+	# Style toon SANS contour : la coque noire du contour se verrait à travers le nuage.
+	StyleToon.rendre_toon(materiau)
 	var boule := SphereMesh.new()
 	boule.radius = 1.0
 	boule.height = 2.0

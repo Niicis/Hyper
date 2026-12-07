@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://de2qbfyf0rlf0"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/golem_magma.glb"
+echelle = 0.95
+moment_du_coup = 0.45
+anim_repos = "Idle"
+anim_marche = "Walking"
+anim_course = "Running"
+anim_roulade = ""
+anim_touche = ""
+anim_mort = "Death"
+anim_sort = "Punch"
+anim_apparition = "Jump"
+anim_taille = "Punch"
+anim_balayage = "Punch"
+anim_estoc = "Punch"
+anim_tournoiement = "Punch"
+anim_lancer = "Punch"
+anim_ecrasement = "Punch"

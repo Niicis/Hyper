@@ -481,7 +481,8 @@ func _noeud_ajoute(noeud: Node) -> void:
 	if noeud is OndeDeChoc:
 		(noeud as OndeDeChoc).groupe_cibles = &"aucun"
 	var cercle_seul := noeud is CercleApparition and not noeud.get_parent() is Ennemi
-	if noeud is OndeDeChoc or noeud is ZoneMaudite or cercle_seul:
+	var effet_volcan := noeud is FrappeAuSol or noeud is FissureLave
+	if noeud is OndeDeChoc or noeud is ZoneMaudite or cercle_seul or effet_volcan:
 		_serveur_annoncer_effet.call_deferred(noeud)
 
 
@@ -506,6 +507,23 @@ func _serveur_annoncer_effet(noeud: Node3D) -> void:
 		d["rayon"] = zone.rayon
 		d["delai"] = zone.delai
 		d["couleur"] = zone.couleur
+	elif noeud is FrappeAuSol:
+		# Frappe au sol, météore, explosion : le serveur calcule les coups (sur les doublures), les
+		# téléphones n'en montrent qu'une copie sans dégâts (avertissement, impact, rocher).
+		var frappe := noeud as FrappeAuSol
+		sorte = "meteore" if noeud is MeteoreVolcan else "frappe"
+		d["reglages"] = Vector4(frappe.rayon, frappe.delai, frappe.attente, 1.0 if frappe.secousse else 0.0)
+		d["couleur"] = frappe.couleur
+		if noeud is MeteoreVolcan:
+			d["rocher"] = Vector2((noeud as MeteoreVolcan).duree_rocher, (noeud as MeteoreVolcan).rayon_rocher)
+	elif noeud is FissureLave:
+		# La fissure de lave pose des Brûlures : chaque téléphone la calcule sur son héros.
+		var fissure := noeud as FissureLave
+		sorte = "fissure"
+		d["ou"] = fissure.global_transform
+		d["element"] = fissure.element.resource_path if fissure.element != null else ""
+		d["reglages"] = Vector4(fissure.longueur, fissure.largeur, fissure.duree, fissure.intervalle)
+		d["cumuls"] = fissure.cumuls
 	else:
 		var cercle := noeud as CercleApparition
 		sorte = "cercle"
@@ -564,8 +582,14 @@ func _serveur_envoyer_ennemis() -> void:
 		var menace := ennemi.etat == Ennemi.Etat.PREPARATION or ennemi.etat == Ennemi.Etat.ACTIVE
 		if menace and ennemi.attaque_en_cours != null:
 			chemin_attaque = ennemi.attaque_en_cours.resource_path
+		# Ses statuts (communs à tous les joueurs) : [chemin, cumuls, temps restant].
+		var statuts_vrai: Array = []
+		for valeur in ennemi.statuts.actifs.values():
+			var actif := valeur as Statuts.StatutActif
+			statuts_vrai.append([actif.statut.resource_path, actif.cumuls, actif.temps_restant])
 		liste.append([ennemi.get_meta(&"id_reseau"), ennemi.scene_file_path, ennemi.global_position,
-			ennemi.rotation.y, ennemi.velocity, vie.actuels, vie.maximum, int(ennemi.etat), chemin_attaque])
+			ennemi.rotation.y, ennemi.velocity, vie.actuels, vie.maximum, int(ennemi.etat), chemin_attaque,
+			statuts_vrai])
 	# Les tirs ennemis (vers les joueurs), pour qu'on les voie arriver.
 	var projectiles: Array = []
 	for noeud in get_tree().get_nodes_in_group(Projectile.GROUPE):
@@ -588,11 +612,12 @@ func envoyer_degats(montant: float, id_ennemi: int) -> void:
 		_serveur_degats.rpc_id(1, id_ennemi, montant)
 
 
-func envoyer_statut(ennemi: Ennemi, statut: Statut, element: Element, cumuls: int, duree_en_plus: float) -> void:
+func envoyer_statut(ennemi: Ennemi, statut: Statut, element: Element, cumuls: int, duree_en_plus: float,
+		facteur: float) -> void:
 	if est_connecte():
 		var chemin_element := element.resource_path if element != null else ""
 		_serveur_statut.rpc_id(1, int(ennemi.get_meta(&"id_reseau", 0)), statut.resource_path,
-			chemin_element, cumuls, duree_en_plus)
+			chemin_element, cumuls, duree_en_plus, facteur)
 
 
 func envoyer_etourdissement(ennemi: Ennemi) -> void:
@@ -670,12 +695,15 @@ func _serveur_degats(id_ennemi: int, montant: float) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func _serveur_statut(id_ennemi: int, chemin_statut: String, chemin_element: String, cumuls: int,
-		duree_en_plus: float) -> void:
+		duree_en_plus: float, facteur: float) -> void:
 	var vrai := _vrai_ennemi(id_ennemi)
 	var statut := load(chemin_statut) as Statut
 	if vrai != null and statut != null:
 		var element := load(chemin_element) as Element if not chemin_element.is_empty() else null
 		vrai.statuts.appliquer(statut, vrai.dernier_attaquant, element, cumuls, duree_en_plus)
+		var actif := vrai.statuts.actifs.get(statut.tag) as Statuts.StatutActif
+		if actif != null:
+			actif.facteur_source = facteur
 
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -830,6 +858,7 @@ func _mettre_a_jour_miroir(miroir: Ennemi, d: Array) -> void:
 	if etat_serveur != miroir.etat and etat_serveur != Ennemi.Etat.MORT and attaque_prete:
 		miroir.etat = etat_serveur
 		miroir.temps_dans_etat = 0.0
+	miroir.statuts.synchroniser(d[9] as Array)
 
 
 func _retirer_absents(images: Dictionary, vus: Dictionary) -> void:
@@ -869,6 +898,36 @@ func _effet_pose(endroit: String, sorte: String, d: Dictionary) -> void:
 		zone.delai = float(d["delai"])
 		zone.couleur = d["couleur"] as Color
 		effet = zone
+	elif sorte == "frappe" or sorte == "meteore":
+		var frappe: FrappeAuSol = MeteoreVolcan.new() if sorte == "meteore" else FrappeAuSol.new()
+		var reglages := d["reglages"] as Vector4
+		frappe.rayon = reglages.x
+		frappe.delai = reglages.y
+		frappe.attente = reglages.z
+		frappe.secousse = reglages.w > 0.5
+		frappe.couleur = d["couleur"] as Color
+		if sorte == "meteore":
+			var rocher := d["rocher"] as Vector2
+			(frappe as MeteoreVolcan).duree_rocher = rocher.x
+			(frappe as MeteoreVolcan).rayon_rocher = rocher.y
+		# (Sans attaque : la copie ne touche personne.)
+		frappe.top_level = true
+		frappe.position = d["lieu"] as Vector3
+		salle.add_child(frappe)
+		return
+	elif sorte == "fissure":
+		var fissure := FissureLave.new()
+		fissure.element = load(str(d["element"])) as Element if not str(d["element"]).is_empty() else null
+		var reglages := d["reglages"] as Vector4
+		fissure.longueur = reglages.x
+		fissure.largeur = reglages.y
+		fissure.duree = reglages.z
+		fissure.intervalle = reglages.w
+		fissure.cumuls = int(d["cumuls"])
+		fissure.top_level = true
+		fissure.transform = d["ou"] as Transform3D
+		salle.add_child(fissure)
+		return
 	else:
 		effet = CercleApparition.creer(d["couleur"] as Color, float(d["duree"]))
 	salle.add_child(effet)
@@ -1132,6 +1191,9 @@ func _ennemi_vaincu(endroit: String, id: int, tueur: int, experience: float, mon
 		# miroir disparaissent. Puis le miroir tombe comme un vrai (sans récompense : elle suit).
 		if tueur == multiplayer.get_unique_id() and not joueur.est_mort:
 			joueur.notifier_ennemi_vaincu(vaincu)
+		else:
+			# (Ses statuts n'éclatent que chez celui qui l'a vaincu, pas chez chaque joueur.)
+			vaincu.statuts.vider()
 		vaincu.points_de_vie.relais = Callable()
 		vaincu.points_de_vie.actuels = 0.0
 		vaincu.points_de_vie.mort.emit()

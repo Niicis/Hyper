@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Foudroiement"
-degats = 200.0
+degats = 100.0
 categorie = &"foudre"
 recul = 0.0
 facteur_ressenti = 0.6

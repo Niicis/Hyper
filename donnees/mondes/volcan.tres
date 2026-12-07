@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="Monde" format=3 uid="uid://c6s1u4u8mx3r1"]
+
+[ext_resource type="Script" uid="uid://bguahbqs61wvt" path="res://systemes/partie/monde.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="2_type_salle"]
+[ext_resource type="Resource" uid="uid://bixtf5eidnccp" path="res://donnees/salles/volcan/combat.tres" id="3_combat"]
+[ext_resource type="Resource" uid="uid://b8g7kkklbh6x2" path="res://donnees/salles/volcan/combat_difficile.tres" id="4_combat_difficile"]
+[ext_resource type="Resource" uid="uid://c21aaqqpa6lbl" path="res://donnees/salles/fontaine.tres" id="5_fontaine"]
+[ext_resource type="Resource" uid="uid://bdaw60bwue5f7" path="res://donnees/salles/volcan/tresor.tres" id="6_tresor"]
+[ext_resource type="Resource" uid="uid://df71axf6rvsc0" path="res://donnees/salles/volcan/combat_dore.tres" id="8_combat_dore"]
+[ext_resource type="Resource" uid="uid://36wpdqxnm2a8" path="res://donnees/salles/volcan/boss.tres" id="7_boss"]
+[ext_resource type="PackedScene" uid="uid://dwk8sh6miqp5a" path="res://acteurs/ennemis/titan_magma.tscn" id="20_mini_boss"]
+[ext_resource type="Resource" uid="uid://n6873hm5ob0k" path="res://donnees/decors/volcan.tres" id="30_decor"]
+[ext_resource type="Resource" uid="uid://dhmycw1pwwma2" path="res://donnees/ambiances/volcan.tres" id="31_ambiance"]
+
+[sub_resource type="StandardMaterial3D" id="Materiau_sol"]
+albedo_color = Color(0.2, 0.16, 0.15, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Materiau_murs"]
+albedo_color = Color(0.15, 0.09, 0.08, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Materiau_obstacles"]
+albedo_color = Color(0.25, 0.12, 0.08, 1)
+roughness = 0.8
+
+[sub_resource type="ProceduralSkyMaterial" id="Ciel_volcan"]
+sky_top_color = Color(0.12, 0.04, 0.04, 1)
+sky_horizon_color = Color(0.45, 0.15, 0.06, 1)
+ground_bottom_color = Color(0.06, 0.03, 0.03, 1)
+ground_horizon_color = Color(0.45, 0.15, 0.06, 1)
+
+[sub_resource type="Sky" id="Sky_volcan"]
+sky_material = SubResource("Ciel_volcan")
+
+[sub_resource type="Environment" id="Environnement_volcan"]
+background_mode = 2
+sky = SubResource("Sky_volcan")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[resource]
+script = ExtResource("1_script")
+nom = "Le Volcan"
+nombre_salles = 11
+type_premiere_salle = ExtResource("5_fontaine")
+types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine"), ExtResource("6_tresor"), ExtResource("8_combat_dore")])
+type_boss = ExtResource("7_boss")
+mini_boss = ExtResource("20_mini_boss")
+multiplicateur_vie_ennemis = 2.5
+multiplicateur_experience = 2.5
+materiau_sol = SubResource("Materiau_sol")
+materiau_murs = SubResource("Materiau_murs")
+materiau_obstacles = SubResource("Materiau_obstacles")
+environnement = SubResource("Environnement_volcan")
+couleur_lumiere = Color(1, 0.8, 0.65, 1)
+decor = ExtResource("30_decor")
+ambiance = ExtResource("31_ambiance")

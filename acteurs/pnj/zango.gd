@@ -60,7 +60,7 @@ func _quand_monde_choisi(index: int) -> void:
 		var fois := monde.multiplicateur_vie_ennemis * Salle.FACTEUR_VIE_ENNEMIS
 		var note := "Les ennemis ordinaires ont %s fois leurs PV de base ici, puis +5 %% par salle " \
 			% String.num(fois, 2) + "traversée. Boss : PV fixes (déjà comptés). " \
-			+ "Les dégâts de tous montent de 2 % par salle traversée."
+			+ "Les dégâts de tous montent de 3 % par salle traversée."
 		if monde.multiplicateur_experience != 1.0:
 			note += " Ici, l'expérience est multipliée par %s (déjà comptée)." \
 				% String.num(monde.multiplicateur_experience, 1)

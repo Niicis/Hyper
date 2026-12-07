@@ -53,7 +53,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "La difficulté"
 icone = ""
-texte = "Chaque salle traversée donne +5 % de PV aux ennemis et +2 % à leurs dégâts (boss compris), et un ennemi de plus par vague toutes les 4 salles. Tous les ennemis ont 10 % de PV en plus, et les boss (mini-boss et M le Maudit compris) 20 % de plus. Les PV des ennemis sont aussi multipliés selon le monde (× 1,5 au Glacier, × 2 dans la Crypte), tout comme l'expérience qu'ils donnent (× 1,5 au Glacier, × 2 dans la Crypte)."
+texte = "Chaque salle traversée donne +5 % de PV aux ennemis et +3 % à leurs dégâts (boss compris), et un ennemi de plus par vague toutes les 4 salles. Tous les ennemis ont 10 % de PV en plus, et les boss (mini-boss et M le Maudit compris) 20 % de plus. Les PV des ennemis sont aussi multipliés selon le monde (× 1,5 au Glacier, × 2 dans la Crypte, × 2,5 dans le Volcan), tout comme l'expérience qu'ils donnent (mêmes nombres)."
 
 [sub_resource type="Resource" id="Entree_6"]
 script = ExtResource("2_entree")
@@ -165,7 +165,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Boss du monde"
 icone = "👑"
-texte = "Après 8 salles dans les Ruines (11 dans le Glacier et la Crypte), une seule porte mène au boss. Sa mort termine la salle : ses créatures tombent avec lui, un coffre de statistique t'offre un bonus général au choix, et un portail mène au monde suivant."
+texte = "Après 8 salles dans les Ruines (11 dans le Glacier, la Crypte et le Volcan), une seule porte mène au boss. Sa mort termine la salle : ses créatures tombent avec lui, un coffre de statistique t'offre un bonus général au choix, et un portail mène au monde suivant."
 
 [sub_resource type="Resource" id="Entree_22"]
 script = ExtResource("2_entree")
@@ -335,7 +335,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Sonné"
 icone = ""
-texte = "Posé par l'objet Œil du cyclone (un ennemi que tu déplaces et qui heurte un mur ou un autre ennemi) et par l'amélioration Tourbillon de vent 2 (attaque chargée de vent) : l'ennemi ne bouge plus pendant 0,5 s. Contrairement à Étourdi, il n'empêche pas d'être étourdi ensuite."
+texte = "Posé par l'objet Œil du cyclone (un ennemi que tu déplaces et qui heurte un mur ou un autre ennemi) et par l'amélioration Tourbillon de vent 2 (attaque chargée de vent) : l'ennemi ne bouge plus pendant 0,5 s. Contrairement à Étourdi, il n'empêche pas d'être étourdi ensuite. Le Roi des cendres est sonné 2 s s'il heurte un mur ou un rocher en chargeant."
 
 [sub_resource type="Resource" id="Entree_42"]
 script = ExtResource("2_entree")
@@ -412,14 +412,14 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Kirin"
 icone = "🐉"
-texte = "1re carte des 💧⚡ Aquafulgur (proposée seule). Tes orbes d'eau s'envolent et forment au-dessus de toi un énorme NUAGE NOIR, qui te suit et grossit avec chaque orbe (35 au plus ; le nombre est écrit au milieu). Dès 10 orbes, il PLEUT : +5 PV par seconde jusqu'à la fin du nuage. À 15 orbes, puis à 20, 25, 30 et 35, le nuage FOUDROIE : un gros éclair bleu tombe là où il touchera le plus d'ennemis, 200 dégâts et 1 charge de foudre à chaque ennemi de la zone (s'il n'y a personne, il attend le prochain ennemi). Après son 5e foudroiement, il se dissipe. Un nouveau nuage ne peut se former que 30 s plus tard : en attendant, tes orbes d'eau restent au sol, normales."
+texte = "1re carte des 💧⚡ Aquafulgur (proposée seule). Tes orbes d'eau s'envolent et forment au-dessus de toi un énorme NUAGE NOIR, qui te suit et grossit avec chaque orbe (35 au plus ; le nombre est écrit au milieu). Dès 10 orbes, il PLEUT : +5 PV toutes les 2 secondes jusqu'à la fin du nuage. À 15 orbes, puis à 20, 25, 30 et 35, le nuage FOUDROIE : un gros éclair bleu tombe là où il touchera le plus d'ennemis, 100 dégâts et 1 charge de foudre à chaque ennemi de la zone (s'il n'y a personne, il attend le prochain ennemi). Après son 5e foudroiement, il se dissipe. Un nouveau nuage ne peut se former que 30 s plus tard : en attendant, tes orbes d'eau restent au sol, normales."
 
 [sub_resource type="Resource" id="Entree_56"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Kirin 2"
 icone = "🐉"
-texte = "2e carte des 💧⚡ Aquafulgur (après Kirin, proposée seule). Ton nuage de Kirin devient plus grand et plus fort : il peut contenir 50 orbes au lieu de 35, donc il foudroie 8 fois (à 15, 20, 25, 30, 35, 40, 45 et 50 orbes) avant de se dissiper. Ses foudroiements font 300 dégâts (au lieu de 200) et sa pluie soigne 10 PV par seconde (au lieu de 5)."
+texte = "2e carte des 💧⚡ Aquafulgur (après Kirin, proposée seule). Ton nuage de Kirin devient plus grand et plus fort : il peut contenir 50 orbes au lieu de 35, donc il foudroie 8 fois (à 15, 20, 25, 30, 35, 40, 45 et 50 orbes) avant de se dissiper. Ses foudroiements font 150 dégâts (au lieu de 100) et sa pluie soigne 10 PV toutes les 2 secondes (au lieu de 5)."
 
 [sub_resource type="Resource" id="Entree_51"]
 script = ExtResource("2_entree")
@@ -508,10 +508,24 @@ texte = "Chez Zango le Dozo, onglet Sapologie : 6 tenues au choix, gratuites, ga
 [sub_resource type="Resource" id="Entree_69"]
 script = ExtResource("2_entree")
 categorie = "Les bases"
+titre = "Les mondes"
+icone = "🌋"
+texte = "Une partie traverse quatre mondes, chacun gardé par son boss : les Ruines (8 salles), le Glacier, la Crypte puis le Volcan (11 salles chacun). Le Volcan (4e monde) : basalte, cristaux de magma, flaques de lave et braises qui volent. Ses ennemis sont les plus solides (PV × 2,5) et rapportent le plus d'expérience (× 2,5). Ils brûlent : le Molosse de lave bondit et mord, le Pyromancien lance des boules de lave qui explosent, et le Squelette calciné EXPLOSE à sa mort (un disque orange se remplit au sol : éloignez-vous ou roulez). Son explosion blesse aussi les autres ennemis : achevez-le au milieu d'eux ! Mini-boss : le Titan de magma (énervé, il fait trembler le sol et appelle des Squelettes calcinés). Son boss : le Roi des cendres (voir sa fiche, dans « Salles »)."
+
+[sub_resource type="Resource" id="Entree_70"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Le Roi des cendres"
+icone = "👑"
+texte = "Le boss du Volcan, un géant d'obsidienne et de lave armé d'un marteau de forge. Marteau de forge (de près) : il frappe le sol devant lui, et une fissure de lave reste 6 s : elle pose des Brûlures à qui marche dessus (roule pour la franchir). Pluie de météores : 5 cercles rouges au sol, dont un sous toi ; les météores tombent 1,5 s plus tard et laissent des rochers pendant 8 s, qui arrêtent les projectiles et sa charge. Charge du titan (de loin) : il fonce en ligne droite ; s'il heurte un mur ou un rocher, il est Sonné 2 s. Souffle ardent : un cône de flammes devant lui, qui pose 5 Brûlures d'un coup. À la moitié de sa vie, il s'énerve et va plus vite."
+
+[sub_resource type="Resource" id="Entree_71"]
+script = ExtResource("2_entree")
+categorie = "Les bases"
 titre = "Coop (essai)"
 texte = "Jusqu'à 3 joueurs, chacun sur son appareil (Pause > Options > Coop). Le premier connecté est l'hôte : il lance la partie et choisit les portes, tout le monde le suit. Les ennemis sont les mêmes pour tous (calculés par le serveur) ; à plusieurs, ils ont plus de vie et sont plus nombreux. Chaque ennemi vaincu donne son expérience et son or à TOUS (chacun garde son or). À 0 PV, tu tombes à terre : un allié qui reste 3 s à côté de toi te relève avec 30 % de ta vie. Si toute l'équipe est à terre, la partie est perdue."
 
 [resource]
 script = ExtResource("1_lexique")
 elements = Array[ExtResource("3_element")]([ExtResource("4_feu"), ExtResource("5_foudre"), ExtResource("6_vent"), ExtResource("7_eau"), ExtResource("9_vents_ardents"), ExtResource("10_njord"), ExtResource("11_aquafulgur"), ExtResource("12_supersub"), ExtResource("13_plasma")])
-entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_58"), SubResource("Entree_59"), SubResource("Entree_15"), SubResource("Entree_54"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_52"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_68"), SubResource("Entree_31"), SubResource("Entree_55"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_53"), SubResource("Entree_41"), SubResource("Entree_42"), SubResource("Entree_43"), SubResource("Entree_44"), SubResource("Entree_45"), SubResource("Entree_46"), SubResource("Entree_47"), SubResource("Entree_66"), SubResource("Entree_67"), SubResource("Entree_48"), SubResource("Entree_49"), SubResource("Entree_50"), SubResource("Entree_56"), SubResource("Entree_51"), SubResource("Entree_57"), SubResource("Entree_60"), SubResource("Entree_61"), SubResource("Entree_62"), SubResource("Entree_63"), SubResource("Entree_64"), SubResource("Entree_65"), SubResource("Entree_69")])
+entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_69"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_58"), SubResource("Entree_59"), SubResource("Entree_15"), SubResource("Entree_54"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_70"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_52"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_68"), SubResource("Entree_31"), SubResource("Entree_55"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_53"), SubResource("Entree_41"), SubResource("Entree_42"), SubResource("Entree_43"), SubResource("Entree_44"), SubResource("Entree_45"), SubResource("Entree_46"), SubResource("Entree_47"), SubResource("Entree_66"), SubResource("Entree_67"), SubResource("Entree_48"), SubResource("Entree_49"), SubResource("Entree_50"), SubResource("Entree_56"), SubResource("Entree_51"), SubResource("Entree_57"), SubResource("Entree_60"), SubResource("Entree_61"), SubResource("Entree_62"), SubResource("Entree_63"), SubResource("Entree_64"), SubResource("Entree_65"), SubResource("Entree_71")])

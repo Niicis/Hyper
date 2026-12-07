@@ -352,7 +352,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Kirin (refait à l'étape 216) : `AmeliorationKirin` (réglages seuls ; Kirin 2 = même classe aux réglages plus
   forts : la DERNIÈRE carte prise règle le nuage), `appliquer()` ajoute au joueur le nœud `NuageKirin`
   (`acteurs/effets/nuage_kirin.gd`, `top_level`, `NuageKirin.de(joueur)`, états PRET / FORMATION / DISSIPATION /
-  ATTENTE). Une `OrbeEau` demande `accueillir_orbe()` dans son `_ready()` (place gardée : `orbes_en_vol`), vole
+  ATTENTE ; étape 236 : transparent sans contour, `DECALAGE_PORTRAIT` si `Ecran.portrait`, pluie = `soin_pluie`
+  toutes les `intervalle_pluie` s). Une `OrbeEau` demande `accueillir_orbe()` dans son `_ready()` (place gardée : `orbes_en_vol`), vole
   (`OrbeEau.nuage` non nul), puis `recevoir_orbe()` (ou `orbe_perdue()` si elle disparaît en route) ; une orbe
   en vol n'est ni ramassée, ni capturée (Typhon), ni explosée. Foudroiement : `donnees/attaques/foudroiement.tres`
   (dégâts remplacés par `degats_foudroiement`), sur l'ennemi qui a le plus de voisins dans `rayon_foudroiement`.
@@ -491,6 +492,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Étape 314 : les doublures (`JoueurDistant`) sont dans le groupe `joueur` sur le serveur : tout ce qui réagit
   à un corps du groupe `joueur` doit les ignorer (`Portail` le fait ; fontaines et interactifs testent
   `is Joueur`), sinon le serveur agit de lui-même (il changeait de salle tout seul).
+  Étape 315 : effets du Volcan : `FrappeAuSol` (et `MeteoreVolcan`, `ExplosionCalcinee`) recopiés SANS attaque sur
+  les téléphones (le serveur calcule les coups sur les doublures) ; `FissureLave` recopiée avec son élément (le
+  téléphone pose les Brûlures sur son héros) ; un miroir de `SqueletteCalcine` n'explose pas (`miroir`).
+  Étape 316 : statuts des ennemis COMMUNS : `Statuts.appliquer` sur un miroir envoie TOUT statut au serveur
+  (`Reseau.envoyer_statut`, avec la durée et la force `facteur_source` du joueur) ; le serveur additionne, compte
+  les dégâts des malus (`Statuts._degats_en_coop`) et n'éclate pas (le téléphone qui pose le dernier cumul le
+  fait) ; l'état des statuts part avec l'état des ennemis → `Statuts.synchroniser()` sur chaque miroir.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.
@@ -528,6 +536,24 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Geste.INVOCATION` / `ECRASEMENT` posés à la main (`geste = 7` / `6`) sur les invocations et ondes.
   Armes à part : `DescriptionModele.objet_main_droite` / `objet_main_gauche` (BoneAttachment3D sur
   `os_main_*`), `objet_tete` (sur `os_tete`). Les fichiers chargés sont gardés dans `ModeleAnime._scenes_chargees`.
+- 4e monde, le Volcan (étape 237) : `donnees/mondes/volcan.tres`, salles `donnees/salles/volcan/`, décor
+  `donnees/decors/volcan.tres` (palette `palette_volcan.png` + kit en plus `modeles/kaykit/volcan/pieces_volcan.glb`,
+  texture `texture_volcan.png`, faits par `outils/decor/construire_volcan.py`), ambiance `volcan.tres` (braises
+  `niveaux/ambiances/braises.tscn`). Dernier monde de la partie (`partie.tscn`, liste aussi chez Zango et dans
+  `verifier_decor.gd`). Ennemis (étape 238) : `molosse_lave.tscn`, `pyromancien.tscn` (projectile `boule_de_feu.tscn`
+  + `rayon_explosion`), `squelette_calcine.tscn` (`SqueletteCalcine` : `_mourir()` pose une `ExplosionCalcinee`,
+  `acteurs/effets/explosion_calcinee.gd`, hors du groupe des effets, qui touche joueur, alliés ET ennemis ; rien si
+  `s_effondrer()`), mini-boss `titan_magma.tscn` ; modèles par `outils/modeles/preparer_volcan.py`
+  (`loup_lave_texture.png`, `golem_magma.glb`) et `repeindre_textures.py` (`mage_feu`, `squelette_calcine`).
+  Boss (étape 239) : `roi_cendres.tscn` (`RoiDesCendres extends Boss`, `acteurs/ennemis/roi_cendres.gd`, son propre
+  `_choisir_attaque()` ; marteau = `attaque_balayage` + `FissureLave`, charge = `attaque_charge` → `statut_sonne`
+  (Sonné prolongé) si `_heurte_un_mur()` (StaticBody3D de face, après `move_and_slide`), `attaque_meteores` →
+  `MeteoreVolcan` + `RocherMeteore` (StaticBody3D 8 s, groupe des effets), `attaque_souffle` + `scene_souffle`
+  (`souffle_feu.tscn`, héritée de `souffle_vent.tscn`) et `cumuls_en_plus` posés à la main (le joueur les ignore)).
+  Frappe annoncée au sol : `FrappeAuSol` (`acteurs/effets/frappe_au_sol.gd` : `attaque`, `source` → groupe des
+  effets, sinon `multiplicateur`, `attente`, crochet `_pendant_l_annonce()`), base d'`ExplosionCalcinee` et de
+  `MeteoreVolcan`. Modèle `donnees/modeles/roi_cendres.tres` (barbare × 1,75, `barbare_cendres_texture.png`,
+  marteau `modeles/creatures/marteau_forge.glb` fait par `preparer_volcan.py`, `ecrire_objet()` avec émission).
 - Décor des salles : `Monde.decor` (`DecorMonde`, `systemes/visuel/decor_monde.gd`, fiches `donnees/decors/*.tres`)
   → `ConstructeurDecor` (`constructeur_decor.gd`), appelé à la fin de `Monde.habiller()` avant `add_child` :
   pièces des kits (`modeles/kaykit/donjon/pieces_donjon.glb`, `cimetiere/pieces_cimetiere.glb` : un nœud racine

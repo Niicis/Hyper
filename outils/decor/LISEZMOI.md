@@ -23,4 +23,8 @@ python3 outils/decor/construire_kits.py <dossier des packs> <dossier du projet>
   `lueurs(...)` écrit les masques de ce qui brille (`lueurs_*.png`, même grille que les palettes).
 - Les coffres (étape 194) : `python3 outils/decor/construire_coffres.py <dossier des packs> <dossier du projet>`
   écrit `modeles/kaykit/donjon/coffres.glb` et les palettes `palette_midas.png`, `palette_statistique.png`.
+- Le Volcan (étape 237) : `python3 outils/decor/construire_volcan.py <dossier des packs> <dossier du projet>`
+  écrit `palette_volcan.png` + `lueurs_volcan.png` (pièces du donjon) et le kit `modeles/kaykit/volcan/`
+  (`pieces_volcan.glb`, `texture_volcan.png`, `lueurs_volcan.png` : pièces faites en code, dont les dalles
+  fissurées de lave `dalle_lave_a` / `dalle_lave_b`).
 - Après une reconstruction, ouvrir Godot : il réimporte les fichiers (committer les `.import` s'ils changent).

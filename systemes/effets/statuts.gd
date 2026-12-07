@@ -33,6 +33,10 @@ class StatutActif:
 	var etiquette: Label3D
 	# L'effet posé sur le porteur pendant le statut (voir Statut.scene_pendant), ou null.
 	var effet: Node
+	# Coop : sur le serveur, la force des dégâts du joueur qui l'a posé (ses bonus) ; sur un
+	# téléphone, quand il a été posé ici (pour ne pas l'effacer avant que le serveur le connaisse).
+	var facteur_source: float = 1.0
+	var pose_le: int = 0
 
 
 ## Multiplie le nombre de cumuls nécessaires pour déclencher un autre statut
@@ -80,6 +84,7 @@ func appliquer(
 			porteur.add_child(actif.effet)
 	actif.source = source
 	actif.element = element
+	actif.pose_le = Time.get_ticks_msec()
 	actif.temps_restant = (statut.duree + duree_en_plus) * _facteur_duree(source, statut)
 	# Un statut qui s'use (la Fureur) : chaque cumul gagné relance le compte à rebours. Il faut
 	# donc attendre « perte_cumul_intervalle » secondes (3 s) après le dernier gain pour perdre
@@ -108,14 +113,17 @@ func appliquer(
 		_retirer(statut.tag)
 	_mettre_a_jour_textes()
 	statut_applique.emit(statut)
-	# Coop : un statut qui change le comportement d'un ennemi miroir (étourdi, ralenti...) est aussi
-	# posé sur le vrai, au serveur (avec la durée calculée ici, bonus du joueur compris).
-	if porteur is Ennemi and (porteur as Ennemi).miroir and actifs.has(statut.tag):
-		var change_le_comportement := statut.immobilise or statut.facteur_vitesse != 1.0 \
-			or statut.facteur_vitesse_attaque != 1.0
-		if change_le_comportement:
-			var duree := (actifs[statut.tag] as StatutActif).temps_restant
-			Reseau.envoyer_statut(porteur as Ennemi, statut, element, nombre_cumuls, duree - statut.duree)
+	# Coop : tout statut posé sur un ennemi miroir est aussi posé sur le vrai, au serveur (avec la durée
+	# et la force des dégâts calculées ici, bonus du joueur compris) : les statuts des ennemis sont
+	# COMMUNS à tous les joueurs (le serveur les additionne et les renvoie à tous).
+	if porteur is Ennemi and (porteur as Ennemi).miroir:
+		var facteur := 1.0
+		if is_instance_valid(source) and source is Joueur:
+			facteur = (source as Joueur).facteur_degats_indirects \
+				* float((source as Joueur).multiplicateurs_statuts.get(statut.tag, 1.0))
+		var duree_totale := (statut.duree + duree_en_plus) * _facteur_duree(source, statut)
+		Reseau.envoyer_statut(porteur as Ennemi, statut, element, nombre_cumuls,
+			duree_totale - statut.duree, facteur)
 
 
 # Les malus posés par le joueur sur un ennemi peuvent durer plus longtemps :
@@ -276,6 +284,9 @@ func eclater_tout() -> void:
 
 # Un projectile par cumul, autour du porteur (voir lancer_eclats).
 func _eclater(actif: StatutActif) -> void:
+	# Coop : sur le serveur, l'éclatement est fait par le téléphone qui pose le dernier cumul.
+	if get_parent() is Ennemi and Reseau.est_serveur():
+		return
 	if actif.source is Joueur:
 		Exploits.ajouter(Exploits.cle("eclatements_", actif.element))
 	lancer_eclats(actif.statut, actif.source, actif.cumuls)
@@ -400,8 +411,10 @@ func _perd_un_cumul(actif: StatutActif, delta: float) -> bool:
 func _infliger_degats(actif: StatutActif) -> void:
 	# Le personnage qui porte ce composant (notre parent) encaisse les dégâts.
 	var porteur := get_parent()
-	# Coop, sur le serveur : les dégâts des malus sont calculés par les téléphones (sur leurs miroirs).
-	if porteur is Ennemi and Reseau.est_serveur():
+	# Coop : les dégâts des malus des ennemis sont comptés UNE fois, par le serveur (avec la force du
+	# joueur qui les a posés) ; un miroir ne fait que les afficher et prévenir les objets du joueur.
+	if porteur is Ennemi and (Reseau.est_serveur() or (porteur as Ennemi).miroir):
+		_degats_en_coop(actif, porteur as Ennemi)
 		return
 	if porteur.has_method("subir_degats_statut"):
 		var montant := actif.statut.degats_par_seconde * INTERVALLE_DEGATS
@@ -421,6 +434,47 @@ func _infliger_degats(actif: StatutActif) -> void:
 		# Un malus du joueur qui agit sur un ennemi : ses objets peuvent réagir (ex. la Sangsue).
 		if is_instance_valid(actif.source) and actif.source is Joueur and porteur is Ennemi:
 			Objet.notifier_statut_agit(actif.source as Joueur, porteur as Ennemi, actif.statut, montant)
+
+
+func _degats_en_coop(actif: StatutActif, ennemi: Ennemi) -> void:
+	var montant := actif.statut.degats_par_seconde * INTERVALLE_DEGATS
+	if actif.statut.degats_par_cumul:
+		montant *= actif.cumuls
+	if Reseau.est_serveur():
+		var source: Node3D = actif.source if is_instance_valid(actif.source) else null
+		ennemi.subir_degats_statut(montant * actif.facteur_source, actif.statut, source)
+		return
+	if is_instance_valid(actif.source) and actif.source is Joueur:
+		var joueur := actif.source as Joueur
+		montant *= joueur.facteur_degats_indirects * float(joueur.multiplicateurs_statuts.get(actif.statut.tag, 1.0))
+		Objet.notifier_statut_agit(joueur, ennemi, actif.statut, montant)
+	ChiffreDegats.afficher(ennemi, montant, actif.statut.couleur)
+
+
+## Coop (téléphone) : recopie les statuts du vrai ennemi (serveur) sur ce miroir : [chemin du statut,
+## cumuls, temps restant] pour chacun. Sans réaction des objets (ils réagissent quand on pose soi-même).
+## Un statut posé ici il y a moins de 0,6 s est gardé (le serveur ne le connaît peut-être pas encore).
+func synchroniser(etat_serveur: Array) -> void:
+	var vus := {}
+	for donnees: Array in etat_serveur:
+		var statut := load(str(donnees[0])) as Statut
+		if statut == null:
+			continue
+		vus[statut.tag] = true
+		var actif := actifs.get(statut.tag) as StatutActif
+		if actif == null:
+			actif = StatutActif.new()
+			actif.statut = statut
+			actif.temps_avant_degats = INTERVALLE_DEGATS
+			actif.etiquette = _creer_etiquette(statut.couleur)
+			actifs[statut.tag] = actif
+		actif.cumuls = int(donnees[1])
+		actif.temps_restant = float(donnees[2])
+	for tag in actifs.keys():
+		var actif := actifs[tag] as StatutActif
+		if not vus.has(tag) and Time.get_ticks_msec() - actif.pose_le > 600:
+			_retirer(tag)
+	_mettre_a_jour_textes()
 
 
 # Un statut qui soigne (Régénération) : le joueur qui le porte regagne des points de vie.

@@ -42,6 +42,12 @@ numero = 6
 date = "07/12/2026"
 resume = "• Coop (essai) : correctif, la recherche du serveur restait bloquée quand on appuyait sur « Rejoindre » depuis le menu Pause (le jeu en pause arrêtait aussi le réseau)."
 
+[sub_resource type="Resource" id="Resource_maj_7"]
+script = ExtResource("2_mise_a_jour")
+numero = 7
+date = "07/12/2026"
+resume = "• Coop (essai) : au doigt, toucher le champ du pseudo ouvre un clavier DANS le jeu (lettres, chiffres, Maj, Effacer, OK) à la place de la fenêtre du navigateur, qui pouvait rester bloquée."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7")])

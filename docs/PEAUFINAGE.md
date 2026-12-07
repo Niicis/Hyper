@@ -301,5 +301,3 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   revenu au hub.
 - **Coop : ennemis « dehors et invincibles »** : cause trouvée et corrigée à l'étape 314 (les doublures des
   joueurs déclenchaient les portails du serveur). Le filet de sécurité de l'étape 313 reste en place.
-- **Loterie en coop** : le lot « niveaux en plus » ne fait monter que celui qui a tourné la roue (les
-  niveaux devraient être communs).

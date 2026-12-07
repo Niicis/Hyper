@@ -233,7 +233,7 @@ func _invoquer() -> void:
 		# Une à droite, une à gauche, puis de nouveau à droite un peu plus loin...
 		var sens := 1.0 if i % 2 == 0 else -1.0
 		var distance := 2.5 + 1.0 * floorf(i / 2.0)
-		creature.global_position = global_position + cote * sens * distance
+		creature.global_position = _au_sol_le_plus_proche(global_position + cote * sens * distance)
 		creature.reset_physics_interpolation()
 	ChiffreDegats.afficher_texte(self, "%s !" % attaque_invocation.nom, attaque_invocation.couleur)
 

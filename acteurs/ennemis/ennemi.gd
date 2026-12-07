@@ -378,6 +378,15 @@ func _direction_de_fuite(danger: Vector3) -> Vector3:
 	return Vector3.ZERO
 
 
+# Le point du sol (carte de navigation de la salle) le plus proche de ce point : pour poser une
+# créature invoquée à côté de soi sans qu'elle naisse dans un mur (et tombe dans le vide).
+func _au_sol_le_plus_proche(point: Vector3) -> Vector3:
+	var carte := get_world_3d().navigation_map
+	if NavigationServer3D.map_get_regions(carte).is_empty():
+		return point
+	return NavigationServer3D.map_get_closest_point(carte, point)
+
+
 # Y a-t-il de la place dans cette direction ? On regarde si le point situé un peu plus loin
 # est sur la carte de navigation (sinon, c'est un mur ou un pilier).
 func _passage_libre(carte: RID, direction: Vector3) -> bool:

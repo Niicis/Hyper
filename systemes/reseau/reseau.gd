@@ -1241,6 +1241,20 @@ func _ennemi_vaincu(endroit: String, id: int, tueur: int, experience: float, mon
 		joueur.gagner_essence(essence)
 
 
+# De l'expérience gagnée par un seul joueur (lot « niveaux » de la loterie) : les autres la reçoivent
+# aussi, pour que les niveaux restent communs.
+func partager_experience(montant: float) -> void:
+	if est_connecte():
+		_experience_partagee.rpc(montant)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _experience_partagee(montant: float) -> void:
+	var joueur := _joueur()
+	if not multiplayer.is_server() and joueur != null:
+		joueur.experience.gagner(montant)
+
+
 @rpc("authority", "call_remote", "reliable")
 func _perdre_la_partie() -> void:
 	partie_perdue = true

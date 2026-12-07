@@ -191,6 +191,8 @@ func _donner_lot(lot: Dictionary) -> void:
 			for i in nombre_niveaux:
 				montant += experience.necessaire_au_niveau(experience.niveau + i)
 			experience.gagner(montant)
+			# Coop : l'expérience est commune, les autres joueurs la reçoivent aussi.
+			Reseau.partager_experience(montant)
 		Lot.OR:
 			joueur.gagner_or(or_gagne)
 		Lot.MIDAS:

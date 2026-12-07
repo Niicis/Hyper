@@ -503,6 +503,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `if miroir: super(delta); return` (à faire pour TOUT nouvel ennemi qui en a un) ; bouclier du Roi envoyé avec
   l'état des ennemis (`bouclier_actif`) ; `MareeLave` (copie sans dégâts : Brûlures seulement) et `GeyserFeu`
   recopiés.
+  Étape 318 : `Ennemi._au_sol_le_plus_proche(point)` (carte de navigation) pour poser une créature invoquée
+  (Nécromancien, boss) : sans lui, elle pouvait naître dans un mur et tomber (salle bloquée, même en solo) ;
+  `Reseau.partager_experience(montant)` pour toute expérience gagnée par un seul joueur (lot de la loterie).
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

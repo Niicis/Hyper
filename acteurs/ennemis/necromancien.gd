@@ -89,7 +89,7 @@ func _debut_attaque_active() -> void:
 		squelette.add_to_group(groupe_squelettes)
 		get_parent().add_child(squelette)
 		var sens := 1.0 if i % 2 == 0 else -1.0
-		squelette.global_position = global_position + cote * sens * 1.8
+		squelette.global_position = _au_sol_le_plus_proche(global_position + cote * sens * 1.8)
 		squelette.reset_physics_interpolation()
 	ChiffreDegats.afficher_texte(self, "Relève-toi !", attaque_invocation.couleur)
 	# Puis il va se mettre à l'abri (voir Ennemi._commencer_abri).

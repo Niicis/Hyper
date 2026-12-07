@@ -217,6 +217,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [x] Statuts des ennemis communs à tous les joueurs, dégâts des malus comptés une fois (étape 316).
 - [x] Seconde phase du Roi des cendres en coop (bouclier, marée de lave, geysers) ; comportements en plus des
   boss coupés sur les miroirs (étape 317).
+- [x] Partie complète avec deux robots « réalistes » (marche, coffres, personnages, portails, pause, relève) ;
+  correctifs : invocations posées sur le sol, expérience de la loterie partagée (étape 318).
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

@@ -4884,3 +4884,18 @@ protégé ne retire que 100 PV ; aucun ennemi en double sur les téléphones.
 - **`super()` et l'héritage** : un boss « hérite » de l'ennemi de base et ajoute du comportement après
   `super(delta)`. Couper le cerveau du miroir dans l'ennemi de base ne suffit donc pas : chaque boss doit
   aussi s'arrêter là s'il est un miroir.
+
+## Étape 318 : une partie « comme de vrais joueurs » avec deux robots
+
+**Ce qu'on a fait** : deux robots qui jouent comme des joueurs : ils marchent avec les commandes (et
+contournent les obstacles), frappent, roulent, lancent leur sort, ouvrent les coffres, parlent aux
+personnages, choisissent leurs cartes, marchent ensemble dans les portails (vers des types de salles pas
+encore vus), se mettent en pause, et l'un relève l'autre. 39 salles sur 4 mondes. Deux bugs trouvés et
+corrigés : les squelettes invoqués près d'un mur tombaient sous la salle (même en solo : salle bloquée), et
+le lot « niveaux » de la loterie ne faisait monter que celui qui tournait la roue.
+
+**Notions apprises**
+- **La carte de navigation** sait où est le sol : `map_get_closest_point()` donne le point du sol le plus
+  proche. Pratique pour poser une créature sans qu'elle naisse dans un mur.
+- **Un robot plus réaliste trouve plus de bugs** : les robots qui se téléportaient ne voyaient ni les
+  portails, ni les obstacles, ni les invocations près des murs.

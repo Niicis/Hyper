@@ -461,7 +461,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Fouet de l'Osa"
 icone = "🌟"
-texte = "Le sort neutre (à choisir chez le maître d'armes, onglet Sorts, ⭐ Neutre ; débloqué chez la Collectionneuse) : à chaque lancer, tu te soignes de 10 % de ta vie maximum, puis pendant 7 s tu attaques 10 % plus vite, tu te déplaces 10 % plus vite et tes coups font 10 % de dégâts en plus. Recharge : 30 s."
+texte = "Le sort neutre (à choisir chez le maître d'armes, onglet Sorts, ⭐ Neutre ; débloqué chez la Collectionneuse) : à chaque lancer, tu te soignes de 10 % de ta vie maximum, puis pendant 7 s tu attaques 10 % plus vite, tu te déplaces 10 % plus vite et tes coups font 10 % de dégâts en plus. Tous tes alliés présents (Buddy...) reçoivent le même bonus et sont soignés de 10 % de LEUR vie maximum (et quand Buddy Agilité le lance, toi aussi). Recharge : 30 s."
 
 [sub_resource type="Resource" id="Entree_60"]
 script = ExtResource("2_entree")
@@ -496,7 +496,7 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Évolutions de Buddy"
 icone = "🛡"
-texte = "Quand tu atteins le niveau neutre 14 avec Buddy, il propose d'évoluer (une seule fois). L'évolution proposée dépend de ta carte neutre la plus prise (à égalité : toutes les égales ; aucune prise : les 4). Il a alors au moins son 2e coup (la Toupie), un nouveau look, toute sa vie, et un pouvoir. 🪓 Buddy Puissance (petit barbare) : toutes les 8 s, il tournoie 3 s (50 dégâts toutes les 0,5 s autour de lui) ; tous les 5 coups qui touchent, une épée de Damoclès. 💚 Buddy Vigueur (petit paladin) : quand ta vie passe sous 50 %, il te soigne de 30 % de ta vie (toutes les 30 s au plus). 🪶 Buddy Agilité (petit voleur) : en combat, il lance le Fouet de l'Osa (toutes les 30 s) sur lui ET sur toi ; tous les 5 coups qui touchent, +2 Fureur. 🔮 Buddy Concentration (petit mage) : il lance Torrent et Boule de feu (5 s de recharge chacun) ; tous les 5 coups qui touchent, +2 Fureur."
+texte = "Quand tu atteins le niveau neutre 14 avec Buddy, il propose d'évoluer (une seule fois). L'évolution proposée dépend de ta carte neutre la plus prise (à égalité : toutes les égales ; aucune prise : les 4). Il a alors au moins son 2e coup (la Toupie), un nouveau look, toute sa vie, et un pouvoir. 🪓 Buddy Puissance (petit barbare) : toutes les 8 s, il tournoie 3 s (50 dégâts toutes les 0,5 s autour de lui) ; tous les 5 coups qui touchent, une épée de Damoclès. 💚 Buddy Vigueur (petit paladin) : quand ta vie passe sous 50 %, il te soigne de 30 % de ta vie (toutes les 30 s au plus). 🪶 Buddy Agilité (petit voleur) : en combat, il lance le Fouet de l'Osa (toutes les 30 s) sur lui ET sur toi (bonus et soin de 10 %) ; tous les 5 coups qui touchent, +2 Fureur. 🔮 Buddy Concentration (petit mage) : il lance Torrent et Boule de feu (5 s de recharge chacun) ; tous les 5 coups qui touchent, +2 Fureur."
 
 [sub_resource type="Resource" id="Entree_68"]
 script = ExtResource("2_entree")

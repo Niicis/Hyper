@@ -97,7 +97,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Fluidité (étapes 210-211)** : shaders gardés et préchauffés derrière « Chargement… », fondu au noir
   entre deux salles. Restent possibles : la 1re apparition d'un effet fabriqué en code jamais vu (un
   seul à-coup, puis noté pour les fois suivantes), la construction du décor d'une salle en GDScript
-  (cachée par le fondu). Si des à-coups restent : compteur d'images par seconde ajouté (étape 234,
+  (cachée par le fondu). Si des à-coups restent : compteur d'images par seconde ajouté (étape 301,
   Pause > Options). Mesure du 07/12/2026 sur iPhone (web) : ~30 images/s (60 sans Économie d'énergie ?),
   petits à-coups rouges de 60 à 80 ms à l'entrée des salles et parfois au hub : pas dérangeant, laissé pour
   le peaufinage ;
@@ -294,7 +294,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   (`Experience.croissance_par_niveau` = 0,1, `niveau_debut_croissance` = 13). Script d'estimation :
   `python3 outils/equilibrage/estimer_experience.py` (chiffres des mondes à mettre à jour dedans).
 
-- **Coop (étape 242), reste à faire** : les ennemis du serveur ne visent pas Buddy (il n'existe que sur le
+- **Coop (étape 309), reste à faire** : les ennemis du serveur ne visent pas Buddy (il n'existe que sur le
   téléphone) ; la lueur de colère des
   boss n'est pas recopiée ; pas de pièces ni de gouttes d'Essence à ramasser (gain direct) ; les écrans de
   choix du héros caché du serveur sont ignorés ; le serveur reste dans la partie quand tout le monde est

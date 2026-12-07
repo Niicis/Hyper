@@ -147,7 +147,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Courbe d'expérience : pareille jusqu'au niveau 13, puis +10 % cumulés par niveau (≈ niveau 30 à la fin du
     monde 5) (étape 232).
   - [x] Piliers du Glacier en colonnes gelées plus hautes ; fontaines de soin plus belles (étape 233).
-  - [x] Compteur d'images par seconde (option du menu Pause) pour mesurer la fluidité (étape 234).
+  - [x] Fouet de l'Osa : bonus et soin aussi pour tous les alliés présents (étape 234).
+  - [x] Compteur d'images par seconde (option du menu Pause) pour mesurer la fluidité (étape 301).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs
@@ -177,24 +178,24 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 
 ## Jalon 6 bis : Coop en ligne (jusqu'à 3 joueurs, décidé le 07/12/2026 : voir DESIGN.md)
 - [x] Premier essai : relais sur le PC B (jeu sans écran en serveur WebSocket + Cloudflare Tunnel), section
-  « Coop (essai) » du menu Pause, les héros des autres joueurs visibles dans le hub (étape 235).
+  « Coop (essai) » du menu Pause, les héros des autres joueurs visibles dans le hub (étape 302).
 - [x] Partir ensemble : l'hôte (1er connecté) lance la partie et choisit les portes, tout le monde le suit,
-  avec la même graine de hasard (mêmes salles) ; on se voit dans la salle (étape 236).
+  avec la même graine de hasard (mêmes salles) ; on se voit dans la salle (étape 303).
 - [x] Mêmes ennemis pour tous : le serveur les calcule (doublures `JoueurDistant` des joueurs), les
-  téléphones montrent des pantins (`EnnemiDistant`) ; fin de salle décidée par le serveur (étape 237).
-- [x] Les coups des joueurs touchent les ennemis du serveur (étape 238).
-- [x] Partie complète à plusieurs (étape 239) : coups des ennemis renvoyés au téléphone, à terre / relevé,
+  téléphones montrent des pantins (`EnnemiDistant`) ; fin de salle décidée par le serveur (étape 304).
+- [x] Les coups des joueurs touchent les ennemis du serveur (étape 305).
+- [x] Partie complète à plusieurs (étape 306) : coups des ennemis renvoyés au téléphone, à terre / relevé,
   défaite d'équipe, expérience et or partagés, zones d'attaque et tirs ennemis visibles, difficulté
   selon le nombre de joueurs.
 - [x] Pause partagée (les ennemis s'arrêtent), M le Maudit, ondes de choc et effets de M recréés sur les
-  téléphones, gestes d'attaque des pantins (étape 240).
+  téléphones, gestes d'attaque des pantins (étape 307).
 - [x] Tous les bonus du joueur marchent sur les ennemis du serveur : les pantins deviennent de vrais ennemis
-  « miroirs » sur chaque téléphone (étape 241).
+  « miroirs » sur chaque téléphone (étape 308).
 - [x] Aspiration, attraction du Tourbillon de vent et collisions (Vent arrière, Œil du cyclone) en coop
-  (étape 242).
+  (étape 309).
 - [x] Après le 1er vrai test : version vérifiée à la connexion, pause qui fige tout le monde, ennemis qui
-  visent le joueur le plus proche, gestes et modèle des autres joueurs (étape 243).
-- [x] Trésor de Midas sans rien à proposer : vraie raison + Essence, comme le coffre normal (étape 244).
+  visent le joueur le plus proche, gestes et modèle des autres joueurs (étape 310).
+- [x] Trésor de Midas sans rien à proposer : vraie raison + Essence, comme le coffre normal (étape 311).
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

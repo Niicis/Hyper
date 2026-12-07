@@ -4431,7 +4431,21 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Éviter une recompilation** : pour « éteindre » l'eau, on met sa lumière au noir (`emission = Color.BLACK`)
   plutôt que de couper `emission_enabled`, qui changerait le shader du matériau (à-coup sur le web).
 
-## Étape 234 : le compteur d'images par seconde
+## Étape 234 : le Fouet de l'Osa pour tous les alliés
+
+**Ce qu'on a fait**
+- Quand tu lances le **Fouet de l'Osa**, tous tes alliés présents (aujourd'hui : Buddy, s'il n'est pas K.O.)
+  reçoivent le même bonus de 7 s et sont soignés de 10 % de **leur** vie maximum.
+- Quand **Buddy Agilité** le lance, il te soigne aussi de 10 % de ta vie maximum (avant : seulement le bonus).
+
+**Notions apprises**
+- **Un réglage plutôt qu'un cas particulier** : on n'écrit pas « si le sort s'appelle Fouet de l'Osa » dans le
+  code. On ajoute une case à cocher au sort (`aux_allies`), cochée dans son fichier `.tres`. Un futur sort pourra
+  faire pareil sans toucher au code.
+- **Parcourir un groupe** : `get_tree().get_nodes_in_group(&"allies")` donne tous les alliés présents ;
+  `as Buddy` vérifie que c'est bien un Buddy (sinon on obtient `null` et on passe au suivant).
+
+## Étape 301 : le compteur d'images par seconde
 
 **Ce qu'on a fait** : une option « Images par seconde » dans Pause > Options. Cochée, elle affiche en haut à
 gauche le nombre d'images dessinées par seconde et la plus longue image des dernières 0,5 s. Avant
@@ -4446,7 +4460,7 @@ d'optimiser, on mesure : sinon on risque de passer du temps sur ce qui ne ralent
 - **Une option de plus** : une variable dans l'autoload `Options`, sauvée dans `user://options.cfg`, une case
   `CheckButton` dans le menu Pause, et le signal `options_changees` pour que le compteur s'affiche ou se cache.
 
-## Étape 235 : premier essai de coop en ligne (se voir dans le hub)
+## Étape 302 : premier essai de coop en ligne (se voir dans le hub)
 
 **Ce qu'on a fait** : le PC B fait tourner le jeu SANS ÉCRAN en « serveur » ; un tunnel Cloudflare lui donne
 une adresse https. Chaque téléphone s'y connecte (Pause > Options > Coop) et envoie 15 fois par seconde la
@@ -4465,7 +4479,7 @@ position de son héros ; le serveur la renvoie aux autres, qui affichent un `Coe
 - **Un tunnel** : `cloudflared` relie le PC B à Cloudflare, qui donne une adresse https publique sans
   ouvrir de porte sur la box internet.
 
-## Étape 236 : partir ensemble en salle (coop)
+## Étape 303 : partir ensemble en salle (coop)
 
 **Ce qu'on a fait** : le premier joueur connecté est l'HÔTE. Quand il prend le portail du hub, le serveur
 dit à tout le monde de lancer la partie ; quand il franchit une porte, tout le monde le suit. Pour que
@@ -4482,7 +4496,7 @@ chacun ait LA MÊME salle, l'hôte envoie aussi une « graine » de hasard.
   encore de lui. Le passer à une fonction qui attend un `Node3D` fait planter le script : on vérifie
   avec `is_instance_valid()` (ou on ne type pas ce paramètre).
 
-## Étape 237 : les mêmes ennemis pour tous (coop)
+## Étape 304 : les mêmes ennemis pour tous (coop)
 
 **Ce qu'on a fait** : en coop, le PC B joue la salle sans écran : lui seul fait apparaître les ennemis et
 les fait réfléchir. Il place une « doublure » invisible de chaque joueur (là où son téléphone dit qu'il
@@ -4498,7 +4512,7 @@ le téléphone montre des « pantins » qui imitent les vrais.
 - **Un numéro par ennemi** : pour savoir quel pantin bouger, chaque ennemi reçoit un numéro réseau
   (`set_meta`). Un ennemi qui n'est plus envoyé a été vaincu : son pantin disparaît.
 
-## Étape 238 : nos coups touchent les ennemis du serveur (coop)
+## Étape 305 : nos coups touchent les ennemis du serveur (coop)
 
 **Ce qu'on a fait** : le pantin d'un ennemi est maintenant « solide » et dans le groupe `ennemis`, comme le
 mannequin du hub : l'épée, les sorts et les projectiles le trouvent. Quand il reçoit un coup, il affiche
@@ -4513,7 +4527,7 @@ ennemi. Quand il n'y a plus d'ennemis, la salle se termine chez tout le monde.
 - **Réponse immédiate** : le chiffre de dégâts s'affiche sans attendre le serveur, pour que le jeu reste
   vif même avec un peu de délai sur internet.
 
-## Étape 239 : une partie complète à plusieurs (coop)
+## Étape 306 : une partie complète à plusieurs (coop)
 
 **Ce qu'on a fait** : quand un ennemi du serveur frappe la doublure d'un joueur, le coup est renvoyé à son
 téléphone, qui l'applique au vrai héros (avec ses défenses et sa roulade). À 0 PV, on tombe à terre ; un
@@ -4534,7 +4548,7 @@ or (3873). Ce long test a aussi trouvé un bug ancien du Marché noir (corrigé)
 - **Un piège classique** : un héros à terre quitte le groupe « joueur ». Si on le cherche par ce groupe,
   on ne le trouve plus... et on arrête d'envoyer sa position. On le cherche donc par son nom de nœud.
 
-## Étape 240 : pause partagée, M le Maudit, ondes de choc et gestes (coop)
+## Étape 307 : pause partagée, M le Maudit, ondes de choc et gestes (coop)
 
 **Ce qu'on a fait** : quand un joueur ouvre le menu ou choisit une carte, le serveur met ses ennemis en pause.
 M le Maudit peut surgir (même hasard pour tous) ; le serveur prévient quand il est vaincu. Les effets posés
@@ -4549,7 +4563,7 @@ les deux joueurs, ondes de choc reçues et encaissées, ennemis immobiles pendan
 - **Charger une ressource « intérieure »** : une attaque écrite DANS une scène a un chemin du genre
   `res://boss.tscn::Resource_onde` ; `load()` sait la retrouver.
 
-## Étape 241 : les ennemis « miroirs » (coop) : tous les bonus marchent
+## Étape 308 : les ennemis « miroirs » (coop) : tous les bonus marchent
 
 **Ce qu'on a fait** : sur chaque téléphone, les pantins sont remplacés par de VRAIS ennemis (la même scène
 qu'en solo) en mode « miroir » : ils ne pensent pas, ils suivent la position, la vie et l'état envoyés par
@@ -4568,7 +4582,7 @@ sur les vrais ennemis du serveur, 6 salles traversées.
 - **Qui compte quoi** : les dégâts des brûlures sont comptés par le téléphone de celui qui les a posées ;
   le serveur, lui, ne les compte plus (sinon ils seraient comptés deux fois).
 
-## Étape 242 : aspirer, attirer et cogner les murs (coop)
+## Étape 309 : aspirer, attirer et cogner les murs (coop)
 
 **Ce qu'on a fait** : l'Aspiration et l'attraction du Tourbillon de vent tirent les ennemis par leur
 « recul », qui est déjà envoyé au serveur. La collision contre un mur (Vent arrière, Œil du cyclone) est
@@ -4580,7 +4594,7 @@ Test : 4 collisions sur 4 (25 dégâts chacune), attraction reçue par le serveu
 - **Partager le travail** : chacun fait ce qu'il sait faire. Le serveur sait OÙ sont les ennemis (il voit
   le mur), le téléphone sait COMBIEN ça fait (il connaît les bonus du joueur).
 
-## Étape 243 : corrections après le premier vrai test (coop)
+## Étape 310 : corrections après le premier vrai test (coop)
 
 **Ce qu'on a corrigé** :
 - Ennemis figés et invincibles en salle 5 : un appareil avait gardé l'ANCIENNE version du jeu (mémoire du
@@ -4597,7 +4611,7 @@ Test : 4 collisions sur 4 (25 dégâts chacune), attraction reçue par le serveu
 - **Une copie n'a pas de fichier** : les attaques du héros sont des copies (`Arme.copier()`) ; leur
   `resource_path` est vide. Pour dire au réseau quelle attaque part, on envoie son geste et sa durée.
 
-## Étape 244 : le trésor de Midas vide
+## Étape 311 : le trésor de Midas vide
 
 **Ce qu'on a corrigé** : les trésors des coffres sont tous des objets à débloquer chez la Collectionneuse.
 Sans objet débloqué, le coffre normal donnait déjà de l'Essence en l'expliquant, mais le trésor de Midas

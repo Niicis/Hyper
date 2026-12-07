@@ -179,6 +179,9 @@ func lancer() -> void:
 		var rendu := joueur.soigner(joueur.points_de_vie.maximum * sort.part_soin_lanceur)
 		if rendu > 0.0:
 			ChiffreDegats.afficher_texte(joueur, "+%d PV" % roundi(rendu), COULEUR_SOIN)
+	# Fouet de l'Osa : le même bonus et le même soin pour tous les alliés présents.
+	if sort.aux_allies:
+		_donner_aux_allies()
 	var attaque := sort.attaque
 	if attaque == null:
 		return
@@ -354,3 +357,17 @@ func progression_recharge() -> float:
 # La recharge du sort, raccourcie par les bonus généraux « recharge ».
 func _duree_recharge() -> float:
 	return sort.recharge * joueur.facteur_recharge
+
+
+# Donne le statut et le soin du sort à chaque allié présent (Buddy...), s'il n'est pas K.O. :
+# chacun est soigné d'une part de SA vie maximum (10 % pour le Fouet de l'Osa).
+func _donner_aux_allies() -> void:
+	for noeud in get_tree().get_nodes_in_group(Ennemi.GROUPE_ALLIES):
+		var allie := noeud as Buddy
+		if allie == null or not allie.peut_etre_touche():
+			continue
+		if sort.statut_lanceur != null:
+			allie.statuts.appliquer(sort.statut_lanceur, allie)
+			ChiffreDegats.afficher_texte(allie, sort.statut_lanceur.nom, sort.couleur)
+		if sort.part_soin_lanceur > 0.0:
+			allie.soigner(allie.vie_max * sort.part_soin_lanceur)

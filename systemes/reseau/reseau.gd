@@ -1,24 +1,24 @@
 # reseau.gd
-# Autoload « Reseau » : la coop en ligne (étape 235, premier essai).
+# Autoload « Reseau » : la coop en ligne (étape 302, premier essai).
 # Le PC B fait tourner le jeu sans écran comme SERVEUR (« -- --serveur ») ; chaque téléphone s'y
 # connecte comme CLIENT avec l'adresse https du relais (Cloudflare Tunnel), en WebSocket.
 # Chacun envoie la position de son héros et voit celui des autres qui sont au même endroit (hub, ou
 # même salle de la partie) : `Coequipier`. Les messages passent par le serveur, qui les renvoie
 # aux autres (server_relay). L'HÔTE = le premier connecté : lui seul lance la partie et choisit les
 # portes ; tout le monde le suit, avec la même graine de hasard (mêmes salles pour tous).
-# Étape 237 : en partie, seul le SERVEUR fait apparaître et calcule les ennemis ; il les vise sur des
+# Étape 304 : en partie, seul le SERVEUR fait apparaître et calcule les ennemis ; il les vise sur des
 # doublures des joueurs (`JoueurDistant`) et envoie leur état 15 fois par seconde aux téléphones,
-# qui montrent des MIROIRS (étape 241 : de vrais `Ennemi` avec `miroir` = vrai, qui ne pensent pas ;
+# qui montrent des MIROIRS (étape 308 : de vrais `Ennemi` avec `miroir` = vrai, qui ne pensent pas ;
 # leurs dégâts, statuts, étourdissements et reculs partent au serveur ; ainsi tous les bonus du joueur
 # marchent dessus comme en solo). La fin de la salle vient aussi du serveur.
-# Étape 239 (partie complète) : les coups reçus par une doublure sont renvoyés au téléphone ; un
+# Étape 306 (partie complète) : les coups reçus par une doublure sont renvoyés au téléphone ; un
 # joueur à 0 PV tombe À TERRE, un allié reste 3 s à côté pour le relever (30 % de vie) ; toute
 # l'équipe à terre = partie perdue. Chaque ennemi vaincu donne son expérience et son or à TOUS.
 # Les tirs ennemis (`ProjectileDistant`) sont montrés.
-# Étape 240 : un joueur en pause (menu ou choix de carte) met les ennemis du serveur en pause ; les
+# Étape 307 : un joueur en pause (menu ou choix de carte) met les ennemis du serveur en pause ; les
 # effets posés par les ennemis (onde de choc, zones de M, éclairs) sont recréés sur chaque téléphone,
 # qui calcule leurs coups sur son héros (sur le serveur, l'onde ne touche personne) ; M le Maudit.
-# Étape 243 : vérification de version à la connexion (`auth_callback` de SceneMultiplayer, avant tout
+# Étape 310 : vérification de version à la connexion (`auth_callback` de SceneMultiplayer, avant tout
 # RPC : deux versions différentes ne se comprendraient pas) ; un joueur en pause fige TOUT le monde
 # (« En pause : ... ») ; les autres joueurs montrent leur modèle, leur arme, leurs attaques, roulades et
 # sorts (`_action`, `_apparence`).

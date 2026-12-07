@@ -240,7 +240,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Le `.ttf.import` créé par l'éditeur doit être committé.
 - Élément NEUTRE (étape 219) = l'ancienne carte « Général » (pas un fichier `Element`) : `Bonus.NOM_NEUTRE`,
   `ICONE_NEUTRE`, `COULEUR_NEUTRE` ; niveau neutre = `Bonus.niveau_neutre(joueur)` (cartes `est_general()` prises),
-  prérequis `Bonus.niveau_neutre_requis`. Sort neutre = `Sort.element` vide (Fouet de l'Osa, `Sort.part_soin_lanceur`).
+  prérequis `Bonus.niveau_neutre_requis`. Sort neutre = `Sort.element` vide (Fouet de l'Osa, `Sort.part_soin_lanceur` ;
+  `Sort.aux_allies` : statut + soin aussi aux alliés, `LanceurSort._donner_aux_allies()`, étape 234).
 - Allié Buddy (étape 220) : carte `AmeliorationBuddy` (`donnees/bonus/buddy.tres` : `modele`, `combo` =
   `donnees/allies/buddy/*.tres`, listes `*_par_niveau`, `paliers` de niveau neutre, `niveau_pour(joueur)`),
   `appliquer()` ajoute au joueur le nœud `Buddy` (`acteurs/allies/buddy.gd`, `CharacterBody3D` `top_level`,
@@ -421,36 +422,38 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `partie._entrer_dans_monde()` (écran « Chargement… ») et `_changer_de_salle()` (fondu) passent par le
   `Rideau` (`interface/rideau.gd`, CanvasLayer 90 fait en code) et `_finir_le_changement()` ;
   `Salle.en_attente` retient les vagues ; `changement_en_cours` évite de partir deux fois.
-- Coop en ligne (étape 235, décisions dans DESIGN.md) : autoload `Reseau` (`systemes/reseau/reseau.gd`) :
+- Numérotation : les étapes faites dans la copie de Nicolas (fork Niicis/Hyper, coop...) sont numérotées à
+  partir de 301, pour ne pas croiser celles de Noé.
+- Coop en ligne (étape 302, décisions dans DESIGN.md) : autoload `Reseau` (`systemes/reseau/reseau.gd`) :
   le PC B lance le jeu sans écran avec `-- --serveur` (WebSocket, port `Reseau.PORT` 8910, derrière un
   Cloudflare Tunnel https) ; les clients `Reseau.rejoindre(adresse, pseudo)` (wss ; adresse vide = lue dans `Reseau.ADRESSE_AUTO`,
   fichier `relais.txt` de la branche `relais` du fork Niicis/Hyper, publié par le PC B ; pseudo dans `user://coop.cfg`), section
   « Coop (essai) » de Pause > Options (`interface/panneau_coop.gd`). Messages = `@rpc` de l'autoload (le
   serveur les renvoie aux autres) ; héros distants = `Coequipier` (`acteurs/joueur/coequipier.gd`), montrés si même `Reseau._lieu()` (hub ou
-  salle). Étape 236 : hôte = 1er connecté (`Reseau.est_hote()`) ; `Jeu.commencer_partie()` passe par
+  salle). Étape 303 : hôte = 1er connecté (`Reseau.est_hote()`) ; `Jeu.commencer_partie()` passe par
   `Reseau.demander_depart()` (graine → `Reseau.graine`, lue par `Partie._ready()` pour `hasard`), portes par
   `Reseau.demander_porte(chemin_type)` → `Partie.suivre_porte(chemin_type, graine)` chez tous (vide = monde
   suivant). Tout tirage de salle doit passer par `Partie.hasard` pour rester le même chez tous.
-  Étape 237 : en coop, seul le SERVEUR fait apparaître les ennemis (`Salle._physics_process` s'arrête si
+  Étape 304 : en coop, seul le SERVEUR fait apparaître les ennemis (`Salle._physics_process` s'arrête si
   `Reseau.ennemis_du_serveur()`) ; son héros est retiré du groupe `joueur` et désactivé ; il vise des
   doublures `JoueurDistant` (`acteurs/joueur/joueur_distant.gd`, groupe `joueur`, placées par les positions
   reçues) ; `Reseau._serveur_envoyer_ennemis()` envoie 15×/s [id, scène, position, angle, vitesse, part de vie]
-  → miroirs (étape 241, voir plus bas) ; fin de salle :
+  → miroirs (étape 308, voir plus bas) ; fin de salle :
   `Reseau.serveur_salle_terminee()` → `Salle.terminer_a_distance()`. M le Maudit coupé en coop
   (`Reseau.en_coop()`).
-  Étape 239 : `JoueurDistant.recevoir_coup` / `subir_degats_statut` → `Reseau.serveur_blesser*` → le téléphone
+  Étape 306 : `JoueurDistant.recevoir_coup` / `subir_degats_statut` → `Reseau.serveur_blesser*` → le téléphone
   applique au vrai `Joueur` ; positions envoyées avec `peut_etre_touche()` et `est_mort` (à terre) ; HUD :
   `_quand_joueur_meurt` ne montre l'écran de mort en coop que si `Reseau.partie_perdue` ; relève dans
   `Reseau._relever_les_allies` (DISTANCE/DUREE_RELEVE) → `_etre_releve` ; `Ennemi._mourir` appelle
   `Reseau.serveur_ennemi_vaincu` (xp/or/Essence à tous) ; `Reseau.serveur_renforcer_salle` (difficulté) ;
   tirs = `ProjectileDistant`.
-  Étape 240 : pause partagée (positions envoyées avec `get_tree().paused` ; le serveur se met en pause si un
+  Étape 307 : pause partagée (positions envoyées avec `get_tree().paused` ; le serveur se met en pause si un
   joueur l'est, `Reseau.joueurs_en_pause`) ; effets posés par les ennemis (`OndeDeChoc`, `ZoneMaudite`,
   `CercleApparition` hors ennemi) repérés par `node_added` sur le serveur → `_effet_pose` les recrée sur les
   téléphones avec `_attaque_renforcee()` (l'onde du serveur ne touche personne) : tout NOUVEL effet d'ennemi
   qui touche le joueur doit être ajouté là ; M le Maudit : `Partie.recompenser_maudit(lieu)` (serveur →
   `Reseau.serveur_maudit_vaincu`).
-  Étape 241 : MIROIRS. Sur un téléphone, chaque ennemi du serveur est un VRAI `Ennemi` de la même scène avec
+  Étape 308 : MIROIRS. Sur un téléphone, chaque ennemi du serveur est un VRAI `Ennemi` de la même scène avec
   `Ennemi.miroir` = vrai (`Reseau.miroirs`, `_creer_miroir`, `_mettre_a_jour_miroir` : position, vitesse, vie,
   état et attaque en cours) : `_physics_process` → `_suivre_le_serveur()` (pas d'IA) ; ses dégâts passent par
   `PointsDeVie.relais` → `Reseau.envoyer_degats` (déjà multipliés par les bonus du joueur ; le serveur les
@@ -460,11 +463,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   dégâts (`Statuts._infliger_degats` : les téléphones les comptent). Vaincu : `_ennemi_vaincu` (xp/or à tous,
   `notifier_ennemi_vaincu` chez celui qui l'a vaincu, puis `mort` du miroir ; `Ennemi._mourir` ne donne pas
   de récompense à un miroir). Ainsi les bonus du joueur marchent comme en solo.
-  Étape 242 : collisions (Vent arrière, Œil du cyclone) : `Ennemi.armer_collision` sur un miroir →
+  Étape 309 : collisions (Vent arrière, Œil du cyclone) : `Ennemi.armer_collision` sur un miroir →
   `Reseau.envoyer_collision` ; le vrai ennemi du serveur surveille le choc et `serveur_signaler_collision`
   prévient le téléphone, qui joue `Ennemi._subir_collision()` sur son miroir. Aspiration et attraction passent
   par `recul` (envoyé au serveur).
-  Étape 243 : version vérifiée à la connexion par `SceneMultiplayer.auth_callback` (`Reseau._verifier_version`,
+  Étape 310 : version vérifiée à la connexion par `SceneMultiplayer.auth_callback` (`Reseau._verifier_version`,
   `_version()` = `VERSION_COOP` + empreinte de la liste des @rpc : deux versions différentes décaleraient les
   messages) ; un joueur en pause fige les AUTRES téléphones (`_pause_equipe`, `pause_imposee`, message
   « En pause : ... » ; la pause envoyée au serveur exclut la pause imposée) ; `Ennemi._choisir_cible()` prend le

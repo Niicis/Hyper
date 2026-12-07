@@ -51,66 +51,72 @@ resume = "• Vent arrière : proposé après Combo de vent ET le niveau 2 de ve
 script = ExtResource("2_mise_a_jour")
 numero = 4
 date = "07/12/2026"
-resume = "• Nouvelle option dans Pause > Options : « Images par seconde ». Elle affiche en haut à gauche le nombre d'images par seconde et la plus longue image récente (en millisecondes) : jaune au-dessus de 25 ms, rouge au-dessus de 50 ms (un à-coup qu'on sent). Pratique pour repérer où le jeu rame."
+resume = "• 🌟 Fouet de l'Osa : son bonus (7 s de vitesse, vitesse d'attaque et dégâts) et son soin (10 % de la vie maximum de chacun) vont aussi à tous tes alliés présents (Buddy). Quand Buddy Agilité le lance, il te soigne aussi."
 
 [sub_resource type="Resource" id="Resource_maj_5"]
 script = ExtResource("2_mise_a_jour")
 numero = 5
 date = "07/12/2026"
-resume = "• Premier essai de COOP en ligne : dans Pause > Options, section « Coop (essai) », entre ton pseudo et l'adresse du relais, puis « Rejoindre ». Les autres joueurs connectés apparaissent dans le hub (un chevalier avec leur pseudo au-dessus) et tu les vois se déplacer. Pour l'instant, seulement dans le hub : la partie à plusieurs viendra ensuite."
+resume = "• Nouvelle option dans Pause > Options : « Images par seconde ». Elle affiche en haut à gauche le nombre d'images par seconde et la plus longue image récente (en millisecondes) : jaune au-dessus de 25 ms, rouge au-dessus de 50 ms (un à-coup qu'on sent). Pratique pour repérer où le jeu rame."
 
 [sub_resource type="Resource" id="Resource_maj_6"]
 script = ExtResource("2_mise_a_jour")
 numero = 6
 date = "07/12/2026"
-resume = "• Coop (essai) sur téléphone : toucher le champ du pseudo ou de l'adresse ouvre maintenant une petite fenêtre du navigateur avec le clavier du téléphone."
+resume = "• Premier essai de COOP en ligne : dans Pause > Options, section « Coop (essai) », entre ton pseudo et l'adresse du relais, puis « Rejoindre ». Les autres joueurs connectés apparaissent dans le hub (un chevalier avec leur pseudo au-dessus) et tu les vois se déplacer. Pour l'instant, seulement dans le hub : la partie à plusieurs viendra ensuite."
 
 [sub_resource type="Resource" id="Resource_maj_7"]
 script = ExtResource("2_mise_a_jour")
 numero = 7
 date = "07/12/2026"
-resume = "• Coop (essai) : plus besoin de taper l'adresse du serveur ! Laisse le champ adresse vide : le jeu la trouve tout seul. Il suffit d'entrer ton pseudo et d'appuyer sur « Rejoindre »."
+resume = "• Coop (essai) sur téléphone : toucher le champ du pseudo ou de l'adresse ouvre maintenant une petite fenêtre du navigateur avec le clavier du téléphone."
 
 [sub_resource type="Resource" id="Resource_maj_8"]
 script = ExtResource("2_mise_a_jour")
 numero = 8
 date = "07/12/2026"
-resume = "• Coop (essai) : correctif, la recherche du serveur restait bloquée quand on appuyait sur « Rejoindre » depuis le menu Pause (le jeu en pause arrêtait aussi le réseau)."
+resume = "• Coop (essai) : plus besoin de taper l'adresse du serveur ! Laisse le champ adresse vide : le jeu la trouve tout seul. Il suffit d'entrer ton pseudo et d'appuyer sur « Rejoindre »."
 
 [sub_resource type="Resource" id="Resource_maj_9"]
 script = ExtResource("2_mise_a_jour")
 numero = 9
 date = "07/12/2026"
-resume = "• Coop (essai) : au doigt, toucher le champ du pseudo ouvre un clavier DANS le jeu (lettres, chiffres, Maj, Effacer, OK) à la place de la fenêtre du navigateur, qui pouvait rester bloquée."
+resume = "• Coop (essai) : correctif, la recherche du serveur restait bloquée quand on appuyait sur « Rejoindre » depuis le menu Pause (le jeu en pause arrêtait aussi le réseau)."
 
 [sub_resource type="Resource" id="Resource_maj_10"]
 script = ExtResource("2_mise_a_jour")
 numero = 10
 date = "07/12/2026"
-resume = "• Coop (essai) : correctif d'un bug quand un joueur partait en salle puis qu'un autre quittait (le jeu se servait du chevalier de l'autre joueur alors qu'il avait déjà disparu). En revenant au hub, on revoit bien les autres."
+resume = "• Coop (essai) : au doigt, toucher le champ du pseudo ouvre un clavier DANS le jeu (lettres, chiffres, Maj, Effacer, OK) à la place de la fenêtre du navigateur, qui pouvait rester bloquée."
 
 [sub_resource type="Resource" id="Resource_maj_11"]
 script = ExtResource("2_mise_a_jour")
 numero = 11
 date = "07/12/2026"
-resume = "• Coop (essai) : on part ENSEMBLE ! Le premier connecté est l'hôte (« Tu es l'hôte » dans Pause > Options > Coop). Quand il prend le portail du hub, tout le monde entre dans la même salle, et quand il franchit une porte, tout le monde le suit dans la même salle suivante. On voit les autres joueurs dans la salle. Les ennemis ne sont pas encore les mêmes pour tous : ce sera la prochaine étape.
-• Correctif : une erreur quand un statut venait d'un ennemi qui avait disparu."
+resume = "• Coop (essai) : correctif d'un bug quand un joueur partait en salle puis qu'un autre quittait (le jeu se servait du chevalier de l'autre joueur alors qu'il avait déjà disparu). En revenant au hub, on revoit bien les autres."
 
 [sub_resource type="Resource" id="Resource_maj_12"]
 script = ExtResource("2_mise_a_jour")
 numero = 12
 date = "07/12/2026"
-resume = "• Coop (essai) : les MÊMES ennemis pour tous ! En coop, c'est le serveur (le PC B) qui fait apparaître et commande les ennemis ; chaque téléphone les montre au même endroit, avec leur barre de vie, et ils viennent vers vous. Pour l'instant, on ne peut pas encore les frapper et ils ne font pas encore de dégâts (prochaines étapes). M le Maudit ne vient pas en coop pour le moment."
+resume = "• Coop (essai) : on part ENSEMBLE ! Le premier connecté est l'hôte (« Tu es l'hôte » dans Pause > Options > Coop). Quand il prend le portail du hub, tout le monde entre dans la même salle, et quand il franchit une porte, tout le monde le suit dans la même salle suivante. On voit les autres joueurs dans la salle. Les ennemis ne sont pas encore les mêmes pour tous : ce sera la prochaine étape.
+• Correctif : une erreur quand un statut venait d'un ennemi qui avait disparu."
 
 [sub_resource type="Resource" id="Resource_maj_13"]
 script = ExtResource("2_mise_a_jour")
 numero = 13
 date = "07/12/2026"
-resume = "• Coop (essai) : vos coups touchent les ennemis ! Chaque coup (épée, sort, projectile) est envoyé au serveur, qui retire la vie au vrai ennemi : tout le monde le voit perdre sa vie et disparaître. Quand tous les ennemis de la salle sont vaincus, la salle se termine pour tout le monde et les portes apparaissent. Les ennemis ne vous font pas encore de dégâts."
+resume = "• Coop (essai) : les MÊMES ennemis pour tous ! En coop, c'est le serveur (le PC B) qui fait apparaître et commande les ennemis ; chaque téléphone les montre au même endroit, avec leur barre de vie, et ils viennent vers vous. Pour l'instant, on ne peut pas encore les frapper et ils ne font pas encore de dégâts (prochaines étapes). M le Maudit ne vient pas en coop pour le moment."
 
 [sub_resource type="Resource" id="Resource_maj_14"]
 script = ExtResource("2_mise_a_jour")
 numero = 14
+date = "07/12/2026"
+resume = "• Coop (essai) : vos coups touchent les ennemis ! Chaque coup (épée, sort, projectile) est envoyé au serveur, qui retire la vie au vrai ennemi : tout le monde le voit perdre sa vie et disparaître. Quand tous les ennemis de la salle sont vaincus, la salle se termine pour tout le monde et les portes apparaissent. Les ennemis ne vous font pas encore de dégâts."
+
+[sub_resource type="Resource" id="Resource_maj_15"]
+script = ExtResource("2_mise_a_jour")
+numero = 15
 date = "07/12/2026"
 resume = "• Coop (essai) : on peut faire une partie COMPLÈTE à plusieurs !
 • Les ennemis vous font des dégâts (avec vos défenses, et la roulade pour esquiver). On voit au sol la zone de leur attaque, ils rougissent quand ils vont frapper, et on voit arriver leurs tirs (flèches, boules de feu...).
@@ -120,9 +126,9 @@ resume = "• Coop (essai) : on peut faire une partie COMPLÈTE à plusieurs !
 • Lexique : nouvelle entrée « Coop (essai) ».
 • Correctif : le Marché noir provoquait une erreur au moment d'être placé dans la salle."
 
-[sub_resource type="Resource" id="Resource_maj_15"]
+[sub_resource type="Resource" id="Resource_maj_16"]
 script = ExtResource("2_mise_a_jour")
-numero = 15
+numero = 16
 date = "07/12/2026"
 resume = "• Coop (essai) : quand un joueur est en pause (menu, ou choix d'une carte), les ennemis s'arrêtent aussi ; « (en pause) » s'affiche sous son nom.
 • M le Maudit peut surgir en coop : il apparaît chez tout le monde, et son butin arrive chez chacun quand il est vaincu.
@@ -130,21 +136,21 @@ resume = "• Coop (essai) : quand un joueur est en pause (menu, ou choix d'une 
 • Les ennemis font leurs gestes d'attaque, accusent les coups, tombent quand ils sont vaincus, et apparaissent dans un cercle.
 • Correctif : une erreur quand le lanceur d'un statut avait disparu."
 
-[sub_resource type="Resource" id="Resource_maj_16"]
-script = ExtResource("2_mise_a_jour")
-numero = 16
-date = "07/12/2026"
-resume = "• Coop (essai) : TOUS tes bonus marchent sur les ennemis, comme en solo ! Sur ton téléphone, chaque ennemi est maintenant un vrai ennemi « miroir » de celui du serveur : multiplicateurs de dégâts, brûlures et autres malus, étourdissements, réactions élémentaires, objets qui réagissent quand un coup porte ou quand un ennemi est vaincu... Les ennemis ont aussi exactement le même look, la même zone d'attaque et la même barre de vie qu'en solo."
-
 [sub_resource type="Resource" id="Resource_maj_17"]
 script = ExtResource("2_mise_a_jour")
 numero = 17
 date = "07/12/2026"
-resume = "• Coop (essai) : l'Aspiration, l'attraction du Tourbillon de vent et les collisions contre les murs (Vent arrière, Œil du cyclone) marchent aussi à plusieurs."
+resume = "• Coop (essai) : TOUS tes bonus marchent sur les ennemis, comme en solo ! Sur ton téléphone, chaque ennemi est maintenant un vrai ennemi « miroir » de celui du serveur : multiplicateurs de dégâts, brûlures et autres malus, étourdissements, réactions élémentaires, objets qui réagissent quand un coup porte ou quand un ennemi est vaincu... Les ennemis ont aussi exactement le même look, la même zone d'attaque et la même barre de vie qu'en solo."
 
 [sub_resource type="Resource" id="Resource_maj_18"]
 script = ExtResource("2_mise_a_jour")
 numero = 18
+date = "07/12/2026"
+resume = "• Coop (essai) : l'Aspiration, l'attraction du Tourbillon de vent et les collisions contre les murs (Vent arrière, Œil du cyclone) marchent aussi à plusieurs."
+
+[sub_resource type="Resource" id="Resource_maj_19"]
+script = ExtResource("2_mise_a_jour")
+numero = 19
 date = "07/12/2026"
 resume = "• Coop (essai), après le premier vrai test :
 • Quand un joueur est en pause (menu ou choix de carte), TOUT le monde est figé, avec le message « En pause : <pseudo> ».
@@ -152,12 +158,12 @@ resume = "• Coop (essai), après le premier vrai test :
 • Tu vois les attaques, les roulades et les sorts des autres joueurs, avec leur héros et leur arme.
 • À la connexion, le jeu vérifie qu'il a la même version que le serveur. Sinon : « Version différente du serveur : ferme et rouvre la page du jeu ». (C'était la cause des ennemis figés et invincibles : un appareil avait gardé l'ancienne version.)"
 
-[sub_resource type="Resource" id="Resource_maj_19"]
+[sub_resource type="Resource" id="Resource_maj_20"]
 script = ExtResource("2_mise_a_jour")
-numero = 19
+numero = 20
 date = "07/12/2026"
 resume = "• Trésor de Midas : s'il n'a rien à te proposer, il dit pourquoi (« Aucun trésor débloqué : achète des objets chez la Collectionneuse », ou « Tu as déjà tous les trésors débloqués ») et donne +10 Essence à la place, comme un coffre normal (avant : « Tu as déjà tous les trésors ! », même sans aucun objet débloqué, et rien du tout)."
 
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13"), SubResource("Resource_maj_14"), SubResource("Resource_maj_15"), SubResource("Resource_maj_16"), SubResource("Resource_maj_17"), SubResource("Resource_maj_18"), SubResource("Resource_maj_19")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13"), SubResource("Resource_maj_14"), SubResource("Resource_maj_15"), SubResource("Resource_maj_16"), SubResource("Resource_maj_17"), SubResource("Resource_maj_18"), SubResource("Resource_maj_19"), SubResource("Resource_maj_20")])

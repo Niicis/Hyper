@@ -143,8 +143,9 @@ func _creer_anneau_attente() -> void:
 
 
 func _quand_un_corps_entre(corps: Node3D) -> void:
-	# On ne réagit qu'au joueur.
-	if franchi_deja or not corps.is_in_group(&"joueur"):
+	# On ne réagit qu'au joueur. (Coop : sur le serveur, les doublures des joueurs ne comptent pas,
+	# seul l'hôte fait changer de salle, par le réseau.)
+	if franchi_deja or not corps.is_in_group(&"joueur") or corps is JoueurDistant:
 		return
 	if actif:
 		_franchir()

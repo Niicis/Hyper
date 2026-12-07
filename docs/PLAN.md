@@ -201,6 +201,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   téléphone n'a pas la même salle que le serveur (étape 312).
 - [x] Souffle de Bourrasque et auras des alliés visibles ; filet de sécurité du serveur pour les ennemis hors
   de la salle (étape 313).
+- [x] Bug des ennemis « dehors et invincibles » trouvé et corrigé : les doublures des joueurs déclenchaient
+  les portails du serveur (étape 314).
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

@@ -488,6 +488,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   serveur `_serveur_surveiller_le_sol()` (ennemi hors des boîtes `Sol` depuis 2 s → ramené au point
   d'apparition le plus proche, ligne « SERVEUR HORS DU SOL » dans le journal). ESSAIS : `-- --serveur --port 8911`
   (et `Reseau.rejoindre("localhost:8911", ...)`) pour ne pas prendre le port du vrai serveur (8910).
+  Étape 314 : les doublures (`JoueurDistant`) sont dans le groupe `joueur` sur le serveur : tout ce qui réagit
+  à un corps du groupe `joueur` doit les ignorer (`Portail` le fait ; fontaines et interactifs testent
+  `is Joueur`), sinon le serveur agit de lui-même (il changeait de salle tout seul).
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

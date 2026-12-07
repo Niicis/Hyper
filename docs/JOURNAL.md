@@ -4670,3 +4670,18 @@ partie en cours.
 **Notion apprise**
 - **Un filet de sécurité** : quand un bug rare bloque le jeu, on peut d'abord en réparer l'effet (ramener
   l'ennemi) tout en notant de quoi trouver la cause. Le joueur n'est plus bloqué pendant qu'on cherche.
+
+## Étape 314 : le bug des ennemis « dehors » enfin trouvé (coop)
+
+**Ce qu'on a trouvé** (grâce à l'indice de Nicolas : « on était tous les deux sur le portail ») : sur le
+serveur, les doublures des joueurs sont dans le groupe « joueur ». Le portail réagissait donc aussi à elles :
+le serveur changeait de salle TOUT SEUL (avec son propre tirage), puis une 2e fois sur l'ordre de l'hôte.
+Il n'était plus dans la même salle que les téléphones. Reproduit avec deux robots qui marchent dans le
+portail (le serveur sautait de la salle 2 à la salle 4), puis corrigé : le portail ignore les doublures.
+Vérifié sur 7 salles.
+
+**Notions apprises**
+- **Un indice du terrain** : les robots appelaient directement « franchir la porte » sans marcher dessus ;
+  ils ne pouvaient donc pas voir ce bug. Un test doit imiter ce que font VRAIMENT les joueurs.
+- **Reproduire avant de corriger** : on a d'abord fait apparaître le bug exprès, puis vérifié qu'il
+  disparaissait avec la correction.

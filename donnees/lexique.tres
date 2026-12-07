@@ -158,7 +158,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Fontaine"
 icone = ""
-texte = "Pas de combat : la fontaine rend la moitié de tes PV."
+texte = "Pas de combat : la fontaine (bassin d'eau verte et son jet d'eau) rend la moitié de tes PV quand tu entres dedans. Une seule fois : vide, son eau devient grise."
 
 [sub_resource type="Resource" id="Entree_21"]
 script = ExtResource("2_entree")

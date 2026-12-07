@@ -1100,6 +1100,16 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   au milieu (Crypte). Un monde = une palette de couleurs + ses objets : Ruines (pierre grise, herbes, terre,
   tonneaux, bannières rouges), Glacier (glace bleue, piliers et amas de cristaux, bannières bleues), Crypte
   (pierre violacée, ardoise, tombes, cercueils, crânes à bougies, bannières vertes).
+- **Piliers du Glacier (étape 233, demande du 07/12/2026)** : les obstacles carrés du Glacier étaient des amas de
+  cristaux, pris pour du décor. Ce sont maintenant des **colonnes gelées pleines** (la colonne de pierre du kit,
+  aux couleurs de glace), **1,4 fois plus hautes** que leur boîte (3,5 m, un peu plus que les murs), avec les
+  **cristaux autour de leur pied** : on voit tout de suite que c'est un mur. Réglages `DecorMonde` :
+  `facteur_hauteur_piliers`, `habillage_piliers`, `echelle_habillage_piliers`. Pas plus haut, pour ne pas trop
+  cacher le héros quand il passe derrière.
+- **Fontaine de soin (étape 233, demande du 07/12/2026 : « plus belle »)** : socle et bassin de pierre à 8 côtés
+  (style toon) avec un rebord, eau verte qui brille en « respirant », **jet d'eau** au centre (gouttes qui
+  montent et retombent), **étincelles de soin** qui s'élèvent, lueur verte au sol. Vide : eau grise, plus de
+  jet ni d'étincelles. Construite en code (`niveaux/commun/fontaine.gd`).
 - **L'ambiance lumineuse** (étape 186) : chaque monde a sa lumière. **Ruines** = fin d'après-midi (soleil
   doré et bas, longues ombres bleutées, brume chaude, poussière dorée ; **plein jour depuis l'étape 221**) ; **Glacier** = lumière froide et
   claire (ombres bleues, brume bleue, neige qui tombe) ; **Crypte** = clair de lune violet (brume au ras

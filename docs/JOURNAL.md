@@ -4411,3 +4411,23 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   trouver le taux qui donne le niveau 30 à la fin du monde 5 (recherche par dichotomie : on coupe l'intervalle
   en deux jusqu'à tomber sur le bon chiffre, ici 0,103, arrondi à 0,1).
 
+## Étape 233 : piliers du Glacier et fontaines
+
+**Ce qu'on a fait**
+- **Glacier** : chaque obstacle carré est maintenant une colonne gelée pleine (la colonne du kit, aux couleurs de
+  la glace), 1,4 fois plus haute (3,5 m), avec des cristaux autour de son pied. Avant, un simple amas de
+  cristaux, qu'on prenait pour du décor.
+- **Fontaine de soin** : socle et bassin de pierre à 8 côtés, rebord, eau verte qui brille doucement, jet d'eau
+  au centre, étincelles qui montent, lueur verte au sol.
+
+**Notions apprises**
+- **Ce qu'on voit et ce qui bloque sont deux choses différentes** : la boîte de collision du pilier (dans le plan
+  de salle) ne change pas ; seule la pièce de décor posée dessus est plus haute. On peut donc rendre un obstacle
+  plus imposant sans changer le jeu.
+- **Poser deux pièces au même endroit** : la colonne (étirée à la taille de la boîte) puis les cristaux (un peu
+  plus larges, tournés d'un demi-tour une fois sur deux), pour un pilier qui a l'air « habillé ».
+- **Construire en code** (`TorusMesh`, `CylinderMesh` à 8 côtés, `CPUParticles3D`) : pas de fichier à importer.
+  Un `CPUParticles3D` fait jaillir de petites formes (gouttes, étincelles) ; la gravité les fait retomber.
+- **Éviter une recompilation** : pour « éteindre » l'eau, on met sa lumière au noir (`emission = Color.BLACK`)
+  plutôt que de couper `emission_enabled`, qui changerait le shader du matériau (à-coup sur le web).
+

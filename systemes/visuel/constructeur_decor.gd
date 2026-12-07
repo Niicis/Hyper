@@ -243,12 +243,27 @@ func _habiller_obstacles() -> void:
 		if bande.longueur >= bande.epaisseur * RAPPORT_MURET:
 			pose = _poser_le_long(bande, PackedStringArray([decor.muret]), bande.hauteur)
 		elif _piece_du_pilier() != null:
-			var axes := Basis(bande.le_long, Vector3.UP, bande.normale)
-			var dimensions := Vector3(bande.longueur, bande.hauteur, bande.epaisseur)
-			_poser_etiree(_piece_du_pilier(), bande.bas, axes, dimensions)
+			_poser_le_pilier(bande)
 			pose = true
 		if pose:
 			forme.visible = false
+
+
+# Un pilier : sa pièce étirée à la taille de l'obstacle (plus haute selon le monde), et son
+# habillage autour du pied s'il en a un (étape 233 : cristaux autour des colonnes du Glacier).
+func _poser_le_pilier(bande: BandeDecor) -> void:
+	var axes := Basis(bande.le_long, Vector3.UP, bande.normale)
+	var hauteur := bande.hauteur * decor.facteur_hauteur_piliers
+	var dimensions := Vector3(bande.longueur, hauteur, bande.epaisseur)
+	_poser_etiree(_piece_du_pilier(), bande.bas, axes, dimensions)
+	var habillage := _piece(decor.habillage_piliers)
+	if habillage == null:
+		return
+	# Tourné d'un demi-tour une fois sur deux, pour que les piliers ne soient pas tous pareils.
+	if hasard.randf() < 0.5:
+		axes = axes * Basis(Vector3.UP, PI)
+	var taille := Vector3(bande.longueur, bande.hauteur, bande.epaisseur)
+	_poser_etiree(habillage, bande.bas, axes, taille * decor.echelle_habillage_piliers)
 
 
 # La pièce d'un obstacle carré : une des « piliers » au hasard, sinon « pilier ».

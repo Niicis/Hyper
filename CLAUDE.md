@@ -493,6 +493,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   chaque pan, repère = haut de la face avant) ; dehors `_planter_le_dehors()` : arbres sauf au sud et sauf
   `_cacherait_le_sol()`, sinon `plantes_basses`). Exports du groupe « Plein air » (faux/vides par défaut) ;
   `DecorMonde.piliers` (obstacles carrés au hasard). Copies du décor rangées par `[Mesh, ombre]`.
+  Piliers (étape 233) : `DecorMonde.facteur_hauteur_piliers`, `habillage_piliers` (+ `echelle_habillage_piliers`),
+  posés par `ConstructeurDecor._poser_le_pilier()` (Glacier : colonne `pilier` × 1,4 + `pilier_glace` au pied).
+  Fontaine de soin construite en code (`niveaux/commun/fontaine.gd`, étape 233).
   Pièces faites en code (`kit_decor.py` : `boule`, `buisson`, `touffe`, `lierre`, `arbre_feuillu`,
   `changer_de_case`) ; verts peints dans les cases (3..6, 3) de `texture_cimetiere.png`.
 - Thème des menus : `interface/theme_grimoire.tres` (réglage du projet `gui/theme/custom`) : polices

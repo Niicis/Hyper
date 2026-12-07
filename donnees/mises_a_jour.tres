@@ -43,7 +43,9 @@ resume = "• Vent arrière : proposé après Combo de vent ET le niveau 2 de ve
 • Nouveau : Source de Njord : chaque spéciale fait apparaître 3 orbes d'eau autour de toi.
 • En marchant contre un ennemi, tu le pousses doucement (tous, boss compris) : encerclé, tu n'es plus bloqué.
 • Buddy gagne 10 % de tes caractéristiques (25 % une fois évolué) : 10 % de tes PV max en plus de sa vie, et 10 % de tes bonus de dégâts, de vitesse, de vitesse d'attaque et de protection. Ex. : héros à 200 PV et +40 % de dégâts -> Buddy +20 PV et +4 % de dégâts.
-• Niveaux : la même expérience qu'avant jusqu'au niveau 13, puis chaque niveau demande 10 % de plus (cumulés) : vers le niveau 23 à la fin de la Crypte (29 avant), pour viser le niveau 30 à la fin du monde 5."
+• Niveaux : la même expérience qu'avant jusqu'au niveau 13, puis chaque niveau demande 10 % de plus (cumulés) : vers le niveau 23 à la fin de la Crypte (29 avant), pour viser le niveau 30 à la fin du monde 5.
+• Glacier : les piliers de glace sont maintenant de hautes colonnes gelées, entourées de cristaux : on voit bien que ce sont des murs.
+• Fontaines de soin plus belles : bassin de pierre, eau verte qui brille, jet d'eau et étincelles de soin."
 
 [resource]
 script = ExtResource("1_notes")

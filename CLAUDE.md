@@ -465,6 +465,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Geste.INVOCATION` / `ECRASEMENT` posés à la main (`geste = 7` / `6`) sur les invocations et ondes.
   Armes à part : `DescriptionModele.objet_main_droite` / `objet_main_gauche` (BoneAttachment3D sur
   `os_main_*`), `objet_tete` (sur `os_tete`). Les fichiers chargés sont gardés dans `ModeleAnime._scenes_chargees`.
+- 4e monde, le Volcan (étape 237) : `donnees/mondes/volcan.tres`, salles `donnees/salles/volcan/`, décor
+  `donnees/decors/volcan.tres` (palette `palette_volcan.png` + kit en plus `modeles/kaykit/volcan/pieces_volcan.glb`,
+  texture `texture_volcan.png`, faits par `outils/decor/construire_volcan.py`), ambiance `volcan.tres` (braises
+  `niveaux/ambiances/braises.tscn`). Dernier monde de la partie (`partie.tscn`, liste aussi chez Zango et dans
+  `verifier_decor.gd`).
 - Décor des salles : `Monde.decor` (`DecorMonde`, `systemes/visuel/decor_monde.gd`, fiches `donnees/decors/*.tres`)
   → `ConstructeurDecor` (`constructeur_decor.gd`), appelé à la fin de `Monde.habiller()` avant `add_child` :
   pièces des kits (`modeles/kaykit/donjon/pieces_donjon.glb`, `cimetiere/pieces_cimetiere.glb` : un nœud racine

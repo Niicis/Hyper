@@ -1,0 +1,4 @@
+Pièces du volcan (étape 237) : faites en code par outils/decor/construire_volcan.py
+(formes simples à facettes : cristaux, rochers, flaques de lave, brasero, fumerolle).
+Le matériau de départ vient du pack KayKit Dungeon Remastered (Kay Lousberg, licence CC0 :
+libre, sans obligation). La texture texture_volcan.png est faite par le même script.

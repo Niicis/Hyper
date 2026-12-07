@@ -449,7 +449,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 1. Ruines | ~780 | 9,4 | 9,4 |
   | 2. Glacier | ~3 500 | 19,3 | 18,2 |
   | 3. Crypte | ~8 000 | 28,8 | 23,5 |
-  | 4. (à créer) | ~13 800 | 37,7 | 27,2 |
+  | 4. Volcan (étape 237) | ~13 800 | 37,7 | 27,2 |
   | 5. (à créer) | ~20 900 | 46,2 | 30,2 |
   À revoir quand les mondes 4 et 5 existeront (voir PEAUFINAGE). Le lot « Niveaux » de la Loterie suit la
   nouvelle courbe (`Experience.necessaire_au_niveau()`).
@@ -748,7 +748,7 @@ se resserrent (un peu plus transparents depuis l'étape 174, où l'aspiration es
 compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Posée par **Tourbillon de vent 2** (attaque chargée de vent) et l'objet **🌑 Siphon** (3e coup du combo).
 
 ### Déroulement d'une partie
-- Depuis le hub, le portail lance une partie, qui traverse **trois mondes** (étapes 20 et 36) :
+- Depuis le hub, le portail lance une partie, qui traverse **quatre mondes** (étapes 20, 36 et 237) :
   1. **Les Ruines** : **8 salles** (6 avant l'étape 212), puis le **mini-boss** ;
   2. le mini-boss vaincu, un **portail** mène au **Glacier** (sol gris-bleu, murs bleu sombre, piliers
      de glace pâle, ciel froid ; couleurs choisies pour bien voir la salle et les monstres) :
@@ -757,7 +757,14 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
      noirs, tombeaux de pierre pâle verdâtre, ciel violet et brume verte, lumière de lune verdâtre) :
      une fontaine, **11 salles** (6 avant l'étape 198, 9 avant l'étape 212) et le **Gardien de la Crypte**. Pas d'élément Ombre pour l'instant (choix du
      30/11/2026). Ennemis **de la Crypte** depuis l'étape 52 (corbeaux, spectres, nécromanciens) ;
-     son boss est le **Vampire** (étape 55).
+     son boss est le **Vampire** (étape 55) ;
+  4. le Vampire vaincu, un portail mène au **Volcan** (étape 237, demande du 07/12/2026 « crée le monde 4 avec
+     la même méthode que les autres mondes » ; thème choisi sans demander, à changer si besoin : le feu, à
+     l'opposé du Glacier) : basalte sombre, dalles **fissurées de lave** qui brillent, cristaux de magma (aussi
+     autour du pied des piliers), flaques de lave **décoratives** (sans dégât), rochers, braseros, fumerolles,
+     obsidienne ; ciel rouge sombre, brume rouge, **braises** qui montent. Une fontaine, **11 salles**, puis
+     son **gardien**. **PV × 2,5** et **expérience × 2,5**. C'est maintenant le dernier monde : sa victoire
+     termine la partie.
   Le joueur garde tout d'un monde à l'autre (niveau, objets, or, sort).
 - **Changement de salle** (étape 211, pour la fluidité) : court **fondu au noir** (0,15 s), la salle se
   construit à l'abri, puis l'écran revient (0,25 s) ; les vagues attendent la fin du fondu. À l'entrée
@@ -1121,7 +1128,10 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   une porte, au départ ni au centre de la salle) et ne bloquent rien ; seuls des os, plats, sont éparpillés
   au milieu (Crypte). Un monde = une palette de couleurs + ses objets : Ruines (pierre grise, herbes, terre,
   tonneaux, bannières rouges), Glacier (glace bleue, piliers et amas de cristaux, bannières bleues), Crypte
-  (pierre violacée, ardoise, tombes, cercueils, crânes à bougies, bannières vertes).
+  (pierre violacée, ardoise, tombes, cercueils, crânes à bougies, bannières vertes), Volcan (étape 237 :
+  basalte, dalles fissurées de lave, cristaux de magma, flaques de lave, rochers, braseros, fumerolles,
+  obsidienne, cailloux ; kit à part `modeles/kaykit/volcan/pieces_volcan.glb`, fait en code par
+  `outils/decor/construire_volcan.py`).
 - **Piliers du Glacier (étape 233, demande du 07/12/2026)** : les obstacles carrés du Glacier étaient des amas de
   cristaux, pris pour du décor. Ce sont maintenant des **colonnes gelées pleines** (la colonne de pierre du kit,
   aux couleurs de glace), **1,4 fois plus hautes** que leur boîte (3,5 m, un peu plus que les murs), avec les
@@ -1135,7 +1145,8 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
 - **L'ambiance lumineuse** (étape 186) : chaque monde a sa lumière. **Ruines** = fin d'après-midi (soleil
   doré et bas, longues ombres bleutées, brume chaude, poussière dorée ; **plein jour depuis l'étape 221**) ; **Glacier** = lumière froide et
   claire (ombres bleues, brume bleue, neige qui tombe) ; **Crypte** = clair de lune violet (brume au ras
-  du sol, feux follets verts). Les flammes (torches, bougies, lanternes) **brillent** avec un halo qui
+  du sol, feux follets verts) ; **Volcan** (étape 237) = lumière orangée, ombres rouges, brume rouge sombre,
+  halo fort sur la lave, **braises** qui montent (`niveaux/ambiances/braises.tscn`). Les flammes (torches, bougies, lanternes) **brillent** avec un halo qui
   vacille, et quelques-unes (3 ou 4 par salle, loin les unes des autres) **éclairent vraiment** autour
   d'elles : des îlots de lumière chaude dans une lumière froide. Les bords de l'écran sont doucement
   assombris (vignette teintée). Option « Lumières des torches » pour couper les vraies lumières.

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DecorMonde" format=3 uid="uid://n6873hm5ob0k"]
+
+[ext_resource type="Script" uid="uid://dy8is25l1dr3j" path="res://systemes/visuel/decor_monde.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+palette = "res://modeles/kaykit/donjon/palette_volcan.png"
+kit_en_plus = "res://modeles/kaykit/volcan/pieces_volcan.glb"
+dalles = PackedStringArray("dalle", "dalle", "dalle", "dalle", "dalle_cassee_a", "dalle_cassee_b", "dalle_cassee_b", "terre_a", "dalle_lave_a", "dalle_lave_a", "dalle_lave_b", "dalle_lave_b")
+murs = PackedStringArray("mur", "mur", "mur", "mur", "mur_abime", "mur_arche")
+pilier = "pilier"
+facteur_hauteur_piliers = 1.2
+habillage_piliers = "pilier_magma"
+echelle_habillage_piliers = Vector3(1.3, 0.8, 1.3)
+objets_au_sol = PackedStringArray("cristaux_magma", "cristaux_magma", "rochers_a", "rochers_b", "flaque_lave_a", "flaque_lave_a", "flaque_lave_b", "brasero", "brasero", "fumerolle", "obsidienne")
+objets_par_10_m = 2.2
+objets_aux_murs = PackedStringArray("torche_murale", "torche_murale", "torche_murale", "armes_murales")
+objets_epars = PackedStringArray("caillou_a", "caillou_b", "eboulis_petit")
+nombre_epars = 6
+lueurs = "res://modeles/kaykit/donjon/lueurs_volcan.png"
+lueurs_kit_en_plus = "res://modeles/kaykit/volcan/lueurs_volcan.png"
+force_lueurs = 2.5
+couleur_lumieres = Color(1, 0.5, 0.2, 1)
+energie_lumieres = 1.2
+lumieres_max = 4

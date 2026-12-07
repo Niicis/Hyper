@@ -4490,3 +4490,28 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   places (`DECALAGE` et `DECALAGE_PORTRAIT`), choisies avec `Ecran.portrait`.
 - **Afficher un nombre rond** : 2,5 PV par seconde s'afficherait « 3 ». On soigne plutôt 5 PV toutes les
   2 secondes (`soin_pluie` + `intervalle_pluie`) : même total, chiffre juste.
+
+## Étape 237 : le 4e monde, le Volcan
+
+**Ce qu'on a fait**
+- Après le Vampire, un portail mène maintenant au **Volcan** : une fontaine, 11 salles, puis son gardien.
+  C'est le nouveau dernier monde : la victoire arrive quand son gardien tombe.
+- Son décor : basalte sombre, **dalles fissurées de lave** qui brillent, cristaux de magma (aussi au pied des
+  piliers), flaques de lave, rochers, braseros allumés, fumerolles, cristaux d'obsidienne ; ciel rouge sombre,
+  lumière orangée, brume rouge et **braises** qui montent dans l'air.
+- Ses ennemis ont **2,5 fois** leurs PV de base et rapportent **2,5 fois** plus d'expérience.
+- Pour l'instant, ses ennemis, son mini-boss et son gardien sont **provisoires** (ceux de la Crypte) :
+  les vrais arrivent aux étapes suivantes.
+
+**Notions apprises**
+- **Un monde = des fichiers de données** : le monde (`donnees/mondes/volcan.tres`), ses types de salle
+  (`donnees/salles/volcan/`), son décor (`donnees/decors/volcan.tres`) et son ambiance
+  (`donnees/ambiances/volcan.tres`), plus une ligne dans la liste « Mondes » de la partie (et de Zango).
+- **Fabriquer des pièces de décor en code** : un petit programme Python (`outils/decor/construire_volcan.py`)
+  assemble des formes simples (cristaux à 6 faces, boules cabossées, prismes) et les range dans un seul
+  fichier `.glb`, avec une petite image de couleurs (une grille de 8 × 4 cases). Chaque face prend sa couleur
+  dans une case : changer la case, c'est changer la couleur.
+- **Ce qui brille** : une 2e image (« lueurs »), noire partout sauf là où ça brille (lave, magma, flammes).
+  Le jeu s'en sert comme lumière émise par le matériau : la lave luit même dans l'ombre.
+- **Repeindre sans redessiner** : les murs et les dalles sont les mêmes pièces que dans la Crypte, avec
+  une autre palette (`palette_volcan.png`) : du basalte au lieu de la pierre grise.

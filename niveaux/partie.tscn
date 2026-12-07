@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://b6lkwjxpet8a" path="res://donnees/mondes/ruines.tres" id="3_ruines"]
 [ext_resource type="Resource" uid="uid://cawws6hxewv2s" path="res://donnees/mondes/glacier.tres" id="4_glacier"]
 [ext_resource type="Resource" uid="uid://rb4du7qqdibw" path="res://donnees/mondes/crypte.tres" id="5_crypte"]
+[ext_resource type="Resource" uid="uid://c6s1u4u8mx3r1" path="res://donnees/mondes/volcan.tres" id="6_volcan"]
 [ext_resource type="PackedScene" uid="uid://bpn33u6vdh2vi" path="res://niveaux/commun/portail.tscn" id="7_portail"]
 [ext_resource type="PackedScene" uid="uid://xthw3jugjsl0" path="res://acteurs/joueur/joueur.tscn" id="8_joueur"]
 [ext_resource type="Script" uid="uid://bo6k4kl5kc5sy" path="res://niveaux/commun/camera_suiveuse.gd" id="9_camera"]
@@ -42,7 +43,7 @@ tonemap_mode = 2
 
 [node name="Partie" type="Node3D" node_paths=PackedStringArray("joueur", "camera", "hud", "conteneur_salle", "message", "environnement", "soleil", "vignette")]
 script = ExtResource("1_partie")
-mondes = Array[ExtResource("2_monde")]([ExtResource("3_ruines"), ExtResource("4_glacier"), ExtResource("5_crypte")])
+mondes = Array[ExtResource("2_monde")]([ExtResource("3_ruines"), ExtResource("4_glacier"), ExtResource("5_crypte"), ExtResource("6_volcan")])
 scene_portail = ExtResource("7_portail")
 scene_coffre = ExtResource("11_coffre")
 scene_coffre_boss = ExtResource("19_coffre_boss")

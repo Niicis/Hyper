@@ -71,6 +71,10 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - ~~des bonus de niveau simples (PV, dégâts, vitesse, recharge), pour qu'une longue partie propose
     toujours des cartes~~ (étape 72 : carte « Général », bonus cumulables).
   - L'élément Ombre : **reporté au peaufinage** (décision du 01/12/2026).
+  4e monde, **le Volcan** (demande du 07/12/2026) :
+  - [x] la structure (11 salles, PV et expérience × 2,5) et le décor du Volcan (étape 237) ;
+  - [ ] les ennemis du Volcan et son mini-boss ;
+  - [ ] le boss du Volcan (4 attaques, puis 3 de plus en seconde phase) : propositions faites, à valider.
   (Étape 16 : 2 nouveaux objets, le mini-boss s'énerve, des emojis pour les sorts et objets.)
 - ~~Progression entre les parties : l'Essence (monnaie permanente) et la Collectionneuse (débloquer
   armes, sorts et objets).~~ (étape 15)

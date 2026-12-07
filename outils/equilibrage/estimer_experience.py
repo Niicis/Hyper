@@ -2,7 +2,7 @@
 # Estime le niveau du joueur à la fin de chaque monde (étape 232), pour régler la courbe
 # d'expérience (systemes/progression/experience.gd). Ce n'est qu'une ESTIMATION : une partie
 # « moyenne » (types de salle tirés selon leur poids), sans événements, M le Maudit ni salles
-# spéciales. Les mondes 4 et 5 n'existent pas encore : ils sont supposés comme la Crypte.
+# spéciales. Le monde 5 n'existe pas encore : il est supposé comme la Crypte.
 # Lancer : python3 outils/equilibrage/estimer_experience.py
 # Les chiffres ci-dessous viennent des fichiers du jeu (à mettre à jour s'ils changent).
 
@@ -17,7 +17,7 @@ MONDES = [
 	("Ruines", 8, False, 11.5, 1.0, 100.0),
 	("Glacier", 11, True, 12.3, 1.5, 150.0),
 	("Crypte", 11, True, 11.5, 2.0, 180.0),
-	("Monde 4 (à créer)", 11, True, 12.0, 2.5, 200.0),
+	("Volcan", 11, True, 12.0, 2.5, 200.0),
 	("Monde 5 (à créer)", 11, True, 12.0, 3.0, 220.0),
 ]
 # La courbe (Experience) : 20 × niveau, puis × (1 + CROISSANCE) par niveau après DEBUT.

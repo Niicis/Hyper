@@ -22,7 +22,9 @@ resume = "• Roulade possible à tout moment, même en pleine frappe : elle cou
 • Orbes d'eau : dégâts × 3 (36). Gouttes d'eau : dégâts × 2 (12).
 • Étourdissement : 1,5 s (Coup de pommeau, charges de foudre, Écrasement de Buddy...).
 • Montée de niveau : chaque carte d'élément affiche son niveau, comme la carte neutre.
-• Visée automatique des sorts : ton sort part vers l'ennemi le plus en face de toi (60° de chaque côté, 14 m). Option à cocher ou décocher dans Pause > Options."
+• Visée automatique des sorts : ton sort part vers l'ennemi le plus en face de toi (60° de chaque côté, 14 m). Option à cocher ou décocher dans Pause > Options.
+• Blaster : un boss étourdi donne 2 charges de plasma, et le rayon fait 2 fois plus de dégâts aux boss (400).
+• Fluidité : la traînée de feu du rayon est maintenant d'un seul morceau (au lieu d'une vingtaine de petites zones par rayon, qui ralentissaient le jeu), et le rayon fige moins l'image quand il touche."
 
 [resource]
 script = ExtResource("1_notes")

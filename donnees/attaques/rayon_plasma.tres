@@ -12,5 +12,6 @@ categorie = &"feu"
 portee = 28.0
 largeur_rectangle = 1.6
 recul = 2.0
+facteur_ressenti = 0.3
 couleur = Color(1, 0.8, 0.25, 1)
 elements = Array[ExtResource("2_element")]([ExtResource("3_feu")])

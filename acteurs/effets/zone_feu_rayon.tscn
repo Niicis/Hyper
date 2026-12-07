@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://byhq756e0562i"]
 
 [ext_resource type="PackedScene" uid="uid://eotbpgjf6w8n" path="res://acteurs/effets/zone_element.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://h2jaog74duw8" path="res://acteurs/effets/zone_trainee.gd" id="2_script"]
 
 [node name="ZoneFeuRayon" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
 duree = 10.0
 intervalle = 1.0

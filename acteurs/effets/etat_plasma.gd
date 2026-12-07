@@ -1,9 +1,11 @@
 # etat_plasma.gd
 # L'état « Plasma » (étape 223), un nœud ajouté au joueur par l'amélioration Blaster.
-# - gagner_charge() : +1 charge (statut « Plasma » sur le joueur) ; à 5, l'état commence (si le
-#   délai depuis le dernier état est passé ; sinon, il commence dès la fin du délai).
+# - gagner_charge(nombre) : des charges (statut « Plasma » sur le joueur ; 2 pour un boss
+#   étourdi, étape 227) ; à 5, l'état commence (si le délai depuis le dernier état est passé ;
+#   sinon, il commence dès la fin du délai).
 # - Pendant l'état (7 s) : le statut « État plasma » sur le joueur (vitesse +25 %, aura), et le
-#   3e coup du combo lance un rayon d'énergie (RayonPlasma) : dégâts, Brûlures, traînée de feu.
+#   3e coup du combo lance un rayon d'énergie (RayonPlasma) : dégâts (× 2 sur un boss),
+#   Brûlures, traînée de feu (une seule ZoneTrainee par rayon).
 # - À la fin : 10 s avant de pouvoir recommencer. Pendant l'état, on ne gagne pas de charge.
 class_name EtatPlasma
 extends Node
@@ -12,9 +14,11 @@ const NOM_NOEUD: StringName = &"EtatPlasma"
 const COULEUR: Color = Color(1.0, 0.82, 0.25)
 ## Hauteur (m) d'où part le rayon (à peu près la poitrine du héros).
 const HAUTEUR_RAYON: float = 1.0
-## Une zone de feu n'est posée que si le sol où l'on marche est à moins de ça (m) : pas dans
-## les murs, ni hors de la salle.
+## La traînée de feu n'est posée que là où le sol où l'on marche est à moins de ça (m) : pas
+## dans les murs, ni hors de la salle.
 const ECART_SOL_MAX: float = 0.6
+## Hauteur (m) de la traînée au-dessus du sol (pour qu'elle ne se mélange pas avec lui).
+const HAUTEUR_TRAINEE: float = 0.02
 const TREMBLEMENT: float = 0.12
 
 var reglages: AmeliorationBlaster
@@ -59,12 +63,14 @@ func _physics_process(delta: float) -> void:
 			_commencer()
 
 
-# Un ennemi vient d'être étourdi : +1 charge (sauf pendant l'état).
-func gagner_charge() -> void:
+# Un ennemi vient d'être étourdi : des charges en plus (1, ou 2 pour un boss), sauf pendant
+# l'état. Jamais plus que le maximum (5).
+func gagner_charge(nombre: int = 1) -> void:
 	if actif or joueur.est_mort or reglages.statut_charges == null:
 		return
-	if _charges() < _charges_max():
-		joueur.statuts.appliquer(reglages.statut_charges, joueur)
+	var a_gagner := mini(nombre, _charges_max() - _charges())
+	if a_gagner > 0:
+		joueur.statuts.appliquer(reglages.statut_charges, joueur, null, a_gagner)
 	if _charges() >= _charges_max() and temps_avant_reactivation <= 0.0:
 		_commencer()
 
@@ -126,6 +132,9 @@ func _tirer_rayon() -> void:
 		for element in coup.elements:
 			coup.cumuls_bonus[element] = int(coup.cumuls_bonus.get(element, 0)) \
 				+ reglages.cumuls_brulure_rayon - 1
+		# Contre un boss (boss de monde, mini-boss, M le Maudit) : dégâts × 2.
+		if ennemi is Boss:
+			coup.degats *= reglages.facteur_degats_boss
 		# Un coup du joueur qui ne vient pas de l'arme (partie -1) : il garde son feu.
 		joueur.preparer_coup(coup, -1, 0)
 		ennemi.recevoir_coup(coup)
@@ -135,23 +144,59 @@ func _tirer_rayon() -> void:
 	_laisser_la_trainee(direction, attaque)
 
 
+# La traînée de feu : UNE seule zone (ZoneTrainee) tout le long du rayon, coupée là où il
+# n'y a pas de sol. (Avant l'étape 227 : une petite zone ronde tous les 1,6 m, soit près de 20
+# zones par rayon qui restaient 10 s : c'était ce qui ralentissait le jeu.)
 func _laisser_la_trainee(direction: Vector3, attaque: Attaque) -> void:
 	if reglages.scene_zone_rayon == null or attaque.elements.is_empty():
 		return
+	var devant := Vector3(direction.x, 0.0, direction.z).normalized()
+	if devant.length() < 0.01:
+		return
+	var depart := Vector3(joueur.global_position.x, HAUTEUR_TRAINEE, joueur.global_position.z)
+	var troncons := _troncons_sur_le_sol(depart, devant, attaque.portee)
+	if troncons.is_empty():
+		return
+	var noeud := reglages.scene_zone_rayon.instantiate()
+	var zone := noeud as ZoneTrainee
+	if zone == null:
+		# La scène doit être une traînée (ZoneTrainee) : sinon, rien.
+		noeud.free()
+		return
+	zone.largeur = attaque.largeur_rectangle
+	zone.troncons = troncons
+	zone.element = attaque.elements[0]
+	zone.source = joueur
+	zone.duree = reglages.duree_zone_rayon
+	joueur.get_parent().add_child(zone)
+	# Le repère de la traînée : X en travers, Y vers le haut, Z le long du rayon.
+	var travers := Vector3.UP.cross(devant)
+	zone.global_transform = Transform3D(Basis(travers, Vector3.UP, devant), depart)
+
+
+# Les morceaux de sol le long du rayon (pour chacun : début et fin, en m depuis le départ). Tous
+# les « ecart_zones_rayon » mètres, on regarde s'il y a du sol où marcher (la carte de
+# navigation) tout près. Sans carte de navigation : tout le rayon.
+func _troncons_sur_le_sol(depart: Vector3, devant: Vector3, longueur: float) -> PackedVector2Array:
+	var troncons := PackedVector2Array()
 	var carte := joueur.get_world_3d().navigation_map
 	var a_une_carte := NavigationServer3D.map_get_iteration_id(carte) > 0
-	var distance := reglages.ecart_zones_rayon * 0.5
-	while distance <= attaque.portee:
-		var point := joueur.global_position + direction * distance
-		point.y = 0.0
-		distance += maxf(reglages.ecart_zones_rayon, 0.5)
+	var pas := maxf(reglages.ecart_zones_rayon, 0.4)
+	var debut := -1.0
+	var distance := 0.0
+	while distance < longueur:
+		var fin := minf(distance + pas, longueur)
+		var milieu := depart + devant * ((distance + fin) * 0.5)
+		var sur_le_sol := true
 		if a_une_carte:
-			var sol := NavigationServer3D.map_get_closest_point(carte, point)
-			if Vector2(sol.x - point.x, sol.z - point.z).length() > ECART_SOL_MAX:
-				continue
-		var zone := reglages.scene_zone_rayon.instantiate() as ZoneElement
-		zone.element = attaque.elements[0]
-		zone.source = joueur
-		zone.duree = reglages.duree_zone_rayon
-		joueur.get_parent().add_child(zone)
-		zone.global_position = Vector3(point.x, 0.02, point.z)
+			var sol := NavigationServer3D.map_get_closest_point(carte, milieu)
+			sur_le_sol = Vector2(sol.x - milieu.x, sol.z - milieu.z).length() <= ECART_SOL_MAX
+		if sur_le_sol and debut < 0.0:
+			debut = distance
+		elif not sur_le_sol and debut >= 0.0:
+			troncons.append(Vector2(debut, distance))
+			debut = -1.0
+		distance = fin
+	if debut >= 0.0:
+		troncons.append(Vector2(debut, longueur))
+	return troncons

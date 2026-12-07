@@ -468,14 +468,14 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Blaster"
 icone = "💥"
-texte = "Carte des 🔥⚡ Plasma (combinaison Feu 7 + Foudre 7, proposée seule). Tes coups d'arme (combo, attaque chargée, spéciale) ne posent plus de Brûlure et ne laissent plus de flammes au sol (tes sorts, eux, brûlent toujours). Chaque ennemi que tu étourdis te donne 1 charge de plasma (« Plasma 3/5 » au-dessus de toi ; elles ne se perdent jamais). À 5 charges, tu entres dans l'ÉTAT Plasma pendant 7 s (des étincelles jaunes et rouges t'entourent) : tu te déplaces et tu attaques 25 % plus vite, et le 3e coup de ton combo lance un RAYON D'ÉNERGIE, jaune au bord rouge, tout droit devant toi et très loin (il traverse les murs) : 200 dégâts et 5 Brûlures à chaque ennemi touché, et une traînée de feu au sol pendant 10 s. Pendant l'état, tu ne gagnes pas de charge. Il ne peut revenir que 10 s après sa fin (si tu as déjà 5 charges, il revient tout seul à ce moment-là)."
+texte = "Carte des 🔥⚡ Plasma (combinaison Feu 7 + Foudre 7, proposée seule). Tes coups d'arme (combo, attaque chargée, spéciale) ne posent plus de Brûlure et ne laissent plus de flammes au sol (tes sorts, eux, brûlent toujours). Chaque ennemi que tu étourdis te donne 1 charge de plasma, et un boss étourdi 2 charges (« Plasma 3/5 » au-dessus de toi ; elles ne se perdent jamais). À 5 charges, tu entres dans l'ÉTAT Plasma pendant 7 s (des étincelles jaunes et rouges t'entourent) : tu te déplaces et tu attaques 25 % plus vite, et le 3e coup de ton combo lance un RAYON D'ÉNERGIE, jaune au bord rouge, tout droit devant toi et très loin (il traverse les murs) : 200 dégâts (400 sur un boss, mini-boss et M le Maudit compris) et 5 Brûlures à chaque ennemi touché, et une traînée de feu au sol pendant 10 s. Pendant l'état, tu ne gagnes pas de charge. Il ne peut revenir que 10 s après sa fin (si tu as déjà 5 charges, il revient tout seul à ce moment-là)."
 
 [sub_resource type="Resource" id="Entree_64"]
 script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "État plasma"
 icone = "🔥⚡"
-texte = "Sur toi (carte Blaster, à 5 charges de plasma) : pendant 7 s, +25 % de vitesse de déplacement et d'attaque, et le 3e coup de ton combo lance un rayon d'énergie (200 dégâts, 5 Brûlures, traînée de feu 10 s)."
+texte = "Sur toi (carte Blaster, à 5 charges de plasma) : pendant 7 s, +25 % de vitesse de déplacement et d'attaque, et le 3e coup de ton combo lance un rayon d'énergie (200 dégâts, 400 sur un boss, 5 Brûlures, traînée de feu 10 s)."
 
 [sub_resource type="Resource" id="Entree_65"]
 script = ExtResource("2_entree")

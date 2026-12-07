@@ -4285,3 +4285,30 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Une option sauvegardée** : l'autoload `Options` garde le réglage dans `user://options.cfg`
   (`ConfigFile`) ; la case du menu l'appelle quand on la coche (`toggled`).
 
+## Étape 227 : le Blaster contre les boss, et les ralentissements du rayon
+
+**Ce qu'on a fait**
+- Un **boss étourdi** (boss de monde, mini-boss, M le Maudit) donne **2 charges de plasma** au lieu d'une.
+- Le **rayon d'énergie** fait **2 fois plus de dégâts aux boss** (400 au lieu de 200).
+- **Ralentissements** : la cause principale était la traînée de feu du rayon. Chaque rayon posait une petite zone
+  ronde tous les 1,6 m, soit près de **20 zones par rayon**, et chacune restait 10 s. Pendant l'état Plasma, on
+  tire environ 5 rayons : près de **100 zones** en même temps, chacune avec sa forme de collision, son dessin
+  transparent et son calcul à chaque image. Maintenant, chaque rayon laisse **une seule traînée** (`ZoneTrainee`) :
+  une longue bande, coupée là où il n'y a pas de sol.
+- Le rayon faisait aussi une **micro-pause** (l'image qui se fige un instant, voir le Ressenti) à chaque tir, au
+  maximum de sa force car il fait 200 dégâts : elle est 3 fois plus courte (`facteur_ressenti` = 0,3).
+- **Buddy** vérifié : ce qu'il calcule à chaque image (chercher un ennemi, son chemin toutes les 0,3 s) est léger ;
+  il n'était pas la cause.
+
+**Notions apprises**
+- **Le coût d'un nœud** : chaque nœud qui a un `_physics_process`, une forme de collision et un dessin
+  transparent coûte un peu à chaque image. Un seul, ça ne se voit pas ; une centaine en même temps, ça ralentit,
+  surtout sur téléphone. Mieux vaut un seul nœud plus gros que beaucoup de petits.
+- **Un dessin fait en code** (`ArrayMesh`) : on donne une liste de points (`ARRAY_VERTEX`) et, trois par trois,
+  les numéros des points de chaque triangle (`ARRAY_INDEX`). Godot montre la face d'un triangle dont les points
+  tournent dans le sens des aiguilles d'une montre quand on la regarde.
+- **Hériter pour changer une seule chose** : `ZoneTrainee extends ZoneElement` garde tout (élément posé, joueur
+  prévenu, disparition) et ne refait que la forme et `contient()`. Le reste du jeu (Écaille de dragon,
+  exploits...) la traite comme n'importe quelle zone.
+- **Un repère tourné** : `Basis(travers, haut, devant)` donne à la traînée ses propres axes (Z = le long du
+  rayon) ; `to_local(point)` dit où est un point dans ce repère.

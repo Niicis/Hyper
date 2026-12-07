@@ -277,7 +277,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   « résistance » de quelques dixièmes de seconde après une interruption (`Ennemi._est_interrompu_par()`).
 - Blaster (étape 223) : les cartes de feu de l'arme (Combo de feu, Tourbillon de feu...) restent proposées
   après le Blaster alors qu'elles ne brûlent plus (elles comptent toujours pour le niveau de feu) ; rayon
-  réglé au jugé (28 m de long, 1,6 m de large, traînée de petites zones tous les 1,6 m).
+  réglé au jugé (28 m de long, 1,6 m de large, traînée d'un seul morceau depuis l'étape 227 : elle pose le feu
+  1 fois par seconde, alors qu'un ennemi entre deux petites zones pouvait en recevoir 2 avant ; boss × 2).
 - Évolutions de Buddy (étape 224) : la Fureur (+15 % par cumul, 10 cumuls = +150 %) rend Buddy Agilité et
   Concentration très rapides ; le tournoiement (50 dégâts fixes toutes les 0,5 s) est très fort à côté de ses
   autres coups (8 à 22 dégâts) ; couleurs des 4 modèles choisies sans les voir dans le jeu.

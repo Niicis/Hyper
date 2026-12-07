@@ -348,7 +348,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `EtatPlasma` (`acteurs/effets/etat_plasma.gd`, `EtatPlasma.de(joueur)`) ; charges = statut `charge_plasma.tres`,
   état = statut `plasma.tres` (aura `aura_plasma.tscn`) ; signal `CombatJoueur.frappe_lancee(attaque, partie,
   numero)` (début de la phase active) → rayon `RayonPlasma.creer()` (`acteurs/effets/rayon_plasma.gd`, en code),
-  coups de `rayon_plasma.tres` (partie -1), traînée `zone_feu_rayon.tscn` sur le sol navigable.
+  coups de `rayon_plasma.tres` (partie -1, × `facteur_degats_boss` sur un `Boss`), traînée `zone_feu_rayon.tscn`
+  = UNE `ZoneTrainee` par rayon (`acteurs/effets/zone_trainee.gd`, `extends ZoneElement` : `largeur`, `troncons`
+  de sol navigable, `contient()` refait ; étape 227 : 20 zones rondes par rayon ralentissaient) ;
+  `EtatPlasma.gagner_charge(nombre)` (`charges_si_boss` = 2). Beaucoup de zones qui durent = lent : préférer une seule.
 - Dégâts contre un statut : `ObjetDegatsContreStatut` (Coup de grâce, × 2 sur les étourdis) →
   `Joueur.multiplicateurs_contre_statut` (tag -> facteur), lu par `Ennemi._multiplicateur_degats_recus()`.
   Micro-pause plus douce pour une attaque : `Attaque.facteur_ressenti` (Éclair 0,6), lu par `Ressenti`.

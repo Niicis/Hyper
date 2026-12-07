@@ -28,4 +28,5 @@ description = "Un petit chevalier blanc et or se bat à tes côtés : il fonce s
 couleur = Color(1, 0.86, 0.45, 1)
 icone = "🛡"
 dans_general = true
+propose_d_office = true
 niveau_neutre_requis = 7

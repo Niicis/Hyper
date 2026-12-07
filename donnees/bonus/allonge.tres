@@ -7,8 +7,9 @@
 script = ExtResource("1_script")
 partie = 1
 multiplicateur = 1.5
+multiplicateur_autres_attaques = 1.3
 nom = "Allonge"
-description = "Ton attaque chargée porte 50 % plus loin (zone plus grande, ou projectiles qui vont plus loin)."
+description = "Ton attaque chargée porte 50 % plus loin, et les coups de ton combo 30 % plus loin (zone plus grande, ou projectiles qui vont plus loin)."
 couleur = Color(1, 0.8, 0.45, 1)
 icone = "🎯"
 dans_general = true

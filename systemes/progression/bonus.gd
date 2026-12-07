@@ -21,6 +21,10 @@ const COULEUR_NEUTRE: Color = Color(0.95, 0.88, 0.65)
 ## Si coché : ce bonus de niveau est rangé derrière la carte « Élément neutre » (avec les
 ## bonus simples), et non avec un élément. Ex. l'amélioration Allonge.
 @export var dans_general: bool = false
+## Si coché : la PREMIÈRE fois qu'il peut sortir pendant la partie (prérequis remplis), ce
+## bonus est forcément parmi les cartes proposées. S'il n'est pas pris, il revient ensuite au
+## hasard, comme les autres. Ex. Buddy, dès le niveau neutre 7 (demande du 07/12/2026).
+@export var propose_d_office: bool = false
 
 @export_group("Prérequis")
 ## Ce bonus n'est proposé qu'après avoir pris celui-ci pendant la partie (vide = aucun).

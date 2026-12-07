@@ -10,6 +10,9 @@
 # - l'invocation : il fait apparaître des créatures du bestiaire ;
 # - la course du loup (le loup-garou du Glacier) : il court en cercle autour de l'arène,
 #   puis bondit en ligne droite à travers elle, jusqu'au côté opposé (gros dégâts sur la ligne).
+# Le tourbillon (le Boss des Ruines, dès le début du combat) : il tourne sur lui-même, hache
+# tendue, en avançant vers sa cible (toute la zone autour de lui frappe plusieurs fois), puis
+# il a le TOURNIS : il titube sur place et prend plus de dégâts (le moment de le punir).
 # Le reste de sa différence est dans sa scène (boss.tscn) : plus grand, beaucoup
 # de points de vie, pas interrompu par les coups, et 4 fois plus de cumuls
 # nécessaires pour l'étourdir (réglage « Multiplicateur Cumuls » de ses Statuts).
@@ -84,11 +87,34 @@ const MARGE_LIGNE_RUEE: float = 1.0
 ## Hauteur du bond (m), pour l'effet visuel.
 @export var hauteur_ruee: float = 1.2
 
+@export_group("Tourbillon")
+## Le tourbillon ; vide = il ne le fait pas (seul le Boss des Ruines l'a : boss_ruines.tscn).
+## Sa « durée active » = la durée de la toupie ; son « avancée » = la distance parcourue
+## pendant ce temps (10,5 m en 3 s = 3,5 m/s) ; sa « récupération » = la durée du tournis.
+## (Il n'est pas accéléré quand le boss s'énerve : en coop, les téléphones le reconnaissent.)
+@export var attaque_tourbillon: Attaque
+## Il le lance si sa cible est à moins de cette distance (m).
+@export var distance_tourbillon: float = 9.0
+## Temps (s) entre deux tourbillons (divisé par l'accélération de la colère une fois énervé).
+@export var recharge_tourbillon: float = 12.0
+## Une même cible peut être touchée de nouveau toutes les ... secondes (un tour de toupie).
+@export var intervalle_tourbillon: float = 0.5
+## Vitesse à laquelle il se tourne vers sa cible pendant la toupie (petit = il la suit mal).
+@export var rotation_tourbillon: float = 2.5
+## Pendant son tournis, les dégâts qu'il reçoit sont multipliés par ce nombre.
+@export var facteur_degats_tournis: float = 1.5
+
 var temps_avant_charge: float = 2.0
 var en_colere: bool = false
 var temps_avant_onde: float = 0.0
 var temps_avant_invocation: float = 0.0
 var temps_avant_course: float = 0.0
+# Le tourbillon : prêt quelques secondes après le début du combat.
+var temps_avant_tourbillon: float = 5.0
+var temps_avant_frappe_tourbillon: float = 0.0
+# (Visuel) l'animation de toupie est relancée à chaque tour ; le tournis déjà annoncé ?
+var temps_avant_tour: float = 0.0
+var tournis_montre: bool = false
 # La course : le centre du cercle, l'angle et la distance au centre en ce moment,
 # et le sens (1 ou -1).
 var centre_course: Vector3 = Vector3.ZERO
@@ -128,6 +154,8 @@ func _physics_process(delta: float) -> void:
 	temps_avant_onde = maxf(temps_avant_onde - delta, 0.0)
 	temps_avant_invocation = maxf(temps_avant_invocation - delta, 0.0)
 	temps_avant_course = maxf(temps_avant_course - delta, 0.0)
+	temps_avant_tourbillon = maxf(temps_avant_tourbillon - delta, 0.0)
+	_guider_le_tourbillon(delta)
 	# super() : on exécute ensuite tout le comportement normal de l'ennemi.
 	super(delta)
 	_mettre_a_jour_course()
@@ -138,19 +166,32 @@ func _choisir_attaque(distance: float) -> Attaque:
 	if (en_colere or invocation_des_le_debut) and _peut_invoquer():
 		temps_avant_invocation = recharge_invocation
 		return attaque_invocation
-	if en_colere:
-		if attaque_onde != null and distance <= distance_onde and temps_avant_onde <= 0.0:
-			temps_avant_onde = recharge_onde
-			return attaque_onde
-		if _peut_courir():
-			temps_avant_course = recharge_course
-			_commencer_course()
-			return attaque_course
+	var de_colere := _attaque_de_colere(distance)
+	if de_colere != null:
+		return de_colere
+	if _peut_tourbillonner(distance):
+		temps_avant_tourbillon = recharge_tourbillon
+		return attaque_tourbillon
 	if attaque_balayage != null and distance <= distance_balayage:
 		return attaque_balayage
 	if attaque_charge != null and distance >= distance_charge_min and temps_avant_charge <= 0.0:
 		temps_avant_charge = recharge_charge
 		return attaque_charge
+	return null
+
+
+# Une fois énervé : l'onde de choc si sa cible est assez proche, sinon la course du loup ;
+# null = ni l'une ni l'autre pour l'instant.
+func _attaque_de_colere(distance: float) -> Attaque:
+	if not en_colere:
+		return null
+	if attaque_onde != null and distance <= distance_onde and temps_avant_onde <= 0.0:
+		temps_avant_onde = recharge_onde
+		return attaque_onde
+	if _peut_courir():
+		temps_avant_course = recharge_course
+		_commencer_course()
+		return attaque_course
 	return null
 
 
@@ -268,6 +309,7 @@ func _s_enerver() -> void:
 	couleur = couleur_colere
 	vitesse *= acceleration_colere
 	recharge_charge /= acceleration_colere
+	recharge_tourbillon /= acceleration_colere
 	# Ses attaques deviennent plus rapides : on travaille sur des copies (les fichiers
 	# d'origine ne changent pas, et la prochaine partie le retrouvera calme).
 	attaque_balayage = _accelerer(attaque_balayage)
@@ -490,3 +532,77 @@ func _mettre_a_jour_visuel() -> void:
 	if attaque_en_cours == attaque_course and attaque_course != null:
 		if etat == Etat.PREPARATION or etat == Etat.ACTIVE:
 			visuel_arc.cacher()
+	_montrer_le_tourbillon()
+
+
+# --- Le tourbillon (le Boss des Ruines) -------------------------------------------
+
+
+# Le tourbillon est-il prêt, et sa cible assez proche ?
+func _peut_tourbillonner(distance: float) -> bool:
+	return attaque_tourbillon != null and distance <= distance_tourbillon \
+		and temps_avant_tourbillon <= 0.0
+
+
+# En pleine toupie ?
+func _en_tourbillon() -> bool:
+	return attaque_tourbillon != null and attaque_en_cours == attaque_tourbillon \
+		and etat == Etat.ACTIVE
+
+
+# Il a le tournis (la récupération qui suit le tourbillon) : immobile et plus fragile.
+func _a_le_tournis() -> bool:
+	return attaque_tourbillon != null and attaque_en_cours == attaque_tourbillon \
+		and etat == Etat.RECUPERATION
+
+
+# Pendant la toupie, il avance tout droit devant lui (la phase active de l'ennemi de base) :
+# ici, il se tourne peu à peu vers sa cible, et sa zone peut toucher de nouveau à chaque tour.
+func _guider_le_tourbillon(delta: float) -> void:
+	if not _en_tourbillon():
+		temps_avant_frappe_tourbillon = intervalle_tourbillon
+		return
+	if cible != null:
+		var vers := direction_vers(cible.global_position, delta)
+		if vers.length() > 0.01:
+			var angle := atan2(-vers.x, -vers.z)
+			var poids := clampf(rotation_tourbillon * delta, 0.0, 1.0)
+			rotation.y = lerp_angle(rotation.y, angle, poids)
+	temps_avant_frappe_tourbillon -= delta
+	if temps_avant_frappe_tourbillon <= 0.0:
+		temps_avant_frappe_tourbillon = intervalle_tourbillon
+		# Les cibles déjà touchées peuvent l'être de nouveau (voir _toucher_les_cibles).
+		cibles_touchees.clear()
+
+
+# Ce qui se voit (aussi sur les téléphones en coop, où le boss est un miroir) : la toupie
+# relancée à chaque tour, puis le tournis (texte « Tournis ! », il titube d'un côté à l'autre).
+func _montrer_le_tourbillon() -> void:
+	if attaque_tourbillon == null:
+		return
+	if _en_tourbillon() and modele_anime != null:
+		temps_avant_tour -= get_physics_process_delta_time()
+		if temps_avant_tour <= 0.0:
+			temps_avant_tour = intervalle_tourbillon
+			modele_anime.jouer_action(modele.anim_tournoiement, intervalle_tourbillon)
+	else:
+		temps_avant_tour = 0.0
+	var tournis := _a_le_tournis()
+	if tournis and not tournis_montre:
+		ChiffreDegats.afficher_texte(self, "Tournis !", Color(1.0, 0.85, 0.3))
+		if modele_anime != null:
+			modele_anime.jouer_action(modele.anim_touche, attaque_tourbillon.duree_recuperation)
+	tournis_montre = tournis
+	# Il titube : il penche d'un côté, puis de l'autre (0 = droit).
+	var penche := sin(temps_dans_etat * 9.0) * 0.18 if tournis else 0.0
+	if modele_anime != null:
+		modele_anime.rotation.z = penche
+	elif not corps_anime:
+		corps.rotation.z = penche
+
+
+# Pendant son tournis, il prend plus de dégâts (en coop, le miroir le sait aussi : son état et
+# son attaque viennent du serveur).
+func _multiplicateur_degats_recus(coup: Coup) -> float:
+	var facteur := super(coup)
+	return facteur * facteur_degats_tournis if _a_le_tournis() else facteur

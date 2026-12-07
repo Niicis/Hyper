@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dq0layryd854b" path="res://acteurs/ennemis/archer.tscn" id="5_ennemi"]
 [ext_resource type="PackedScene" uid="uid://db2b04g6s6t33" path="res://acteurs/ennemis/elementaire_feu.tscn" id="6_ennemi"]
 [ext_resource type="PackedScene" uid="uid://dh8skbscq4kj3" path="res://acteurs/ennemis/elementaire_foudre.tscn" id="7_ennemi"]
-[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="8_ennemi"]
+[ext_resource type="PackedScene" uid="uid://c8d5aqgewkdw8" path="res://acteurs/ennemis/boss_ruines.tscn" id="8_ennemi"]
 [ext_resource type="PackedScene" uid="uid://dlj54hnswvttj" path="res://acteurs/ennemis/loup_glaces.tscn" id="9_ennemi"]
 [ext_resource type="PackedScene" uid="uid://d0ans3st185bp" path="res://acteurs/ennemis/golem_glace.tscn" id="10_ennemi"]
 [ext_resource type="PackedScene" uid="uid://c67k70yoemlo" path="res://acteurs/ennemis/esprit_blizzard.tscn" id="11_ennemi"]

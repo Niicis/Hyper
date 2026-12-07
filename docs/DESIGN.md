@@ -105,7 +105,7 @@ appuyé juste après, il coupe la fin du coup (réglage « Spéciale coupe combo
 | Spéciale (épée) | Effet | Recharge |
 |---|---|---|
 | Estoc (de base) | bond de 4 m vers l'avant, 32,5 dégâts | 2,5 s |
-| 🧪 **Potion** | ne frappe pas : le héros boit une potion, **+50 PV** (éclat vert) | **2 minutes** depuis l'étape 225 (avant : 50 coups qui touchent un ennemi ; 25 avant l'étape 216) |
+| 🧪 **Potion** | ne frappe pas : le héros boit une potion, **+50 PV** (éclat vert) | **1 min 30** depuis le 07/12/2026 (2 minutes depuis l'étape 225 ; avant : 50 coups qui touchent un ennemi ; 25 avant l'étape 216) |
 - La recharge **en coups** compte les coups de l'arme (combo et attaque chargée, projectiles compris) qui
   touchent un ennemi ; **un coup = un ennemi touché** (un coup qui touche 3 ennemis compte 3). Les sorts,
   orbes et dégâts dans le temps ne comptent pas. Le mannequin du hub compte aussi (pour l'essayer).
@@ -186,7 +186,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Sort | Niveau 2 | Niveau 3 |
   |---|---|---|
   | 🔥 Boule de feu | **2 boules en plus tournent** autour de la première (1,1 m) | En plus : **explosion plus grande** (3,5 m au lieu de 2,5), **zone de feu** au sol (3 s), et chaque boule **se divise en 3 éclats** (24 dégâts depuis l'étape 208, 12 avant ; petite explosion) qui s'éloignent de la cible (ils ne se divisent pas) |
-  | 🌩 Surcharge | Vitesse d'attaque **+40 %** (au lieu de 30) ; chaque ennemi vaincu pendant l'effet le **prolonge de 1 s** | Attaque **+50 %**, déplacement **+40 %** ; chaque ennemi vaincu le **prolonge de 2 s** |
+  | 🌩 Surcharge | Vitesse d'attaque **+40 %** (au lieu de 30) ; chaque ennemi vaincu pendant l'effet le **prolonge de 1 s** ; **+15 % de dégâts** (demande du 07/12/2026) | Attaque **+50 %**, déplacement **+40 %** ; chaque ennemi vaincu le **prolonge de 2 s** ; **+30 % de dégâts** (demande du 07/12/2026) |
   | 💨 Bourrasque | Vent sur **180°**, **200 %** des dégâts (64 depuis l'étape 208) ; puis le vent **souffle encore 2 fois** (1 par seconde, devant le joueur, 100 % = 32 dégâts, dissipe aussi les projectiles) | Vent sur **160°**, **300 %** (96) ; puis **3 souffles** (1 par seconde, 200 % = 64) |
   | 💧 Torrent | **2 cumuls** de Mouillé par jet ; **1 orbe d'eau derrière** le joueur au lancer, et **2 à côté de l'ennemi touché** | **4 cumuls** ; 1 orbe derrière, **3 autour** de l'ennemi touché ; **3 s après chaque lancer, toutes les orbes d'eau explosent**, chacune en **3 gouttes** (12 dégâts depuis l'étape 225) vers les ennemis les plus proches |
 
@@ -402,7 +402,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - Invulnérable pendant les 80 % premiers de la roulade ; 0,8 s d'attente avant la suivante.
 - **Depuis l'étape 225 (demande du 07/12/2026)**, elle part **à tout moment**, même en pleine frappe : elle
   coupe net l'attaque en cours (avant : seulement pendant la récupération). Une **spéciale coupée avant de
-  frapper** (pendant sa préparation) est **rendue** (la Potion n'est pas perdue pour 2 minutes).
+  frapper** (pendant sa préparation) est **rendue** (la Potion n'est pas perdue pour 1 min 30).
 
 ### Pousser les ennemis (étape 230, demande du 07/12/2026)
 - Le joueur qui marche (ou roule) contre un ennemi le **pousse doucement** : à la moitié de sa vitesse, au plus
@@ -468,7 +468,10 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   carte, dans le menu Pause et le tableau de fin. Une carte peut le demander (`Bonus.niveau_neutre_requis`,
   ex. Buddy : niveau 7). Les objets sans famille (« Neutre » chez la Collectionneuse) ne le comptent pas.
 - **🛡 Buddy** (étape 220, demande du 06/12/2026) : carte « Buddy ! » de l'élément neutre (une seule prise),
-  **demande le niveau neutre 7**. Un **petit chevalier blanc et or** (le modèle du héros, en petit, repeint ;
+  **demande le niveau neutre 7**. **Proposée d'office** (demande du 07/12/2026) : la PREMIÈRE fois qu'elle peut
+  sortir (niveau neutre 7 atteint), la carte Buddy est forcément parmi les 3 cartes neutres proposées ; si le
+  joueur ne la prend pas, elle revient ensuite au hasard comme les autres (`Bonus.propose_d_office`).
+  Un **petit chevalier blanc et or** (le modèle du héros, en petit, repeint ;
   choix « Mini-chevalier ») se bat à côté du joueur, le suit d'une salle à l'autre et le rejoint s'il est
   à plus de 18 m. Il fonce sur l'ennemi le plus proche de lui **parmi ceux à moins de 10 m du joueur**.
   Il **attire les ennemis** (choix du 06/12/2026) : un ennemi vise Buddy s'il est **plus près de lui que du
@@ -572,7 +575,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🌀 Tourbillon de vent 2 (étape 160, après Tourbillon de vent) | le vent | Chaque ennemi **touché par l'attaque chargée de vent** est **Sonné 0,5 s** (immobile, sans résistance ensuite, comme avec l'Œil du cyclone) ; pas les boss, mini-boss ni golems de glace (qui résistent aux interruptions). **Étape 165** : il reçoit aussi l'**Aspiration** pendant 2 s (boss compris) |
   | ~~💨 Tourbillon de vent 3~~ (étape 160) | le vent | **Retiré à l'étape 228** (demande du 07/12/2026). Il donnait 1 Vent arrière par ennemi touché par l'attaque chargée de vent |
   | 💨 Combo de vent 3 (étape 228, après Combo de vent 2 **+ vent niveau 2**) | le vent | **Tous les 6 coups du combo de vent qui touchent**, le joueur gagne **1 Vent arrière** (un coup qui touche 3 ennemis compte 3 fois) |
-  | 🎯 Allonge | rien | L'**attaque chargée** porte **50 % plus loin** (zone plus grande au corps à corps, projectiles qui vont plus loin). Depuis l'étape 100, elle est **derrière la carte « Général »** (une seule fois) |
+  | 🎯 Allonge | rien | L'**attaque chargée** porte **50 % plus loin** (zone plus grande au corps à corps, projectiles qui vont plus loin), et depuis le 07/12/2026 les **coups du combo** portent **30 % plus loin** (pas la spéciale). Depuis l'étape 100, elle est **derrière la carte « Général »** (une seule fois) |
   Un bonus déjà pris n'est plus proposé, sauf **Marée haute, Fournaise et Haute tension** : depuis l'étape 128
   (demande du 02/12/2026), chacune peut être prise **3 fois** (+20 % par prise, qui s'additionnent : +20 %,
   +40 %, +60 %), puis elle n'est plus proposée.
@@ -778,7 +781,7 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
        cendres** (2 Squelettes calcinés, 3 au plus), dont l'explosion le blesse aussi.
      Boss **du Volcan : le Roi des cendres** (étape 239, attaques proposées puis validées le 07/12/2026, SANS le
      « Choc thermique » : refusé) : le barbare en géant (× 1,75) d'obsidienne et de lave, marteau de forge.
-     4 800 PV (× 1,2 en partie). Phase 1 (4 attaques) :
+     **6 720 PV** (× 1,2 en partie ; 4 800 avant le 07/12/2026 : +40 %). Phase 1 (4 attaques) :
      - **Marteau de forge** (de près, bande de 2,2 m × 4,2 m devant lui, 26 dégâts) : une **fissure de lave**
        (6 m × 1,6 m) reste **6 s** et pose 1 Brûlure toutes les 0,5 s à qui est dessus (pas en roulade) ;
      - **Pluie de météores** (toutes les 13 s) : **5 cercles** (rayon 1,6 m), un sous le joueur, les autres
@@ -1013,6 +1016,14 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   - **Invocation** (toutes les **8 s** depuis l'étape 173, 12 s avant) : un cercle violet au sol, puis **2 créatures au hasard** du
     bestiaire (soldat, archer, élémentaires) apparaissent à ses côtés ; au plus 4 en même temps.
     Elles ne rapportent pas d'Essence ; il faut aussi les vaincre pour gagner.
+- **Tourbillon de hache** (demande du 07/12/2026 : « un coup qui le rend plus difficile et plus intéressant » ;
+  choisi sans demander, à revoir si besoin) : **dès le début du combat**, joueur à moins de 9 m, toutes les
+  **12 s** (÷ 1,25 une fois énervé). Il se ramasse 0,9 s (zone rouge de 3 m autour de lui), puis **tourne sur
+  lui-même 3 s** (animation de toupie du barbare) en **avançant vers le joueur à 3,5 m/s** (plus lent que le
+  héros, 6 m/s : on peut le fuir ou rouler à travers) ; la zone touche **toutes les 0,5 s** (12 dégâts, recul).
+  Puis il a le **TOURNIS 2 s** (« Tournis ! », il titube sur place) : il prend **+50 % de dégâts**. Pas accéléré
+  quand il s'énerve (en coop, les téléphones reconnaissent l'attaque à son fichier). Seul le Boss des Ruines l'a :
+  scène `acteurs/ennemis/boss_ruines.tscn` (héritée de `boss.tscn`, qui sert de base à 8 autres boss).
 
 ### Boss du Glacier : le loup-garou (étape 23)
 - **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152, puis -10 % à l'étape 161 sauf les boss de monde** (demande du 03/12/2026 : champion 1166, loup alpha 1478, colosse 1944, M le Maudit 1296 ; ennemi de base 104, archer 65, golem 311 ; boss de monde inchangés : boss des Ruines 2160, loup-garou 3888, Vampire 4320) ; les chiffres plus bas peuvent être ceux d'avant.
@@ -1045,6 +1056,7 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 
 ### Boss de la Crypte : le Vampire (étape 55)
 - **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152, puis -10 % à l'étape 161 sauf les boss de monde** (demande du 03/12/2026 : champion 1166, loup alpha 1478, colosse 1944, M le Maudit 1296 ; ennemi de base 104, archer 65, golem 311 ; boss de monde inchangés : boss des Ruines 2160, loup-garou 3888, Vampire 4320) ; les chiffres plus bas peuvent être ceux d'avant.
+- **5 616 PV** depuis le 07/12/2026 (4 320 avant : +30 %, demande de Noé).
 - Pâle, avec une cape rouge sombre ; **1500 PV** (1000 avant l'étape 70), rapporte 180 d'expérience, 70 or et **30 Essence**.
   Comme les autres boss : pas interrompu par les coups, presque pas repoussé.
 - Trois attaques (choisies le 30/11/2026) :
@@ -1265,6 +1277,8 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   - **Mort** : le joueur **tombe à terre** ; un coéquipier reste quelques secondes à côté pour le **relever**.
     Si toute l'équipe est à terre : **partie perdue**.
   - **Difficulté** : un peu **plus d'ennemis** ET un peu **plus de vie** selon le nombre de joueurs.
+    Réglé le 07/12/2026 (demande de Noé) : **+100 % de vie par joueur en plus** (× 2 à deux, × 3 à trois ;
+    +50 % avant) et 1 ennemi de plus par vague (`Reseau.VIE_PAR_JOUEUR_EN_PLUS`).
   - **Progression permanente** (Essence, déblocages, maîtrise des armes) : **chacun la sienne**, gardée sur
     son appareil.
   - **Révisé le 07/12/2026 (après les premiers essais)** : les **portes** restent choisies par l'hôte seul

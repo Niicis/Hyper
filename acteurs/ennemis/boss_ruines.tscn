@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c8d5aqgewkdw8"]
+
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+
+[sub_resource type="Resource" id="Resource_tourbillon"]
+script = ExtResource("2_attaque")
+nom = "Tourbillon de hache"
+geste = 4
+degats = 12.0
+recul = 6.0
+portee = 3.0
+angle = 360.0
+duree_preparation = 0.9
+duree_active = 3.0
+duree_recuperation = 2.0
+avancee = 10.5
+facteur_deplacement = 0.0
+couleur = Color(1, 0.45, 0.1, 1)
+balayage_inverse = false
+
+[node name="BossRuines" instance=ExtResource("1_base")]
+attaque_tourbillon = SubResource("Resource_tourbillon")
+distance_tourbillon = 9.0
+recharge_tourbillon = 12.0
+intervalle_tourbillon = 0.5
+rotation_tourbillon = 2.5
+facteur_degats_tournis = 1.5

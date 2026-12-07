@@ -745,6 +745,8 @@ func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void
 
 
 func _mourir() -> void:
+	# Coop : le serveur partage l'expérience et l'or de cet ennemi avec tous les joueurs.
+	Reseau.serveur_ennemi_vaincu(self)
 	_changer_etat(Etat.MORT)
 	# Il quitte le groupe « ennemis » : on ne peut plus le viser.
 	remove_from_group(&"ennemis")

@@ -819,6 +819,11 @@ func _fermer_choix() -> void:
 # --- Fin de partie : mort ou victoire -------------------------------------------
 
 func _quand_joueur_meurt() -> void:
+	# Coop : on tombe à terre (un allié peut nous relever) ; la partie n'est perdue que si toute
+	# l'équipe est à terre (Reseau rappelle alors cette fonction).
+	if Reseau.en_coop() and not Reseau.partie_perdue:
+		annoncer("À terre ! Un allié peut te relever")
+		return
 	# On arrête tout de suite de compter les statistiques (et le chronomètre).
 	Statistiques.terminer()
 	ecran_niveau.visible = false

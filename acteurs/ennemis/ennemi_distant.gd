@@ -14,6 +14,9 @@ var angle_cible: float = 0.0
 var vitesse: float = 0.0
 var anime: ModeleAnime = null
 var barre: MeshInstance3D = null
+# La zone de son attaque au sol (copie de celle du vrai), montrée quand il prépare un coup.
+var visuel_arc: VisuelArc = null
+var chemin_menace: String = ""
 
 
 static func creer(parent: Node, id: int, chemin_scene: String, lieu: Vector3) -> EnnemiDistant:
@@ -46,6 +49,10 @@ func _habiller(chemin_scene: String) -> void:
 	var forme := modele_vrai.get_node_or_null(^"Collision") as Node3D
 	if forme != null:
 		add_child(forme.duplicate() as Node3D)
+	var arc := modele_vrai.get_node_or_null(^"VisuelArc") as VisuelArc
+	if arc != null:
+		visuel_arc = arc.duplicate() as VisuelArc
+		add_child(visuel_arc)
 	modele_vrai.free()
 	barre = MeshInstance3D.new()
 	var plaque := QuadMesh.new()
@@ -67,6 +74,22 @@ func recevoir(lieu: Vector3, angle: float, nouvelle_vitesse: float, part_de_vie:
 	vitesse = nouvelle_vitesse
 	if barre != null:
 		barre.scale.x = maxf(part_de_vie, 0.01)
+
+
+# Le serveur dit quelle attaque il prépare ou porte (vide : aucune) : on montre sa zone au sol,
+# et il se teinte de rouge, comme le vrai.
+func menacer(chemin_attaque: String) -> void:
+	if chemin_attaque == chemin_menace:
+		return
+	chemin_menace = chemin_attaque
+	var attaque := load(chemin_attaque) as Attaque if not chemin_attaque.is_empty() else null
+	if visuel_arc != null:
+		if attaque != null:
+			visuel_arc.montrer(attaque, 0.35, true)
+		else:
+			visuel_arc.cacher()
+	if anime != null:
+		anime.voiler(Color(1.0, 0.2, 0.1, 0.35) if attaque != null else Color.TRANSPARENT)
 
 
 # Un coup du joueur : on l'affiche tout de suite (chiffre, micro-pause) et on l'envoie au serveur.

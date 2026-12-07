@@ -84,7 +84,8 @@ func _quand_choisi(choix: int) -> void:
 # Vrai s'il reste au moins un bonus de montée de niveau à proposer (sinon, on ne vend rien :
 # le joueur paierait pour un écran de choix vide).
 func _reste_des_ameliorations(joueur: Joueur) -> bool:
-	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
+	# Par le joueur : le marchand n'est pas encore dans la salle quand la partie pose la question.
+	var hud := joueur.get_tree().get_first_node_in_group(&"hud") as Hud
 	if hud == null or hud.catalogue == null:
 		return false
 	return not hud.catalogue.disponibles_pour(joueur.bonus_obtenus, joueur).is_empty()

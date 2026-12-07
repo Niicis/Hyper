@@ -15,6 +15,9 @@ var vitesse: float = 0.0
 var sans_nouvelles: float = 0.0
 var anime: ModeleAnime = null
 var etiquette: Label3D = null
+var nom: String = ""
+# À terre (0 PV en coop) : il est couché ; rester à côté de lui le relève (voir Reseau).
+var a_terre: bool = false
 
 
 static func creer(parent: Node, lieu: Vector3) -> Coequipier:
@@ -39,12 +42,37 @@ func _ready() -> void:
 	add_child(etiquette)
 
 
-func recevoir(lieu: Vector3, angle: float, nouvelle_vitesse: float, nom: String) -> void:
+func recevoir(lieu: Vector3, angle: float, nouvelle_vitesse: float, nouveau_nom: String) -> void:
 	cible = lieu
 	angle_cible = angle
 	vitesse = nouvelle_vitesse
 	sans_nouvelles = 0.0
-	etiquette.text = nom
+	nom = nouveau_nom
+	if not a_terre:
+		etiquette.text = nom
+
+
+func mettre_a_terre(oui: bool) -> void:
+	if oui == a_terre:
+		return
+	a_terre = oui
+	if anime != null:
+		if a_terre:
+			anime.mourir()
+		else:
+			anime.est_mort = false
+			anime.arreter_action()
+	etiquette.text = nom + ("\nÀ terre : reste à côté pour le relever" if a_terre else "")
+
+
+# part : de 0 à 1, l'avancée de la relève (affichée au-dessus de lui).
+func montrer_releve(part: float) -> void:
+	if not a_terre:
+		return
+	if part <= 0.0:
+		etiquette.text = nom + "\nÀ terre : reste à côté pour le relever"
+	else:
+		etiquette.text = nom + "\nRelève : %d %%" % roundi(part * 100.0)
 
 
 func _process(delta: float) -> void:

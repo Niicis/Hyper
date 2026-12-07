@@ -431,6 +431,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Collision` du vrai ; son `recevoir_coup()` affiche le chiffre puis `Reseau.envoyer_coup(id, coup)` →
   `_serveur_coup` refait un `Coup` (source = doublure, éléments par chemin de fichier) sur le vrai ennemi
   (`Reseau.ennemis_par_id`). Les bonus du joueur lus via `coup.source is Joueur` ne comptent pas encore.
+  Étape 233 : `JoueurDistant.recevoir_coup` / `subir_degats_statut` → `Reseau.serveur_blesser*` → le téléphone
+  applique au vrai `Joueur` ; positions envoyées avec `peut_etre_touche()` et `est_mort` (à terre) ; HUD :
+  `_quand_joueur_meurt` ne montre l'écran de mort en coop que si `Reseau.partie_perdue` ; relève dans
+  `Reseau._relever_les_allies` (DISTANCE/DUREE_RELEVE) → `_etre_releve` ; `Ennemi._mourir` appelle
+  `Reseau.serveur_ennemi_vaincu` (xp/or/Essence à tous) ; `Reseau.serveur_renforcer_salle` (difficulté) ;
+  zones d'attaque des pantins (`EnnemiDistant.menacer`, copie du `VisuelArc`) ; tirs = `ProjectileDistant`.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

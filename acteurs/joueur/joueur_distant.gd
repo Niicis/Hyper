@@ -1,13 +1,16 @@
 # joueur_distant.gd
 # Sur le SERVEUR de coop (PC B) seulement : la « doublure » d'un joueur connecté, placée là où son
 # téléphone dit qu'il est. Elle est dans le groupe « joueur » : les vrais ennemis (calculés par le
-# serveur) la visent et l'attaquent. Pour l'instant, les coups reçus ne sont pas encore renvoyés au
-# téléphone (étape suivante).
+# serveur) la visent et l'attaquent. Les coups qu'elle reçoit sont renvoyés à son téléphone, qui
+# les applique au vrai héros (avec ses défenses, sa roulade...). À terre, elle n'est plus visée.
 class_name JoueurDistant
 extends CharacterBody3D
 
 var id_reseau: int = 0
 var sans_nouvelles: float = 0.0
+# Envoyés par le téléphone : peut-il être touché (pas en roulade) ? Est-il à terre ?
+var touchable: bool = true
+var a_terre: bool = false
 
 
 static func creer(parent: Node, id: int, lieu: Vector3) -> JoueurDistant:
@@ -27,10 +30,17 @@ static func creer(parent: Node, id: int, lieu: Vector3) -> JoueurDistant:
 	return doublure
 
 
-func placer(lieu: Vector3, angle: float) -> void:
+func placer(lieu: Vector3, angle: float, peut_etre_touchee: bool, est_a_terre: bool) -> void:
 	global_position = lieu
 	rotation.y = angle
 	sans_nouvelles = 0.0
+	touchable = peut_etre_touchee
+	a_terre = est_a_terre
+	# À terre : les ennemis arrêtent de le viser (comme le héros mort du jeu seul).
+	if a_terre and is_in_group(&"joueur"):
+		remove_from_group(&"joueur")
+	elif not a_terre and not is_in_group(&"joueur"):
+		add_to_group(&"joueur")
 
 
 func _process(delta: float) -> void:
@@ -39,13 +49,18 @@ func _process(delta: float) -> void:
 		queue_free()
 
 
-func recevoir_coup(_coup: Coup) -> void:
-	pass
+# Les dégâts sont multipliés ici par la force de l'ennemi (il n'existe que sur le serveur).
+func recevoir_coup(coup: Coup) -> void:
+	if not peut_etre_touche():
+		return
+	Reseau.serveur_blesser(id_reseau, coup.degats * Joueur._multiplicateur_de(coup.source), coup)
 
 
-func subir_degats_statut(_montant: float, _statut: Statut, _source: Node3D) -> void:
-	pass
+func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void:
+	if a_terre:
+		return
+	Reseau.serveur_blesser_statut(id_reseau, montant * Joueur._multiplicateur_de(source), statut)
 
 
 func peut_etre_touche() -> bool:
-	return true
+	return touchable and not a_terre

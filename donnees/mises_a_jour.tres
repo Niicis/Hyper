@@ -87,6 +87,18 @@ numero = 12
 date = "07/12/2026"
 resume = "• Coop (essai) : vos coups touchent les ennemis ! Chaque coup (épée, sort, projectile) est envoyé au serveur, qui retire la vie au vrai ennemi : tout le monde le voit perdre sa vie et disparaître. Quand tous les ennemis de la salle sont vaincus, la salle se termine pour tout le monde et les portes apparaissent. Les ennemis ne vous font pas encore de dégâts."
 
+[sub_resource type="Resource" id="Resource_maj_13"]
+script = ExtResource("2_mise_a_jour")
+numero = 13
+date = "07/12/2026"
+resume = "• Coop (essai) : on peut faire une partie COMPLÈTE à plusieurs !
+• Les ennemis vous font des dégâts (avec vos défenses, et la roulade pour esquiver). On voit au sol la zone de leur attaque, ils rougissent quand ils vont frapper, et on voit arriver leurs tirs (flèches, boules de feu...).
+• À 0 PV, tu tombes à terre : un allié qui reste 3 s à côté de toi te relève avec 30 % de ta vie. Toute l'équipe à terre : partie perdue.
+• Chaque ennemi vaincu donne son expérience et son or à tout le monde : vous montez de niveau ensemble, chacun choisit ses cartes et garde son or. Chacun a son coffre et sa boutique.
+• À plusieurs, les ennemis ont +50 % de vie et il y a 1 ennemi de plus par vague, pour chaque joueur en plus.
+• Lexique : nouvelle entrée « Coop (essai) ».
+• Correctif : le Marché noir provoquait une erreur au moment d'être placé dans la salle."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13")])

@@ -289,3 +289,11 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous
   le joueur s'utilise en restant 1 s dessus (un anneau se remplit). Durée à régler à l'usage.
+- **Coop (étape 233), écarts avec les décisions de DESIGN.md, à reprendre** : portes choisies par l'hôte seul
+  (pas encore de vote) ; un coffre par joueur au lieu d'« à tour de rôle » ; M le Maudit coupé en coop ;
+  ondes de choc et pièges posés par les ennemis pas encore montrés sur les téléphones ; pantins sans
+  gestes d'attaque ; bonus du joueur lus via `coup.source is Joueur` (Champ électrique, Coup de grâce,
+  objets « quand un coup porte »...) sans effet sur les ennemis du serveur ; pas de pièces ni de gouttes
+  d'Essence à ramasser (gain direct) ; le serveur retire la pause tout seul (écrans de choix de son héros
+  caché) ; un écran de choix met en pause le téléphone de celui qui choisit, pendant que les ennemis
+  continuent de l'attaquer.

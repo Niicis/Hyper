@@ -4394,3 +4394,24 @@ ennemi. Quand il n'y a plus d'ennemis, la salle se termine chez tout le monde.
   son fichier (`resource_path`) ; le serveur le recharge avec `load()`.
 - **Réponse immédiate** : le chiffre de dégâts s'affiche sans attendre le serveur, pour que le jeu reste
   vif même avec un peu de délai sur internet.
+
+## Étape 233 : une partie complète à plusieurs (coop)
+
+**Ce qu'on a fait** : quand un ennemi du serveur frappe la doublure d'un joueur, le coup est renvoyé à son
+téléphone, qui l'applique au vrai héros (avec ses défenses et sa roulade). À 0 PV, on tombe à terre ; un
+allié qui reste 3 s à côté nous relève. Toute l'équipe à terre : partie perdue. Chaque ennemi vaincu donne
+son expérience et son or à tous. Les téléphones montrent aussi la zone d'attaque des ennemis et leurs tirs.
+Test automatique : deux « robots » ont traversé 9 salles ensemble (combats, fontaine, trésor, loterie,
+mini-boss), avec le même niveau et le même or ; un robot à terre a été relevé par l'autre ; les deux à
+terre ont vu « Tu es mort » en même temps. Puis une partie ENTIÈRE à deux robots : les 3 mondes (34 salles,
+boss du 1er monde, Loup-garou, Vampire) jusqu'à « Victoire ! » chez les deux, au niveau 28 avec le même
+or (3873). Ce long test a aussi trouvé un bug ancien du Marché noir (corrigé).
+
+**Notions apprises**
+- **Qui décide quoi** : le serveur décide QUI est touché (il connaît les ennemis), le téléphone décide
+  COMBIEN ça fait (il connaît les défenses du héros et sait s'il roule).
+- **Un robot de test** : un petit script qui joue tout seul (se place devant un ennemi, appuie sur
+  « attaque », choisit une carte, prend la porte). On le lance avec le serveur et deux joueurs, sans
+  écran, pour vérifier une partie entière sans téléphone.
+- **Un piège classique** : un héros à terre quitte le groupe « joueur ». Si on le cherche par ce groupe,
+  on ne le trouve plus... et on arrête d'envoyer sa position. On le cherche donc par son nom de nœud.

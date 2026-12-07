@@ -9,6 +9,10 @@
 # Étape 231 : en partie, seul le SERVEUR fait apparaître et calcule les ennemis ; il les vise sur des
 # doublures des joueurs (`JoueurDistant`) et envoie leur état 15 fois par seconde aux téléphones,
 # qui montrent des pantins (`EnnemiDistant`). La fin de la salle vient aussi du serveur.
+# Étape 233 (partie complète) : les coups reçus par une doublure sont renvoyés au téléphone ; un
+# joueur à 0 PV tombe À TERRE, un allié reste 3 s à côté pour le relever (30 % de vie) ; toute
+# l'équipe à terre = partie perdue. Chaque ennemi vaincu donne son expérience et son or à TOUS.
+# Les tirs ennemis (`ProjectileDistant`) et les zones d'attaque des pantins sont montrés.
 extends Node
 
 signal etat_change(texte: String)
@@ -19,6 +23,12 @@ const CHEMIN: String = "user://coop.cfg"
 const INTERVALLE_ENVOI: float = 1.0 / 15.0
 # Le PC B écrit l'adresse de son tunnel dans ce fichier (branche « relais » de la copie GitHub) :
 # le jeu la lit tout seul quand on laisse le champ adresse vide.
+# Relever un allié : rester à moins de DISTANCE_RELEVE pendant DUREE_RELEVE secondes.
+const DISTANCE_RELEVE: float = 1.8
+const DUREE_RELEVE: float = 3.0
+const PART_VIE_RELEVE: float = 0.3
+# À plusieurs, chaque joueur en plus donne aux ennemis +50 % de vie et 1 ennemi de plus par vague.
+const VIE_PAR_JOUEUR_EN_PLUS: float = 0.5
 const ADRESSE_AUTO: String = "https://api.github.com/repos/Niicis/Hyper/contents/relais.txt?ref=relais"
 
 var adresse: String = ""
@@ -37,8 +47,15 @@ var doublures: Dictionary = {}
 var prochain_id_ennemi: int = 0
 # Serveur : numéro réseau -> vrai ennemi (pour lui appliquer les coups des joueurs).
 var ennemis_par_id: Dictionary = {}
-# Téléphone : numéro d'ennemi -> son pantin (EnnemiDistant).
+# Téléphone : numéro d'ennemi -> son pantin (EnnemiDistant) ; numéro de tir -> son image.
 var pantins: Dictionary = {}
+var tirs: Dictionary = {}
+# Vrai quand toute l'équipe est à terre : le HUD montre alors l'écran de mort.
+var partie_perdue: bool = false
+# Téléphone : temps passé à côté de chaque allié à terre (pour le relever).
+var temps_releve: Dictionary = {}
+# Serveur : défaite déjà annoncée pour cette partie.
+var defaite_annoncee: bool = false
 
 
 func _ready() -> void:
@@ -148,6 +165,9 @@ func _serveur_porte(chemin_type: String, nouvelle_graine: int) -> void:
 @rpc("authority", "call_remote", "reliable")
 func _partir(nouvelle_graine: int) -> void:
 	graine = nouvelle_graine
+	partie_perdue = false
+	defaite_annoncee = false
+	temps_releve.clear()
 	Jeu.lancer_partie()
 
 
@@ -228,37 +248,46 @@ func _process(delta: float) -> void:
 	if est_serveur():
 		_serveur_envoyer_ennemis()
 		return
-	var joueur := get_tree().get_first_node_in_group(&"joueur") as Node3D
+	# Le héros de la scène (pas le groupe « joueur » : à terre, il le quitte, mais on doit
+	# continuer d'envoyer sa position pour que les autres le voient et le relèvent).
+	var joueur := get_tree().current_scene.get_node_or_null(^"Joueur") as Node3D
 	if joueur == null or _lieu().is_empty():
 		return
 	var vitesse := 0.0
 	if joueur is CharacterBody3D:
 		var v := (joueur as CharacterBody3D).velocity
 		vitesse = Vector2(v.x, v.z).length()
-	_recevoir_position.rpc(joueur.global_position, joueur.rotation.y, vitesse, pseudo, _lieu())
+	var mort: bool = joueur.get("est_mort") == true
+	var touchable: bool = joueur.has_method("peut_etre_touche") and joueur.call("peut_etre_touche")
+	_recevoir_position.rpc(joueur.global_position, joueur.rotation.y, vitesse, pseudo, _lieu(),
+		touchable, mort)
+	if not mort:
+		_relever_les_allies(joueur, INTERVALLE_ENVOI)
 
 
 # Reçu des autres joueurs (renvoyé par le serveur). « unreliable_ordered » : rapide, et une
 # position perdue n'est pas grave, la suivante arrive aussitôt.
 @rpc("any_peer", "call_remote", "unreliable_ordered")
-func _recevoir_position(lieu: Vector3, angle: float, vitesse: float, nom: String, endroit: String) -> void:
+func _recevoir_position(lieu: Vector3, angle: float, vitesse: float, nom: String, endroit: String,
+		touchable: bool, a_terre: bool) -> void:
 	# On ne montre que les joueurs au même endroit que nous (hub, ou même salle de la partie).
 	if endroit != _lieu():
 		return
 	var id := multiplayer.get_remote_sender_id()
 	if multiplayer.is_server():
-		_serveur_placer_doublure(id, lieu, angle)
+		_serveur_placer_doublure(id, lieu, angle, touchable, a_terre)
 		return
 	var coequipier := _coequipier(id)
 	if coequipier == null:
 		coequipier = Coequipier.creer(get_tree().current_scene, lieu)
 		coequipiers[id] = coequipier
 	coequipier.recevoir(lieu, angle, vitesse, nom if not nom.is_empty() else "Joueur %d" % (id % 1000))
+	coequipier.mettre_a_terre(a_terre)
 
 
 # --- Serveur : doublures des joueurs et état des ennemis --------------------------------
 
-func _serveur_placer_doublure(id: int, lieu: Vector3, angle: float) -> void:
+func _serveur_placer_doublure(id: int, lieu: Vector3, angle: float, touchable: bool, a_terre: bool) -> void:
 	var partie := get_tree().get_first_node_in_group(&"partie")
 	if partie == null:
 		return
@@ -266,7 +295,51 @@ func _serveur_placer_doublure(id: int, lieu: Vector3, angle: float) -> void:
 	if not is_instance_valid(doublure):
 		doublure = JoueurDistant.creer(partie, id, lieu)
 		doublures[id] = doublure
-	(doublure as JoueurDistant).placer(lieu, angle)
+	(doublure as JoueurDistant).placer(lieu, angle, touchable, a_terre)
+	_serveur_verifier_defaite()
+
+
+# Toute l'équipe à terre : la partie est perdue pour tout le monde.
+func _serveur_verifier_defaite() -> void:
+	if defaite_annoncee:
+		return
+	var presents := 0
+	for doublure: Variant in doublures.values():
+		if is_instance_valid(doublure):
+			presents += 1
+			if not (doublure as JoueurDistant).a_terre:
+				return
+	if presents > 0:
+		defaite_annoncee = true
+		_perdre_la_partie.rpc()
+
+
+# Les coups reçus par une doublure, renvoyés à son téléphone (éléments par chemin de fichier).
+func serveur_blesser(id: int, degats: float, coup: Coup) -> void:
+	var elements := PackedStringArray()
+	for element in coup.elements:
+		elements.append(element.resource_path)
+	_etre_blesse.rpc_id(id, degats, coup.recul, coup.direction, elements)
+
+
+func serveur_blesser_statut(id: int, montant: float, statut: Statut) -> void:
+	_etre_blesse_par_statut.rpc_id(id, montant, statut.resource_path)
+
+
+# Un ennemi vaincu sur le serveur : son expérience, son or et son Essence pour chaque joueur.
+func serveur_ennemi_vaincu(ennemi: Ennemi) -> void:
+	if est_serveur():
+		_recompense.rpc(_lieu(), ennemi.experience_donnee, ennemi.or_donne, ennemi.essence_donnee)
+
+
+# À plusieurs, la salle est plus dure (appelé par la partie du serveur, avant add_child).
+func serveur_renforcer_salle(salle: Salle) -> void:
+	if not est_serveur():
+		return
+	var en_plus := maxi(multiplayer.get_peers().size() - 1, 0)
+	salle.multiplicateur_vie *= 1.0 + VIE_PAR_JOUEUR_EN_PLUS * en_plus
+	if not salle.salle_du_boss:
+		salle.ennemis_en_plus_par_vague += en_plus
 
 
 func _serveur_envoyer_ennemis() -> void:
@@ -289,9 +362,25 @@ func _serveur_envoyer_ennemis() -> void:
 		var vie := ennemi.points_de_vie
 		var part := vie.actuels / vie.maximum if vie != null and vie.maximum > 0.0 else 1.0
 		var v := ennemi.velocity
+		# Pendant qu'il prépare ou porte son attaque, on envoie aussi l'attaque (sa zone s'affiche).
+		var chemin_attaque := ""
+		var menace := ennemi.etat == Ennemi.Etat.PREPARATION or ennemi.etat == Ennemi.Etat.ACTIVE
+		if menace and ennemi.attaque_en_cours != null:
+			chemin_attaque = ennemi.attaque_en_cours.resource_path
 		liste.append([ennemi.get_meta(&"id_reseau"), ennemi.scene_file_path, ennemi.global_position,
-			ennemi.rotation.y, Vector2(v.x, v.z).length(), part])
-	_etat_ennemis.rpc(endroit, liste)
+			ennemi.rotation.y, Vector2(v.x, v.z).length(), part, chemin_attaque])
+	# Les tirs ennemis (vers les joueurs), pour qu'on les voie arriver.
+	var projectiles: Array = []
+	for noeud in get_tree().get_nodes_in_group(Projectile.GROUPE):
+		var tir := noeud as Projectile
+		if tir == null or tir.groupe_cibles != &"joueur" or tir.scene_file_path.is_empty():
+			continue
+		if not tir.has_meta(&"id_reseau"):
+			prochain_id_ennemi += 1
+			tir.set_meta(&"id_reseau", prochain_id_ennemi)
+		projectiles.append([tir.get_meta(&"id_reseau"), tir.scene_file_path, tir.global_position,
+			tir.rotation.y])
+	_etat_ennemis.rpc(endroit, liste, projectiles)
 
 
 # Téléphone : un coup du joueur sur un pantin, envoyé au serveur (ses éléments par chemin de fichier).
@@ -344,7 +433,7 @@ func serveur_salle_terminee() -> void:
 # --- Téléphone : pantins des ennemis du serveur ---------------------------------------
 
 @rpc("authority", "call_remote", "unreliable_ordered")
-func _etat_ennemis(endroit: String, liste: Array) -> void:
+func _etat_ennemis(endroit: String, liste: Array, projectiles: Array) -> void:
 	var partie := get_tree().get_first_node_in_group(&"partie")
 	if endroit != _lieu() or partie == null:
 		return
@@ -360,12 +449,125 @@ func _etat_ennemis(endroit: String, liste: Array) -> void:
 			pantin = EnnemiDistant.creer(salle, id, str(donnees[1]), donnees[2] as Vector3)
 			pantins[id] = pantin
 		(pantin as EnnemiDistant).recevoir(donnees[2], float(donnees[3]), float(donnees[4]), float(donnees[5]))
+		(pantin as EnnemiDistant).menacer(str(donnees[6]))
 	# Ceux que le serveur n'envoie plus sont vaincus.
-	for id: int in pantins.keys():
+	_retirer_absents(pantins, vus)
+	var tirs_vus := {}
+	for donnees: Array in projectiles:
+		var id := int(donnees[0])
+		tirs_vus[id] = true
+		var image: Variant = tirs.get(id)
+		if not is_instance_valid(image):
+			image = ProjectileDistant.creer(salle, str(donnees[1]), donnees[2] as Vector3)
+			tirs[id] = image
+		(image as ProjectileDistant).recevoir(donnees[2], float(donnees[3]))
+	_retirer_absents(tirs, tirs_vus)
+
+
+func _retirer_absents(images: Dictionary, vus: Dictionary) -> void:
+	for id: int in images.keys():
 		if not vus.has(id):
-			if is_instance_valid(pantins[id]):
-				(pantins[id] as Node).queue_free()
-			pantins.erase(id)
+			if is_instance_valid(images[id]):
+				(images[id] as Node).queue_free()
+			images.erase(id)
+
+
+# --- Téléphone : coups reçus, à terre, relevé, récompenses ------------------------------
+
+func _joueur() -> Joueur:
+	return get_tree().current_scene.get_node_or_null(^"Joueur") as Joueur
+
+
+@rpc("authority", "call_remote", "reliable")
+func _etre_blesse(degats: float, recul: float, direction: Vector3, elements: PackedStringArray) -> void:
+	var joueur := _joueur()
+	if joueur == null:
+		return
+	var coup := Coup.new()
+	coup.degats = degats
+	coup.recul = recul
+	coup.direction = direction
+	for chemin in elements:
+		var element := load(chemin) as Element
+		if element != null:
+			coup.elements.append(element)
+	joueur.recevoir_coup(coup)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _etre_blesse_par_statut(montant: float, chemin_statut: String) -> void:
+	var joueur := _joueur()
+	var statut := load(chemin_statut) as Statut
+	if joueur != null and statut != null:
+		joueur.subir_degats_statut(montant, statut, null)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _recompense(endroit: String, experience: float, montant_or: int, essence: int) -> void:
+	var joueur := _joueur()
+	if joueur == null or not endroit.begins_with("partie"):
+		return
+	Statistiques.noter_ennemi_vaincu()
+	# L'expérience est commune : on la reçoit même à terre (les niveaux restent les mêmes pour tous).
+	joueur.experience.gagner(experience)
+	if joueur.est_mort:
+		return
+	joueur.gagner_or(roundi(montant_or * joueur.facteur_or))
+	if essence > 0:
+		joueur.gagner_essence(essence)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _perdre_la_partie() -> void:
+	partie_perdue = true
+	var hud := get_tree().get_first_node_in_group(&"hud")
+	if hud != null and get_tree().get_first_node_in_group(&"partie") != null:
+		hud.call("_quand_joueur_meurt")
+
+
+# Rester à côté d'un allié à terre le relève (après DUREE_RELEVE secondes).
+func _relever_les_allies(joueur: Node3D, duree: float) -> void:
+	for id: int in coequipiers.keys():
+		var allie := _coequipier(id)
+		if allie == null or not allie.a_terre:
+			temps_releve.erase(id)
+			continue
+		if allie.global_position.distance_to(joueur.global_position) > DISTANCE_RELEVE:
+			temps_releve.erase(id)
+			allie.montrer_releve(0.0)
+			continue
+		var temps: float = temps_releve.get(id, 0.0) + duree
+		temps_releve[id] = temps
+		allie.montrer_releve(temps / DUREE_RELEVE)
+		if temps >= DUREE_RELEVE:
+			temps_releve.erase(id)
+			_serveur_relever.rpc_id(1, id)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _serveur_relever(id: int) -> void:
+	if est_serveur() and id in multiplayer.get_peers():
+		_etre_releve.rpc_id(id)
+
+
+# On nous relève : on se redresse avec une part de notre vie.
+@rpc("authority", "call_remote", "reliable")
+func _etre_releve() -> void:
+	var joueur := _joueur()
+	if joueur == null or not joueur.est_mort or partie_perdue:
+		return
+	joueur.est_mort = false
+	joueur.peut_tourner = true
+	joueur.add_to_group(&"joueur")
+	var vie := joueur.points_de_vie
+	vie.actuels = vie.maximum * PART_VIE_RELEVE
+	vie.points_changes.emit(vie.actuels, vie.maximum)
+	joueur.corps.rotation.x = 0.0
+	joueur.corps.position.y = 0.9
+	if joueur.modele_anime != null:
+		joueur.modele_anime.est_mort = false
+		joueur.modele_anime.arreter_action()
+	_annoncer("Relevé !")
 
 
 @rpc("authority", "call_remote", "reliable")

@@ -175,7 +175,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [x] Mêmes ennemis pour tous : le serveur les calcule (doublures `JoueurDistant` des joueurs), les
   téléphones montrent des pantins (`EnnemiDistant`) ; fin de salle décidée par le serveur (étape 231).
 - [x] Les coups des joueurs touchent les ennemis du serveur (étape 232).
-- [ ] Les coups des ennemis touchent les joueurs.
+- [x] Partie complète à plusieurs (étape 233) : coups des ennemis renvoyés au téléphone, à terre / relevé,
+  défaite d'équipe, expérience et or partagés, zones d'attaque et tirs ennemis visibles, difficulté
+  selon le nombre de joueurs.
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

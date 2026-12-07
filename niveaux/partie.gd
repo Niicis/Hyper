@@ -277,6 +277,8 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	Statistiques.noter_salle(numero_salle, type == monde.type_boss, _nom_salle())
 	if evenement_actuel != null and evenement_actuel.avec_mini_boss:
 		salle_actuelle.mini_boss = monde.mini_boss
+	# Coop (serveur) : la salle est plus dure à plusieurs.
+	Reseau.serveur_renforcer_salle(salle_actuelle)
 	# Les couleurs du monde (le Glacier : sol et murs de glace...).
 	monde.habiller(salle_actuelle)
 	conteneur_salle.add_child(salle_actuelle)

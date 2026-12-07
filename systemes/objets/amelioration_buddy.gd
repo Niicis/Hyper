@@ -5,6 +5,7 @@
 # - niveau 1 (dès la carte) : seulement le 1er coup de son combo, le Bond griffu ;
 # - niveau 2 (niveau neutre 14) : + la Toupie, et il est plus solide et plus fort ;
 # - niveau 3 (niveau neutre 21) : + l'Écrasement.
+# Au niveau neutre 14, il propose aussi d'ÉVOLUER (étape 224) : voir « evolutions ».
 # Il peut mourir : il revient 30 s plus tard, à côté du joueur.
 # Cette carte ne contient que les RÉGLAGES ; Buddy lui-même est le nœud Buddy
 # (acteurs/allies/buddy.gd), ajouté au joueur par appliquer().
@@ -26,6 +27,12 @@ extends Amelioration
 @export var taille_par_niveau: Array[float] = [1.0, 1.15, 1.3]
 ## Temps (s) avant qu'il revienne, une fois vaincu.
 @export var duree_retour: float = 30.0
+
+@export_group("Évolution (étape 224)")
+## Le niveau neutre où il propose d'évoluer.
+@export var niveau_evolution: int = 14
+## Ses 4 évolutions possibles (Puissance, Vigueur, Agilité, Concentration).
+@export var evolutions: Array[AmeliorationEvolutionBuddy] = []
 
 
 func appliquer(joueur: Joueur) -> void:

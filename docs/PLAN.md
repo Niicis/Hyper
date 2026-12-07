@@ -132,6 +132,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     résumé de chaque mise à jour, `donnees/mises_a_jour.tres`) (étape 222).
   - [x] Élément combiné 🔥⚡ Plasma (Feu 7 + Foudre 7) et sa carte Blaster : charges de plasma, état
     Plasma, rayon d'énergie du 3e coup (étape 223).
+  - [x] 4 évolutions de Buddy au niveau neutre 14 (Puissance, Vigueur, Agilité, Concentration), chacune
+    avec son modèle et son pouvoir (étape 224).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

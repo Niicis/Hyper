@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://solgkdn23i0a"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Tournoiement"
+description = "Buddy Puissance tournoie sur lui-même pendant 3 s : 50 dégâts toutes les 0,5 s à tous les ennemis autour de lui."
+degats = 50.0
+recul = 1.5
+portee = 2.3
+angle = 360.0
+couleur = Color(1, 0.35, 0.2, 1)
+geste = 4

@@ -11,6 +11,8 @@
     Faites par `outils/modeles/repeindre_textures.py` ; une fiche les donne dans `texture`.
     Pour le Glacier (étape 197) : `barbare_loup_texture.png` (le Loup-garou : fourrure sombre, yeux
     jaunes) et `mage_glace_texture.png` (l'Esprit du blizzard : blanc et bleu glace).
+    Pour les évolutions de Buddy (étape 224) : `barbare_puissance_texture.png`,
+    `chevalier_vigueur_texture.png`, `voleur_agilite_texture.png` et `mage_concentration_texture.png`.
   - « KayKit Character Pack : Skeletons 1.0 » : `squelette_guerrier.glb` (squelette, Champion des
     Ruines), `squelette_mage.glb` (nécromancien), `squelette_sbire.glb` (Colosse d'os), et leurs armes à
     part : `lame_squelette.glb`, `hache_squelette.glb`, `baton_squelette.glb`, `bouclier_squelette.glb`

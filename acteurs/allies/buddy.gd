@@ -9,12 +9,17 @@
 #   3. Écrasement : il saute très haut et retombe : onde de choc qui repousse et étourdit.
 # - Les ennemis plus près de lui que du joueur le prennent pour cible (Ennemi._choisir_cible) :
 #   il peut mourir. Il revient alors 30 s plus tard, à côté du joueur.
+# - Au niveau neutre 14, il propose d'ÉVOLUER (étape 224, AmeliorationEvolutionBuddy) : selon la
+#   carte neutre la plus prise, il devient Buddy Puissance, Vigueur, Agilité ou Concentration
+#   (nouveau modèle, et des pouvoirs : le nœud PouvoirsBuddy, acteurs/allies/pouvoirs_buddy.gd).
+#   Il porte des statuts (composant Statuts : la Fureur, le Fouet de l'Osa).
 # Il suit le joueur d'une salle à l'autre : c'est un enfant du joueur, mais « top_level »
 # (sa position ne suit pas celle du joueur : il se déplace tout seul).
 class_name Buddy
 extends CharacterBody3D
 
-enum Etat { SUIVRE, POURSUITE, PREPARATION, ACTIVE, RECUPERATION, KO }
+# POUVOIR : un pouvoir de son évolution le tient occupé (le tournoiement).
+enum Etat { SUIVRE, POURSUITE, PREPARATION, ACTIVE, RECUPERATION, KO, POUVOIR }
 
 const NOM_NOEUD: String = "Buddy"
 ## Groupe des alliés du joueur : les ennemis peuvent les viser et les toucher.
@@ -53,6 +58,8 @@ const DUREE_FLASH: float = 0.12
 ## Sa barre de vie et son nom, au-dessus de sa tête.
 const HAUTEUR_BARRE: float = 1.45
 const LARGEUR_BARRE: float = 0.8
+## Pendant un pouvoir (le tournoiement), il avance vers son ennemi à cette part de sa vitesse.
+const PART_VITESSE_POUVOIR: float = 0.45
 
 var joueur: Joueur
 var reglages: AmeliorationBuddy
@@ -82,6 +89,11 @@ var attente_rejoindre: float = 0.0
 var chemin := PackedVector3Array()
 var index_chemin: int = 0
 var temps_avant_chemin: float = 0.0
+## Son évolution (niveau neutre 14), ou null ; ses pouvoirs ; a-t-on déjà proposé d'évoluer ?
+var evolution: AmeliorationEvolutionBuddy = null
+var pouvoirs: PouvoirsBuddy = null
+var evolution_proposee: bool = false
+var temps_avant_evolution: float = 0.0
 
 var modele_anime: ModeleAnime = null
 ## Porte le modèle : sa hauteur suit les sauts, son échelle la taille de Buddy.
@@ -91,6 +103,7 @@ var visuel_arc: VisuelArc
 var etiquette: Label3D
 var forme_barre: QuadMesh
 var barre: Node3D
+var statuts: Statuts
 
 
 # Ajoute Buddy au joueur (une seule fois : une 2e carte change seulement ses réglages).
@@ -132,13 +145,17 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(joueur) or reglages == null:
 		return
 	temps_flash = maxf(temps_flash - delta, 0.0)
+	_verifier_evolution(delta)
 	if etat == Etat.KO:
 		_attendre_retour(delta)
 		return
 	_verifier_niveau(delta)
 	if _rejoindre_le_joueur_si_besoin(delta):
 		return
-	temps_dans_etat += delta
+	# Pendant un coup, le temps passe plus vite s'il attaque plus vite (la Fureur...).
+	temps_dans_etat += delta * (_rythme() if _attaque_en_cours() else 1.0)
+	if pouvoirs != null:
+		pouvoirs.mettre_a_jour(delta)
 	var vitesse_voulue := Vector3.ZERO
 	match etat:
 		Etat.SUIVRE, Etat.POURSUITE:
@@ -152,6 +169,8 @@ func _physics_process(delta: float) -> void:
 		Etat.RECUPERATION:
 			if temps_dans_etat >= attaque_en_cours.duree_recuperation:
 				_coup_suivant()
+		Etat.POUVOIR:
+			vitesse_voulue = _avancer_pendant_le_pouvoir(delta)
 	velocity.x = vitesse_voulue.x
 	velocity.z = vitesse_voulue.z
 	if not is_on_floor():
@@ -201,6 +220,8 @@ func _tomber() -> void:
 	_changer_etat(Etat.KO)
 	remove_from_group(GROUPE)
 	cible = null
+	statuts.vider()
+	pivot.rotation.y = 0.0
 	temps_avant_retour = reglages.duree_retour
 	collision.set_deferred("disabled", true)
 	visuel_arc.cacher()
@@ -235,9 +256,7 @@ func _revenir() -> void:
 	reset_physics_interpolation()
 	if modele_anime != null:
 		modele_anime.queue_free()
-	modele_anime = ModeleAnime.creer(pivot, reglages.modele)
-	if modele_anime != null:
-		modele_anime.montrer_objets("epee")
+	_creer_le_modele()
 	pivot.visible = true
 	pivot.scale = Vector3.ONE * _taille()
 	barre.visible = true
@@ -270,7 +289,7 @@ func _se_deplacer(delta: float) -> Vector3:
 	# Pendant sa pause après un combo, il reste au contact sans coller l'ennemi.
 	if distance <= DISTANCE_CONTACT:
 		return Vector3.ZERO
-	return _direction_vers(cible.global_position, delta) * VITESSE
+	return _direction_vers(cible.global_position, delta) * VITESSE * statuts.facteur_vitesse()
 
 
 func _suivre_le_joueur(delta: float) -> Vector3:
@@ -288,7 +307,7 @@ func _suivre_le_joueur(delta: float) -> Vector3:
 		return Vector3.ZERO
 	_tourner_vers(vers_place, delta)
 	var vitesse := VITESSE_RATTRAPAGE if distance > 5.0 else VITESSE
-	return _direction_vers(place, delta) * vitesse
+	return _direction_vers(place, delta) * vitesse * statuts.facteur_vitesse()
 
 
 # Un ennemi qu'il peut attaquer : vivant, touchable, et pas trop loin du joueur.
@@ -341,6 +360,7 @@ func _rejoindre() -> void:
 	_changer_etat(Etat.SUIVRE)
 	cible = null
 	pivot.position.y = 0.0
+	pivot.rotation.y = 0.0
 	chemin.clear()
 	global_position = _place_pres_du_joueur()
 	reset_physics_interpolation()
@@ -403,7 +423,7 @@ func _commencer_coup() -> void:
 	hauteur_saut = 0.0
 	_changer_etat(Etat.PREPARATION)
 	if modele_anime != null:
-		modele_anime.jouer_attaque(attaque_en_cours)
+		modele_anime.jouer_attaque(attaque_en_cours, _rythme())
 	var vers_cible := cible.global_position - global_position
 	vers_cible.y = 0.0
 	var arret := ARRET_DEVANT_CIBLE
@@ -440,7 +460,7 @@ func _preparer_le_coup(delta: float) -> Vector3:
 		return Vector3.ZERO
 	if hauteur_saut <= 0.0:
 		return Vector3.ZERO
-	return (arrivee_saut - depart_saut) / duree
+	return (arrivee_saut - depart_saut) / duree * _rythme()
 
 
 # La forme du saut (0 au départ et à l'arrivée, 1 au plus haut). L'écrasement monte vite,
@@ -492,7 +512,7 @@ func _frapper() -> void:
 	if frappe >= frappes_faites:
 		frappes_faites = frappe + 1
 		cibles_touchees.clear()
-	var facteur := AmeliorationBuddy.selon_niveau(reglages.degats_par_niveau, niveau, 1.0)
+	var facteur := facteur_degats()
 	for touche in attaque_en_cours.trouver_cibles(self, _direction_regard(), &"ennemis"):
 		if touche in cibles_touchees:
 			continue
@@ -505,12 +525,14 @@ func _frapper() -> void:
 		# Seul un coup qui étourdit (l'Écrasement) coupe l'attaque des ennemis.
 		coup.interrompt = attaque_en_cours.statut_pose != null
 		ennemi.recevoir_coup(coup)
+		if pouvoirs != null:
+			pouvoirs.quand_coup_porte(ennemi)
 
 
 # Le coup est fini : le suivant du combo (s'il l'a débloqué), sinon une pause.
 func _coup_suivant() -> void:
 	numero_coup += 1
-	if numero_coup >= mini(niveau, reglages.combo.size()) or not _cible_valable(cible):
+	if numero_coup >= mini(_coups_debloques(), reglages.combo.size()) or not _cible_valable(cible):
 		numero_coup = 0
 		pause_restante = PAUSE_APRES_COMBO
 	_changer_etat(Etat.POURSUITE)
@@ -539,7 +561,7 @@ func _changer_niveau(nouveau: int) -> void:
 	niveau = nouveau
 	vie_max = AmeliorationBuddy.selon_niveau(reglages.vie_par_niveau, niveau, 80.0)
 	vie = minf(vie, vie_max)
-	etiquette.text = "Buddy niv. %d" % niveau
+	etiquette.text = "%s niv. %d" % [_titre(), niveau]
 	if not evolue:
 		pivot.scale = Vector3.ONE * _taille()
 		return
@@ -563,6 +585,168 @@ func _taille() -> float:
 	return AmeliorationBuddy.selon_niveau(reglages.taille_par_niveau, niveau, 1.0)
 
 
+# --- Évolution (étape 224) ------------------------------------------------------------------
+
+# Il évolue (la carte d'évolution choisie) : nouveau modèle, son 2e coup, et ses pouvoirs.
+func evoluer(carte: AmeliorationEvolutionBuddy) -> void:
+	if evolution != null or carte == null:
+		return
+	evolution = carte
+	pouvoirs = PouvoirsBuddy.new()
+	pouvoirs.name = "Pouvoirs"
+	pouvoirs.buddy = self
+	pouvoirs.evolution = carte
+	add_child(pouvoirs)
+	etiquette.text = "%s niv. %d" % [_titre(), niveau]
+	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
+	if hud != null:
+		hud.annoncer("Buddy évolue : %s !" % _titre(), carte.couleur)
+	# K.O. : il reviendra évolué (_revenir lui donne son nouveau modèle).
+	if etat == Etat.KO:
+		return
+	if modele_anime != null:
+		modele_anime.queue_free()
+	_creer_le_modele()
+	vie = vie_max
+	_mettre_a_jour_barre()
+	EffetPonctuel.creer(
+		LanceurSort.SCENE_ECLAT_LANCER, joueur.get_parent(), global_position, 2.0, carte.couleur
+	)
+	_apparaitre()
+
+
+# Libre pour un pouvoir ? (ni en train de frapper, ni K.O., ni déjà occupé)
+func est_disponible() -> bool:
+	return etat == Etat.SUIVRE or etat == Etat.POURSUITE
+
+
+# Un pouvoir le tient occupé (le tournoiement) : PouvoirsBuddy.tournoyer() dit quand c'est fini.
+func commencer_pouvoir() -> void:
+	_changer_etat(Etat.POUVOIR)
+
+
+# Il se tourne d'un coup dans cette direction (pour lancer un sort).
+func regarder_vers(direction: Vector3) -> void:
+	if Vector2(direction.x, direction.z).length() > 0.01:
+		rotation.y = atan2(-direction.x, -direction.z)
+
+
+# Il regagne des PV (le Fouet de l'Osa : 10 % de sa vie).
+func soigner(montant: float) -> void:
+	if etat == Etat.KO or montant <= 0.0:
+		return
+	var avant := vie
+	vie = minf(vie + montant, vie_max)
+	_mettre_a_jour_barre()
+	if vie > avant:
+		ChiffreDegats.afficher_texte(self, "+%d PV" % roundi(vie - avant), PouvoirsBuddy.COULEUR_SOIN)
+
+
+# Ses dégâts : ceux de son niveau, × ses statuts (le Fouet de l'Osa : +10 %).
+func facteur_degats() -> float:
+	var facteur := AmeliorationBuddy.selon_niveau(reglages.degats_par_niveau, niveau, 1.0)
+	return facteur * statuts.produit(&"facteur_degats_infliges")
+
+
+# Au niveau neutre 14 (une seule fois) : il propose d'évoluer. Les cartes proposées : celles de
+# la carte neutre la plus prise (voir _evolutions_a_proposer). Le HUD les montre dès que
+# possible (après les autres choix en attente).
+func _verifier_evolution(delta: float) -> void:
+	if evolution != null or evolution_proposee:
+		return
+	temps_avant_evolution -= delta
+	if temps_avant_evolution > 0.0:
+		return
+	temps_avant_evolution = INTERVALLE_NIVEAU
+	if reglages.evolutions.is_empty() or joueur.est_mort:
+		return
+	if Bonus.niveau_neutre(joueur) < reglages.niveau_evolution:
+		return
+	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
+	if hud == null:
+		return
+	evolution_proposee = true
+	hud.offrir_cartes(
+		_evolutions_a_proposer(), "Buddy peut évoluer !",
+		"Choisis son évolution (d'après ta carte neutre préférée)"
+	)
+
+
+# Les évolutions de la carte neutre que le joueur a prise le plus souvent (Puissance,
+# Vigueur, Agilité, Concentration) : toutes celles à égalité ; s'il n'en a pris aucune, les 4.
+func _evolutions_a_proposer() -> Array[Bonus]:
+	var meilleures: Array[Bonus] = []
+	var record := 0
+	for carte in reglages.evolutions:
+		if carte == null:
+			continue
+		var prises := 0
+		for prise in joueur.bonus_obtenus:
+			if prise == carte.carte_neutre:
+				prises += 1
+		if prises > record:
+			record = prises
+			meilleures.clear()
+		if prises == record:
+			meilleures.append(carte)
+	return meilleures
+
+
+# Pendant un pouvoir (le tournoiement) : il avance doucement vers son ennemi. À la fin du
+# pouvoir, il reprend la poursuite (après une petite pause, comme après un combo).
+func _avancer_pendant_le_pouvoir(delta: float) -> Vector3:
+	if pouvoirs == null or not pouvoirs.tournoyer(delta):
+		pivot.rotation.y = 0.0
+		visuel_arc.cacher()
+		numero_coup = 0
+		pause_restante = PAUSE_APRES_COMBO
+		_changer_etat(Etat.POURSUITE)
+		return Vector3.ZERO
+	if not _cible_valable(cible):
+		cible = _chercher_cible()
+	if cible == null:
+		return Vector3.ZERO
+	var vers_cible := cible.global_position - global_position
+	vers_cible.y = 0.0
+	if vers_cible.length() <= DISTANCE_CONTACT:
+		return Vector3.ZERO
+	var vitesse := VITESSE * PART_VITESSE_POUVOIR * statuts.facteur_vitesse()
+	return _direction_vers(cible.global_position, delta) * vitesse
+
+
+# Le rythme de ses coups (1 = normal ; la Fureur et le Fouet de l'Osa l'accélèrent).
+func _rythme() -> float:
+	return statuts.facteur_vitesse_attaque()
+
+
+func _attaque_en_cours() -> bool:
+	return etat == Etat.PREPARATION or etat == Etat.ACTIVE or etat == Etat.RECUPERATION
+
+
+# Les coups de son combo qu'il a : un par niveau, et au moins 2 une fois évolué.
+func _coups_debloques() -> int:
+	if evolution != null:
+		return maxi(niveau, evolution.coups_minimum)
+	return niveau
+
+
+func _titre() -> String:
+	return evolution.titre_buddy if evolution != null else "Buddy"
+
+
+# Sa fiche de modèle : celle de son évolution, sinon le petit chevalier blanc et or.
+func _fiche_modele() -> DescriptionModele:
+	if evolution != null and evolution.modele != null:
+		return evolution.modele
+	return reglages.modele
+
+
+func _creer_le_modele() -> void:
+	modele_anime = ModeleAnime.creer(pivot, _fiche_modele())
+	if modele_anime != null:
+		modele_anime.montrer_objets("epee")
+
+
 # --- Dessin --------------------------------------------------------------------------------
 
 # Il apparaît (en arrivant, en revenant, en rejoignant le joueur) : un cercle doré au sol.
@@ -580,7 +764,7 @@ func _mettre_a_jour_visuel(delta: float) -> void:
 		modele_anime.voiler(voile)
 	if etat == Etat.ACTIVE:
 		visuel_arc.montrer(attaque_en_cours, 0.45)
-	else:
+	elif etat != Etat.POUVOIR:
 		visuel_arc.cacher()
 
 
@@ -602,10 +786,8 @@ func _construire() -> void:
 	add_child(collision)
 	pivot = Node3D.new()
 	add_child(pivot)
-	modele_anime = ModeleAnime.creer(pivot, reglages.modele)
-	if modele_anime != null:
-		modele_anime.montrer_objets("epee")
-	else:
+	_creer_le_modele()
+	if modele_anime == null:
 		# Pas de modèle (fichier absent) : une petite capsule dorée.
 		var corps := MeshInstance3D.new()
 		var capsule := CapsuleMesh.new()
@@ -621,6 +803,11 @@ func _construire() -> void:
 	visuel_arc.position.y = 0.05
 	add_child(visuel_arc)
 	_construire_barre()
+	# Ses statuts (la Fureur, le Fouet de l'Osa), écrits au-dessus de sa barre de vie.
+	statuts = Statuts.new()
+	statuts.name = "Statuts"
+	statuts.hauteur_textes = HAUTEUR_BARRE + 0.55
+	add_child(statuts)
 	add_to_group(GROUPE)
 
 

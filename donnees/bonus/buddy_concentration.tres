@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AmeliorationEvolutionBuddy" format=3 uid="uid://bc4b3wtpgswve"]
+
+[ext_resource type="Script" uid="uid://cqos1qhin0upx" path="res://systemes/objets/amelioration_evolution_buddy.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://csv72dsjjuwfn" path="res://donnees/bonus/concentration.tres" id="2_carte"]
+[ext_resource type="Resource" uid="uid://2ga15tdaqg17" path="res://donnees/modeles/buddy_concentration.tres" id="3_modele"]
+[ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="4_sort"]
+[ext_resource type="Resource" uid="uid://bpbwkb6mllbnk" path="res://donnees/sorts/torrent.tres" id="5_torrent"]
+[ext_resource type="Resource" uid="uid://ctejw1ltrcgxl" path="res://donnees/sorts/boule_de_feu.tres" id="6_boule"]
+[ext_resource type="Resource" uid="uid://b3xxxbt204i2h" path="res://donnees/statuts/fureur.tres" id="7_fureur"]
+
+[resource]
+script = ExtResource("1_script")
+titre_buddy = "Buddy Concentration"
+carte_neutre = ExtResource("2_carte")
+modele = ExtResource("3_modele")
+coups_minimum = 2
+sorts = Array[ExtResource("4_sort")]([ExtResource("5_torrent"), ExtResource("6_boule")])
+recharge_sorts = 5.0
+statut_fureur = ExtResource("7_fureur")
+coups_pour_fureur = 5
+cumuls_fureur = 2
+nom = "Buddy Concentration"
+description = "Buddy devient Buddy Concentration, un petit mage au bâton. Il a son 2e coup (la Toupie), et il lance TORRENT et BOULE DE FEU sur ses ennemis (5 s de recharge chacun, pour lui). Tous les 5 coups qui touchent, il gagne 2 cumuls de Fureur (+15 % de vitesse et de vitesse d'attaque par cumul, 10 au plus). Proposée si ⏳ Concentration est ta carte neutre la plus prise."
+couleur = Color(0.5, 0.65, 1, 1)
+icone = "🔮"
+dans_general = true

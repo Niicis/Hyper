@@ -4228,3 +4228,26 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Savoir si un point est sur le sol** : la carte de navigation (`NavigationServer3D.map_get_closest_point`)
   donne le point de sol le plus proche ; s'il est loin, c'est qu'on est dans un mur : pas de flamme là.
 
+## Étape 224 : les 4 évolutions de Buddy
+
+**Ce qu'on a fait**
+- Au **niveau neutre 14**, Buddy propose d'évoluer, selon la carte neutre la plus prise :
+  **Puissance** (petit barbare : tournoiement, épées de Damoclès), **Vigueur** (petit paladin : soigne le
+  joueur), **Agilité** (petit voleur : Fouet de l'Osa, Fureur), **Concentration** (petit mage : Torrent et
+  Boule de feu, Fureur).
+- 4 nouveaux modèles : les personnages KayKit en petit, repeints (barbare rouge, chevalier vert, voleur vert
+  feuille, mage bleu).
+
+**Notions apprises**
+- **Un composant réutilisé** : Buddy a reçu le même composant `Statuts` que le joueur et les ennemis. Sans
+  rien réécrire, il peut porter la Fureur et le Fouet de l'Osa, avec leurs textes au-dessus de sa tête.
+- **Ranger les pouvoirs à part** : plutôt que de grossir `buddy.gd`, ses pouvoirs sont dans un nœud enfant
+  (`PouvoirsBuddy`) qui n'existe qu'une fois Buddy évolué. Buddy lui « passe la main » avec un nouvel état
+  (`POUVOIR`) pendant le tournoiement.
+- **Une file d'attente** : le HUD garde les choix à faire dans une liste (`cartes_en_attente`) ; s'il y a
+  déjà un écran de choix ouvert, l'évolution attend son tour.
+- **Le « temps qui passe plus vite »** : pour que la Fureur accélère les coups de Buddy, on multiplie le
+  temps écoulé pendant ses attaques par sa vitesse d'attaque.
+- **Repeindre une texture** : une texture KayKit est une grille de cases de couleur ; le script
+  `outils/modeles/repeindre_textures.py` change la couleur de certaines cases (cape, armure...).
+

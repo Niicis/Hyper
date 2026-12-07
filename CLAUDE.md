@@ -240,6 +240,14 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `_toucher_les_cibles()` de base frappe aussi les alliés, et les projectiles visant le joueur touchent aussi
   les alliés (`Projectile._cibles_possibles()`). Victoire d'un allié = victoire du joueur
   (`Ennemi._joueur_vainqueur()`). Toute nouvelle façon pour un ennemi de frapper doit penser aux alliés.
+  Évolutions (étape 224) : `AmeliorationEvolutionBuddy` (`donnees/bonus/buddy_*.tres`, dans le catalogue pour le
+  bac à sable mais `prerequis_remplis()` = faux : jamais tirées), `AmeliorationBuddy.evolutions` /
+  `niveau_evolution` ; `Buddy._verifier_evolution()` → `Hud.offrir_cartes(offres, titre, sous_titre)` (file
+  `cartes_en_attente`, `cartes_imposees` : ni or ni relance) ; `Buddy.evoluer(carte)` (modèle `_fiche_modele()`,
+  `_coups_debloques()`), nœud `PouvoirsBuddy` (`acteurs/allies/pouvoirs_buddy.gd` : tournoiement en état
+  `Buddy.Etat.POUVOIR`, soin, sorts en projectiles `source = buddy`, Fureur / Damoclès par coups portés) ;
+  Buddy a un composant `Statuts` (`facteur_vitesse`, `_rythme()` = vitesse d'attaque, `facteur_degats()`).
+  Modèles `donnees/modeles/buddy_{puissance,vigueur,agilite,concentration}.tres`.
 - Bonus généraux : `BonusGeneral extends Bonus` (`vie_max`, `degats`, `vitesse`, `recharge`, `protection`,
   `vitesse_combo`, `rapidite_charge`, `bonus_or`, `prises_max` : 0 = sans limite), carte « Général » de
   la montée de niveau ; `Bonus.est_cumulable()` (repris sans limite) ; côté joueur

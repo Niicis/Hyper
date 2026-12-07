@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AmeliorationEvolutionBuddy" format=3 uid="uid://cfb38psh1yux6"]
+
+[ext_resource type="Script" uid="uid://cqos1qhin0upx" path="res://systemes/objets/amelioration_evolution_buddy.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bxvcwjxj164tj" path="res://donnees/bonus/vigueur.tres" id="2_carte"]
+[ext_resource type="Resource" uid="uid://dd2evkb664em1" path="res://donnees/modeles/buddy_vigueur.tres" id="3_modele"]
+
+[resource]
+script = ExtResource("1_script")
+titre_buddy = "Buddy Vigueur"
+carte_neutre = ExtResource("2_carte")
+modele = ExtResource("3_modele")
+coups_minimum = 2
+part_soin_joueur = 0.3
+seuil_vie_joueur = 0.5
+recharge_soin = 30.0
+nom = "Buddy Vigueur"
+description = "Buddy devient Buddy Vigueur, un petit paladin blanc et vert. Il a son 2e coup (la Toupie), et quand ta vie passe sous 50 %, il lance SOIN : +30 % de ta vie maximum (toutes les 30 s au plus). Proposée si ❤ Vigueur est ta carte neutre la plus prise."
+couleur = Color(0.45, 1, 0.6, 1)
+icone = "💚"
+dans_general = true

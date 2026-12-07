@@ -133,3 +133,58 @@ repeindre('chevalier_texture.png', 'chevalier_buddy_texture.png', {
     (5, 1): ((0.52, 0.34, 0.05), (1.00, 0.82, 0.30)),   # poignée, bord du bouclier -> or
     (6, 1): ((0.60, 0.40, 0.06), (1.00, 0.90, 0.45)),   # blason -> or clair
 })
+
+# Les 4 évolutions de Buddy (étape 224), au niveau neutre 14. Chacune garde un peu d'or
+# (les couleurs de la carte « ⭐ Neutre ») et prend la couleur de sa carte neutre préférée.
+# Puissance : un petit barbare berserker, rouge sang et or, cheveux de feu.
+repeindre('barbare_texture.png', 'barbare_puissance_texture.png', {
+    (0, 1): ((0.32, 0.02, 0.03), (0.80, 0.10, 0.08)),   # tissu bleu -> rouge sang
+    (1, 1): ((0.32, 0.02, 0.03), (0.80, 0.10, 0.08)),
+    (2, 1): ((0.60, 0.40, 0.06), (1.00, 0.86, 0.36)),   # bordures claires -> or
+    (7, 0): ((0.20, 0.02, 0.03), (0.50, 0.06, 0.06)),   # cuir foncé, cape -> rouge sombre
+    (6, 0): ((0.16, 0.09, 0.05), (0.40, 0.24, 0.12)),   # cuir -> brun foncé
+    (5, 1): ((0.16, 0.09, 0.05), (0.40, 0.24, 0.12)),
+    (3, 0): ((0.18, 0.17, 0.20), (0.62, 0.60, 0.64)),   # métal -> fer sombre
+    (1, 0): ((0.55, 0.12, 0.02), (1.00, 0.45, 0.10)),   # cheveux et barbe -> roux flamboyant
+    (7, 2): ((0.60, 0.40, 0.06), (1.00, 0.86, 0.36)),   # bandes des bras -> or
+})
+
+# Vigueur : un petit paladin guérisseur, armure blanche, cape et tabard vert émeraude.
+repeindre('chevalier_texture.png', 'chevalier_vigueur_texture.png', {
+    (3, 0): ((0.58, 0.60, 0.56), (0.98, 0.99, 0.96)),   # armure (acier) -> blanc
+    (7, 0): ((0.38, 0.46, 0.40), (0.76, 0.84, 0.78)),   # armure sombre -> gris vert pâle
+    (4, 0): ((0.32, 0.40, 0.34), (0.66, 0.74, 0.68)),
+    (7, 1): ((0.32, 0.40, 0.34), (0.66, 0.74, 0.68)),
+    (2, 1): ((0.40, 0.48, 0.42), (0.80, 0.88, 0.82)),
+    (6, 0): ((0.40, 0.30, 0.16), (0.76, 0.62, 0.40)),   # cuir -> cuir clair
+    (0, 1): ((0.02, 0.30, 0.16), (0.12, 0.78, 0.42)),   # cape -> vert émeraude
+    (1, 1): ((0.02, 0.36, 0.20), (0.16, 0.86, 0.50)),   # tabard -> vert vif
+    (3, 1): ((0.50, 0.52, 0.52), (0.95, 0.97, 0.96)),   # épée et bouclier -> argent
+    (5, 1): ((0.52, 0.34, 0.05), (1.00, 0.82, 0.30)),   # poignée, bord du bouclier -> or
+    (6, 1): ((0.10, 0.55, 0.30), (0.55, 1.00, 0.70)),   # blason -> vert lumineux
+})
+
+# Agilité : un petit voleur des bois, capuche vert feuille, bandes et boucle dorées.
+repeindre('voleur_texture.png', 'voleur_agilite_texture.png', {
+    (1, 1): ((0.06, 0.26, 0.08), (0.30, 0.70, 0.22)),   # capuche et cape -> vert feuille
+    (0, 1): ((0.16, 0.36, 0.10), (0.56, 0.86, 0.34)),   # tunique -> vert clair
+    (5, 2): ((0.60, 0.40, 0.06), (1.00, 0.86, 0.36)),   # bandes des bras -> or
+    (6, 0): ((0.26, 0.16, 0.08), (0.56, 0.40, 0.22)),   # cuir -> brun clair
+    (5, 0): ((0.26, 0.16, 0.08), (0.56, 0.40, 0.22)),
+    (3, 0): ((0.62, 0.40, 0.08), (1.00, 0.86, 0.40)),   # boucle -> or
+    (3, 2): ((0.06, 0.16, 0.06), (0.20, 0.40, 0.16)),   # jambes -> vert sombre
+    (7, 1): ((0.14, 0.09, 0.05), (0.36, 0.24, 0.14)),   # bottes -> brunes
+})
+
+# Concentration : un petit mage, robe bleu roi, cape violette, bordures dorées et pierres
+# bleu ciel qui brillent.
+repeindre('mage_texture.png', 'mage_concentration_texture.png', {
+    (0, 1): ((0.04, 0.10, 0.40), (0.20, 0.38, 0.95)),   # robe violette -> bleu roi
+    (1, 1): ((0.04, 0.10, 0.40), (0.20, 0.38, 0.95)),
+    (7, 1): ((0.06, 0.04, 0.22), (0.18, 0.14, 0.52)),   # violet foncé -> indigo
+    (2, 1): ((0.24, 0.06, 0.42), (0.62, 0.30, 0.95)),   # cape rose -> violet
+    (5, 0): ((0.60, 0.40, 0.06), (1.00, 0.86, 0.36)),   # bordures orange -> or
+    (2, 2): ((0.10, 0.60, 0.95), (0.60, 0.95, 1.00)),   # pierres -> bleu ciel lumineux
+    (6, 2): ((0.10, 0.60, 0.95), (0.60, 0.95, 1.00)),   # pierre du bâton -> bleu ciel
+    (2, 0): ((0.10, 0.55, 1.00), (0.55, 0.90, 1.00)),   # yeux -> bleus, lumineux
+})

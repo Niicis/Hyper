@@ -6,6 +6,11 @@
 [ext_resource type="Resource" uid="uid://cve7s6eiesl1p" path="res://donnees/allies/buddy/toupie.tres" id="4_toupie"]
 [ext_resource type="Resource" uid="uid://bi842ovkx8d1g" path="res://donnees/allies/buddy/ecrasement.tres" id="5_ecrasement"]
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="6_attaque"]
+[ext_resource type="Script" uid="uid://cqos1qhin0upx" path="res://systemes/objets/amelioration_evolution_buddy.gd" id="7_evolution"]
+[ext_resource type="Resource" uid="uid://dv7q4vix7tr50" path="res://donnees/bonus/buddy_puissance.tres" id="8_puissance"]
+[ext_resource type="Resource" uid="uid://cfb38psh1yux6" path="res://donnees/bonus/buddy_vigueur.tres" id="9_vigueur"]
+[ext_resource type="Resource" uid="uid://bn4cjf5atfjco" path="res://donnees/bonus/buddy_agilite.tres" id="10_agilite"]
+[ext_resource type="Resource" uid="uid://bc4b3wtpgswve" path="res://donnees/bonus/buddy_concentration.tres" id="11_concentration"]
 
 [resource]
 script = ExtResource("1_script")
@@ -16,8 +21,10 @@ vie_par_niveau = Array[float]([80.0, 120.0, 160.0])
 degats_par_niveau = Array[float]([1.0, 1.25, 1.5])
 taille_par_niveau = Array[float]([1.0, 1.15, 1.3])
 duree_retour = 30.0
+niveau_evolution = 14
+evolutions = Array[ExtResource("7_evolution")]([ExtResource("8_puissance"), ExtResource("9_vigueur"), ExtResource("10_agilite"), ExtResource("11_concentration")])
 nom = "Buddy !"
-description = "Un petit chevalier blanc et or se bat à tes côtés : il fonce sur les ennemis proches et les attire à lui. Il évolue avec ton niveau neutre. Niveau 1 : Bond griffu (il bondit et lacère). Niveau neutre 14 : + Toupie, plus solide et plus fort. Niveau neutre 21 : + Écrasement (onde de choc qui étourdit). Vaincu, il revient 30 s plus tard."
+description = "Un petit chevalier blanc et or se bat à tes côtés : il fonce sur les ennemis proches et les attire à lui. Il évolue avec ton niveau neutre. Niveau 1 : Bond griffu (il bondit et lacère). Niveau neutre 14 : + Toupie, plus solide et plus fort. Niveau neutre 21 : + Écrasement (onde de choc qui étourdit). Au niveau neutre 14, il peut aussi ÉVOLUER selon ta carte neutre préférée (Puissance, Vigueur, Agilité ou Concentration). Vaincu, il revient 30 s plus tard."
 couleur = Color(1, 0.86, 0.45, 1)
 icone = "🛡"
 dans_general = true

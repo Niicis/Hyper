@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AmeliorationEvolutionBuddy" format=3 uid="uid://bn4cjf5atfjco"]
+
+[ext_resource type="Script" uid="uid://cqos1qhin0upx" path="res://systemes/objets/amelioration_evolution_buddy.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://btsjiqd2tmpnr" path="res://donnees/bonus/agilite.tres" id="2_carte"]
+[ext_resource type="Resource" uid="uid://ca6jhnhkjjjti" path="res://donnees/modeles/buddy_agilite.tres" id="3_modele"]
+[ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="4_sort"]
+[ext_resource type="Resource" uid="uid://bi46h125thto7" path="res://donnees/sorts/fouet_de_l_osa.tres" id="5_fouet"]
+[ext_resource type="Resource" uid="uid://b3xxxbt204i2h" path="res://donnees/statuts/fureur.tres" id="6_fureur"]
+
+[resource]
+script = ExtResource("1_script")
+titre_buddy = "Buddy Agilité"
+carte_neutre = ExtResource("2_carte")
+modele = ExtResource("3_modele")
+coups_minimum = 2
+sorts = Array[ExtResource("4_sort")]([ExtResource("5_fouet")])
+statut_fureur = ExtResource("6_fureur")
+coups_pour_fureur = 5
+cumuls_fureur = 2
+nom = "Buddy Agilité"
+description = "Buddy devient Buddy Agilité, un petit voleur aux deux dagues. Il a son 2e coup (la Toupie), et en combat il lance le FOUET DE L'OSA (toutes les 30 s) : pendant 7 s, lui ET toi êtes 10 % plus rapides et plus forts ; il se soigne aussi de 10 %. Tous les 5 coups qui touchent, il gagne 2 cumuls de Fureur (+15 % de vitesse et de vitesse d'attaque par cumul, 10 au plus). Proposée si 👢 Agilité est ta carte neutre la plus prise."
+couleur = Color(0.6, 1, 0.4, 1)
+icone = "🪶"
+dans_general = true

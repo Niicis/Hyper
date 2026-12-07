@@ -77,6 +77,10 @@ var cadeaux_en_attente: int = 0
 var titre_cadeaux: String = ""
 # Le titre de l'écran des bonus généraux en attente (boss vaincu, Super bingo de la Loterie).
 var titre_generaux: String = ""
+# Des cartes précises à proposer (l'évolution de Buddy, étape 224) : chaque case = [titre,
+# sous-titre, cartes]. Pendant ce choix (« cartes_imposees »), ni or ni relance.
+var cartes_en_attente: Array = []
+var cartes_imposees: bool = false
 var choix_en_cours: bool = false
 # Vrai si le menu Pause a été ouvert depuis l'écran de choix (étape 193) : en le fermant, on
 # revient au choix (le jeu reste arrêté).
@@ -416,6 +420,26 @@ func offrir_bonus_general(nombre: int = 1, titre: String = "Victoire sur le boss
 		_proposer_general()
 
 
+# Appelée par Buddy (étape 224) : choisir 1 carte parmi CELLES-CI (pas de tirage, ni d'or à la
+# place, ni de relance). Elle attend son tour si un autre choix est ouvert.
+func offrir_cartes(offres: Array[Bonus], titre: String, sous_titre: String) -> void:
+	if joueur == null or joueur.est_mort or offres.is_empty():
+		return
+	cartes_en_attente.append([titre, sous_titre, offres])
+	if not choix_en_cours:
+		_proposer_cartes()
+
+
+func _proposer_cartes() -> void:
+	var offre: Array = cartes_en_attente.pop_front()
+	var cartes: Array[Bonus] = []
+	cartes.assign(offre[2])
+	element_choisi = null
+	general_choisi = false
+	cartes_imposees = true
+	_afficher_choix(ModeChoix.NIVEAU, offre[0], offre[1], cartes)
+
+
 func _proposer_general() -> void:
 	generaux_en_attente -= 1
 	if catalogue == null or _bonus_generaux().is_empty():
@@ -483,12 +507,12 @@ func _afficher_choix(
 	# La boutique a un bouton « Partir » : on peut acheter plusieurs objets, ou aucun.
 	bouton_partir.visible = mode == ModeChoix.BOUTIQUE
 	# Montée de niveau ou coffre : on peut prendre de l'or au lieu du bonus ou du trésor.
-	bouton_vendre.visible = mode != ModeChoix.BOUTIQUE
+	bouton_vendre.visible = mode != ModeChoix.BOUTIQUE and not cartes_imposees
 	bouton_vendre.text = "Prendre de l'or à la place (+%d or)" % _or_de_vente()
 	# Relancer : pour les niveaux et les trésors, tant qu'il en reste ; pour la boutique,
 	# seulement avec les relances gagnées à la Loterie (« Choix supplémentaire »).
 	var relances := _relances_du_mode()
-	bouton_relancer.visible = mode != ModeChoix.SORT \
+	bouton_relancer.visible = mode != ModeChoix.SORT and not cartes_imposees \
 		and (mode != ModeChoix.BOUTIQUE or relances > 0)
 	bouton_relancer.disabled = relances <= 0
 	if relances > 0:
@@ -759,12 +783,14 @@ func _partir_boutique() -> void:
 
 # Vrai s'il reste un niveau, une amélioration offerte ou une récompense de boss à choisir.
 func _choix_en_attente() -> bool:
-	return niveaux_en_attente > 0 or cadeaux_en_attente > 0 or generaux_en_attente > 0
+	return niveaux_en_attente > 0 or cadeaux_en_attente > 0 or generaux_en_attente > 0 \
+		or not cartes_en_attente.is_empty()
 
 
 func _fermer_choix() -> void:
 	ecran_niveau.visible = false
 	choix_en_cours = false
+	cartes_imposees = false
 	# D'autres niveaux (ou améliorations offertes, récompenses de boss) en attente ?
 	# On propose le choix suivant ; sinon le jeu reprend.
 	while _choix_en_attente() and not choix_en_cours:
@@ -772,8 +798,10 @@ func _fermer_choix() -> void:
 			_proposer_niveau()
 		elif cadeaux_en_attente > 0:
 			_proposer_cadeau()
-		else:
+		elif generaux_en_attente > 0:
 			_proposer_general()
+		else:
+			_proposer_cartes()
 	if not choix_en_cours:
 		# set_deferred : la pause s'arrête à la fin de l'image en cours. Ainsi, le
 		# bouton utilisé pour choisir (Espace, A...) ne déclenche pas aussi une roulade.
@@ -790,6 +818,7 @@ func _quand_joueur_meurt() -> void:
 	niveaux_en_attente = 0
 	generaux_en_attente = 0
 	cadeaux_en_attente = 0
+	cartes_en_attente.clear()
 	# « await » : on attend que le minuteur se termine avant de continuer.
 	await get_tree().create_timer(DELAI_ECRAN_MORT).timeout
 	_afficher_fin("Tu es mort", COULEUR_MORT)

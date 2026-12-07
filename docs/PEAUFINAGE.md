@@ -275,6 +275,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - Interruption à chaque coup (étape 193) : un combo rapide, la Surcharge ou des orbes peuvent bloquer un
   ennemi normal sans qu'il puisse jamais attaquer. À surveiller : si c'est trop facile, ajouter une
   « résistance » de quelques dixièmes de seconde après une interruption (`Ennemi._est_interrompu_par()`).
+- Blaster (étape 223) : les cartes de feu de l'arme (Combo de feu, Tourbillon de feu...) restent proposées
+  après le Blaster alors qu'elles ne brûlent plus (elles comptent toujours pour le niveau de feu) ; rayon
+  réglé au jugé (28 m de long, 1,6 m de large, traînée de petites zones tous les 1,6 m).
+- Évolutions de Buddy (étape 224) : la Fureur (+15 % par cumul, 10 cumuls = +150 %) rend Buddy Agilité et
+  Concentration très rapides ; le tournoiement (50 dégâts fixes toutes les 0,5 s) est très fort à côté de ses
+  autres coups (8 à 22 dégâts) ; couleurs des 4 modèles choisies sans les voir dans le jeu.
 
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous

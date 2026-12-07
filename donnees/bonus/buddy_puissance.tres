@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AmeliorationEvolutionBuddy" format=3 uid="uid://dv7q4vix7tr50"]
+
+[ext_resource type="Script" uid="uid://cqos1qhin0upx" path="res://systemes/objets/amelioration_evolution_buddy.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://b6bceyhk50s6s" path="res://donnees/bonus/puissance.tres" id="2_carte"]
+[ext_resource type="Resource" uid="uid://c2typd1a54drn" path="res://donnees/modeles/buddy_puissance.tres" id="3_modele"]
+[ext_resource type="Resource" uid="uid://solgkdn23i0a" path="res://donnees/allies/buddy/tournoiement.tres" id="4_tournoiement"]
+
+[resource]
+script = ExtResource("1_script")
+titre_buddy = "Buddy Puissance"
+carte_neutre = ExtResource("2_carte")
+modele = ExtResource("3_modele")
+coups_minimum = 2
+attaque_tournoiement = ExtResource("4_tournoiement")
+duree_tournoiement = 3.0
+intervalle_tournoiement = 0.5
+recharge_tournoiement = 8.0
+coups_pour_damocles = 5
+degats_damocles = 100.0
+delai_damocles = 3.0
+nom = "Buddy Puissance"
+description = "Buddy devient Buddy Puissance, un petit barbare à la hache. Il a son 2e coup (la Toupie), et toutes les 8 s il TOURNOIE pendant 3 s : 50 dégâts toutes les 0,5 s à tous les ennemis autour de lui. Tous les 5 coups qui touchent, une épée de Damoclès apparaît au-dessus de l'ennemi (100 dégâts 3 s plus tard). Proposée si 🗡 Puissance est ta carte neutre la plus prise."
+couleur = Color(1, 0.45, 0.32, 1)
+icone = "🪓"
+dans_general = true

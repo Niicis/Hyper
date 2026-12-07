@@ -438,6 +438,23 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   Choix faits sans demander : vie, dégâts et tailles ci-dessus ; barre de vie et « Buddy niv. N » au-dessus
   de sa tête ; il ne reçoit pas de recul ; il ne prend pas les dégâts des ondes de choc et zones des boss
   (seulement leurs coups et projectiles).
+- **Évolutions de Buddy** (étape 224, demande du 07/12/2026) : quand le joueur atteint le **niveau neutre 14**
+  avec Buddy, un écran de choix « Buddy peut évoluer ! » s'ouvre (une seule fois, sans « or à la place » ni
+  relance). Les cartes proposées : celle de la **carte neutre la plus prise** parmi Puissance, Vigueur,
+  Agilité, Concentration ; **en cas d'égalité, toutes les égales** ; **si aucune n'a été prise, les 4**
+  (choix faits sans demander). Chaque évolution donne au moins **le 2e coup du combo** (la Toupie), un
+  **nouveau modèle** et un pouvoir ; la vie est rendue.
+
+  | Évolution | Modèle | Pouvoir |
+  |---|---|---|
+  | 🪓 Buddy Puissance | petit barbare rouge sang et or, hache à deux mains | **Tournoiement** : 3 s, **50 dégâts toutes les 0,5 s** autour de lui (2,3 m), **toutes les 8 s** (choix du 07/12/2026) quand un ennemi est à moins de 3 m ; **tous les 5 coups qui touchent : épée de Damoclès** (100 dégâts 3 s plus tard) |
+  | 💚 Buddy Vigueur | petit paladin blanc, cape émeraude, bouclier | **Soin** : quand le joueur passe **sous 50 % de vie** (choix du 07/12/2026), +**30 %** de sa vie max ; **30 s** de recharge |
+  | 🪶 Buddy Agilité | petit voleur vert feuille aux deux dagues | **Fouet de l'Osa** (niveau 1, recharge 30 s) en combat : le statut (7 s, +10 % vitesse, vitesse d'attaque, dégâts) sur **Buddy ET le joueur**, Buddy se soigne de 10 % ; **+2 Fureur tous les 5 coups qui touchent** |
+  | 🔮 Buddy Concentration | petit mage bleu roi au bâton | **Torrent** et **Boule de feu** (niveau 1) vers son ennemi (à moins de 12 m), **5 s de recharge** chacun ; **+2 Fureur tous les 5 coups qui touchent** |
+
+  « Ferveur » = la **Fureur** existante (choix du 07/12/2026) : +15 % de vitesse et de vitesse d'attaque
+  **par cumul**, 10 au plus, 1 cumul perdu toutes les 3 s sans en gagner. Buddy porte maintenant des statuts
+  (composant `Statuts`). Les dégâts du tournoiement sont fixes (50) ; ceux des sorts suivent ceux de Buddy.
 - **Bonus simples** (étape 72, choix du 01/12/2026) : à la 1re étape, à côté des 2 éléments, une 3e carte
   **« ⭐ Général »** (« ⭐ Neutre » depuis l'étape 219 ; toujours là) mène à 3 bonus généraux tirés parmi 4. Ils sont **cumulables sans
   limite** (on peut reprendre le même autant de fois qu'on veut ; l'inventaire affiche « ×3 ») :

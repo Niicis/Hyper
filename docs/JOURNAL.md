@@ -4431,3 +4431,17 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Éviter une recompilation** : pour « éteindre » l'eau, on met sa lumière au noir (`emission = Color.BLACK`)
   plutôt que de couper `emission_enabled`, qui changerait le shader du matériau (à-coup sur le web).
 
+## Étape 234 : le Fouet de l'Osa pour tous les alliés
+
+**Ce qu'on a fait**
+- Quand tu lances le **Fouet de l'Osa**, tous tes alliés présents (aujourd'hui : Buddy, s'il n'est pas K.O.)
+  reçoivent le même bonus de 7 s et sont soignés de 10 % de **leur** vie maximum.
+- Quand **Buddy Agilité** le lance, il te soigne aussi de 10 % de ta vie maximum (avant : seulement le bonus).
+
+**Notions apprises**
+- **Un réglage plutôt qu'un cas particulier** : on n'écrit pas « si le sort s'appelle Fouet de l'Osa » dans le
+  code. On ajoute une case à cocher au sort (`aux_allies`), cochée dans son fichier `.tres`. Un futur sort pourra
+  faire pareil sans toucher au code.
+- **Parcourir un groupe** : `get_tree().get_nodes_in_group(&"allies")` donne tous les alliés présents ;
+  `as Buddy` vérifie que c'est bien un Buddy (sinon on obtient `null` et on passe au suivant).
+

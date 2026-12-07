@@ -219,6 +219,8 @@ func _lancer(sort: Sort) -> bool:
 		ChiffreDegats.afficher_texte(buddy, "Buddy : %s" % sort.nom, sort.couleur)
 		if sort.part_soin_lanceur > 0.0:
 			buddy.soigner(buddy.vie_max * sort.part_soin_lanceur)
+			# Le sort va à tous les alliés (étape 234) : pour Buddy, le joueur en est un.
+			_soigner_le_joueur(sort)
 	_faire_le_geste()
 	return true
 
@@ -243,3 +245,14 @@ func _faire_le_geste() -> void:
 		buddy.modele_anime.jouer_action(
 			buddy.modele_anime.description.anim_sort, DUREE_GESTE_SORT, false
 		)
+
+
+# Sort « aux alliés » lancé par Buddy (Fouet de l'Osa) : le joueur est aussi soigné d'une part
+# de SA vie maximum.
+func _soigner_le_joueur(sort: Sort) -> void:
+	var joueur := buddy.joueur
+	if not sort.aux_allies or joueur.est_mort:
+		return
+	var rendu := joueur.soigner(joueur.points_de_vie.maximum * sort.part_soin_lanceur)
+	if rendu > 0.0:
+		ChiffreDegats.afficher_texte(joueur, "+%d PV" % roundi(rendu), COULEUR_SOIN)

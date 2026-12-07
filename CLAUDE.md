@@ -240,7 +240,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Le `.ttf.import` créé par l'éditeur doit être committé.
 - Élément NEUTRE (étape 219) = l'ancienne carte « Général » (pas un fichier `Element`) : `Bonus.NOM_NEUTRE`,
   `ICONE_NEUTRE`, `COULEUR_NEUTRE` ; niveau neutre = `Bonus.niveau_neutre(joueur)` (cartes `est_general()` prises),
-  prérequis `Bonus.niveau_neutre_requis`. Sort neutre = `Sort.element` vide (Fouet de l'Osa, `Sort.part_soin_lanceur`).
+  prérequis `Bonus.niveau_neutre_requis`. Sort neutre = `Sort.element` vide (Fouet de l'Osa, `Sort.part_soin_lanceur` ;
+  `Sort.aux_allies` : statut + soin aussi aux alliés, `LanceurSort._donner_aux_allies()`, étape 234).
 - Allié Buddy (étape 220) : carte `AmeliorationBuddy` (`donnees/bonus/buddy.tres` : `modele`, `combo` =
   `donnees/allies/buddy/*.tres`, listes `*_par_niveau`, `paliers` de niveau neutre, `niveau_pour(joueur)`),
   `appliquer()` ajoute au joueur le nœud `Buddy` (`acteurs/allies/buddy.gd`, `CharacterBody3D` `top_level`,

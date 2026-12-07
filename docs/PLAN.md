@@ -147,6 +147,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Courbe d'expérience : pareille jusqu'au niveau 13, puis +10 % cumulés par niveau (≈ niveau 30 à la fin du
     monde 5) (étape 232).
   - [x] Piliers du Glacier en colonnes gelées plus hautes ; fontaines de soin plus belles (étape 233).
+  - [x] Fouet de l'Osa : bonus et soin aussi pour tous les alliés présents (étape 234).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

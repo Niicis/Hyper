@@ -47,6 +47,12 @@ resume = "• Vent arrière : proposé après Combo de vent ET le niveau 2 de ve
 • Glacier : les piliers de glace sont maintenant de hautes colonnes gelées, entourées de cristaux : on voit bien que ce sont des murs.
 • Fontaines de soin plus belles : bassin de pierre, eau verte qui brille, jet d'eau et étincelles de soin."
 
+[sub_resource type="Resource" id="Resource_maj_4"]
+script = ExtResource("2_mise_a_jour")
+numero = 4
+date = "07/12/2026"
+resume = "• 🌟 Fouet de l'Osa : son bonus (7 s de vitesse, vitesse d'attaque et dégâts) et son soin (10 % de la vie maximum de chacun) vont aussi à tous tes alliés présents (Buddy). Quand Buddy Agilité le lance, il te soigne aussi."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4")])

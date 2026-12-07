@@ -22,6 +22,9 @@ extends Resource
 ## Soin du lanceur à chaque lancer : une part de sa vie maximum (0,1 = 10 % ; 0 = pas de soin).
 ## Ex. le Fouet de l'Osa (sort neutre, étape 219).
 @export_range(0.0, 1.0, 0.01) var part_soin_lanceur: float = 0.0
+## Le statut et le soin du lanceur sont AUSSI donnés à tous les alliés présents (Buddy...),
+## chacun soigné d'une part de SA vie maximum (Fouet de l'Osa, étape 234).
+@export var aux_allies: bool = false
 ## Sort de zone : après le sort, des « échos » frappent encore devant le joueur, un toutes les
 ## « Intervalle Echos » secondes (ex. Bourrasque niv. 2 : 2 échos, 1 par seconde),
 ## avec « Attaque Echo ».

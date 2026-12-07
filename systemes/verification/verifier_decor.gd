@@ -22,6 +22,10 @@ const DUREE_MAX: float = 90.0
 ## Les constructeurs de décor, et les étapes de leur construire(), essayées une à une :
 ## la version publiée de Godot n'écrit pas les erreurs de script (la fonction s'arrête
 ## sans rien dire), alors on écrit le résultat de chaque étape.
+const PROPRIETES: Array[String] = [
+	"plein_air", "kit", "kit_en_plus", "palette", "mur_devant", "objets_par_10_m",
+	"lumieres_max", "couleur_lumieres", "dalles", "murs", "objets_au_sol", "hauteur_murs",
+]
 const CONSTRUCTEUR: String = "res://systemes/visuel/constructeur_decor.gd"
 const PLEIN_AIR: String = "res://systemes/visuel/constructeur_plein_air.gd"
 const ETAPES_DONJON: Array[String] = [
@@ -63,14 +67,34 @@ func _quitter() -> void:
 	get_tree().quit()
 
 
+# Dit si ce mot est écrit dans le fichier de cette ressource (dans le jeu exporté, une
+# fiche .tres est remplacée par un fichier .res, indiqué dans un petit fichier « .remap »).
+func _chercher_dans_le_fichier(chemin: String, mot: String) -> void:
+	var fichier := chemin
+	if FileAccess.file_exists(chemin + ".remap"):
+		var remap := ConfigFile.new()
+		remap.load(chemin + ".remap")
+		fichier = str(remap.get_value("remap", "path", chemin))
+	var octets := FileAccess.get_file_as_bytes(fichier)
+	var trouve := octets.hex_encode().find(mot.to_utf8_buffer().hex_encode()) >= 0
+	printerr("VERIF     fichier ", fichier, " (", octets.size(), " octets) contient « ", mot,
+		" » : ", trouve)
+	# La même fiche, relue sans le cache (comme neuve).
+	var neuve := ResourceLoader.load(chemin, "", ResourceLoader.CACHE_MODE_IGNORE)
+	if neuve != null:
+		printerr("VERIF     relue : dalles = ", neuve.get("dalles"))
+
+
 # Construit le décor d'un plan étape par étape, en écrivant ce que chaque étape renvoie
 # (« <null> » pour une étape sans résultat... ou arrêtée par une erreur).
 func _pas_a_pas(chemin_monde: String, chemin_constructeur: String, etapes: Array[String]) -> void:
 	var decor: Resource = load(chemin_monde).get("decor")
 	var script_decor := decor.get_script() as Script
 	printerr("VERIF pas à pas ", chemin_monde, " : script ", script_decor.resource_path)
-	for propriete in ["plein_air", "kit", "kit_en_plus", "dalles", "murs", "hauteur_murs"]:
-		printerr("VERIF     ", propriete, " = ", decor.get(propriete))
+	for propriete in PROPRIETES:
+		var valeur: Variant = decor.get(propriete)
+		printerr("VERIF     ", propriete, " = ", valeur, " (", type_string(typeof(valeur)), ")")
+	_chercher_dans_le_fichier(decor.resource_path, "dalle_cassee_a")
 	var salle := (load(DOSSIER_PLANS + "salle_cour.tscn") as PackedScene).instantiate()
 	var forme := salle.get_node_or_null(^"Sol/Forme")
 	var maillage: Variant = forme.get("mesh") if forme != null else null

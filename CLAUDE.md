@@ -219,6 +219,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Commandes tactiles : `interface/commandes_tactiles.gd` (nœud du HUD), via `Input.action_press`.
   Une nouvelle chose avec laquelle on interagit : groupe `interactifs` + `peut_interagir()` +
   `texte_action()` (déjà fourni par `Interactif`). Aide à la visée : `Joueur.viser_ennemi_proche()`.
+  Visée automatique des sorts (étape 226) : `Options.visee_auto_sorts` (case `CaseViseeSorts` du menu Pause),
+  `LanceurSort._direction_du_sort()` (ennemi le plus en face, 60°, 14 m ; tourne le joueur si `peut_tourner`).
 - Les clics de souris des actions (Input Map) sont sur l'appareil 0 (`"device":0`) : les touchers créent
   de faux clics (appareil -1) qui ne doivent pas attaquer. Garder ce réglage pour tout nouveau clic.
 - Action `pause` (Échap, Start) : menu Pause du HUD, avec l'inventaire (`TabContainer` « Onglets » :

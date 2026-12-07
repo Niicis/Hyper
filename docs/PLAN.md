@@ -136,6 +136,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     avec son modèle et son pouvoir (étape 224).
   - [x] Réglages du 07/12/2026 (étape 225) : roulade à tout moment, Potion 2 min, Combo 3 = Combo 2 +
     niveau 2, orbes d'eau × 3, gouttes × 2, étourdissement 1,5 s, niveau sur les cartes d'élément.
+  - [x] Visée automatique des sorts (ennemi le plus en face), option du menu Pause (étape 226).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

@@ -4270,3 +4270,18 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Un réglage partagé** : toutes les gouttes d'eau (statut Mouillé, Fiole d'averse, Source vive, Anneau des
   marées) utilisent la même attaque, celle du statut Mouillé : on change un seul chiffre.
 
+## Étape 226 : la visée automatique des sorts
+
+**Ce qu'on a fait**
+- Quand on lance un sort qui part devant (Boule de feu, Torrent, Bourrasque...), il vise l'ennemi **le plus
+  en face** du personnage (jusqu'à 60° de chaque côté, à 14 m au plus), et le personnage se tourne vers lui.
+- Nouvelle case **« Visée automatique des sorts »** dans Pause > Options (cochée au départ), sauvegardée.
+
+**Notions apprises**
+- **L'angle entre deux directions** : `regard.angle_to(vers_ennemi)` donne l'écart (en radians) entre là où
+  l'on regarde et là où est l'ennemi. On garde l'ennemi qui a le plus petit écart.
+- **`deg_to_rad(60)`** : Godot compte les angles en radians (un tour = `TAU`, environ 6,28) ; cette fonction
+  convertit des degrés, plus faciles à lire.
+- **Une option sauvegardée** : l'autoload `Options` garde le réglage dans `user://options.cfg`
+  (`ConfigFile`) ; la case du menu l'appelle quand on la coche (`toggled`).
+

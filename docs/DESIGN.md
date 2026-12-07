@@ -28,6 +28,12 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 ### Visée
 - Le personnage attaque **dans la direction où il regarde**, c'est-à-dire là où il marche.
 - Au tactile seulement : **aide à la visée** (voir ci-dessous), qu'on peut couper dans le menu Pause.
+- **Visée automatique des sorts (étape 226, demande du 07/12/2026)** : partout (clavier, manette, doigt),
+  un sort qui part devant (projectile ou zone) vise l'ennemi **le plus en face** du personnage : le plus
+  petit angle avec son regard, **60° au plus de chaque côté**, **14 m au plus** (choix de la personne). Le
+  personnage se tourne vers lui (sauf en pleine roulade). Aucun ennemi devant : le sort part tout droit.
+  Option **« Visée automatique des sorts »** du menu Pause (Options), **cochée par défaut**
+  (`Options.visee_auto_sorts`, `LanceurSort._direction_du_sort()`).
 
 ### Téléphone et commandes tactiles (étape 13)
 - Sur téléphone, on joue **tenu à la verticale** (portrait) ; sur ordinateur, à l'horizontale.

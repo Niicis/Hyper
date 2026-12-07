@@ -385,6 +385,19 @@ theme_override_font_sizes/font_size = 15
 text = "Au doigt : si tu attaques ou lances ton sort sans diriger le joystick, ton personnage se tourne vers l'ennemi le plus proche."
 autowrap_mode = 3
 
+[node name="CaseViseeSorts" type="CheckButton" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+button_pressed = true
+text = "Visée automatique des sorts"
+
+[node name="ExplicationViseeSorts" type="Label" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
+layout_mode = 2
+theme_type_variation = &"Explication"
+theme_override_font_sizes/font_size = 15
+text = "Ton sort part vers l'ennemi le plus en face de toi (jusqu'à 60° de chaque côté, à 14 m au plus). S'il n'y en a aucun devant toi, il part tout droit."
+autowrap_mode = 3
+
 [node name="CaseTremblement" type="CheckButton" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20

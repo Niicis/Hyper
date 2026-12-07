@@ -16,6 +16,10 @@ signal sort_lance(sort: Sort)
 const SCENE_ECLAT_LANCER: PackedScene = preload("res://acteurs/effets/sorts/lancer_sort.tscn")
 ## Couleur du chiffre d'un soin donné par le sort (Fouet de l'Osa).
 const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
+## Visée automatique des sorts (étape 226, option du menu Pause) : on cherche un ennemi à moins
+## de cette distance (m), et à moins de cet angle (degrés) de chaque côté du regard du joueur.
+const PORTEE_VISEE_AUTO: float = 14.0
+const ANGLE_VISEE_AUTO: float = 60.0
 
 ## La liste des sorts (pour retrouver le sort de départ choisi).
 @export var catalogue: CatalogueSorts
@@ -180,7 +184,7 @@ func lancer() -> void:
 		return
 	# Les objets du joueur peuvent renforcer ce sort (ex. la Force).
 	var multiplicateur := Objet.multiplicateur_attaque_lancee(joueur, true)
-	var direction := joueur.direction_regard()
+	var direction := _direction_du_sort()
 	if attaque.scene_projectile != null:
 		# Sort à projectile (boule de feu...).
 		var projectile := attaque.scene_projectile.instantiate() as Projectile
@@ -207,6 +211,39 @@ func lancer() -> void:
 			echos_restants = sort.echos
 			temps_avant_echo = sort.intervalle_echos
 	_apres_lancer(direction)
+
+
+# La direction du sort : là où regarde le joueur. Avec la visée automatique (option du menu
+# Pause, étape 226) : vers l'ennemi le plus « en face » (le plus petit angle avec le regard,
+# 60° au plus de chaque côté, 14 m au plus) ; le joueur se tourne vers lui s'il le peut (pas
+# en pleine roulade). Aucun ennemi devant : tout droit, comme avant.
+func _direction_du_sort() -> Vector3:
+	var regard := joueur.direction_regard()
+	regard.y = 0.0
+	regard = regard.normalized()
+	if not Options.visee_auto_sorts:
+		return regard
+	var meilleure := regard
+	var plus_petit_angle := deg_to_rad(ANGLE_VISEE_AUTO)
+	var trouve := false
+	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
+		var ennemi := noeud as Ennemi
+		if ennemi == null or not ennemi.peut_etre_touche():
+			continue
+		# On compare « au sol » (sans tenir compte de la hauteur).
+		var vers := ennemi.global_position - joueur.global_position
+		vers.y = 0.0
+		var distance := vers.length()
+		if distance < 0.1 or distance > PORTEE_VISEE_AUTO:
+			continue
+		var angle := regard.angle_to(vers)
+		if angle <= plus_petit_angle:
+			plus_petit_angle = angle
+			meilleure = vers / distance
+			trouve = true
+	if trouve and joueur.peut_tourner:
+		joueur.rotation.y = atan2(-meilleure.x, -meilleure.z)
+	return meilleure
 
 
 # Après tout lancer offensif : les orbes derrière le joueur, et l'explosion prévue des orbes.

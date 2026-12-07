@@ -136,6 +136,8 @@ var temps_avant_choix: float = 0.0
 # Les réglages sont dans l'onglet « Options » du menu Pause (étape 167).
 @onready var case_aide_visee: CheckButton = \
 	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste/CaseAideVisee
+@onready var case_visee_sorts: CheckButton = \
+	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste/CaseViseeSorts
 @onready var case_tremblement: CheckButton = \
 	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste/CaseTremblement
 @onready var case_lumieres: CheckButton = \
@@ -161,6 +163,7 @@ func _ready() -> void:
 	bouton_reprendre.pressed.connect(fermer_pause)
 	bouton_abandonner.pressed.connect(_abandonner)
 	case_aide_visee.toggled.connect(Options.definir_aide_visee)
+	case_visee_sorts.toggled.connect(Options.definir_visee_auto_sorts)
 	case_tremblement.toggled.connect(Options.definir_tremblement_ecran)
 	case_lumieres.toggled.connect(Options.definir_lumieres_torches)
 	commandes_tactiles.pause_demandee.connect(ouvrir_pause)
@@ -887,6 +890,7 @@ func ouvrir_pause() -> void:
 	ecran_niveau.visible = false
 	# set_pressed_no_signal : on coche la case sans déclencher « toggled ».
 	case_aide_visee.set_pressed_no_signal(Options.aide_visee)
+	case_visee_sorts.set_pressed_no_signal(Options.visee_auto_sorts)
 	case_tremblement.set_pressed_no_signal(Options.tremblement_ecran)
 	case_lumieres.set_pressed_no_signal(Options.lumieres_torches)
 	# Abandonner : seulement pendant une partie (pas au hub ni dans le bac à sable).

@@ -324,7 +324,8 @@ func _process(delta: float) -> void:
 	_envoyer_reculs()
 	# Le héros de la scène (pas le groupe « joueur » : à terre, il le quitte, mais on doit
 	# continuer d'envoyer sa position pour que les autres le voient et le relèvent).
-	var joueur := get_tree().current_scene.get_node_or_null(^"Joueur") as Node3D
+	var scene := get_tree().current_scene
+	var joueur := scene.get_node_or_null(^"Joueur") as Node3D if scene != null else null
 	if joueur == null or _lieu().is_empty():
 		return
 	var vitesse := 0.0
@@ -867,7 +868,8 @@ func _apparence(fiche: String, arme: String) -> void:
 # --- Téléphone : coups reçus, à terre, relevé, récompenses ------------------------------
 
 func _joueur() -> Joueur:
-	return get_tree().current_scene.get_node_or_null(^"Joueur") as Joueur
+	var scene := get_tree().current_scene
+	return scene.get_node_or_null(^"Joueur") as Joueur if scene != null else null
 
 
 @rpc("authority", "call_remote", "reliable")

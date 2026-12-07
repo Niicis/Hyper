@@ -510,7 +510,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Les mondes"
 icone = "🌋"
-texte = "Une partie traverse quatre mondes, chacun gardé par son boss : les Ruines (8 salles), le Glacier, la Crypte puis le Volcan (11 salles chacun). Le Volcan (4e monde) : basalte, cristaux de magma, flaques de lave et braises qui volent. Ses ennemis sont les plus solides (PV × 2,5) et rapportent le plus d'expérience (× 2,5). Son gardien est encore provisoire."
+texte = "Une partie traverse quatre mondes, chacun gardé par son boss : les Ruines (8 salles), le Glacier, la Crypte puis le Volcan (11 salles chacun). Le Volcan (4e monde) : basalte, cristaux de magma, flaques de lave et braises qui volent. Ses ennemis sont les plus solides (PV × 2,5) et rapportent le plus d'expérience (× 2,5). Ils brûlent : le Molosse de lave bondit et mord, le Pyromancien lance des boules de lave qui explosent, et le Squelette calciné EXPLOSE à sa mort (un disque orange se remplit au sol : éloignez-vous ou roulez). Son explosion blesse aussi les autres ennemis : achevez-le au milieu d'eux ! Mini-boss : le Titan de magma (énervé, il fait trembler le sol et appelle des Squelettes calcinés). Le gardien du Volcan est encore provisoire."
 
 [resource]
 script = ExtResource("1_lexique")

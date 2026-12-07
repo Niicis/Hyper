@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://dwk8sh6miqp5a"]
+
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="4_feu"]
+[ext_resource type="PackedScene" uid="uid://coaeytff0cuhy" path="res://acteurs/effets/onde_de_choc.tscn" id="5_onde"]
+[ext_resource type="PackedScene" uid="uid://2v3eq2cr05cn" path="res://acteurs/ennemis/squelette_calcine.tscn" id="6_squelette"]
+[ext_resource type="Resource" uid="uid://de2qbfyf0rlf0" path="res://donnees/modeles/titan_magma.tres" id="95_modele"]
+
+[sub_resource type="Resource" id="Attaque_poing"]
+script = ExtResource("2_attaque")
+nom = "Poing de magma"
+degats = 22.0
+recul = 11.0
+portee = 3.5
+angle = 360.0
+duree_preparation = 1.1
+duree_active = 0.3
+duree_recuperation = 0.9
+elements = Array[ExtResource("3_element")]([ExtResource("4_feu")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.4, 0.08, 1)
+
+[sub_resource type="Resource" id="Attaque_ruee"]
+script = ExtResource("2_attaque")
+nom = "Ruée de lave"
+degats = 24.0
+recul = 12.0
+portee = 1.9
+angle = 80.0
+duree_preparation = 1.0
+duree_active = 0.5
+duree_recuperation = 1.1
+elements = Array[ExtResource("3_element")]([ExtResource("4_feu")])
+avancee = 8.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.4, 0.08, 1)
+
+[sub_resource type="Resource" id="Attaque_seisme"]
+script = ExtResource("2_attaque")
+nom = "Séisme de magma"
+geste = 6
+degats = 18.0
+recul = 9.0
+portee = 9.0
+angle = 360.0
+duree_preparation = 1.0
+duree_active = 0.15
+duree_recuperation = 0.9
+elements = Array[ExtResource("3_element")]([ExtResource("4_feu")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.4, 0.08, 1)
+scene_posee = ExtResource("5_onde")
+
+[sub_resource type="Resource" id="Attaque_appel"]
+script = ExtResource("2_attaque")
+nom = "Appel des cendres"
+geste = 7
+degats = 0.0
+recul = 0.0
+portee = 2.5
+angle = 360.0
+duree_preparation = 1.2
+duree_active = 0.1
+duree_recuperation = 0.6
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.55, 0.15, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_titan"]
+radius = 1.0
+height = 3.2
+
+[node name="TitanDeMagma" instance=ExtResource("1_base")]
+modele = ExtResource("95_modele")
+vitesse = 2.4
+couleur = Color(0.3, 0.18, 0.13, 1)
+or_donne = 40
+essence_donnee = 12
+experience_donnee = 100.0
+attaque_balayage = SubResource("Attaque_poing")
+attaque_charge = SubResource("Attaque_ruee")
+distance_balayage = 3.0
+distance_charge_min = 5.0
+recharge_charge = 5.0
+nom_annonce = "Le Titan de magma"
+seuil_colere = 0.5
+couleur_colere = Color(0.55, 0.2, 0.08, 1)
+lueur_colere = Color(1, 0.45, 0.1, 0.6)
+attaque_onde = SubResource("Attaque_seisme")
+attaque_invocation = SubResource("Attaque_appel")
+creatures = Array[PackedScene]([ExtResource("6_squelette")])
+nombre_invocations = 2
+recharge_invocation = 14.0
+invocation_des_le_debut = false
+invocations_max = 3
+nom_bestiaire = "Le Titan de magma"
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("CapsuleMesh_titan")
+
+[node name="PointsDeVie" parent="."]
+maximum = 1700.0
+
+[node name="Statuts" parent="."]
+multiplicateur_cumuls = 2

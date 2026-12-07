@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cm5q1hq2vh3nj"]
+
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="4_feu"]
+[ext_resource type="Resource" uid="uid://c6agwt8fi6dvx" path="res://donnees/modeles/molosse_lave.tres" id="5_modele"]
+
+[sub_resource type="Resource" id="Attaque_morsure"]
+script = ExtResource("2_attaque")
+nom = "Morsure brûlante"
+degats = 9.0
+recul = 6.0
+portee = 1.5
+angle = 70.0
+duree_preparation = 0.4
+duree_active = 0.25
+duree_recuperation = 1.4
+elements = Array[ExtResource("3_element")]([ExtResource("4_feu")])
+avancee = 4.5
+facteur_deplacement = 0.0
+couleur = Color(1, 0.45, 0.1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_molosse"]
+radius = 0.34
+height = 1.4
+
+[node name="MolosseDeLave" instance=ExtResource("1_base")]
+modele = ExtResource("5_modele")
+vitesse = 5.4
+vitesse_rotation = 10.0
+distance_attaque = 4.8
+attaque = SubResource("Attaque_morsure")
+couleur = Color(0.3, 0.2, 0.17, 1)
+experience_donnee = 10.0
+or_donne = 5
+essence_donnee = 2
+nom_bestiaire = "Molosse de lave"
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.58, 0)
+mesh = SubResource("CapsuleMesh_molosse")
+
+[node name="Yeux" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, -0.15)
+
+[node name="PointsDeVie" parent="."]
+maximum = 72.0

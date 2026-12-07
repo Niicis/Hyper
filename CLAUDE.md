@@ -469,7 +469,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `donnees/decors/volcan.tres` (palette `palette_volcan.png` + kit en plus `modeles/kaykit/volcan/pieces_volcan.glb`,
   texture `texture_volcan.png`, faits par `outils/decor/construire_volcan.py`), ambiance `volcan.tres` (braises
   `niveaux/ambiances/braises.tscn`). Dernier monde de la partie (`partie.tscn`, liste aussi chez Zango et dans
-  `verifier_decor.gd`).
+  `verifier_decor.gd`). Ennemis (étape 238) : `molosse_lave.tscn`, `pyromancien.tscn` (projectile `boule_de_feu.tscn`
+  + `rayon_explosion`), `squelette_calcine.tscn` (`SqueletteCalcine` : `_mourir()` pose une `ExplosionCalcinee`,
+  `acteurs/effets/explosion_calcinee.gd`, hors du groupe des effets, qui touche joueur, alliés ET ennemis ; rien si
+  `s_effondrer()`), mini-boss `titan_magma.tscn` ; modèles par `outils/modeles/preparer_volcan.py`
+  (`loup_lave_texture.png`, `golem_magma.glb`) et `repeindre_textures.py` (`mage_feu`, `squelette_calcine`).
 - Décor des salles : `Monde.decor` (`DecorMonde`, `systemes/visuel/decor_monde.gd`, fiches `donnees/decors/*.tres`)
   → `ConstructeurDecor` (`constructeur_decor.gd`), appelé à la fin de `Monde.habiller()` avant `add_child` :
   pièces des kits (`modeles/kaykit/donjon/pieces_donjon.glb`, `cimetiere/pieces_cimetiere.glb` : un nœud racine

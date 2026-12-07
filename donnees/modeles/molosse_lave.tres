@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://c6agwt8fi6dvx"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/loup.glb"
+echelle = 1.35
+texture = "res://modeles/creatures/loup_lave_texture.png"
+anim_repos = "Survey"
+anim_marche = "Walk"
+anim_course = "Run"
+vitesse_marche = 0.9
+vitesse_course = 2.0
+anim_roulade = ""
+anim_touche = ""
+anim_mort = ""
+anim_sort = "Survey"
+anim_taille = "Run"
+anim_balayage = "Run"
+anim_estoc = "Run"
+anim_tournoiement = "Survey"
+anim_lancer = "Run"
+anim_ecrasement = "Run"

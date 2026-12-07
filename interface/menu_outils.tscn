@@ -29,13 +29,17 @@
 [ext_resource type="PackedScene" uid="uid://bns7mhhwufyup" path="res://acteurs/pnj/marche_noir.tscn" id="28_marche_noir"]
 [ext_resource type="PackedScene" uid="uid://b1j3qwvr8mwh" path="res://acteurs/pnj/loterie.tscn" id="29_loterie"]
 [ext_resource type="PackedScene" uid="uid://b3y72hnsdy5ov" path="res://acteurs/ennemis/maudit.tscn" id="23_ennemi"]
+[ext_resource type="PackedScene" uid="uid://cm5q1hq2vh3nj" path="res://acteurs/ennemis/molosse_lave.tscn" id="30_ennemi"]
+[ext_resource type="PackedScene" uid="uid://6vwby6lvcflm" path="res://acteurs/ennemis/pyromancien.tscn" id="31_ennemi"]
+[ext_resource type="PackedScene" uid="uid://2v3eq2cr05cn" path="res://acteurs/ennemis/squelette_calcine.tscn" id="32_ennemi"]
+[ext_resource type="PackedScene" uid="uid://dwk8sh6miqp5a" path="res://acteurs/ennemis/titan_magma.tscn" id="33_ennemi"]
 
 [node name="MenuOutils" type="CanvasLayer"]
 visible = false
 process_mode = 3
 layer = 5
 script = ExtResource("1_menu")
-ennemis = Array[PackedScene]([ExtResource("4_ennemi"), ExtResource("5_ennemi"), ExtResource("6_ennemi"), ExtResource("7_ennemi"), ExtResource("8_ennemi"), ExtResource("9_ennemi"), ExtResource("10_ennemi"), ExtResource("11_ennemi"), ExtResource("12_ennemi"), ExtResource("13_ennemi"), ExtResource("14_ennemi"), ExtResource("15_ennemi"), ExtResource("16_ennemi"), ExtResource("17_ennemi"), ExtResource("18_ennemi"), ExtResource("19_ennemi"), ExtResource("20_ennemi"), ExtResource("23_ennemi")])
+ennemis = Array[PackedScene]([ExtResource("4_ennemi"), ExtResource("5_ennemi"), ExtResource("6_ennemi"), ExtResource("7_ennemi"), ExtResource("8_ennemi"), ExtResource("9_ennemi"), ExtResource("10_ennemi"), ExtResource("11_ennemi"), ExtResource("12_ennemi"), ExtResource("13_ennemi"), ExtResource("14_ennemi"), ExtResource("15_ennemi"), ExtResource("16_ennemi"), ExtResource("17_ennemi"), ExtResource("18_ennemi"), ExtResource("19_ennemi"), ExtResource("20_ennemi"), ExtResource("23_ennemi"), ExtResource("30_ennemi"), ExtResource("31_ennemi"), ExtResource("32_ennemi"), ExtResource("33_ennemi")])
 catalogue_elements = ExtResource("2_elements")
 catalogue_tresors = ExtResource("3_tresors")
 catalogue_sorts = ExtResource("24_sorts")

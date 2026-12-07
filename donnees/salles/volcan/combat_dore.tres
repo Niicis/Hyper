@@ -11,9 +11,9 @@
 [ext_resource type="PackedScene" uid="uid://dly0u8jgpcog6" path="res://niveaux/salles/salle_eboulis.tscn" id="p_salle_eboulis"]
 [ext_resource type="PackedScene" uid="uid://bpb5x61m521hd" path="res://niveaux/salles/salle_t.tscn" id="p_salle_t"]
 [ext_resource type="PackedScene" uid="uid://c1co6cj23bx2l" path="res://niveaux/salles/salle_vestibule.tscn" id="p_salle_vestibule"]
-[ext_resource type="PackedScene" uid="uid://bqgmgunvqfkx6" path="res://acteurs/ennemis/corbeau.tscn" id="e_corbeau"]
-[ext_resource type="PackedScene" uid="uid://dexkgg0tqarns" path="res://acteurs/ennemis/spectre.tscn" id="e_spectre"]
-[ext_resource type="PackedScene" uid="uid://cu4f7b2a78ub8" path="res://acteurs/ennemis/necromancien.tscn" id="e_necro"]
+[ext_resource type="PackedScene" uid="uid://cm5q1hq2vh3nj" path="res://acteurs/ennemis/molosse_lave.tscn" id="e_molosse"]
+[ext_resource type="PackedScene" uid="uid://2v3eq2cr05cn" path="res://acteurs/ennemis/squelette_calcine.tscn" id="e_squelette"]
+[ext_resource type="PackedScene" uid="uid://6vwby6lvcflm" path="res://acteurs/ennemis/pyromancien.tscn" id="e_pyro"]
 
 [resource]
 script = ExtResource("1_script")
@@ -22,7 +22,7 @@ description = "Des ennemis à vaincre
 Or × 4"
 couleur = Color(1, 0.82, 0.25, 1)
 plans = Array[PackedScene]([ExtResource("p_salle_cour"), ExtResource("p_salle_galerie"), ExtResource("p_salle_croix"), ExtResource("p_salle_alcoves"), ExtResource("p_salle_equerre"), ExtResource("p_salle_murets"), ExtResource("p_salle_nef"), ExtResource("p_salle_eboulis"), ExtResource("p_salle_t"), ExtResource("p_salle_vestibule")])
-ennemis = Array[PackedScene]([ExtResource("e_corbeau"), ExtResource("e_corbeau"), ExtResource("e_corbeau"), ExtResource("e_spectre"), ExtResource("e_spectre"), ExtResource("e_necro")])
+ennemis = Array[PackedScene]([ExtResource("e_molosse"), ExtResource("e_molosse"), ExtResource("e_molosse"), ExtResource("e_squelette"), ExtResource("e_squelette"), ExtResource("e_pyro"), ExtResource("e_pyro")])
 vagues = Array[int]([2, 3])
 multiplicateur_experience = 1.0
 multiplicateur_or = 4.0

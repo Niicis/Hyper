@@ -765,6 +765,17 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
      obsidienne ; ciel rouge sombre, brume rouge, **braises** qui montent. Une fontaine, **11 salles**, puis
      son **gardien**. **PV × 2,5** et **expérience × 2,5**. C'est maintenant le dernier monde : sa victoire
      termine la partie.
+     Ennemis **du Volcan** (étape 238, choisis sans demander) : tous leurs coups portent le **feu** (Brûlure) ;
+     - **Molosse de lave** (loup repeint basalte et lave) : rapide, bond + morsure ;
+     - **Pyromancien** (mage repeint cendre et flammes) : tireur, **boules de lave** lentes qui **explosent**
+       (rayon 1,8 m) sur le joueur ou sur un mur ;
+     - **Squelette calciné** : à sa mort, un **disque orange** se remplit au sol (1,1 s), puis il **explose**
+       (rayon 2,5 m) : joueur et alliés touchés (16 dégâts × la difficulté, sauf en roulade) ET **les autres
+       ennemis** (50 % de ses PV max ; vaincus = comptés pour le joueur). Pas d'explosion s'il s'effondre
+       (son mini-boss vaincu). Synergie voulue : l'achever au milieu des autres, réactions en chaîne ;
+     - mini-boss **Titan de magma** (golem repeint : basalte, articulations de lave qui brillent) : Poing de
+       magma (zone autour de lui), Ruée de lave ; énervé : **Séisme de magma** (onde de choc) et **Appel des
+       cendres** (2 Squelettes calcinés, 3 au plus), dont l'explosion le blesse aussi.
   Le joueur garde tout d'un monde à l'autre (niveau, objets, or, sort).
 - **Changement de salle** (étape 211, pour la fluidité) : court **fondu au noir** (0,15 s), la salle se
   construit à l'abri, puis l'écran revient (0,25 s) ; les vagues attendent la fin du fondu. À l'entrée

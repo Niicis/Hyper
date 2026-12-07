@@ -8,7 +8,7 @@
 [ext_resource type="Resource" uid="uid://bdaw60bwue5f7" path="res://donnees/salles/volcan/tresor.tres" id="6_tresor"]
 [ext_resource type="Resource" uid="uid://df71axf6rvsc0" path="res://donnees/salles/volcan/combat_dore.tres" id="8_combat_dore"]
 [ext_resource type="Resource" uid="uid://36wpdqxnm2a8" path="res://donnees/salles/volcan/boss.tres" id="7_boss"]
-[ext_resource type="PackedScene" uid="uid://bhxl1m40m2exh" path="res://acteurs/ennemis/colosse_os.tscn" id="20_mini_boss"]
+[ext_resource type="PackedScene" uid="uid://dwk8sh6miqp5a" path="res://acteurs/ennemis/titan_magma.tscn" id="20_mini_boss"]
 [ext_resource type="Resource" uid="uid://n6873hm5ob0k" path="res://donnees/decors/volcan.tres" id="30_decor"]
 [ext_resource type="Resource" uid="uid://dhmycw1pwwma2" path="res://donnees/ambiances/volcan.tres" id="31_ambiance"]
 

@@ -4515,3 +4515,43 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   Le jeu s'en sert comme lumière émise par le matériau : la lave luit même dans l'ombre.
 - **Repeindre sans redessiner** : les murs et les dalles sont les mêmes pièces que dans la Crypte, avec
   une autre palette (`palette_volcan.png`) : du basalte au lieu de la pierre grise.
+
+## Étape 238 : les ennemis du Volcan et son mini-boss
+
+**Ce qu'on a fait**
+- Le Volcan a maintenant ses propres ennemis (à la place de ceux de la Crypte), et leurs coups brûlent tous :
+  - le **Molosse de lave** : un loup de basalte au poitrail de lave, rapide, qui bondit et mord ;
+  - le **Pyromancien** : un mage en robe de cendre qui lance des **boules de lave** lentes ; elles
+    **explosent** en touchant le joueur ou un mur (se cacher juste derrière un mur ne suffit pas toujours) ;
+  - le **Squelette calciné** : à sa mort, un **disque orange** se remplit au sol pendant un peu plus d'une
+    seconde, puis il **explose**. L'explosion blesse le joueur (sauf en roulade)... mais aussi **les autres
+    ennemis** : l'achever au milieu de ses amis est une bonne idée (et un autre squelette calciné touché
+    explose à son tour : réaction en chaîne).
+- Le mini-boss du Volcan : le **Titan de magma**, un géant de basalte aux articulations de lave qui brillent.
+  Poing de magma (tout autour de lui), Ruée de lave ; énervé, **Séisme de magma** (onde de choc) et **Appel des
+  cendres** : des Squelettes calcinés... dont l'explosion le blesse aussi.
+- Les 4 nouveaux ennemis sont dans le pupitre de la salle d'essai.
+
+**Notions apprises**
+- **Réutiliser plutôt que tout refaire** : le molosse est le loup des glaces avec une autre image de couleurs,
+  le pyromancien est le mage, le squelette calciné est le squelette, le Titan est le golem. Seules les couleurs
+  changent (`outils/modeles/preparer_volcan.py` et `repeindre_textures.py`).
+- **Un matériau qui brille tout seul** : dans un fichier `.glb`, chaque matériau peut avoir une couleur
+  d'« émission » (`emissiveFactor`). Les pièces de lave du Titan brillent donc même dans l'ombre.
+- **Un effet qui survit à son lanceur** : les effets d'un ennemi (ondes, zones) disparaissent normalement avec
+  lui. L'explosion du squelette, elle, est posée dans la salle et n'est pas rangée avec ses effets : elle
+  arrive APRÈS sa mort. Elle garde ce qu'il lui faut (dégâts, difficulté, qui l'a vaincu) au moment où il meurt.
+- **`call_deferred`** : la mort peut arriver au milieu d'un calcul de la physique ; on ajoute alors le nouvel
+  objet « un tout petit peu plus tard », quand Godot a fini ce calcul.
+
+**Comment tester (éditeur Godot)**
+1. Lancer le jeu (F5), aller à la **salle d'essai**, ouvrir le **pupitre**.
+2. Faire apparaître « Squelette calcine » 2 ou 3 fois près de « Molosse lave », les grouper, puis vaincre un
+   squelette : un disque orange se remplit, puis explosion (flammes) ; le joueur dessus perd des PV et brûle,
+   les ennemis dessus aussi (chiffres de dégâts sur eux).
+3. Rouler pendant l'explosion : pas de dégât.
+4. « Pyromancien » : il garde ses distances et lance des boules de lave ; une boule qui frappe un mur près de
+   toi explose quand même.
+5. « Titan magma » : le frapper jusqu'à la moitié de ses PV : « Le Titan de magma s'énerve ! », il brille,
+   fait des ondes et appelle 2 squelettes calcinés.
+6. Chez **Zango**, onglet Bestiaire : le Volcan montre ses nouveaux ennemis.

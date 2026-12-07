@@ -62,7 +62,9 @@ date = "07/12/2026"
 resume = "• 🐉 Kirin : le nuage est un peu transparent (on voit le terrain à travers) et flotte plus haut au-dessus de toi.
 • 🐉 Kirin : dégâts et soins divisés par 2 : foudroiements de 100 dégâts (150 avec Kirin 2), pluie de 5 PV toutes les 2 secondes (10 avec Kirin 2).
 • Les dégâts de tous les ennemis montent maintenant de 3 % par salle traversée (au lieu de 2 %) : la fin de partie frappe plus fort.
-• 🌋 Nouveau monde : le VOLCAN, après la Crypte ! 11 salles de basalte, dalles fissurées de lave, cristaux de magma, braseros et braises qui volent. Ses ennemis ont 2,5 fois plus de PV et donnent 2,5 fois plus d'expérience."
+• 🌋 Nouveau monde : le VOLCAN, après la Crypte ! 11 salles de basalte, dalles fissurées de lave, cristaux de magma, braseros et braises qui volent. Ses ennemis ont 2,5 fois plus de PV et donnent 2,5 fois plus d'expérience.
+• 🔥 Les ennemis du Volcan : le Molosse de lave (bond et morsure qui brûle), le Pyromancien (boules de lave qui explosent) et le Squelette calciné, qui EXPLOSE à sa mort : un disque orange se remplit au sol, éloigne-toi ou roule ! Son explosion blesse aussi les autres ennemis : achève-le au milieu d'eux.
+• Mini-boss du Volcan : le Titan de magma, un géant de basalte aux articulations de lave. Énervé, il fait trembler le sol et appelle des Squelettes calcinés (qui explosent aussi sur lui !). Le gardien du Volcan arrive bientôt."
 
 [resource]
 script = ExtResource("1_notes")

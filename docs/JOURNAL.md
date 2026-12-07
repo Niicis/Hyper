@@ -4596,3 +4596,15 @@ Test : 4 collisions sur 4 (25 dégâts chacune), attraction reçue par le serveu
   version, faite AVANT tout message (`auth_callback`, une « poignée de main » prévue par Godot).
 - **Une copie n'a pas de fichier** : les attaques du héros sont des copies (`Arme.copier()`) ; leur
   `resource_path` est vide. Pour dire au réseau quelle attaque part, on envoie son geste et sa durée.
+
+## Étape 244 : le trésor de Midas vide
+
+**Ce qu'on a corrigé** : les trésors des coffres sont tous des objets à débloquer chez la Collectionneuse.
+Sans objet débloqué, le coffre normal donnait déjà de l'Essence en l'expliquant, mais le trésor de Midas
+disait « Tu as déjà tous les trésors ! » et ne donnait rien. Il fait maintenant comme le coffre normal, en
+disant la vraie raison.
+
+**Notion apprise**
+- **Un message doit dire la vraie cause** : « tu as tout » et « tu n'as rien débloqué » donnent la même
+  liste vide, mais pas du tout la même chose à faire pour le joueur. On compte donc les objets débloqués
+  pour choisir le bon message.

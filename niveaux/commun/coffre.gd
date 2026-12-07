@@ -75,15 +75,32 @@ func _ouvrir_liste() -> void:
 		return
 	var aucun: Array[Bonus] = []
 	offres_liste = catalogue.disponibles_pour(aucun, joueur)
+	if dialogue == null:
+		dialogue = scene_dialogue.instantiate() as BoiteDialogue
+		add_child(dialogue)
 	var choix := PackedStringArray()
 	for bonus in offres_liste:
 		choix.append("%s\n%s" % [bonus.nom_avec_icone(), bonus.description])
 	choix.append("Plus tard")
-	if dialogue == null:
-		dialogue = scene_dialogue.instantiate() as BoiteDialogue
-		add_child(dialogue)
-	var message := sous_titre if not offres_liste.is_empty() else "Tu as déjà tous les trésors !"
-	dialogue.montrer(titre, message, choix, _quand_tresor_choisi)
+	if offres_liste.is_empty():
+		_coffre_vide(joueur)
+		return
+	dialogue.montrer(titre, sous_titre, choix, _quand_tresor_choisi)
+
+
+# Rien à proposer : comme un coffre normal, de l'Essence à la place. On dit pourquoi : aucun objet
+# débloqué chez la Collectionneuse, ou tous les objets débloqués sont déjà à nous.
+func _coffre_vide(joueur: Joueur) -> void:
+	var debloques := 0
+	for bonus in catalogue.bonus:
+		if bonus != null and Progression.est_debloque_contenu(bonus.contenu_a_debloquer()):
+			debloques += 1
+	var raison := "Tu as déjà tous les trésors débloqués !" if debloques > 0 \
+		else "Aucun trésor débloqué : achète des objets chez la Collectionneuse."
+	joueur.gagner_essence(Hud.ESSENCE_COFFRE_VIDE)
+	_marquer_ouvert()
+	var texte := "%s\n+%d Essence à la place." % [raison, Hud.ESSENCE_COFFRE_VIDE]
+	dialogue.montrer(titre, texte, PackedStringArray(["OK"]), func(_index: int) -> void: pass)
 
 
 func _quand_tresor_choisi(index: int) -> void:

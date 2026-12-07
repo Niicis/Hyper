@@ -71,7 +71,7 @@ jobs:
           mkdir -p build/essai
           cp "$MODELE" build/essai/jeu.x86_64
           cp build/web/index.pck build/essai/jeu.pck
-          timeout 300 stdbuf -oL -eL build/essai/jeu.x86_64 --headless \
+          timeout 120 stdbuf -oL -eL build/essai/jeu.x86_64 --headless --verbose \
             --script res://outils/tests/verifier_decor.gd
 
       - name: Préparer la publication

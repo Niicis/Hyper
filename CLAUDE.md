@@ -405,7 +405,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Salle.en_attente` retient les vagues ; `changement_en_cours` évite de partir deux fois.
 - Coop en ligne (étape 226, décisions dans DESIGN.md) : autoload `Reseau` (`systemes/reseau/reseau.gd`) :
   le PC B lance le jeu sans écran avec `-- --serveur` (WebSocket, port `Reseau.PORT` 8910, derrière un
-  Cloudflare Tunnel https) ; les clients `Reseau.rejoindre(adresse, pseudo)` (wss, `user://coop.cfg`), section
+  Cloudflare Tunnel https) ; les clients `Reseau.rejoindre(adresse, pseudo)` (wss ; adresse vide = lue dans `Reseau.ADRESSE_AUTO`,
+  fichier `relais.txt` de la branche `relais` du fork Niicis/Hyper, publié par le PC B ; pseudo dans `user://coop.cfg`), section
   « Coop (essai) » de Pause > Options (`interface/panneau_coop.gd`). Messages = `@rpc` de l'autoload (le
   serveur les renvoie aux autres) ; héros distants dans le hub = `Coequipier` (`acteurs/joueur/coequipier.gd`).
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,

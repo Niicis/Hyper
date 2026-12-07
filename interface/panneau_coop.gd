@@ -1,6 +1,6 @@
 # panneau_coop.gd
-# Section « Coop (essai) » de l'onglet Options du menu Pause : pseudo, adresse du relais
-# (donnée par le PC B), bouton Rejoindre / Quitter et état de la connexion. Construite en code.
+# Section « Coop (essai) » de l'onglet Options du menu Pause : pseudo, adresse du relais (facultative :
+# vide, le jeu la trouve toute seule), bouton Rejoindre / Quitter et état de la connexion. Construite en code.
 extends VBoxContainer
 
 var champ_pseudo: LineEdit = null
@@ -15,7 +15,7 @@ func _ready() -> void:
 	titre.theme_type_variation = &"Section"
 	add_child(titre)
 	champ_pseudo = _champ("Ton pseudo", Reseau.pseudo)
-	champ_adresse = _champ("Adresse du relais (xxx.trycloudflare.com)", Reseau.adresse)
+	champ_adresse = _champ("Adresse (laisser vide : trouvée toute seule)", "")
 	bouton = Button.new()
 	bouton.pressed.connect(_quand_bouton_appuye)
 	add_child(bouton)

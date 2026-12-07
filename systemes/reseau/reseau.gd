@@ -12,6 +12,9 @@ const PORT: int = 8910
 const CHEMIN: String = "user://coop.cfg"
 # Positions envoyées 15 fois par seconde.
 const INTERVALLE_ENVOI: float = 1.0 / 15.0
+# Le PC B écrit l'adresse de son tunnel dans ce fichier (branche « relais » de la copie GitHub) :
+# le jeu la lit tout seul quand on laisse le champ adresse vide.
+const ADRESSE_AUTO: String = "https://api.github.com/repos/Niicis/Hyper/contents/relais.txt?ref=relais"
 
 var adresse: String = ""
 var pseudo: String = ""
@@ -43,13 +46,20 @@ func _demarrer_serveur() -> void:
 	print("SERVEUR prêt sur le port ", PORT)
 
 
-# Se connecter au relais. « texte » peut être « xxx.trycloudflare.com » ou une adresse complète.
+# Se connecter au relais. « texte » peut être « xxx.trycloudflare.com », une adresse complète,
+# ou vide : l'adresse est alors lue dans le fichier publié par le PC B.
 func rejoindre(texte: String, nouveau_pseudo: String) -> void:
 	adresse = texte.strip_edges()
 	pseudo = nouveau_pseudo.strip_edges().left(16)
 	_sauvegarder()
 	quitter()
 	var url := adresse
+	if url.is_empty():
+		_changer_etat("Recherche du serveur…")
+		url = await _lire_adresse_auto()
+		if url.is_empty():
+			_changer_etat("Serveur introuvable (le PC B est-il allumé ?)")
+			return
 	for debut: String in ["https://", "http://", "wss://", "ws://"]:
 		url = url.trim_prefix(debut)
 	url = url.trim_suffix("/")
@@ -62,6 +72,17 @@ func rejoindre(texte: String, nouveau_pseudo: String) -> void:
 		return
 	multiplayer.multiplayer_peer = pair
 	_changer_etat("Connexion…")
+
+
+func _lire_adresse_auto() -> String:
+	var requete := HTTPRequest.new()
+	add_child(requete)
+	requete.request(ADRESSE_AUTO, ["Accept: application/vnd.github.raw"])
+	var resultat: Array = await requete.request_completed
+	requete.queue_free()
+	if int(resultat[0]) != HTTPRequest.RESULT_SUCCESS or int(resultat[1]) != 200:
+		return ""
+	return (resultat[3] as PackedByteArray).get_string_from_utf8().strip_edges()
 
 
 func quitter() -> void:
@@ -141,12 +162,10 @@ func _changer_etat(texte: String) -> void:
 func _charger() -> void:
 	var fichier := ConfigFile.new()
 	if fichier.load(CHEMIN) == OK:
-		adresse = str(fichier.get_value("coop", "adresse", ""))
 		pseudo = str(fichier.get_value("coop", "pseudo", ""))
 
 
 func _sauvegarder() -> void:
 	var fichier := ConfigFile.new()
-	fichier.set_value("coop", "adresse", adresse)
 	fichier.set_value("coop", "pseudo", pseudo)
 	fichier.save(CHEMIN)

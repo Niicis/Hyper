@@ -30,6 +30,12 @@ numero = 4
 date = "07/12/2026"
 resume = "• Coop (essai) sur téléphone : toucher le champ du pseudo ou de l'adresse ouvre maintenant une petite fenêtre du navigateur avec le clavier du téléphone."
 
+[sub_resource type="Resource" id="Resource_maj_5"]
+script = ExtResource("2_mise_a_jour")
+numero = 5
+date = "07/12/2026"
+resume = "• Coop (essai) : plus besoin de taper l'adresse du serveur ! Laisse le champ adresse vide : le jeu la trouve tout seul. Il suffit d'entrer ton pseudo et d'appuyer sur « Rejoindre »."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5")])

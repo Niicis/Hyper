@@ -518,6 +518,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `relais.txt`, tous les autres `officiel.txt` (branche `relais` du fork, `Reseau._adresse_du_serveur()`). Version
   vérifiée = numéro de la DERNIÈRE MiseAJour + liste des @rpc : tout changement du jeu doit ajouter une MiseAJour
   (règle déjà en place), sinon un serveur pas à jour serait accepté.
+  Étape 321 : connexion perdue en pleine partie → `Reseau._continuer_seul()` : miroirs → vrais ennemis
+  (`miroir` = faux, `relais` vidé, `_changer_etat(POURSUITE)`), vagues marquées faites s'il en reste, Maudit
+  rebranché sur `Partie._quand_maudit_vaincu`, boss `fin_de_salle_a_sa_mort`, pause coop levée ; à terre = fin.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

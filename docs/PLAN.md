@@ -223,6 +223,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   salle finie, portails qui attendent tout le monde (étape 319).
 - [x] Deux serveurs (officiel = version de Noé, mis à jour tout seul ; essai = copie de Nicolas) et version
   vérifiée avec le numéro de mise à jour (étape 320).
+- [x] Connexion au serveur perdue en pleine partie : on continue seul, normalement (étape 321).
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

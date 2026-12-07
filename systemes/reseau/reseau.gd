@@ -1462,6 +1462,66 @@ func _quand_serveur_perdu() -> void:
 	_effacer_coequipiers()
 	if not version_refusee:
 		_changer_etat("Déconnecté du serveur")
+	_continuer_seul()
+
+
+# Étape 321 : la connexion au serveur est perdue en pleine partie : on continue SEUL, normalement.
+# Les miroirs redeviennent de vrais ennemis (avec leur vie et leurs statuts) ; la salle se termine quand
+# ils sont vaincus (ou lance ses vagues si elle n'en avait encore aucun) ; M le Maudit garde son butin ;
+# à terre, plus personne ne peut nous relever : c'est la fin de la partie.
+func _continuer_seul() -> void:
+	if pause_imposee:
+		pause_imposee = false
+		get_tree().paused = false
+	_montrer_message_pause("")
+	attendus = PackedStringArray()
+	partie_perdue = false
+	for images: Variant in tirs_allies.values():
+		if images is Dictionary:
+			_retirer_absents(images as Dictionary, {})
+	tirs_allies.clear()
+	_retirer_absents(tirs, {})
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	var salle := partie.get("salle_actuelle") as Salle if partie != null else null
+	if partie == null or salle == null:
+		miroirs.clear()
+		return
+	var restants := 0
+	for id: int in miroirs.keys():
+		var objet: Variant = miroirs[id]
+		if not is_instance_valid(objet) or (objet as Ennemi).etat == Ennemi.Etat.MORT:
+			continue
+		var ennemi := objet as Ennemi
+		ennemi.miroir = false
+		ennemi.points_de_vie.relais = Callable()
+		ennemi.global_position = ennemi.lieu_serveur
+		# Il repart de zéro (un miroir ne connaît pas toujours l'attaque qu'il finissait).
+		ennemi._changer_etat(Ennemi.Etat.POURSUITE)
+		restants += 1
+		if ennemi is Boss:
+			(ennemi as Boss).fin_de_salle_a_sa_mort = salle.salle_du_boss
+		if ennemi is Maudit:
+			partie.set("maudit", ennemi)
+			ennemi.points_de_vie.mort.connect(Callable(partie, "_quand_maudit_vaincu"))
+	miroirs.clear()
+	# Des ennemis en cours : ce sont les derniers de la salle (sinon, les vagues partent normalement).
+	if restants > 0 and not salle.est_terminee:
+		salle.vagues_lancees = salle.type.vagues.size() if salle.type != null else 0
+		salle.mini_boss_lance = true
+	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
+	var joueur := _joueur()
+	if joueur != null:
+		joueur.process_mode = Node.PROCESS_MODE_INHERIT
+	# Une pause qui venait de la coop (aucun écran ouvert chez nous) ne doit pas rester.
+	var ecran_ouvert := hud != null and (hud.ecran_niveau.visible or hud.ecran_pause.visible or hud.ecran_fin.visible)
+	for boite in get_tree().root.find_children("*", "BoiteDialogue", true, false):
+		ecran_ouvert = ecran_ouvert or (boite as CanvasItem).visible
+	if get_tree().paused and not ecran_ouvert:
+		get_tree().paused = false
+	if hud != null:
+		hud.annoncer("Connexion au serveur perdue : tu continues seul")
+		if joueur != null and joueur.est_mort:
+			hud.call("_quand_joueur_meurt")
 
 
 func _effacer_coequipiers() -> void:

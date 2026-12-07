@@ -4929,3 +4929,15 @@ clair, au lieu de jouer une partie un peu différente des téléphones.
   compté avec `ss`).
 - **`--import`** : la commande de Godot qui prépare les fichiers d'un projet (images, modèles) sans ouvrir
   l'éditeur.
+
+## Étape 321 : continuer seul si le serveur disparaît (coop)
+
+**Ce qu'on a fait** : si la connexion au serveur se coupe en pleine partie (PC B éteint, internet coupé), chaque
+joueur continue en solo. Les miroirs redeviennent de vrais ennemis (il suffit de leur rendre leur
+« cerveau » : `miroir` = faux), la salle se termine quand ils sont vaincus, puis tout se joue normalement.
+Testé en coupant exprès le serveur d'essai au milieu d'une salle : les deux joueurs finissent la salle et
+passent seuls à la suivante.
+
+**Notion apprise**
+- **Prévoir la panne** : un jeu en réseau doit dire quoi faire quand le réseau tombe. Ici, c'est simple
+  parce que les miroirs étaient déjà de vrais ennemis : on n'a rien à reconstruire.

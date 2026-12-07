@@ -26,6 +26,8 @@ const PROPRIETES: Array[String] = [
 	"plein_air", "kit", "kit_en_plus", "palette", "mur_devant", "objets_par_10_m",
 	"lumieres_max", "couleur_lumieres", "dalles", "murs", "objets_au_sol", "hauteur_murs",
 ]
+## Les tenues du héros (étape 235) : leur texture et leur ornement doivent se charger.
+const TENUES: String = "res://donnees/tenues/catalogue.tres"
 const CONSTRUCTEUR: String = "res://systemes/visuel/constructeur_decor.gd"
 const PLEIN_AIR: String = "res://systemes/visuel/constructeur_plein_air.gd"
 const ETAPES_DONJON: Array[String] = [
@@ -50,6 +52,7 @@ func _verifier() -> void:
 	printerr("VERIF début")
 	await get_tree().create_timer(3.0, true, false, true).timeout
 	printerr("VERIF hub : ", _decrire(get_tree().current_scene))
+	_verifier_tenues()
 	# Une vraie partie, comme en jouant : le jeu construit la première salle du monde 1.
 	get_node(^"/root/Jeu").call("commencer_partie")
 	await get_tree().create_timer(8.0, true, false, true).timeout
@@ -149,3 +152,22 @@ func _decrire(lieu: Node) -> String:
 	var sol_cache := sol != null and not sol.visible
 	var herbe := lieu.get_node_or_null(^"Herbe") != null
 	return "%d formes, %d copies, sol caché = %s, herbe = %s" % [formes, copies, sol_cache, herbe]
+
+
+# Chaque tenue du héros (étape 235) : sa texture repeinte et son ornement se chargent-ils ?
+# (Ils sont chargés par leur chemin écrit en texte : un oubli ne se verrait qu'en jouant.)
+func _verifier_tenues() -> void:
+	var catalogue: Resource = load(TENUES)
+	if catalogue == null:
+		printerr("VERIF tenues : catalogue introuvable")
+		return
+	for tenue: Resource in catalogue.get("tenues"):
+		var fiche: Resource = tenue.get("modele")
+		var texture := str(fiche.get("texture"))
+		var ornement := str(fiche.get("objet_tete"))
+		printerr(
+			"VERIF tenue ", tenue.get("nom"), " : texture ",
+			texture.is_empty() or load(texture) != null, ", ornement ",
+			ornement.is_empty() or load(ornement) != null
+		)
+

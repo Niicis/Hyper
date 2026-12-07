@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Tenue" format=3 uid="uid://bq1p4dk26l4yp"]
+
+[ext_resource type="Script" uid="uid://dj4mwusgr5ms8" path="res://systemes/visuel/tenue.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bgnki3liyffda" path="res://donnees/modeles/chevalier_ivoire.tres" id="2_modele"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Paladin d'ivoire"
+icone = "✨"
+description = "Armure ivoire et or, cape bleu roi, bouclier à blason et une auréole d'or au-dessus du casque."
+modele = ExtResource("2_modele")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Tenue" format=3 uid="uid://dmww4hij3fq2o"]
+
+[ext_resource type="Script" uid="uid://dj4mwusgr5ms8" path="res://systemes/visuel/tenue.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://r8xnvaj4m0fr" path="res://donnees/modeles/chevalier.tres" id="2_modele"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Chevalier d'acier"
+icone = "🛡"
+description = "La tenue de départ : armure d'acier, casque à visière, cape rouge et bouclier rond."
+modele = ExtResource("2_modele")

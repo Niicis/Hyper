@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://rb4du7qqdibw" path="res://donnees/mondes/crypte.tres" id="6_crypte"]
 [ext_resource type="PackedScene" uid="uid://b3y72hnsdy5ov" path="res://acteurs/ennemis/maudit.tscn" id="7_maudit"]
 [ext_resource type="Script" uid="uid://bguahbqs61wvt" path="res://systemes/partie/monde.gd" id="8_monde"]
+[ext_resource type="Resource" uid="uid://dvcgpm6l6vxdr" path="res://donnees/tenues/catalogue.tres" id="9_tenues"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
 radius = 0.45
@@ -32,6 +33,7 @@ size = Vector3(0.45, 0.6, 0.12)
 script = ExtResource("1_script")
 mondes = Array[ExtResource("8_monde")]([ExtResource("4_ruines"), ExtResource("5_glacier"), ExtResource("6_crypte")])
 ennemis_partout = Array[PackedScene]([ExtResource("7_maudit")])
+catalogue_tenues = ExtResource("9_tenues")
 scene_dialogue = ExtResource("3_dialogue")
 
 [node name="Collision" type="CollisionShape3D" parent="."]

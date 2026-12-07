@@ -89,8 +89,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `PanneauNouveautes`, E ou B pour lire, boutons « d'avant » / « suivante »). La statue regarde la caméra (support
   `Modele` tourné d'un demi-tour dans `statue_heros.tscn`).
 - Hub : Voyageur D.D (`acteurs/pnj/voyageur.gd`, objets retirés : `ObjetsRetires`, filtrés dans
-  `CatalogueBonus.disponibles_pour`) ; Zango le Dozo (bestiaire lu dans les `Monde` ; chaque ennemi a un
-  `nom_bestiaire` : le remplir pour tout nouvel ennemi). `Attaque.categorie` (ex. &"eau") et
+  `CatalogueBonus.disponibles_pour`) ; Zango le Dozo (onglets Bestiaire / Sapologie ; bestiaire lu dans les
+  `Monde` ; chaque ennemi a un `nom_bestiaire` : le remplir pour tout nouvel ennemi).
+  Tenues du héros (étape 235) : `Tenue` (`systemes/visuel/tenue.gd`, `donnees/tenues/*.tres` : `modele` =
+  fiche `donnees/modeles/chevalier_*.tres`), `CatalogueTenues` (`donnees/tenues/catalogue.tres`, `portee()`),
+  choix sauvé dans `Options.tenue` (chemin ; signal `Options.tenue_changee` → `Joueur._changer_de_tenue()`,
+  `Joueur.modele_de_base`). Ornements : `outils/modeles/construire_tenues.py` → `modeles/tenues/*.glb`
+  (repère de l'os `head`) ; couleurs : `repeindre_textures.py`. Vérifiées par `verifier_decor.gd`. `Attaque.categorie` (ex. &"eau") et
   `Joueur.multiplicateurs_categories` / `multiplicateurs_statuts` (`AmeliorationDegats`) ; `Coup.numero`.
 - Salles spéciales : `TypeSalle.chance_speciale` + liste `Partie.types_speciaux` (`_ajouter_salles_speciales`) :
   coffre-fort de Midas (`nombre_coffres`, `coffre_en_plus` = `coffre_midas.tscn`, coffre avec `tout_proposer`),

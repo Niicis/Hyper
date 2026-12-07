@@ -39,8 +39,9 @@ const INTERVALLE_ENVOI: float = 1.0 / 15.0
 const DISTANCE_RELEVE: float = 1.8
 const DUREE_RELEVE: float = 3.0
 const PART_VIE_RELEVE: float = 0.3
-# À plusieurs, chaque joueur en plus donne aux ennemis +50 % de vie et 1 ennemi de plus par vague.
-const VIE_PAR_JOUEUR_EN_PLUS: float = 0.5
+# À plusieurs, chaque joueur en plus donne aux ennemis +100 % de vie (× 2 à deux, × 3 à trois ;
+# +50 % avant le 07/12/2026) et 1 ennemi de plus par vague.
+const VIE_PAR_JOUEUR_EN_PLUS: float = 1.0
 # Version du jeu en réseau : à changer si les messages changent sans changer la liste des @rpc.
 const VERSION_COOP: String = "243"
 # Deux serveurs sur le PC B (étape 320) : l'OFFICIEL suit la version de Noé, celui d'ESSAI la copie de

@@ -25,4 +25,4 @@ sorte = &"potion"
 icone = "🧪"
 description = "Tu bois une potion : +50 PV."
 attaque = SubResource("Attaque_potion")
-recharge = 120.0
+recharge = 90.0

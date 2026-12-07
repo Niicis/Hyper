@@ -160,6 +160,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Nuage de Kirin un peu transparent et plus haut ; ses dégâts et ses soins divisés par 2 ; dégâts des
     ennemis +3 % par salle traversée au lieu de +2 % (étape 236).
   - [x] Compteur d'images par seconde (option du menu Pause) pour mesurer la fluidité (étape 301).
+  - [x] Réglages du 07/12/2026 (6) (étape 241) : Tourbillon de hache du Boss des Ruines (puis tournis), PV du
+    Vampire +30 % et du Roi des cendres +40 %, vie des ennemis × 2 à deux en coop, Surcharge 2 et 3 +15 % / +30 %
+    de dégâts, Potion 1 min 30, Allonge (combo 30 % plus loin), carte Buddy proposée d'office au niveau neutre 7.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

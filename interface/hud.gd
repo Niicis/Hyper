@@ -94,6 +94,8 @@ var elements_affiches: Array[Element] = []
 var element_choisi: Element = null
 # Les combinaisons élémentaires déjà annoncées pendant cette partie.
 var combinaisons_annoncees: Array[Element] = []
+# Les cartes « proposées d'office » (Bonus.propose_d_office, ex. Buddy) déjà montrées.
+var cartes_d_office_vues: Array[Bonus] = []
 # 1re étape : la carte « Élément neutre » est-elle proposée ? 2e étape : a-t-elle été choisie ?
 var general_propose: bool = false
 var general_choisi: bool = false
@@ -358,6 +360,7 @@ func _bonus_de_l_element(element: Element, a_eviter: Array = []) -> Array[Bonus]
 		elif son_element == null and not bonus.est_general():
 			sans_element.append(bonus)
 	_melanger_en_evitant(de_l_element, a_eviter)
+	_placer_les_cartes_d_office(de_l_element)
 	_melanger_en_evitant(sans_element, a_eviter)
 	var offres := de_l_element.slice(0, NOMBRE_DE_CHOIX)
 	# Un élément aux « cartes seules » (Aquafulgur) : on ne complète pas.
@@ -396,7 +399,21 @@ func _bonus_generaux(a_eviter: Array = []) -> Array[Bonus]:
 		if bonus.est_general():
 			generaux.append(bonus)
 	_melanger_en_evitant(generaux, a_eviter)
+	_placer_les_cartes_d_office(generaux)
 	return generaux.slice(0, NOMBRE_DE_CHOIX)
+
+
+# Une carte « proposée d'office » (ex. Buddy) jamais montrée pendant la partie : elle passe
+# parmi les 3 premières, à une place au hasard. _afficher_choix la note « vue » : ensuite,
+# elle sort au hasard comme les autres.
+func _placer_les_cartes_d_office(cartes: Array[Bonus]) -> void:
+	for i in cartes.size():
+		var carte := cartes[i]
+		if carte.propose_d_office and not carte in cartes_d_office_vues:
+			if i >= NOMBRE_DE_CHOIX:
+				cartes.remove_at(i)
+				cartes.insert(randi() % NOMBRE_DE_CHOIX, carte)
+			return
 
 
 # 1re étape : la carte « Élément neutre » choisie : on propose 3 bonus généraux (2e étape).
@@ -509,6 +526,9 @@ func _afficher_choix(
 	mode_choix = mode
 	offres_affichees = offres
 	choix_en_cours = true
+	for offre in offres:
+		if offre.propose_d_office and not offre in cartes_d_office_vues:
+			cartes_d_office_vues.append(offre)
 	# Pause : tout s'arrête, sauf ce HUD (réglé sur « Process > Mode : Always »). En coop, une fois
 	# la salle finie (coffres, personnages...), pas de pause : voir Reseau.choix_sans_pause().
 	if not Reseau.choix_sans_pause():

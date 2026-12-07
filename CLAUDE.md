@@ -256,6 +256,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `_toucher_les_cibles()` de base frappe aussi les alliés, et les projectiles visant le joueur touchent aussi
   les alliés (`Projectile._cibles_possibles()`). Victoire d'un allié = victoire du joueur
   (`Ennemi._joueur_vainqueur()`). Toute nouvelle façon pour un ennemi de frapper doit penser aux alliés.
+  Carte « proposée d'office » (étape 241) : `Bonus.propose_d_office` (Buddy) : la 1re fois qu'elle peut sortir, le HUD la
+  place parmi les 3 cartes (`Hud._placer_les_cartes_d_office()`, notée dans `cartes_d_office_vues` par `_afficher_choix`).
   Évolutions (étape 224) : `AmeliorationEvolutionBuddy` (`donnees/bonus/buddy_*.tres`, dans le catalogue pour le
   bac à sable mais `prerequis_remplis()` = faux : jamais tirées), `AmeliorationBuddy.evolutions` /
   `niveau_evolution` ; `Buddy._verifier_evolution()` → `Hud.offrir_cartes(offres, titre, sous_titre)` (file
@@ -409,7 +411,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   sort ou élément, sinon arme ; ex. `ObjetDegatsProjectiles`). `Coup.par_sort` (sort du joueur),
   `Coup.statuts_avant` (tags des statuts de l'ennemi avant le coup) ; `Statuts.lancer_eclats()` fait
   jaillir des projectiles d'un statut (ex. `ObjetEclatsSurCoup`). Portée d'une partie du set :
-  `AmeliorationPortee`. Mini-boss : `Boss` (colère à 50 % = seconde phase, `nom_annonce`, `lueur_colere` ; onde de choc =
+  `AmeliorationPortee` (+ `multiplicateur_autres_attaques` = le combo : Allonge 1,3). Mini-boss : `Boss` (colère à 50 % = seconde phase, `nom_annonce`, `lueur_colere` ; onde de choc =
   `scene_posee` `OndeDeChoc`, invocations dans le groupe `invocations`, `invocation_des_le_debut` ; course du loup
   `attaque_course` (cercle autour du centre de la salle) enchaînée avec `attaque_ruee` (bond en ligne
   droite, via `_changer_etat`)). Loup-garou =
@@ -418,6 +420,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Statuts.facteur_vitesse_attaque()` (`Ennemi._rythme_attaque()`). Vampire = `vampire.gd extends Boss` (nuée : `attaque_nuee`
   enchaînée avec `attaque_frappe` via `_changer_etat`). Un boss tire des projectiles en éventail si son
   attaque a `scene_projectile` ; `Attaque.vol_de_vie` + `Ennemi.voler_vie()` (aussi par les projectiles). Zone en rectangle : `Attaque.largeur_rectangle`. `Hud.annoncer(texte)` pour un message.
+  Boss des Ruines = `acteurs/ennemis/boss_ruines.tscn` (héritée de `boss.tscn`, qui sert de BASE à 8 autres boss :
+  ne rien ajouter à `boss.tscn` qui ne vaille que pour lui) ; Tourbillon de hache (étape 241) : `Boss.attaque_tourbillon`
+  (phase active = toupie qui avance, `_guider_le_tourbillon()` vide `cibles_touchees` toutes les `intervalle_tourbillon` ;
+  récupération = tournis, `_a_le_tournis()` → × `facteur_degats_tournis` ; visuel dans `_montrer_le_tourbillon()`, joué
+  aussi par les miroirs ; pas accéléré par la colère : une copie n'a pas de chemin de fichier, la coop la reconnaît par lui).
 - Fluidité (étape 210) : autoload `GardeMateriaux` (`systemes/visuel/garde_materiaux.gd`) garde une copie de
   chaque sorte de matériau 3D (signal `node_added`) pour que Godot ne jette pas son shader (sinon il le
   recompile, à-coup sur WebGL). Un matériau posé PLUS TARD sur un objet (overlay de flash, voile...) :
@@ -451,7 +458,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   applique au vrai `Joueur` ; positions envoyées avec `peut_etre_touche()` et `est_mort` (à terre) ; HUD :
   `_quand_joueur_meurt` ne montre l'écran de mort en coop que si `Reseau.partie_perdue` ; relève dans
   `Reseau._relever_les_allies` (DISTANCE/DUREE_RELEVE) → `_etre_releve` ; `Ennemi._mourir` appelle
-  `Reseau.serveur_ennemi_vaincu` (xp/or/Essence à tous) ; `Reseau.serveur_renforcer_salle` (difficulté) ;
+  `Reseau.serveur_ennemi_vaincu` (xp/or/Essence à tous) ; `Reseau.serveur_renforcer_salle` (difficulté : `VIE_PAR_JOUEUR_EN_PLUS` = 1,0, × 2 à deux) ;
   tirs = `ProjectileDistant`.
   Étape 307 : pause partagée (positions envoyées avec `get_tree().paused` ; le serveur se met en pause si un
   joueur l'est, `Reseau.joueurs_en_pause`) ; effets posés par les ennemis (`OndeDeChoc`, `ZoneMaudite`,
@@ -660,7 +667,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Progression.coup_debloque` / `nouveautes_changees`) ; `Progression.nouveaux_coups(marquer_vus)` (section
   `nouveautes` de la sauvegarde), vidée à l'ouverture du menu du maître d'armes (« ! » au-dessus de lui).
   `progression.gd` est à 20 fonctions publiques (limite gdlint) : ajouter plutôt des fonctions privées.
-- `interface/hud.gd` approche la limite de 1000 lignes de gdlint : avant d'y ajouter beaucoup, en extraire
+- `interface/hud.gd` approche la limite de 1000 lignes de gdlint (973 à l'étape 241) : avant d'y ajouter beaucoup, en extraire
   une partie dans un script à part (comme `inventaire.gd`, `tableau_fin.gd` = tableau de fin de partie).
   Menu Pause ouvrable depuis l'écran de choix (`Hud.pause_sur_choix`, bouton `BoutonMenuPause` ; fermer la
   pause rouvre le choix sans relancer le jeu).

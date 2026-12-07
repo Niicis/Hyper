@@ -163,7 +163,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 mesh = SubResource("CapsuleMesh_roi")
 
 [node name="PointsDeVie" parent="."]
-maximum = 4800.0
+maximum = 6720.0
 
 [node name="Statuts" parent="."]
 hauteur_textes = 4.0

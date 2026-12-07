@@ -4929,3 +4929,44 @@ clair, au lieu de jouer une partie un peu différente des téléphones.
   compté avec `ss`).
 - **`--import`** : la commande de Godot qui prépare les fichiers d'un projet (images, modèles) sans ouvrir
   l'éditeur.
+
+## Étape 241 : le Tourbillon du Boss des Ruines, et 7 réglages
+
+**Ce qu'on a fait**
+- **Boss des Ruines : Tourbillon de hache** (dès le début du combat, toutes les 12 s). Il se ramasse (zone
+  rouge autour de lui), puis tourne sur lui-même 3 s en avançant vers toi : sa zone touche toutes les 0,5 s.
+  Il va moins vite que toi (3,5 m/s contre 6) : on le fuit, ou on roule à travers. Ensuite il a le **tournis**
+  2 s : il titube sur place et prend **50 % de dégâts en plus**. Le boss devient plus dangereux, mais il offre
+  un moment pour le punir.
+- PV : **Vampire 4 320 → 5 616** (+30 %), **Roi des cendres 4 800 → 6 720** (+40 %).
+- Coop : chaque joueur en plus donne aux ennemis **+100 % de vie** (× 2 à deux) au lieu de +50 %.
+- **Surcharge** niveau 2 : **+15 % de dégâts** ; niveau 3 : **+30 %**.
+- **Potion** : recharge de **1 min 30** (le texte affiche « Recharge : 1 min 30 s »).
+- **Allonge** : en plus de l'attaque chargée (+50 %), les **coups du combo portent 30 % plus loin**.
+- **Buddy** : vérifié, ce n'était PAS garanti (la carte était tirée au hasard parmi les cartes neutres). Maintenant,
+  la première fois qu'elle peut sortir (niveau neutre 7), elle est forcément parmi les 3 cartes neutres ; si
+  on ne la prend pas, elle revient au hasard comme les autres.
+
+**Notions apprises**
+- **Une scène héritée pour un seul boss** : `boss.tscn` sert de base à 8 autres boss. Pour donner le Tourbillon
+  au Boss des Ruines seulement, on crée `boss_ruines.tscn`, héritée de `boss.tscn`, qui ajoute l'attaque ; la
+  salle du boss des Ruines utilise cette nouvelle scène.
+- **Réutiliser la phase « active » de l'ennemi de base** : pendant la toupie, l'ennemi avance tout droit devant
+  lui (son « avancée ») ; on le tourne simplement peu à peu vers le joueur, et on vide la liste des cibles déjà
+  touchées toutes les 0,5 s pour qu'elles puissent l'être de nouveau.
+- **Une case à cocher dans une ressource** (`Bonus.propose_d_office`) plutôt qu'un cas écrit pour Buddy dans le
+  code : n'importe quelle carte pourra être « proposée d'office » plus tard.
+- **Le reste d'une division entière** (`%`) : 90 s = 1 min (90 / 60) et 30 s (90 % 60).
+
+**Comment tester (éditeur Godot)**
+1. Récupérer la mise à jour (Pull dans GitHub Desktop), ouvrir le projet.
+2. **Tourbillon** : lancer le jeu (F5) → aller dans la salle d'essai → menu des outils → faire apparaître
+   « Le Boss des Ruines ». Rester à 5-8 m : il se ramasse puis tourne en te poursuivant (zone rouge au sol).
+   Courir : il ne te rattrape pas. Après, « Tournis ! » : il titube 2 s ; tes coups font des chiffres plus gros.
+3. **Potion** : chez le maître d'armes, choisir la spéciale Potion : sa fiche indique « Recharge : 1 min 30 s ».
+4. **Surcharge** : au maître d'armes, la fiche de la Surcharge 2 / 3 parle des dégâts en plus ; dans la salle
+   d'essai, avec Surcharge niveau 2, les chiffres de dégâts pendant l'effet sont 15 % plus gros.
+5. **Allonge** : dans la salle d'essai, prendre Allonge : la zone rouge des coups du combo est plus grande.
+6. **Buddy** : en partie, une fois le niveau neutre 7 atteint, choisir « ⭐ Neutre » : la carte « Buddy ! » est
+   dans les 3 cartes. Ne pas la prendre : au choix neutre suivant, elle peut revenir ou non (hasard).
+7. **PV des boss** : dans la salle d'essai, faire apparaître le Vampire (5 616 PV) et le Roi des cendres (6 720).

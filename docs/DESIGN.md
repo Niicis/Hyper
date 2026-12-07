@@ -1205,6 +1205,8 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
     les **ondes de choc** et autres effets des ennemis se voient **comme en solo** ; les ennemis font leurs
     **gestes d'attaque** ; **tous les bonus** doivent marcher en coop ; quand un joueur est **en pause** (menu
     ou choix de carte), **les ennemis s'arrêtent aussi** (remplace « le jeu continue pendant les choix »).
+    Précisé après le 1er vrai test : **tout le monde est figé** (les autres joueurs ne peuvent plus bouger
+    ni frapper), avec le message « En pause : <pseudo> ».
 
 ---
 

@@ -142,6 +142,16 @@ numero = 17
 date = "07/12/2026"
 resume = "• Coop (essai) : l'Aspiration, l'attraction du Tourbillon de vent et les collisions contre les murs (Vent arrière, Œil du cyclone) marchent aussi à plusieurs."
 
+[sub_resource type="Resource" id="Resource_maj_18"]
+script = ExtResource("2_mise_a_jour")
+numero = 18
+date = "07/12/2026"
+resume = "• Coop (essai), après le premier vrai test :
+• Quand un joueur est en pause (menu ou choix de carte), TOUT le monde est figé, avec le message « En pause : <pseudo> ».
+• Les ennemis visent le joueur le plus proche (avant : toujours l'hôte).
+• Tu vois les attaques, les roulades et les sorts des autres joueurs, avec leur héros et leur arme.
+• À la connexion, le jeu vérifie qu'il a la même version que le serveur. Sinon : « Version différente du serveur : ferme et rouvre la page du jeu ». (C'était la cause des ennemis figés et invincibles : un appareil avait gardé l'ancienne version.)"
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13"), SubResource("Resource_maj_14"), SubResource("Resource_maj_15"), SubResource("Resource_maj_16"), SubResource("Resource_maj_17")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13"), SubResource("Resource_maj_14"), SubResource("Resource_maj_15"), SubResource("Resource_maj_16"), SubResource("Resource_maj_17"), SubResource("Resource_maj_18")])

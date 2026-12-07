@@ -18,6 +18,10 @@
 # Étape 240 : un joueur en pause (menu ou choix de carte) met les ennemis du serveur en pause ; les
 # effets posés par les ennemis (onde de choc, zones de M, éclairs) sont recréés sur chaque téléphone,
 # qui calcule leurs coups sur son héros (sur le serveur, l'onde ne touche personne) ; M le Maudit.
+# Étape 243 : vérification de version à la connexion (`auth_callback` de SceneMultiplayer, avant tout
+# RPC : deux versions différentes ne se comprendraient pas) ; un joueur en pause fige TOUT le monde
+# (« En pause : ... ») ; les autres joueurs montrent leur modèle, leur arme, leurs attaques, roulades et
+# sorts (`_action`, `_apparence`).
 extends Node
 
 signal etat_change(texte: String)
@@ -34,6 +38,8 @@ const DUREE_RELEVE: float = 3.0
 const PART_VIE_RELEVE: float = 0.3
 # À plusieurs, chaque joueur en plus donne aux ennemis +50 % de vie et 1 ennemi de plus par vague.
 const VIE_PAR_JOUEUR_EN_PLUS: float = 0.5
+# Version du jeu en réseau : à changer si les messages changent sans changer la liste des @rpc.
+const VERSION_COOP: String = "243"
 const ADRESSE_AUTO: String = "https://api.github.com/repos/Niicis/Hyper/contents/relais.txt?ref=relais"
 
 var adresse: String = ""
@@ -64,8 +70,18 @@ var partie_perdue: bool = false
 var temps_releve: Dictionary = {}
 # Serveur : défaite déjà annoncée pour cette partie.
 var defaite_annoncee: bool = false
-# Serveur : identifiant du joueur -> vrai s'il est en pause (menu ou choix de carte).
+# Serveur : identifiant du joueur -> vrai s'il est en pause (menu ou choix de carte) ; son pseudo.
 var joueurs_en_pause: Dictionary = {}
+var noms: Dictionary = {}
+# Téléphone : notre jeu est figé parce qu'un AUTRE joueur est en pause (et le message affiché).
+var pause_imposee: bool = false
+var message_pause: Label = null
+# Téléphone : le héros dont on écoute les attaques et les sorts, sa roulade, son apparence envoyée.
+var joueur_ecoute: Joueur = null
+var roulait: bool = false
+var temps_apparence: float = 0.0
+# Vrai si le serveur nous a refusés (autre version) : le message reste affiché.
+var version_refusee: bool = false
 
 
 func _ready() -> void:
@@ -76,6 +92,13 @@ func _ready() -> void:
 	multiplayer.connection_failed.connect(_changer_etat.bind("Connexion impossible"))
 	multiplayer.server_disconnected.connect(_quand_serveur_perdu)
 	multiplayer.peer_disconnected.connect(_quand_joueur_parti)
+	# Vérification de la version, à la connexion, avant tout autre message.
+	var scene_multi := multiplayer as SceneMultiplayer
+	scene_multi.auth_callback = _verifier_version
+	scene_multi.peer_authenticating.connect(_envoyer_version)
+	scene_multi.peer_authentication_failed.connect(func(_id: int) -> void:
+		if not version_refusee:
+			_changer_etat("Connexion refusée"))
 	if OS.get_cmdline_user_args().has("--serveur"):
 		_demarrer_serveur()
 
@@ -93,6 +116,38 @@ func _demarrer_serveur() -> void:
 	print("SERVEUR prêt sur le port ", PORT)
 
 
+# Notre version : celle des messages (la liste des @rpc de ce script) et VERSION_COOP.
+func _version() -> PackedByteArray:
+	var config: Dictionary = (get_script() as Script).get_rpc_config()
+	return ("%s-%d" % [VERSION_COOP, str(config.keys()).hash()]).to_utf8_buffer()
+
+
+# Le téléphone envoie sa version au serveur dès la connexion.
+func _envoyer_version(id: int) -> void:
+	if not est_serveur():
+		(multiplayer as SceneMultiplayer).send_auth(id, _version())
+
+
+# Serveur : la version reçue est la sienne ? Sinon, il prévient le téléphone et le refuse.
+# Téléphone : le serveur a accepté (« ok ») ou refusé (« version »).
+func _verifier_version(id: int, donnees: PackedByteArray) -> void:
+	var scene_multi := multiplayer as SceneMultiplayer
+	if est_serveur():
+		if donnees == _version():
+			scene_multi.send_auth(id, "ok".to_utf8_buffer())
+			scene_multi.complete_auth(id)
+		else:
+			print("SERVEUR version refusée : ", donnees.get_string_from_utf8())
+			scene_multi.send_auth(id, "version".to_utf8_buffer())
+			get_tree().create_timer(1.0).timeout.connect(scene_multi.disconnect_peer.bind(id))
+		return
+	if donnees.get_string_from_utf8() == "ok":
+		scene_multi.complete_auth(id)
+	else:
+		version_refusee = true
+		_changer_etat("Version différente du serveur : ferme et rouvre la page du jeu.")
+
+
 func _serveur_joueur_arrive(id: int) -> void:
 	print("SERVEUR joueur arrivé : ", id)
 	arrivees.append(id)
@@ -103,6 +158,7 @@ func _serveur_joueur_parti(id: int) -> void:
 	print("SERVEUR joueur parti : ", id)
 	arrivees.erase(id)
 	joueurs_en_pause.erase(id)
+	noms.erase(id)
 	_serveur_annoncer_hote()
 
 
@@ -201,6 +257,7 @@ func _annoncer(texte: String) -> void:
 func rejoindre(texte: String, nouveau_pseudo: String) -> void:
 	adresse = texte.strip_edges()
 	pseudo = nouveau_pseudo.strip_edges().left(16)
+	version_refusee = false
 	_sauvegarder()
 	quitter()
 	var url := adresse
@@ -241,6 +298,10 @@ func quitter() -> void:
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	_effacer_coequipiers()
 	hote = 0
+	if pause_imposee:
+		pause_imposee = false
+		get_tree().paused = false
+	_montrer_message_pause("")
 	_changer_etat("Pas connecté")
 
 
@@ -273,9 +334,11 @@ func _process(delta: float) -> void:
 	var mort: bool = joueur.get("est_mort") == true
 	var touchable: bool = joueur.has_method("peut_etre_touche") and joueur.call("peut_etre_touche")
 	_recevoir_position.rpc(joueur.global_position, joueur.rotation.y, vitesse, pseudo, _lieu(),
-		touchable, mort, get_tree().paused)
+		touchable, mort, get_tree().paused and not pause_imposee)
 	if not mort:
 		_relever_les_allies(joueur, INTERVALLE_ENVOI)
+	if joueur is Joueur:
+		_envoyer_gestes(joueur as Joueur)
 
 
 # Reçu des autres joueurs (renvoyé par le serveur). « unreliable_ordered » : rapide, et une
@@ -290,6 +353,7 @@ func _recevoir_position(lieu: Vector3, angle: float, vitesse: float, nom: String
 	if multiplayer.is_server():
 		_serveur_placer_doublure(id, lieu, angle, touchable, a_terre)
 		joueurs_en_pause[id] = en_pause
+		noms[id] = nom
 		return
 	var coequipier := _coequipier(id)
 	if coequipier == null:
@@ -421,6 +485,12 @@ func _serveur_envoyer_ennemis() -> void:
 			pause_voulue = true
 	if get_tree().paused != pause_voulue:
 		get_tree().paused = pause_voulue
+	# Qui est en pause : chaque téléphone se fige pendant la pause d'un AUTRE joueur.
+	var en_pause: Array = []
+	for id: int in joueurs_en_pause.keys():
+		if id in multiplayer.get_peers() and joueurs_en_pause[id]:
+			en_pause.append([id, str(noms.get(id, ""))])
+	_pause_equipe.rpc(en_pause)
 	var endroit := _lieu()
 	if not endroit.begins_with("partie"):
 		return
@@ -712,6 +782,88 @@ func _maudit_vaincu(endroit: String, lieu: Vector3) -> void:
 		partie.recompenser_maudit(lieu)
 
 
+# Téléphone : la liste [identifiant, pseudo] des joueurs en pause. Si un AUTRE que nous y est, notre
+# jeu se fige aussi (on ne bouge plus, on ne frappe plus), avec un message.
+@rpc("authority", "call_remote", "unreliable_ordered")
+func _pause_equipe(en_pause: Array) -> void:
+	var autres := PackedStringArray()
+	for donnees: Array in en_pause:
+		if int(donnees[0]) != multiplayer.get_unique_id():
+			autres.append(str(donnees[1]) if not str(donnees[1]).is_empty() else "un joueur")
+	var figer := not autres.is_empty() and get_tree().get_first_node_in_group(&"partie") != null
+	if figer and not pause_imposee and not get_tree().paused:
+		pause_imposee = true
+		get_tree().paused = true
+	elif not figer and pause_imposee:
+		pause_imposee = false
+		get_tree().paused = false
+	_montrer_message_pause("En pause : " + ", ".join(autres) if pause_imposee else "")
+
+
+func _montrer_message_pause(texte: String) -> void:
+	if message_pause == null:
+		var calque := CanvasLayer.new()
+		calque.layer = 50
+		add_child(calque)
+		message_pause = Label.new()
+		message_pause.theme_type_variation = &"Titre"
+		message_pause.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		message_pause.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+		message_pause.position.y = 140.0
+		message_pause.add_theme_constant_override(&"outline_size", 8)
+		message_pause.add_theme_color_override(&"font_outline_color", Color.BLACK)
+		calque.add_child(message_pause)
+	message_pause.text = texte
+	message_pause.visible = not texte.is_empty()
+
+
+# --- Téléphone : ce que les autres joueurs voient de notre héros ----------------------
+
+# Branché sur notre héros (un nouveau à chaque lieu) : ses attaques et ses sorts sont envoyés.
+func _ecouter_le_heros(joueur: Joueur) -> void:
+	if joueur == joueur_ecoute:
+		return
+	joueur_ecoute = joueur
+	roulait = false
+	temps_apparence = 0.0
+	# (Les attaques du héros sont des copies, sans fichier : on envoie leur geste et sa durée.)
+	joueur.combat.attaque_lancee.connect(func(attaque: Attaque) -> void:
+		var moment := attaque.duree_preparation + attaque.duree_active / 2.0
+		var fiche := joueur.modele
+		var coup_au := fiche.moment_du_coup if fiche != null else 0.5
+		var duree := moment / coup_au / maxf(joueur.facteur_vitesse_attaque, 0.01)
+		_action.rpc("attaque", str(int(attaque.geste_reel())), duree))
+	joueur.lanceur_sort.sort_lance.connect(func(_sort: Sort) -> void: _action.rpc("sort", "", 0.45))
+
+
+# Appelé à chaque envoi de position : la roulade, et l'apparence (modèle, arme) toutes les 2 s.
+func _envoyer_gestes(joueur: Joueur) -> void:
+	_ecouter_le_heros(joueur)
+	if joueur.roulade.en_cours and not roulait:
+		_action.rpc("roulade", "", joueur.roulade.duree_en_cours)
+	roulait = joueur.roulade.en_cours
+	temps_apparence -= INTERVALLE_ENVOI
+	if temps_apparence <= 0.0:
+		temps_apparence = 2.0
+		var fiche := joueur.modele.resource_path if joueur.modele != null else ""
+		var arme := joueur.combat.arme.identifiant if joueur.combat.arme != null else ""
+		_apparence.rpc(fiche, arme)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _action(nom: String, chemin: String, valeur: float) -> void:
+	var coequipier := _coequipier(multiplayer.get_remote_sender_id())
+	if coequipier != null:
+		coequipier.jouer(nom, chemin, valeur)
+
+
+@rpc("any_peer", "call_remote", "unreliable_ordered")
+func _apparence(fiche: String, arme: String) -> void:
+	var coequipier := _coequipier(multiplayer.get_remote_sender_id())
+	if coequipier != null:
+		coequipier.habiller(fiche, arme)
+
+
 # --- Téléphone : coups reçus, à terre, relevé, récompenses ------------------------------
 
 func _joueur() -> Joueur:
@@ -864,7 +1016,8 @@ func _quand_joueur_parti(id: int) -> void:
 
 func _quand_serveur_perdu() -> void:
 	_effacer_coequipiers()
-	_changer_etat("Déconnecté du serveur")
+	if not version_refusee:
+		_changer_etat("Déconnecté du serveur")
 
 
 func _effacer_coequipiers() -> void:

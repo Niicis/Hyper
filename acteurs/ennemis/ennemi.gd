@@ -867,10 +867,16 @@ func _est_visable(noeud: Node3D) -> bool:
 # Sa cible : le joueur, ou l'allié le plus proche s'il est nettement plus près que le joueur
 # (Buddy attire les ennemis qui l'entourent). null si le joueur n'est plus là (mort).
 func _choisir_cible() -> Node3D:
-	var meilleure := get_tree().get_first_node_in_group(GROUPE_CIBLES) as Node3D
+	# Le joueur le plus proche (en coop, il y en a plusieurs sur le serveur).
+	var meilleure: Node3D = null
+	var meilleure_distance := INF
+	for noeud in get_tree().get_nodes_in_group(GROUPE_CIBLES):
+		var joueur := noeud as Node3D
+		if joueur != null and global_position.distance_to(joueur.global_position) < meilleure_distance:
+			meilleure = joueur
+			meilleure_distance = global_position.distance_to(joueur.global_position)
 	if meilleure == null:
 		return null
-	var meilleure_distance := global_position.distance_to(meilleure.global_position)
 	for noeud in get_tree().get_nodes_in_group(GROUPE_ALLIES):
 		var allie := noeud as Node3D
 		if allie == null:

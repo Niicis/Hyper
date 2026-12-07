@@ -66,6 +66,37 @@ func mettre_a_terre(oui: bool) -> void:
 
 
 var en_pause: bool = false
+var fiche_actuelle: String = ""
+var arme_actuelle: String = ""
+
+
+# Son modèle (le héros qu'il a choisi) et l'arme qu'il tient, envoyés par son téléphone.
+func habiller(chemin_fiche: String, arme: String) -> void:
+	if chemin_fiche != fiche_actuelle and not chemin_fiche.is_empty():
+		var fiche := load(chemin_fiche) as DescriptionModele
+		if fiche != null:
+			fiche_actuelle = chemin_fiche
+			if anime != null:
+				anime.queue_free()
+			anime = ModeleAnime.creer(self, fiche)
+			arme_actuelle = ""
+	if anime != null and arme != arme_actuelle:
+		arme_actuelle = arme
+		anime.montrer_objets(arme)
+
+
+# Ses gestes : une attaque (numéro du geste, durée), une roulade ou un sort (leur durée).
+func jouer(nom_geste: String, chemin: String, valeur: float) -> void:
+	if anime == null or a_terre:
+		return
+	match nom_geste:
+		"attaque":
+			# « chemin » est ici le numéro du geste (coup d'épée, estoc...).
+			anime.jouer_action(anime.description.animation_du_geste(int(chemin) as Attaque.Geste), valeur)
+		"roulade":
+			anime.jouer_action(anime.description.anim_roulade, valeur)
+		"sort":
+			anime.jouer_action(anime.description.anim_sort, valeur)
 
 
 # Un joueur en pause (menu, choix de carte) : les ennemis l'attendent ; on l'affiche sous son nom.

@@ -4579,3 +4579,20 @@ Test : 4 collisions sur 4 (25 dégâts chacune), attraction reçue par le serveu
 **Notion apprise**
 - **Partager le travail** : chacun fait ce qu'il sait faire. Le serveur sait OÙ sont les ennemis (il voit
   le mur), le téléphone sait COMBIEN ça fait (il connaît les bonus du joueur).
+
+## Étape 243 : corrections après le premier vrai test (coop)
+
+**Ce qu'on a corrigé** :
+- Ennemis figés et invincibles en salle 5 : un appareil avait gardé l'ANCIENNE version du jeu (mémoire du
+  navigateur). Ses messages arrivaient décalés au serveur (une position comprise comme autre chose). Le jeu
+  vérifie maintenant sa version à la connexion.
+- Un joueur en pause fige maintenant tout le monde.
+- Les ennemis visaient toujours le premier joueur de la liste (l'hôte) : ils visent le plus proche.
+- On voit les attaques, roulades et sorts des autres joueurs.
+
+**Notions apprises**
+- **Les numéros des messages** : Godot ne transmet pas le nom d'une fonction `@rpc`, mais son NUMÉRO dans la
+  liste. Si deux versions n'ont pas la même liste, les numéros se décalent : d'où la vérification de
+  version, faite AVANT tout message (`auth_callback`, une « poignée de main » prévue par Godot).
+- **Une copie n'a pas de fichier** : les attaques du héros sont des copies (`Arme.copier()`) ; leur
+  `resource_path` est vide. Pour dire au réseau quelle attaque part, on envoie son geste et sa durée.

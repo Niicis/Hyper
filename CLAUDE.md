@@ -464,6 +464,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Reseau.envoyer_collision` ; le vrai ennemi du serveur surveille le choc et `serveur_signaler_collision`
   prévient le téléphone, qui joue `Ennemi._subir_collision()` sur son miroir. Aspiration et attraction passent
   par `recul` (envoyé au serveur).
+  Étape 243 : version vérifiée à la connexion par `SceneMultiplayer.auth_callback` (`Reseau._verifier_version`,
+  `_version()` = `VERSION_COOP` + empreinte de la liste des @rpc : deux versions différentes décaleraient les
+  messages) ; un joueur en pause fige les AUTRES téléphones (`_pause_equipe`, `pause_imposee`, message
+  « En pause : ... » ; la pause envoyée au serveur exclut la pause imposée) ; `Ennemi._choisir_cible()` prend le
+  joueur le plus PROCHE du groupe `joueur` ; gestes des coéquipiers : `_action` (attaque = numéro du geste +
+  durée, les attaques du héros étant des copies sans fichier ; roulade ; sort) et `_apparence` (fiche du modèle,
+  arme) → `Coequipier.jouer()` / `habiller()`.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

@@ -192,6 +192,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   « miroirs » sur chaque téléphone (étape 241).
 - [x] Aspiration, attraction du Tourbillon de vent et collisions (Vent arrière, Œil du cyclone) en coop
   (étape 242).
+- [x] Après le 1er vrai test : version vérifiée à la connexion, pause qui fige tout le monde, ennemis qui
+  visent le joueur le plus proche, gestes et modèle des autres joueurs (étape 243).
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

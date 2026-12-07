@@ -4997,3 +4997,21 @@ l'Osa profite aux coéquipiers.
   comportement : c'est une copie « pour les yeux ».
 - **Un arbitre** : quand deux joueurs touchent la même orbe en même temps, le serveur dit qui l'a eue
   (le premier message arrivé), pour qu'elle ne soigne pas deux fois.
+
+## Étape 323 : ranger le code de la coop (gdlint)
+
+**Ce qu'on a fait** : installé `gdlint` sur le PC B (l'outil de vérification que demandent les consignes du
+projet) et corrigé toutes ses remarques sur le code de la coop : lignes trop longues (plus de 100 caractères),
+variables déclarées au milieu des fonctions dans `coequipier.gd`, une fonction en trop dans `statuts.gd`
+(devenue `static`), et surtout `reseau.gd` (1 840 lignes, limite 1 000) découpé en 4 fichiers. Rien ne change
+dans le jeu : les tests des robots (Buddy, orbes, reflets, Fouet, tirs, coupure) donnent les mêmes résultats.
+
+**Notions apprises**
+- **Un « linter »** (gdlint) : un programme qui relit le code sans le lancer et signale ce qui ne respecte pas
+  les règles de style (longueur des lignes, ordre des déclarations, taille des fichiers). Ça garde le code
+  lisible quand il grossit.
+- **Découper par héritage** : `reseau.gd` « hérite » de `reseau_allies.gd`, qui hérite de `reseau_ennemis.gd`,
+  qui hérite de `reseau_base.gd`. Comme des étages : chaque étage voit tout ce qu'il y a en dessous, mais pas
+  au-dessus. Au final, c'est toujours un seul objet `Reseau` : rien à changer ailleurs dans le jeu.
+- **Une fonction `static`** appartient à la classe, pas à un objet : on lui passe l'objet en paramètre
+  (`Statuts.synchroniser(miroir.statuts, etat)`).

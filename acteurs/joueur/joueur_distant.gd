@@ -60,7 +60,8 @@ func _process(delta: float) -> void:
 func recevoir_coup(coup: Coup) -> void:
 	if not peut_etre_touche():
 		return
-	Reseau.serveur_blesser(id_reseau, coup.degats * Joueur._multiplicateur_de(coup.source), coup, est_buddy)
+	Reseau.serveur_blesser(id_reseau, coup.degats * Joueur._multiplicateur_de(coup.source), coup,
+			est_buddy)
 
 
 func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void:

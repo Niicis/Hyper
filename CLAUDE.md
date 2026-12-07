@@ -536,7 +536,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   effet visuel d'un joueur doit y être ajouté) ; éclairs `TraitLumineux.*` partagés (`partager_trait`) ;
   `Attaque.annuler_projectiles` envoie sa zone au serveur (`_serveur_dissiper`) ; l'Aspiration du joueur est
   recopiée sur sa doublure (force 0) pour avaler les vrais tirs ; sorts `aux_allies` → `_sort_allie`.
-  ATTENTION : `reseau.gd` dépasse 1000 lignes (limite de gdlint) : à découper en plusieurs scripts.
+  Étape 323 : `Reseau` découpé en 4 ÉTAGES qui héritent les uns des autres (un seul nœud : @rpc et appels
+  `Reseau.…` inchangés) : `ReseauBase` (`reseau_base.gd` : constantes, variables, petites questions `en_coop()`...)
+  → `ReseauEnnemis` (`reseau_ennemis.gd` : doublures, état des ennemis, miroirs, effets des ennemis, coups reçus,
+  pause) → `ReseauAllies` (`reseau_allies.gd` : gestes, tirs, effets, Buddy, orbes, sorts des alliés) → `reseau.gd`
+  (connexion, version, hôte, positions, relève, continuer seul). Un étage n'appelle QUE des fonctions de son étage
+  ou d'en dessous (sinon Godot refuse de compiler : « Could not resolve class ReseauAllies ») ; chaque fichier
+  reste sous 1000 lignes et 20 fonctions publiques.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

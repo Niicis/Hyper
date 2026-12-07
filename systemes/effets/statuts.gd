@@ -113,9 +113,9 @@ func appliquer(
 		_retirer(statut.tag)
 	_mettre_a_jour_textes()
 	statut_applique.emit(statut)
-	# Coop : tout statut posé sur un ennemi miroir est aussi posé sur le vrai, au serveur (avec la durée
-	# et la force des dégâts calculées ici, bonus du joueur compris) : les statuts des ennemis sont
-	# COMMUNS à tous les joueurs (le serveur les additionne et les renvoie à tous).
+	# Coop : tout statut posé sur un ennemi miroir est aussi posé sur le vrai, au serveur (avec la
+	# durée et la force des dégâts calculées ici, bonus du joueur compris) : les statuts des ennemis
+	# sont COMMUNS à tous les joueurs (le serveur les additionne et les renvoie à tous).
 	if porteur is Ennemi and (porteur as Ennemi).miroir:
 		var facteur := 1.0
 		if is_instance_valid(source) and source is Joueur:
@@ -446,35 +446,37 @@ func _degats_en_coop(actif: StatutActif, ennemi: Ennemi) -> void:
 		return
 	if is_instance_valid(actif.source) and actif.source is Joueur:
 		var joueur := actif.source as Joueur
-		montant *= joueur.facteur_degats_indirects * float(joueur.multiplicateurs_statuts.get(actif.statut.tag, 1.0))
+		montant *= joueur.facteur_degats_indirects \
+				* float(joueur.multiplicateurs_statuts.get(actif.statut.tag, 1.0))
 		Objet.notifier_statut_agit(joueur, ennemi, actif.statut, montant)
 	ChiffreDegats.afficher(ennemi, montant, actif.statut.couleur)
 
 
-## Coop (téléphone) : recopie les statuts du vrai ennemi (serveur) sur ce miroir : [chemin du statut,
-## cumuls, temps restant] pour chacun. Sans réaction des objets (ils réagissent quand on pose soi-même).
-## Un statut posé ici il y a moins de 0,6 s est gardé (le serveur ne le connaît peut-être pas encore).
-func synchroniser(etat_serveur: Array) -> void:
+## Coop (téléphone) : recopie les statuts du vrai ennemi (serveur) sur ce miroir : [chemin du
+## statut, cumuls, temps restant] pour chacun. Sans réaction des objets (ils réagissent quand on
+## pose soi-même). Un statut posé ici il y a moins de 0,6 s est gardé (le serveur ne le connaît
+## peut-être pas encore). (static : statuts.gd est à 20 fonctions publiques, la limite de gdlint.)
+static func synchroniser(statuts: Statuts, etat_serveur: Array) -> void:
 	var vus := {}
 	for donnees: Array in etat_serveur:
 		var statut := load(str(donnees[0])) as Statut
 		if statut == null:
 			continue
 		vus[statut.tag] = true
-		var actif := actifs.get(statut.tag) as StatutActif
+		var actif := statuts.actifs.get(statut.tag) as StatutActif
 		if actif == null:
 			actif = StatutActif.new()
 			actif.statut = statut
 			actif.temps_avant_degats = INTERVALLE_DEGATS
-			actif.etiquette = _creer_etiquette(statut.couleur)
-			actifs[statut.tag] = actif
+			actif.etiquette = statuts._creer_etiquette(statut.couleur)
+			statuts.actifs[statut.tag] = actif
 		actif.cumuls = int(donnees[1])
 		actif.temps_restant = float(donnees[2])
-	for tag in actifs.keys():
-		var actif := actifs[tag] as StatutActif
+	for tag in statuts.actifs.keys():
+		var actif := statuts.actifs[tag] as StatutActif
 		if not vus.has(tag) and Time.get_ticks_msec() - actif.pose_le > 600:
-			_retirer(tag)
-	_mettre_a_jour_textes()
+			statuts._retirer(tag)
+	statuts._mettre_a_jour_textes()
 
 
 # Un statut qui soigne (Régénération) : le joueur qui le porte regagne des points de vie.

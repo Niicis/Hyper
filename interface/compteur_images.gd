@@ -28,7 +28,8 @@ func _suivre_l_option() -> void:
 	pire_image_ms = 0.0
 
 
-# On mesure en temps réel (Time) : le « delta » de _process ralentit avec Engine.time_scale (Ressenti).
+# On mesure en temps réel (Time) : le « delta » de _process ralentit avec Engine.time_scale
+# (Ressenti).
 func _process(_delta: float) -> void:
 	var maintenant := Time.get_ticks_usec()
 	pire_image_ms = maxf(pire_image_ms, (maintenant - image_precedente_us) / 1000.0)

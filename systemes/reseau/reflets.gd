@@ -1,10 +1,11 @@
 # reflets.gd
-# Coop (étape 322) : les « reflets ». Les effets durables d'un joueur (nuage de Kirin, Typhon mystique, épée
-# de Damoclès, tornade de feu, zones au sol, rayon du Plasma) se voient chez les autres joueurs. Le
-# téléphone du joueur décrit leurs formes 3D simples (sphère, cylindre, anneau..., avec leurs couleurs),
-# puis envoie leur position 15 fois par seconde ; les autres affichent une copie qui bouge pareil, SANS
-# aucun effet de jeu. Les éclairs (TraitLumineux) sont partagés à part : chaque éclair tracé est retracé.
-# C'est un enfant de l'autoload Reseau (« /root/Reseau/Reflets », même chemin partout pour les @rpc).
+# Coop (étape 322) : les « reflets ». Les effets durables d'un joueur (nuage de Kirin, Typhon
+# mystique, épée de Damoclès, tornade de feu, zones au sol, rayon du Plasma) se voient chez les
+# autres joueurs. Le téléphone du joueur décrit leurs formes 3D simples (sphère, cylindre,
+# anneau..., avec leurs couleurs), puis envoie leur position 15 fois par seconde ; les autres
+# affichent une copie qui bouge pareil, SANS aucun effet de jeu. Les éclairs (TraitLumineux) sont
+# partagés à part : chaque éclair tracé est retracé. C'est un enfant de l'autoload Reseau («
+# /root/Reseau/Reflets », même chemin partout pour les @rpc).
 class_name RefletsReseau
 extends Node
 
@@ -17,7 +18,8 @@ const PROPRIETES_MATERIAU: Array[String] = [
 # Téléphone : nos effets (numéro -> nœud) et le nombre de formes déjà décrites pour chacun.
 var mes_effets: Dictionary = {}
 var formes_decrites: Dictionary = {}
-# Téléphone : les reflets des effets des autres (« joueur:numéro » -> nœud) et leur dernière nouvelle.
+# Téléphone : les reflets des effets des autres (« joueur:numéro » -> nœud) et leur dernière
+# nouvelle.
 var reflets: Dictionary = {}
 var nouvelles: Dictionary = {}
 # Vrai pendant qu'on retrace l'éclair d'un autre (pour ne pas le renvoyer).
@@ -59,7 +61,8 @@ func envoyer() -> void:
 		var etat: Array = []
 		for forme in formes:
 			var mesh_instance := forme as MeshInstance3D
-			etat.append([mesh_instance.global_transform, mesh_instance.is_visible_in_tree(), _couleur(mesh_instance)])
+			etat.append([mesh_instance.global_transform, mesh_instance.is_visible_in_tree(),
+					_couleur(mesh_instance)])
 		_positions.rpc(lieu, numero, etat)
 	_nettoyer()
 
@@ -180,7 +183,8 @@ func _nettoyer() -> void:
 
 # --- Éclairs ----------------------------------------------------------------------------
 
-## Appelé par TraitLumineux quand NOTRE jeu trace un trait (« sorte » : tracer, eclair, petit_eclair).
+## Appelé par TraitLumineux quand NOTRE jeu trace un trait (« sorte » : tracer, eclair,
+## petit_eclair).
 func partager_trait(sorte: String, depart: Vector3, arrivee: Vector3, couleur: Color) -> void:
 	if Reseau.est_connecte() and not copie_en_cours:
 		_trait.rpc(Reseau._lieu(), sorte, depart, arrivee, couleur)

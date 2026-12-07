@@ -18,6 +18,10 @@ var etiquette: Label3D = null
 var nom: String = ""
 # À terre (0 PV en coop) : il est couché ; rester à côté de lui le relève (voir Reseau).
 var a_terre: bool = false
+var en_pause: bool = false
+var fiche_actuelle: String = ""
+var arme_actuelle: String = ""
+var auras: Dictionary = {}
 
 
 static func creer(parent: Node, lieu: Vector3) -> Coequipier:
@@ -65,10 +69,6 @@ func mettre_a_terre(oui: bool) -> void:
 	etiquette.text = nom + ("\nÀ terre : reste à côté pour le relever" if a_terre else "")
 
 
-var en_pause: bool = false
-var fiche_actuelle: String = ""
-var arme_actuelle: String = ""
-
 
 # Son modèle (le héros qu'il a choisi) et l'arme qu'il tient, envoyés par son téléphone.
 func habiller(chemin_fiche: String, arme: String) -> void:
@@ -84,8 +84,6 @@ func habiller(chemin_fiche: String, arme: String) -> void:
 		arme_actuelle = arme
 		anime.montrer_objets(arme)
 
-
-var auras: Dictionary = {}
 
 
 # Les auras de ses statuts (Surcharge, Plasma, Aspiration...) : seulement l'image. Une aura qui agit

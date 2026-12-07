@@ -1,6 +1,7 @@
 # panneau_coop.gd
-# Section « Coop (essai) » de l'onglet Options du menu Pause : pseudo, adresse du relais (facultative :
-# vide, le jeu la trouve toute seule), bouton Rejoindre / Quitter et état de la connexion. Construite en code.
+# Section « Coop (essai) » de l'onglet Options du menu Pause : pseudo, adresse du relais
+# (facultative : vide, le jeu la trouve toute seule), bouton Rejoindre / Quitter et état de la
+# connexion. Construite en code.
 extends VBoxContainer
 
 const LIGNES_CLAVIER: Array[String] = ["1234567890", "AZERTYUIOP", "QSDFGHJKLM", "WXCVBN-._"]

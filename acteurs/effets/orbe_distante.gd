@@ -1,7 +1,8 @@
 # orbe_distante.gd
-# Coop (étape 322) : sur notre téléphone, la copie d'une orbe d'eau créée par un AUTRE joueur. On la voit
-# flotter ; si notre héros la touche (une fois armée), on demande au serveur de la ramasser : le premier qui
-# la touche est soigné (avec ses propres bonus), et l'orbe disparaît pour tout le monde (voir Reseau).
+# Coop (étape 322) : sur notre téléphone, la copie d'une orbe d'eau créée par un AUTRE joueur. On la
+# voit flotter ; si notre héros la touche (une fois armée), on demande au serveur de la ramasser :
+# le premier qui la touche est soigné (avec ses propres bonus), et l'orbe disparaît pour tout le
+# monde (voir Reseau).
 class_name OrbeDistante
 extends Node3D
 
@@ -18,7 +19,8 @@ var temps: float = 0.0
 var forme: Node3D = null
 
 
-static func creer(parent: Node, chemin_scene: String, lieu: Vector3, qui: int, numero: int) -> OrbeDistante:
+static func creer(parent: Node, chemin_scene: String, lieu: Vector3, qui: int,
+		numero: int) -> OrbeDistante:
 	var orbe := OrbeDistante.new()
 	orbe.name = "OrbeDistante"
 	orbe.proprietaire = qui
@@ -53,7 +55,8 @@ func _process(delta: float) -> void:
 	var joueur := scene.get_node_or_null(^"Joueur") as Joueur if scene != null else null
 	if joueur == null or joueur.est_mort:
 		return
-	var ecart := Vector2(joueur.global_position.x - global_position.x, joueur.global_position.z - global_position.z)
+	var ecart := Vector2(joueur.global_position.x - global_position.x,
+			joueur.global_position.z - global_position.z)
 	if ecart.length() <= RAYON_RAMASSAGE:
 		demandee = true
 		Reseau.demander_orbe(proprietaire, id_orbe)

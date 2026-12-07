@@ -47,12 +47,13 @@ jobs:
       - name: Importer le projet (première ouverture par Godot)
         run: godot --headless --import || godot --headless --editor --quit
 
-      # Godot charge tous les scripts et construit le décor d'une salle de chaque monde :
-      # les erreurs (et les lignes « VERIF ») s'écrivent dans le journal de cette étape.
+      # Le jeu, lancé sans écran avec « -- --verifier-decor », regarde le hub, commence une
+      # partie et construit le décor de chaque salle (outils/tests/verifier_decor.gd) : les
+      # erreurs et les lignes « VERIF » s'écrivent dans le journal de cette étape.
       # Elle ne bloque jamais la publication (continue-on-error).
-      - name: Vérifier les scripts et le décor des salles
+      - name: Vérifier le décor des salles
         continue-on-error: true
-        run: timeout 300 godot --headless --script res://outils/tests/verifier_decor.gd
+        run: timeout 150 godot --headless -- --verifier-decor
 
       - name: Exporter la version web
         run: |
@@ -71,8 +72,7 @@ jobs:
           mkdir -p build/essai
           cp "$MODELE" build/essai/jeu.x86_64
           cp build/web/index.pck build/essai/jeu.pck
-          timeout 120 stdbuf -oL -eL build/essai/jeu.x86_64 --headless --verbose \
-            --script res://outils/tests/verifier_decor.gd
+          timeout 150 stdbuf -oL -eL build/essai/jeu.x86_64 --headless -- --verifier-decor
 
       - name: Préparer la publication
         uses: actions/upload-pages-artifact@v3

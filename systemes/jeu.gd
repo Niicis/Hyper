@@ -9,9 +9,20 @@ extends Node
 const SCENE_HUB: String = "res://niveaux/hub.tscn"
 const SCENE_PARTIE: String = "res://niveaux/partie.tscn"
 const SCENE_BAC_A_SABLE: String = "res://niveaux/bac_a_sable.tscn"
+## La vérification faite par GitHub à chaque construction de la version web.
+const VERIFICATION: String = "res://outils/tests/verifier_decor.gd"
 
 # Vrai pendant une partie (réglé par la partie elle-même), faux dans le hub.
 var en_partie: bool = false
+
+
+func _ready() -> void:
+	# Seulement si le jeu est lancé avec « -- --verifier-decor » (par GitHub, sans écran) :
+	# get_cmdline_user_args() = ce qui suit « -- » dans la commande.
+	if OS.get_cmdline_user_args().has("--verifier-decor"):
+		var script := load(VERIFICATION) as GDScript
+		if script != null:
+			get_tree().root.add_child.call_deferred(script.new() as Node)
 
 
 # Retour au hub de démarrage (après une mort ou une victoire).

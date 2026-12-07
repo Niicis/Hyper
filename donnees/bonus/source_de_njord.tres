@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AmeliorationOrbesSpeciale" format=3 uid="uid://oaw76rmyujtw"]
+
+[ext_resource type="Script" uid="uid://cn0bqhvps0tb2" path="res://systemes/objets/amelioration_orbes_speciale.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://dy36imphh7umq" path="res://acteurs/effets/orbe_eau.tscn" id="2_orbe"]
+[ext_resource type="Resource" uid="uid://drs7dhl7rxkjq" path="res://donnees/elements/njord.tres" id="3_njord"]
+[ext_resource type="Resource" uid="uid://i6aixs1aaamv" path="res://donnees/bonus/typhon_mystique.tres" id="4_typhon"]
+
+[resource]
+script = ExtResource("1_script")
+scene_orbe = ExtResource("2_orbe")
+nombre_orbes = 3
+distance = 1.6
+element_requis = ExtResource("3_njord")
+bonus_requis = ExtResource("4_typhon")
+nom = "Source de Njord"
+description = "Chaque fois que ta spéciale part (Estoc, Potion...), 3 orbes d'eau apparaissent autour de toi. Ramasse-les pour te soigner, ou lance ton sort pour les faire tourner avec le Typhon mystique."
+couleur = Color(0.3, 0.6, 1, 1)
+icone = "💧"

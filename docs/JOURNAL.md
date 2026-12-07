@@ -4334,3 +4334,24 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   d'une partie à l'autre.
 - **Une constante de classe** (`const FACTEUR_VIE_BOSS: float = 1.2` dans `salle.gd`) se lit de partout avec
   le nom de la classe : `Salle.FACTEUR_VIE_BOSS` (ainsi Zango, la partie et le Parieur utilisent le même chiffre).
+
+## Étape 229 : Njord (Typhon mystique 2 et 3, Source de Njord)
+
+**Ce qu'on a fait**
+- La 1re fois qu'on choisit 💧💨 Njord, **seul Typhon mystique** est proposé : les autres cartes de Njord (Combo,
+  Tourbillon, Estoc, Source de Njord, Typhon 2) demandent maintenant Typhon mystique, et Njord a des « cartes
+  seules » (pas de cartes sans élément pour compléter, comme Aquafulgur).
+- **Typhon mystique** : 5 dégâts par tour (20 avant).
+- **Typhon mystique 2** (Njord niveau 3) : les orbes tournent 15 % plus vite par Vent arrière porté.
+- **Typhon mystique 3** (après le 2, Njord niveau 5) : les orbes d'eau du joueur sont 50 % plus grosses, et le
+  typhon fait 10 dégâts par tour.
+- **Source de Njord** (après Typhon mystique) : chaque spéciale fait apparaître 3 orbes d'eau autour du joueur.
+
+**Notions apprises**
+- **Une carte « niveau 2 » qui reprend la classe du niveau 1** : Typhon 2 et 3 sont des `AmeliorationTyphon` avec
+  des réglages en plus (`acceleration_par_statut`, `taille_orbes`). Le nœud `TyphonMystique` garde la DERNIÈRE
+  carte prise ; chaque carte contient donc aussi les effets des cartes d'avant.
+- **`scale` d'un nœud** : agrandir l'orbe entière (`scale = Vector3.ONE * 1.5`) agrandit son dessin ET sa zone de
+  collision (ses enfants suivent).
+- **`signal.connect(fonction.bind(valeur))`** : `bind` ajoute une valeur (ici le joueur) à celles que le signal
+  envoie ; la carte (une ressource) sait ainsi quel joueur a lancé sa spéciale.

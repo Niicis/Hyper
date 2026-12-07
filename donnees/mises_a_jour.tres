@@ -35,7 +35,12 @@ resume = "• Vent arrière : proposé après Combo de vent ET le niveau 2 de ve
 • Tourbillon de vent 3 est retiré.
 • Cartes Potion élémentaires : il faut le niveau 4 de leur élément.
 • Torrent : 3 s de recharge en plus (7 s).
-• Tous les ennemis ont 10 % de PV en plus, les boss (mini-boss et M le Maudit compris) 20 %."
+• Tous les ennemis ont 10 % de PV en plus, les boss (mini-boss et M le Maudit compris) 20 %.
+• Njord : la 1re fois que tu le choisis, seul Typhon mystique est proposé ; ses autres cartes viennent ensuite.
+• Typhon mystique : 5 dégâts par tour (au lieu de 20).
+• Nouveau : Typhon mystique 2 (Njord niveau 3) : les orbes tournent 15 % plus vite par Vent arrière que tu portes.
+• Nouveau : Typhon mystique 3 (Njord niveau 5) : tes orbes d'eau sont 50 % plus grosses et le typhon fait 10 dégâts par tour.
+• Nouveau : Source de Njord : chaque spéciale fait apparaître 3 orbes d'eau autour de toi."
 
 [resource]
 script = ExtResource("1_notes")

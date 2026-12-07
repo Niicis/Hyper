@@ -10,7 +10,7 @@ const SCENE_HUB: String = "res://niveaux/hub.tscn"
 const SCENE_PARTIE: String = "res://niveaux/partie.tscn"
 const SCENE_BAC_A_SABLE: String = "res://niveaux/bac_a_sable.tscn"
 ## La vérification faite par GitHub à chaque construction de la version web.
-const VERIFICATION: String = "res://outils/tests/verifier_decor.gd"
+const VERIFICATION: String = "res://systemes/verification/verifier_decor.gd"
 
 # Vrai pendant une partie (réglé par la partie elle-même), faux dans le hub.
 var en_partie: bool = false

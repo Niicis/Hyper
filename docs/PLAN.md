@@ -162,6 +162,15 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - Identité : nom définitif, logo, icône.
 - **C'est fini quand** une personne qui découvre le jeu le trouve beau et agréable à manipuler.
 
+## Jalon 6 bis : Coop en ligne (jusqu'à 3 joueurs, décidé le 07/12/2026 : voir DESIGN.md)
+- [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
+  HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
+- [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.
+- [ ] Règles de la coop : XP commune, or séparé, coffres à tour de rôle, boutiques individuelles, vote des
+  portes, relever un coéquipier, difficulté selon le nombre de joueurs.
+- [ ] Version web : serveur relais (WebSocket/WebRTC, adresse https), code de partie, hub commun.
+- **C'est fini quand** Noé, David et Nicolas finissent une partie ensemble, chacun sur son iPhone.
+
 ## Jalon 7 : Optimisation et tests
 - Performances sur téléphone (fluidité, batterie, chauffe), poids de l'application.
   - [x] Moins d'à-coups : les shaders déjà fabriqués sont gardés (gardien `GardeMateriaux`), et la carte

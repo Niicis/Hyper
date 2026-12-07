@@ -1126,6 +1126,21 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
     tonneaux ni de torches) ;
   - **lumière de jour** (comme le hub : soleil clair, ombres bleutées douces, brume légère), et des
     **feuilles qui tombent**. Le Glacier et la Crypte ne changent pas.
+- **Coop en ligne (décidé le 07/12/2026 avec Noé, à faire)** : jusqu'à 3 joueurs (Noé, David, Nicolas),
+  **chacun sur son appareil**, en ligne (une personne héberge la partie).
+  - **Se retrouver** : l'hôte crée une partie et donne un **code** ; les autres rejoignent **son hub**, on se
+    voit, puis on part ensemble.
+  - **Expérience et niveaux communs** (l'équipe monte de niveau ensemble), mais chacun choisit **ses propres
+    cartes** ; **le jeu continue** pendant les choix (pas de pause). **Or séparé** : chacun le sien.
+  - **Coffres** : un coffre pour l'équipe, chacun choisit un trésor dans la même offre, **à tour de rôle**.
+  - **Boutique** (Shopper, Marché noir...) : **des offres pour chacun**, payées avec son or.
+  - **Portes** : **vote** (chacun se place devant une porte, la majorité l'emporte, l'hôte tranche en cas
+    d'égalité).
+  - **Mort** : le joueur **tombe à terre** ; un coéquipier reste quelques secondes à côté pour le **relever**.
+    Si toute l'équipe est à terre : **partie perdue**.
+  - **Difficulté** : un peu **plus d'ennemis** ET un peu **plus de vie** selon le nombre de joueurs.
+  - **Progression permanente** (Essence, déblocages, maîtrise des armes) : **chacun la sienne**, gardée sur
+    son appareil.
 
 ---
 

@@ -60,6 +60,16 @@ jobs:
           godot --headless --verbose --export-release "Web" build/web/index.html
           ls -la build/web
 
+      # La même vérification, mais sur le jeu exporté (build/web/index.pck), avec la version
+      # « publiée » de Godot (celle des joueurs) : au plus près de ce que fait le navigateur.
+      - name: Vérifier le jeu exporté
+        continue-on-error: true
+        run: |
+          MODELE=$(find / -name "linux_release.x86_64" 2>/dev/null | head -1)
+          echo "Version publiée de Godot : $MODELE"
+          timeout 300 "$MODELE" --headless --main-pack build/web/index.pck \
+            --script res://outils/tests/verifier_decor.gd
+
       - name: Préparer la publication
         uses: actions/upload-pages-artifact@v3
         with:

@@ -432,7 +432,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   partir de 301, pour ne pas croiser celles de Noé.
 - Coop en ligne (étape 302, décisions dans DESIGN.md) : autoload `Reseau` (`systemes/reseau/reseau.gd`) :
   le PC B lance le jeu sans écran avec `-- --serveur` (WebSocket, port `Reseau.PORT` 8910, derrière un
-  Cloudflare Tunnel https) ; les clients `Reseau.rejoindre(adresse, pseudo)` (wss ; adresse vide = lue dans `Reseau.ADRESSE_AUTO`,
+  Cloudflare Tunnel https) ; les clients `Reseau.rejoindre(adresse, pseudo)` (wss ; adresse vide = lue dans `Reseau._adresse_du_serveur()`,
   fichier `relais.txt` de la branche `relais` du fork Niicis/Hyper, publié par le PC B ; pseudo dans `user://coop.cfg`), section
   « Coop (essai) » de Pause > Options (`interface/panneau_coop.gd`). Messages = `@rpc` de l'autoload (le
   serveur les renvoie aux autres) ; héros distants = `Coequipier` (`acteurs/joueur/coequipier.gd`), montrés si même `Reseau._lieu()` (hub ou
@@ -512,6 +512,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`_suis_occupe()` : menu ouvert ou coffre du groupe `coffres` pas `ouvert` ; envoyé avec la position ;
   `_attente_portails`). À terre, `Hud._quand_niveau_gagne` garde le niveau (`niveaux_en_attente`), proposé par
   `Reseau._etre_releve`.
+  Étape 320 : DEUX serveurs sur le PC B : OFFICIEL (version de Noé, copie `~/projects/Hyper-officiel`, port 8912,
+  mis à jour tout seul par le service `hyper-maj-officiel` quand `main` de Noé change et que personne ne joue) et
+  ESSAI (copie de Nicolas, `~/projects/Hyper-serveur`, port 8910). Le site niicis.github.io lit l'adresse
+  `relais.txt`, tous les autres `officiel.txt` (branche `relais` du fork, `Reseau._adresse_du_serveur()`). Version
+  vérifiée = numéro de la DERNIÈRE MiseAJour + liste des @rpc : tout changement du jeu doit ajouter une MiseAJour
+  (règle déjà en place), sinon un serveur pas à jour serait accepté.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

@@ -43,7 +43,11 @@ const PART_VIE_RELEVE: float = 0.3
 const VIE_PAR_JOUEUR_EN_PLUS: float = 0.5
 # Version du jeu en réseau : à changer si les messages changent sans changer la liste des @rpc.
 const VERSION_COOP: String = "243"
-const ADRESSE_AUTO: String = "https://api.github.com/repos/Niicis/Hyper/contents/relais.txt?ref=relais"
+# Deux serveurs sur le PC B (étape 320) : l'OFFICIEL suit la version de Noé, celui d'ESSAI la copie de
+# Nicolas (niicis.github.io). Chaque version web lit l'adresse de « son » serveur.
+const ADRESSE_ESSAI: String = "https://api.github.com/repos/Niicis/Hyper/contents/relais.txt?ref=relais"
+const ADRESSE_OFFICIELLE: String = "https://api.github.com/repos/Niicis/Hyper/contents/officiel.txt?ref=relais"
+const SITE_ESSAI: String = "niicis.github.io"
 
 var adresse: String = ""
 var pseudo: String = ""
@@ -140,10 +144,19 @@ func _demarrer_serveur() -> void:
 	print("SERVEUR prêt sur le port ", port)
 
 
-# Notre version : celle des messages (la liste des @rpc de ce script) et VERSION_COOP.
+# Notre version : « numéro de la dernière mise à jour | messages ». Le numéro (panneau du hub) change
+# à chaque modification du jeu : un serveur pas à jour ferait une autre partie que les téléphones.
+# Les messages : la liste des @rpc de ce script et VERSION_COOP.
 func _version() -> PackedByteArray:
 	var config: Dictionary = (get_script() as Script).get_rpc_config()
-	return ("%s-%d" % [VERSION_COOP, str(config.keys()).hash()]).to_utf8_buffer()
+	return ("%d|%s-%d" % [_numero_mise_a_jour(), VERSION_COOP, str(config.keys()).hash()]).to_utf8_buffer()
+
+
+func _numero_mise_a_jour() -> int:
+	var notes := load("res://donnees/mises_a_jour.tres") as NotesMisesAJour
+	if notes == null or notes.mises_a_jour.is_empty():
+		return 0
+	return notes.mises_a_jour.back().numero
 
 
 # Le téléphone envoie sa version au serveur dès la connexion.
@@ -162,14 +175,24 @@ func _verifier_version(id: int, donnees: PackedByteArray) -> void:
 			scene_multi.complete_auth(id)
 		else:
 			print("SERVEUR version refusée : ", donnees.get_string_from_utf8())
-			scene_multi.send_auth(id, "version".to_utf8_buffer())
+			scene_multi.send_auth(id, ("version|%d" % _numero_mise_a_jour()).to_utf8_buffer())
 			get_tree().create_timer(1.0).timeout.connect(scene_multi.disconnect_peer.bind(id))
 		return
 	if donnees.get_string_from_utf8() == "ok":
 		scene_multi.complete_auth(id)
 	else:
 		version_refusee = true
-		_changer_etat("Version différente du serveur : ferme et rouvre la page du jeu.")
+		# Le serveur dit son numéro de mise à jour : qui est en retard ?
+		var morceaux := donnees.get_string_from_utf8().split("|")
+		var numero_serveur := int(morceaux[1]) if morceaux.size() > 1 else 0
+		if numero_serveur > _numero_mise_a_jour():
+			_changer_etat("Ton jeu n'est pas à jour (n°%d, le serveur a le n°%d) : ferme et rouvre la page du jeu." \
+				% [_numero_mise_a_jour(), numero_serveur])
+		elif numero_serveur > 0 and numero_serveur < _numero_mise_a_jour():
+			_changer_etat("Le serveur n'est pas encore à jour (n°%d, toi n°%d) : il se met à jour, réessaie dans quelques minutes." \
+				% [numero_serveur, _numero_mise_a_jour()])
+		else:
+			_changer_etat("Version différente du serveur : ferme et rouvre la page du jeu.")
 
 
 func _serveur_joueur_arrive(id: int) -> void:
@@ -316,10 +339,19 @@ func rejoindre(texte: String, nouveau_pseudo: String) -> void:
 	_changer_etat("Connexion…")
 
 
+# Sur la copie de Nicolas (site d'essai) : le serveur d'essai ; partout ailleurs : l'officiel.
+func _adresse_du_serveur() -> String:
+	if OS.has_feature("web"):
+		var site: Variant = JavaScriptBridge.eval("window.location.hostname")
+		if str(site) == SITE_ESSAI:
+			return ADRESSE_ESSAI
+	return ADRESSE_OFFICIELLE
+
+
 func _lire_adresse_auto() -> String:
 	var requete := HTTPRequest.new()
 	add_child(requete)
-	requete.request(ADRESSE_AUTO, ["Accept: application/vnd.github.raw"])
+	requete.request(_adresse_du_serveur(), ["Accept: application/vnd.github.raw"])
 	var resultat: Array = await requete.request_completed
 	requete.queue_free()
 	if int(resultat[0]) != HTTPRequest.RESULT_SUCCESS or int(resultat[1]) != 200:

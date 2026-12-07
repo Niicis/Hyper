@@ -221,6 +221,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   correctifs : invocations posées sur le sol, expérience de la loterie partagée (étape 318).
 - [x] Après le 3e essai : niveaux gardés à terre, pas de pause pour les coffres et personnages une fois la
   salle finie, portails qui attendent tout le monde (étape 319).
+- [x] Deux serveurs (officiel = version de Noé, mis à jour tout seul ; essai = copie de Nicolas) et version
+  vérifiée avec le numéro de mise à jour (étape 320).
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

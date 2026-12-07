@@ -4913,3 +4913,19 @@ ses 2 niveaux et les choisit une fois relevé.
 - **Un mouchard pour comprendre un test** : quand un résultat surprend, on ajoute un message au moment exact
   où la chose arrive (ici : « niveau gagné, à terre ? »). Il a montré que le jeu faisait bien son travail et
   que c'était le test qui regardait trop tard.
+
+## Étape 320 : deux serveurs, et une version vérifiée plus strictement (coop)
+
+**Ce qu'on a fait** : le PC B fait tourner deux serveurs. L'OFFICIEL suit la version de Noé : toutes les 5
+minutes, il regarde GitHub ; si Noé a publié, il attend que personne ne joue, installe la nouvelle version et
+redémarre. Celui d'ESSAI suit la copie de Nicolas, pour tester les nouveautés sans gêner les parties sur le
+site de Noé. Chaque site web lit l'adresse de « son » serveur. Et la version vérifiée à la connexion contient
+maintenant le numéro de la dernière mise à jour du panneau : un serveur en retard est refusé avec un message
+clair, au lieu de jouer une partie un peu différente des téléphones.
+
+**Notions apprises**
+- **Un service qui se met à jour tout seul** : une boucle qui compare la version installée (`git rev-parse
+  HEAD`) à celle de GitHub (`origin/main`) et n'agit que quand c'est sans danger (aucun joueur connecté,
+  compté avec `ss`).
+- **`--import`** : la commande de Godot qui prépare les fichiers d'un projet (images, modèles) sans ouvrir
+  l'éditeur.

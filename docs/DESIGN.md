@@ -930,6 +930,7 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
 - Les mini-boss sont tirés au hasard parmi le Champion des Ruines, le Loup alpha et le Colosse d'os (sans
   doublon). Pendant leur combat, les **portes disparaissent** ; elles reviennent une fois tous vaincus.
 - Pour le tester : bac à sable, pupitre → « Poser : Parieur ».
+- En coop (08/12/2026) : un pari pour toute l'équipe, mini-boss chez tous, trésors pour chacun (voir Coop).
 
 ### La salle de la Loterie (étape 200, demande du 05/12/2026)
 - **Une fois par monde**, garantie avant le boss du monde. En entrant dans un monde, on tire au hasard
@@ -1298,6 +1299,9 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
     celui qui ramasse en profite (avec ses bonus), le nuage de Kirin n'aspire que celles de son joueur. Les
     ennemis visent et frappent les Buddy comme en solo. Zones et auras sont visibles mais n'agissent que pour
     leur joueur ; les sorts « aux alliés » (Fouet de l'Osa) profitent aussi aux autres joueurs.
+    Décidé le 08/12/2026 : le PARIEUR, c'est UN pari pour l'équipe : le premier qui lui parle joue pour tout
+    le monde (les autres voient « joue avec ... ») ; ses mini-boss apparaissent chez tous et se combattent
+    ensemble ; TOUS les trésors gagnés (au jeu, ou après avoir vaincu les mini-boss) vont à CHAQUE joueur.
 
 ---
 

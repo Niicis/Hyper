@@ -138,6 +138,7 @@ func _serveur_joueur_parti(id: int) -> void:
 	joueurs_occupes.erase(id)
 	joueurs_en_pause.erase(id)
 	noms.erase(id)
+	_serveur_liberer_parieur_de(id)
 	_serveur_annoncer_hote()
 
 
@@ -368,7 +369,7 @@ func _suis_occupe(mort: bool) -> bool:
 	if hud != null and hud.ecran_niveau.visible:
 		return true
 	for boite in get_tree().root.find_children("*", "BoiteDialogue", true, false):
-		if (boite as CanvasItem).visible:
+		if (boite as CanvasLayer).visible:
 			return true
 	var partie := get_tree().get_first_node_in_group(&"partie")
 	var salle := partie.get("salle_actuelle") as Salle if partie != null else null
@@ -538,7 +539,7 @@ func _continuer_seul() -> void:
 	var ecran_ouvert := hud != null and (hud.ecran_niveau.visible or hud.ecran_pause.visible
 			or hud.ecran_fin.visible)
 	for boite in get_tree().root.find_children("*", "BoiteDialogue", true, false):
-		ecran_ouvert = ecran_ouvert or (boite as CanvasItem).visible
+		ecran_ouvert = ecran_ouvert or (boite as CanvasLayer).visible
 	if get_tree().paused and not ecran_ouvert:
 		get_tree().paused = false
 	if hud != null:

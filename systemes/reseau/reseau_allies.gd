@@ -5,6 +5,11 @@
 class_name ReseauAllies
 extends ReseauEnnemis
 
+# Serveur : qui joue avec le Parieur, par lieu (id du joueur, 0 = personne), et combien de ses
+# mini-boss sont encore debout.
+var parieur_pris: Dictionary = {}
+var parieur_restants: int = 0
+
 
 # --- Buddy : copie chez les autres, doublure sur le serveur --------------------------------
 
@@ -443,3 +448,97 @@ func serveur_blesser(id: int, degats: float, coup: Coup, buddy: bool = false) ->
 	for element in coup.elements:
 		elements.append(element.resource_path)
 	_etre_blesse.rpc_id(id, degats, coup.recul, coup.direction, elements)
+
+
+# --- Le Parieur (étape 324) : un pari pour toute l'équipe ------------------------------------
+
+
+# Téléphone : réserver le Parieur (oui) ou le rendre (non). Le serveur répond à tous.
+func reserver_parieur(oui: bool) -> void:
+	if est_connecte():
+		_serveur_reserver_parieur.rpc_id(1, _lieu(), oui)
+
+
+# Téléphone : le résultat de notre pari, pour les autres (et pour le serveur s'il y a combat).
+func partager_parieur(sorte: StringName, nombre: int, annonce: String, fin: String) -> void:
+	if est_connecte():
+		_parieur_resultat.rpc(_lieu(), sorte, nombre, annonce, fin)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _serveur_reserver_parieur(endroit: String, oui: bool) -> void:
+	if not est_serveur():
+		return
+	var id := multiplayer.get_remote_sender_id()
+	var actuel := int(parieur_pris.get(endroit, 0))
+	if oui and actuel == 0:
+		parieur_pris[endroit] = id
+	elif not oui and actuel == id:
+		parieur_pris[endroit] = 0
+	var qui := int(parieur_pris.get(endroit, 0))
+	_parieur_reserve.rpc(endroit, qui, str(noms.get(qui, "")))
+
+
+# Serveur : un joueur part : s'il jouait avec le Parieur, il est libéré.
+func _serveur_liberer_parieur_de(id: int) -> void:
+	for endroit: String in parieur_pris.keys():
+		if int(parieur_pris[endroit]) == id:
+			parieur_pris[endroit] = 0
+			_parieur_reserve.rpc(endroit, 0, "")
+
+
+@rpc("authority", "call_remote", "reliable")
+func _parieur_reserve(endroit: String, qui: int, nom_joueur: String) -> void:
+	var parieur := _parieur_ici(endroit)
+	if parieur != null:
+		parieur.quand_reserve(qui == multiplayer.get_unique_id(), qui != 0, nom_joueur)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _parieur_resultat(endroit: String, sorte: StringName, nombre: int, annonce: String,
+		fin: String) -> void:
+	var parieur := _parieur_ici(endroit)
+	if parieur == null:
+		return
+	var id := multiplayer.get_remote_sender_id()
+	if multiplayer.is_server():
+		if sorte == &"combat":
+			_serveur_combat_parieur(parieur, nombre, id)
+		return
+	var coequipier := _coequipier(id)
+	var qui := coequipier.nom if coequipier != null else "un coéquipier"
+	parieur.appliquer_resultat(sorte, nombre, "Pari de %s : %s" % [qui, annonce], fin)
+
+
+# Serveur : les mini-boss surgissent loin de celui qui a perdu le pari ; vaincus, on le dit à tous.
+func _serveur_combat_parieur(parieur: Parieur, nombre: int, id: int) -> void:
+	var doublure := doublures.get(id) as Node3D
+	var depart := doublure.global_position if doublure != null else parieur.global_position
+	var endroit := _lieu()
+	var surgis := parieur.faire_surgir(nombre, depart)
+	parieur_restants = surgis.size()
+	for ennemi in surgis:
+		ennemi.points_de_vie.mort.connect(_serveur_parieur_adversaire_tombe.bind(endroit))
+	if surgis.is_empty():
+		_serveur_parieur_adversaire_tombe(endroit)
+
+
+func _serveur_parieur_adversaire_tombe(endroit: String) -> void:
+	parieur_restants -= 1
+	if parieur_restants > 0:
+		return
+	parieur_pris[endroit] = 0
+	_parieur_combat_fini.rpc(endroit)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _parieur_combat_fini(endroit: String) -> void:
+	var parieur := _parieur_ici(endroit)
+	if parieur != null:
+		parieur.combat_fini()
+
+
+func _parieur_ici(endroit: String) -> Parieur:
+	if endroit != _lieu():
+		return null
+	return get_tree().get_first_node_in_group(&"parieurs") as Parieur

@@ -5015,3 +5015,23 @@ dans le jeu : les tests des robots (Buddy, orbes, reflets, Fouet, tirs, coupure)
   au-dessus. Au final, c'est toujours un seul objet `Reseau` : rien à changer ailleurs dans le jeu.
 - **Une fonction `static`** appartient à la classe, pas à un objet : on lui passe l'objet en paramètre
   (`Statuts.synchroniser(miroir.statuts, etat)`).
+
+## Étape 324 : le Parieur en coop
+
+**Ce qu'on a fait** : avant, les mini-boss du Parieur n'apparaissaient que chez le joueur qui avait parié. Maintenant,
+c'est un pari pour toute l'équipe : le premier qui parle au Parieur le « réserve » (les autres voient « joue avec
+... ») ; s'il perd, les mini-boss surgissent sur le serveur, donc chez tout le monde, et on les combat ensemble ;
+chaque trésor gagné est donné à chaque joueur. En passant, un vrai bug corrigé : dès qu'un joueur avait ouvert un
+dialogue (Parieur, Loterie, Frère de sang, Marché noir), une ligne du code réseau plantait à chaque image et son
+téléphone arrêtait d'envoyer sa position.
+
+**Notions apprises**
+- **Un verrou** : quand une seule personne à la fois doit faire quelque chose (parler au Parieur), on demande au
+  serveur, qui est le seul à décider : il répond à tout le monde « c'est X qui joue ». Comme ça, deux joueurs qui
+  arrivent en même temps ne peuvent pas parier tous les deux.
+- **`as` qui rate** : `boite as CanvasItem` donne « rien » (null) si la boîte n'est pas un CanvasItem (c'est un
+  CanvasLayer) ; lire `.visible` sur « rien » plante. Le bon type était `CanvasLayer`.
+
+**Comment tester** : à deux en coop, aller dans la salle du Parieur (rare). Le premier lui parle : l'autre voit
+« joue avec ... ». S'il perd, les mini-boss apparaissent chez les deux et les portes disparaissent ; une fois
+vaincus, la revanche peut être prise par n'importe qui. Trésors gagnés : chacun voit apparaître ses coffres.

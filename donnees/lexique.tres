@@ -523,7 +523,7 @@ texte = "Le boss du Volcan, un géant d'obsidienne et de lave armé d'un marteau
 script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Coop (essai)"
-texte = "Jusqu'à 3 joueurs, chacun sur son appareil (Pause > Options > Coop). Le premier connecté est l'hôte : il lance la partie et choisit les portes, tout le monde le suit. Les ennemis sont les mêmes pour tous (calculés par le serveur) ; à plusieurs, ils ont plus de vie (2 fois plus à deux, 3 fois plus à trois) et sont plus nombreux. Chaque ennemi vaincu donne son expérience et son or à TOUS (chacun garde son or). À 0 PV, tu tombes à terre : un allié qui reste 3 s à côté de toi te relève avec 30 % de ta vie. Si toute l'équipe est à terre, la partie est perdue."
+texte = "Jusqu'à 3 joueurs, chacun sur son appareil (Pause > Options > Coop). Le premier connecté est l'hôte : il lance la partie et choisit les portes, tout le monde le suit. Les ennemis sont les mêmes pour tous (calculés par le serveur) ; à plusieurs, ils ont plus de vie (2 fois plus à deux, 3 fois plus à trois) et sont plus nombreux. Chaque ennemi vaincu donne son expérience et son or à TOUS (chacun garde son or). À 0 PV, tu tombes à terre : un allié qui reste 3 s à côté de toi te relève avec 30 % de ta vie. Si toute l'équipe est à terre, la partie est perdue. Le Parieur joue avec un seul joueur à la fois, pour toute l'équipe : ses mini-boss apparaissent chez tous, et chaque trésor gagné est donné à chacun."
 
 [sub_resource type="Resource" id="Entree_72"]
 script = ExtResource("2_entree")

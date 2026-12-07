@@ -7,6 +7,10 @@
 #   (gagnée : 2 trésors ; perdue : 3 mini-boss, puis 2 trésors), ou de partir sans rien.
 # Égalité : on rejoue. Pendant les combats, les portes de la salle disparaissent.
 # Pierre bat Ciseaux, Ciseaux bat Feuille, Feuille bat Pierre.
+# Coop (étape 324) : UN pari pour l'équipe. Le premier qui lui parle le « réserve » (Reseau) ; les
+# autres voient « joue avec ... ». Les mini-boss surgissent sur le serveur (donc chez tous), et les
+# trésors gagnés vont à CHAQUE joueur (chacun voit apparaître ses coffres).
+class_name Parieur
 extends StaticBody3D
 
 # Où en est-on avec le Parieur ?
@@ -32,16 +36,25 @@ var dialogue: BoiteDialogue = null
 # Le combat en cours : combien de mini-boss au départ, combien encore debout.
 var taille_combat: int = 0
 var adversaires_restants: int = 0
+# Coop : c'est nous qui jouons avec lui (le serveur nous l'a réservé) ; son nom de départ.
+var joue_en_coop: bool = false
+var nom_de_base: String = ""
 
 @onready var interaction: Interactif = $Interaction
 @onready var nom: Label3D = $Nom
 
 
 func _ready() -> void:
+	add_to_group(&"parieurs")
+	nom_de_base = nom.text
 	interaction.interagi.connect(_parler)
 
 
 func _parler() -> void:
+	# Coop : on demande d'abord au serveur de nous le réserver (réponse : quand_reserve).
+	if Reseau.en_coop() and not joue_en_coop:
+		Reseau.reserver_parieur(true)
+		return
 	match etape:
 		Etape.ACCUEIL:
 			var message := "Une partie de pierre-feuille-ciseaux ?\n" \
@@ -59,6 +72,8 @@ func _quand_accueil(choix: int) -> void:
 	if choix == 0:
 		enjeu = Enjeu.PREMIERE
 		_proposer_coup("")
+	else:
+		_liberer()
 
 
 func _quand_revanche(choix: int) -> void:
@@ -66,7 +81,7 @@ func _quand_revanche(choix: int) -> void:
 		enjeu = Enjeu.DOUBLE
 		_proposer_coup("")
 	else:
-		_terminer("À la prochaine !")
+		_finir_pour_tous("À la prochaine !")
 
 
 # « avant » : un texte affiché avant la question (le résultat d'une égalité...).
@@ -91,24 +106,34 @@ func _jouer(coup_joueur: int) -> void:
 	elif enjeu == Enjeu.PREMIERE:
 		_lancer_combat(2, resume + "le Parieur gagne !")
 	elif gagne:
-		_donner_tresors(2)
-		_annoncer(resume + "tu gagnes 2 trésors !", COULEUR_GAIN)
-		_terminer("Bien joué...")
+		_gagner(2, resume + "tu gagnes 2 trésors !", "Bien joué...")
 	else:
 		_lancer_combat(3, resume + "le Parieur gagne !")
 
 
 func _quand_quitte_ou_double(choix: int) -> void:
 	if choix == 0:
-		_donner_tresors(1)
-		_terminer("Un plaisir.")
+		var annonce := "1 trésor pour chaque joueur !" if Reseau.en_coop() else ""
+		_gagner(1, annonce, "Un plaisir.")
 	else:
 		enjeu = Enjeu.DOUBLE
 		_proposer_coup("Quitte ou double !\n\n")
 
 
 # Le Parieur a gagné : « nombre » mini-boss surgissent, et les portes disparaissent.
+# En coop, c'est le serveur qui les fait surgir (chez tous) et qui dit quand ils sont vaincus.
 func _lancer_combat(nombre: int, texte: String) -> void:
+	_commencer_combat(nombre, texte)
+	if Reseau.en_coop():
+		Reseau.partager_parieur(&"combat", nombre, texte, "")
+		return
+	var joueur := get_tree().get_first_node_in_group(&"joueur") as Node3D
+	for ennemi in faire_surgir(nombre, joueur.global_position if joueur != null else global_position):
+		ennemi.points_de_vie.mort.connect(_quand_adversaire_tombe)
+		adversaires_restants += 1
+
+
+func _commencer_combat(nombre: int, texte: String) -> void:
 	etape = Etape.COMBAT
 	interaction.actif = false
 	taille_combat = nombre
@@ -117,9 +142,14 @@ func _lancer_combat(nombre: int, texte: String) -> void:
 	var partie := get_tree().get_first_node_in_group(&"partie")
 	if partie != null:
 		partie.call("retirer_portes")
+
+
+# Fait surgir « nombre » mini-boss loin de « depart » (en coop : appelé sur le serveur).
+func faire_surgir(nombre: int, depart: Vector3) -> Array[Ennemi]:
+	var surgis: Array[Ennemi] = []
 	var scenes := mini_boss.duplicate()
 	scenes.shuffle()
-	var positions := _positions_combat(nombre)
+	var positions := _positions_combat(nombre, depart)
 	for i in mini(nombre, positions.size()):
 		if scenes.is_empty():
 			break
@@ -132,15 +162,13 @@ func _lancer_combat(nombre: int, texte: String) -> void:
 		get_parent().add_child(ennemi)
 		ennemi.global_position = positions[i]
 		ennemi.reset_physics_interpolation()
-		ennemi.points_de_vie.mort.connect(_quand_adversaire_tombe)
-		adversaires_restants += 1
+		surgis.append(ennemi)
+	return surgis
 
 
 # Où ils surgissent : les points d'apparition les plus loin du joueur (dans une salle), sinon
 # en cercle autour du Parieur (bac à sable).
-func _positions_combat(nombre: int) -> Array[Vector3]:
-	var joueur := get_tree().get_first_node_in_group(&"joueur") as Node3D
-	var depart := joueur.global_position if joueur != null else global_position
+func _positions_combat(nombre: int, depart: Vector3) -> Array[Vector3]:
 	if get_parent() is Salle:
 		return (get_parent() as Salle).points_loin_de(depart, nombre)
 	var positions: Array[Vector3] = []
@@ -151,14 +179,20 @@ func _positions_combat(nombre: int) -> Array[Vector3]:
 
 func _quand_adversaire_tombe() -> void:
 	adversaires_restants -= 1
-	if adversaires_restants > 0:
-		return
+	if adversaires_restants <= 0:
+		combat_fini()
+
+
+# Les mini-boss sont tous vaincus (en coop : le serveur le dit à tous).
+func combat_fini() -> void:
+	joue_en_coop = false
 	var partie := get_tree().get_first_node_in_group(&"partie")
 	if partie != null:
 		partie.call("ouvrir_portes")
 	if taille_combat >= 3:
 		_donner_tresors(2)
-		_annoncer("Les mini-boss sont vaincus : 2 trésors pour toi !", COULEUR_GAIN)
+		var pour := "chaque joueur" if Reseau.en_coop() else "toi"
+		_annoncer("Les mini-boss sont vaincus : 2 trésors pour %s !" % pour, COULEUR_GAIN)
 		_terminer("Tu es redoutable...")
 	else:
 		etape = Etape.REVANCHE
@@ -176,6 +210,59 @@ func _donner_tresors(nombre: int) -> void:
 		get_parent().add_child(coffre)
 		var decalage_x := (i - (nombre - 1) / 2.0) * 2.5
 		coffre.global_position = global_position + Vector3(decalage_x, 0.0, 2.5)
+
+
+# Gagné sans combat : les trésors (en coop, chaque joueur reçoit les siens).
+func _gagner(nombre: int, annonce: String, fin: String) -> void:
+	_donner_tresors(nombre)
+	if not annonce.is_empty():
+		_annoncer(annonce, COULEUR_GAIN)
+	_terminer(fin)
+	if Reseau.en_coop():
+		Reseau.partager_parieur(&"tresors", nombre, annonce, fin)
+
+
+func _finir_pour_tous(fin: String) -> void:
+	_terminer(fin)
+	if Reseau.en_coop():
+		Reseau.partager_parieur(&"fin", 0, "", fin)
+
+
+# Coop : on n'avait finalement pas envie de jouer : le Parieur est libre pour les autres.
+func _liberer() -> void:
+	if joue_en_coop:
+		joue_en_coop = false
+		Reseau.reserver_parieur(false)
+
+
+# Coop : le serveur dit qui joue avec lui (« pris » faux = personne).
+func quand_reserve(a_moi: bool, pris: bool, nom_joueur: String) -> void:
+	if etape == Etape.COMBAT or etape == Etape.FINI:
+		return
+	if a_moi:
+		if not joue_en_coop:
+			joue_en_coop = true
+			_parler()
+		return
+	joue_en_coop = false
+	interaction.actif = not pris
+	if pris:
+		nom.text = "Le Parieur\n(joue avec %s)" % nom_joueur
+	else:
+		nom.text = "Le Parieur\n(une revanche ?)" if etape == Etape.REVANCHE else nom_de_base
+
+
+# Coop : ce qu'a donné le pari d'un coéquipier (« sorte » : combat, tresors ou fin).
+func appliquer_resultat(sorte: StringName, nombre: int, annonce: String, fin: String) -> void:
+	match sorte:
+		&"combat":
+			_commencer_combat(nombre, annonce)
+		&"tresors":
+			_donner_tresors(nombre)
+			_annoncer(annonce, COULEUR_GAIN)
+			_terminer(fin)
+		&"fin":
+			_terminer(fin)
 
 
 # C'est fini avec lui : on ne peut plus lui parler.

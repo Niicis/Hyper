@@ -543,6 +543,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (connexion, version, hôte, positions, relève, continuer seul). Un étage n'appelle QUE des fonctions de son étage
   ou d'en dessous (sinon Godot refuse de compiler : « Could not resolve class ReseauAllies ») ; chaque fichier
   reste sous 1000 lignes et 20 fonctions publiques.
+  Étape 324 : Parieur (`class_name Parieur`, groupe `parieurs`) en coop = un pari pour l'équipe : `_parler()` demande
+  d'abord `Reseau.reserver_parieur(true)` (serveur : `parieur_pris` par lieu) → `Parieur.quand_reserve()` chez tous ;
+  résultats partagés par `Reseau.partager_parieur(sorte, nombre, annonce, fin)` → `Parieur.appliquer_resultat()`
+  chez les autres ; « combat » : le SERVEUR fait surgir les mini-boss (`Parieur.faire_surgir(nombre, depart)`) et
+  dit quand ils sont vaincus (`_parieur_combat_fini` → `Parieur.combat_fini()`). Trésors donnés à chaque joueur.
+  `BoiteDialogue` est un `CanvasLayer` (pas un `CanvasItem`) : tester `(boite as CanvasLayer).visible`.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

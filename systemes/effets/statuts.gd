@@ -404,7 +404,9 @@ func _infliger_degats(actif: StatutActif) -> void:
 			# Une amélioration peut renforcer ce statut (ex. Fournaise : la brûlure).
 			montant *= float(joueur.multiplicateurs_statuts.get(actif.statut.tag, 1.0))
 			Statistiques.noter_degats_element(actif.element, montant)
-		porteur.call("subir_degats_statut", montant, actif.statut, actif.source)
+		# Celui qui a posé le statut a pu disparaître (un objet effacé fait planter l'appel).
+		var source: Node3D = actif.source if is_instance_valid(actif.source) else null
+		porteur.call("subir_degats_statut", montant, actif.statut, source)
 		# Un malus du joueur qui agit sur un ennemi : ses objets peuvent réagir (ex. la Sangsue).
 		if is_instance_valid(actif.source) and actif.source is Joueur and porteur is Ennemi:
 			Objet.notifier_statut_agit(actif.source as Joueur, porteur as Ennemi, actif.statut, montant)

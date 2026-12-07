@@ -448,6 +448,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Reseau._relever_les_allies` (DISTANCE/DUREE_RELEVE) → `_etre_releve` ; `Ennemi._mourir` appelle
   `Reseau.serveur_ennemi_vaincu` (xp/or/Essence à tous) ; `Reseau.serveur_renforcer_salle` (difficulté) ;
   zones d'attaque des pantins (`EnnemiDistant.menacer`, copie du `VisuelArc`) ; tirs = `ProjectileDistant`.
+  Étape 240 : pause partagée (positions envoyées avec `get_tree().paused` ; le serveur se met en pause si un
+  joueur l'est, `Reseau.joueurs_en_pause`) ; effets posés par les ennemis (`OndeDeChoc`, `ZoneMaudite`,
+  `CercleApparition` hors ennemi) repérés par `node_added` sur le serveur → `_effet_pose` les recrée sur les
+  téléphones avec `_attaque_renforcee()` (l'onde du serveur ne touche personne) : tout NOUVEL effet d'ennemi
+  qui touche le joueur doit être ajouté là ; M le Maudit : `Partie.recompenser_maudit(lieu)` (serveur →
+  `Reseau.serveur_maudit_vaincu`). Pantins : `jouer_attaque` au début de l'attaque, `mourir()`.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

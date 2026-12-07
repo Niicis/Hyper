@@ -17,6 +17,7 @@ var barre: MeshInstance3D = null
 # La zone de son attaque au sol (copie de celle du vrai), montrée quand il prépare un coup.
 var visuel_arc: VisuelArc = null
 var chemin_menace: String = ""
+var est_mort: bool = false
 
 
 static func creer(parent: Node, id: int, chemin_scene: String, lieu: Vector3) -> EnnemiDistant:
@@ -28,6 +29,8 @@ static func creer(parent: Node, id: int, chemin_scene: String, lieu: Vector3) ->
 	parent.add_child(pantin)
 	pantin.global_position = lieu
 	pantin._habiller(chemin_scene)
+	# Il apparaît dans un cercle, comme le vrai.
+	pantin.add_child(CercleApparition.creer(Color(0.9, 0.3, 0.35), 0.6))
 	return pantin
 
 
@@ -83,6 +86,9 @@ func menacer(chemin_attaque: String) -> void:
 		return
 	chemin_menace = chemin_attaque
 	var attaque := load(chemin_attaque) as Attaque if not chemin_attaque.is_empty() else null
+	# Le geste de son attaque (coup d'épée, sort, bond...), comme le vrai au début de son attaque.
+	if anime != null and attaque != null:
+		anime.jouer_attaque(attaque, 1.0)
 	if visuel_arc != null:
 		if attaque != null:
 			visuel_arc.montrer(attaque, 0.35, true)
@@ -94,8 +100,13 @@ func menacer(chemin_attaque: String) -> void:
 
 # Un coup du joueur : on l'affiche tout de suite (chiffre, micro-pause) et on l'envoie au serveur.
 func recevoir_coup(coup: Coup) -> void:
+	if est_mort:
+		return
 	if coup.degats > 0.0:
 		ChiffreDegats.afficher(self, coup.degats, Color.WHITE)
+	# Il accuse le coup (sans couper son attaque).
+	if anime != null and chemin_menace.is_empty():
+		anime.jouer_action(anime.description.anim_touche, 0.4, false)
 	if coup.source is Joueur:
 		Ressenti.quand_coup_porte(coup)
 		(coup.source as Joueur).combat.compter_coup_pour_la_speciale(coup)
@@ -103,7 +114,25 @@ func recevoir_coup(coup: Coup) -> void:
 
 
 func peut_etre_touche() -> bool:
-	return true
+	return not est_mort
+
+
+# Le serveur ne l'envoie plus : il est vaincu. Il tombe, rétrécit, puis disparaît.
+func mourir() -> void:
+	est_mort = true
+	remove_from_group(&"ennemis")
+	set_process(false)
+	if visuel_arc != null:
+		visuel_arc.cacher()
+	var animation := create_tween()
+	if anime != null:
+		anime.voiler(Color.TRANSPARENT)
+		anime.mourir()
+		animation.tween_interval(0.7)
+		animation.tween_property(anime, "scale", anime.scale * 0.01, 0.3)
+	else:
+		animation.tween_property(self, "scale", Vector3.ONE * 0.01, 0.3)
+	animation.tween_callback(queue_free)
 
 
 func _process(delta: float) -> void:

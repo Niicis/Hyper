@@ -610,8 +610,7 @@ func _partir_par_la_porte(type: TypeSalle) -> void:
 # Une seule chance par salle (chance_maudit), jamais dans la salle du boss,
 # ni dans une salle où se trouve une fontaine.
 func _le_maudit_surgit() -> bool:
-	# shortcut: pas de M le Maudit en coop tant que son combat n'est pas partagé par le serveur.
-	if maudit_tente or scene_maudit == null or type_actuel == monde.type_boss or Reseau.en_coop():
+	if maudit_tente or scene_maudit == null or type_actuel == monde.type_boss:
 		return false
 	if _salle_a_une_fontaine():
 		return false
@@ -638,6 +637,9 @@ func _lancer_maudit() -> void:
 	hud.annoncer("« M le Maudit » vous attaque !", COULEUR_MAUDIT, TAILLE_ANNONCE_MAUDIT)
 	_afficher("%s  —  M le Maudit surgit !" % _titre_salle())
 	Statistiques.noter_salle(numero_salle, false, "%s · M le Maudit" % _nom_salle())
+	# Coop : sur un téléphone, M vient du serveur (il préviendra quand il est vaincu).
+	if Reseau.ennemis_du_serveur():
+		return
 	maudit = scene_maudit.instantiate() as Ennemi
 	maudit.renforcer_vie(salle_actuelle.multiplicateur_vie * Salle.FACTEUR_VIE_BOSS)
 	maudit.multiplicateur_degats = salle_actuelle.multiplicateur_degats
@@ -650,7 +652,12 @@ func _lancer_maudit() -> void:
 
 # M est vaincu : un instant au ralenti, puis son coffre (là où il est tombé) et les portes.
 func _quand_maudit_vaincu() -> void:
-	var lieu := maudit.global_position
+	Reseau.serveur_maudit_vaincu(maudit.global_position)
+	recompenser_maudit(maudit.global_position)
+
+
+# Son butin et les portes (appelée aussi en coop par le serveur, là où il est tombé).
+func recompenser_maudit(lieu: Vector3) -> void:
 	Ressenti.ralenti_final()
 	await get_tree().create_timer(1.0).timeout
 	if joueur.est_mort or not is_instance_valid(salle_actuelle):

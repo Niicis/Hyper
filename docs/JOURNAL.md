@@ -4533,3 +4533,18 @@ or (3873). Ce long test a aussi trouvé un bug ancien du Marché noir (corrigé)
   écran, pour vérifier une partie entière sans téléphone.
 - **Un piège classique** : un héros à terre quitte le groupe « joueur ». Si on le cherche par ce groupe,
   on ne le trouve plus... et on arrête d'envoyer sa position. On le cherche donc par son nom de nœud.
+
+## Étape 240 : pause partagée, M le Maudit, ondes de choc et gestes (coop)
+
+**Ce qu'on a fait** : quand un joueur ouvre le menu ou choisit une carte, le serveur met ses ennemis en pause.
+M le Maudit peut surgir (même hasard pour tous) ; le serveur prévient quand il est vaincu. Les effets posés
+par les ennemis (onde de choc des boss, zones et éclairs de M) sont recréés sur chaque téléphone, qui
+calcule leurs coups sur son propre héros. Les pantins font leurs gestes d'attaque et tombent quand ils sont
+vaincus. Testé avec les robots : M à chaque porte sur 4 salles, ses 36 zones et 52 éclairs identiques chez
+les deux joueurs, ondes de choc reçues et encaissées, ennemis immobiles pendant la pause.
+
+**Notions apprises**
+- **Être prévenu quand un nœud apparaît** : le signal `node_added` de l'arbre de scène dit chaque nœud
+  ajouté. Le serveur s'en sert pour repérer les effets des ennemis, sans toucher au code des boss.
+- **Charger une ressource « intérieure »** : une attaque écrite DANS une scène a un chemin du genre
+  `res://boss.tscn::Resource_onde` ; `load()` sait la retrouver.

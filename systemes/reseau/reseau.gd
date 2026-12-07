@@ -13,6 +13,9 @@
 # joueur à 0 PV tombe À TERRE, un allié reste 3 s à côté pour le relever (30 % de vie) ; toute
 # l'équipe à terre = partie perdue. Chaque ennemi vaincu donne son expérience et son or à TOUS.
 # Les tirs ennemis (`ProjectileDistant`) et les zones d'attaque des pantins sont montrés.
+# Étape 240 : un joueur en pause (menu ou choix de carte) met les ennemis du serveur en pause ; les
+# effets posés par les ennemis (onde de choc, zones de M, éclairs) sont recréés sur chaque téléphone,
+# qui calcule leurs coups sur son héros (sur le serveur, l'onde ne touche personne) ; M le Maudit.
 extends Node
 
 signal etat_change(texte: String)
@@ -56,6 +59,8 @@ var partie_perdue: bool = false
 var temps_releve: Dictionary = {}
 # Serveur : défaite déjà annoncée pour cette partie.
 var defaite_annoncee: bool = false
+# Serveur : identifiant du joueur -> vrai s'il est en pause (menu ou choix de carte).
+var joueurs_en_pause: Dictionary = {}
 
 
 func _ready() -> void:
@@ -78,6 +83,7 @@ func _demarrer_serveur() -> void:
 		return
 	multiplayer.multiplayer_peer = pair
 	multiplayer.peer_connected.connect(_serveur_joueur_arrive)
+	get_tree().node_added.connect(_serveur_noeud_ajoute)
 	multiplayer.peer_disconnected.connect(_serveur_joueur_parti)
 	print("SERVEUR prêt sur le port ", PORT)
 
@@ -91,6 +97,7 @@ func _serveur_joueur_arrive(id: int) -> void:
 func _serveur_joueur_parti(id: int) -> void:
 	print("SERVEUR joueur parti : ", id)
 	arrivees.erase(id)
+	joueurs_en_pause.erase(id)
 	_serveur_annoncer_hote()
 
 
@@ -260,7 +267,7 @@ func _process(delta: float) -> void:
 	var mort: bool = joueur.get("est_mort") == true
 	var touchable: bool = joueur.has_method("peut_etre_touche") and joueur.call("peut_etre_touche")
 	_recevoir_position.rpc(joueur.global_position, joueur.rotation.y, vitesse, pseudo, _lieu(),
-		touchable, mort)
+		touchable, mort, get_tree().paused)
 	if not mort:
 		_relever_les_allies(joueur, INTERVALLE_ENVOI)
 
@@ -269,13 +276,14 @@ func _process(delta: float) -> void:
 # position perdue n'est pas grave, la suivante arrive aussitôt.
 @rpc("any_peer", "call_remote", "unreliable_ordered")
 func _recevoir_position(lieu: Vector3, angle: float, vitesse: float, nom: String, endroit: String,
-		touchable: bool, a_terre: bool) -> void:
+		touchable: bool, a_terre: bool, en_pause: bool) -> void:
 	# On ne montre que les joueurs au même endroit que nous (hub, ou même salle de la partie).
 	if endroit != _lieu():
 		return
 	var id := multiplayer.get_remote_sender_id()
 	if multiplayer.is_server():
 		_serveur_placer_doublure(id, lieu, angle, touchable, a_terre)
+		joueurs_en_pause[id] = en_pause
 		return
 	var coequipier := _coequipier(id)
 	if coequipier == null:
@@ -283,6 +291,7 @@ func _recevoir_position(lieu: Vector3, angle: float, vitesse: float, nom: String
 		coequipiers[id] = coequipier
 	coequipier.recevoir(lieu, angle, vitesse, nom if not nom.is_empty() else "Joueur %d" % (id % 1000))
 	coequipier.mettre_a_terre(a_terre)
+	coequipier.mettre_en_pause(en_pause)
 
 
 # --- Serveur : doublures des joueurs et état des ennemis --------------------------------
@@ -332,6 +341,51 @@ func serveur_ennemi_vaincu(ennemi: Ennemi) -> void:
 		_recompense.rpc(_lieu(), ennemi.experience_donnee, ennemi.or_donne, ennemi.essence_donnee)
 
 
+# Un effet posé par un ennemi apparaît sur le serveur : on le recrée sur les téléphones. L'onde de
+# choc du serveur ne touche plus personne : chaque téléphone calcule celle qui touche son héros.
+func _serveur_noeud_ajoute(noeud: Node) -> void:
+	if noeud is OndeDeChoc:
+		(noeud as OndeDeChoc).groupe_cibles = &"aucun"
+	var cercle_seul := noeud is CercleApparition and not noeud.get_parent() is Ennemi
+	if noeud is OndeDeChoc or noeud is ZoneMaudite or cercle_seul:
+		_serveur_annoncer_effet.call_deferred(noeud)
+
+
+func _serveur_annoncer_effet(noeud: Node3D) -> void:
+	if not is_instance_valid(noeud) or not noeud.is_inside_tree():
+		return
+	var d := {"lieu": noeud.global_position}
+	var sorte := ""
+	if noeud is OndeDeChoc:
+		var onde := noeud as OndeDeChoc
+		sorte = "onde"
+		d["scene"] = onde.scene_file_path
+		d["attaque"] = onde.attaque.resource_path if onde.attaque != null else ""
+		d["facteur"] = Joueur._multiplicateur_de(onde.source)
+		d["rayons"] = Vector4(onde.rayon_depart, onde.rayon_final, onde.duree, onde.epaisseur)
+	elif noeud is ZoneMaudite:
+		var zone := noeud as ZoneMaudite
+		sorte = "zone"
+		d["attaque"] = zone.attaque.resource_path if zone.attaque != null else ""
+		d["statut"] = zone.statut_ralenti.resource_path if zone.statut_ralenti != null else ""
+		d["facteur"] = Joueur._multiplicateur_de(zone.source)
+		d["rayon"] = zone.rayon
+		d["delai"] = zone.delai
+		d["couleur"] = zone.couleur
+	else:
+		var cercle := noeud as CercleApparition
+		sorte = "cercle"
+		d["couleur"] = cercle.couleur
+		d["duree"] = cercle.duree
+	_effet_pose.rpc(_lieu(), sorte, d)
+
+
+# Appelé par la partie du serveur quand M le Maudit est vaincu : son butin chez chacun.
+func serveur_maudit_vaincu(lieu: Vector3) -> void:
+	if est_serveur():
+		_maudit_vaincu.rpc(_lieu(), lieu)
+
+
 # À plusieurs, la salle est plus dure (appelé par la partie du serveur, avant add_child).
 func serveur_renforcer_salle(salle: Salle) -> void:
 	if not est_serveur():
@@ -343,10 +397,14 @@ func serveur_renforcer_salle(salle: Salle) -> void:
 
 
 func _serveur_envoyer_ennemis() -> void:
-	# shortcut: le serveur n'a personne pour fermer un écran de choix (coffre, bonus de boss) :
-	# on retire la pause aussitôt. À remplacer quand les choix seront gérés par joueur.
-	if get_tree().paused:
-		get_tree().paused = false
+	# Les ennemis s'arrêtent quand un joueur est en pause (son menu, ou un choix de carte). Les
+	# écrans de choix du héros caché du serveur, eux, ne comptent pas : personne ne les fermerait.
+	var pause_voulue := false
+	for id: int in joueurs_en_pause.keys():
+		if id in multiplayer.get_peers() and joueurs_en_pause[id]:
+			pause_voulue = true
+	if get_tree().paused != pause_voulue:
+		get_tree().paused = pause_voulue
 	var endroit := _lieu()
 	if not endroit.begins_with("partie"):
 		return
@@ -450,8 +508,12 @@ func _etat_ennemis(endroit: String, liste: Array, projectiles: Array) -> void:
 			pantins[id] = pantin
 		(pantin as EnnemiDistant).recevoir(donnees[2], float(donnees[3]), float(donnees[4]), float(donnees[5]))
 		(pantin as EnnemiDistant).menacer(str(donnees[6]))
-	# Ceux que le serveur n'envoie plus sont vaincus.
-	_retirer_absents(pantins, vus)
+	# Ceux que le serveur n'envoie plus sont vaincus : ils tombent, comme les vrais.
+	for id: int in pantins.keys():
+		if not vus.has(id):
+			if is_instance_valid(pantins[id]):
+				(pantins[id] as EnnemiDistant).mourir()
+			pantins.erase(id)
 	var tirs_vus := {}
 	for donnees: Array in projectiles:
 		var id := int(donnees[0])
@@ -470,6 +532,58 @@ func _retirer_absents(images: Dictionary, vus: Dictionary) -> void:
 			if is_instance_valid(images[id]):
 				(images[id] as Node).queue_free()
 			images.erase(id)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _effet_pose(endroit: String, sorte: String, d: Dictionary) -> void:
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	if endroit != _lieu() or partie == null:
+		return
+	var salle := partie.get("salle_actuelle") as Node3D
+	if salle == null:
+		return
+	var effet: Node3D = null
+	if sorte == "onde":
+		var scene := load(str(d["scene"])) as PackedScene
+		if scene == null:
+			return
+		var onde := scene.instantiate() as OndeDeChoc
+		onde.attaque = _attaque_renforcee(str(d["attaque"]), float(d["facteur"]))
+		var rayons := d["rayons"] as Vector4
+		onde.rayon_depart = rayons.x
+		onde.rayon_final = rayons.y
+		onde.duree = rayons.z
+		onde.epaisseur = rayons.w
+		effet = onde
+	elif sorte == "zone":
+		var zone := ZoneMaudite.new()
+		zone.attaque = _attaque_renforcee(str(d["attaque"]), float(d["facteur"]))
+		zone.statut_ralenti = load(str(d["statut"])) as Statut if not str(d["statut"]).is_empty() else null
+		zone.rayon = float(d["rayon"])
+		zone.delai = float(d["delai"])
+		zone.couleur = d["couleur"] as Color
+		effet = zone
+	else:
+		effet = CercleApparition.creer(d["couleur"] as Color, float(d["duree"]))
+	salle.add_child(effet)
+	effet.global_position = d["lieu"] as Vector3
+
+
+# Une copie de l'attaque, avec la force de l'ennemi qui l'a lancée (il n'existe que sur le serveur).
+func _attaque_renforcee(chemin: String, facteur: float) -> Attaque:
+	var attaque := load(chemin) as Attaque if not chemin.is_empty() else null
+	if attaque == null:
+		return null
+	var copie := attaque.copier()
+	copie.degats *= facteur
+	return copie
+
+
+@rpc("authority", "call_remote", "reliable")
+func _maudit_vaincu(endroit: String, lieu: Vector3) -> void:
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	if endroit == _lieu() and partie != null:
+		partie.recompenser_maudit(lieu)
 
 
 # --- Téléphone : coups reçus, à terre, relevé, récompenses ------------------------------

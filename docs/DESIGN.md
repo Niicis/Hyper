@@ -1200,6 +1200,11 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   - **Difficulté** : un peu **plus d'ennemis** ET un peu **plus de vie** selon le nombre de joueurs.
   - **Progression permanente** (Essence, déblocages, maîtrise des armes) : **chacun la sienne**, gardée sur
     son appareil.
+  - **Révisé le 07/12/2026 (après les premiers essais)** : les **portes** restent choisies par l'hôte seul
+    (pas de vote) ; **un coffre par joueur** (pas de tour de rôle) ; **M le Maudit** apparaît aussi en coop ;
+    les **ondes de choc** et autres effets des ennemis se voient **comme en solo** ; les ennemis font leurs
+    **gestes d'attaque** ; **tous les bonus** doivent marcher en coop ; quand un joueur est **en pause** (menu
+    ou choix de carte), **les ennemis s'arrêtent aussi** (remplace « le jeu continue pendant les choix »).
 
 ---
 

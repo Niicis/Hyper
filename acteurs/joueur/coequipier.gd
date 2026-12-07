@@ -49,7 +49,7 @@ func recevoir(lieu: Vector3, angle: float, nouvelle_vitesse: float, nouveau_nom:
 	sans_nouvelles = 0.0
 	nom = nouveau_nom
 	if not a_terre:
-		etiquette.text = nom
+		etiquette.text = nom + ("\n(en pause)" if en_pause else "")
 
 
 func mettre_a_terre(oui: bool) -> void:
@@ -63,6 +63,17 @@ func mettre_a_terre(oui: bool) -> void:
 			anime.est_mort = false
 			anime.arreter_action()
 	etiquette.text = nom + ("\nÀ terre : reste à côté pour le relever" if a_terre else "")
+
+
+var en_pause: bool = false
+
+
+# Un joueur en pause (menu, choix de carte) : les ennemis l'attendent ; on l'affiche sous son nom.
+func mettre_en_pause(oui: bool) -> void:
+	if oui == en_pause or a_terre:
+		return
+	en_pause = oui
+	etiquette.text = nom + ("\n(en pause)" if en_pause else "")
 
 
 # part : de 0 à 1, l'avancée de la relève (affichée au-dessus de lui).

@@ -120,6 +120,16 @@ resume = "• Coop (essai) : on peut faire une partie COMPLÈTE à plusieurs !
 • Lexique : nouvelle entrée « Coop (essai) ».
 • Correctif : le Marché noir provoquait une erreur au moment d'être placé dans la salle."
 
+[sub_resource type="Resource" id="Resource_maj_15"]
+script = ExtResource("2_mise_a_jour")
+numero = 15
+date = "07/12/2026"
+resume = "• Coop (essai) : quand un joueur est en pause (menu, ou choix d'une carte), les ennemis s'arrêtent aussi ; « (en pause) » s'affiche sous son nom.
+• M le Maudit peut surgir en coop : il apparaît chez tout le monde, et son butin arrive chez chacun quand il est vaincu.
+• Les ondes de choc des boss, les zones et les éclairs de M se voient comme en solo, et touchent ton héros.
+• Les ennemis font leurs gestes d'attaque, accusent les coups, tombent quand ils sont vaincus, et apparaissent dans un cercle.
+• Correctif : une erreur quand le lanceur d'un statut avait disparu."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13"), SubResource("Resource_maj_14")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13"), SubResource("Resource_maj_14"), SubResource("Resource_maj_15")])

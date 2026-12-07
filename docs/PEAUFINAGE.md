@@ -294,11 +294,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   (`Experience.croissance_par_niveau` = 0,1, `niveau_debut_croissance` = 13). Script d'estimation :
   `python3 outils/equilibrage/estimer_experience.py` (chiffres des mondes à mettre à jour dedans).
 
-- **Coop (étape 239), écarts avec les décisions de DESIGN.md, à reprendre** : portes choisies par l'hôte seul
-  (pas encore de vote) ; un coffre par joueur au lieu d'« à tour de rôle » ; M le Maudit coupé en coop ;
-  ondes de choc et pièges posés par les ennemis pas encore montrés sur les téléphones ; pantins sans
-  gestes d'attaque ; bonus du joueur lus via `coup.source is Joueur` (Champ électrique, Coup de grâce,
-  objets « quand un coup porte »...) sans effet sur les ennemis du serveur ; pas de pièces ni de gouttes
-  d'Essence à ramasser (gain direct) ; le serveur retire la pause tout seul (écrans de choix de son héros
-  caché) ; un écran de choix met en pause le téléphone de celui qui choisit, pendant que les ennemis
-  continuent de l'attaquer.
+- **Coop (étape 240), reste à faire** : bonus du joueur lus via `coup.source is Joueur` (Champ électrique,
+  Coup de grâce, objets « quand un coup porte », réactions élémentaires...) sans effet sur les ennemis du
+  serveur (prochaine étape) ; pas de pièces ni de gouttes d'Essence à ramasser (gain direct) ; les écrans de
+  choix du héros caché du serveur sont ignorés.

@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://nsua0dt8p7mm"]
+
+[ext_resource type="Script" uid="uid://b6l8tp7msuepd" path="res://niveaux/hub/panneau_nouveautes.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://c0b03gwd06ur5" path="res://donnees/mises_a_jour.tres" id="2_notes"]
+[ext_resource type="PackedScene" uid="uid://cujh15ywjnu4i" path="res://interface/boite_dialogue.tscn" id="3_dialogue"]
+[ext_resource type="PackedScene" uid="uid://dwh2sp260oimq" path="res://acteurs/pnj/interaction.tscn" id="4_interaction"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_panneau"]
+size = Vector3(1.9, 1.8, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bois_fonce"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.36, 0.22, 0.12, 1)
+roughness = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bois"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.58, 0.39, 0.2, 1)
+roughness = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_parchemin"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.95, 0.88, 0.7, 1)
+roughness = 0.08
+
+[sub_resource type="BoxMesh" id="BoxMesh_pied"]
+material = SubResource("StandardMaterial3D_bois_fonce")
+size = Vector3(0.14, 1.7, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_planche"]
+material = SubResource("StandardMaterial3D_bois")
+size = Vector3(1.8, 1.0, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_toit"]
+material = SubResource("StandardMaterial3D_bois_fonce")
+size = Vector3(2.1, 0.1, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_parchemin"]
+material = SubResource("StandardMaterial3D_parchemin")
+size = Vector3(1.5, 0.78, 0.02)
+
+[node name="PanneauNouveautes" type="StaticBody3D"]
+script = ExtResource("1_script")
+notes = ExtResource("2_notes")
+scene_dialogue = ExtResource("3_dialogue")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_panneau")
+
+[node name="Bois" type="Node3D" parent="."]
+
+[node name="PiedGauche" type="MeshInstance3D" parent="Bois"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.85, 0)
+mesh = SubResource("BoxMesh_pied")
+
+[node name="PiedDroit" type="MeshInstance3D" parent="Bois"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.85, 0)
+mesh = SubResource("BoxMesh_pied")
+
+[node name="Planche" type="MeshInstance3D" parent="Bois"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.08)
+mesh = SubResource("BoxMesh_planche")
+
+[node name="Toit" type="MeshInstance3D" parent="Bois"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, 0.05)
+mesh = SubResource("BoxMesh_toit")
+
+[node name="Parchemin" type="MeshInstance3D" parent="Bois"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.13)
+mesh = SubResource("BoxMesh_parchemin")
+
+[node name="Titre" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.15)
+pixel_size = 0.0035
+modulate = Color(0.3, 0.17, 0.07, 1)
+outline_size = 0
+text = "NOUVEAUTÉS
+Mise à jour"
+font_size = 44
+
+[node name="Interaction" parent="." instance=ExtResource("4_interaction")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+texte_invite = "E ou B : lire les nouveautés"

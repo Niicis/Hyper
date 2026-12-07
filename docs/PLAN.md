@@ -128,6 +128,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     vestibule) dans les 3 mondes, et 2 nouvelles arènes de boss aérées (étape 201).
   - [x] Hub agrandi et rond : clairière en ruines, statue en or du héros, un décor propre à chaque
     personnage (étape 202).
+  - [x] Statue du hub tournée vers la caméra ; panneau en bois des nouveautés devant elle (numéro et
+    résumé de chaque mise à jour, `donnees/mises_a_jour.tres`) (étape 222).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

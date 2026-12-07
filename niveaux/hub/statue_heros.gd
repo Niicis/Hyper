@@ -2,6 +2,8 @@
 # La grande statue en or du héros, au centre du hub (étape 202) : un socle de pierre à
 # plusieurs étages, et dessus le chevalier du joueur, figé l'épée levée, tout en or.
 # Le modèle est celui du héros, repeint en or (donnees/modeles/statue_heros.tres).
+# Il regarde vers le bas de l'écran (la caméra) : son support « Modele » est tourné d'un
+# demi-tour dans la scène (étape 222).
 # Quand le héros passe derrière la statue (caché à la caméra), elle devient transparente,
 # pour qu'on le voie toujours.
 class_name StatueHeros

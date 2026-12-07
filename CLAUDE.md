@@ -81,6 +81,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `ConstructeurDecor.poser(nom, place, contour, ombre)` / `boite_de(nom)` / `terminer()`. Statue au centre :
   `niveaux/hub/statue_heros.tscn` (`StatueHeros`, fiche `statue_heros.tres` = chevalier + `chevalier_or_texture.png`,
   pose figée, transparente si le héros est derrière). Nouveau PNJ du hub : lui ajouter un export et un décor.
+- **RÈGLE (demande du 07/12/2026) : à CHAQUE mise à jour (chaque demande de la personne traitée), ajouter une
+  `MiseAJour` (numéro suivant, date, résumé « • ... » de TOUT ce qui a été fait) dans `donnees/mises_a_jour.tres`**
+  (`NotesMisesAJour`). Elle s'affiche sur le panneau en bois devant la statue du hub (`niveaux/hub/panneau_nouveautes.tscn`,
+  `PanneauNouveautes`, E ou B pour lire, boutons « d'avant » / « suivante »). La statue regarde la caméra (support
+  `Modele` tourné d'un demi-tour dans `statue_heros.tscn`).
 - Hub : Voyageur D.D (`acteurs/pnj/voyageur.gd`, objets retirés : `ObjetsRetires`, filtrés dans
   `CatalogueBonus.disponibles_pour`) ; Zango le Dozo (bestiaire lu dans les `Monde` ; chaque ennemi a un
   `nom_bestiaire` : le remplir pour tout nouvel ennemi). `Attaque.categorie` (ex. &"eau") et

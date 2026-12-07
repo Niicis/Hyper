@@ -4189,3 +4189,20 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Chercher pas à pas** : on a d'abord regardé si le décor était construit (non), puis chaque étape de la
   construction (la 1re renvoyait « faux »), puis la fiche (listes vides), puis le fichier exporté lui-même
   (le mot « dalle_cassee_a » n'y était plus). Chaque essai élimine une hypothèse.
+
+## Étape 222 : la statue tournée et le panneau des nouveautés (hub)
+
+**Ce qu'on a fait**
+- La statue d'or du héros regarde maintenant vers le bas de l'écran (vers toi).
+- Devant elle, un **panneau en bois** affiche le numéro de la dernière mise à jour. En s'approchant
+  (E ou B), on lit le résumé de tout ce qui a changé, et on peut remonter aux mises à jour d'avant.
+
+**Notions apprises**
+- **Tourner un modèle** : un nœud porte le modèle (« Modele ») ; on tourne ce support d'un demi-tour
+  (180° autour de l'axe vertical). Dans le fichier de la scène, ça s'écrit avec un `Transform3D` dont
+  les nombres `1` de l'axe X et de l'axe Z deviennent `-1`.
+- **Des textes rangés dans une fiche** : chaque mise à jour est une petite ressource (`MiseAJour` :
+  numéro, date, résumé), et toutes sont dans une liste (`donnees/mises_a_jour.tres`). Pour ajouter une
+  mise à jour, on ajoute une entrée à la fiche : le panneau n'a pas besoin d'être modifié.
+- **Trier une liste** avec `sort_custom()` : on lui donne une petite fonction qui dit si `a` passe
+  avant `b` (ici : le plus grand numéro d'abord).

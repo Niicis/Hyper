@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NotesMisesAJour" format=3 uid="uid://c0b03gwd06ur5"]
+
+[ext_resource type="Script" uid="uid://sqka5iiuw8nt" path="res://systemes/progression/notes_mises_a_jour.gd" id="1_notes"]
+[ext_resource type="Script" uid="uid://dg1g4xdmpn3yk" path="res://systemes/progression/mise_a_jour.gd" id="2_mise_a_jour"]
+
+[sub_resource type="Resource" id="Resource_maj_1"]
+script = ExtResource("2_mise_a_jour")
+numero = 1
+date = "07/12/2026"
+resume = "• Hub : la statue d'or du héros regarde maintenant vers toi.
+• Hub : ce panneau des nouveautés, devant la statue."
+
+[resource]
+script = ExtResource("1_notes")
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1")])

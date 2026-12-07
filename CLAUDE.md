@@ -403,6 +403,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `partie._entrer_dans_monde()` (écran « Chargement… ») et `_changer_de_salle()` (fondu) passent par le
   `Rideau` (`interface/rideau.gd`, CanvasLayer 90 fait en code) et `_finir_le_changement()` ;
   `Salle.en_attente` retient les vagues ; `changement_en_cours` évite de partir deux fois.
+- Coop en ligne (étape 226, décisions dans DESIGN.md) : autoload `Reseau` (`systemes/reseau/reseau.gd`) :
+  le PC B lance le jeu sans écran avec `-- --serveur` (WebSocket, port `Reseau.PORT` 8910, derrière un
+  Cloudflare Tunnel https) ; les clients `Reseau.rejoindre(adresse, pseudo)` (wss, `user://coop.cfg`), section
+  « Coop (essai) » de Pause > Options (`interface/panneau_coop.gd`). Messages = `@rpc` de l'autoload (le
+  serveur les renvoie aux autres) ; héros distants dans le hub = `Coequipier` (`acteurs/joueur/coequipier.gd`).
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

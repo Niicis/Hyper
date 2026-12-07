@@ -4266,3 +4266,22 @@ d'optimiser, on mesure : sinon on risque de passer du temps sur ce qui ne ralent
   micro-pauses de `Ressenti`). Pour mesurer, on lit l'horloge réelle : `Time.get_ticks_usec()`.
 - **Une option de plus** : une variable dans l'autoload `Options`, sauvée dans `user://options.cfg`, une case
   `CheckButton` dans le menu Pause, et le signal `options_changees` pour que le compteur s'affiche ou se cache.
+
+## Étape 226 : premier essai de coop en ligne (se voir dans le hub)
+
+**Ce qu'on a fait** : le PC B fait tourner le jeu SANS ÉCRAN en « serveur » ; un tunnel Cloudflare lui donne
+une adresse https. Chaque téléphone s'y connecte (Pause > Options > Coop) et envoie 15 fois par seconde la
+position de son héros ; le serveur la renvoie aux autres, qui affichent un `Coequipier` à cet endroit.
+
+**Notions apprises**
+- **Client et serveur** : le serveur est le point de rendez-vous ; les clients (les téléphones) s'y
+  connectent. Un jeu dans Safari ne peut être que client : c'est pour ça qu'il faut le PC B.
+- **WebSocket** : une connexion qui reste ouverte entre la page web et le serveur, pour s'envoyer des
+  messages dans les deux sens. En https, l'adresse commence par `wss://`.
+- **RPC** (« appel à distance ») : une fonction marquée `@rpc` peut être appelée sur les AUTRES appareils
+  avec `.rpc(...)`. `unreliable_ordered` = rapide, sans renvoi si un message se perd (une position perdue
+  n'est pas grave : la suivante arrive aussitôt).
+- **Lisser** : les positions arrivent 15 fois par seconde, l'écran en dessine 30 à 60 ; le coéquipier glisse
+  donc vers la dernière position reçue (`lerp`) au lieu de sauter.
+- **Un tunnel** : `cloudflared` relie le PC B à Cloudflare, qui donne une adresse https publique sans
+  ouvrir de porte sur la box internet.

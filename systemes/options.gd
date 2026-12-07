@@ -4,6 +4,8 @@
 extends Node
 
 signal options_changees
+## Une autre tenue a été choisie (chez Zango) : le joueur refait son modèle 3D.
+signal tenue_changee
 
 const CHEMIN: String = "user://options.cfg"
 
@@ -18,6 +20,9 @@ var tremblement_ecran: bool = true
 # Les torches et bougies du décor éclairent vraiment autour d'elles (plus beau, mais plus
 # lourd à dessiner : à décocher si le jeu rame). Voir LueurDecor.
 var lumieres_torches: bool = true
+# La tenue du héros (étape 235) : le chemin de son fichier (donnees/tenues/*.tres) ; vide =
+# la tenue de base. Choisie gratuitement chez Zango le Dozo, onglet « Sapologie ».
+var tenue: String = ""
 
 
 func _ready() -> void:
@@ -48,6 +53,12 @@ func definir_lumieres_torches(active: bool) -> void:
 	options_changees.emit()
 
 
+func definir_tenue(chemin: String) -> void:
+	tenue = chemin
+	sauvegarder()
+	tenue_changee.emit()
+
+
 func charger() -> void:
 	var fichier := ConfigFile.new()
 	if fichier.load(CHEMIN) != OK:
@@ -57,6 +68,7 @@ func charger() -> void:
 	visee_auto_sorts = bool(fichier.get_value("commandes", "visee_auto_sorts", visee_auto_sorts))
 	tremblement_ecran = bool(fichier.get_value("affichage", "tremblement_ecran", tremblement_ecran))
 	lumieres_torches = bool(fichier.get_value("affichage", "lumieres_torches", lumieres_torches))
+	tenue = str(fichier.get_value("apparence", "tenue", tenue))
 
 
 func sauvegarder() -> void:
@@ -65,4 +77,5 @@ func sauvegarder() -> void:
 	fichier.set_value("commandes", "visee_auto_sorts", visee_auto_sorts)
 	fichier.set_value("affichage", "tremblement_ecran", tremblement_ecran)
 	fichier.set_value("affichage", "lumieres_torches", lumieres_torches)
+	fichier.set_value("apparence", "tenue", tenue)
 	fichier.save(CHEMIN)

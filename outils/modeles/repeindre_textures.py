@@ -188,3 +188,78 @@ repeindre('mage_texture.png', 'mage_concentration_texture.png', {
     (6, 2): ((0.10, 0.60, 0.95), (0.60, 0.95, 1.00)),   # pierre du bâton -> bleu ciel
     (2, 0): ((0.10, 0.55, 1.00), (0.55, 0.90, 1.00)),   # yeux -> bleus, lumineux
 })
+
+# Les 5 tenues du héros (étape 235, choisies chez Zango, onglet « Sapologie ») : le même
+# chevalier, d'autres couleurs. Les pièces d'armure (casque, cape, bouclier) et les ornements
+# sur la tête sont dans les fiches donnees/modeles/chevalier_*.tres et construire_tenues.py.
+# Paladin d'ivoire : armure ivoire et or, cape et blason bleu roi.
+repeindre('chevalier_texture.png', 'chevalier_ivoire_texture.png', {
+    (3, 0): ((0.62, 0.58, 0.50), (1.00, 0.97, 0.88)),   # armure (acier)
+    (7, 0): ((0.50, 0.36, 0.10), (0.95, 0.80, 0.40)),   # armure sombre
+    (4, 0): ((0.42, 0.30, 0.08), (0.85, 0.70, 0.32)),
+    (7, 1): ((0.45, 0.32, 0.08), (0.85, 0.70, 0.32)),
+    (2, 1): ((0.55, 0.50, 0.42), (0.90, 0.86, 0.76)),
+    (6, 0): ((0.40, 0.28, 0.16), (0.72, 0.56, 0.36)),   # cuir
+    (0, 1): ((0.06, 0.10, 0.35), (0.22, 0.38, 0.85)),   # cape
+    (1, 1): ((0.70, 0.52, 0.12), (1.00, 0.90, 0.50)),   # tabard
+    (3, 1): ((0.55, 0.56, 0.60), (0.97, 0.97, 1.00)),   # épée et bouclier
+    (5, 1): ((0.55, 0.38, 0.06), (1.00, 0.84, 0.36)),   # poignée, bord du bouclier
+    (6, 1): ((0.08, 0.14, 0.45), (0.25, 0.42, 0.90)),   # blason
+})
+# Chef de clan : fer sombre, fourrure et cuir bruns, cape vert mousse (casque à cornes).
+repeindre('chevalier_texture.png', 'chevalier_clan_texture.png', {
+    (3, 0): ((0.16, 0.17, 0.19), (0.50, 0.52, 0.55)),   # armure (acier)
+    (7, 0): ((0.18, 0.11, 0.06), (0.45, 0.30, 0.18)),   # armure sombre
+    (4, 0): ((0.18, 0.11, 0.06), (0.45, 0.30, 0.18)),
+    (7, 1): ((0.18, 0.11, 0.06), (0.45, 0.30, 0.18)),
+    (2, 1): ((0.22, 0.15, 0.09), (0.50, 0.36, 0.22)),
+    (6, 0): ((0.30, 0.14, 0.06), (0.62, 0.34, 0.16)),   # cuir
+    (0, 1): ((0.08, 0.18, 0.06), (0.30, 0.48, 0.20)),   # cape
+    (1, 1): ((0.55, 0.45, 0.25), (0.85, 0.75, 0.50)),   # tabard
+    (3, 1): ((0.25, 0.26, 0.28), (0.62, 0.64, 0.66)),   # épée et bouclier
+    (5, 1): ((0.22, 0.12, 0.06), (0.48, 0.30, 0.16)),   # poignée, bord du bouclier
+    (6, 1): ((0.08, 0.20, 0.08), (0.26, 0.46, 0.22)),   # blason
+})
+# Nomade des sables : armure couleur de sable, terre cuite et turquoise, laiton (sans cape).
+repeindre('chevalier_texture.png', 'chevalier_sables_texture.png', {
+    (3, 0): ((0.55, 0.44, 0.28), (0.95, 0.86, 0.66)),   # armure (acier)
+    (7, 0): ((0.40, 0.16, 0.08), (0.78, 0.42, 0.24)),   # armure sombre
+    (4, 0): ((0.40, 0.16, 0.08), (0.78, 0.42, 0.24)),
+    (7, 1): ((0.40, 0.16, 0.08), (0.78, 0.42, 0.24)),
+    (2, 1): ((0.40, 0.16, 0.08), (0.78, 0.42, 0.24)),
+    (6, 0): ((0.36, 0.22, 0.10), (0.68, 0.48, 0.28)),   # cuir
+    (0, 1): ((0.02, 0.32, 0.34), (0.20, 0.75, 0.72)),   # cape
+    (1, 1): ((0.10, 0.50, 0.50), (0.50, 0.90, 0.85)),   # tabard
+    (3, 1): ((0.48, 0.36, 0.14), (0.92, 0.80, 0.48)),   # épée et bouclier
+    (5, 1): ((0.02, 0.36, 0.38), (0.25, 0.78, 0.75)),   # poignée, bord du bouclier
+    (6, 1): ((0.42, 0.16, 0.08), (0.80, 0.42, 0.22)),   # blason
+})
+# Légionnaire de bronze : armure de bronze, cape et crête cramoisies, tabard crème.
+repeindre('chevalier_texture.png', 'chevalier_bronze_texture.png', {
+    (3, 0): ((0.36, 0.20, 0.07), (0.92, 0.62, 0.30)),   # armure (acier)
+    (7, 0): ((0.22, 0.12, 0.05), (0.55, 0.34, 0.14)),   # armure sombre
+    (4, 0): ((0.22, 0.12, 0.05), (0.55, 0.34, 0.14)),
+    (7, 1): ((0.22, 0.12, 0.05), (0.55, 0.34, 0.14)),
+    (2, 1): ((0.30, 0.17, 0.06), (0.70, 0.45, 0.20)),
+    (6, 0): ((0.24, 0.12, 0.06), (0.52, 0.30, 0.14)),   # cuir
+    (0, 1): ((0.32, 0.03, 0.05), (0.80, 0.12, 0.14)),   # cape
+    (1, 1): ((0.70, 0.64, 0.52), (0.98, 0.95, 0.86)),   # tabard
+    (3, 1): ((0.40, 0.22, 0.08), (0.95, 0.66, 0.32)),   # épée et bouclier
+    (5, 1): ((0.30, 0.03, 0.05), (0.70, 0.10, 0.12)),   # poignée, bord du bouclier
+    (6, 1): ((0.32, 0.03, 0.05), (0.78, 0.12, 0.14)),   # blason
+})
+# Prince de la nuit : acier bleu nuit, cape violette, argent ; tête nue aux cheveux sombres.
+repeindre('chevalier_texture.png', 'chevalier_nuit_texture.png', {
+    (3, 0): ((0.08, 0.10, 0.20), (0.36, 0.42, 0.62)),   # armure (acier)
+    (7, 0): ((0.05, 0.06, 0.12), (0.20, 0.22, 0.36)),   # armure sombre
+    (4, 0): ((0.05, 0.06, 0.12), (0.20, 0.22, 0.36)),
+    (7, 1): ((0.05, 0.06, 0.12), (0.20, 0.22, 0.36)),
+    (2, 1): ((0.07, 0.08, 0.16), (0.28, 0.30, 0.46)),
+    (6, 0): ((0.12, 0.06, 0.16), (0.32, 0.20, 0.40)),   # cuir
+    (0, 1): ((0.16, 0.04, 0.30), (0.50, 0.22, 0.80)),   # cape
+    (1, 1): ((0.60, 0.62, 0.70), (0.95, 0.96, 1.00)),   # tabard
+    (3, 1): ((0.55, 0.58, 0.68), (0.95, 0.97, 1.00)),   # épée et bouclier
+    (5, 1): ((0.18, 0.06, 0.32), (0.52, 0.26, 0.80)),   # poignée, bord du bouclier
+    (6, 1): ((0.30, 0.12, 0.50), (0.70, 0.48, 0.95)),   # blason
+    (1, 0): ((0.05, 0.05, 0.10), (0.22, 0.22, 0.34)),   # cheveux
+})

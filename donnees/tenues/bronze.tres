@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Tenue" format=3 uid="uid://eupkco2fqwyk"]
+
+[ext_resource type="Script" uid="uid://dj4mwusgr5ms8" path="res://systemes/visuel/tenue.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bbud60yi1tspc" path="res://donnees/modeles/chevalier_bronze.tres" id="2_modele"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Légionnaire de bronze"
+icone = "⚔"
+description = "Armure de bronze, tabard crème, cape cramoisie, grand bouclier carré et crête rouge sur le casque."
+modele = ExtResource("2_modele")

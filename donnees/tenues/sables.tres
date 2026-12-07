@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Tenue" format=3 uid="uid://b74dpp1dvxre5"]
+
+[ext_resource type="Script" uid="uid://dj4mwusgr5ms8" path="res://systemes/visuel/tenue.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bvkkaagdp3trf" path="res://donnees/modeles/chevalier_sables.tres" id="2_modele"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Nomade des sables"
+icone = "🪶"
+description = "Armure couleur de sable, terre cuite et turquoise, sans cape ; bouclier carré et longue plume turquoise."
+modele = ExtResource("2_modele")

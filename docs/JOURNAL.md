@@ -4445,3 +4445,27 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Parcourir un groupe** : `get_tree().get_nodes_in_group(&"allies")` donne tous les alliés présents ;
   `as Buddy` vérifie que c'est bien un Buddy (sinon on obtient `null` et on passe au suivant).
 
+## Étape 235 : 5 tenues et la Sapologie de Zango
+
+**Ce qu'on a fait**
+- **5 nouvelles tenues** pour le héros (le même chevalier, avec ses animations et son épée) : ✨ Paladin
+  d'ivoire, 🪓 Chef de clan, 🪶 Nomade des sables, ⚔ Légionnaire de bronze, 🌙 Prince de la nuit. Chacune a ses
+  couleurs, et son armure change : casque ou tête nue, cape ou non, forme du bouclier, et un ornement sur la tête
+  (auréole, cornes, plume, crête, couronne).
+- **Zango le Dozo** a deux onglets : 📜 Bestiaire (comme avant) et ✨ **Sapologie**, où l'on change de tenue
+  gratuitement. Le choix est sauvegardé et gardé en partie.
+
+**Notions apprises**
+- **Repeindre une texture** : l'image des couleurs du chevalier est une grille de 8 × 4 cases, une couleur par
+  case (armure, cape, cuir...). Un petit programme remplace la couleur de certaines cases en gardant le dégradé
+  (les reliefs) : même modèle, autre allure, sans toucher au modèle 3D.
+- **Cacher des morceaux d'un modèle** : le fichier du chevalier contient plusieurs boucliers, un casque et une
+  cape. La fiche du modèle (`objets_caches`) dit lesquels cacher : tête nue = cacher le casque.
+- **Fabriquer une forme en code** : les cornes, la plume ou l'auréole sont des « tubes » qui suivent un chemin de
+  points, avec un rayon qui diminue jusqu'à la pointe. On les « accroche » à l'os de la tête (`BoneAttachment3D`) :
+  elles suivent la tête quand le chevalier bouge.
+- **Un signal pour prévenir** : quand on choisit une tenue, les réglages (`Options`) envoient le signal
+  `tenue_changee` ; le joueur l'écoute et refait son modèle. Zango n'a pas besoin de connaître le joueur.
+- **Faire d'abord, défaire ensuite** : le nouveau modèle est créé AVANT de jeter l'ancien ; si le nouveau ne se
+  charge pas, on garde l'ancien (rien ne casse).
+

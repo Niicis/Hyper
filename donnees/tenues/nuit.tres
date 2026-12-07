@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Tenue" format=3 uid="uid://dpabsjg5mbrxq"]
+
+[ext_resource type="Script" uid="uid://dj4mwusgr5ms8" path="res://systemes/visuel/tenue.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://8h56dybve6tr" path="res://donnees/modeles/chevalier_nuit.tres" id="2_modele"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Prince de la nuit"
+icone = "🌙"
+description = "Acier bleu nuit, cape violette, bouclier à pointes ; tête nue et couronne d'argent."
+modele = ExtResource("2_modele")

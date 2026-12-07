@@ -51,7 +51,9 @@ resume = "• Vent arrière : proposé après Combo de vent ET le niveau 2 de ve
 script = ExtResource("2_mise_a_jour")
 numero = 4
 date = "07/12/2026"
-resume = "• 🌟 Fouet de l'Osa : son bonus (7 s de vitesse, vitesse d'attaque et dégâts) et son soin (10 % de la vie maximum de chacun) vont aussi à tous tes alliés présents (Buddy). Quand Buddy Agilité le lance, il te soigne aussi."
+resume = "• 🌟 Fouet de l'Osa : son bonus (7 s de vitesse, vitesse d'attaque et dégâts) et son soin (10 % de la vie maximum de chacun) vont aussi à tous tes alliés présents (Buddy). Quand Buddy Agilité le lance, il te soigne aussi.
+• ✨ Nouveau chez Zango le Dozo : l'onglet Sapologie. Change de tenue gratuitement, quand tu veux (ton choix est gardé).
+• 5 nouvelles tenues pour le héros : ✨ Paladin d'ivoire (auréole), 🪓 Chef de clan (casque à cornes), 🪶 Nomade des sables (plume, sans cape), ⚔ Légionnaire de bronze (crête rouge), 🌙 Prince de la nuit (tête nue et couronne)."
 
 [resource]
 script = ExtResource("1_notes")

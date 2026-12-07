@@ -347,6 +347,24 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   créatures qu'ils invoquent), plus une page **« Partout »** (M le Maudit). Les PV affichés tiennent compte du
   multiplicateur du monde (pas des +5 % par salle). La liste est lue dans les mondes : un nouvel ennemi y
   apparaît tout seul (il faut seulement lui donner un « Nom Bestiaire »).
+- **Sapologie** (étape 235, demande du 07/12/2026) : Zango a maintenant **deux onglets** (deux boutons sur sa
+  première page) : **📜 Bestiaire** et **✨ Sapologie**. Dans la Sapologie, on change de **tenue**, **gratuitement**
+  et quand on veut ; le choix est **sauvegardé** (réglages, `Options.tenue`) et gardé en partie. Choix du
+  07/12/2026 : **« 5 chevaliers »** (le même chevalier, mêmes animations et même épée, repeint, avec une armure
+  qui change : casque ou tête nue, cape ou non, forme du bouclier, ornement sur la tête) et **« thèmes libres »**
+  (pas liés aux éléments). La tenue de départ reste.
+
+  | Tenue | Couleurs | Armure |
+  |---|---|---|
+  | 🛡 Chevalier d'acier (départ) | acier, cape rouge | casque, cape, bouclier rond |
+  | ✨ Paladin d'ivoire | ivoire et or, cape et blason bleu roi | casque + **auréole d'or**, cape, bouclier à blason |
+  | 🪓 Chef de clan | fer sombre, fourrure et cuir bruns, cape vert mousse | casque + **cornes**, cape, bouclier rond |
+  | 🪶 Nomade des sables | sable, terre cuite, turquoise, laiton | casque + **longue plume turquoise**, **sans cape**, bouclier carré |
+  | ⚔ Légionnaire de bronze | bronze, tabard crème, cape cramoisie | casque + **crête rouge**, cape, grand bouclier carré |
+  | 🌙 Prince de la nuit | acier bleu nuit, cape violette, argent | **tête nue** (cheveux sombres) + **couronne d'argent**, cape, bouclier à pointes |
+
+  Le noir à cape rouge reste au Frère de sang. Les tenues ne changent **rien au jeu** (seulement l'allure).
+  Fichiers : `Tenue` (`donnees/tenues/*.tres`), catalogue `donnees/tenues/catalogue.tres` (ordre de la page).
 
 ### Or, Shopper et trésors
 - L'écran de choix (niveau, trésor, boutique) n'accepte un choix qu'**après 0,7 s** (les cartes

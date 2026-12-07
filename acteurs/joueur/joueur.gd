@@ -125,6 +125,9 @@ var dernier_rappel_anti_soin: int = -100000
 var materiau := StandardMaterial3D.new()
 # Le modèle 3D animé (null = on garde la capsule), et s'il roulait à l'image d'avant.
 var modele_anime: ModeleAnime = null
+# La fiche du modèle écrite dans la scène (la tenue de base) ; « modele » devient celle de la
+# tenue choisie chez Zango (étape 235).
+var modele_de_base: DescriptionModele = null
 var roulait: bool = false
 
 @onready var points_de_vie: PointsDeVie = $PointsDeVie
@@ -541,6 +544,9 @@ func _mourir() -> void:
 # Le modèle 3D animé du héros : il remplace la capsule (cachée). S'il ne se charge pas,
 # on garde la capsule : le jeu marche quand même.
 func _creer_modele() -> void:
+	# La tenue choisie chez Zango (étape 235) : sa fiche remplace celle de base.
+	modele_de_base = modele
+	modele = Tenue.modele_choisi(modele_de_base)
 	modele_anime = ModeleAnime.creer(self, modele)
 	if modele_anime == null:
 		return
@@ -550,6 +556,28 @@ func _creer_modele() -> void:
 	combat.arme_chargee.connect(_quand_arme_chargee)
 	combat.attaque_lancee.connect(_quand_attaque_lancee)
 	lanceur_sort.sort_lance.connect(_quand_sort_lance)
+	Options.tenue_changee.connect(_changer_de_tenue)
+
+
+# Une autre tenue vient d'être choisie (chez Zango) : on refait le modèle 3D avec sa fiche.
+# Le nouveau modèle est fait d'abord : s'il ne se charge pas, on garde l'ancien.
+func _changer_de_tenue() -> void:
+	var fiche := Tenue.modele_choisi(modele_de_base)
+	if fiche == modele or modele_anime == null:
+		return
+	var nouveau := ModeleAnime.creer(self, fiche)
+	if nouveau == null:
+		return
+	remove_child(modele_anime)
+	modele_anime.queue_free()
+	nouveau.name = "Modele"
+	modele = fiche
+	modele_anime = nouveau
+	_quand_arme_chargee(combat.arme)
+	# Le jeu est en pause (boîte de dialogue de Zango) : on fait avancer un peu l'animation de
+	# repos, pour ne pas montrer le chevalier immobile, bras écartés, derrière la boîte.
+	if nouveau.lecteur != null:
+		nouveau.lecteur.advance(0.5)
 
 
 # Les animations du modèle, à chaque image : roulade, déplacements, et un voile de couleur

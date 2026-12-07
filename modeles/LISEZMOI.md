@@ -33,6 +33,13 @@
     `.import` ont `meshes/ensure_tangents=false` (sinon Godot affiche « UVs are required to generate
     tangents »).
 
+- `tenues/` (étape 235) : les ornements des tenues du héros, faits en code par
+  `outils/modeles/construire_tenues.py` (aucun téléchargement) et posés sur la tête du chevalier par la
+  fiche (`objet_tete`, os `head`) : `aureole.glb`, `cornes.glb`, `plumet.glb`, `crete.glb`, `couronne.glb`.
+  Sans image (couleurs dans les matériaux) : `.import` avec `meshes/ensure_tangents=false`. Les couleurs
+  des tenues sont des textures repeintes du chevalier (`kaykit/chevalier_<tenue>_texture.png`,
+  `outils/modeles/repeindre_textures.py`).
+
 Ces modèles sont provisoires : ils seront remplacés par ceux faits dans Blender.
 
 ### Les pièces du décor (étape 185)

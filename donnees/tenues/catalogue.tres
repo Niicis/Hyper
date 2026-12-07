@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CatalogueTenues" format=3 uid="uid://dvcgpm6l6vxdr"]
+
+[ext_resource type="Script" uid="uid://cxbloucbjya7x" path="res://systemes/visuel/catalogue_tenues.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dj4mwusgr5ms8" path="res://systemes/visuel/tenue.gd" id="2_tenue"]
+[ext_resource type="Resource" uid="uid://dmww4hij3fq2o" path="res://donnees/tenues/acier.tres" id="3_acier"]
+[ext_resource type="Resource" uid="uid://bq1p4dk26l4yp" path="res://donnees/tenues/ivoire.tres" id="4_ivoire"]
+[ext_resource type="Resource" uid="uid://ckkwp25kdou2s" path="res://donnees/tenues/clan.tres" id="5_clan"]
+[ext_resource type="Resource" uid="uid://b74dpp1dvxre5" path="res://donnees/tenues/sables.tres" id="6_sables"]
+[ext_resource type="Resource" uid="uid://eupkco2fqwyk" path="res://donnees/tenues/bronze.tres" id="7_bronze"]
+[ext_resource type="Resource" uid="uid://dpabsjg5mbrxq" path="res://donnees/tenues/nuit.tres" id="8_nuit"]
+
+[resource]
+script = ExtResource("1_script")
+tenues = Array[ExtResource("2_tenue")]([ExtResource("3_acier"), ExtResource("4_ivoire"), ExtResource("5_clan"), ExtResource("6_sables"), ExtResource("7_bronze"), ExtResource("8_nuit")])

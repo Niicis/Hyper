@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Tenue" format=3 uid="uid://ckkwp25kdou2s"]
+
+[ext_resource type="Script" uid="uid://dj4mwusgr5ms8" path="res://systemes/visuel/tenue.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://be5v2efi78btj" path="res://donnees/modeles/chevalier_clan.tres" id="2_modele"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Chef de clan"
+icone = "🪓"
+description = "Fer sombre, fourrure et cuir, cape vert mousse, bouclier rond et casque à cornes."
+modele = ExtResource("2_modele")

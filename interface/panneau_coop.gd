@@ -32,7 +32,20 @@ func _champ(indication: String, valeur: String) -> LineEdit:
 	champ.placeholder_text = indication
 	champ.text = valeur
 	add_child(champ)
+	# Sur la version web, Safari n'ouvre pas le clavier du téléphone pour un champ de Godot :
+	# on demande donc le texte avec la petite fenêtre du navigateur (prompt).
+	if OS.has_feature("web"):
+		champ.focus_entered.connect(_demander_au_navigateur.bind(champ, indication))
 	return champ
+
+
+func _demander_au_navigateur(champ: LineEdit, indication: String) -> void:
+	champ.release_focus()
+	var code := "prompt(%s, %s)" % [JSON.stringify(indication), JSON.stringify(champ.text)]
+	var reponse: Variant = JavaScriptBridge.eval(code)
+	# « Annuler » renvoie null : on garde alors l'ancien texte.
+	if reponse is String:
+		champ.text = reponse
 
 
 func _quand_bouton_appuye() -> void:

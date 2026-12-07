@@ -24,6 +24,12 @@ numero = 3
 date = "07/12/2026"
 resume = "• Premier essai de COOP en ligne : dans Pause > Options, section « Coop (essai) », entre ton pseudo et l'adresse du relais, puis « Rejoindre ». Les autres joueurs connectés apparaissent dans le hub (un chevalier avec leur pseudo au-dessus) et tu les vois se déplacer. Pour l'instant, seulement dans le hub : la partie à plusieurs viendra ensuite."
 
+[sub_resource type="Resource" id="Resource_maj_4"]
+script = ExtResource("2_mise_a_jour")
+numero = 4
+date = "07/12/2026"
+resume = "• Coop (essai) sur téléphone : toucher le champ du pseudo ou de l'adresse ouvre maintenant une petite fenêtre du navigateur avec le clavier du téléphone."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4")])

@@ -44,9 +44,10 @@ const DUREE_OUVERTURE_MONDE: float = 0.4
 ## Les PV des ennemis augmentent de ce pourcentage (0,05 = 5 %) pour chaque salle déjà traversée
 ## depuis le début de la partie (en plus du multiplicateur du monde). Pas les boss.
 @export var bonus_vie_par_salle: float = 0.05
-## Les dégâts des ennemis augmentent de ce pourcentage (0,02 = 2 %) pour chaque salle déjà
-## traversée (boss compris) : une hausse très progressive (20e salle : +40 %).
-@export var bonus_degats_par_salle: float = 0.02
+## Les dégâts des ennemis augmentent de ce pourcentage (0,03 = 3 %) pour chaque salle déjà
+## traversée (boss compris) : une hausse progressive (20e salle : +60 %, 40e : +120 %).
+## Étape 236 (demande du 07/12/2026) : 3 % au lieu de 2 %. Zango le dit dans son bestiaire.
+@export var bonus_degats_par_salle: float = 0.03
 ## Un ennemi de plus par vague toutes les « N » salles traversées (0 = jamais). Pas chez les boss.
 @export var salles_par_ennemi_en_plus: int = 4
 @export_group("")

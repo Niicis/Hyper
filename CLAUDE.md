@@ -352,7 +352,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Kirin (refait à l'étape 216) : `AmeliorationKirin` (réglages seuls ; Kirin 2 = même classe aux réglages plus
   forts : la DERNIÈRE carte prise règle le nuage), `appliquer()` ajoute au joueur le nœud `NuageKirin`
   (`acteurs/effets/nuage_kirin.gd`, `top_level`, `NuageKirin.de(joueur)`, états PRET / FORMATION / DISSIPATION /
-  ATTENTE). Une `OrbeEau` demande `accueillir_orbe()` dans son `_ready()` (place gardée : `orbes_en_vol`), vole
+  ATTENTE ; étape 236 : transparent sans contour, `DECALAGE_PORTRAIT` si `Ecran.portrait`, pluie = `soin_pluie`
+  toutes les `intervalle_pluie` s). Une `OrbeEau` demande `accueillir_orbe()` dans son `_ready()` (place gardée : `orbes_en_vol`), vole
   (`OrbeEau.nuage` non nul), puis `recevoir_orbe()` (ou `orbe_perdue()` si elle disparaît en route) ; une orbe
   en vol n'est ni ramassée, ni capturée (Typhon), ni explosée. Foudroiement : `donnees/attaques/foudroiement.tres`
   (dégâts remplacés par `degats_foudroiement`), sur l'ennemi qui a le plus de voisins dans `rayon_foudroiement`.

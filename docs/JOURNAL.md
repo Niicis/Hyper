@@ -4469,3 +4469,24 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Faire d'abord, défaire ensuite** : le nouveau modèle est créé AVANT de jeter l'ancien ; si le nouveau ne se
   charge pas, on garde l'ancien (rien ne casse).
 
+## Étape 236 : le nuage de Kirin plus discret, des ennemis qui frappent plus fort
+
+**Ce qu'on a fait**
+- Le **nuage de Kirin** est un peu **transparent** : on voit le terrain à travers. Il flotte **plus haut**
+  (8 m au lieu de 5,5 m sur un téléphone debout, et un peu plus vers le haut de l'écran ; 6 m sur un écran large).
+- Ses **dégâts et ses soins sont divisés par 2** : foudroiements de 100 dégâts (150 avec Kirin 2) ; la pluie
+  soigne 5 PV toutes les 2 secondes (10 PV avec Kirin 2).
+- Les **dégâts de tous les ennemis** montent de **3 % par salle traversée** (au lieu de 2 %) : rien ne change au
+  début, mais l'écart grandit à mesure qu'on avance (20e salle : +60 % au lieu de +40 %).
+
+**Notions apprises**
+- **La transparence** : la 4e valeur d'une couleur (`Color(r, g, b, a)`), « alpha », dit à quel point elle
+  cache ce qui est derrière (1 = opaque, 0 = invisible). Il faut aussi dire au matériau de la prendre en compte
+  (`transparency = TRANSPARENCY_ALPHA`).
+- **Pourquoi enlever le contour** : le contour du style toon est une coque noire un peu plus grosse, dessinée
+  derrière la forme. À travers un nuage transparent, on verrait cette coque noire : on la retire pour ce nuage.
+- **Où est-ce que ça tombe à l'écran ?** Téléphone debout, la caméra regarde plus vers le bas et voit bien plus
+  haut que sur un écran large. Une même hauteur ne donne donc pas la même place à l'écran : le nuage a deux
+  places (`DECALAGE` et `DECALAGE_PORTRAIT`), choisies avec `Ecran.portrait`.
+- **Afficher un nombre rond** : 2,5 PV par seconde s'afficherait « 3 ». On soigne plutôt 5 PV toutes les
+  2 secondes (`soin_pluie` + `intervalle_pluie`) : même total, chiffre juste.

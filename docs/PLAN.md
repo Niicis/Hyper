@@ -149,6 +149,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Piliers du Glacier en colonnes gelées plus hautes ; fontaines de soin plus belles (étape 233).
   - [x] Fouet de l'Osa : bonus et soin aussi pour tous les alliés présents (étape 234).
   - [x] 5 nouvelles tenues du héros et onglet « Sapologie » chez Zango pour en changer gratuitement (étape 235).
+  - [x] Nuage de Kirin un peu transparent et plus haut ; ses dégâts et ses soins divisés par 2 ; dégâts des
+    ennemis +3 % par salle traversée au lieu de +2 % (étape 236).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

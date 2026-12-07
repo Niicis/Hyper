@@ -53,7 +53,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "La difficulté"
 icone = ""
-texte = "Chaque salle traversée donne +5 % de PV aux ennemis et +2 % à leurs dégâts (boss compris), et un ennemi de plus par vague toutes les 4 salles. Tous les ennemis ont 10 % de PV en plus, et les boss (mini-boss et M le Maudit compris) 20 % de plus. Les PV des ennemis sont aussi multipliés selon le monde (× 1,5 au Glacier, × 2 dans la Crypte), tout comme l'expérience qu'ils donnent (× 1,5 au Glacier, × 2 dans la Crypte)."
+texte = "Chaque salle traversée donne +5 % de PV aux ennemis et +3 % à leurs dégâts (boss compris), et un ennemi de plus par vague toutes les 4 salles. Tous les ennemis ont 10 % de PV en plus, et les boss (mini-boss et M le Maudit compris) 20 % de plus. Les PV des ennemis sont aussi multipliés selon le monde (× 1,5 au Glacier, × 2 dans la Crypte), tout comme l'expérience qu'ils donnent (× 1,5 au Glacier, × 2 dans la Crypte)."
 
 [sub_resource type="Resource" id="Entree_6"]
 script = ExtResource("2_entree")
@@ -412,14 +412,14 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Kirin"
 icone = "🐉"
-texte = "1re carte des 💧⚡ Aquafulgur (proposée seule). Tes orbes d'eau s'envolent et forment au-dessus de toi un énorme NUAGE NOIR, qui te suit et grossit avec chaque orbe (35 au plus ; le nombre est écrit au milieu). Dès 10 orbes, il PLEUT : +5 PV par seconde jusqu'à la fin du nuage. À 15 orbes, puis à 20, 25, 30 et 35, le nuage FOUDROIE : un gros éclair bleu tombe là où il touchera le plus d'ennemis, 200 dégâts et 1 charge de foudre à chaque ennemi de la zone (s'il n'y a personne, il attend le prochain ennemi). Après son 5e foudroiement, il se dissipe. Un nouveau nuage ne peut se former que 30 s plus tard : en attendant, tes orbes d'eau restent au sol, normales."
+texte = "1re carte des 💧⚡ Aquafulgur (proposée seule). Tes orbes d'eau s'envolent et forment au-dessus de toi un énorme NUAGE NOIR, qui te suit et grossit avec chaque orbe (35 au plus ; le nombre est écrit au milieu). Dès 10 orbes, il PLEUT : +5 PV toutes les 2 secondes jusqu'à la fin du nuage. À 15 orbes, puis à 20, 25, 30 et 35, le nuage FOUDROIE : un gros éclair bleu tombe là où il touchera le plus d'ennemis, 100 dégâts et 1 charge de foudre à chaque ennemi de la zone (s'il n'y a personne, il attend le prochain ennemi). Après son 5e foudroiement, il se dissipe. Un nouveau nuage ne peut se former que 30 s plus tard : en attendant, tes orbes d'eau restent au sol, normales."
 
 [sub_resource type="Resource" id="Entree_56"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Kirin 2"
 icone = "🐉"
-texte = "2e carte des 💧⚡ Aquafulgur (après Kirin, proposée seule). Ton nuage de Kirin devient plus grand et plus fort : il peut contenir 50 orbes au lieu de 35, donc il foudroie 8 fois (à 15, 20, 25, 30, 35, 40, 45 et 50 orbes) avant de se dissiper. Ses foudroiements font 300 dégâts (au lieu de 200) et sa pluie soigne 10 PV par seconde (au lieu de 5)."
+texte = "2e carte des 💧⚡ Aquafulgur (après Kirin, proposée seule). Ton nuage de Kirin devient plus grand et plus fort : il peut contenir 50 orbes au lieu de 35, donc il foudroie 8 fois (à 15, 20, 25, 30, 35, 40, 45 et 50 orbes) avant de se dissiper. Ses foudroiements font 150 dégâts (au lieu de 100) et sa pluie soigne 10 PV toutes les 2 secondes (au lieu de 5)."
 
 [sub_resource type="Resource" id="Entree_51"]
 script = ExtResource("2_entree")

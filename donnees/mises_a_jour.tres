@@ -55,6 +55,14 @@ resume = "• 🌟 Fouet de l'Osa : son bonus (7 s de vitesse, vitesse d'attaque
 • ✨ Nouveau chez Zango le Dozo : l'onglet Sapologie. Change de tenue gratuitement, quand tu veux (ton choix est gardé).
 • 5 nouvelles tenues pour le héros : ✨ Paladin d'ivoire (auréole), 🪓 Chef de clan (casque à cornes), 🪶 Nomade des sables (plume, sans cape), ⚔ Légionnaire de bronze (crête rouge), 🌙 Prince de la nuit (tête nue et couronne)."
 
+[sub_resource type="Resource" id="Resource_maj_5"]
+script = ExtResource("2_mise_a_jour")
+numero = 5
+date = "07/12/2026"
+resume = "• 🐉 Kirin : le nuage est un peu transparent (on voit le terrain à travers) et flotte plus haut au-dessus de toi.
+• 🐉 Kirin : dégâts et soins divisés par 2 : foudroiements de 100 dégâts (150 avec Kirin 2), pluie de 5 PV toutes les 2 secondes (10 avec Kirin 2).
+• Les dégâts de tous les ennemis montent maintenant de 3 % par salle traversée (au lieu de 2 %) : la fin de partie frappe plus fort."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5")])

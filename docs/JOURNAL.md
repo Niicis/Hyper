@@ -4346,3 +4346,20 @@ position de son héros ; le serveur la renvoie aux autres, qui affichent un `Coe
   donc vers la dernière position reçue (`lerp`) au lieu de sauter.
 - **Un tunnel** : `cloudflared` relie le PC B à Cloudflare, qui donne une adresse https publique sans
   ouvrir de porte sur la box internet.
+
+## Étape 230 : partir ensemble en salle (coop)
+
+**Ce qu'on a fait** : le premier joueur connecté est l'HÔTE. Quand il prend le portail du hub, le serveur
+dit à tout le monde de lancer la partie ; quand il franchit une porte, tout le monde le suit. Pour que
+chacun ait LA MÊME salle, l'hôte envoie aussi une « graine » de hasard.
+
+**Notions apprises**
+- **La graine du hasard** : un `RandomNumberGenerator` à qui on donne la même graine (`seed`) sort
+  exactement les mêmes nombres, dans le même ordre. Chaque téléphone tire donc le même plan de salle
+  sans qu'on ait à l'envoyer. On renvoie une nouvelle graine à chaque porte : même si un joueur a
+  tiré d'autres nombres entre-temps, tout le monde repart du même point.
+- **Qui décide** : le serveur vérifie que le message « on part » vient bien de l'hôte avant de le
+  renvoyer à tous (`get_remote_sender_id()`).
+- **Un objet effacé** : un ennemi peut disparaître (changement de salle) alors qu'un statut se souvient
+  encore de lui. Le passer à une fonction qui attend un `Node3D` fait planter le script : on vérifie
+  avec `is_instance_valid()` (ou on ne type pas ce paramètre).

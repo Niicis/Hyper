@@ -2,8 +2,10 @@
 # Autoload « Reseau » : la coop en ligne (étape 229, premier essai).
 # Le PC B fait tourner le jeu sans écran comme SERVEUR (« -- --serveur ») ; chaque téléphone s'y
 # connecte comme CLIENT avec l'adresse https du relais (Cloudflare Tunnel), en WebSocket.
-# Pour l'instant : chacun envoie la position de son héros dans le hub, et voit celui des autres
-# (`Coequipier`). Les messages passent par le serveur, qui les renvoie aux autres (server_relay).
+# Chacun envoie la position de son héros et voit celui des autres qui sont au même endroit (hub, ou
+# même salle de la partie) : `Coequipier`. Les messages passent par le serveur, qui les renvoie
+# aux autres (server_relay). L'HÔTE = le premier connecté : lui seul lance la partie et choisit les
+# portes ; tout le monde le suit, avec la même graine de hasard (mêmes salles pour tous).
 extends Node
 
 signal etat_change(texte: String)
@@ -22,6 +24,11 @@ var etat: String = "Pas connecté"
 var temps_envoi: float = 0.0
 # Identifiant du joueur distant -> son Coequipier dans le hub.
 var coequipiers: Dictionary = {}
+# L'identifiant réseau de l'hôte (0 = personne). Sur le serveur : les joueurs dans l'ordre d'arrivée.
+var hote: int = 0
+var arrivees: Array[int] = []
+# Graine du hasard de la partie à venir (0 = hasard normal), lue par Partie._ready().
+var graine: int = 0
 
 
 func _ready() -> void:
@@ -43,9 +50,91 @@ func _demarrer_serveur() -> void:
 		print("SERVEUR impossible de démarrer sur le port %d (erreur %d)" % [PORT, erreur])
 		return
 	multiplayer.multiplayer_peer = pair
-	multiplayer.peer_connected.connect(func(id: int) -> void: print("SERVEUR joueur arrivé : ", id))
-	multiplayer.peer_disconnected.connect(func(id: int) -> void: print("SERVEUR joueur parti : ", id))
+	multiplayer.peer_connected.connect(_serveur_joueur_arrive)
+	multiplayer.peer_disconnected.connect(_serveur_joueur_parti)
 	print("SERVEUR prêt sur le port ", PORT)
+
+
+func _serveur_joueur_arrive(id: int) -> void:
+	print("SERVEUR joueur arrivé : ", id)
+	arrivees.append(id)
+	_serveur_annoncer_hote()
+
+
+func _serveur_joueur_parti(id: int) -> void:
+	print("SERVEUR joueur parti : ", id)
+	arrivees.erase(id)
+	_serveur_annoncer_hote()
+
+
+# L'hôte est le joueur arrivé le premier (s'il part, c'est le suivant).
+func _serveur_annoncer_hote() -> void:
+	hote = arrivees[0] if not arrivees.is_empty() else 0
+	_definir_hote.rpc(hote)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _definir_hote(id: int) -> void:
+	hote = id
+	_changer_etat("Connecté ! " + ("Tu es l'hôte." if est_hote() else "L'hôte lance la partie."))
+
+
+func est_hote() -> bool:
+	return est_connecte() and hote == multiplayer.get_unique_id()
+
+
+# Appelé par Jeu.commencer_partie() : vrai si c'est le réseau qui s'en occupe (coop).
+func demander_depart() -> bool:
+	if not est_connecte():
+		return false
+	if est_hote():
+		_serveur_depart.rpc_id(1, randi() + 1)
+	else:
+		_annoncer("Seul l'hôte peut lancer la partie")
+	return true
+
+
+# Appelé par la partie quand on franchit une porte (chemin du type de salle ; vide = portail
+# du monde suivant) : vrai si c'est le réseau qui s'en occupe (coop).
+func demander_porte(chemin_type: String) -> bool:
+	if not est_connecte():
+		return false
+	if est_hote():
+		_serveur_porte.rpc_id(1, chemin_type, randi() + 1)
+	else:
+		_annoncer("C'est l'hôte qui choisit la porte")
+	return true
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _serveur_depart(nouvelle_graine: int) -> void:
+	if multiplayer.is_server() and multiplayer.get_remote_sender_id() == hote:
+		_partir.rpc(nouvelle_graine)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _serveur_porte(chemin_type: String, nouvelle_graine: int) -> void:
+	if multiplayer.is_server() and multiplayer.get_remote_sender_id() == hote:
+		_suivre_porte.rpc(chemin_type, nouvelle_graine)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _partir(nouvelle_graine: int) -> void:
+	graine = nouvelle_graine
+	Jeu.lancer_partie()
+
+
+@rpc("authority", "call_remote", "reliable")
+func _suivre_porte(chemin_type: String, nouvelle_graine: int) -> void:
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	if partie != null:
+		partie.suivre_porte(chemin_type, nouvelle_graine)
+
+
+func _annoncer(texte: String) -> void:
+	var hud := get_tree().get_first_node_in_group(&"hud")
+	if hud != null:
+		hud.annoncer(texte)
 
 
 # Se connecter au relais. « texte » peut être « xxx.trycloudflare.com », une adresse complète,
@@ -92,6 +181,7 @@ func quitter() -> void:
 		multiplayer.multiplayer_peer.close()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	_effacer_coequipiers()
+	hote = 0
 	_changer_etat("Pas connecté")
 
 
@@ -109,20 +199,21 @@ func _process(delta: float) -> void:
 		return
 	temps_envoi = 0.0
 	var joueur := get_tree().get_first_node_in_group(&"joueur") as Node3D
-	if joueur == null or not _dans_le_hub():
+	if joueur == null or _lieu().is_empty():
 		return
 	var vitesse := 0.0
 	if joueur is CharacterBody3D:
 		var v := (joueur as CharacterBody3D).velocity
 		vitesse = Vector2(v.x, v.z).length()
-	_recevoir_position.rpc(joueur.global_position, joueur.rotation.y, vitesse, pseudo)
+	_recevoir_position.rpc(joueur.global_position, joueur.rotation.y, vitesse, pseudo, _lieu())
 
 
 # Reçu des autres joueurs (renvoyé par le serveur). « unreliable_ordered » : rapide, et une
 # position perdue n'est pas grave, la suivante arrive aussitôt.
 @rpc("any_peer", "call_remote", "unreliable_ordered")
-func _recevoir_position(lieu: Vector3, angle: float, vitesse: float, nom: String) -> void:
-	if multiplayer.is_server() or not _dans_le_hub():
+func _recevoir_position(lieu: Vector3, angle: float, vitesse: float, nom: String, endroit: String) -> void:
+	# On ne montre que les joueurs au même endroit que nous (hub, ou même salle de la partie).
+	if multiplayer.is_server() or endroit != _lieu():
 		return
 	var id := multiplayer.get_remote_sender_id()
 	var coequipier := _coequipier(id)
@@ -132,9 +223,16 @@ func _recevoir_position(lieu: Vector3, angle: float, vitesse: float, nom: String
 	coequipier.recevoir(lieu, angle, vitesse, nom if not nom.is_empty() else "Joueur %d" % (id % 1000))
 
 
-func _dans_le_hub() -> bool:
+# Où est notre héros : « hub », « partie:<monde>:<salle> », ou vide (ailleurs : rien à envoyer).
+func _lieu() -> String:
 	var scene := get_tree().current_scene
-	return scene != null and scene.scene_file_path == Jeu.SCENE_HUB
+	if scene == null:
+		return ""
+	if scene.scene_file_path == Jeu.SCENE_HUB:
+		return "hub"
+	if scene.is_in_group(&"partie"):
+		return "partie:%s:%s" % [scene.get("index_monde"), scene.get("numero_salle")]
+	return ""
 
 
 # Le Coequipier de ce joueur, ou null. Il est effacé avec le hub quand on change de lieu :

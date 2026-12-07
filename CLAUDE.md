@@ -415,7 +415,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Cloudflare Tunnel https) ; les clients `Reseau.rejoindre(adresse, pseudo)` (wss ; adresse vide = lue dans `Reseau.ADRESSE_AUTO`,
   fichier `relais.txt` de la branche `relais` du fork Niicis/Hyper, publié par le PC B ; pseudo dans `user://coop.cfg`), section
   « Coop (essai) » de Pause > Options (`interface/panneau_coop.gd`). Messages = `@rpc` de l'autoload (le
-  serveur les renvoie aux autres) ; héros distants dans le hub = `Coequipier` (`acteurs/joueur/coequipier.gd`).
+  serveur les renvoie aux autres) ; héros distants = `Coequipier` (`acteurs/joueur/coequipier.gd`), montrés si même `Reseau._lieu()` (hub ou
+  salle). Étape 230 : hôte = 1er connecté (`Reseau.est_hote()`) ; `Jeu.commencer_partie()` passe par
+  `Reseau.demander_depart()` (graine → `Reseau.graine`, lue par `Partie._ready()` pour `hasard`), portes par
+  `Reseau.demander_porte(chemin_type)` → `Partie.suivre_porte(chemin_type, graine)` chez tous (vide = monde
+  suivant). Tout tirage de salle doit passer par `Partie.hasard` pour rester le même chez tous.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

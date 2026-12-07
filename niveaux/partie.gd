@@ -119,6 +119,10 @@ func _ready() -> void:
 	# Le groupe « partie » : un personnage de la salle (le Parieur) peut nous trouver.
 	add_to_group(&"partie")
 	hasard.randomize()
+	# Coop : la même graine pour tous les joueurs, donc les mêmes salles et les mêmes portes.
+	if Reseau.graine != 0:
+		hasard.seed = Reseau.graine
+		Reseau.graine = 0
 	Jeu.en_partie = true
 	Statistiques.commencer(mondes[0].nombre_salles)
 	rideau = Rideau.new()
@@ -535,7 +539,7 @@ func _ouvrir_portail_monde_suivant() -> void:
 
 
 func _quand_portail_monde_franchi() -> void:
-	if changement_en_cours:
+	if changement_en_cours or Reseau.demander_porte(""):
 		return
 	changement_en_cours = true
 	# call_deferred : comme pour une porte (pas pendant le calcul de la physique).
@@ -560,8 +564,29 @@ func _tirer_types(nombre: int) -> Array[TypeSalle]:
 
 
 func _quand_porte_franchie(type: TypeSalle) -> void:
-	if changement_en_cours:
+	# En coop, seul l'hôte choisit : le réseau renvoie son choix à tout le monde (suivre_porte).
+	if changement_en_cours or Reseau.demander_porte(type.resource_path):
 		return
+	_partir_par_la_porte(type)
+
+
+# Coop : l'hôte a franchi une porte (chemin du type de salle ; vide = portail du monde suivant).
+# Tout le monde repart de la même graine : les salles suivantes sont les mêmes pour tous, même
+# si chacun n'a pas fini la salle au même moment.
+func suivre_porte(chemin_type: String, graine: int) -> void:
+	while changement_en_cours:
+		await get_tree().process_frame
+	hasard.seed = graine
+	if chemin_type.is_empty():
+		changement_en_cours = true
+		_entrer_dans_monde.call_deferred(index_monde + 1)
+		return
+	var type := load(chemin_type) as TypeSalle
+	if type != null:
+		_partir_par_la_porte(type)
+
+
+func _partir_par_la_porte(type: TypeSalle) -> void:
 	# Parfois, M le Maudit surgit au moment de partir.
 	if _le_maudit_surgit():
 		return

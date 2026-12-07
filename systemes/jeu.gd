@@ -33,8 +33,14 @@ func aller_au_hub() -> void:
 	_changer_de_scene(SCENE_HUB)
 
 
-# Départ d'une nouvelle partie depuis le hub.
+# Départ d'une nouvelle partie depuis le hub. En coop, c'est le réseau qui lance la partie pour
+# tout le monde en même temps (Reseau.demander_depart, puis lancer_partie chez chacun).
 func commencer_partie() -> void:
+	if not Reseau.demander_depart():
+		lancer_partie()
+
+
+func lancer_partie() -> void:
 	_changer_de_scene(SCENE_PARTIE)
 
 

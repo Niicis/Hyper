@@ -68,6 +68,13 @@ numero = 9
 date = "07/12/2026"
 resume = "• Coop (essai) : correctif d'un bug quand un joueur partait en salle puis qu'un autre quittait (le jeu se servait du chevalier de l'autre joueur alors qu'il avait déjà disparu). En revenant au hub, on revoit bien les autres."
 
+[sub_resource type="Resource" id="Resource_maj_10"]
+script = ExtResource("2_mise_a_jour")
+numero = 10
+date = "07/12/2026"
+resume = "• Coop (essai) : on part ENSEMBLE ! Le premier connecté est l'hôte (« Tu es l'hôte » dans Pause > Options > Coop). Quand il prend le portail du hub, tout le monde entre dans la même salle, et quand il franchit une porte, tout le monde le suit dans la même salle suivante. On voit les autres joueurs dans la salle. Les ennemis ne sont pas encore les mêmes pour tous : ce sera la prochaine étape.
+• Correctif : une erreur quand un statut venait d'un ennemi qui avait disparu."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10")])

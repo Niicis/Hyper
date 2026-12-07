@@ -172,6 +172,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   « Coop (essai) » du menu Pause, les héros des autres joueurs visibles dans le hub (étape 229).
 - [x] Partir ensemble : l'hôte (1er connecté) lance la partie et choisit les portes, tout le monde le suit,
   avec la même graine de hasard (mêmes salles) ; on se voit dans la salle (étape 230).
+- [x] Mêmes ennemis pour tous : le serveur les calcule (doublures `JoueurDistant` des joueurs), les
+  téléphones montrent des pantins (`EnnemiDistant`) ; fin de salle décidée par le serveur (étape 231).
+- [ ] Les coups des joueurs touchent les ennemis du serveur ; les coups des ennemis touchent les joueurs.
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

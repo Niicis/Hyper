@@ -4363,3 +4363,19 @@ chacun ait LA MÊME salle, l'hôte envoie aussi une « graine » de hasard.
 - **Un objet effacé** : un ennemi peut disparaître (changement de salle) alors qu'un statut se souvient
   encore de lui. Le passer à une fonction qui attend un `Node3D` fait planter le script : on vérifie
   avec `is_instance_valid()` (ou on ne type pas ce paramètre).
+
+## Étape 231 : les mêmes ennemis pour tous (coop)
+
+**Ce qu'on a fait** : en coop, le PC B joue la salle sans écran : lui seul fait apparaître les ennemis et
+les fait réfléchir. Il place une « doublure » invisible de chaque joueur (là où son téléphone dit qu'il
+est) : les ennemis la poursuivent. 15 fois par seconde, il envoie à chaque téléphone où sont les ennemis ;
+le téléphone montre des « pantins » qui imitent les vrais.
+
+**Notions apprises**
+- **Serveur qui fait autorité** : un seul appareil décide (ici le PC B). Les autres affichent ce qu'il
+  dit. C'est ce qui garantit que tout le monde voit la même chose.
+- **Un pantin** : une copie qui ne réfléchit pas, elle suit seulement les positions reçues. On fabrique
+  son allure à partir de la scène du vrai ennemi (`instantiate()` sans `add_child` : son script ne
+  démarre pas), puis on la jette (`free()`).
+- **Un numéro par ennemi** : pour savoir quel pantin bouger, chaque ennemi reçoit un numéro réseau
+  (`set_meta`). Un ennemi qui n'est plus envoyé a été vaincu : son pantin disparaît.

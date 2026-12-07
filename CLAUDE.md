@@ -420,6 +420,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Reseau.demander_depart()` (graine → `Reseau.graine`, lue par `Partie._ready()` pour `hasard`), portes par
   `Reseau.demander_porte(chemin_type)` → `Partie.suivre_porte(chemin_type, graine)` chez tous (vide = monde
   suivant). Tout tirage de salle doit passer par `Partie.hasard` pour rester le même chez tous.
+  Étape 231 : en coop, seul le SERVEUR fait apparaître les ennemis (`Salle._physics_process` s'arrête si
+  `Reseau.ennemis_du_serveur()`) ; son héros est retiré du groupe `joueur` et désactivé ; il vise des
+  doublures `JoueurDistant` (`acteurs/joueur/joueur_distant.gd`, groupe `joueur`, placées par les positions
+  reçues) ; `Reseau._serveur_envoyer_ennemis()` envoie 15×/s [id, scène, position, angle, vitesse, part de vie]
+  → pantins `EnnemiDistant` (`acteurs/ennemis/ennemi_distant.gd`, `Reseau.pantins`) ; fin de salle :
+  `Reseau.serveur_salle_terminee()` → `Salle.terminer_a_distance()`. M le Maudit coupé en coop
+  (`Reseau.en_coop()`).
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

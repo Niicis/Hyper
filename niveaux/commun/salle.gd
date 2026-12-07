@@ -64,7 +64,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if est_terminee or type == null or en_attente:
+	# En coop, un téléphone ne fait pas apparaître d'ennemis : c'est le serveur (Reseau) qui les
+	# calcule et qui dit quand la salle est finie (terminer_a_distance).
+	if est_terminee or type == null or en_attente or Reseau.ennemis_du_serveur():
 		return
 	# Il reste des ennemis : la vague en cours n'est pas finie. Mais au bout de 7 s, la
 	# vague suivante (s'il y en a une) arrive quand même : il faut se dépêcher.
@@ -93,6 +95,14 @@ func _physics_process(delta: float) -> void:
 # « noeud » jusqu'à trouver un nœud « Sol » avec sa forme de collision (une boîte) ;
 # ça marche dans les salles et dans le bac à sable. Rect2() (vide) si on ne trouve rien.
 # « static » : on l'appelle sur la classe (Salle.limites_du_sol(...)), sans salle précise.
+# Coop : le serveur a fini cette salle.
+func terminer_a_distance() -> void:
+	if est_terminee:
+		return
+	est_terminee = true
+	terminee.emit()
+
+
 static func limites_du_sol(noeud: Node, marge: float) -> Rect2:
 	var lieu := noeud.get_parent()
 	while lieu != null:

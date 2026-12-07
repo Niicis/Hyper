@@ -124,6 +124,12 @@ func _ready() -> void:
 		hasard.seed = Reseau.graine
 		Reseau.graine = 0
 	Jeu.en_partie = true
+	# Coop, sur le serveur : son propre héros ne joue pas (ni vu, ni visé, ni bousculé).
+	if Reseau.est_serveur() and joueur != null:
+		joueur.remove_from_group(&"joueur")
+		joueur.visible = false
+		joueur.collision_layer = 0
+		joueur.process_mode = Node.PROCESS_MODE_DISABLED
 	Statistiques.commencer(mondes[0].nombre_salles)
 	rideau = Rideau.new()
 	add_child(rideau)
@@ -349,6 +355,7 @@ func _quand_vague_lancee(numero: int, total: int) -> void:
 
 
 func _quand_salle_terminee() -> void:
+	Reseau.serveur_salle_terminee()
 	# Les améliorations qui agissent à la fin d'une salle (ex. Combativité : +20 PV).
 	if not joueur.est_mort:
 		Amelioration.notifier_salle_terminee(joueur)
@@ -601,7 +608,8 @@ func _partir_par_la_porte(type: TypeSalle) -> void:
 # Une seule chance par salle (chance_maudit), jamais dans la salle du boss,
 # ni dans une salle où se trouve une fontaine.
 func _le_maudit_surgit() -> bool:
-	if maudit_tente or scene_maudit == null or type_actuel == monde.type_boss:
+	# shortcut: pas de M le Maudit en coop tant que son combat n'est pas partagé par le serveur.
+	if maudit_tente or scene_maudit == null or type_actuel == monde.type_boss or Reseau.en_coop():
 		return false
 	if _salle_a_une_fontaine():
 		return false

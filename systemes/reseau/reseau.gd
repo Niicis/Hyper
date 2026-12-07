@@ -6,6 +6,9 @@
 # même salle de la partie) : `Coequipier`. Les messages passent par le serveur, qui les renvoie
 # aux autres (server_relay). L'HÔTE = le premier connecté : lui seul lance la partie et choisit les
 # portes ; tout le monde le suit, avec la même graine de hasard (mêmes salles pour tous).
+# Étape 231 : en partie, seul le SERVEUR fait apparaître et calcule les ennemis ; il les vise sur des
+# doublures des joueurs (`JoueurDistant`) et envoie leur état 15 fois par seconde aux téléphones,
+# qui montrent des pantins (`EnnemiDistant`). La fin de la salle vient aussi du serveur.
 extends Node
 
 signal etat_change(texte: String)
@@ -29,6 +32,11 @@ var hote: int = 0
 var arrivees: Array[int] = []
 # Graine du hasard de la partie à venir (0 = hasard normal), lue par Partie._ready().
 var graine: int = 0
+# Serveur : identifiant du joueur -> sa doublure (JoueurDistant) ; numéro donné au prochain ennemi.
+var doublures: Dictionary = {}
+var prochain_id_ennemi: int = 0
+# Téléphone : numéro d'ennemi -> son pantin (EnnemiDistant).
+var pantins: Dictionary = {}
 
 
 func _ready() -> void:
@@ -79,6 +87,20 @@ func _definir_hote(id: int) -> void:
 	_changer_etat("Connecté ! " + ("Tu es l'hôte." if est_hote() else "L'hôte lance la partie."))
 
 
+func est_serveur() -> bool:
+	return multiplayer.multiplayer_peer is WebSocketMultiplayerPeer and multiplayer.is_server()
+
+
+# Vrai pour le serveur comme pour un téléphone connecté : la partie se joue alors à plusieurs.
+func en_coop() -> bool:
+	return est_serveur() or est_connecte()
+
+
+# Un téléphone connecté : ses ennemis viennent du serveur (il ne les fait pas apparaître lui-même).
+func ennemis_du_serveur() -> bool:
+	return est_connecte()
+
+
 func est_hote() -> bool:
 	return est_connecte() and hote == multiplayer.get_unique_id()
 
@@ -110,12 +132,15 @@ func demander_porte(chemin_type: String) -> bool:
 func _serveur_depart(nouvelle_graine: int) -> void:
 	if multiplayer.is_server() and multiplayer.get_remote_sender_id() == hote:
 		_partir.rpc(nouvelle_graine)
+		# Le serveur joue aussi la partie : c'est lui qui calcule les ennemis.
+		_partir(nouvelle_graine)
 
 
 @rpc("any_peer", "call_remote", "reliable")
 func _serveur_porte(chemin_type: String, nouvelle_graine: int) -> void:
 	if multiplayer.is_server() and multiplayer.get_remote_sender_id() == hote:
 		_suivre_porte.rpc(chemin_type, nouvelle_graine)
+		_suivre_porte(chemin_type, nouvelle_graine)
 
 
 @rpc("authority", "call_remote", "reliable")
@@ -192,12 +217,15 @@ func est_connecte() -> bool:
 
 
 func _process(delta: float) -> void:
-	if not est_connecte():
+	if not en_coop():
 		return
 	temps_envoi += delta
 	if temps_envoi < INTERVALLE_ENVOI:
 		return
 	temps_envoi = 0.0
+	if est_serveur():
+		_serveur_envoyer_ennemis()
+		return
 	var joueur := get_tree().get_first_node_in_group(&"joueur") as Node3D
 	if joueur == null or _lieu().is_empty():
 		return
@@ -213,14 +241,97 @@ func _process(delta: float) -> void:
 @rpc("any_peer", "call_remote", "unreliable_ordered")
 func _recevoir_position(lieu: Vector3, angle: float, vitesse: float, nom: String, endroit: String) -> void:
 	# On ne montre que les joueurs au même endroit que nous (hub, ou même salle de la partie).
-	if multiplayer.is_server() or endroit != _lieu():
+	if endroit != _lieu():
 		return
 	var id := multiplayer.get_remote_sender_id()
+	if multiplayer.is_server():
+		_serveur_placer_doublure(id, lieu, angle)
+		return
 	var coequipier := _coequipier(id)
 	if coequipier == null:
 		coequipier = Coequipier.creer(get_tree().current_scene, lieu)
 		coequipiers[id] = coequipier
 	coequipier.recevoir(lieu, angle, vitesse, nom if not nom.is_empty() else "Joueur %d" % (id % 1000))
+
+
+# --- Serveur : doublures des joueurs et état des ennemis --------------------------------
+
+func _serveur_placer_doublure(id: int, lieu: Vector3, angle: float) -> void:
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	if partie == null:
+		return
+	var doublure: Variant = doublures.get(id)
+	if not is_instance_valid(doublure):
+		doublure = JoueurDistant.creer(partie, id, lieu)
+		doublures[id] = doublure
+	(doublure as JoueurDistant).placer(lieu, angle)
+
+
+func _serveur_envoyer_ennemis() -> void:
+	# shortcut: le serveur n'a personne pour fermer un écran de choix (coffre, bonus de boss) :
+	# on retire la pause aussitôt. À remplacer quand les choix seront gérés par joueur.
+	if get_tree().paused:
+		get_tree().paused = false
+	var endroit := _lieu()
+	if not endroit.begins_with("partie"):
+		return
+	var liste: Array = []
+	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
+		var ennemi := noeud as Ennemi
+		if ennemi == null or ennemi.scene_file_path.is_empty():
+			continue
+		if not ennemi.has_meta(&"id_reseau"):
+			prochain_id_ennemi += 1
+			ennemi.set_meta(&"id_reseau", prochain_id_ennemi)
+		var vie := ennemi.points_de_vie
+		var part := vie.actuels / vie.maximum if vie != null and vie.maximum > 0.0 else 1.0
+		var v := ennemi.velocity
+		liste.append([ennemi.get_meta(&"id_reseau"), ennemi.scene_file_path, ennemi.global_position,
+			ennemi.rotation.y, Vector2(v.x, v.z).length(), part])
+	_etat_ennemis.rpc(endroit, liste)
+
+
+# Appelé par la partie du serveur quand sa salle est finie : les téléphones finissent la leur.
+func serveur_salle_terminee() -> void:
+	if est_serveur():
+		_salle_terminee.rpc(_lieu())
+
+
+# --- Téléphone : pantins des ennemis du serveur ---------------------------------------
+
+@rpc("authority", "call_remote", "unreliable_ordered")
+func _etat_ennemis(endroit: String, liste: Array) -> void:
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	if endroit != _lieu() or partie == null:
+		return
+	var salle := partie.get("salle_actuelle") as Node
+	if salle == null:
+		return
+	var vus := {}
+	for donnees: Array in liste:
+		var id := int(donnees[0])
+		vus[id] = true
+		var pantin: Variant = pantins.get(id)
+		if not is_instance_valid(pantin):
+			pantin = EnnemiDistant.creer(salle, str(donnees[1]), donnees[2] as Vector3)
+			pantins[id] = pantin
+		(pantin as EnnemiDistant).recevoir(donnees[2], float(donnees[3]), float(donnees[4]), float(donnees[5]))
+	# Ceux que le serveur n'envoie plus sont vaincus.
+	for id: int in pantins.keys():
+		if not vus.has(id):
+			if is_instance_valid(pantins[id]):
+				(pantins[id] as Node).queue_free()
+			pantins.erase(id)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _salle_terminee(endroit: String) -> void:
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	if endroit != _lieu() or partie == null:
+		return
+	var salle := partie.get("salle_actuelle") as Salle
+	if salle != null:
+		salle.terminer_a_distance()
 
 
 # Où est notre héros : « hub », « partie:<monde>:<salle> », ou vide (ailleurs : rien à envoyer).

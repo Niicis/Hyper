@@ -275,10 +275,11 @@ func _physics_process(delta: float) -> void:
 	_mettre_a_jour_visuel()
 
 
-# Poussé par le joueur : il cesse d'avancer vers lui (sinon il avancerait plus vite qu'il n'est
-# poussé, et la poussée ne servirait à rien). Le reste de son mouvement est gardé.
+# Poussé par le joueur pendant qu'il le poursuit : il cesse d'avancer vers lui (sinon il
+# avancerait plus vite qu'il n'est poussé, et la poussée ne servirait à rien). Le reste de son
+# mouvement est gardé. En pleine attaque (une ruée...), son élan n'est pas annulé.
 func _ceder_a_la_poussee(vitesse_voulue: Vector3) -> Vector3:
-	if poussee_joueur.length() < 0.01:
+	if poussee_joueur.length() < 0.01 or etat != Etat.POURSUITE:
 		return vitesse_voulue
 	var sens := poussee_joueur.normalized()
 	# dot() : la part de son mouvement qui va contre la poussée (vers le joueur).

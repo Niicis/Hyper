@@ -389,8 +389,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 ### Pousser les ennemis (étape 230, demande du 07/12/2026)
 - Le joueur qui marche (ou roule) contre un ennemi le **pousse doucement** : à la moitié de sa vitesse, au plus
   3 m/s. **Tous les ennemis**, boss, mini-boss et M le Maudit compris : encerclé, on n'est jamais bloqué.
-- Pendant qu'il est poussé, l'ennemi **n'avance plus vers le joueur** (sinon il avancerait plus vite qu'il n'est
-  poussé) ; le reste de son mouvement (de côté, l'avancée de son attaque) est gardé.
+- Pendant qu'il est poussé, l'ennemi qui le poursuit **n'avance plus vers le joueur** (sinon il avancerait plus
+  vite qu'il n'est poussé) ; le reste de son mouvement est gardé. En pleine attaque (ruée, bond...), son élan
+  n'est pas annulé : la poussée s'y ajoute seulement.
 - Ce n'est pas un coup : ni dégât, ni interruption, ni objet « quand un ennemi est déplacé ».
 
 ### Vie, mort et hub

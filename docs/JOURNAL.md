@@ -4555,3 +4555,49 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 5. « Titan magma » : le frapper jusqu'à la moitié de ses PV : « Le Titan de magma s'énerve ! », il brille,
    fait des ondes et appelle 2 squelettes calcinés.
 6. Chez **Zango**, onglet Bestiaire : le Volcan montre ses nouveaux ennemis.
+
+## Étape 239 : le boss du Volcan, le Roi des cendres (ses 4 premières attaques)
+
+**Ce qu'on a fait**
+- Le gardien provisoire du Volcan (une copie du Vampire) est remplacé par le **Roi des cendres** : le barbare
+  en géant, repeint en obsidienne et lave (barbe de flammes, yeux de braise), avec un **marteau de forge** fait
+  en code (manche de bois brûlé, tête d'obsidienne cerclée de lave qui brille).
+- Ses 4 attaques (sa seconde phase viendra à l'étape suivante) :
+  - **Marteau de forge** (de près) : il frappe le sol devant lui ; une **fissure de lave** reste 6 s et pose des
+    Brûlures à qui marche dessus (on peut la franchir en roulant) ;
+  - **Pluie de météores** : 5 cercles rouges au sol, dont un sous le joueur ; les météores tombent 1,5 s plus
+    tard et laissent des **rochers** pendant 8 s. Ce sont de vrais murs : on s'y cogne, les projectiles s'y
+    écrasent... et la charge du Roi aussi ;
+  - **Charge du titan** (de loin) : il fonce en ligne droite ; s'il heurte un mur ou un rocher de face, il est
+    **sonné 2 s** : c'est le moment de frapper. Astuce : se mettre devant un rocher ;
+  - **Souffle ardent** : un cône de flammes devant lui, qui pose 5 Brûlures d'un coup.
+- L'explosion du Squelette calciné et les météores partagent maintenant le même code : la **frappe au sol**
+  (`FrappeAuSol`), un disque qui se remplit puis frappe.
+
+**Notions apprises**
+- **L'héritage pour partager** : `ExplosionCalcinee` et `MeteoreVolcan` « héritent » de `FrappeAuSol`. Le disque,
+  son remplissage et les dégâts sont écrits une seule fois ; chacun ajoute seulement ce qui lui est propre
+  (les dégâts aux autres ennemis pour l'explosion, la boule qui tombe et le rocher pour le météore).
+- **Un « crochet » vide** : `FrappeAuSol._pendant_l_annonce()` ne fait rien ; le météore la remplace pour faire
+  tomber sa boule pendant l'annonce. C'est la même idée que les crochets des ennemis (`_choisir_attaque()`...).
+- **Un obstacle qui apparaît pendant le combat** : le rocher est un `StaticBody3D` (comme les murs) avec une
+  forme de collision (un cylindre). On ne déforme pas le corps physique lui-même (Godot n'aime pas ça) : on
+  anime seulement son dessin, rangé dans un nœud à part.
+- **Savoir ce qu'on a heurté** : après `move_and_slide()`, Godot donne la liste des chocs
+  (`get_slide_collision()`), avec ce qu'on a touché et la « normale » (la direction de la surface). Si la
+  surface est presque verticale et nous fait face, c'est un mur : le Roi est sonné.
+- **Une scène « héritée »** : `souffle_feu.tscn` reprend `souffle_vent.tscn` (la Bourrasque) en changeant
+  seulement ses couleurs et sa taille.
+
+**Comment tester (éditeur Godot)**
+1. Fermer Godot avant de récupérer la mise à jour (nouveaux `class_name`), puis le rouvrir.
+2. Lancer le jeu (F5), aller à la **salle d'essai**, ouvrir le **pupitre**, faire apparaître « Roi cendres ».
+3. Rester près de lui : une bande s'allume devant lui, il frappe le sol ; une fissure rouge reste 6 s. Marcher
+   dessus : des Brûlures apparaissent. La traverser en roulant : rien.
+4. Attendre la **Pluie de météores** (son texte s'affiche) : 5 cercles rouges, un sous toi ; s'écarter avant
+   la chute. Des colonnes de basalte restent 8 s : on ne peut pas les traverser.
+5. S'éloigner de lui (plus de 5 m) : il prépare sa **charge** (un couloir s'allume au sol). Se placer devant un
+   rocher ou un mur puis s'écarter au dernier moment : il s'écrase dessus, « Assommé ! » puis « Sonné ».
+6. À moyenne distance : le **Souffle ardent** (un cône orange au sol, puis des flammes) ; touché, tu as
+   5 Brûlures.
+7. Le frapper jusqu'à la moitié de ses PV : « Le Roi des cendres s'énerve ! », il brille et va plus vite.

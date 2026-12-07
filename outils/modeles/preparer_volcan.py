@@ -4,7 +4,11 @@
 #     et bout de la queue en lave, yeux de braise) -> modeles/creatures/loup_lave_texture.png ;
 #   - le Titan de magma (mini-boss) : le golem (robot) avec d'autres couleurs : corps de basalte,
 #     pièces claires en lave qui brille (« émission »), visage noir
-#     -> modeles/creatures/golem_magma.glb.
+#     -> modeles/creatures/golem_magma.glb ;
+#   - le marteau de forge du Roi des cendres (boss, étape 239), fait de boîtes et de prismes :
+#     manche de bois brûlé, tête d'obsidienne cerclée de lave qui brille
+#     -> modeles/creatures/marteau_forge.glb (tenu dans la main droite, manche le long de +Y,
+#     comme la hache à deux mains du barbare).
 # Le pyromancien et le squelette calciné sont repeints par repeindre_textures.py.
 # Usage : python3 outils/modeles/preparer_volcan.py <dossier du projet>
 import copy
@@ -81,5 +85,100 @@ def preparer_titan():
     print('modeles/creatures/golem_magma.glb écrit')
 
 
+# --- Le marteau de forge du Roi des cendres --------------------------------------------------
+
+def _vers_dehors(triangles, centre):
+    # Chaque triangle est tourné pour que sa face regarde vers l'extérieur de la pièce
+    # (la pièce est « convexe » : l'extérieur, c'est loin de son centre).
+    resultat = []
+    for a, b, c in triangles:
+        a, b, c = np.array(a), np.array(b), np.array(c)
+        normale = np.cross(b - a, c - a)
+        if np.dot(normale, (a + b + c) / 3.0 - centre) < 0.0:
+            b, c = c, b
+        resultat.append((a, b, c))
+    return resultat
+
+
+def boite(x0, x1, y0, y1, z0, z1):
+    # Une boîte (12 triangles) entre ces limites.
+    p = [np.array((x, y, z)) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+    faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    triangles = []
+    for i, j, k, m in faces:
+        triangles += [(p[i], p[j], p[k]), (p[i], p[k], p[m])]
+    centre = np.array(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
+    return _vers_dehors(triangles, centre)
+
+
+def prisme(rayon, y0, y1, cotes):
+    # Un prisme vertical (le manche) : « cotes » faces, de y0 à y1.
+    angles = [2 * np.pi * i / cotes + np.pi / cotes for i in range(cotes)]
+    bas = [np.array((rayon * np.cos(a), y0, rayon * np.sin(a))) for a in angles]
+    haut = [np.array((rayon * np.cos(a), y1, rayon * np.sin(a))) for a in angles]
+    triangles = []
+    for i in range(cotes):
+        j = (i + 1) % cotes
+        triangles += [(bas[i], bas[j], haut[j]), (bas[i], haut[j], haut[i])]
+        triangles += [(np.array((0, y0, 0)), bas[i], bas[j]), (np.array((0, y1, 0)), haut[i], haut[j])]
+    return _vers_dehors(triangles, np.array((0.0, (y0 + y1) / 2, 0.0)))
+
+
+def ecrire_objet(nom, parties, chemin):
+    # Écrit un .glb sans texture : une forme par matière, avec sa couleur et sa lueur
+    # (« émission » : la matière brille toute seule, comme la lave).
+    binaire = bytearray()
+    js = {'asset': {'version': '2.0', 'generator': 'preparer_volcan.py'},
+          'scene': 0, 'scenes': [{'nodes': [0]}],
+          'nodes': [{'name': nom, 'children': [1]}, {'name': 'Forme', 'mesh': 0}],
+          'materials': [], 'meshes': [{'name': nom, 'primitives': []}],
+          'accessors': [], 'bufferViews': [], 'buffers': []}
+    for matiere, (couleur, lueur, triangles) in parties.items():
+        tri = np.array([[np.array(p) for p in t] for t in triangles], dtype=float)
+        normales = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+        normales /= np.linalg.norm(normales, axis=1)[:, None]
+        positions = tri.reshape(-1, 3).astype('<f4')
+        normales = np.repeat(normales, 3, axis=0).astype('<f4')
+        attributs = {}
+        for cle, valeurs in [('POSITION', positions), ('NORMAL', normales)]:
+            js['bufferViews'].append({'buffer': 0, 'byteOffset': len(binaire),
+                                      'byteLength': valeurs.nbytes})
+            acc = {'bufferView': len(js['bufferViews']) - 1, 'componentType': 5126,
+                   'count': len(valeurs), 'type': 'VEC3'}
+            if cle == 'POSITION':
+                acc['min'] = [float(x) for x in valeurs.min(axis=0)]
+                acc['max'] = [float(x) for x in valeurs.max(axis=0)]
+            js['accessors'].append(acc)
+            attributs[cle] = len(js['accessors']) - 1
+            binaire += valeurs.tobytes()
+        materiau = {'name': matiere, 'pbrMetallicRoughness': {
+            'baseColorFactor': lineaire(couleur) + [1.0], 'metallicFactor': 0.0}}
+        if lueur is not None:
+            materiau['emissiveFactor'] = lineaire(lueur)
+        js['materials'].append(materiau)
+        js['meshes'][0]['primitives'].append({'attributes': attributs,
+                                              'material': len(js['materials']) - 1})
+    js['buffers'] = [{'byteLength': len(binaire)}]
+    ecrire_glb(js, binaire, chemin)
+
+
+def preparer_marteau():
+    # Repère de la main du barbare : le manche monte le long de +Y, la tête s'étend en X.
+    bois = prisme(0.055, -0.40, 1.02, 8)
+    fer = (boite(-0.40, 0.40, 1.00, 1.46, -0.22, 0.22)        # la tête
+           + boite(-0.09, 0.09, -0.48, -0.36, -0.09, 0.09)    # le pommeau
+           + boite(-0.085, 0.085, 0.88, 1.00, -0.085, 0.085))  # la bague sous la tête
+    lave = (boite(-0.10, 0.10, 0.98, 1.48, -0.235, 0.235)     # le cercle de lave
+            + boite(-0.44, -0.40, 1.05, 1.41, -0.17, 0.17)    # les deux faces de frappe,
+            + boite(0.40, 0.44, 1.05, 1.41, -0.17, 0.17))     # chauffées au rouge
+    ecrire_objet('MarteauForge', {
+        'Bois': ((0.20, 0.12, 0.08), None, bois),
+        'Obsidienne': ((0.10, 0.09, 0.12), None, fer),
+        'Lave': ((1.00, 0.45, 0.08), (1.00, 0.38, 0.05), lave),
+    }, os.path.join(CREATURES, 'marteau_forge.glb'))
+    print('modeles/creatures/marteau_forge.glb écrit')
+
+
 preparer_molosse()
 preparer_titan()
+preparer_marteau()

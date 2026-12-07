@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://ddkra8lvyk8t"]
+
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://cyflncbso1wmy" path="res://acteurs/ennemis/roi_cendres.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="4_element"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="5_feu"]
+[ext_resource type="Resource" uid="uid://b0lm0x0rx1ubc" path="res://donnees/statuts/sonne.tres" id="6_sonne"]
+[ext_resource type="PackedScene" uid="uid://b3p2rlfmsei4w" path="res://acteurs/effets/sorts/souffle_feu.tscn" id="7_souffle"]
+[ext_resource type="PackedScene" uid="uid://2v3eq2cr05cn" path="res://acteurs/ennemis/squelette_calcine.tscn" id="8_squelette"]
+[ext_resource type="Resource" uid="uid://olocb03sjmq7" path="res://donnees/modeles/roi_cendres.tres" id="95_modele"]
+
+[sub_resource type="Resource" id="Attaque_marteau"]
+script = ExtResource("3_attaque")
+nom = "Marteau de forge"
+geste = 6
+degats = 26.0
+recul = 10.0
+portee = 4.2
+angle = 60.0
+largeur_rectangle = 2.2
+duree_preparation = 1.1
+duree_active = 0.2
+duree_recuperation = 0.9
+elements = Array[ExtResource("4_element")]([ExtResource("5_feu")])
+avancee = 0.3
+facteur_deplacement = 0.0
+couleur = Color(1, 0.4, 0.08, 1)
+
+[sub_resource type="Resource" id="Attaque_charge"]
+script = ExtResource("3_attaque")
+nom = "Charge du titan"
+geste = 3
+degats = 28.0
+recul = 14.0
+portee = 2.0
+angle = 100.0
+duree_preparation = 1.0
+duree_active = 0.6
+duree_recuperation = 1.0
+avancee = 10.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.35, 0.08, 1)
+
+[sub_resource type="Resource" id="Attaque_meteores"]
+script = ExtResource("3_attaque")
+nom = "Pluie de météores"
+geste = 7
+degats = 20.0
+recul = 8.0
+portee = 0.0
+angle = 360.0
+duree_preparation = 1.0
+duree_active = 0.1
+duree_recuperation = 0.8
+elements = Array[ExtResource("4_element")]([ExtResource("5_feu")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.3, 0.05, 1)
+
+[sub_resource type="Resource" id="Attaque_souffle"]
+script = ExtResource("3_attaque")
+nom = "Souffle ardent"
+geste = 5
+degats = 14.0
+recul = 5.0
+portee = 6.5
+angle = 70.0
+duree_preparation = 0.9
+duree_active = 0.45
+duree_recuperation = 0.9
+elements = Array[ExtResource("4_element")]([ExtResource("5_feu")])
+cumuls_en_plus = 4
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.5, 0.1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_roi"]
+radius = 1.0
+height = 3.4
+
+[node name="RoiDesCendres" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+modele = ExtResource("95_modele")
+vitesse = 2.9
+couleur = Color(0.25, 0.12, 0.1, 1)
+or_donne = 80
+essence_donnee = 35
+experience_donnee = 200.0
+attaque_balayage = SubResource("Attaque_marteau")
+attaque_charge = SubResource("Attaque_charge")
+distance_balayage = 3.4
+distance_charge_min = 5.0
+recharge_charge = 6.0
+nom_annonce = "Le Roi des cendres"
+seuil_colere = 0.5
+acceleration_colere = 1.2
+couleur_colere = Color(0.6, 0.15, 0.05, 1)
+lueur_colere = Color(1, 0.4, 0.05, 0.5)
+attaque_onde = null
+creatures = Array[PackedScene]([ExtResource("8_squelette")])
+nombre_invocations = 3
+invocations_max = 3
+nom_bestiaire = "Le Roi des cendres"
+element_fissure = ExtResource("5_feu")
+attaque_meteores = SubResource("Attaque_meteores")
+statut_sonne = ExtResource("6_sonne")
+attaque_souffle = SubResource("Attaque_souffle")
+scene_souffle = ExtResource("7_souffle")
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("CapsuleMesh_roi")
+
+[node name="PointsDeVie" parent="."]
+maximum = 4800.0
+
+[node name="Statuts" parent="."]
+hauteur_textes = 4.0

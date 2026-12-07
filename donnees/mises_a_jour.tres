@@ -66,6 +66,16 @@ resume = "• 🐉 Kirin : le nuage est un peu transparent (on voit le terrain �
 • 🔥 Les ennemis du Volcan : le Molosse de lave (bond et morsure qui brûle), le Pyromancien (boules de lave qui explosent) et le Squelette calciné, qui EXPLOSE à sa mort : un disque orange se remplit au sol, éloigne-toi ou roule ! Son explosion blesse aussi les autres ennemis : achève-le au milieu d'eux.
 • Mini-boss du Volcan : le Titan de magma, un géant de basalte aux articulations de lave. Énervé, il fait trembler le sol et appelle des Squelettes calcinés (qui explosent aussi sur lui !). Le gardien du Volcan arrive bientôt."
 
+[sub_resource type="Resource" id="Resource_maj_6"]
+script = ExtResource("2_mise_a_jour")
+numero = 6
+date = "07/12/2026"
+resume = "• 👑 Le boss du Volcan est là : le ROI DES CENDRES, un géant d'obsidienne et de lave armé d'un marteau de forge.
+• 🔨 Marteau de forge : il frappe le sol devant lui, et une fissure de lave reste 6 secondes : elle brûle qui marche dessus (on peut la franchir en roulant).
+• 🪨 Pluie de météores : 5 cercles rouges au sol, dont un sous toi. Les météores tombent 1,5 s plus tard et laissent des rochers pendant 8 secondes : ils arrêtent les projectiles... et sa charge.
+• Charge du titan : il fonce en ligne droite. S'il heurte un mur ou un rocher, il est sonné 2 secondes : frappe-le !
+• 🔥 Souffle ardent : un cône de flammes devant lui, qui pose 5 Brûlures d'un coup."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6")])

@@ -474,6 +474,15 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `acteurs/effets/explosion_calcinee.gd`, hors du groupe des effets, qui touche joueur, alliés ET ennemis ; rien si
   `s_effondrer()`), mini-boss `titan_magma.tscn` ; modèles par `outils/modeles/preparer_volcan.py`
   (`loup_lave_texture.png`, `golem_magma.glb`) et `repeindre_textures.py` (`mage_feu`, `squelette_calcine`).
+  Boss (étape 239) : `roi_cendres.tscn` (`RoiDesCendres extends Boss`, `acteurs/ennemis/roi_cendres.gd`, son propre
+  `_choisir_attaque()` ; marteau = `attaque_balayage` + `FissureLave`, charge = `attaque_charge` → `statut_sonne`
+  (Sonné prolongé) si `_heurte_un_mur()` (StaticBody3D de face, après `move_and_slide`), `attaque_meteores` →
+  `MeteoreVolcan` + `RocherMeteore` (StaticBody3D 8 s, groupe des effets), `attaque_souffle` + `scene_souffle`
+  (`souffle_feu.tscn`, héritée de `souffle_vent.tscn`) et `cumuls_en_plus` posés à la main (le joueur les ignore)).
+  Frappe annoncée au sol : `FrappeAuSol` (`acteurs/effets/frappe_au_sol.gd` : `attaque`, `source` → groupe des
+  effets, sinon `multiplicateur`, `attente`, crochet `_pendant_l_annonce()`), base d'`ExplosionCalcinee` et de
+  `MeteoreVolcan`. Modèle `donnees/modeles/roi_cendres.tres` (barbare × 1,75, `barbare_cendres_texture.png`,
+  marteau `modeles/creatures/marteau_forge.glb` fait par `preparer_volcan.py`, `ecrire_objet()` avec émission).
 - Décor des salles : `Monde.decor` (`DecorMonde`, `systemes/visuel/decor_monde.gd`, fiches `donnees/decors/*.tres`)
   → `ConstructeurDecor` (`constructeur_decor.gd`), appelé à la fin de `Monde.habiller()` avant `add_child` :
   pièces des kits (`modeles/kaykit/donjon/pieces_donjon.glb`, `cimetiere/pieces_cimetiere.glb` : un nœud racine

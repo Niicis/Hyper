@@ -299,3 +299,22 @@ repeindre('squelette_texture.png', 'squelette_calcine_texture.png', {
     (6, 2): ((0.80, 0.25, 0.02), (1.00, 0.65, 0.15)),
     (2, 0): ((0.80, 0.25, 0.02), (1.00, 0.65, 0.15)),
 })
+
+# Le Roi des cendres, boss du Volcan (étape 239) : le barbare en géant d'obsidienne et de lave.
+# Peau de charbon, barbe et cheveux en flammes, yeux de braise, tissus en lave, cuir et métal
+# d'obsidienne, bordures d'or terni.
+repeindre('barbare_texture.png', 'barbare_cendres_texture.png', {
+    (0, 0): ((0.16, 0.12, 0.12), (0.38, 0.30, 0.28)),   # peau -> charbon
+    (1, 0): ((0.85, 0.30, 0.03), (1.00, 0.75, 0.20)),   # cheveux et barbe -> flammes
+    (2, 0): ((1.00, 0.70, 0.10), (1.00, 0.95, 0.50)),   # yeux -> braise
+    (6, 0): ((0.05, 0.04, 0.05), (0.20, 0.17, 0.20)),   # cuir -> obsidienne
+    (5, 1): ((0.05, 0.04, 0.05), (0.20, 0.17, 0.20)),
+    (7, 0): ((0.04, 0.03, 0.04), (0.16, 0.13, 0.15)),   # cuir foncé, cape -> noir
+    (0, 1): ((0.55, 0.08, 0.02), (1.00, 0.42, 0.06)),   # tissu bleu -> lave
+    (1, 1): ((0.55, 0.08, 0.02), (1.00, 0.42, 0.06)),
+    (2, 1): ((0.60, 0.35, 0.05), (1.00, 0.75, 0.30)),   # bordures claires -> or terni
+    (3, 0): ((0.06, 0.05, 0.07), (0.30, 0.28, 0.34)),   # métal -> obsidienne
+    (7, 1): ((0.05, 0.04, 0.05), (0.18, 0.15, 0.17)),   # bottes -> noires
+    (3, 2): ((0.08, 0.06, 0.06), (0.24, 0.19, 0.18)),   # jambes -> cendre sombre
+    (7, 2): ((0.55, 0.08, 0.02), (1.00, 0.42, 0.06)),   # bandes des bras -> lave
+})

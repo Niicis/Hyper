@@ -36,6 +36,10 @@
     téléchargement) : `loup_lave_texture.png` (Molosse de lave : basalte, poitrail de lave, yeux de braise)
     et `golem_magma.glb` (Titan de magma : le golem en basalte, ses pièces claires en lave qui brille
     grâce à l'« émission » du matériau ; `.import` comme `golem.glb`).
+    Étape 239 : `marteau_forge.glb`, le marteau du Roi des cendres (boss du Volcan), fait de boîtes et
+    d'un prisme par `preparer_volcan.py` (sans image, `.import` comme `golem.glb` ; tenu par l'os
+    `handslot.r` du barbare, manche le long de +Y). Le Roi lui-même est le barbare repeint
+    (`kaykit/barbare_cendres_texture.png`, par `repeindre_textures.py`).
 
 - `tenues/` (étape 235) : les ornements des tenues du héros, faits en code par
   `outils/modeles/construire_tenues.py` (aucun téléchargement) et posés sur la tête du chevalier par la

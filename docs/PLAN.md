@@ -75,7 +75,10 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] la structure (11 salles, PV et expérience × 2,5) et le décor du Volcan (étape 237) ;
   - [x] les ennemis du Volcan et son mini-boss (étape 238 : Molosse de lave, Pyromancien, Squelette calciné,
     Titan de magma) ;
-  - [ ] le boss du Volcan (4 attaques, puis 3 de plus en seconde phase) : propositions faites, à valider.
+  - [x] le boss du Volcan, le Roi des cendres : son modèle et ses 4 attaques (étape 239 : Marteau de forge
+    et sa fissure de lave, Pluie de météores et ses rochers, Charge du titan qui l'assomme contre un mur,
+    Souffle ardent) ;
+  - [ ] sa seconde phase : 3 attaques de plus (Marée de lave, Geysers en spirale, Cœur en fusion).
   (Étape 16 : 2 nouveaux objets, le mini-boss s'énerve, des emojis pour les sorts et objets.)
 - ~~Progression entre les parties : l'Essence (monnaie permanente) et la Collectionneuse (débloquer
   armes, sorts et objets).~~ (étape 15)

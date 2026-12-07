@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://olocb03sjmq7"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/kaykit/barbare.glb"
+echelle = 1.75
+texture = "res://modeles/kaykit/barbare_cendres_texture.png"
+objets_caches = PackedStringArray("1H_Axe_Offhand", "Barbarian_Round_Shield", "1H_Axe", "2H_Axe", "Mug")
+objet_main_droite = "res://modeles/creatures/marteau_forge.glb"
+anim_invocation = "Cheer"
+anim_taille = "2H_Melee_Attack_Chop"
+anim_balayage = "2H_Melee_Attack_Slice"
+anim_estoc = ""
+anim_tournoiement = "2H_Melee_Attack_Spin"
+anim_lancer = "Spellcast_Shoot"
+anim_ecrasement = "2H_Melee_Attack_Chop"

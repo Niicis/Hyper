@@ -776,6 +776,18 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
      - mini-boss **Titan de magma** (golem repeint : basalte, articulations de lave qui brillent) : Poing de
        magma (zone autour de lui), Ruée de lave ; énervé : **Séisme de magma** (onde de choc) et **Appel des
        cendres** (2 Squelettes calcinés, 3 au plus), dont l'explosion le blesse aussi.
+     Boss **du Volcan : le Roi des cendres** (étape 239, attaques proposées puis validées le 07/12/2026, SANS le
+     « Choc thermique » : refusé) : le barbare en géant (× 1,75) d'obsidienne et de lave, marteau de forge.
+     4 800 PV (× 1,2 en partie). Phase 1 (4 attaques) :
+     - **Marteau de forge** (de près, bande de 2,2 m × 4,2 m devant lui, 26 dégâts) : une **fissure de lave**
+       (6 m × 1,6 m) reste **6 s** et pose 1 Brûlure toutes les 0,5 s à qui est dessus (pas en roulade) ;
+     - **Pluie de météores** (toutes les 13 s) : **5 cercles** (rayon 1,6 m), un sous le joueur, les autres
+       autour ; météores **1,5 s** plus tard (20 dégâts) ; chacun laisse un **rocher de basalte** (vrai mur)
+       **8 s**, sauf si quelqu'un est dessus. Les rochers arrêtent les projectiles (ceux du joueur aussi) ;
+     - **Charge du titan** (de loin, 10 m, 28 dégâts) : s'il heurte un **mur ou un rocher** de face, il est
+       **Sonné 2 s** (le statut Sonné prolongé) : la fenêtre pour frapper. Idée : se placer devant un rocher ;
+     - **Souffle ardent** (cône de 70°, 6,5 m, 14 dégâts) : **5 Brûlures** d'un coup.
+     Phase 2 (étape 240, à la moitié de sa vie) : Marée de lave, Geysers en spirale, Cœur en fusion.
   Le joueur garde tout d'un monde à l'autre (niveau, objets, or, sort).
 - **Changement de salle** (étape 211, pour la fluidité) : court **fondu au noir** (0,15 s), la salle se
   construit à l'abri, puis l'écran revient (0,25 s) ; les vagues attendent la fin du fondu. À l'entrée

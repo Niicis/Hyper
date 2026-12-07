@@ -4,12 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://2mw0mcclh5p1" path="res://niveaux/salles/arene_boss.tscn" id="p_arene_boss"]
 [ext_resource type="PackedScene" uid="uid://bq4lk184c4s7t" path="res://niveaux/salles/arene_boss_cour.tscn" id="p_arene_boss_cour"]
 [ext_resource type="PackedScene" uid="uid://db5roihe5evgg" path="res://niveaux/salles/arene_boss_croix.tscn" id="p_arene_boss_croix"]
-[ext_resource type="PackedScene" uid="uid://cju1kb82nyxnl" path="res://acteurs/ennemis/vampire.tscn" id="e_boss"]
+[ext_resource type="PackedScene" uid="uid://ddkra8lvyk8t" path="res://acteurs/ennemis/roi_cendres.tscn" id="e_boss"]
 
 [resource]
 script = ExtResource("1_script")
-nom = "Gardien du Volcan"
-description = "Le gardien du Volcan"
+nom = "Roi des cendres"
+description = "Le seigneur du Volcan"
 couleur = Color(0.7, 1, 0.7, 1)
 plans = Array[PackedScene]([ExtResource("p_arene_boss"), ExtResource("p_arene_boss_cour"), ExtResource("p_arene_boss_croix")])
 ennemis = Array[PackedScene]([ExtResource("e_boss")])

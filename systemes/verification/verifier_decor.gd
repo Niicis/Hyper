@@ -19,6 +19,21 @@ const MONDES: Array[String] = [
 const DOSSIER_PLANS: String = "res://niveaux/salles/"
 ## Au bout de tant de secondes, on quitte quoi qu'il arrive (même après une erreur).
 const DUREE_MAX: float = 90.0
+## Les constructeurs de décor, et les étapes de leur construire(), essayées une à une :
+## la version publiée de Godot n'écrit pas les erreurs de script (la fonction s'arrête
+## sans rien dire), alors on écrit le résultat de chaque étape.
+const CONSTRUCTEUR: String = "res://systemes/visuel/constructeur_decor.gd"
+const PLEIN_AIR: String = "res://systemes/visuel/constructeur_plein_air.gd"
+const ETAPES_DONJON: Array[String] = [
+	"_habiller_sol", "_habiller_murs", "_habiller_obstacles", "_reserver_les_places",
+	"_poser_les_accroches", "_poser_les_objets_au_sol", "_eparpiller", "_creer_les_formes",
+]
+const ETAPES_PLEIN_AIR: Array[String] = [
+	"_hauteur_des_murs_du_kit", "_habiller_sol", "_habiller_murs", "_habiller_obstacles",
+	"_reserver_les_places", "_tracer_les_chemins", "_poser_les_accroches",
+	"_poser_les_objets_au_sol", "_eparpiller", "_semer_les_touffes", "_planter_le_dehors",
+	"_creer_les_formes",
+]
 
 
 func _ready() -> void:
@@ -36,6 +51,8 @@ func _verifier() -> void:
 	await get_tree().create_timer(8.0, true, false, true).timeout
 	for salle in get_tree().get_nodes_in_group(&"salle"):
 		printerr("VERIF partie, ", salle.name, " : ", _decrire(salle))
+	_pas_a_pas(MONDES[0], PLEIN_AIR, ETAPES_PLEIN_AIR)
+	_pas_a_pas(MONDES[1], CONSTRUCTEUR, ETAPES_DONJON)
 	for chemin_monde in MONDES:
 		_essayer_le_monde(chemin_monde)
 	printerr("VERIF fin")
@@ -44,6 +61,32 @@ func _verifier() -> void:
 
 func _quitter() -> void:
 	get_tree().quit()
+
+
+# Construit le décor d'un plan étape par étape, en écrivant ce que chaque étape renvoie
+# (« <null> » pour une étape sans résultat... ou arrêtée par une erreur).
+func _pas_a_pas(chemin_monde: String, chemin_constructeur: String, etapes: Array[String]) -> void:
+	var decor: Resource = load(chemin_monde).get("decor")
+	var script_decor := decor.get_script() as Script
+	printerr("VERIF pas à pas ", chemin_monde, " : script ", script_decor.resource_path)
+	for propriete in ["plein_air", "kit", "kit_en_plus", "dalles", "murs", "hauteur_murs"]:
+		printerr("VERIF     ", propriete, " = ", decor.get(propriete))
+	var salle := (load(DOSSIER_PLANS + "salle_cour.tscn") as PackedScene).instantiate()
+	var forme := salle.get_node_or_null(^"Sol/Forme")
+	var maillage: Variant = forme.get("mesh") if forme != null else null
+	printerr("VERIF     Sol/Forme = ", forme, ", mesh = ", maillage, ", boîte = ", maillage is BoxMesh)
+	var script_constructeur := load(chemin_constructeur) as GDScript
+	printerr("VERIF     constructeur valide = ", script_constructeur.can_instantiate())
+	var constructeur: Object = script_constructeur.new(decor, salle)
+	printerr("VERIF     constructeur = ", constructeur)
+	constructeur.call("_lire_kit", decor.get("kit"))
+	constructeur.call("_lire_kit", decor.get("kit_en_plus"))
+	var dalle: Variant = constructeur.call("_piece_au_hasard", decor.get("dalles"))
+	printerr("VERIF     une dalle = ", dalle)
+	for etape in etapes:
+		printerr("VERIF     ", etape, " -> ", constructeur.call(etape))
+	printerr("VERIF     sols = ", constructeur.get("sols"), ", ", _decrire(salle))
+	salle.free()
 
 
 # Habille chaque plan aux couleurs de ce monde, puis dit ce qui a été posé.

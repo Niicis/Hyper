@@ -4390,3 +4390,24 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **L'opérateur ternaire** `a if condition else b` : `reglages.part_du_joueur_evolue if evolution != null else
   reglages.part_du_joueur` choisit 25 % une fois évolué, 10 % sinon, en une ligne.
 
+## Étape 232 : une courbe d'expérience plus longue
+
+**Ce qu'on a fait**
+- Jusqu'au niveau 13, rien ne change (20 XP × le niveau). Ensuite, chaque niveau coûte 10 % de plus, et ces 10 %
+  se cumulent : × 1,1 au niveau 14, × 1,21 au 15, × 1,33 au 16... Le niveau 29 → 30 demande 2665 XP (580 avant).
+- Pour choisir le chiffre, on a estimé l'XP gagnée dans chaque monde à partir des données du jeu (salles,
+  vagues, ennemis en plus, XP des ennemis et des boss, multiplicateurs des mondes), en supposant les mondes 4 et
+  5 semblables à la Crypte (XP × 2,5 et × 3). Résultat : niveau ≈ 9 à la fin des Ruines, 18 au Glacier,
+  23 à la Crypte, 27 au monde 4 et 30 au monde 5 (avant : 29 dès la Crypte).
+- Le lot « Niveaux » de la Loterie utilise la même courbe.
+
+**Notions apprises**
+- **Une croissance « composée »** (comme des intérêts à la banque) : `pow(1.1, n)` multiplie n fois par 1,1. Petite
+  au début (+10 %), elle devient grande à la fin (× 4,6 au bout de 16 niveaux) : c'est ce qui rend les derniers
+  niveaux « de plus en plus longs ».
+- **Une seule fonction pour un calcul** : `Experience.necessaire_au_niveau(n)` est utilisée par la jauge ET par la
+  Loterie. Avant, la Loterie recopiait la formule : en changeant la courbe, elle se serait trompée.
+- **Estimer avant de régler** : un petit programme (Python, hors du jeu : `outils/equilibrage/estimer_experience.py`) a simulé une partie « moyenne » pour
+  trouver le taux qui donne le niveau 30 à la fin du monde 5 (recherche par dichotomie : on coupe l'intervalle
+  en deux jusqu'à tomber sur le bon chiffre, ici 0,103, arrondi à 0,1).
+

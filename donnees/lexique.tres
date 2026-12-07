@@ -32,7 +32,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Monter de niveau"
 icone = ""
-texte = "Les ennemis vaincus rapportent de l'expérience (XP). À chaque niveau : choisis un élément (ou l'élément neutre ⭐), puis une amélioration. Aux niveaux 10 et 20 : ton sort s'améliore. 3 relances par partie ; ou prends de l'or à la place."
+texte = "Les ennemis vaincus rapportent de l'expérience (XP). Chaque niveau demande un peu plus d'XP que le précédent, et à partir du niveau 13, de plus en plus (+10 % de plus à chaque niveau). À chaque niveau : choisis un élément (ou l'élément neutre ⭐), puis une amélioration. Aux niveaux 10 et 20 : ton sort s'améliore. 3 relances par partie ; ou prends de l'or à la place."
 
 [sub_resource type="Resource" id="Entree_3"]
 script = ExtResource("2_entree")

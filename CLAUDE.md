@@ -158,6 +158,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   dans `donnees/collection/catalogue.tres` (35 Essence par défaut pour un objet), pour que les onglets de
   la Collectionneuse (À acheter / Armes / Sorts / Objets, sous-onglets par élément = famille de l'objet,
   élément du sort) restent complets ; ils se remplissent tout seuls depuis ce catalogue.
+- Courbe d'expérience (étape 232) : `Experience.necessaire_au_niveau(n)` (20 × n, puis × (1 + `croissance_par_niveau`)
+  par niveau après `niveau_debut_croissance` = 13) ; ne jamais recopier la formule ailleurs (Loterie : lot Niveaux).
 - Autoload `Statistiques` : tout nouvel évènement à compter passe par `Statistiques.noter_...()`
   (sans effet hors partie). Tout soin du joueur passe par `Joueur.soigner(montant, depuis_fontaine)`.
 - Groupes utilisés : `joueur` (cible des ennemis, retiré à la mort), `ennemis` (cibles du joueur ;

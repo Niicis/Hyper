@@ -286,3 +286,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous
   le joueur s'utilise en restant 1 s dessus (un anneau se remplit). Durée à régler à l'usage.
+- **Courbe d'expérience (étape 232)** : réglée sur une ESTIMATION (≈ niveau 30 à la fin du monde 5, mondes 4 et 5
+  supposés à 11 salles et XP × 2,5 / × 3). À vérifier en jouant, et à revoir quand les mondes 4 et 5 existeront
+  (`Experience.croissance_par_niveau` = 0,1, `niveau_debut_croissance` = 13). Script d'estimation :
+  `python3 outils/equilibrage/estimer_experience.py` (chiffres des mondes à mettre à jour dedans).
+

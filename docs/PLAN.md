@@ -144,6 +144,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Njord (étape 229) : Typhon mystique seul au 1er choix, 5 dégâts ; Typhon mystique 2 et 3 ; Source de Njord.
   - [x] Le joueur pousse doucement les ennemis contre lesquels il marche, boss compris (étape 230).
   - [x] Buddy gagne 10 % des caractéristiques du joueur, 25 % une fois évolué (étape 231).
+  - [x] Courbe d'expérience : pareille jusqu'au niveau 13, puis +10 % cumulés par niveau (≈ niveau 30 à la fin du
+    monde 5) (étape 232).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

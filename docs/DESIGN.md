@@ -417,7 +417,23 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 
 ### Expérience et niveaux
 - Chaque ennemi vaincu rapporte **10 points d'expérience** à celui qui l'a terminé (dégâts de brûlure compris).
-- Niveau 2 à 20 points, puis 40, 60… de plus à chaque niveau (environ 6 niveaux par partie).
+- Niveau 2 à 20 points, puis 40, 60… de plus à chaque niveau (environ 6 niveaux par partie au début du projet).
+- **Courbe longue (étape 232, demande du 07/12/2026)** : pareille jusqu'au niveau 13 (20 × niveau), puis chaque
+  niveau coûte **10 % de plus, cumulés** (× 1,1 au niveau 14, × 1,21 au 15... : `Experience.croissance_par_niveau`
+  à partir de `niveau_debut_croissance`). But : **environ le niveau 30 à la fin du monde 5** (choix de la personne ;
+  2 mondes restent à créer). Coûts : niveau 13 → 14 : 260 ; 14 → 15 : 308 ; 19 → 20 : 779 ; 29 → 30 : 2665
+  (ancienne courbe : 580). XP totale pour le niveau 30 : environ **20 400** (8 700 avant).
+  Estimation (moyenne des types de salle pondérée par leur poids, ennemis en plus compris, boss, sans les
+  événements, M le Maudit ni les salles spéciales ; mondes 4 et 5 supposés à 11 salles, XP × 2,5 et × 3) :
+  | Fin du monde | XP gagnée (cumul) | Niveau avant | Niveau après |
+  |---|---|---|---|
+  | 1. Ruines | ~780 | 9,4 | 9,4 |
+  | 2. Glacier | ~3 500 | 19,3 | 18,2 |
+  | 3. Crypte | ~8 000 | 28,8 | 23,5 |
+  | 4. (à créer) | ~13 800 | 37,7 | 27,2 |
+  | 5. (à créer) | ~20 900 | 46,2 | 30,2 |
+  À revoir quand les mondes 4 et 5 existeront (voir PEAUFINAGE). Le lot « Niveaux » de la Loterie suit la
+  nouvelle courbe (`Experience.necessaire_au_niveau()`).
 - À chaque niveau, le jeu se met en pause. Depuis l'étape 48, le choix se fait **en deux étapes** :
   1. **2 éléments tirés au hasard** (3 avant l'étape 53 ; parmi ceux qui ont encore des bonus à prendre), chacun sur une carte
      (emoji, nom, nombre d'améliorations possibles ; ce qu'il fait n'y est plus écrit depuis l'étape 111 :

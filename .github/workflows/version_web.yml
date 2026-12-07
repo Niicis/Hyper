@@ -67,7 +67,11 @@ jobs:
         run: |
           MODELE=$(find / -name "linux_release.x86_64" 2>/dev/null | head -1)
           echo "Version publiée de Godot : $MODELE"
-          timeout 300 "$MODELE" --headless --main-pack build/web/index.pck \
+          # Cette version lit le jeu dans le fichier .pck du même nom qu'elle, à côté d'elle.
+          mkdir -p build/essai
+          cp "$MODELE" build/essai/jeu.x86_64
+          cp build/web/index.pck build/essai/jeu.pck
+          timeout 300 build/essai/jeu.x86_64 --headless \
             --script res://outils/tests/verifier_decor.gd
 
       - name: Préparer la publication

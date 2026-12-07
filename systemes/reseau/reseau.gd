@@ -480,6 +480,38 @@ func envoyer_recul(ennemi: Ennemi, vitesse: Vector3) -> void:
 	reculs_a_envoyer[int(ennemi.get_meta(&"id_reseau", 0))] = vitesse
 
 
+# Une collision armée sur un miroir (Vent arrière, Œil du cyclone) : le serveur surveille le choc.
+func envoyer_collision(ennemi: Ennemi, duree: float) -> void:
+	if est_connecte():
+		_serveur_armer_collision.rpc_id(1, int(ennemi.get_meta(&"id_reseau", 0)), duree)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _serveur_armer_collision(id_ennemi: int, duree: float) -> void:
+	var vrai := _vrai_ennemi(id_ennemi)
+	if vrai != null:
+		vrai.armer_collision(0.0, duree, null)
+		vrai.set_meta(&"collision_de", multiplayer.get_remote_sender_id())
+
+
+# Appelé par un vrai ennemi du serveur qui vient de heurter un mur : vrai si un téléphone s'en charge.
+func serveur_signaler_collision(ennemi: Ennemi) -> bool:
+	if not est_serveur() or not ennemi.has_meta(&"collision_de"):
+		return false
+	var id := int(ennemi.get_meta(&"collision_de"))
+	ennemi.remove_meta(&"collision_de")
+	if id in multiplayer.get_peers():
+		_collision.rpc_id(id, int(ennemi.get_meta(&"id_reseau", 0)))
+	return true
+
+
+@rpc("authority", "call_remote", "reliable")
+func _collision(id_ennemi: int) -> void:
+	var miroir: Variant = miroirs.get(id_ennemi)
+	if is_instance_valid(miroir) and (miroir as Ennemi).etat != Ennemi.Etat.MORT:
+		(miroir as Ennemi)._subir_collision()
+
+
 func _envoyer_reculs() -> void:
 	for id: int in reculs_a_envoyer.keys():
 		_serveur_recul.rpc_id(1, id, reculs_a_envoyer[id])

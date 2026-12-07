@@ -294,9 +294,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   (`Experience.croissance_par_niveau` = 0,1, `niveau_debut_croissance` = 13). Script d'estimation :
   `python3 outils/equilibrage/estimer_experience.py` (chiffres des mondes à mettre à jour dedans).
 
-- **Coop (étape 241), reste à faire** : les ennemis du serveur ne visent pas Buddy (il n'existe que sur le
-  téléphone) ; les effets qui DÉPLACENT un ennemi autrement que par un recul (Aspiration, attraction du
-  Tourbillon de vent) et la collision du Vent arrière ne passent pas au serveur ; la lueur de colère des
+- **Coop (étape 242), reste à faire** : les ennemis du serveur ne visent pas Buddy (il n'existe que sur le
+  téléphone) ; la lueur de colère des
   boss n'est pas recopiée ; pas de pièces ni de gouttes d'Essence à ramasser (gain direct) ; les écrans de
   choix du héros caché du serveur sont ignorés ; le serveur reste dans la partie quand tout le monde est
   revenu au hub.

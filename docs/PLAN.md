@@ -190,6 +190,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   téléphones, gestes d'attaque des pantins (étape 240).
 - [x] Tous les bonus du joueur marchent sur les ennemis du serveur : les pantins deviennent de vrais ennemis
   « miroirs » sur chaque téléphone (étape 241).
+- [x] Aspiration, attraction du Tourbillon de vent et collisions (Vent arrière, Œil du cyclone) en coop
+  (étape 242).
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

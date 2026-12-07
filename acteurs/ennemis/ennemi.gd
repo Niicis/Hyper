@@ -729,6 +729,9 @@ func armer_collision(degats: float, duree: float, source: Joueur, statut: Statut
 		statut_collision = statut
 	temps_collision = maxf(temps_collision, duree)
 	source_collision = source
+	# Miroir (coop) : c'est le serveur qui sait quand il heurte un mur ; il nous préviendra.
+	if miroir:
+		Reseau.envoyer_collision(self, duree)
 
 
 func _verifier_collision(delta: float) -> void:
@@ -739,6 +742,14 @@ func _verifier_collision(delta: float) -> void:
 	if etat == Etat.MORT or recul.length() < VITESSE_COLLISION or not _heurte_un_obstacle():
 		return
 	temps_collision = 0.0
+	# Coop, sur le serveur : le téléphone qui a armé la collision en fait l'effet (sur son miroir).
+	if Reseau.serveur_signaler_collision(self):
+		return
+	_subir_collision()
+
+
+# L'effet de la collision : sonné (Œil du cyclone) et/ou un petit coup.
+func _subir_collision() -> void:
 	var source := source_collision if is_instance_valid(source_collision) else null
 	# Sonné par le choc (Œil du cyclone).
 	if statut_collision != null:

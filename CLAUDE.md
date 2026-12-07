@@ -460,6 +460,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   dégâts (`Statuts._infliger_degats` : les téléphones les comptent). Vaincu : `_ennemi_vaincu` (xp/or à tous,
   `notifier_ennemi_vaincu` chez celui qui l'a vaincu, puis `mort` du miroir ; `Ennemi._mourir` ne donne pas
   de récompense à un miroir). Ainsi les bonus du joueur marchent comme en solo.
+  Étape 242 : collisions (Vent arrière, Œil du cyclone) : `Ennemi.armer_collision` sur un miroir →
+  `Reseau.envoyer_collision` ; le vrai ennemi du serveur surveille le choc et `serveur_signaler_collision`
+  prévient le téléphone, qui joue `Ennemi._subir_collision()` sur son miroir. Aspiration et attraction passent
+  par `recul` (envoyé au serveur).
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

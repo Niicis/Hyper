@@ -4567,3 +4567,15 @@ sur les vrais ennemis du serveur, 6 salles traversées.
   `Callable`) au lieu de les retirer lui-même.
 - **Qui compte quoi** : les dégâts des brûlures sont comptés par le téléphone de celui qui les a posées ;
   le serveur, lui, ne les compte plus (sinon ils seraient comptés deux fois).
+
+## Étape 242 : aspirer, attirer et cogner les murs (coop)
+
+**Ce qu'on a fait** : l'Aspiration et l'attraction du Tourbillon de vent tirent les ennemis par leur
+« recul », qui est déjà envoyé au serveur. La collision contre un mur (Vent arrière, Œil du cyclone) est
+partagée : le téléphone « arme » la collision, le serveur (qui calcule les vrais déplacements) voit le
+choc et prévient ce téléphone, qui fait l'effet (dégâts, Sonné) sur son miroir, avec ses bonus.
+Test : 4 collisions sur 4 (25 dégâts chacune), attraction reçue par le serveur pendant l'Aspiration.
+
+**Notion apprise**
+- **Partager le travail** : chacun fait ce qu'il sait faire. Le serveur sait OÙ sont les ennemis (il voit
+  le mur), le téléphone sait COMBIEN ça fait (il connaît les bonus du joueur).

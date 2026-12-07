@@ -199,6 +199,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [x] Trésor de Midas sans rien à proposer : vraie raison + Essence, comme le coffre normal (étape 311).
 - [x] Sorts des alliés visibles (geste, projectiles, effets), message de pause centré, alerte et journal si un
   téléphone n'a pas la même salle que le serveur (étape 312).
+- [x] Souffle de Bourrasque et auras des alliés visibles ; filet de sécurité du serveur pour les ennemis hors
+  de la salle (étape 313).
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

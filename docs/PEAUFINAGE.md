@@ -299,3 +299,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   boss n'est pas recopiée ; pas de pièces ni de gouttes d'Essence à ramasser (gain direct) ; les écrans de
   choix du héros caché du serveur sont ignorés ; le serveur reste dans la partie quand tout le monde est
   revenu au hub.
+- **Coop : ennemis « dehors et invincibles »** (vu 2 fois vers la salle 4, après une loterie la 2e fois) :
+  cause pas trouvée (même plan de salle chez tous ; pas reproduit avec les robots, même avec des vagues
+  très remplies). Filet de sécurité en place (étape 313) : lire les lignes « SERVEUR HORS DU SOL » du
+  journal du serveur pour trouver la vraie cause.
+- **Loterie en coop** : le lot « niveaux en plus » ne fait monter que celui qui a tourné la roue (les
+  niveaux devraient être communs).

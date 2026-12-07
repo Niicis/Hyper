@@ -483,6 +483,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   repérés par `node_added`, copie marquée `copie`) ; `Reseau._lieu()` contient le PLAN de la salle
   (« partie:monde:salle:plan ») : un plan différent du serveur → ligne « SERVEUR DÉSYNCHRO » dans son journal
   (`journalctl --user -u hyper-relais`) et message sur le téléphone.
+  Étape 313 : souffle de la Bourrasque (`_souffle_allie`) et auras des statuts `scene_pendant` des alliés
+  (`_auras` → `Coequipier.montrer_auras`, force d'Aspiration mise à 0 sur la copie) ; filet de sécurité du
+  serveur `_serveur_surveiller_le_sol()` (ennemi hors des boîtes `Sol` depuis 2 s → ramené au point
+  d'apparition le plus proche, ligne « SERVEUR HORS DU SOL » dans le journal). ESSAIS : `-- --serveur --port 8911`
+  (et `Reseau.rejoindre("localhost:8911", ...)`) pour ne pas prendre le port du vrai serveur (8910).
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

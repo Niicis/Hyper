@@ -174,6 +174,13 @@ resume = "• Coop (essai) : tu vois les sorts des autres joueurs (leur geste, l
 • Le message « En pause : ... » est bien centré.
 • Si ton jeu n'a pas la même salle que le serveur, un message le dit (« Salle différente du serveur ») : préviens Nicolas, c'est un bug qu'on cherche."
 
+[sub_resource type="Resource" id="Resource_maj_22"]
+script = ExtResource("2_mise_a_jour")
+numero = 22
+date = "07/12/2026"
+resume = "• Coop (essai) : un ennemi qui se retrouve hors de la salle (bug des « ennemis dehors et invincibles ») est ramené dans la salle au bout de 2 secondes.
+• Tu vois aussi le souffle de la Bourrasque et l'aura (Surcharge, Plasma, Aspiration) de tes coéquipiers."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13"), SubResource("Resource_maj_14"), SubResource("Resource_maj_15"), SubResource("Resource_maj_16"), SubResource("Resource_maj_17"), SubResource("Resource_maj_18"), SubResource("Resource_maj_19"), SubResource("Resource_maj_20"), SubResource("Resource_maj_21")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13"), SubResource("Resource_maj_14"), SubResource("Resource_maj_15"), SubResource("Resource_maj_16"), SubResource("Resource_maj_17"), SubResource("Resource_maj_18"), SubResource("Resource_maj_19"), SubResource("Resource_maj_20"), SubResource("Resource_maj_21"), SubResource("Resource_maj_22")])

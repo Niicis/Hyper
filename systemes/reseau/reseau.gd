@@ -85,11 +85,17 @@ var roulait: bool = false
 var temps_apparence: float = 0.0
 # Vrai si le serveur nous a refusés (autre version) : le message reste affiché.
 var version_refusee: bool = false
+# Téléphone : les auras de notre héros déjà envoyées (chemins des statuts).
+var auras_envoyees: PackedStringArray = PackedStringArray()
 # Téléphone : les images des tirs des autres joueurs (identifiant du joueur -> {numéro -> image}) ;
 # serveur : les désynchros déjà notées (pour ne pas remplir le journal).
 var tirs_allies: Dictionary = {}
 var desynchros_notees: Dictionary = {}
 var avertissement_desynchro: float = 0.0
+# Serveur : depuis combien de temps chaque ennemi est hors du sol (filet de sécurité, voir
+# _serveur_surveiller_le_sol), et le temps avant la prochaine vérification.
+var hors_du_sol: Dictionary = {}
+var temps_surveillance: float = 0.0
 
 
 func _ready() -> void:
@@ -113,15 +119,21 @@ func _ready() -> void:
 
 
 func _demarrer_serveur() -> void:
+	# « -- --serveur --port 8911 » : un autre port (les essais ne gênent pas le vrai serveur).
+	var arguments := OS.get_cmdline_user_args()
+	var port := PORT
+	var i := arguments.find("--port")
+	if i >= 0 and i + 1 < arguments.size():
+		port = int(arguments[i + 1])
 	var pair := WebSocketMultiplayerPeer.new()
-	var erreur := pair.create_server(PORT)
+	var erreur := pair.create_server(port)
 	if erreur != OK:
-		print("SERVEUR impossible de démarrer sur le port %d (erreur %d)" % [PORT, erreur])
+		print("SERVEUR impossible de démarrer sur le port %d (erreur %d)" % [port, erreur])
 		return
 	multiplayer.multiplayer_peer = pair
 	multiplayer.peer_connected.connect(_serveur_joueur_arrive)
 	multiplayer.peer_disconnected.connect(_serveur_joueur_parti)
-	print("SERVEUR prêt sur le port ", PORT)
+	print("SERVEUR prêt sur le port ", port)
 
 
 # Notre version : celle des messages (la liste des @rpc de ce script) et VERSION_COOP.
@@ -461,6 +473,8 @@ func _noeud_ajoute(noeud: Node) -> void:
 		# Un effet de NOTRE héros (sort, explosion...) : les autres joueurs le verront aussi.
 		if noeud is EffetPonctuel and not noeud.has_meta(&"copie"):
 			_envoyer_effet_allie.call_deferred(noeud)
+		elif noeud is SouffleVent and not noeud.has_meta(&"copie"):
+			_envoyer_souffle_allie.call_deferred(noeud)
 		return
 	if not est_serveur():
 		return
@@ -534,6 +548,7 @@ func _serveur_envoyer_ennemis() -> void:
 	var endroit := _lieu()
 	if not endroit.begins_with("partie"):
 		return
+	_serveur_surveiller_le_sol()
 	var liste: Array = []
 	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
 		var ennemi := noeud as Ennemi
@@ -675,6 +690,61 @@ func _serveur_recul(id_ennemi: int, vitesse: Vector3) -> void:
 	var vrai := _vrai_ennemi(id_ennemi)
 	if vrai != null:
 		vrai.recul = vitesse
+
+
+# Filet de sécurité (bug « ennemis dehors et invincibles », cause pas encore trouvée) : chaque
+# seconde, un ennemi qui n'est au-dessus d'aucune boîte du sol depuis 2 s est ramené au point
+# d'apparition le plus proche, et le journal du serveur le note (ligne « HORS DU SOL »).
+func _serveur_surveiller_le_sol() -> void:
+	temps_surveillance -= INTERVALLE_ENVOI
+	if temps_surveillance > 0.0:
+		return
+	temps_surveillance = 1.0
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	var salle := partie.get("salle_actuelle") as Salle if partie != null else null
+	if salle == null or salle.en_attente or not salle.has_node(^"Sol"):
+		return
+	var boites := salle.get_node(^"Sol").find_children("*", "CollisionShape3D", true, false)
+	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
+		var ennemi := noeud as Ennemi
+		if ennemi == null or ennemi.temps_apparition > 0.0 or _au_dessus_du_sol(ennemi.global_position, boites):
+			hors_du_sol.erase(ennemi)
+			continue
+		hors_du_sol[ennemi] = float(hors_du_sol.get(ennemi, 0.0)) + 1.0
+		if float(hors_du_sol[ennemi]) < 2.0:
+			continue
+		hors_du_sol.erase(ennemi)
+		var point := _point_le_plus_proche(salle, ennemi.global_position)
+		print("SERVEUR HORS DU SOL %s %s : %s en %s (état %d, recul %s) -> ramené en %s" % [_lieu(),
+			ennemi.scene_file_path.get_file(), ennemi.name, ennemi.global_position.snapped(Vector3.ONE * 0.1),
+			ennemi.etat, ennemi.recul.snapped(Vector3.ONE * 0.1), point.snapped(Vector3.ONE * 0.1)])
+		ennemi.global_position = point
+		ennemi.recul = Vector3.ZERO
+
+
+func _au_dessus_du_sol(lieu: Vector3, boites: Array[Node]) -> bool:
+	if boites.is_empty():
+		return true
+	for noeud in boites:
+		var forme := noeud as CollisionShape3D
+		var boite := forme.shape as BoxShape3D if forme != null else null
+		if boite == null:
+			continue
+		var local: Vector3 = forme.global_transform.affine_inverse() * lieu
+		if absf(local.x) <= boite.size.x / 2.0 and absf(local.z) <= boite.size.z / 2.0:
+			return true
+	return false
+
+
+func _point_le_plus_proche(salle: Salle, lieu: Vector3) -> Vector3:
+	var meilleur := salle.point_depart.global_position if salle.point_depart != null else Vector3.ZERO
+	if salle.points_apparition == null:
+		return meilleur
+	for repere in salle.points_apparition.get_children():
+		var point := (repere as Node3D).global_position
+		if point.distance_to(lieu) < meilleur.distance_to(lieu):
+			meilleur = point
+	return meilleur
 
 
 # Appelé par la partie du serveur quand sa salle est finie : les téléphones finissent la leur.
@@ -867,6 +937,7 @@ func _ecouter_le_heros(joueur: Joueur) -> void:
 		return
 	joueur_ecoute = joueur
 	roulait = false
+	auras_envoyees = PackedStringArray(["?"])
 	temps_apparence = 0.0
 	# (Les attaques du héros sont des copies, sans fichier : on envoie leur geste et sa durée.)
 	joueur.combat.attaque_lancee.connect(func(attaque: Attaque) -> void:
@@ -881,6 +952,7 @@ func _ecouter_le_heros(joueur: Joueur) -> void:
 # Appelé à chaque envoi de position : la roulade, et l'apparence (modèle, arme) toutes les 2 s.
 func _envoyer_gestes(joueur: Joueur) -> void:
 	_ecouter_le_heros(joueur)
+	_envoyer_auras(joueur)
 	if joueur.roulade.en_cours and not roulait:
 		_action.rpc("roulade", "", joueur.roulade.duree_en_cours)
 	roulait = joueur.roulade.en_cours
@@ -953,6 +1025,52 @@ func _effet_allie(endroit: String, chemin: String, lieu: Vector3, taille: float,
 	effet.top_level = true
 	effet.position = lieu
 	partie.add_child(effet)
+
+
+# Le souffle de la Bourrasque (un simple visuel) : recréé chez les autres joueurs.
+func _envoyer_souffle_allie(souffle: SouffleVent) -> void:
+	if is_instance_valid(souffle) and not souffle.scene_file_path.is_empty():
+		var reglages := Vector3(souffle.portee, souffle.angle, souffle.intensite)
+		_souffle_allie.rpc(_lieu(), souffle.scene_file_path, souffle.global_transform, reglages)
+
+
+@rpc("any_peer", "call_remote", "unreliable")
+func _souffle_allie(endroit: String, chemin: String, ou: Transform3D, reglages: Vector3) -> void:
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	var scene := load(chemin) as PackedScene
+	if multiplayer.is_server() or endroit != _lieu() or partie == null or scene == null:
+		return
+	var souffle := scene.instantiate() as SouffleVent
+	if souffle == null:
+		return
+	souffle.set_meta(&"copie", true)
+	souffle.portee = reglages.x
+	souffle.angle = reglages.y
+	souffle.intensite = reglages.z
+	souffle.top_level = true
+	souffle.transform = ou
+	partie.add_child(souffle)
+
+
+# Les statuts de notre héros qui posent une aura visible (Surcharge, Plasma, Aspiration) : envoyés
+# quand la liste change, pour que les autres joueurs voient l'aura sur nous.
+func _envoyer_auras(joueur: Joueur) -> void:
+	var auras := PackedStringArray()
+	for valeur in joueur.statuts.actifs.values():
+		var actif := valeur as Statuts.StatutActif
+		if actif.statut.scene_pendant != null:
+			auras.append(actif.statut.resource_path)
+	auras.sort()
+	if auras != auras_envoyees:
+		auras_envoyees = auras
+		_auras.rpc(auras)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _auras(chemins: PackedStringArray) -> void:
+	var coequipier := _coequipier(multiplayer.get_remote_sender_id())
+	if coequipier != null:
+		coequipier.montrer_auras(chemins)
 
 
 @rpc("any_peer", "call_remote", "reliable")

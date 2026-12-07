@@ -85,6 +85,30 @@ func habiller(chemin_fiche: String, arme: String) -> void:
 		anime.montrer_objets(arme)
 
 
+var auras: Dictionary = {}
+
+
+# Les auras de ses statuts (Surcharge, Plasma, Aspiration...) : seulement l'image. Une aura qui agit
+# (l'Aspiration attire les ennemis) ne doit pas agir une 2e fois ici : sa force est mise à zéro.
+func montrer_auras(chemins: PackedStringArray) -> void:
+	for chemin: String in auras.keys():
+		if not chemin in chemins:
+			if is_instance_valid(auras[chemin]):
+				(auras[chemin] as Node).queue_free()
+			auras.erase(chemin)
+	for chemin in chemins:
+		if auras.has(chemin):
+			continue
+		var statut := load(chemin) as Statut
+		if statut == null or statut.scene_pendant == null:
+			continue
+		var aura := statut.scene_pendant.instantiate()
+		if "vitesse" in aura:
+			aura.set("vitesse", 0.0)
+		add_child(aura)
+		auras[chemin] = aura
+
+
 # Ses gestes : une attaque (numéro du geste, durée), une roulade ou un sort (leur durée).
 func jouer(nom_geste: String, chemin: String, valeur: float) -> void:
 	if anime == null or a_terre:

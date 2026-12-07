@@ -4657,3 +4657,16 @@ serveur, il le dit à l'écran et le serveur l'écrit dans son journal.
 **Notion apprise**
 - **Instrumenter avant de corriger** : quand on ne sait pas reproduire un bug, on ajoute de quoi le
   repérer et le décrire la prochaine fois qu'il arrive (ici, le plan de chacun), plutôt que de deviner.
+
+## Étape 313 : un filet de sécurité pour les ennemis hors de la salle (coop)
+
+**Ce qu'on a fait** : le bug des ennemis « dehors et invincibles » est revenu, sans désynchro de salle. Comme
+on ne trouve pas encore sa cause, le serveur surveille chaque seconde que les ennemis sont au-dessus du sol ;
+un ennemi dehors depuis 2 s est ramené au point d'apparition le plus proche, et le journal le note avec
+sa position, son état et sa poussée. On voit aussi le souffle de la Bourrasque et les auras des alliés.
+Les essais avec les robots utilisent maintenant un autre port (8911), pour ne pas déranger une vraie
+partie en cours.
+
+**Notion apprise**
+- **Un filet de sécurité** : quand un bug rare bloque le jeu, on peut d'abord en réparer l'effet (ramener
+  l'ennemi) tout en notant de quoi trouver la cause. Le joueur n'est plus bloqué pendant qu'on cherche.

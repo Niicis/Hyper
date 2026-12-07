@@ -176,7 +176,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 |---|---|---|
 | 🔥 **Boule de feu** | Projectile qui explose à l'impact : **60 dégâts** (30 avant l'étape 208 : dégâts de tous les sorts doublés, demande du 05/12/2026 ; 20 avant l'étape 89) et brûlure dans un rayon de 2,5 m | **12 s** (4 avant l'étape 89) |
 | 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : **32 dégâts** (16 avant l'étape 208, 8 avant l'étape 203 : dégâts doublés deux fois, demandes du 05/12/2026) et très fort recul. **Dissipe les projectiles ennemis** présents dans le cône. **Étape 155** : se lance **à tout moment**, même pendant une roulade, une attaque ou une spéciale, **sans les couper** (pas quand on est étourdi) | 5 s |
-| 💧 **Torrent** | Jet d'eau : **30 dégâts** (15 avant l'étape 208, 10 avant l'étape 198) et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | 4 s |
+| 💧 **Torrent** | Jet d'eau : **30 dégâts** (15 avant l'étape 208, 10 avant l'étape 198) et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | **7 s** (4 s avant l'étape 228) |
 | 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 5 s** (le personnage prend une teinte violette). Depuis l'étape 102, pendant la Surcharge, **chaque coup pose 1 charge de foudre en plus** (ou la foudre, si le coup n'en avait pas). Depuis l'étape 127 (demande du 02/12/2026), **tous les coups gagnent 10 % de la vitesse de déplacement en dégâts** : dégâts × (1 + 0,1 × vitesse par rapport à la normale) ; ex. +30 % de vitesse → +13 % de dégâts (niveau 3 : +14 % ; plus avec l'Agilité ou la Fureur). **Étape 209** (demande du 05/12/2026), à tous les niveaux : la **zone touchée par les coups de l'arme est 2 fois plus grande** (portée et largeur ×2, même angle ; projectiles et pièges de l'arme 2 fois plus gros) ; quand un coup frappe, la zone au sol **s'illumine** (couleur de la Surcharge, clignote) et **crépite de petits éclairs**, et la lame (ou sa traînée) s'allonge pendant l'attaque. Pas les sorts | 16 s (12 avant l'étape 56) |
 | 🌟 **Fouet de l'Osa** (étape 219, demande du 06/12/2026) | **Sort neutre** (sans élément, sous-onglet « ⭐ Neutre » du maître d'armes) d'amélioration : à chaque lancer, **soigne de 10 % de la vie maximum**, puis pendant **7 s** : **+10 % de vitesse d'attaque**, **+10 % de vitesse de déplacement**, **+10 % de dégâts** (statut « Fouet de l'Osa » : `facteur_vitesse_attaque`, `facteur_vitesse`, `facteur_degats_infliges` ; soin par `Sort.part_soin_lanceur`). Choix du 06/12/2026 : 7 s, 30 s de recharge. Pas encore de niveaux 2 et 3 | **30 s** |
 - **Images** : chaque sort et chaque objet a un **emoji** (cartes, menus, bouton tactile du sort).
@@ -518,10 +518,11 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | ⛓ Réaction en chaîne (étape 148, après Combo de foudre) | la foudre | Quand la foudre **étourdit** un ennemi, **2 charges** sautent sur l'ennemi le plus proche (8 m), qui peut être étourdi à son tour |
   | 🕸 Champ électrique (étape 148, après Tourbillon de foudre) | la foudre | Tes coups font **+3 % de dégâts par charge de foudre** sur l'ennemi |
   | 🪨 Collision (étape 149, après Tourbillon de vent) | le vent | Un ennemi **déplacé** (repoussé, attiré) qui **heurte un mur ou un autre ennemi** dans les 0,8 s suivantes, encore lancé, subit **10 dégâts** (une fois par déplacement) |
-  | 💨 Vent arrière (étape 149, après Combo de vent) | le vent | Chaque ennemi **déplacé** te donne **+15 % de vitesse pendant 2 s** (3 cumuls au plus : +45 %). **Étape 155** : pendant ce bonus, la **roulade** est aussi **5 % plus rapide par cumul** (+15 % au plus ; même distance, en moins de temps) |
+  | 💨 Vent arrière (étape 149, après Combo de vent ; **+ vent niveau 2** depuis l'étape 228) | le vent | Chaque ennemi **déplacé** te donne **+15 % de vitesse pendant 3 s** (2 s avant l'étape 228 ; 3 cumuls au plus : +45 %). **Étape 155** : pendant ce bonus, la **roulade** est aussi **5 % plus rapide par cumul** (+15 % au plus ; même distance, en moins de temps) |
   | 🪓 Coupe-vent (étape 149, après Estoc de vent) | le vent | Un ennemi **déplacé** est **Fragilisé** 2 s : il subit **20 % de dégâts en plus** (de toutes les sources du joueur) |
   | 🌀 Tourbillon de vent 2 (étape 160, après Tourbillon de vent) | le vent | Chaque ennemi **touché par l'attaque chargée de vent** est **Sonné 0,5 s** (immobile, sans résistance ensuite, comme avec l'Œil du cyclone) ; pas les boss, mini-boss ni golems de glace (qui résistent aux interruptions). **Étape 165** : il reçoit aussi l'**Aspiration** pendant 2 s (boss compris) |
-  | 💨 Tourbillon de vent 3 (étape 160, après Tourbillon de vent 2) | le vent | Chaque ennemi **touché par l'attaque chargée de vent** donne au joueur **1 Vent arrière** (3 au plus) |
+  | ~~💨 Tourbillon de vent 3~~ (étape 160) | le vent | **Retiré à l'étape 228** (demande du 07/12/2026). Il donnait 1 Vent arrière par ennemi touché par l'attaque chargée de vent |
+  | 💨 Combo de vent 3 (étape 228, après Combo de vent 2 **+ vent niveau 2**) | le vent | **Tous les 6 coups du combo de vent qui touchent**, le joueur gagne **1 Vent arrière** (un coup qui touche 3 ennemis compte 3 fois) |
   | 🎯 Allonge | rien | L'**attaque chargée** porte **50 % plus loin** (zone plus grande au corps à corps, projectiles qui vont plus loin). Depuis l'étape 100, elle est **derrière la carte « Général »** (une seule fois) |
   Un bonus déjà pris n'est plus proposé, sauf **Marée haute, Fournaise et Haute tension** : depuis l'étape 128
   (demande du 02/12/2026), chacune peut être prise **3 fois** (+20 % par prise, qui s'additionnent : +20 %,
@@ -554,13 +555,12 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | ⛓ Réaction en chaîne | **⚡ Foudre niveau 8** (étape 151 ; avant : Combo de foudre) |
   | 🕸 Champ électrique | Tourbillon de foudre **+ ⚡ Foudre niveau 6** (étape 151) |
   | 🪨 Collision | Tourbillon de vent |
-  | 💨 Vent arrière | Combo de vent |
+  | 💨 Vent arrière | Combo de vent **+ 💨 Vent niveau 2** (étape 228) |
   | 🪓 Coupe-vent | Estoc de vent |
   | 🌀 Tourbillon de vent 2 | Tourbillon de vent |
-  | 💨 Tourbillon de vent 3 | Tourbillon de vent 2 |
   | 💜 Haute tension | **⚡ Foudre niveau 5** (étape 151 ; avant : 2 bonus de foudre) |
   | Combo d'eau / de feu / de foudre 2 | le niveau 1 du même combo |
-  | Combo d'eau / de feu / de foudre 3 | le niveau 2 du même combo **+ niveau 2 de cet élément** (étape 225 ; niveau 5 depuis l'étape 152). Le vent n'a pas de Combo 3 : Combo de vent 2 ne demande que Combo de vent |
+  | Combo d'eau / de feu / de foudre / de vent 3 | le niveau 2 du même combo **+ niveau 2 de cet élément** (étape 225 ; niveau 5 depuis l'étape 152 ; Combo de vent 3 depuis l'étape 228). Combo de vent 2 ne demande que Combo de vent |
   | 🌊 Ressac 2 | Ressac |
   | 🌞 Doux foyer | Tourbillon de feu **+ 🔥 Feu niveau 4** (étape 161) ; **pas si Combustion a été prise** (et Combustion n'est plus proposée après Doux foyer) |
   | 🪤 Doux foyer 2 | Doux foyer |
@@ -659,6 +659,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Potion de Njord (eau + vent) | Régénération + poussée ; les ennemis repoussés sont **mouillés** (2 Mouillé) |
   | Potion Supersub (vent + foudre) | Célérité + poussée ; **2 charges de foudre** aux ennemis repoussés |
   | Potion ardente (feu + vent) | zone de feu + poussée ; **2 Brûlures** aux ennemis repoussés |
+  - **Étape 228** (demande du 07/12/2026) : chaque carte Potion demande le **niveau 4 de son élément** (Potion de
+    Njord : Njord niveau 4...). Avant, la carte de la spéciale n'est pas proposée du tout au joueur à la Potion.
   - Plusieurs cartes Potion se cumulent (ex. Potion d'eau + Potion de vent : Régénération + poussée qui mouille).
   - Elles comptent pour le **niveau d'élément** comme les cartes de l'Estoc. Une carte qui demande un Estoc
     (**Coupe-vent** : Estoc de vent ; **Pas de l'éclair** : Estoc de foudre) accepte aussi **sa Potion**
@@ -713,6 +715,9 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   Les ennemis sont plus solides dans les mondes suivants (étape 39, `Monde.multiplicateur_vie_ennemis`) :
   **PV × 1,5** dans le Glacier, **× 2** dans la Crypte. Pas les boss (PV réglés à la main), mais bien les
   créatures qu'ils invoquent.
+  **Étape 228** (demande du 07/12/2026) : en partie, les PV de **tous les ennemis** sont **× 1,1** (+10 %, créatures
+  invoquées comprises) et ceux des **boss** (boss de monde, mini-boss, M le Maudit, mini-boss du Parieur) **× 1,2**
+  (`Salle.FACTEUR_VIE_ENNEMIS` / `FACTEUR_VIE_BOSS`). Zango les affiche déjà multipliés. Pas dans le bac à sable.
   En plus, la **difficulté monte à chaque salle** de la partie (étape 67, réglages de la partie) :
   **+5 % de PV** par salle déjà traversée (3 % avant l'étape 70 ; en plus du monde ; ex. 20e salle : × 2), et
   **+1 ennemi par vague toutes les 4 salles** (5 avant l'étape 70 ; jusqu'à +5). Pas dans la salle du boss.

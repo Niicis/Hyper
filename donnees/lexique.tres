@@ -53,7 +53,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "La difficulté"
 icone = ""
-texte = "Chaque salle traversée donne +5 % de PV aux ennemis et +2 % à leurs dégâts (boss compris), et un ennemi de plus par vague toutes les 4 salles. Les PV des ennemis sont aussi multipliés selon le monde (× 1,5 au Glacier, × 2 dans la Crypte), tout comme l'expérience qu'ils donnent (× 1,5 au Glacier, × 2 dans la Crypte)."
+texte = "Chaque salle traversée donne +5 % de PV aux ennemis et +2 % à leurs dégâts (boss compris), et un ennemi de plus par vague toutes les 4 salles. Tous les ennemis ont 10 % de PV en plus, et les boss (mini-boss et M le Maudit compris) 20 % de plus. Les PV des ennemis sont aussi multipliés selon le monde (× 1,5 au Glacier, × 2 dans la Crypte), tout comme l'expérience qu'ils donnent (× 1,5 au Glacier, × 2 dans la Crypte)."
 
 [sub_resource type="Resource" id="Entree_6"]
 script = ExtResource("2_entree")
@@ -266,9 +266,9 @@ icone = ""
 texte = "Les cartes « Amélioration » renforcent un élément que tu as déjà sur ton arme. Chacune ne se prend qu'une fois, sauf Marée haute, Fournaise et Haute tension : jusqu'à 3 fois (+20 % par prise).
 Le NIVEAU d'un élément (visible dans ce menu, onglet Améliorations) : chaque carte de cet élément prise pendant la partie ajoute 1 (Combo d'eau 1, 2, 3, Vague chargée, chaque prise de Marée haute...), et chaque objet de sa famille aussi. Le combo de l'eau, du feu et de la foudre a 3 niveaux : 1 = le dernier coup pose 1 cumul, 2 = il en pose 2, 3 = chaque coup en pose 1 (le dernier toujours 2).
 Certaines améliorations n'apparaissent qu'à partir d'un niveau d'élément (la carte l'indique : « ✨ Débloqué par ») :
-Le Combo 3 (eau, feu, foudre) demande le Combo 2 et le niveau 2 de son élément.
+Le Combo 3 (eau, feu, foudre, vent) demande le Combo 2 et le niveau 2 de son élément.
 Eau : Ressac (Vague chargée + niveau 4), Ressac 2 (après Ressac : +1 PV par orbe d'eau), Marée haute (niveau 3 ; gouttes, orbes et sorts d'eau : +20 %), Eau lourde (niveau 8). Feu : Combustion (Combo de feu 1 + niveau 4), Fournaise (niveau 5), Doux foyer (Tourbillon de feu + niveau 4 ; pas avec Combustion), Doux foyer 2 (après Doux foyer). Foudre : Pas de l'éclair (Estoc de foudre + niveau 3 ; ta roulade lance un éclair de 15 dégâts), Pas de l'éclair 2 (après Pas de l'éclair + niveau 4 : 2 cibles, 30 dégâts, 20 m), Haute tension (niveau 5), Champ électrique (Tourbillon de foudre + niveau 6), Réaction en chaîne (niveau 8).
-Feu : Combustion : au maximum de brûlures, l'ennemi explose et enflamme ses voisins. Eau : Eau lourde : les ennemis mouillés frappent 15 % moins fort. Foudre : Réaction en chaîne : un ennemi étourdi par la foudre envoie 2 charges à son voisin ; Champ électrique : +3 % de dégâts par charge de foudre sur l'ennemi. Vent : Collision (après Tourbillon de vent) : un ennemi déplacé qui heurte un mur ou un autre ennemi subit 10 dégâts ; Vent arrière (après Combo de vent) : chaque ennemi déplacé te rend 15 % plus rapide 2 s (3 fois au plus) ; Coupe-vent (après Estoc de vent) : un ennemi déplacé est Fragilisé (+20 % de dégâts subis, 2 s) ; Tourbillon de vent 2 (après Tourbillon de vent) : les ennemis touchés par l'attaque chargée de vent sont Sonnés 0,5 s ; Tourbillon de vent 3 (après le 2) : 1 Vent arrière par ennemi touché. Vents ardents (combinaison Feu 7 + Vent 7) : Tempête de fuego, puis Tempête de fuego 2. Njord (combinaison Eau 7 + Vent 7) : Typhon mystique. Aquafulgur (combinaison Eau 7 + Foudre 7) : Kirin, puis Kirin 2. Supersub (combinaison Vent 7 + Foudre 7) : Supersub. Plasma (combinaison Feu 7 + Foudre 7) : Blaster."
+Feu : Combustion : au maximum de brûlures, l'ennemi explose et enflamme ses voisins. Eau : Eau lourde : les ennemis mouillés frappent 15 % moins fort. Foudre : Réaction en chaîne : un ennemi étourdi par la foudre envoie 2 charges à son voisin ; Champ électrique : +3 % de dégâts par charge de foudre sur l'ennemi. Vent : Collision (après Tourbillon de vent) : un ennemi déplacé qui heurte un mur ou un autre ennemi subit 10 dégâts ; Vent arrière (après Combo de vent + niveau 2) : chaque ennemi déplacé te rend 15 % plus rapide (et ta roulade 5 % plus rapide) pendant 3 s (3 fois au plus) ; Combo de vent 3 (après Combo de vent 2 + niveau 2) : tous les 6 coups de ton combo de vent qui touchent, 1 Vent arrière ; Coupe-vent (après Estoc de vent) : un ennemi déplacé est Fragilisé (+20 % de dégâts subis, 2 s) ; Tourbillon de vent 2 (après Tourbillon de vent) : les ennemis touchés par l'attaque chargée de vent sont Sonnés 0,5 s. Vents ardents (combinaison Feu 7 + Vent 7) : Tempête de fuego, puis Tempête de fuego 2. Njord (combinaison Eau 7 + Vent 7) : Typhon mystique. Aquafulgur (combinaison Eau 7 + Foudre 7) : Kirin, puis Kirin 2. Supersub (combinaison Vent 7 + Foudre 7) : Supersub. Plasma (combinaison Feu 7 + Foudre 7) : Blaster."
 
 [sub_resource type="Resource" id="Entree_34"]
 script = ExtResource("2_entree")
@@ -314,7 +314,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Vent arrière"
 icone = "💨"
-texte = "Donné par l'amélioration Vent arrière (chaque ennemi que tu déplaces) et par Tourbillon de vent 3 (chaque ennemi touché par ton attaque chargée de vent) : te rend 15 % plus rapide, et ta roulade 5 % plus rapide, pendant 2 s (3 cumuls au plus : +45 % et +15 %). Il prolonge aussi le Typhon mystique (Njord) : +1 s par Vent arrière reçu."
+texte = "Donné par l'amélioration Vent arrière (chaque ennemi que tu déplaces) et par Combo de vent 3 (tous les 6 coups de ton combo de vent qui touchent) : te rend 15 % plus rapide, et ta roulade 5 % plus rapide, pendant 3 s (3 cumuls au plus : +45 % et +15 %). Il prolonge aussi le Typhon mystique (Njord) : +1 s par Vent arrière reçu."
 
 [sub_resource type="Resource" id="Entree_40"]
 script = ExtResource("2_entree")
@@ -454,7 +454,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Potions élémentaires"
 icone = "🧪"
-texte = "Avec la Potion comme spéciale, les cartes d'élément de la spéciale deviennent des potions (les cartes de l'Estoc ne sont plus proposées) : Feu = une zone de feu sous toi pendant 10 s ; Eau = Régénération (2 PV/s pendant 10 s) ; Foudre = Célérité (+20 % de vitesse pendant 5 s) ; Vent = les ennemis autour de toi sont repoussés. Les combinaisons font les deux : Njord (Régénération + poussée, 2 Mouillé), Supersub (Célérité + poussée, 2 charges de foudre), Potion ardente (zone de feu + poussée, 2 Brûlures). Une carte qui demande un Estoc (Coupe-vent, Pas de l'éclair) accepte aussi sa Potion."
+texte = "Avec la Potion comme spéciale, les cartes d'élément de la spéciale deviennent des potions (les cartes de l'Estoc ne sont plus proposées) : Feu = une zone de feu sous toi pendant 10 s ; Eau = Régénération (2 PV/s pendant 10 s) ; Foudre = Célérité (+20 % de vitesse pendant 5 s) ; Vent = les ennemis autour de toi sont repoussés. Les combinaisons font les deux : Njord (Régénération + poussée, 2 Mouillé), Supersub (Célérité + poussée, 2 charges de foudre), Potion ardente (zone de feu + poussée, 2 Brûlures). Une carte Potion demande le niveau 4 de son élément. Une carte qui demande un Estoc (Coupe-vent, Pas de l'éclair) accepte aussi sa Potion."
 
 [sub_resource type="Resource" id="Entree_62"]
 script = ExtResource("2_entree")

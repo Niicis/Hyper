@@ -4312,3 +4312,25 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   exploits...) la traite comme n'importe quelle zone.
 - **Un repère tourné** : `Basis(travers, haut, devant)` donne à la traînée ses propres axes (Z = le long du
   rayon) ; `to_local(point)` dit où est un point dans ce repère.
+
+## Étape 228 : réglages du vent, des potions, du Torrent et des PV des ennemis
+
+**Ce qu'on a fait**
+- **Vent arrière** : la carte demande maintenant Combo de vent **et** le niveau 2 de vent ; le bonus dure 3 s.
+- **Combo de vent 3** (nouvelle carte, après Combo de vent 2 + vent niveau 2) : tous les 6 coups du combo de vent
+  qui touchent, le joueur gagne 1 Vent arrière. **Tourbillon de vent 3** est retiré du jeu.
+- **Cartes Potion** élémentaires : elles demandent le niveau 4 de leur élément.
+- **Torrent** : 7 s de recharge (4 avant).
+- **PV des ennemis** : +10 % pour tous (créatures invoquées comprises), +20 % pour les boss (mini-boss, M le
+  Maudit et mini-boss du Parieur compris). Zango les affiche déjà multipliés.
+
+**Notions apprises**
+- **Réutiliser une classe avec un réglage de plus** : `AmeliorationStatutCoup` donnait un statut au joueur à
+  chaque coup ; avec le nouveau réglage `coups_par_statut_joueur` (1 par défaut, donc rien ne change pour les
+  anciennes cartes), la même classe fait aussi « 1 statut tous les 6 coups ». Combo de vent 3 n'est qu'un
+  nouveau fichier `.tres`.
+- **Un compteur rangé sur le joueur** : `joueur.set_meta(cle, valeur)` / `get_meta(cle, 0)`. La carte (une
+  ressource) est partagée entre toutes les parties : si elle gardait le compte elle-même, il continuerait
+  d'une partie à l'autre.
+- **Une constante de classe** (`const FACTEUR_VIE_BOSS: float = 1.2` dans `salle.gd`) se lit de partout avec
+  le nom de la classe : `Salle.FACTEUR_VIE_BOSS` (ainsi Zango, la partie et le Parieur utilisent le même chiffre).

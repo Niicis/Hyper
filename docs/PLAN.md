@@ -139,6 +139,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Visée automatique des sorts (ennemi le plus en face), option du menu Pause (étape 226).
   - [x] Blaster contre les boss (2 charges, rayon × 2) ; ralentissements du rayon corrigés (traînée d'un
     seul morceau, micro-pause plus douce) ; Buddy vérifié (étape 227).
+  - [x] Réglages du 07/12/2026 (3) (étape 228) : Vent arrière (Combo de vent + vent 2, 3 s), Combo de vent 3,
+    Tourbillon de vent 3 retiré, Potions niveau 4, Torrent 7 s, PV des ennemis +10 % et des boss +20 %.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

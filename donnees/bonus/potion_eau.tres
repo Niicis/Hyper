@@ -8,6 +8,8 @@
 [resource]
 script = ExtResource("1_script")
 element = ExtResource("2_element")
+element_des_bonus_requis = ExtResource("2_element")
+nombre_bonus_element_requis = 4
 partie = 2
 remplace = ExtResource("3_estoc")
 statut_joueur = ExtResource("4_statut")

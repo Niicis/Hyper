@@ -124,9 +124,11 @@ func _lancer_combat(nombre: int, texte: String) -> void:
 		if scenes.is_empty():
 			break
 		var ennemi := (scenes[i % scenes.size()] as PackedScene).instantiate() as Ennemi
-		# Ils frappent aussi fort que les ennemis de la salle (la difficulté monte).
+		# Ils frappent aussi fort que les ennemis de la salle (la difficulté monte), et ont
+		# +20 % de PV comme tous les boss (étape 228).
 		if get_parent() is Salle:
 			ennemi.multiplicateur_degats = (get_parent() as Salle).multiplicateur_degats
+			ennemi.renforcer_vie(Salle.FACTEUR_VIE_BOSS)
 		get_parent().add_child(ennemi)
 		ennemi.global_position = positions[i]
 		ennemi.reset_physics_interpolation()

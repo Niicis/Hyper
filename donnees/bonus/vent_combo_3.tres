@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AmeliorationStatutCoup" format=3 uid="uid://c0xdbkmilsvd6"]
+
+[ext_resource type="Script" uid="uid://dgqxbyuhodiii" path="res://systemes/objets/amelioration_statut_coup.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://xah56dkfu5kn" path="res://donnees/bonus/vent_combo_2.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://bqesx478hi7ct" path="res://donnees/statuts/vent_arriere.tres" id="4_ref"]
+
+[resource]
+script = ExtResource("1_script")
+partie = 0
+element_du_coup = ExtResource("2_ref")
+statut_joueur = ExtResource("4_ref")
+coups_par_statut_joueur = 6
+element_requis = ExtResource("2_ref")
+bonus_requis = ExtResource("3_ref")
+element_des_bonus_requis = ExtResource("2_ref")
+nombre_bonus_element_requis = 2
+nom = "Combo de vent 3"
+description = "Tous les 6 coups de ton combo de vent qui touchent, tu gagnes 1 Vent arrière (15 % plus rapide et roulade 5 % plus rapide pendant 3 s, 3 au plus)."
+couleur = Color(0.7, 1, 0.85, 1)
+icone = "💨"

@@ -26,6 +26,17 @@ resume = "• Roulade possible à tout moment, même en pleine frappe : elle cou
 • Blaster : un boss étourdi donne 2 charges de plasma, et le rayon fait 2 fois plus de dégâts aux boss (400).
 • Fluidité : la traînée de feu du rayon est maintenant d'un seul morceau (au lieu d'une vingtaine de petites zones par rayon, qui ralentissaient le jeu), et le rayon fige moins l'image quand il touche."
 
+[sub_resource type="Resource" id="Resource_maj_3"]
+script = ExtResource("2_mise_a_jour")
+numero = 3
+date = "07/12/2026"
+resume = "• Vent arrière : proposé après Combo de vent ET le niveau 2 de vent ; il dure maintenant 3 s (+15 % de vitesse, roulade 5 % plus rapide, 3 au plus).
+• Nouveau : Combo de vent 3 (après Combo de vent 2 + vent niveau 2) : tous les 6 coups de ton combo de vent qui touchent, tu gagnes 1 Vent arrière.
+• Tourbillon de vent 3 est retiré.
+• Cartes Potion élémentaires : il faut le niveau 4 de leur élément.
+• Torrent : 3 s de recharge en plus (7 s).
+• Tous les ennemis ont 10 % de PV en plus, les boss (mini-boss et M le Maudit compris) 20 %."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3")])

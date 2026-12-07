@@ -53,7 +53,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Ennemi.multiplicateur_degats` (à transmettre à tout ennemi qu'on fait apparaître ; appliqué dans
   `Joueur.recevoir_coup` / `subir_degats_statut`, fois `Ennemi.facteur_degats` = 1,2 par défaut, M le Maudit 2,4,
   via `Joueur._multiplicateur_de()`), `salles_par_ennemi_en_plus` → `Salle.ennemis_en_plus_par_vague`).
-  Vague suivante au plus tard `Salle.DELAI_VAGUE_SUIVANTE` (27 s) après la précédente. Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
+  Vague suivante au plus tard `Salle.DELAI_VAGUE_SUIVANTE` (27 s) après la précédente. PV en partie (étape 228) :
+  × `Salle.FACTEUR_VIE_ENNEMIS` (1,1, invocations comprises) ou × `Salle.FACTEUR_VIE_BOSS` (1,2 : boss, mini-boss,
+  Maudit, mini-boss du Parieur) ; tout nouvel ennemi qu'on fait apparaître en partie doit les recevoir. Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
   PointDepart / PointsApparition / PointsPortes). Types de salle : `donnees/salles/*.tres` (`TypeSalle`).
   Événements de salle : `EvenementSalle` (`donnees/evenements/`, liste `evenements` de la partie), tirés
   par `partie._tirer_evenement()` ; `EvenementSalle.coffre_sans_tresor` (coffre de statistique,
@@ -306,7 +308,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Crochet `quand_joueur_touche(joueur, attaquant, degats)` (via `Objet.notifier_joueur_touche()`, appelé par
   `Joueur.recevoir_coup` si la source est un `Ennemi`) ; `AmeliorationStatutZone` (Doux foyer → Bouclier de feu),
   `AmeliorationRiposte` (Doux foyer 2). `AmeliorationStatutCoup` (statut sur l'ennemi/le joueur à chaque coup
-  d'une partie portant un élément : Tourbillon de vent 2 et 3 ; `statut_ennemi_en_plus`, un statut qui
+  d'une partie portant un élément : Tourbillon de vent 2, Combo de vent 3 = 1 Vent arrière tous les
+  `coups_par_statut_joueur` (6) coups ; `statut_ennemi_en_plus`, un statut qui
   immobilise épargne ceux qui ne sont pas `interrompu_par_les_coups`) ; `Statut.scene_pendant` (scène posée
   sur le porteur tant que le statut dure, `StatutActif.effet`) : Aspiration (`acteurs/effets/aspiration.gd`,
   attire ennemis, projectiles ennemis = `groupe_cibles == &"joueur"`, et `TornadeFeu`) ; `ObjetStatutCombo`

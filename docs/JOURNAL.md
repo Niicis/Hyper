@@ -4164,3 +4164,28 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   (`_cacherait_le_sol()`).
 - **Une même forme, avec ou sans ombre** : les arbres proches font une ombre, les arbres lointains non
   (elle ne se verrait pas et coûterait cher). Les copies sont rangées par « forme + ombre ».
+
+## Correctif : le décor des salles manquait sur le web
+
+**Ce qui n'allait pas**
+- Sur iPhone, le monde 1 montrait des boîtes grises toutes simples : aucun décor. En fait, **aucune salle
+  d'aucun monde** n'avait de décor dans la version web (le hub, lui, était bon). Dans l'éditeur, tout allait bien.
+- La cause : pour la version web, Godot **transforme les fiches `.tres` (texte) en fichiers binaires**
+  (plus petits, plus rapides à lire). Pendant cette transformation, les **listes de mots**
+  (`PackedStringArray`, comme la liste des dalles `dalles = ["dalle", "dalle_cassee_a", ...]`) étaient
+  perdues. Sans dalle, le constructeur de décor s'arrêtait tout de suite.
+- Le correctif : un réglage du projet, `convert_text_resources_to_binary=false` dans `project.godot`
+  (« ne pas convertir les ressources texte en binaire à l'export »). Les fiches restent en texte, comme dans l'éditeur.
+
+**Notions apprises**
+- **L'éditeur et le jeu exporté ne sont pas identiques** : le jeu exporté utilise une version
+  « publiée » (release) de Godot, plus rapide, qui **n'écrit pas les erreurs de script** : une fonction
+  qui plante s'arrête sans rien dire. Une erreur peut donc n'exister QUE dans la version exportée.
+- **Une vérification automatique** : à chaque construction de la version web, GitHub lance le jeu sans
+  écran avec `-- --verifier-decor`. Le jeu ajoute alors un nœud de vérification
+  (`systemes/verification/verifier_decor.gd`) qui construit le décor de chaque salle et écrit ce qu'il voit
+  dans le journal de GitHub (lignes « VERIF »), une fois avec l'éditeur et une fois avec le jeu exporté.
+  C'est en comparant les deux qu'on a vu la liste des dalles vide d'un seul côté.
+- **Chercher pas à pas** : on a d'abord regardé si le décor était construit (non), puis chaque étape de la
+  construction (la 1re renvoyait « faux »), puis la fiche (listes vides), puis le fichier exporté lui-même
+  (le mot « dalle_cassee_a » n'y était plus). Chaque essai élimine une hypothèse.

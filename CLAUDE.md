@@ -198,6 +198,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   rendu Compatibility : éviter les effets propres à Forward+/Mobile. Pas de Mac : pas de build iOS natif.
   `export_presets.cfg` est versionné : n'y mettre JAMAIS de mot de passe (signature Android/iOS) ;
   utiliser les secrets GitHub ou les réglages locaux de l'éditeur.
+  `project.godot` : `editor/export/convert_text_resources_to_binary=false` À GARDER : la conversion des
+  `.tres` en binaire à l'export vidait les `PackedStringArray` (`DecorMonde.dalles`...) → aucun décor de
+  salle sur le web. Vérification automatique à chaque construction : `-- --verifier-decor` (lu par
+  `Jeu._ready()`) ajoute `systemes/verification/verifier_decor.gd` (lignes « VERIF » du journal GitHub),
+  lancée avec l'éditeur PUIS avec la version publiée de Godot sur le `.pck` exporté. La version publiée
+  n'écrit PAS les erreurs de script (la fonction s'arrête et renvoie null) ; `outils/` n'est pas exporté.
 - Téléphone tenu DEBOUT (portrait). Autoload `Ecran` (`systemes/ecran.gd`) : `Ecran.tactile`,
   `Ecran.portrait`, `Ecran.est_etroit()`, `Ecran.largeur()`, signal `disposition_changee`. Il règle
   `content_scale_size` (540 au tactile, 720 sinon, sur le petit côté). Tout menu doit tenir sur un écran

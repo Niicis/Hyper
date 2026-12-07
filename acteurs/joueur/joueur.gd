@@ -18,6 +18,10 @@ signal bonus_ajoute
 
 # Vitesse à laquelle le recul (après un coup reçu) s'arrête.
 const FREINAGE_RECUL: float = 25.0
+## Le joueur qui marche contre un ennemi le pousse à cette part de sa vitesse (étape 230)...
+const PART_POUSSEE: float = 0.5
+## ... sans dépasser cette vitesse (m/s) : une poussée légère, même en roulade.
+const POUSSEE_MAX: float = 3.0
 const COULEUR_BLESSE: Color = Color(1.0, 0.35, 0.35)
 const COULEUR_ANTI_SOIN: Color = Color(0.75, 0.35, 1.0)
 # Hauteur (m) du point autour duquel le modèle tourne pendant une vraie roulade (Souplesse).
@@ -176,7 +180,10 @@ func _physics_process(delta: float) -> void:
 
 	# 5. Appliquer le mouvement. move_and_slide() déplace le corps selon
 	# « velocity » et le fait glisser le long des murs au lieu de s'y bloquer.
+	var mouvement_voulu := Vector3(velocity.x, 0.0, velocity.z)
 	move_and_slide()
+	# 5 bis. Les ennemis heurtés sont poussés doucement : encerclé, on n'est jamais bloqué.
+	_pousser_les_ennemis(mouvement_voulu)
 
 	# 6. Couleur : rouge juste après un coup reçu, plus claire pendant l'invulnérabilité,
 	# teintée par les statuts (orange en brûlure, jaune quand on est étourdi...).
@@ -578,3 +585,27 @@ func _quand_attaque_lancee(attaque: Attaque) -> void:
 
 func _quand_sort_lance(_sort: Sort) -> void:
 	modele_anime.jouer_action(modele.anim_sort, 0.45)
+
+
+# Chaque ennemi contre lequel le joueur vient de marcher (contacts du dernier move_and_slide)
+# est poussé dans le sens de la marche, à une part de la vitesse du joueur (Ennemi.poussee_joueur).
+func _pousser_les_ennemis(mouvement_voulu: Vector3) -> void:
+	if mouvement_voulu.length() < 0.1:
+		return
+	for index in get_slide_collision_count():
+		var contact := get_slide_collision(index)
+		var ennemi := contact.get_collider() as Ennemi
+		if ennemi == null or ennemi.etat == Ennemi.Etat.MORT:
+			continue
+		# La normale du contact pointe de l'ennemi vers le joueur : on pousse à l'opposé, à plat.
+		var sens := -contact.get_normal()
+		sens.y = 0.0
+		if sens.length() < 0.01:
+			continue
+		sens = sens.normalized()
+		# La part de la marche du joueur qui va vers l'ennemi (rien s'il s'en éloigne).
+		var vers_lui := mouvement_voulu.dot(sens)
+		if vers_lui <= 0.0:
+			continue
+		ennemi.poussee_joueur = sens * minf(vers_lui * PART_POUSSEE, POUSSEE_MAX)
+

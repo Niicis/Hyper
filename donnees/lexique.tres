@@ -18,7 +18,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Les commandes"
 icone = ""
-texte = "Combo : appui court (jusqu'à 3 coups qui s'enchaînent). Attaque chargée : appui long. Spéciale : 2e bouton (elle se recharge). Roulade : tu es invulnérable presque toute sa durée (plus longtemps avec le Voile du zéphyr), et elle coupe ton attaque en cours, même en pleine frappe. Sort : il se recharge (certains ont plusieurs utilisations) ; avec la visée automatique (Pause > Options, cochée au départ), il part vers l'ennemi le plus en face de toi."
+texte = "Combo : appui court (jusqu'à 3 coups qui s'enchaînent). Attaque chargée : appui long. Spéciale : 2e bouton (elle se recharge). Roulade : tu es invulnérable presque toute sa durée (plus longtemps avec le Voile du zéphyr), et elle coupe ton attaque en cours, même en pleine frappe. En marchant contre un ennemi (boss compris), tu le pousses doucement : encerclé, tu n'es jamais bloqué. Sort : il se recharge (certains ont plusieurs utilisations) ; avec la visée automatique (Pause > Options, cochée au départ), il part vers l'ennemi le plus en face de toi."
 
 [sub_resource type="Resource" id="Entree_1"]
 script = ExtResource("2_entree")

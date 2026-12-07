@@ -4355,3 +4355,22 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   collision (ses enfants suivent).
 - **`signal.connect(fonction.bind(valeur))`** : `bind` ajoute une valeur (ici le joueur) à celles que le signal
   envoie ; la carte (une ressource) sait ainsi quel joueur a lancé sa spéciale.
+
+## Étape 230 : pousser les ennemis
+
+**Ce qu'on a fait**
+- En marchant (ou en roulant) contre un ennemi, le joueur le pousse doucement : la moitié de sa vitesse, au plus
+  3 m/s. Tous les ennemis, boss compris : encerclé, on n'est plus bloqué.
+- L'ennemi poussé cesse d'avancer vers le joueur, mais garde le reste de son mouvement.
+
+**Notions apprises**
+- **Les contacts d'un `move_and_slide()`** : après le mouvement, `get_slide_collision_count()` dit combien d'objets
+  le corps a touchés, et `get_slide_collision(i)` donne chaque contact : `get_collider()` (l'objet touché) et
+  `get_normal()` (la direction du contact, de l'objet touché vers nous).
+- **Le produit scalaire `dot()`** : `a.dot(b)` (avec `b` de longueur 1) donne la part de `a` qui va dans le sens
+  de `b`. Positif = vers lui, négatif = à l'opposé. Il sert deux fois ici : « le joueur va-t-il vers l'ennemi ? »
+  et « l'ennemi avance-t-il contre la poussée ? ».
+- **Un corps ne pousse pas un autre corps tout seul** : deux `CharacterBody3D` se bloquent l'un l'autre. Pour une
+  poussée, le joueur donne une vitesse à l'ennemi (`poussee_joueur`), que l'ennemi ajoute à la sienne à son
+  prochain pas de physique, puis remet à zéro.
+

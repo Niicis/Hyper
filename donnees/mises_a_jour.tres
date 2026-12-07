@@ -40,7 +40,8 @@ resume = "• Vent arrière : proposé après Combo de vent ET le niveau 2 de ve
 • Typhon mystique : 5 dégâts par tour (au lieu de 20).
 • Nouveau : Typhon mystique 2 (Njord niveau 3) : les orbes tournent 15 % plus vite par Vent arrière que tu portes.
 • Nouveau : Typhon mystique 3 (Njord niveau 5) : tes orbes d'eau sont 50 % plus grosses et le typhon fait 10 dégâts par tour.
-• Nouveau : Source de Njord : chaque spéciale fait apparaître 3 orbes d'eau autour de toi."
+• Nouveau : Source de Njord : chaque spéciale fait apparaître 3 orbes d'eau autour de toi.
+• En marchant contre un ennemi, tu le pousses doucement (tous, boss compris) : encerclé, tu n'es plus bloqué."
 
 [resource]
 script = ExtResource("1_notes")

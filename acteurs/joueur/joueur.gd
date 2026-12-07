@@ -95,6 +95,9 @@ var bonus_degats_par_cumul: Dictionary = {}
 var multiplicateurs_contre_statut: Dictionary = {}
 # Part de la vitesse de déplacement gagnée en vitesse d'attaque (objet Transformateur : 0,1).
 var part_vitesse_en_vitesse_attaque: float = 0.0
+# Les éléments que les coups de l'ARME ne posent plus, et dont ils ne laissent plus la zone
+# (le Blaster, étape 223 : le feu ne brûle plus). Les sorts et les autres coups les gardent.
+var elements_retires_de_l_arme: Array[Element] = []
 # La vitesse d'attaque du joueur (1 = normale) : ses statuts (Surcharge...) et l'objet
 # Transformateur (ex. 30 % plus rapide que la normale -> 1,3 × 10 % = +13 % de vitesse d'attaque).
 # C'est une propriété : on la lit comme une variable, mais elle est recalculée à chaque lecture.
@@ -337,6 +340,17 @@ func preparer_coup(coup: Coup, partie: int, numero: int) -> void:
 		objet.modifier_coup(self, coup, partie, numero)
 	_ajouter_elements_des_statuts(coup)
 	_appliquer_attraction(coup, partie, numero)
+	_retirer_elements_de_l_arme(coup, partie)
+
+
+# Les coups de l'arme (partie 0 ou plus, pas les sorts) perdent les éléments retirés par une
+# amélioration (le Blaster : plus de brûlure). Le coup garde ses dégâts.
+func _retirer_elements_de_l_arme(coup: Coup, partie: int) -> void:
+	if partie < 0 or coup.par_sort:
+		return
+	for element in elements_retires_de_l_arme:
+		coup.elements.erase(element)
+		coup.cumuls_bonus.erase(element)
 
 
 # La vitesse de déplacement par rapport à la normale (1 = normale ; 1,3 = 30 % plus vite) :

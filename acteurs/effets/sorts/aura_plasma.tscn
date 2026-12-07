@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://yntmw4120omf"]
+
+[ext_resource type="PackedScene" uid="uid://clhuqfq72bykf" path="res://acteurs/effets/sorts/aura_surcharge.tscn" id="1_base"]
+
+[sub_resource type="Gradient" id="Gradient_plasma"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 0.75, 1, 1, 0.8, 0.25, 1, 1, 0.25, 0.08, 0)
+
+[node name="AuraPlasma" instance=ExtResource("1_base")]
+couleur = Color(1, 0.75, 0.25, 1)
+
+[node name="Etincelles" parent="." index="0"]
+color_ramp = SubResource("Gradient_plasma")

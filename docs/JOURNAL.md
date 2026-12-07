@@ -4206,3 +4206,25 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   mise à jour, on ajoute une entrée à la fiche : le panneau n'a pas besoin d'être modifié.
 - **Trier une liste** avec `sort_custom()` : on lui donne une petite fonction qui dit si `a` passe
   avant `b` (ici : le plus grand numéro d'abord).
+
+## Étape 223 : l'élément Plasma et la carte Blaster
+
+**Ce qu'on a fait**
+- Un nouvel élément combiné, **🔥⚡ Plasma** (Feu niveau 7 + Foudre niveau 7), sur le modèle d'Aquafulgur :
+  une seule carte, **💥 Blaster**, proposée seule.
+- Avec Blaster, les coups de l'arme ne brûlent plus. Chaque ennemi étourdi donne une charge de plasma ;
+  à 5 charges, l'**état Plasma** (7 s) rend plus rapide et le 3e coup du combo lance un **rayon d'énergie**
+  qui traverse toute la salle (200 dégâts, 5 Brûlures, traînée de feu au sol).
+
+**Notions apprises**
+- **Retirer quelque chose d'un coup avant qu'il parte** : tous les coups du joueur passent par
+  `Joueur.preparer_coup()`. On y a ajouté une liste `elements_retires_de_l_arme` : si le coup vient de
+  l'arme (partie 0, 1 ou 2), ces éléments sont enlevés du coup. Les sorts (partie -1) ne sont pas touchés.
+- **Un signal pour prévenir « le coup part »** : `CombatJoueur` émet maintenant `frappe_lancee` au début
+  de la phase active d'un coup. L'état Plasma l'écoute (`connect`) pour savoir quand le 3e coup part, sans
+  que le combat ait besoin de connaître le Plasma.
+- **Dessiner un rayon en code** : deux longues boîtes (`BoxMesh`) l'une dans l'autre, la grande rouge et
+  transparente, la petite jaune. Un `Tween` les élargit d'un coup, attend, puis les amincit en les effaçant.
+- **Savoir si un point est sur le sol** : la carte de navigation (`NavigationServer3D.map_get_closest_point`)
+  donne le point de sol le plus proche ; s'il est loin, c'est qu'on est dans un mur : pas de flamme là.
+

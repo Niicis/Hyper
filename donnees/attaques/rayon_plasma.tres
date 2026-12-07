@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://bbiyn0bnc2l4j"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="2_element"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="3_feu"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Rayon de plasma"
+degats = 200.0
+categorie = &"feu"
+portee = 28.0
+largeur_rectangle = 1.6
+recul = 2.0
+couleur = Color(1, 0.8, 0.25, 1)
+elements = Array[ExtResource("2_element")]([ExtResource("3_feu")])

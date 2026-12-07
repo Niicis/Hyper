@@ -14,6 +14,9 @@ extends Node3D
 signal attaque_lancee(attaque: Attaque)
 ## Émis quand l'arme est (re)chargée : au départ, ou après un choix chez le maître d'armes.
 signal arme_chargee(arme: Arme)
+## Émis quand le coup part vraiment (début de sa phase active) : sa partie du set et sa place
+## dans le combo (1, 2, 3 ; 0 hors combo). Écouté par l'état Plasma (le rayon du 3e coup).
+signal frappe_lancee(attaque: Attaque, partie: int, numero: int)
 
 # Les phases d'une attaque. C'est une « machine à états » : on est toujours
 # dans un seul état à la fois, et on passe de l'un à l'autre selon des règles.
@@ -324,6 +327,7 @@ func _avancer_attaque(delta: float) -> void:
 				# Le coup part : on fige l'orientation pendant qu'il frappe.
 				joueur.peut_tourner = false
 				_changer_etat(Etat.ACTIVE)
+				frappe_lancee.emit(attaque, partie_en_cours, numero_coup)
 				# La Potion : soin, statuts sur le joueur, zone sous ses pieds.
 				_effets_sur_le_lanceur(attaque)
 				# Un éclair sur les ennemis déjà marqués (Tourbillon de foudre).
@@ -441,7 +445,8 @@ func _lancer_projectiles(attaque: Attaque) -> void:
 # « duree » : combien de temps elle reste (0 = la durée normale de la zone).
 func _laisser_zones(attaque: Attaque, duree: float = 0.0) -> void:
 	for element in attaque.elements:
-		if element.scene_zone == null:
+		# Un élément retiré de l'arme (le feu avec le Blaster) ne laisse plus sa zone.
+		if element.scene_zone == null or element in joueur.elements_retires_de_l_arme:
 			continue
 		var zone := element.scene_zone.instantiate() as ZoneElement
 		zone.element = element

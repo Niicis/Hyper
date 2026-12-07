@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Element" format=3 uid="uid://cesy402i7qmq"]
+
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="2_feu"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="3_foudre"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Plasma"
+couleur = Color(1, 0.8, 0.25, 1)
+icone = "🔥⚡"
+description = "Combinaison élémentaire du Feu et de la Foudre, proposée quand tu atteins le niveau 7 en Feu ET en Foudre. Une carte, proposée seule : Blaster (tes coups ne brûlent plus, mais chaque ennemi étourdi te charge de plasma ; à 5 charges, l'état Plasma te rend plus rapide et ton 3e coup lance un rayon d'énergie)."
+composants = Array[Resource]([ExtResource("2_feu"), ExtResource("3_foudre")])
+niveau_requis_composants = 7
+couleur_secondaire = Color(1, 0.3, 0.15, 1)
+cartes_seules = true

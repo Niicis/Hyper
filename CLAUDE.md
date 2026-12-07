@@ -330,6 +330,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Supersub (Vent + Foudre) : `AmeliorationSupersub` (réglages + crochets `quand_statut_pose` / `quand_coup_porte`,
   `appliquer()` ajoute au joueur le nœud `EtatSupersub`, `acteurs/effets/etat_supersub.gd`, `EtatSupersub.de(joueur)`) ;
   cumuls = statut `supersub.tres` sur le joueur ; lames = `lame_eclair.tres` / `lame_vent.tres` (coups à partie -1).
+- Plasma (Feu + Foudre, étape 223) : `AmeliorationBlaster` (réglages + crochet `quand_statut_pose`),
+  `appliquer()` met `element_retire` (feu) dans `Joueur.elements_retires_de_l_arme` (retirés des coups de
+  partie >= 0 par `preparer_coup`, et des zones de `CombatJoueur._laisser_zones`) et ajoute le nœud
+  `EtatPlasma` (`acteurs/effets/etat_plasma.gd`, `EtatPlasma.de(joueur)`) ; charges = statut `charge_plasma.tres`,
+  état = statut `plasma.tres` (aura `aura_plasma.tscn`) ; signal `CombatJoueur.frappe_lancee(attaque, partie,
+  numero)` (début de la phase active) → rayon `RayonPlasma.creer()` (`acteurs/effets/rayon_plasma.gd`, en code),
+  coups de `rayon_plasma.tres` (partie -1), traînée `zone_feu_rayon.tscn` sur le sol navigable.
 - Dégâts contre un statut : `ObjetDegatsContreStatut` (Coup de grâce, × 2 sur les étourdis) →
   `Joueur.multiplicateurs_contre_statut` (tag -> facteur), lu par `Ennemi._multiplicateur_degats_recus()`.
   Micro-pause plus douce pour une attaque : `Attaque.facteur_ressenti` (Éclair 0,6), lu par `Ressenti`.

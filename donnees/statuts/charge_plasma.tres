@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://csk8smkejdbqm"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Plasma"
+tag = &"charge_plasma"
+couleur = Color(1, 0.8, 0.25, 1)
+duree = 3600.0
+cumuls_max = 5

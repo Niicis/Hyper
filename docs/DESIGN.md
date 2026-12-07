@@ -554,7 +554,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   (cartes au cadre de la 1re couleur, texte et lueur de la 2e), proposé **en premier** à la montée de niveau
   suivante avec l'annonce « Combinaison élémentaire : ... ! », puis tiré au hasard comme les autres.
   Ses cartes posent **les deux éléments à la fois**. D'abord une seule (choix : commencer par
-  Feu + Vent), puis **💧💨 Njord** (Eau + Vent, étape 168) **💧⚡ Aquafulgur** (Eau + Foudre, étape 171) et **💨⚡ Supersub** (Vent + Foudre, étape 172). Nommée **🔥💨 Vents ardents** à l'étape 159 (« Incendie » à l'étape 158) :
+  Feu + Vent), puis **💧💨 Njord** (Eau + Vent, étape 168) **💧⚡ Aquafulgur** (Eau + Foudre, étape 171), **💨⚡ Supersub** (Vent + Foudre, étape 172) et **🔥⚡ Plasma** (Feu + Foudre, étape 223). Nommée **🔥💨 Vents ardents** à l'étape 159 (« Incendie » à l'étape 158) :
   | 🔥💨 Vents ardents (Feu niveau 7 + Vent niveau 7) | Effet |
   |---|---|
   | Combo ardent | **tous les coups** du combo portent le feu ET le vent (Brûlure ; les premiers attirent, le dernier repousse) ; le dernier pose **2 Brûlures** |
@@ -579,7 +579,14 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Tourbillon Supersub | l'attaque chargée porte le vent ET la foudre ; **2 charges** |
   | Estoc Supersub | la spéciale porte le vent ET la foudre ; **2 charges** |
   | 🌙 Supersub | chaque ennemi **étourdi** par le joueur lui donne **1 cumul de Supersub** (statut sur le joueur, 10 au plus). À **10 cumuls** : **état Supersub** (anneau aux pieds du joueur). Pendant l'état, chaque ennemi touché par un coup de l'**arme** (combo, attaque chargée, spéciale ; pas les sorts ni les effets) reçoit une **lame**, en alternance : **lame d'éclair** (10 dégâts + 1 charge de foudre), puis **lame de vent** (10 dégâts, l'ennemi est **attiré** vers le joueur, 7 m/s). L'état **consomme 2 cumuls par seconde** (5 s) et s'arrête à 0 ; **pas de cumul gagné pendant l'état**. Choix du 03/12/2026 : coup 1 lame d'éclair, coup 2 lame de vent, etc. ; l'alternance se fait sur toutes les lames (pas par ennemi) |
-  Les améliorations d'un élément combiné (Tempête de fuego, Typhon mystique, Kirin, Supersub) sont proposées dès que la
+  | 🔥⚡ Plasma (Feu niveau 7 + Foudre niveau 7 ; étape 223, demande du 07/12/2026, sur le modèle d'Aquafulgur : une carte, proposée seule) | Effet |
+  |---|---|
+  | 💥 Blaster | les coups de l'**arme** (combo, attaque chargée, spéciale) ne posent **plus de Brûlure** et ne laissent **plus de zone de feu** (les sorts gardent leur feu). Chaque ennemi **étourdi** par le joueur lui donne **1 charge de plasma** (statut sur le joueur, 5 au plus, **jamais perdues**). À **5 charges** : **état Plasma**, 7 s : **+25 %** de vitesse de déplacement et d'attaque, et le **3e coup du combo** lance un **rayon d'énergie** (jaune au bord rouge) tout droit, **28 m**, **1,6 m** de large : **200 dégâts + 5 Brûlures** à chaque ennemi touché, **traînée de feu** au sol pendant **10 s**. L'état ne revient que **10 s après sa fin** |
+  Choix faits sans demander (07/12/2026) : le rayon **traverse tout** (murs, ennemis) ; la traînée de feu =
+  petites zones tous les 1,6 m, seulement sur le sol où l'on marche ; pas de charge gagnée PENDANT l'état,
+  mais on en gagne pendant les 10 s d'attente ; si les 5 charges sont là à la fin de l'attente, l'état
+  revient tout seul.
+  Les améliorations d'un élément combiné (Tempête de fuego, Typhon mystique, Kirin, Supersub, Blaster) sont proposées dès que la
   combinaison est débloquée.
   Le « +1 Brûlure » du dernier coup est un ajout (sinon une carte n'apportait rien à un joueur qui a déjà
   le feu et le vent sur cette partie) : à confirmer. **Attention** : le vent n'a que **12 choses** en tout

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="AmeliorationBlaster" format=3 uid="uid://c4xfuo8k7nmyn"]
+
+[ext_resource type="Script" uid="uid://vwtghl7fhqw7" path="res://systemes/objets/amelioration_blaster.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="2_feu"]
+[ext_resource type="Resource" uid="uid://c8siwoosm41kr" path="res://donnees/statuts/etourdi.tres" id="3_etourdi"]
+[ext_resource type="Resource" uid="uid://csk8smkejdbqm" path="res://donnees/statuts/charge_plasma.tres" id="4_charges"]
+[ext_resource type="Resource" uid="uid://duw4f33lmy87b" path="res://donnees/statuts/plasma.tres" id="5_etat"]
+[ext_resource type="Resource" uid="uid://bbiyn0bnc2l4j" path="res://donnees/attaques/rayon_plasma.tres" id="6_rayon"]
+[ext_resource type="PackedScene" uid="uid://byhq756e0562i" path="res://acteurs/effets/zone_feu_rayon.tscn" id="7_zone"]
+[ext_resource type="Resource" uid="uid://cesy402i7qmq" path="res://donnees/elements/plasma.tres" id="8_plasma"]
+
+[resource]
+script = ExtResource("1_script")
+element_retire = ExtResource("2_feu")
+statut_declencheur = ExtResource("3_etourdi")
+statut_charges = ExtResource("4_charges")
+statut_etat = ExtResource("5_etat")
+delai_reactivation = 10.0
+numero_coup_rayon = 3
+attaque_rayon = ExtResource("6_rayon")
+cumuls_brulure_rayon = 5
+scene_zone_rayon = ExtResource("7_zone")
+duree_zone_rayon = 10.0
+ecart_zones_rayon = 1.6
+element_requis = ExtResource("8_plasma")
+nom = "Blaster"
+description = "Tes coups d'arme (combo, attaque chargée, spéciale) ne posent plus de Brûlure ni de flammes au sol. Chaque ennemi que tu étourdis te donne 1 charge de plasma (elles ne se perdent jamais). À 5 charges, tu entres dans l'état Plasma pendant 7 s : +25 % de vitesse et de vitesse d'attaque, et ton 3e coup du combo lance un rayon d'énergie tout droit, très loin : 200 dégâts et 5 Brûlures à chaque ennemi touché, et une traînée de feu au sol pendant 10 s. L'état revient au plus tôt 10 s après sa fin."
+couleur = Color(1, 0.8, 0.25, 1)
+icone = "💥"

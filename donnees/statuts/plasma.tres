@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://duw4f33lmy87b"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://yntmw4120omf" path="res://acteurs/effets/sorts/aura_plasma.tscn" id="2_aura"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "État plasma"
+tag = &"plasma"
+couleur = Color(1, 0.75, 0.25, 1)
+duree = 7.0
+facteur_vitesse = 1.25
+facteur_vitesse_attaque = 1.25
+cumuls_max = 1
+scene_pendant = ExtResource("2_aura")

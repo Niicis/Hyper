@@ -78,7 +78,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] le boss du Volcan, le Roi des cendres : son modèle et ses 4 attaques (étape 239 : Marteau de forge
     et sa fissure de lave, Pluie de météores et ses rochers, Charge du titan qui l'assomme contre un mur,
     Souffle ardent) ;
-  - [ ] sa seconde phase : 3 attaques de plus (Marée de lave, Geysers en spirale, Cœur en fusion).
+  - [x] sa seconde phase : 3 attaques de plus (étape 240 : Marée de lave, Geysers en spirale, Cœur en fusion).
   (Étape 16 : 2 nouveaux objets, le mini-boss s'énerve, des emojis pour les sorts et objets.)
 - ~~Progression entre les parties : l'Essence (monnaie permanente) et la Collectionneuse (débloquer
   armes, sorts et objets).~~ (étape 15)
@@ -215,6 +215,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   les portails du serveur (étape 314).
 - [x] Le Volcan de Noé en coop : frappes, météores, rochers, fissures, explosions (étape 315).
 - [x] Statuts des ennemis communs à tous les joueurs, dégâts des malus comptés une fois (étape 316).
+- [x] Seconde phase du Roi des cendres en coop (bouclier, marée de lave, geysers) ; comportements en plus des
+  boss coupés sur les miroirs (étape 317).
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

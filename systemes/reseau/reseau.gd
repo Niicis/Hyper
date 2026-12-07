@@ -481,7 +481,7 @@ func _noeud_ajoute(noeud: Node) -> void:
 	if noeud is OndeDeChoc:
 		(noeud as OndeDeChoc).groupe_cibles = &"aucun"
 	var cercle_seul := noeud is CercleApparition and not noeud.get_parent() is Ennemi
-	var effet_volcan := noeud is FrappeAuSol or noeud is FissureLave
+	var effet_volcan := noeud is FrappeAuSol or noeud is FissureLave or noeud is MareeLave
 	if noeud is OndeDeChoc or noeud is ZoneMaudite or cercle_seul or effet_volcan:
 		_serveur_annoncer_effet.call_deferred(noeud)
 
@@ -511,11 +511,22 @@ func _serveur_annoncer_effet(noeud: Node3D) -> void:
 		# Frappe au sol, météore, explosion : le serveur calcule les coups (sur les doublures), les
 		# téléphones n'en montrent qu'une copie sans dégâts (avertissement, impact, rocher).
 		var frappe := noeud as FrappeAuSol
-		sorte = "meteore" if noeud is MeteoreVolcan else "frappe"
+		sorte = "frappe"
+		if noeud is MeteoreVolcan:
+			sorte = "meteore"
+		elif noeud is GeyserFeu:
+			sorte = "geyser"
 		d["reglages"] = Vector4(frappe.rayon, frappe.delai, frappe.attente, 1.0 if frappe.secousse else 0.0)
 		d["couleur"] = frappe.couleur
 		if noeud is MeteoreVolcan:
 			d["rocher"] = Vector2((noeud as MeteoreVolcan).duree_rocher, (noeud as MeteoreVolcan).rayon_rocher)
+	elif noeud is MareeLave:
+		# La marée de lave : le serveur compte ses dégâts (doublures), le téléphone pose ses Brûlures.
+		var maree := noeud as MareeLave
+		sorte = "maree"
+		d["zone"] = maree.zone
+		d["element"] = maree.element.resource_path if maree.element != null else ""
+		d["reglages"] = Vector3(maree.hauteur_sol, maree.duree_annonce, maree.duree)
 	elif noeud is FissureLave:
 		# La fissure de lave pose des Brûlures : chaque téléphone la calcule sur son héros.
 		var fissure := noeud as FissureLave
@@ -587,9 +598,11 @@ func _serveur_envoyer_ennemis() -> void:
 		for valeur in ennemi.statuts.actifs.values():
 			var actif := valeur as Statuts.StatutActif
 			statuts_vrai.append([actif.statut.resource_path, actif.cumuls, actif.temps_restant])
+		# Le bouclier du Roi des cendres (il réduit les dégâts : les téléphones doivent le savoir).
+		var bouclier: bool = ennemi.get("bouclier_actif") == true
 		liste.append([ennemi.get_meta(&"id_reseau"), ennemi.scene_file_path, ennemi.global_position,
 			ennemi.rotation.y, ennemi.velocity, vie.actuels, vie.maximum, int(ennemi.etat), chemin_attaque,
-			statuts_vrai])
+			statuts_vrai, bouclier])
 	# Les tirs ennemis (vers les joueurs), pour qu'on les voie arriver.
 	var projectiles: Array = []
 	for noeud in get_tree().get_nodes_in_group(Projectile.GROUPE):
@@ -859,6 +872,11 @@ func _mettre_a_jour_miroir(miroir: Ennemi, d: Array) -> void:
 		miroir.etat = etat_serveur
 		miroir.temps_dans_etat = 0.0
 	miroir.statuts.synchroniser(d[9] as Array)
+	if "bouclier_actif" in miroir and miroir.get("bouclier_actif") != d[10]:
+		miroir.set("bouclier_actif", d[10])
+		var visuel := miroir.get("bouclier_visuel") as Node3D
+		if visuel != null:
+			visuel.visible = bool(d[10])
 
 
 func _retirer_absents(images: Dictionary, vus: Dictionary) -> void:
@@ -898,8 +916,23 @@ func _effet_pose(endroit: String, sorte: String, d: Dictionary) -> void:
 		zone.delai = float(d["delai"])
 		zone.couleur = d["couleur"] as Color
 		effet = zone
-	elif sorte == "frappe" or sorte == "meteore":
-		var frappe: FrappeAuSol = MeteoreVolcan.new() if sorte == "meteore" else FrappeAuSol.new()
+	elif sorte == "maree":
+		var maree := MareeLave.new()
+		maree.element = load(str(d["element"])) as Element if not str(d["element"]).is_empty() else null
+		maree.zone = d["zone"] as Rect2
+		var reglages_maree := d["reglages"] as Vector3
+		maree.hauteur_sol = reglages_maree.x
+		maree.duree_annonce = reglages_maree.y
+		maree.duree = reglages_maree.z
+		maree.degats = 0.0
+		salle.add_child(maree)
+		return
+	elif sorte == "frappe" or sorte == "meteore" or sorte == "geyser":
+		var frappe: FrappeAuSol = FrappeAuSol.new()
+		if sorte == "meteore":
+			frappe = MeteoreVolcan.new()
+		elif sorte == "geyser":
+			frappe = GeyserFeu.new()
 		var reglages := d["reglages"] as Vector4
 		frappe.rayon = reglages.x
 		frappe.delai = reglages.y

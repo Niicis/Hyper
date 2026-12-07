@@ -787,7 +787,19 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
      - **Charge du titan** (de loin, 10 m, 28 dégâts) : s'il heurte un **mur ou un rocher** de face, il est
        **Sonné 2 s** (le statut Sonné prolongé) : la fenêtre pour frapper. Idée : se placer devant un rocher ;
      - **Souffle ardent** (cône de 70°, 6,5 m, 14 dégâts) : **5 Brûlures** d'un coup.
-     Phase 2 (étape 240, à la moitié de sa vie) : Marée de lave, Geysers en spirale, Cœur en fusion.
+     Phase 2 (étape 240, à la moitié de sa vie : il s'énerve, × 1,2 de vitesse, et 3 attaques de plus) :
+     - **Marée de lave** (toutes les 16 s) : la salle est coupée en deux (en long ou en large, au hasard) ; la
+       moitié où est le joueur **clignote en rouge 2 s**, puis devient **lave 6 s** : 8 dégâts + 1 Brûlure
+       toutes les 0,5 s (pas en roulade) ;
+     - **Geysers en spirale** (toutes les 11 s) : **16 geysers** (rayon 1,1 m, 18 dégâts) en spirale autour de
+       lui (premier à 1,8 m, chaque suivant + 0,5 m et + 40°), un cercle toutes les 0,1 s, jaillissement 0,7 s
+       après son cercle : une colonne de feu ;
+     - **Cœur en fusion** (la première de la phase 2, puis toutes les 40 s) : **bouclier de basalte** (dégâts
+       reçus × 0,1, brûlures comprises ; il ne bouge plus, mais attaque encore) et **3 Squelettes calcinés**.
+       Seule **l'explosion d'un Squelette calciné** près de lui (rayon de l'explosion + 1,2 m, son corps est
+       large) **brise le bouclier** : il est **Sonné 2 s**, et reçoit tous les dégâts de cette explosion.
+       Sans squelette pendant 3 s, il en rappelle ; le bouclier se fissure tout seul après 25 s (sécurité).
+     Ses « grandes » attaques (météores, marée, geysers, cœur) sont espacées d'au moins 3 s.
   Le joueur garde tout d'un monde à l'autre (niveau, objets, or, sort).
 - **Changement de salle** (étape 211, pour la fluidité) : court **fondu au noir** (0,15 s), la salle se
   construit à l'abri, puis l'écran revient (0,25 s) ; les vagues attendent la fin du fondu. À l'entrée

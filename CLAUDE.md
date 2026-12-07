@@ -499,6 +499,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`Reseau.envoyer_statut`, avec la durée et la force `facteur_source` du joueur) ; le serveur additionne, compte
   les dégâts des malus (`Statuts._degats_en_coop`) et n'éclate pas (le téléphone qui pose le dernier cumul le
   fait) ; l'état des statuts part avec l'état des ennemis → `Statuts.synchroniser()` sur chaque miroir.
+  Étape 317 : un `_physics_process` d'ennemi qui ajoute du comportement (boss, Maudit, Vampire, Roi) commence par
+  `if miroir: super(delta); return` (à faire pour TOUT nouvel ennemi qui en a un) ; bouclier du Roi envoyé avec
+  l'état des ennemis (`bouclier_actif`) ; `MareeLave` (copie sans dégâts : Brûlures seulement) et `GeyserFeu`
+  recopiés.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.
@@ -554,6 +558,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   effets, sinon `multiplicateur`, `attente`, crochet `_pendant_l_annonce()`), base d'`ExplosionCalcinee` et de
   `MeteoreVolcan`. Modèle `donnees/modeles/roi_cendres.tres` (barbare × 1,75, `barbare_cendres_texture.png`,
   marteau `modeles/creatures/marteau_forge.glb` fait par `preparer_volcan.py`, `ecrire_objet()` avec émission).
+  Seconde phase du Roi (étape 240, dans `_choisir_grande_attaque()`, espacées de `pause_grandes_attaques`) :
+  `attaque_maree` → `MareeLave` (`acteurs/effets/maree_lave.gd` : moitié du sol où est le joueur, annonce rouge
+  puis lave, `subir_degats_statut` + Brûlure), `attaque_geysers` → spirale de `GeyserFeu extends FrappeAuSol`
+  (colonne via le crochet `_pendant_l_effacement(fin)`, `duree_effacement`), Cœur en fusion = `attaque_invocation`
+  (`_invoquer()` + bouclier : dégâts × `facteur_degats_bouclier`, immobile, rappel des squelettes) ; brisé par
+  `briser_bouclier()` (public), appelé par `ExplosionCalcinee` (portée `MARGE_GRAND_CORPS` pour ce qui l'a).
 - Décor des salles : `Monde.decor` (`DecorMonde`, `systemes/visuel/decor_monde.gd`, fiches `donnees/decors/*.tres`)
   → `ConstructeurDecor` (`constructeur_decor.gd`), appelé à la fin de `Monde.habiller()` avant `add_child` :
   pièces des kits (`modeles/kaykit/donjon/pieces_donjon.glb`, `cimetiere/pieces_cimetiere.glb` : un nœud racine

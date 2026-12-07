@@ -120,6 +120,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# Coop : un miroir ne pense pas (ses attaques, invocations, téléportations... viennent du serveur).
+	if miroir:
+		super(delta)
+		return
 	temps_avant_charge = maxf(temps_avant_charge - delta, 0.0)
 	temps_avant_onde = maxf(temps_avant_onde - delta, 0.0)
 	temps_avant_invocation = maxf(temps_avant_invocation - delta, 0.0)

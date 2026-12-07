@@ -435,25 +435,31 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Reseau.ennemis_du_serveur()`) ; son héros est retiré du groupe `joueur` et désactivé ; il vise des
   doublures `JoueurDistant` (`acteurs/joueur/joueur_distant.gd`, groupe `joueur`, placées par les positions
   reçues) ; `Reseau._serveur_envoyer_ennemis()` envoie 15×/s [id, scène, position, angle, vitesse, part de vie]
-  → pantins `EnnemiDistant` (`acteurs/ennemis/ennemi_distant.gd`, `Reseau.pantins`) ; fin de salle :
+  → miroirs (étape 241, voir plus bas) ; fin de salle :
   `Reseau.serveur_salle_terminee()` → `Salle.terminer_a_distance()`. M le Maudit coupé en coop
   (`Reseau.en_coop()`).
-  Étape 238 : `EnnemiDistant` est un `StaticBody3D` du groupe `ennemis` (comme le mannequin) avec la forme
-  `Collision` du vrai ; son `recevoir_coup()` affiche le chiffre puis `Reseau.envoyer_coup(id, coup)` →
-  `_serveur_coup` refait un `Coup` (source = doublure, éléments par chemin de fichier) sur le vrai ennemi
-  (`Reseau.ennemis_par_id`). Les bonus du joueur lus via `coup.source is Joueur` ne comptent pas encore.
   Étape 239 : `JoueurDistant.recevoir_coup` / `subir_degats_statut` → `Reseau.serveur_blesser*` → le téléphone
   applique au vrai `Joueur` ; positions envoyées avec `peut_etre_touche()` et `est_mort` (à terre) ; HUD :
   `_quand_joueur_meurt` ne montre l'écran de mort en coop que si `Reseau.partie_perdue` ; relève dans
   `Reseau._relever_les_allies` (DISTANCE/DUREE_RELEVE) → `_etre_releve` ; `Ennemi._mourir` appelle
   `Reseau.serveur_ennemi_vaincu` (xp/or/Essence à tous) ; `Reseau.serveur_renforcer_salle` (difficulté) ;
-  zones d'attaque des pantins (`EnnemiDistant.menacer`, copie du `VisuelArc`) ; tirs = `ProjectileDistant`.
+  tirs = `ProjectileDistant`.
   Étape 240 : pause partagée (positions envoyées avec `get_tree().paused` ; le serveur se met en pause si un
   joueur l'est, `Reseau.joueurs_en_pause`) ; effets posés par les ennemis (`OndeDeChoc`, `ZoneMaudite`,
   `CercleApparition` hors ennemi) repérés par `node_added` sur le serveur → `_effet_pose` les recrée sur les
   téléphones avec `_attaque_renforcee()` (l'onde du serveur ne touche personne) : tout NOUVEL effet d'ennemi
   qui touche le joueur doit être ajouté là ; M le Maudit : `Partie.recompenser_maudit(lieu)` (serveur →
-  `Reseau.serveur_maudit_vaincu`). Pantins : `jouer_attaque` au début de l'attaque, `mourir()`.
+  `Reseau.serveur_maudit_vaincu`).
+  Étape 241 : MIROIRS. Sur un téléphone, chaque ennemi du serveur est un VRAI `Ennemi` de la même scène avec
+  `Ennemi.miroir` = vrai (`Reseau.miroirs`, `_creer_miroir`, `_mettre_a_jour_miroir` : position, vitesse, vie,
+  état et attaque en cours) : `_physics_process` → `_suivre_le_serveur()` (pas d'IA) ; ses dégâts passent par
+  `PointsDeVie.relais` → `Reseau.envoyer_degats` (déjà multipliés par les bonus du joueur ; le serveur les
+  retire tels quels) ; un statut qui change le comportement (immobilise, facteur_vitesse,
+  facteur_vitesse_attaque) → `Reseau.envoyer_statut` (fin de `Statuts.appliquer`) ; `_changer_etat(ETOURDI)`
+  → `envoyer_etourdissement` ; reculs et poussées → `envoyer_recul`. Sur le serveur, les malus ne font pas de
+  dégâts (`Statuts._infliger_degats` : les téléphones les comptent). Vaincu : `_ennemi_vaincu` (xp/or à tous,
+  `notifier_ennemi_vaincu` chez celui qui l'a vaincu, puis `mort` du miroir ; `Ennemi._mourir` ne donne pas
+  de récompense à un miroir). Ainsi les bonus du joueur marchent comme en solo.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

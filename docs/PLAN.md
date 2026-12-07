@@ -188,7 +188,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   selon le nombre de joueurs.
 - [x] Pause partagée (les ennemis s'arrêtent), M le Maudit, ondes de choc et effets de M recréés sur les
   téléphones, gestes d'attaque des pantins (étape 240).
-- [ ] Tous les bonus du joueur marchent sur les ennemis du serveur.
+- [x] Tous les bonus du joueur marchent sur les ennemis du serveur : les pantins deviennent de vrais ennemis
+  « miroirs » sur chaque téléphone (étape 241).
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

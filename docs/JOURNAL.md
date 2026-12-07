@@ -4548,3 +4548,22 @@ les deux joueurs, ondes de choc reçues et encaissées, ennemis immobiles pendan
   ajouté. Le serveur s'en sert pour repérer les effets des ennemis, sans toucher au code des boss.
 - **Charger une ressource « intérieure »** : une attaque écrite DANS une scène a un chemin du genre
   `res://boss.tscn::Resource_onde` ; `load()` sait la retrouver.
+
+## Étape 241 : les ennemis « miroirs » (coop) : tous les bonus marchent
+
+**Ce qu'on a fait** : sur chaque téléphone, les pantins sont remplacés par de VRAIS ennemis (la même scène
+qu'en solo) en mode « miroir » : ils ne pensent pas, ils suivent la position, la vie et l'état envoyés par
+le serveur. Comme ce sont de vrais ennemis, tout le code des bonus du joueur marche dessus sans rien
+changer. Ce qu'ils subissent part au serveur : les dégâts (déjà calculés avec les bonus), les statuts qui
+changent leur comportement (étourdi, ralenti), les étourdissements et les reculs. Test : deux robots avec
+le Combo de feu et le Combo de foudre ; brûlures et charges de foudre posées, 53 étourdissements arrivés
+sur les vrais ennemis du serveur, 6 salles traversées.
+
+**Notions apprises**
+- **Un « mode » plutôt qu'une copie** : au lieu de réécrire un faux ennemi qui imite le vrai, on ajoute au
+  vrai un réglage (`miroir`) qui coupe son « cerveau ». Tout le reste (look, zones, statuts, bonus) marche
+  tout seul.
+- **Un relais** : le composant `PointsDeVie` peut confier ses dégâts à une fonction (`relais`, un
+  `Callable`) au lieu de les retirer lui-même.
+- **Qui compte quoi** : les dégâts des brûlures sont comptés par le téléphone de celui qui les a posées ;
+  le serveur, lui, ne les compte plus (sinon ils seraient comptés deux fois).

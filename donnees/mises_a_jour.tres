@@ -130,6 +130,12 @@ resume = "• Coop (essai) : quand un joueur est en pause (menu, ou choix d'une 
 • Les ennemis font leurs gestes d'attaque, accusent les coups, tombent quand ils sont vaincus, et apparaissent dans un cercle.
 • Correctif : une erreur quand le lanceur d'un statut avait disparu."
 
+[sub_resource type="Resource" id="Resource_maj_16"]
+script = ExtResource("2_mise_a_jour")
+numero = 16
+date = "07/12/2026"
+resume = "• Coop (essai) : TOUS tes bonus marchent sur les ennemis, comme en solo ! Sur ton téléphone, chaque ennemi est maintenant un vrai ennemi « miroir » de celui du serveur : multiplicateurs de dégâts, brûlures et autres malus, étourdissements, réactions élémentaires, objets qui réagissent quand un coup porte ou quand un ennemi est vaincu... Les ennemis ont aussi exactement le même look, la même zone d'attaque et la même barre de vie qu'en solo."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13"), SubResource("Resource_maj_14"), SubResource("Resource_maj_15")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13"), SubResource("Resource_maj_14"), SubResource("Resource_maj_15"), SubResource("Resource_maj_16")])

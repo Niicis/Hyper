@@ -130,6 +130,13 @@ var temps_flash: float = 0.0
 var cibles_touchees: Array[Node3D] = []
 # Le dernier à nous avoir fait des dégâts (il gagnera l'expérience).
 var dernier_attaquant: Node3D = null
+# Coop, sur un téléphone : ce « miroir » d'un ennemi du serveur ne pense pas. Il suit ce que le
+# serveur envoie (Reseau), et les dégâts et statuts qu'il reçoit partent au serveur. Comme c'est un
+# vrai ennemi, tous les bonus du joueur marchent dessus comme en solo.
+var miroir: bool = false
+var lieu_serveur: Vector3 = Vector3.ZERO
+var angle_serveur: float = 0.0
+var vitesse_serveur: Vector3 = Vector3.ZERO
 var temps_avant_choix_cible: float = 0.0
 # Les points de vie des créatures qu'il invoque (boss, nécromancien) sont multipliés par ce
 # nombre (réglé par la salle, selon le monde).
@@ -208,6 +215,9 @@ func _commencer_apparition() -> void:
 
 func _physics_process(delta: float) -> void:
 	if etat == Etat.MORT:
+		return
+	if miroir:
+		_suivre_le_serveur(delta)
 		return
 	# Il apparaît encore : il ne fait rien d'autre.
 	if temps_apparition > 0.0:
@@ -528,6 +538,25 @@ func _multiplicateur_degats_recus(coup: Coup) -> float:
 func _changer_etat(nouvel_etat: Etat) -> void:
 	etat = nouvel_etat
 	temps_dans_etat = 0.0
+	# Miroir (coop) : un coup qui l'interrompt doit aussi étourdir le vrai, sur le serveur.
+	if miroir and nouvel_etat == Etat.ETOURDI:
+		Reseau.envoyer_etourdissement(self)
+
+
+# Miroir (coop) : il glisse vers la position du serveur ; ses reculs partent au serveur.
+func _suivre_le_serveur(delta: float) -> void:
+	temps_apparition = maxf(temps_apparition - delta, 0.0)
+	temps_flash = maxf(temps_flash - delta, 0.0)
+	temps_dans_etat += delta
+	var poids := 1.0 - exp(-12.0 * delta)
+	global_position = global_position.lerp(lieu_serveur, poids)
+	rotation.y = lerp_angle(rotation.y, angle_serveur, poids)
+	velocity = vitesse_serveur
+	if recul.length() > 0.1 or poussee_joueur.length() > 0.1:
+		Reseau.envoyer_recul(self, recul + poussee_joueur)
+	recul = Vector3.ZERO
+	poussee_joueur = Vector3.ZERO
+	_mettre_a_jour_visuel()
 
 
 func direction_regard() -> Vector3:
@@ -778,7 +807,8 @@ func _mourir() -> void:
 	# Il lâche aussi ses pièces d'or, et prévient le joueur (pour ses objets) AVANT
 	# qu'on efface ses statuts : un objet peut s'en servir (ex. la braise contagieuse).
 	# (Vaincu par Buddy, l'allié du joueur : c'est comme si le joueur l'avait vaincu.)
-	var joueur := _joueur_vainqueur()
+	# (Un miroir de la coop : les récompenses viennent du serveur, voir Reseau.)
+	var joueur: Joueur = null if miroir else _joueur_vainqueur()
 	if joueur != null:
 		joueur.experience.gagner(experience_donnee)
 		PieceOr.lancer(self, joueur, or_donne)

@@ -12,6 +12,9 @@ signal mort
 @export var maximum: float = 100.0
 
 var actuels: float = 0.0
+# Coop : si ce relais est réglé (miroir d'un ennemi du serveur), les dégâts lui sont confiés au lieu
+# d'être retirés ici ; la vie, elle, est recopiée depuis le serveur.
+var relais: Callable = Callable()
 
 
 func _ready() -> void:
@@ -20,6 +23,9 @@ func _ready() -> void:
 
 func subir_degats(montant: float) -> void:
 	if est_mort():
+		return
+	if relais.is_valid():
+		relais.call(montant)
 		return
 	actuels = maxf(actuels - montant, 0.0)
 	points_changes.emit(actuels, maximum)

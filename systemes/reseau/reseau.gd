@@ -8,11 +8,13 @@
 # portes ; tout le monde le suit, avec la même graine de hasard (mêmes salles pour tous).
 # Étape 237 : en partie, seul le SERVEUR fait apparaître et calcule les ennemis ; il les vise sur des
 # doublures des joueurs (`JoueurDistant`) et envoie leur état 15 fois par seconde aux téléphones,
-# qui montrent des pantins (`EnnemiDistant`). La fin de la salle vient aussi du serveur.
+# qui montrent des MIROIRS (étape 241 : de vrais `Ennemi` avec `miroir` = vrai, qui ne pensent pas ;
+# leurs dégâts, statuts, étourdissements et reculs partent au serveur ; ainsi tous les bonus du joueur
+# marchent dessus comme en solo). La fin de la salle vient aussi du serveur.
 # Étape 239 (partie complète) : les coups reçus par une doublure sont renvoyés au téléphone ; un
 # joueur à 0 PV tombe À TERRE, un allié reste 3 s à côté pour le relever (30 % de vie) ; toute
 # l'équipe à terre = partie perdue. Chaque ennemi vaincu donne son expérience et son or à TOUS.
-# Les tirs ennemis (`ProjectileDistant`) et les zones d'attaque des pantins sont montrés.
+# Les tirs ennemis (`ProjectileDistant`) sont montrés.
 # Étape 240 : un joueur en pause (menu ou choix de carte) met les ennemis du serveur en pause ; les
 # effets posés par les ennemis (onde de choc, zones de M, éclairs) sont recréés sur chaque téléphone,
 # qui calcule leurs coups sur son héros (sur le serveur, l'onde ne touche personne) ; M le Maudit.
@@ -50,8 +52,11 @@ var doublures: Dictionary = {}
 var prochain_id_ennemi: int = 0
 # Serveur : numéro réseau -> vrai ennemi (pour lui appliquer les coups des joueurs).
 var ennemis_par_id: Dictionary = {}
-# Téléphone : numéro d'ennemi -> son pantin (EnnemiDistant) ; numéro de tir -> son image.
-var pantins: Dictionary = {}
+# Téléphone : numéro d'ennemi -> son miroir (un vrai Ennemi, `Ennemi.miroir`) ; numéro de tir ->
+# son image ; reculs à envoyer au serveur (numéro -> vitesse) ; dernière fois qu'on a vu chaque miroir.
+var miroirs: Dictionary = {}
+var reculs_a_envoyer: Dictionary = {}
+var miroirs_vus: Dictionary = {}
 var tirs: Dictionary = {}
 # Vrai quand toute l'équipe est à terre : le HUD montre alors l'écran de mort.
 var partie_perdue: bool = false
@@ -255,6 +260,7 @@ func _process(delta: float) -> void:
 	if est_serveur():
 		_serveur_envoyer_ennemis()
 		return
+	_envoyer_reculs()
 	# Le héros de la scène (pas le groupe « joueur » : à terre, il le quitte, mais on doit
 	# continuer d'envoyer sa position pour que les autres le voient et le relèvent).
 	var joueur := get_tree().current_scene.get_node_or_null(^"Joueur") as Node3D
@@ -325,6 +331,8 @@ func _serveur_verifier_defaite() -> void:
 
 # Les coups reçus par une doublure, renvoyés à son téléphone (éléments par chemin de fichier).
 func serveur_blesser(id: int, degats: float, coup: Coup) -> void:
+	if not id in multiplayer.get_peers():
+		return
 	var elements := PackedStringArray()
 	for element in coup.elements:
 		elements.append(element.resource_path)
@@ -332,13 +340,21 @@ func serveur_blesser(id: int, degats: float, coup: Coup) -> void:
 
 
 func serveur_blesser_statut(id: int, montant: float, statut: Statut) -> void:
+	if not id in multiplayer.get_peers():
+		return
 	_etre_blesse_par_statut.rpc_id(id, montant, statut.resource_path)
 
 
-# Un ennemi vaincu sur le serveur : son expérience, son or et son Essence pour chaque joueur.
+# Un ennemi vaincu sur le serveur : son expérience, son or et son Essence pour chaque joueur ; celui
+# qui l'a vaincu fait aussi réagir ses objets (sur son miroir).
 func serveur_ennemi_vaincu(ennemi: Ennemi) -> void:
-	if est_serveur():
-		_recompense.rpc(_lieu(), ennemi.experience_donnee, ennemi.or_donne, ennemi.essence_donnee)
+	if not est_serveur():
+		return
+	var tueur := 0
+	if is_instance_valid(ennemi.dernier_attaquant) and ennemi.dernier_attaquant is JoueurDistant:
+		tueur = (ennemi.dernier_attaquant as JoueurDistant).id_reseau
+	var id := int(ennemi.get_meta(&"id_reseau", 0))
+	_ennemi_vaincu.rpc(_lieu(), id, tueur, ennemi.experience_donnee, ennemi.or_donne, ennemi.essence_donnee)
 
 
 # Un effet posé par un ennemi apparaît sur le serveur : on le recrée sur les téléphones. L'onde de
@@ -418,15 +434,13 @@ func _serveur_envoyer_ennemis() -> void:
 			ennemi.set_meta(&"id_reseau", prochain_id_ennemi)
 			ennemis_par_id[prochain_id_ennemi] = ennemi
 		var vie := ennemi.points_de_vie
-		var part := vie.actuels / vie.maximum if vie != null and vie.maximum > 0.0 else 1.0
-		var v := ennemi.velocity
 		# Pendant qu'il prépare ou porte son attaque, on envoie aussi l'attaque (sa zone s'affiche).
 		var chemin_attaque := ""
 		var menace := ennemi.etat == Ennemi.Etat.PREPARATION or ennemi.etat == Ennemi.Etat.ACTIVE
 		if menace and ennemi.attaque_en_cours != null:
 			chemin_attaque = ennemi.attaque_en_cours.resource_path
 		liste.append([ennemi.get_meta(&"id_reseau"), ennemi.scene_file_path, ennemi.global_position,
-			ennemi.rotation.y, Vector2(v.x, v.z).length(), part, chemin_attaque])
+			ennemi.rotation.y, ennemi.velocity, vie.actuels, vie.maximum, int(ennemi.etat), chemin_attaque])
 	# Les tirs ennemis (vers les joueurs), pour qu'on les voie arriver.
 	var projectiles: Array = []
 	for noeud in get_tree().get_nodes_in_group(Projectile.GROUPE):
@@ -441,45 +455,84 @@ func _serveur_envoyer_ennemis() -> void:
 	_etat_ennemis.rpc(endroit, liste, projectiles)
 
 
-# Téléphone : un coup du joueur sur un pantin, envoyé au serveur (ses éléments par chemin de fichier).
-func envoyer_coup(id_ennemi: int, coup: Coup) -> void:
-	if not est_connecte():
-		return
-	var elements := PackedStringArray()
-	var cumuls := PackedInt32Array()
-	for element in coup.elements:
-		elements.append(element.resource_path)
-		cumuls.append(int(coup.cumuls_bonus.get(element, 0)))
-	_serveur_coup.rpc_id(1, id_ennemi, coup.degats, coup.recul, coup.direction, elements, cumuls,
-		coup.interrompt)
+# --- Téléphone -> serveur : ce que le joueur fait aux miroirs ----------------------------
+
+# Les dégâts d'un miroir (déjà calculés ici, avec tous les bonus du joueur) : retirés au vrai.
+func envoyer_degats(montant: float, id_ennemi: int) -> void:
+	if est_connecte():
+		_serveur_degats.rpc_id(1, id_ennemi, montant)
 
 
-@rpc("any_peer", "call_remote", "reliable")
-func _serveur_coup(id_ennemi: int, degats: float, recul: float, direction: Vector3,
-		elements: PackedStringArray, cumuls: PackedInt32Array, interrompt: bool) -> void:
+func envoyer_statut(ennemi: Ennemi, statut: Statut, element: Element, cumuls: int, duree_en_plus: float) -> void:
+	if est_connecte():
+		var chemin_element := element.resource_path if element != null else ""
+		_serveur_statut.rpc_id(1, int(ennemi.get_meta(&"id_reseau", 0)), statut.resource_path,
+			chemin_element, cumuls, duree_en_plus)
+
+
+func envoyer_etourdissement(ennemi: Ennemi) -> void:
+	if est_connecte():
+		_serveur_etourdir.rpc_id(1, int(ennemi.get_meta(&"id_reseau", 0)))
+
+
+# Les reculs et poussées sont gardés, puis envoyés 15 fois par seconde (voir _process).
+func envoyer_recul(ennemi: Ennemi, vitesse: Vector3) -> void:
+	reculs_a_envoyer[int(ennemi.get_meta(&"id_reseau", 0))] = vitesse
+
+
+func _envoyer_reculs() -> void:
+	for id: int in reculs_a_envoyer.keys():
+		_serveur_recul.rpc_id(1, id, reculs_a_envoyer[id])
+	reculs_a_envoyer.clear()
+
+
+# Le vrai ennemi (serveur) visé par un message d'un téléphone, ou null ; son dernier attaquant
+# devient la doublure de ce joueur (pour savoir qui l'a vaincu).
+func _vrai_ennemi(id_ennemi: int) -> Ennemi:
 	if not est_serveur():
-		return
+		return null
 	var ennemi: Variant = ennemis_par_id.get(id_ennemi)
 	if not is_instance_valid(ennemi):
 		ennemis_par_id.erase(id_ennemi)
-		return
+		return null
 	var vrai := ennemi as Ennemi
-	var coup := Coup.new()
+	if vrai.etat == Ennemi.Etat.MORT:
+		return null
 	var doublure: Variant = doublures.get(multiplayer.get_remote_sender_id())
-	coup.source = doublure as Node3D if is_instance_valid(doublure) else null
-	coup.degats = degats
-	coup.recul = recul
-	coup.direction = direction
-	# Comme un coup du joueur : il interrompt l'ennemi qui prépare ou porte son attaque.
-	var attaque_en_cours := vrai.etat == Ennemi.Etat.PREPARATION or vrai.etat == Ennemi.Etat.ACTIVE
-	coup.interrompt = interrompt or attaque_en_cours
-	for i in elements.size():
-		var element := load(elements[i]) as Element
-		if element != null:
-			coup.elements.append(element)
-			if cumuls[i] > 0:
-				coup.cumuls_bonus[element] = cumuls[i]
-	vrai.recevoir_coup(coup)
+	if is_instance_valid(doublure):
+		vrai.dernier_attaquant = doublure as Node3D
+	return vrai
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _serveur_degats(id_ennemi: int, montant: float) -> void:
+	var vrai := _vrai_ennemi(id_ennemi)
+	if vrai != null:
+		vrai.points_de_vie.subir_degats(montant)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _serveur_statut(id_ennemi: int, chemin_statut: String, chemin_element: String, cumuls: int,
+		duree_en_plus: float) -> void:
+	var vrai := _vrai_ennemi(id_ennemi)
+	var statut := load(chemin_statut) as Statut
+	if vrai != null and statut != null:
+		var element := load(chemin_element) as Element if not chemin_element.is_empty() else null
+		vrai.statuts.appliquer(statut, vrai.dernier_attaquant, element, cumuls, duree_en_plus)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _serveur_etourdir(id_ennemi: int) -> void:
+	var vrai := _vrai_ennemi(id_ennemi)
+	if vrai != null:
+		vrai._changer_etat(Ennemi.Etat.ETOURDI)
+
+
+@rpc("any_peer", "call_remote", "unreliable_ordered")
+func _serveur_recul(id_ennemi: int, vitesse: Vector3) -> void:
+	var vrai := _vrai_ennemi(id_ennemi)
+	if vrai != null:
+		vrai.recul = vitesse
 
 
 # Appelé par la partie du serveur quand sa salle est finie : les téléphones finissent la leur.
@@ -488,7 +541,7 @@ func serveur_salle_terminee() -> void:
 		_salle_terminee.rpc(_lieu())
 
 
-# --- Téléphone : pantins des ennemis du serveur ---------------------------------------
+# --- Téléphone : miroirs des ennemis du serveur ---------------------------------------
 
 @rpc("authority", "call_remote", "unreliable_ordered")
 func _etat_ennemis(endroit: String, liste: Array, projectiles: Array) -> void:
@@ -498,22 +551,23 @@ func _etat_ennemis(endroit: String, liste: Array, projectiles: Array) -> void:
 	var salle := partie.get("salle_actuelle") as Node
 	if salle == null:
 		return
-	var vus := {}
+	var maintenant := Time.get_ticks_msec()
 	for donnees: Array in liste:
 		var id := int(donnees[0])
-		vus[id] = true
-		var pantin: Variant = pantins.get(id)
-		if not is_instance_valid(pantin):
-			pantin = EnnemiDistant.creer(salle, id, str(donnees[1]), donnees[2] as Vector3)
-			pantins[id] = pantin
-		(pantin as EnnemiDistant).recevoir(donnees[2], float(donnees[3]), float(donnees[4]), float(donnees[5]))
-		(pantin as EnnemiDistant).menacer(str(donnees[6]))
-	# Ceux que le serveur n'envoie plus sont vaincus : ils tombent, comme les vrais.
-	for id: int in pantins.keys():
-		if not vus.has(id):
-			if is_instance_valid(pantins[id]):
-				(pantins[id] as EnnemiDistant).mourir()
-			pantins.erase(id)
+		miroirs_vus[id] = maintenant
+		var miroir: Variant = miroirs.get(id)
+		if not is_instance_valid(miroir):
+			miroir = _creer_miroir(salle, id, str(donnees[1]), donnees[2] as Vector3)
+			if miroir == null:
+				continue
+			miroirs[id] = miroir
+		_mettre_a_jour_miroir(miroir as Ennemi, donnees)
+	# Un miroir que le serveur n'envoie plus depuis 2 s (parti sans être vaincu) : on le retire.
+	for id: int in miroirs.keys():
+		if maintenant - int(miroirs_vus.get(id, maintenant)) > 2000:
+			if is_instance_valid(miroirs[id]):
+				(miroirs[id] as Node).queue_free()
+			miroirs.erase(id)
 	var tirs_vus := {}
 	for donnees: Array in projectiles:
 		var id := int(donnees[0])
@@ -524,6 +578,46 @@ func _etat_ennemis(endroit: String, liste: Array, projectiles: Array) -> void:
 			tirs[id] = image
 		(image as ProjectileDistant).recevoir(donnees[2], float(donnees[3]))
 	_retirer_absents(tirs, tirs_vus)
+
+
+# Un vrai ennemi de la même scène, en miroir : il ne pense pas, ses dégâts partent au serveur.
+func _creer_miroir(salle: Node, id: int, chemin_scene: String, lieu: Vector3) -> Ennemi:
+	var scene := load(chemin_scene) as PackedScene
+	if scene == null:
+		return null
+	var miroir := scene.instantiate() as Ennemi
+	if miroir == null:
+		return null
+	miroir.miroir = true
+	miroir.set_meta(&"id_reseau", id)
+	miroir.lieu_serveur = lieu
+	salle.add_child(miroir)
+	miroir.global_position = lieu
+	miroir.points_de_vie.relais = envoyer_degats.bind(id)
+	return miroir
+
+
+func _mettre_a_jour_miroir(miroir: Ennemi, d: Array) -> void:
+	miroir.lieu_serveur = d[2] as Vector3
+	miroir.angle_serveur = float(d[3])
+	miroir.vitesse_serveur = d[4] as Vector3
+	var vie := miroir.points_de_vie
+	if vie.actuels != float(d[5]) or vie.maximum != float(d[6]):
+		vie.maximum = float(d[6])
+		vie.actuels = float(d[5])
+		vie.points_changes.emit(vie.actuels, vie.maximum)
+	# Son état (préparation, attaque...) : la zone, la couleur d'alerte et le geste suivent tout seuls.
+	var etat_serveur := int(d[7]) as Ennemi.Etat
+	var chemin_attaque := str(d[8])
+	if not chemin_attaque.is_empty():
+		var attaque := load(chemin_attaque) as Attaque
+		if attaque != null:
+			miroir.attaque_en_cours = attaque
+	var menace := etat_serveur == Ennemi.Etat.PREPARATION or etat_serveur == Ennemi.Etat.ACTIVE
+	var attaque_prete := miroir.attaque_en_cours != null or not menace
+	if etat_serveur != miroir.etat and etat_serveur != Ennemi.Etat.MORT and attaque_prete:
+		miroir.etat = etat_serveur
+		miroir.temps_dans_etat = 0.0
 
 
 func _retirer_absents(images: Dictionary, vus: Dictionary) -> void:
@@ -617,11 +711,24 @@ func _etre_blesse_par_statut(montant: float, chemin_statut: String) -> void:
 
 
 @rpc("authority", "call_remote", "reliable")
-func _recompense(endroit: String, experience: float, montant_or: int, essence: int) -> void:
+func _ennemi_vaincu(endroit: String, id: int, tueur: int, experience: float, montant_or: int,
+		essence: int) -> void:
 	var joueur := _joueur()
-	if joueur == null or not endroit.begins_with("partie"):
+	if joueur == null or endroit != _lieu():
 		return
-	Statistiques.noter_ennemi_vaincu()
+	var miroir: Variant = miroirs.get(id)
+	miroirs.erase(id)
+	if is_instance_valid(miroir) and (miroir as Ennemi).etat != Ennemi.Etat.MORT:
+		var vaincu := miroir as Ennemi
+		# Celui qui l'a vaincu : ses objets réagissent (soin, orbes...), avant que les statuts du
+		# miroir disparaissent. Puis le miroir tombe comme un vrai (sans récompense : elle suit).
+		if tueur == multiplayer.get_unique_id() and not joueur.est_mort:
+			joueur.notifier_ennemi_vaincu(vaincu)
+		vaincu.points_de_vie.relais = Callable()
+		vaincu.points_de_vie.actuels = 0.0
+		vaincu.points_de_vie.mort.emit()
+	else:
+		Statistiques.noter_ennemi_vaincu()
 	# L'expérience est commune : on la reçoit même à terre (les niveaux restent les mêmes pour tous).
 	joueur.experience.gagner(experience)
 	if joueur.est_mort:

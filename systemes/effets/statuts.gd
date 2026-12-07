@@ -108,6 +108,14 @@ func appliquer(
 		_retirer(statut.tag)
 	_mettre_a_jour_textes()
 	statut_applique.emit(statut)
+	# Coop : un statut qui change le comportement d'un ennemi miroir (étourdi, ralenti...) est aussi
+	# posé sur le vrai, au serveur (avec la durée calculée ici, bonus du joueur compris).
+	if porteur is Ennemi and (porteur as Ennemi).miroir and actifs.has(statut.tag):
+		var change_le_comportement := statut.immobilise or statut.facteur_vitesse != 1.0 \
+			or statut.facteur_vitesse_attaque != 1.0
+		if change_le_comportement:
+			var duree := (actifs[statut.tag] as StatutActif).temps_restant
+			Reseau.envoyer_statut(porteur as Ennemi, statut, element, nombre_cumuls, duree - statut.duree)
 
 
 # Les malus posés par le joueur sur un ennemi peuvent durer plus longtemps :
@@ -392,6 +400,9 @@ func _perd_un_cumul(actif: StatutActif, delta: float) -> bool:
 func _infliger_degats(actif: StatutActif) -> void:
 	# Le personnage qui porte ce composant (notre parent) encaisse les dégâts.
 	var porteur := get_parent()
+	# Coop, sur le serveur : les dégâts des malus sont calculés par les téléphones (sur leurs miroirs).
+	if porteur is Ennemi and Reseau.est_serveur():
+		return
 	if porteur.has_method("subir_degats_statut"):
 		var montant := actif.statut.degats_par_seconde * INTERVALLE_DEGATS
 		# Certains statuts (la brûlure) font plus mal à chaque cumul.

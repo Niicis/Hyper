@@ -21,15 +21,24 @@ const MONDES: Array[String] = [
 const DOSSIER_PLANS: String = "res://niveaux/salles/"
 const HUB: String = "res://niveaux/hub.tscn"
 
+# Le nombre d'images passées : on essaie tout à la 1re, on s'arrête à la 2e (même si une
+# erreur a coupé les essais en route).
+var images: int = 0
 
-func _initialize() -> void:
-	_charger_les_scripts("res://")
-	for chemin_monde in MONDES:
-		_essayer_le_monde(chemin_monde)
-	_essayer_le_hub()
-	_essayer_le_monde(MONDES[0])
-	print("VERIF fin")
-	quit()
+
+# Appelée à chaque image ; renvoyer vrai arrête Godot.
+func _process(_delta: float) -> bool:
+	images += 1
+	if images == 1:
+		printerr("VERIF début")
+		_charger_les_scripts("res://")
+		printerr("VERIF scripts chargés")
+		for chemin_monde in MONDES:
+			_essayer_le_monde(chemin_monde)
+		_essayer_le_hub()
+		_essayer_le_monde(MONDES[0])
+		printerr("VERIF fin")
+	return images >= 2
 
 
 # Charge chaque script (.gd, ou .gdc dans le jeu exporté) de ce dossier et de ses
@@ -43,23 +52,23 @@ func _charger_les_scripts(dossier: String) -> void:
 		if nom.ends_with(".gd") or nom.ends_with(".gdc"):
 			var script := load(chemin) as GDScript
 			if script == null or not script.can_instantiate():
-				print("VERIF script à revoir : ", chemin)
+				printerr("VERIF script à revoir : ", chemin)
 
 
 # Habille chaque plan aux couleurs de ce monde, puis dit ce qui a été posé.
 func _essayer_le_monde(chemin_monde: String) -> void:
 	var monde := load(chemin_monde)
 	if monde == null:
-		print("VERIF ", chemin_monde, " : monde illisible")
+		printerr("VERIF ", chemin_monde, " : monde illisible")
 		return
-	print("VERIF ", chemin_monde, " : decor = ", monde.get("decor"))
+	printerr("VERIF ", chemin_monde, " : decor = ", monde.get("decor"))
 	for nom in DirAccess.get_files_at(DOSSIER_PLANS):
 		var chemin_plan := DOSSIER_PLANS + nom.trim_suffix(".remap")
 		if not chemin_plan.ends_with(".tscn"):
 			continue
 		var scene := load(chemin_plan) as PackedScene
 		if scene == null:
-			print("VERIF   ", chemin_plan, " : plan illisible")
+			printerr("VERIF   ", chemin_plan, " : plan illisible")
 			continue
 		var salle := scene.instantiate()
 		monde.call("habiller", salle)
@@ -71,11 +80,11 @@ func _essayer_le_monde(chemin_monde: String) -> void:
 func _essayer_le_hub() -> void:
 	var scene := load(HUB) as PackedScene
 	if scene == null:
-		print("VERIF hub illisible")
+		printerr("VERIF hub illisible")
 		return
 	var hub := scene.instantiate()
 	root.add_child(hub)
-	print("VERIF hub ouvert : ", hub.get_child_count(), " enfants")
+	printerr("VERIF hub ouvert : ", hub.get_child_count(), " enfants")
 	root.remove_child(hub)
 	hub.free()
 
@@ -92,7 +101,7 @@ func _decrire(nom: String, salle: Node) -> void:
 	var sol := salle.get_node_or_null(^"Sol/Forme") as Node3D
 	var sol_cache := sol != null and not sol.visible
 	var herbe := salle.get_node_or_null(^"Herbe") != null
-	print(
+	printerr(
 		"VERIF   ", nom.get_file(), " : ", formes, " formes, ", copies, " copies, sol caché = ",
 		sol_cache, ", herbe = ", herbe
 	)

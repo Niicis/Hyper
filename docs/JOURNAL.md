@@ -4251,3 +4251,22 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Repeindre une texture** : une texture KayKit est une grille de cases de couleur ; le script
   `outils/modeles/repeindre_textures.py` change la couleur de certaines cases (cape, armure...).
 
+## Étape 225 : réglages du 07/12 (roulade, Potion, combos, eau, étourdissement)
+
+**Ce qu'on a fait**
+- La **roulade** part à tout moment, même en pleine frappe : elle coupe l'attaque. Une spéciale coupée
+  avant de frapper est rendue.
+- La **Potion** se recharge en **2 minutes** (au lieu de 50 coups) ; le bouton tactile écrit « 1:45 ».
+- **Combo 3** (feu, eau, foudre) : Combo 2 + niveau 2 de l'élément suffisent.
+- **Orbes d'eau** : 36 dégâts (× 3). **Gouttes d'eau** : 12 dégâts (× 2).
+- **Étourdissement** : 1,5 s partout (statut Étourdi, Coup de pommeau, Écrasement de Buddy).
+- Les cartes d'élément de la montée de niveau affichent leur **niveau**.
+
+**Notions apprises**
+- **Une condition qui bloque** : la roulade vérifiait `peut_etre_interrompu()` (« le combat accepte-t-il
+  d'être coupé ? »). Enlever cette condition suffit : `_commencer()` appelait déjà `interrompre()`.
+- **Rendre ce qu'on a payé** : la recharge de la spéciale est « dépensée » au lancement. Si le coup est
+  coupé pendant sa préparation (état `PREPARATION`), on remet la recharge à zéro.
+- **Un réglage partagé** : toutes les gouttes d'eau (statut Mouillé, Fiole d'averse, Source vive, Anneau des
+  marées) utilisent la même attaque, celle du statut Mouillé : on change un seul chiffre.
+

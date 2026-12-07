@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Coup de pommeau"
-description = "Étourdit 0,6 s (pas les boss)."
+description = "Étourdit 1,5 s."
 degats = 5.2
 recul = 1.0
 portee = 1.5
@@ -15,7 +15,7 @@ duree_preparation = 0.06
 duree_active = 0.08
 duree_recuperation = 0.2
 statut_pose = ExtResource("2_etourdi")
-duree_statut_pose = 0.6
+duree_statut_pose = 1.5
 avancee = 0.2
 facteur_deplacement = 0.3
 couleur = Color(1, 0.95, 0.4, 1)

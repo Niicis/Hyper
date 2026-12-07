@@ -11,6 +11,6 @@ nombre = 1
 prix = 90
 famille = ExtResource("f_famille")
 nom = "Fiole d'averse"
-description = "Quand une attaque ou un sort touche un ennemi déjà mouillé, une goutte d'eau jaillit de lui et file vers l'ennemi le plus proche (6 dégâts)."
+description = "Quand une attaque ou un sort touche un ennemi déjà mouillé, une goutte d'eau jaillit de lui et file vers l'ennemi le plus proche (12 dégâts)."
 couleur = Color(0.45, 0.75, 1, 1)
 icone = "🧪"

@@ -63,18 +63,15 @@ func _physics_process(delta: float) -> void:
 		_commencer()
 
 
+# Depuis l'étape 225 (demande du 07/12/2026), on peut rouler à TOUT moment, même pendant
+# qu'un coup part : la roulade coupe net l'attaque en cours (une spéciale coupée avant de
+# frapper est rendue, voir CombatJoueur.interrompre).
 func peut_rouler() -> bool:
-	# Pas pendant qu'un coup part : seulement libre, ou en fin d'attaque.
-	return (
-		charges > 0
-		and not joueur.est_mort
-		and not joueur.statuts.est_immobilise()
-		and joueur.combat.peut_etre_interrompu()
-	)
+	return charges > 0 and not joueur.est_mort and not joueur.statuts.est_immobilise()
 
 
 func _commencer() -> void:
-	# La roulade annule la fin de l'attaque en cours (c'est plus réactif).
+	# La roulade coupe l'attaque en cours, à n'importe quel moment (c'est plus réactif).
 	joueur.combat.interrompre()
 	charges -= 1
 	direction = joueur.direction_commandes()

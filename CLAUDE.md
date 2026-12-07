@@ -133,6 +133,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   construit depuis les catalogues. Pratique pour faire tester une nouveauté.
 - Le joueur a aussi un composant `Statuts` ; il implémente `recevoir_coup`, `subir_degats_statut`,
   `peut_etre_touche` (faux en roulade : les projectiles le traversent).
+  Roulade à tout moment (étape 225) : `Roulade.peut_rouler()` ne demande plus `peut_etre_interrompu()` ;
+  `CombatJoueur.interrompre()` rend une spéciale coupée pendant sa PREPARATION.
 - Autoload `Progression` : maîtrise des armes, SAUVEGARDÉE dans `user://progression.cfg` (section =
   `Arme.identifiant`, combo = chemins des fichiers d'attaque). Une utilisation = une attaque qui touche un
   `Ennemi` pendant une partie (`Jeu.en_partie`). `CombatJoueur.charger_arme()` applique le combo choisi.

@@ -629,8 +629,9 @@ func _creer_carte(bonus: Bonus) -> CarteChoix:
 	return carte
 
 
-# La carte d'un élément (1re étape de la montée de niveau) : son nom et combien
-# d'améliorations il propose encore. (Ce qu'il fait est expliqué dans le Lexique.)
+# La carte d'un élément (1re étape de la montée de niveau) : son nom, combien
+# d'améliorations il propose encore, et en bas son niveau (comme la carte neutre, étape 225).
+# (Ce qu'il fait est expliqué dans le Lexique.)
 func _creer_carte_element(element: Element) -> CarteChoix:
 	var carte := _nouvelle_carte()
 	var nombre := 0
@@ -643,6 +644,7 @@ func _creer_carte_element(element: Element) -> CarteChoix:
 		nom_categorie, element.icone, element.nom, reste, element.couleur,
 		element.couleur_secondaire
 	)
+	carte.ajouter_ligne("Niveau %d" % Bonus.niveau_element(joueur, element))
 	return carte
 
 

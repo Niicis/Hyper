@@ -688,6 +688,11 @@ func peut_etre_interrompu() -> bool:
 
 # Arrête net l'attaque en cours, sans enchaîner (roulade, mort).
 func interrompre() -> void:
+	# Une spéciale coupée AVANT de frapper (une roulade pendant sa préparation) est rendue :
+	# sinon la Potion, par exemple, serait perdue pour 2 minutes sans avoir soigné.
+	if etat == Etat.PREPARATION and partie_en_cours == Arme.Partie.SPECIALE:
+		recharge_speciale = 0.0
+		coups_avant_speciale = 0
 	en_charge = false
 	demande_suivante = false
 	demande_speciale = false

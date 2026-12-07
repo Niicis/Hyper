@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="Attaque_orbe"]
 script = ExtResource("2_attaque")
 nom = "Orbe d'eau"
-degats = 12.0
+degats = 36.0
 categorie = &"eau"
 recul = 4.0
 couleur = Color(0.3, 0.6, 1, 1)

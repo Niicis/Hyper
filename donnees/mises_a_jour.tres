@@ -12,6 +12,17 @@ resume = "• Hub : la statue d'or du héros regarde maintenant vers toi.
 • Nouvel élément 🔥⚡ Plasma (Feu 7 + Foudre 7) et sa carte 💥 Blaster : les coups de ton arme ne brûlent plus, mais chaque ennemi étourdi donne 1 charge de plasma. À 5 charges : 7 s d'état Plasma (+25 % de vitesse et de vitesse d'attaque) et le 3e coup du combo lance un rayon d'énergie (200 dégâts, 5 Brûlures, traînée de feu 10 s). L'état revient au plus tôt 10 s après.
 • Buddy évolue au niveau neutre 14 (d'après ta carte neutre la plus prise) : 🪓 Puissance (petit barbare, tournoiement + épée de Damoclès), 💚 Vigueur (petit paladin, te soigne de 30 % sous 50 % de vie), 🪶 Agilité (petit voleur, Fouet de l'Osa sur lui et sur toi + Fureur), 🔮 Concentration (petit mage, Torrent et Boule de feu + Fureur). Chacun a son modèle et le 2e coup du combo."
 
+[sub_resource type="Resource" id="Resource_maj_2"]
+script = ExtResource("2_mise_a_jour")
+numero = 2
+date = "07/12/2026"
+resume = "• Roulade possible à tout moment, même en pleine frappe : elle coupe l'attaque (une spéciale coupée avant de frapper n'est pas perdue).
+• Potion : 2 minutes de recharge (au lieu de 50 coups).
+• Combo de feu, d'eau et de foudre 3 : il suffit du Combo 2 et du niveau 2 de l'élément (au lieu du niveau 5).
+• Orbes d'eau : dégâts × 3 (36). Gouttes d'eau : dégâts × 2 (12).
+• Étourdissement : 1,5 s (Coup de pommeau, charges de foudre, Écrasement de Buddy...).
+• Montée de niveau : chaque carte d'élément affiche son niveau, comme la carte neutre."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2")])

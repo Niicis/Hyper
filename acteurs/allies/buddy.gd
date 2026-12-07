@@ -205,6 +205,8 @@ func peut_etre_touche() -> bool:
 
 
 func _subir(degats: float) -> void:
+	# Une part de la protection du joueur (Peau dure : 8 % de moins -> 0,8 % de moins pour lui).
+	degats *= 1.0 - _part_du_joueur() * (1.0 - joueur.facteur_degats_subis)
 	if degats <= 0.0:
 		return
 	vie = maxf(vie - degats, 0.0)
@@ -289,7 +291,7 @@ func _se_deplacer(delta: float) -> Vector3:
 	# Pendant sa pause après un combo, il reste au contact sans coller l'ennemi.
 	if distance <= DISTANCE_CONTACT:
 		return Vector3.ZERO
-	return _direction_vers(cible.global_position, delta) * VITESSE * statuts.facteur_vitesse()
+	return _direction_vers(cible.global_position, delta) * VITESSE * _facteur_vitesse()
 
 
 func _suivre_le_joueur(delta: float) -> Vector3:
@@ -307,7 +309,7 @@ func _suivre_le_joueur(delta: float) -> Vector3:
 		return Vector3.ZERO
 	_tourner_vers(vers_place, delta)
 	var vitesse := VITESSE_RATTRAPAGE if distance > 5.0 else VITESSE
-	return _direction_vers(place, delta) * vitesse * statuts.facteur_vitesse()
+	return _direction_vers(place, delta) * vitesse * _facteur_vitesse()
 
 
 # Un ennemi qu'il peut attaquer : vivant, touchable, et pas trop loin du joueur.
@@ -553,17 +555,49 @@ func _verifier_niveau(delta: float) -> void:
 	var nouveau := reglages.niveau_pour(joueur)
 	if nouveau != niveau:
 		_changer_niveau(nouveau)
+	_suivre_la_vie_du_joueur()
+
+
+# Sa vie max : celle de son niveau, + une part des PV max du joueur (étape 231).
+func _vie_max_voulue() -> float:
+	var de_son_niveau := AmeliorationBuddy.selon_niveau(reglages.vie_par_niveau, niveau, 80.0)
+	return de_son_niveau + _part_du_joueur() * joueur.points_de_vie.maximum
+
+
+# Le joueur a gagné (ou perdu) des PV max : sa vie max suit. Un gain lui est aussi rendu.
+func _suivre_la_vie_du_joueur() -> void:
+	var voulue := _vie_max_voulue()
+	if is_equal_approx(voulue, vie_max):
+		return
+	vie = clampf(vie + maxf(voulue - vie_max, 0.0), 0.0, voulue)
+	vie_max = voulue
+	_mettre_a_jour_barre()
+
+
+# La part des caractéristiques du joueur qu'il gagne : 10 %, 25 % une fois évolué (étape 231).
+func _part_du_joueur() -> float:
+	if not is_instance_valid(joueur):
+		return 0.0
+	return reglages.part_du_joueur_evolue if evolution != null else reglages.part_du_joueur
+
+
+# Sa vitesse de déplacement : ses statuts, et une part du bonus de vitesse du joueur.
+func _facteur_vitesse() -> float:
+	return statuts.facteur_vitesse() * (1.0 + _part_du_joueur() * joueur.bonus_vitesse)
 
 
 # Il passe à ce niveau : plus de vie (rendue en entier s'il évolue), plus grand, un coup de plus.
 func _changer_niveau(nouveau: int) -> void:
 	var evolue := niveau > 0 and nouveau > niveau
+	var premier_niveau := niveau == 0
 	niveau = nouveau
-	vie_max = AmeliorationBuddy.selon_niveau(reglages.vie_par_niveau, niveau, 80.0)
-	vie = minf(vie, vie_max)
+	vie_max = _vie_max_voulue()
+	# À son arrivée, toute sa vie (avec la part des PV max du joueur).
+	vie = vie_max if premier_niveau else minf(vie, vie_max)
 	etiquette.text = "%s niv. %d" % [_titre(), niveau]
 	if not evolue:
 		pivot.scale = Vector3.ONE * _taille()
+		_mettre_a_jour_barre()
 		return
 	vie = vie_max
 	_mettre_a_jour_barre()
@@ -592,6 +626,8 @@ func evoluer(carte: AmeliorationEvolutionBuddy) -> void:
 	if evolution != null or carte == null:
 		return
 	evolution = carte
+	# Évolué, il prend 25 % des caractéristiques du joueur (au lieu de 10 %) : plus de vie.
+	vie_max = _vie_max_voulue()
 	pouvoirs = PouvoirsBuddy.new()
 	pouvoirs.name = "Pouvoirs"
 	pouvoirs.buddy = self
@@ -642,9 +678,11 @@ func soigner(montant: float) -> void:
 		ChiffreDegats.afficher_texte(self, "+%d PV" % roundi(vie - avant), PouvoirsBuddy.COULEUR_SOIN)
 
 
-# Ses dégâts : ceux de son niveau, × ses statuts (le Fouet de l'Osa : +10 %).
+# Ses dégâts : ceux de son niveau, × ses statuts (le Fouet de l'Osa : +10 %), × une part du
+# bonus de dégâts du joueur (joueur à +40 % -> Buddy +4 %, +10 % une fois évolué).
 func facteur_degats() -> float:
 	var facteur := AmeliorationBuddy.selon_niveau(reglages.degats_par_niveau, niveau, 1.0)
+	facteur *= 1.0 + _part_du_joueur() * (joueur.facteur_degats - 1.0)
 	return facteur * statuts.produit(&"facteur_degats_infliges")
 
 
@@ -710,13 +748,15 @@ func _avancer_pendant_le_pouvoir(delta: float) -> Vector3:
 	vers_cible.y = 0.0
 	if vers_cible.length() <= DISTANCE_CONTACT:
 		return Vector3.ZERO
-	var vitesse := VITESSE * PART_VITESSE_POUVOIR * statuts.facteur_vitesse()
+	var vitesse := VITESSE * PART_VITESSE_POUVOIR * _facteur_vitesse()
 	return _direction_vers(cible.global_position, delta) * vitesse
 
 
 # Le rythme de ses coups (1 = normal ; la Fureur et le Fouet de l'Osa l'accélèrent).
+# Sa vitesse d'attaque : ses statuts (la Fureur...), × une part du bonus Cadence du joueur.
 func _rythme() -> float:
-	return statuts.facteur_vitesse_attaque()
+	var du_joueur := 1.0 + _part_du_joueur() * joueur.bonus_vitesse_combo
+	return statuts.facteur_vitesse_attaque() * du_joueur
 
 
 func _attaque_en_cours() -> bool:

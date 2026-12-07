@@ -4374,3 +4374,19 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
   poussée, le joueur donne une vitesse à l'ennemi (`poussee_joueur`), que l'ennemi ajoute à la sienne à son
   prochain pas de physique, puis remet à zéro.
 
+## Étape 231 : Buddy suit les caractéristiques du joueur
+
+**Ce qu'on a fait**
+- Buddy gagne 10 % des caractéristiques du héros (25 % une fois évolué) : 10 % de ses PV max en plus de sa vie,
+  et 10 % de ses bonus de dégâts, de vitesse, de vitesse d'attaque (Cadence) et de protection (Peau dure).
+- Quand le héros gagne des PV max, Buddy aussi (et ce gain lui est rendu tout de suite).
+
+**Notions apprises**
+- **Calculer plutôt que copier** : Buddy ne garde pas une copie des bonus du joueur ; il les relit au moment où il
+  en a besoin (`joueur.facteur_degats` dans `facteur_degats()`, `joueur.bonus_vitesse` dans `_facteur_vitesse()`).
+  Ainsi, une nouvelle carte prise par le joueur compte aussitôt, sans rien prévenir.
+- **Prendre une part d'un bonus** : un bonus de +40 % s'écrit 1,4 ; la part du bonus est `facteur - 1` (0,4) ;
+  10 % de cette part = 0,04, donc Buddy multiplie par `1 + 0,1 × (1,4 - 1)` = 1,04 (+4 %).
+- **L'opérateur ternaire** `a if condition else b` : `reglages.part_du_joueur_evolue if evolution != null else
+  reglages.part_du_joueur` choisit 25 % une fois évolué, 10 % sinon, en une ligne.
+

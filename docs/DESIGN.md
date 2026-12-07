@@ -454,6 +454,13 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   Choix faits sans demander : vie, dégâts et tailles ci-dessus ; barre de vie et « Buddy niv. N » au-dessus
   de sa tête ; il ne reçoit pas de recul ; il ne prend pas les dégâts des ondes de choc et zones des boss
   (seulement leurs coups et projectiles).
+
+  **Part des caractéristiques du joueur** (étape 231, demande du 07/12/2026, choix « % des bonus du joueur ») :
+  Buddy gagne **10 %** des caractéristiques du héros, **25 % une fois évolué** : 10 % de ses **PV max** ajoutés à sa
+  vie (héros à 200 PV -> +20 PV ; un gain de PV max du héros est aussi rendu à Buddy), et 10 % de ses **bonus** de
+  dégâts (héros à +40 % -> Buddy +4 %), de vitesse, de vitesse d'attaque (Cadence) et de protection (Peau dure).
+  Seuls les bonus durables comptent (bonus neutres, objets), pas les statuts du moment.
+  Réglages : `AmeliorationBuddy.part_du_joueur` (0,1) et `part_du_joueur_evolue` (0,25).
 - **Évolutions de Buddy** (étape 224, demande du 07/12/2026) : quand le joueur atteint le **niveau neutre 14**
   avec Buddy, un écran de choix « Buddy peut évoluer ! » s'ouvre (une seule fois, sans « or à la place » ni
   relance). Les cartes proposées : celle de la **carte neutre la plus prise** parmi Puissance, Vigueur,

@@ -475,7 +475,7 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Buddy"
 icone = "🛡"
-texte = "Un petit chevalier blanc et or, ton allié (carte « Buddy ! » de l'élément neutre, dès le niveau neutre 7). Il te suit, fonce sur les ennemis proches de toi et les attire à lui. Il évolue avec ton niveau neutre : niveau 1, Bond griffu (il bondit et lacère) ; niveau neutre 14, + Toupie (2 frappes tout autour de lui), plus de vie et de dégâts, et il grandit ; niveau neutre 21, + Écrasement (il saute haut et retombe : onde de choc qui repousse et étourdit 1,5 s). Ses victoires te rapportent expérience et or. Vaincu, il revient 30 s plus tard à côté de toi. Au niveau neutre 14, il propose d'ÉVOLUER (voir « Évolutions de Buddy »)."
+texte = "Un petit chevalier blanc et or, ton allié (carte « Buddy ! » de l'élément neutre, dès le niveau neutre 7). Il te suit, fonce sur les ennemis proches de toi et les attire à lui. Il évolue avec ton niveau neutre : niveau 1, Bond griffu (il bondit et lacère) ; niveau neutre 14, + Toupie (2 frappes tout autour de lui), plus de vie et de dégâts, et il grandit ; niveau neutre 21, + Écrasement (il saute haut et retombe : onde de choc qui repousse et étourdit 1,5 s). Il gagne 10 % de tes caractéristiques (25 % une fois évolué) : 10 % de tes PV max en plus de sa vie, et 10 % de tes bonus de dégâts, de vitesse, de vitesse d'attaque et de protection. Ses victoires te rapportent expérience et or. Vaincu, il revient 30 s plus tard à côté de toi. Au niveau neutre 14, il propose d'ÉVOLUER (voir « Évolutions de Buddy »)."
 
 [sub_resource type="Resource" id="Entree_63"]
 script = ExtResource("2_entree")

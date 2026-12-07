@@ -27,12 +27,18 @@ extends Amelioration
 @export var taille_par_niveau: Array[float] = [1.0, 1.15, 1.3]
 ## Temps (s) avant qu'il revienne, une fois vaincu.
 @export var duree_retour: float = 30.0
+## La part des caractéristiques du joueur qu'il gagne (étape 231) : 0,1 = 10 % de ses PV max
+## (ajoutés à sa vie), et 10 % de ses bonus de dégâts, de vitesse, de vitesse d'attaque (Cadence)
+## et de protection (Peau dure). Ex. : héros à 200 PV et +40 % de dégâts -> Buddy +20 PV, +4 %.
+@export var part_du_joueur: float = 0.1
 
 @export_group("Évolution (étape 224)")
 ## Le niveau neutre où il propose d'évoluer.
 @export var niveau_evolution: int = 14
 ## Ses 4 évolutions possibles (Puissance, Vigueur, Agilité, Concentration).
 @export var evolutions: Array[AmeliorationEvolutionBuddy] = []
+## Une fois évolué, la part des caractéristiques du joueur qu'il gagne (au lieu de part_du_joueur).
+@export var part_du_joueur_evolue: float = 0.25
 
 
 func appliquer(joueur: Joueur) -> void:

@@ -256,6 +256,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Buddy.Etat.POUVOIR`, soin, sorts en projectiles `source = buddy`, Fureur / Damoclès par coups portés) ;
   Buddy a un composant `Statuts` (`facteur_vitesse`, `_rythme()` = vitesse d'attaque, `facteur_degats()`).
   Modèles `donnees/modeles/buddy_{puissance,vigueur,agilite,concentration}.tres`.
+  Part des caractéristiques du joueur (étape 231) : `AmeliorationBuddy.part_du_joueur` (0,1) / `part_du_joueur_evolue`
+  (0,25) : `Buddy._vie_max_voulue()` (+ part de `points_de_vie.maximum`, suivie par `_suivre_la_vie_du_joueur()`),
+  `facteur_degats()`, `_facteur_vitesse()`, `_rythme()` (Cadence), `_subir()` (protection).
 - Bonus généraux : `BonusGeneral extends Bonus` (`vie_max`, `degats`, `vitesse`, `recharge`, `protection`,
   `vitesse_combo`, `rapidite_charge`, `bonus_or`, `prises_max` : 0 = sans limite), carte « Général » de
   la montée de niveau ; `Bonus.est_cumulable()` (repris sans limite) ; côté joueur

@@ -98,7 +98,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   entre deux salles. Restent possibles : la 1re apparition d'un effet fabriqué en code jamais vu (un
   seul à-coup, puis noté pour les fois suivantes), la construction du décor d'une salle en GDScript
   (cachée par le fondu). Si des à-coups restent : compteur d'images par seconde ajouté (étape 225,
-  Pause > Options) ;
+  Pause > Options). Mesure du 07/12/2026 sur iPhone (web) : ~30 images/s (60 sans Économie d'énergie ?),
+  petits à-coups rouges de 60 à 80 ms à l'entrée des salles et parfois au hub : pas dérangeant, laissé pour
+  le peaufinage ;
   mesurer ensemble ce qui coûte (durées du fondu à régler aussi : 0,15 s + 0,25 s).
 - **Boutons tactiles** : taille et place à régler à l'usage ; des icônes à la place des mots ;
   vibrations au toucher.

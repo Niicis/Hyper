@@ -237,6 +237,9 @@ func longueur_couloir() -> float:
 # « echelle » : la zone est agrandie d'autant (ex. 2 pendant la Surcharge du joueur).
 func annuler_projectiles(lanceur: Node3D, direction: Vector3, groupe_vise: StringName,
 		echelle := 1.0) -> int:
+	# Coop : les vrais tirs ennemis sont sur le serveur : on lui envoie la zone (voir Reseau).
+	if lanceur is Joueur and groupe_vise == &"joueur":
+		Reseau.partager_dissipation(lanceur.global_position, direction, self, echelle)
 	var nombre := 0
 	for noeud in trouver_cibles(lanceur, direction, Projectile.GROUPE, echelle):
 		var projectile := noeud as Projectile

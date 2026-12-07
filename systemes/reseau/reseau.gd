@@ -22,6 +22,8 @@
 # RPC : deux versions différentes ne se comprendraient pas) ; un joueur en pause fige TOUT le monde
 # (« En pause : ... ») ; les autres joueurs montrent leur modèle, leur arme, leurs attaques, roulades et
 # sorts (`_action`, `_apparence`).
+# Étape 322 : le Buddy de chaque joueur se voit chez les autres (`_etat_buddy` → `Coequipier` en mode Buddy)
+# et a sa doublure sur le serveur (groupe « allies ») : les ennemis le visent, ses coups reçus vont au vrai.
 # Étape 312 : les sorts des alliés se voient (leurs projectiles `_tirs_allies`, leurs effets ponctuels
 # `_effet_allie`) ; le lieu envoyé contient le PLAN de la salle : un téléphone qui n'a pas la même salle que
 # le serveur est repéré (message à l'écran, ligne « DÉSYNCHRO » dans le journal du serveur).
@@ -62,6 +64,14 @@ var arrivees: Array[int] = []
 var graine: int = 0
 # Serveur : identifiant du joueur -> sa doublure (JoueurDistant) ; numéro donné au prochain ennemi.
 var doublures: Dictionary = {}
+var doublures_buddy: Dictionary = {}
+# Téléphone : identifiant du joueur -> la copie de son Buddy.
+var buddies: Dictionary = {}
+# Orbes d'eau partagées : nos orbes (numéro -> orbe), les copies de celles des autres
+# (identifiant du joueur -> {numéro -> OrbeDistante}) ; serveur : les orbes déjà ramassées.
+var mes_orbes: Dictionary = {}
+var orbes_allies: Dictionary = {}
+var orbes_prises: Dictionary = {}
 var prochain_id_ennemi: int = 0
 # Serveur : numéro réseau -> vrai ennemi (pour lui appliquer les coups des joueurs).
 var ennemis_par_id: Dictionary = {}
@@ -89,6 +99,10 @@ var roulait: bool = false
 var temps_apparence: float = 0.0
 # Vrai si le serveur nous a refusés (autre version) : le message reste affiché.
 var version_refusee: bool = false
+var buddy_envoye: bool = false
+# Les reflets des effets durables des joueurs (voir reflets.gd).
+var reflets: RefletsReseau = null
+var orbes_envoyees: bool = false
 # Étape 319 : les portails attendent que chacun ait fini (coffres ouverts, menus fermés).
 # Serveur : identifiant -> occupé ? ; téléphone : les pseudos de ceux qu'on attend.
 var joueurs_occupes: Dictionary = {}
@@ -109,6 +123,9 @@ var temps_surveillance: float = 0.0
 func _ready() -> void:
 	# On rejoint depuis le menu Pause : le jeu est alors en pause, mais le réseau doit continuer.
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	reflets = RefletsReseau.new()
+	reflets.name = "Reflets"
+	add_child(reflets)
 	_charger()
 	multiplayer.connected_to_server.connect(_changer_etat.bind("Connecté !"))
 	multiplayer.connection_failed.connect(_changer_etat.bind("Connexion impossible"))
@@ -409,6 +426,9 @@ func _process(delta: float) -> void:
 	if joueur is Joueur:
 		_envoyer_gestes(joueur as Joueur)
 		_appliquer_attente(joueur as Joueur)
+		_envoyer_buddy(joueur as Joueur)
+		_envoyer_orbes(joueur as Joueur)
+		reflets.envoyer()
 
 
 # Reçu des autres joueurs (renvoyé par le serveur). « unreliable_ordered » : rapide, et une
@@ -488,8 +508,11 @@ func _serveur_verifier_defaite() -> void:
 
 
 # Les coups reçus par une doublure, renvoyés à son téléphone (éléments par chemin de fichier).
-func serveur_blesser(id: int, degats: float, coup: Coup) -> void:
+func serveur_blesser(id: int, degats: float, coup: Coup, buddy: bool = false) -> void:
 	if not id in multiplayer.get_peers():
+		return
+	if buddy:
+		_buddy_blesse.rpc_id(id, degats)
 		return
 	var elements := PackedStringArray()
 	for element in coup.elements:
@@ -710,6 +733,235 @@ func _serveur_armer_collision(id_ennemi: int, duree: float) -> void:
 	if vrai != null:
 		vrai.armer_collision(0.0, duree, null)
 		vrai.set_meta(&"collision_de", multiplayer.get_remote_sender_id())
+
+
+# --- Buddy : copie chez les autres, doublure sur le serveur --------------------------------
+
+func _envoyer_buddy(joueur: Joueur) -> void:
+	var buddy := Buddy.de(joueur)
+	if buddy == null:
+		if buddy_envoye:
+			buddy_envoye = false
+			_etat_buddy.rpc(_lieu(), Vector3.ZERO, 0.0, 0.0, "", true, 1.0, "")
+		return
+	buddy_envoye = true
+	var fiche := buddy._fiche_modele()
+	var action := buddy.modele_anime.action if buddy.modele_anime != null else ""
+	var v := buddy.velocity
+	_etat_buddy.rpc(_lieu(), buddy.global_position, buddy.rotation.y, Vector2(v.x, v.z).length(),
+		fiche.resource_path if fiche != null else "", buddy.etat == Buddy.Etat.KO, buddy._taille(), action)
+
+
+@rpc("any_peer", "call_remote", "unreliable_ordered")
+func _etat_buddy(endroit: String, lieu: Vector3, angle: float, vitesse: float, fiche: String, ko: bool,
+		taille: float, action: String) -> void:
+	var id := multiplayer.get_remote_sender_id()
+	if multiplayer.is_server():
+		var partie := get_tree().get_first_node_in_group(&"partie")
+		if partie == null or endroit != _lieu() or fiche.is_empty():
+			return
+		var doublure: Variant = doublures_buddy.get(id)
+		if not is_instance_valid(doublure):
+			doublure = JoueurDistant.creer(partie, id, lieu, true)
+			doublures_buddy[id] = doublure
+		(doublure as JoueurDistant).placer(lieu, angle, not ko, ko)
+		return
+	var copie: Variant = buddies.get(id)
+	if fiche.is_empty() or endroit != _lieu():
+		if is_instance_valid(copie):
+			(copie as Node).queue_free()
+		buddies.erase(id)
+		return
+	if not is_instance_valid(copie):
+		copie = Coequipier.creer(get_tree().current_scene, lieu)
+		buddies[id] = copie
+	var c := copie as Coequipier
+	var proprietaire := _coequipier(id)
+	c.recevoir(lieu, angle, vitesse, "Buddy (%s)" % (proprietaire.nom if proprietaire != null else "?"))
+	c.habiller(fiche, "")
+	c.visible = not ko
+	c.scale = Vector3.ONE * taille
+	if c.anime != null and action != c.get_meta(&"action", "") and not action.is_empty():
+		c.anime.jouer_action(action, 0.5, true)
+	c.set_meta(&"action", action)
+
+
+# --- Orbes d'eau partagées ------------------------------------------------------------------
+
+# Nos orbes : [numéro, scène, position, ramassable par les autres ?]. Ramassable : armée, ni en vol vers
+# notre nuage de Kirin, ni capturée par notre Typhon (ceux-là restent à nous).
+func _envoyer_orbes(joueur: Joueur) -> void:
+	var liste: Array = []
+	mes_orbes.clear()
+	for noeud in get_tree().get_nodes_in_group(&"orbes"):
+		var orbe := noeud as OrbeEau
+		if orbe == null or orbe.lanceur != joueur or orbe.scene_file_path.is_empty():
+			continue
+		var numero := orbe.get_instance_id()
+		mes_orbes[numero] = orbe
+		var armee := orbe.temps >= orbe.delai_armement and orbe.nuage == null and not orbe.capturee
+		liste.append([numero, orbe.scene_file_path, orbe.global_position, armee, orbe.soin])
+	if not liste.is_empty() or orbes_envoyees:
+		_orbes_allies.rpc(_lieu(), liste)
+	orbes_envoyees = not liste.is_empty()
+
+
+@rpc("any_peer", "call_remote", "unreliable_ordered")
+func _orbes_allies(endroit: String, liste: Array) -> void:
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	if multiplayer.is_server() or endroit != _lieu() or partie == null:
+		return
+	var salle := partie.get("salle_actuelle") as Node
+	var qui := multiplayer.get_remote_sender_id()
+	var copies: Dictionary = orbes_allies.get(qui, {})
+	var vues := {}
+	for donnees: Array in liste:
+		var numero := int(donnees[0])
+		vues[numero] = true
+		var copie: Variant = copies.get(numero)
+		if not is_instance_valid(copie):
+			copie = OrbeDistante.creer(salle, str(donnees[1]), donnees[2] as Vector3, qui, numero)
+			copies[numero] = copie
+		(copie as OrbeDistante).recevoir(donnees[2] as Vector3, bool(donnees[3]))
+		(copie as OrbeDistante).soin = float(donnees[4])
+	_retirer_absents(copies, vues)
+	orbes_allies[qui] = copies
+
+
+func demander_orbe(proprietaire: int, numero: int) -> void:
+	if est_connecte():
+		_serveur_ramasser_orbe.rpc_id(1, proprietaire, numero)
+
+
+# Serveur : le premier qui demande une orbe l'a ; tout le monde est prévenu.
+@rpc("any_peer", "call_remote", "reliable")
+func _serveur_ramasser_orbe(proprietaire: int, numero: int) -> void:
+	var cle := "%d:%d" % [proprietaire, numero]
+	if not est_serveur() or orbes_prises.has(cle):
+		return
+	orbes_prises[cle] = true
+	_orbe_prise.rpc(proprietaire, numero, multiplayer.get_remote_sender_id())
+
+
+# Une orbe a été ramassée : celui qui l'a prise est soigné (avec ses bonus) ; son créateur la retire.
+@rpc("authority", "call_remote", "reliable")
+func _orbe_prise(proprietaire: int, numero: int, preneur: int) -> void:
+	var moi := multiplayer.get_unique_id()
+	if proprietaire == moi:
+		var orbe: Variant = mes_orbes.get(numero)
+		if is_instance_valid(orbe):
+			if preneur == moi:
+				return
+			(orbe as Node).queue_free()
+		return
+	var copies: Dictionary = orbes_allies.get(proprietaire, {})
+	var copie: Variant = copies.get(numero)
+	var soin := 1.0
+	if is_instance_valid(copie):
+		soin = (copie as OrbeDistante).soin
+		(copie as Node).queue_free()
+	copies.erase(numero)
+	if preneur == moi:
+		var joueur := _joueur()
+		if joueur != null and not joueur.est_mort:
+			var rendu := joueur.soigner(soin + joueur.soin_orbes_en_plus)
+			Exploits.ajouter("orbes_eau_ramassees")
+			Exploits.ajouter("soins_orbes_eau", rendu)
+			if rendu > 0.0:
+				ChiffreDegats.afficher(joueur, rendu, OrbeEau.COULEUR_SOIN)
+
+
+# --- Tirs ennemis dissipés ou aspirés (Bourrasque, Aspiration) ------------------------------
+
+# Notre attaque dissipe les tirs ennemis (Bourrasque) : le serveur fait pareil sur les vrais tirs.
+# (L'attaque du héros est une copie, sans fichier : on envoie sa zone.)
+func partager_dissipation(origine: Vector3, direction: Vector3, attaque: Attaque, echelle: float) -> void:
+	if est_connecte():
+		_serveur_dissiper.rpc_id(1, origine, direction,
+			Vector4(attaque.portee, attaque.angle, attaque.largeur_rectangle, echelle), attaque.couleur_affichee())
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _serveur_dissiper(origine: Vector3, direction: Vector3, zone: Vector4, couleur: Color) -> void:
+	if not est_serveur():
+		return
+	var attaque := Attaque.new()
+	attaque.portee = zone.x
+	attaque.angle = zone.y
+	attaque.largeur_rectangle = zone.z
+	attaque.couleur = couleur
+	var repere := Node3D.new()
+	get_tree().current_scene.add_child(repere)
+	repere.global_position = origine
+	for noeud in attaque.trouver_cibles(repere, direction, Projectile.GROUPE, zone.w):
+		var tir := noeud as Projectile
+		if tir != null and tir.groupe_cibles == &"joueur" and not tir.a_touche:
+			tir.dissiper(couleur)
+	repere.queue_free()
+
+
+# Serveur : l'Aspiration d'un joueur dévie et avale les vrais tirs ennemis autour de sa doublure (sa
+# force sur les ennemis est mise à zéro : son téléphone les attire déjà).
+func _serveur_auras(id: int, chemins: PackedStringArray) -> void:
+	var doublure: Variant = doublures.get(id)
+	if not is_instance_valid(doublure):
+		return
+	var d := doublure as Node3D
+	for enfant in d.get_children():
+		if enfant.has_meta(&"aura") and not str(enfant.get_meta(&"aura")) in chemins:
+			enfant.queue_free()
+	for chemin in chemins:
+		var deja := false
+		for enfant in d.get_children():
+			deja = deja or str(enfant.get_meta(&"aura", "")) == chemin
+		var statut := load(chemin) as Statut
+		if deja or statut == null or statut.scene_pendant == null:
+			continue
+		var aura := statut.scene_pendant.instantiate()
+		if not aura is Aspiration:
+			aura.free()
+			continue
+		aura.set("vitesse", 0.0)
+		aura.set_meta(&"aura", chemin)
+		d.add_child(aura)
+
+
+# --- Sorts qui profitent aux alliés (Fouet de l'Osa) ------------------------------------------
+
+func partager_sort_allies(sort: Sort) -> void:
+	if est_connecte() and sort != null and not sort.resource_path.is_empty():
+		_sort_allie.rpc(_lieu(), sort.resource_path)
+
+
+# Un coéquipier a lancé un sort « aux alliés » : notre héros et notre Buddy reçoivent son statut et son soin.
+@rpc("any_peer", "call_remote", "reliable")
+func _sort_allie(endroit: String, chemin: String) -> void:
+	var joueur := _joueur()
+	var sort := load(chemin) as Sort
+	if multiplayer.is_server() or endroit != _lieu() or joueur == null or joueur.est_mort or sort == null:
+		return
+	if sort.statut_lanceur != null:
+		joueur.statuts.appliquer(sort.statut_lanceur, joueur)
+		ChiffreDegats.afficher_texte(joueur, sort.statut_lanceur.nom, sort.couleur)
+	if sort.part_soin_lanceur > 0.0:
+		joueur.soigner(joueur.points_de_vie.maximum * sort.part_soin_lanceur)
+	var buddy := Buddy.de(joueur)
+	if buddy != null and buddy.peut_etre_touche():
+		if sort.statut_lanceur != null:
+			buddy.statuts.appliquer(sort.statut_lanceur, buddy)
+		if sort.part_soin_lanceur > 0.0:
+			buddy.soigner(buddy.vie_max * sort.part_soin_lanceur)
+
+
+# Notre Buddy est touché (sa doublure du serveur a reçu un coup).
+@rpc("authority", "call_remote", "reliable")
+func _buddy_blesse(degats: float) -> void:
+	var joueur := _joueur()
+	var buddy := Buddy.de(joueur) if joueur != null else null
+	if buddy != null:
+		var coup := Coup.new()
+		coup.degats = degats
+		buddy.recevoir_coup(coup)
 
 
 # Appelé par un vrai ennemi du serveur qui vient de heurter un mur : vrai si un téléphone s'en charge.
@@ -1156,6 +1408,7 @@ func _envoyer_gestes(joueur: Joueur) -> void:
 	temps_apparence -= INTERVALLE_ENVOI
 	if temps_apparence <= 0.0:
 		temps_apparence = 2.0
+		auras_envoyees = PackedStringArray(["?"])
 		var fiche := joueur.modele.resource_path if joueur.modele != null else ""
 		var arme := joueur.combat.arme.identifiant if joueur.combat.arme != null else ""
 		_apparence.rpc(fiche, arme)
@@ -1265,6 +1518,9 @@ func _envoyer_auras(joueur: Joueur) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func _auras(chemins: PackedStringArray) -> void:
+	if multiplayer.is_server():
+		_serveur_auras(multiplayer.get_remote_sender_id(), chemins)
+		return
 	var coequipier := _coequipier(multiplayer.get_remote_sender_id())
 	if coequipier != null:
 		coequipier.montrer_auras(chemins)
@@ -1456,6 +1712,9 @@ func _quand_joueur_parti(id: int) -> void:
 	if coequipier != null:
 		coequipier.queue_free()
 	coequipiers.erase(id)
+	if is_instance_valid(buddies.get(id)):
+		(buddies[id] as Node).queue_free()
+	buddies.erase(id)
 
 
 func _quand_serveur_perdu() -> void:
@@ -1525,6 +1784,10 @@ func _continuer_seul() -> void:
 
 
 func _effacer_coequipiers() -> void:
+	for copie: Variant in buddies.values():
+		if is_instance_valid(copie):
+			(copie as Node).queue_free()
+	buddies.clear()
 	for coequipier: Variant in coequipiers.values():
 		if is_instance_valid(coequipier):
 			(coequipier as Node).queue_free()

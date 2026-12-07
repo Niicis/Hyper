@@ -521,6 +521,15 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Étape 321 : connexion perdue en pleine partie → `Reseau._continuer_seul()` : miroirs → vrais ennemis
   (`miroir` = faux, `relais` vidé, `_changer_etat(POURSUITE)`), vagues marquées faites s'il en reste, Maudit
   rebranché sur `Partie._quand_maudit_vaincu`, boss `fin_de_salle_a_sa_mort`, pause coop levée ; à terre = fin.
+  Étape 322 : Buddy (`_etat_buddy` → copie `Coequipier` ; doublure `JoueurDistant` avec `est_buddy`, groupe
+  `allies`, coups → `_buddy_blesse`) ; orbes partagées (`_envoyer_orbes` / `OrbeDistante` (acteurs/effets) /
+  `_serveur_ramasser_orbe` : premier arrivé, `_orbe_prise` soigne le preneur) ; REFLETS (`systemes/reseau/reflets.gd`,
+  nœud `/root/Reseau/Reflets`) : effets durables d'un joueur décrits (maillages simples + couleurs) puis
+  positionnés 15×/s chez les autres, sans effet de jeu (liste dans `RefletsReseau._est_un_effet` : tout nouvel
+  effet visuel d'un joueur doit y être ajouté) ; éclairs `TraitLumineux.*` partagés (`partager_trait`) ;
+  `Attaque.annuler_projectiles` envoie sa zone au serveur (`_serveur_dissiper`) ; l'Aspiration du joueur est
+  recopiée sur sa doublure (force 0) pour avaler les vrais tirs ; sorts `aux_allies` → `_sort_allie`.
+  ATTENTION : `reseau.gd` dépasse 1000 lignes (limite de gdlint) : à découper en plusieurs scripts.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

@@ -31,6 +31,8 @@ var materiau_coeur: StandardMaterial3D
 
 
 static func tracer(parent: Node, depart: Vector3, arrivee: Vector3, couleur: Color) -> void:
+	# Coop : les autres joueurs voient aussi ce trait (voir RefletsReseau).
+	Reseau.reflets.partager_trait("tracer", depart, arrivee, couleur)
 	if parent == null or depart.distance_to(arrivee) < 0.01:
 		return
 	var trait_lumineux := TraitLumineux.new()
@@ -46,6 +48,8 @@ static func tracer(parent: Node, depart: Vector3, arrivee: Vector3, couleur: Col
 
 
 static func eclair(parent: Node, depart: Vector3, arrivee: Vector3, couleur: Color) -> void:
+	# Coop : les autres joueurs voient aussi ce trait (voir RefletsReseau).
+	Reseau.reflets.partager_trait("eclair", depart, arrivee, couleur)
 	var ecart := minf(ECART_ECLAIR, depart.distance_to(arrivee) * 0.12)
 	var epaisseurs := Vector2(EPAISSEUR_HALO, EPAISSEUR_COEUR)
 	var racine := _zigzag(parent, depart, arrivee, couleur, MORCEAUX_ECLAIR, ecart, epaisseurs)
@@ -70,6 +74,8 @@ static func eclair(parent: Node, depart: Vector3, arrivee: Vector3, couleur: Col
 
 
 static func petit_eclair(parent: Node, depart: Vector3, arrivee: Vector3, couleur: Color) -> void:
+	# Coop : les autres joueurs voient aussi ce trait (voir RefletsReseau).
+	Reseau.reflets.partager_trait("petit_eclair", depart, arrivee, couleur)
 	# Des coudes bien marqués (un quart de la longueur) : un petit éclair doit grésiller.
 	var ecart := depart.distance_to(arrivee) * 0.25
 	var epaisseurs := Vector2(EPAISSEUR_HALO_PETIT, EPAISSEUR_COEUR_PETIT)

@@ -4941,3 +4941,18 @@ passent seuls à la suivante.
 **Notion apprise**
 - **Prévoir la panne** : un jeu en réseau doit dire quoi faire quand le réseau tombe. Ici, c'est simple
   parce que les miroirs étaient déjà de vrais ennemis : on n'a rien à reconstruire.
+
+## Étape 322 : tout ce que crée un joueur se voit chez les autres (coop)
+
+**Ce qu'on a fait** : le Buddy de chacun se voit chez tous et les ennemis peuvent le frapper ; les orbes d'eau
+sont communes (le premier qui touche l'orbe la ramasse, le serveur arbitre) ; les effets durables (nuage de
+Kirin, Typhon, épée de Damoclès, tornades, zones, rayons...) ont des « reflets » chez les autres ; les éclairs
+sont retracés ; la Bourrasque et l'Aspiration agissent sur les vrais tirs ennemis du serveur ; le Fouet de
+l'Osa profite aux coéquipiers.
+
+**Notions apprises**
+- **Un reflet** : plutôt que de recopier chaque effet un par un, on décrit ses formes 3D simples (une sphère
+  de tel rayon, de telle couleur) et leurs positions. Les autres reconstruisent la même image, sans le
+  comportement : c'est une copie « pour les yeux ».
+- **Un arbitre** : quand deux joueurs touchent la même orbe en même temps, le serveur dit qui l'a eue
+  (le premier message arrivé), pour qu'elle ne soigne pas deux fois.

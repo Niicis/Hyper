@@ -254,6 +254,16 @@ numero = 31
 date = "07/12/2026"
 resume = "• Coop (essai) : si la connexion au serveur est perdue en pleine partie, tu continues SEUL, normalement : les ennemis de la salle redeviennent de vrais ennemis (avec leur vie), la salle se termine quand ils sont vaincus, et la suite se joue en solo. (Si tu étais à terre, plus personne ne peut te relever : c'est la fin de la partie.)"
 
+[sub_resource type="Resource" id="Resource_maj_32"]
+script = ExtResource("2_mise_a_jour")
+numero = 32
+date = "07/12/2026"
+resume = "• Coop (essai) : le Buddy de chaque joueur se voit chez tous, et les ennemis peuvent le viser et le mettre K.O. comme en solo.
+• Coop : les orbes d'eau sont communes : n'importe quel joueur peut ramasser celles des autres (c'est lui qui est soigné, avec ses bonus). Le nuage de Kirin n'aspire que les orbes de son joueur.
+• Coop : tu vois les effets des autres joueurs : nuage de Kirin et ses éclairs, Typhon mystique, épée de Damoclès, tornades de feu, zones au sol, rayon et traînée du Plasma, lames de Supersub, explosions de la Combustion.
+• Coop : la Bourrasque dissipe vraiment les tirs ennemis, et l'Aspiration les avale.
+• Coop : le Fouet de l'Osa profite aussi aux autres joueurs (et à leurs Buddy)."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13"), SubResource("Resource_maj_14"), SubResource("Resource_maj_15"), SubResource("Resource_maj_16"), SubResource("Resource_maj_17"), SubResource("Resource_maj_18"), SubResource("Resource_maj_19"), SubResource("Resource_maj_20"), SubResource("Resource_maj_21"), SubResource("Resource_maj_22"), SubResource("Resource_maj_23"), SubResource("Resource_maj_24"), SubResource("Resource_maj_25"), SubResource("Resource_maj_26"), SubResource("Resource_maj_27"), SubResource("Resource_maj_28"), SubResource("Resource_maj_29"), SubResource("Resource_maj_30"), SubResource("Resource_maj_31")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13"), SubResource("Resource_maj_14"), SubResource("Resource_maj_15"), SubResource("Resource_maj_16"), SubResource("Resource_maj_17"), SubResource("Resource_maj_18"), SubResource("Resource_maj_19"), SubResource("Resource_maj_20"), SubResource("Resource_maj_21"), SubResource("Resource_maj_22"), SubResource("Resource_maj_23"), SubResource("Resource_maj_24"), SubResource("Resource_maj_25"), SubResource("Resource_maj_26"), SubResource("Resource_maj_27"), SubResource("Resource_maj_28"), SubResource("Resource_maj_29"), SubResource("Resource_maj_30"), SubResource("Resource_maj_31"), SubResource("Resource_maj_32")])

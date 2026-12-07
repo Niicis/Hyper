@@ -1279,6 +1279,11 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
     montées de niveau et menu Pause figent toujours tout le monde. Les PORTAILS attendent que chaque joueur
     ait ouvert ses coffres et fermé ses menus (ils affichent « on attend : ... ») ; un joueur à terre n'est
     pas attendu. Un joueur à terre garde les niveaux gagnés et les choisit une fois relevé.
+    Décidé le 07/12/2026 (4e essai) : tout ce qu'un joueur crée se VOIT chez les autres (Buddy, nuage de
+    Kirin, Typhon, épée de Damoclès, tornades, zones, rayons, éclairs...). Les ORBES D'EAU sont communes :
+    celui qui ramasse en profite (avec ses bonus), le nuage de Kirin n'aspire que celles de son joueur. Les
+    ennemis visent et frappent les Buddy comme en solo. Zones et auras sont visibles mais n'agissent que pour
+    leur joueur ; les sorts « aux alliés » (Fouet de l'Osa) profitent aussi aux autres joueurs.
 
 ---
 

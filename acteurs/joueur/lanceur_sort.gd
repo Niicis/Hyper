@@ -362,6 +362,8 @@ func _duree_recharge() -> float:
 # Donne le statut et le soin du sort à chaque allié présent (Buddy...), s'il n'est pas K.O. :
 # chacun est soigné d'une part de SA vie maximum (10 % pour le Fouet de l'Osa).
 func _donner_aux_allies() -> void:
+	# Coop : les autres joueurs de la salle (et leurs Buddy) en profitent aussi (voir Reseau).
+	Reseau.partager_sort_allies(sort)
 	for noeud in get_tree().get_nodes_in_group(Ennemi.GROUPE_ALLIES):
 		var allie := noeud as Buddy
 		if allie == null or not allie.peut_etre_touche():

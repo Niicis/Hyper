@@ -301,3 +301,6 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   revenu au hub.
 - **Coop : ennemis « dehors et invincibles »** : cause trouvée et corrigée à l'étape 314 (les doublures des
   joueurs déclenchaient les portails du serveur). Le filet de sécurité de l'étape 313 reste en place.
+- **Coop, ce qui ne se voit pas encore chez les autres** (étape 322) : les particules des effets (pluie et
+  étincelles du nuage de Kirin...), la zone d'attaque (arc au sol) des coups des coéquipiers, les noms des
+  statuts au-dessus des coéquipiers.

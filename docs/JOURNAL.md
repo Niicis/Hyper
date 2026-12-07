@@ -4622,3 +4622,14 @@ disant la vraie raison.
 - **Un message doit dire la vraie cause** : « tu as tout » et « tu n'as rien débloqué » donnent la même
   liste vide, mais pas du tout la même chose à faire pour le joueur. On compte donc les objets débloqués
   pour choisir le bon message.
+
+## Étape 312 : les sorts des alliés et la chasse au bug de la salle 4 (coop)
+
+**Ce qu'on a fait** : on voit les projectiles et les effets des sorts des autres joueurs ; le message de
+pause est centré. Pour le bug « ennemis dehors et invincibles » (pas reproduit avec les robots sur 15
+salles), chaque téléphone envoie maintenant le plan exact de sa salle : s'il n'a pas le même que le
+serveur, il le dit à l'écran et le serveur l'écrit dans son journal.
+
+**Notion apprise**
+- **Instrumenter avant de corriger** : quand on ne sait pas reproduire un bug, on ajoute de quoi le
+  repérer et le décrire la prochaine fois qu'il arrive (ici, le plan de chacun), plutôt que de deviner.

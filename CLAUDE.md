@@ -474,6 +474,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   joueur le plus PROCHE du groupe `joueur` ; gestes des coéquipiers : `_action` (attaque = numéro du geste +
   durée, les attaques du héros étant des copies sans fichier ; roulade ; sort) et `_apparence` (fiche du modèle,
   arme) → `Coequipier.jouer()` / `habiller()`.
+  Étape 312 : tirs des alliés (`_tirs_allies`, images `ProjectileDistant`) et effets ponctuels (`_effet_allie`,
+  repérés par `node_added`, copie marquée `copie`) ; `Reseau._lieu()` contient le PLAN de la salle
+  (« partie:monde:salle:plan ») : un plan différent du serveur → ligne « SERVEUR DÉSYNCHRO » dans son journal
+  (`journalctl --user -u hyper-relais`) et message sur le téléphone.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

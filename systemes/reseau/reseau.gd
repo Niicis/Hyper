@@ -22,6 +22,9 @@
 # RPC : deux versions différentes ne se comprendraient pas) ; un joueur en pause fige TOUT le monde
 # (« En pause : ... ») ; les autres joueurs montrent leur modèle, leur arme, leurs attaques, roulades et
 # sorts (`_action`, `_apparence`).
+# Étape 312 : les sorts des alliés se voient (leurs projectiles `_tirs_allies`, leurs effets ponctuels
+# `_effet_allie`) ; le lieu envoyé contient le PLAN de la salle : un téléphone qui n'a pas la même salle que
+# le serveur est repéré (message à l'écran, ligne « DÉSYNCHRO » dans le journal du serveur).
 extends Node
 
 signal etat_change(texte: String)
@@ -82,6 +85,11 @@ var roulait: bool = false
 var temps_apparence: float = 0.0
 # Vrai si le serveur nous a refusés (autre version) : le message reste affiché.
 var version_refusee: bool = false
+# Téléphone : les images des tirs des autres joueurs (identifiant du joueur -> {numéro -> image}) ;
+# serveur : les désynchros déjà notées (pour ne pas remplir le journal).
+var tirs_allies: Dictionary = {}
+var desynchros_notees: Dictionary = {}
+var avertissement_desynchro: float = 0.0
 
 
 func _ready() -> void:
@@ -99,6 +107,7 @@ func _ready() -> void:
 	scene_multi.peer_authentication_failed.connect(func(_id: int) -> void:
 		if not version_refusee:
 			_changer_etat("Connexion refusée"))
+	get_tree().node_added.connect(_noeud_ajoute)
 	if OS.get_cmdline_user_args().has("--serveur"):
 		_demarrer_serveur()
 
@@ -111,7 +120,6 @@ func _demarrer_serveur() -> void:
 		return
 	multiplayer.multiplayer_peer = pair
 	multiplayer.peer_connected.connect(_serveur_joueur_arrive)
-	get_tree().node_added.connect(_serveur_noeud_ajoute)
 	multiplayer.peer_disconnected.connect(_serveur_joueur_parti)
 	print("SERVEUR prêt sur le port ", PORT)
 
@@ -322,6 +330,7 @@ func _process(delta: float) -> void:
 		_serveur_envoyer_ennemis()
 		return
 	_envoyer_reculs()
+	_envoyer_tirs_allies()
 	# Le héros de la scène (pas le groupe « joueur » : à terre, il le quitte, mais on doit
 	# continuer d'envoyer sa position pour que les autres le voient et le relèvent).
 	var scene := get_tree().current_scene
@@ -349,6 +358,8 @@ func _recevoir_position(lieu: Vector3, angle: float, vitesse: float, nom: String
 		touchable: bool, a_terre: bool, en_pause: bool) -> void:
 	# On ne montre que les joueurs au même endroit que nous (hub, ou même salle de la partie).
 	if endroit != _lieu():
+		if multiplayer.is_server():
+			_serveur_noter_desynchro(multiplayer.get_remote_sender_id(), endroit)
 		return
 	var id := multiplayer.get_remote_sender_id()
 	if multiplayer.is_server():
@@ -363,6 +374,27 @@ func _recevoir_position(lieu: Vector3, angle: float, vitesse: float, nom: String
 	coequipier.recevoir(lieu, angle, vitesse, nom if not nom.is_empty() else "Joueur %d" % (id % 1000))
 	coequipier.mettre_a_terre(a_terre)
 	coequipier.mettre_en_pause(en_pause)
+
+
+# Même monde et même numéro de salle, mais pas le même plan : le téléphone n'a pas la même salle que
+# nous. On le note dans le journal (une fois) et on le dit à ce téléphone.
+func _serveur_noter_desynchro(id: int, endroit: String) -> void:
+	var a_nous := _lieu().rsplit(":", true, 1)
+	var a_lui := endroit.rsplit(":", true, 1)
+	if a_nous.size() < 2 or a_lui.size() < 2 or a_nous[0] != a_lui[0]:
+		return
+	var cle := "%d %s" % [id, endroit]
+	if not desynchros_notees.has(cle):
+		desynchros_notees[cle] = true
+		print("SERVEUR DÉSYNCHRO joueur %d (%s) : il a %s, le serveur a %s" % [id, noms.get(id, ""), endroit, _lieu()])
+	_salle_differente.rpc_id(id)
+
+
+@rpc("authority", "call_remote", "unreliable_ordered")
+func _salle_differente() -> void:
+	if Time.get_ticks_msec() / 1000.0 - avertissement_desynchro > 10.0:
+		avertissement_desynchro = Time.get_ticks_msec() / 1000.0
+		_annoncer("Salle différente du serveur : préviens Nicolas (bug de coop)")
 
 
 # --- Serveur : doublures des joueurs et état des ennemis --------------------------------
@@ -424,7 +456,14 @@ func serveur_ennemi_vaincu(ennemi: Ennemi) -> void:
 
 # Un effet posé par un ennemi apparaît sur le serveur : on le recrée sur les téléphones. L'onde de
 # choc du serveur ne touche plus personne : chaque téléphone calcule celle qui touche son héros.
-func _serveur_noeud_ajoute(noeud: Node) -> void:
+func _noeud_ajoute(noeud: Node) -> void:
+	if est_connecte():
+		# Un effet de NOTRE héros (sort, explosion...) : les autres joueurs le verront aussi.
+		if noeud is EffetPonctuel and not noeud.has_meta(&"copie"):
+			_envoyer_effet_allie.call_deferred(noeud)
+		return
+	if not est_serveur():
+		return
 	if noeud is OndeDeChoc:
 		(noeud as OndeDeChoc).groupe_cibles = &"aucun"
 	var cercle_seul := noeud is CercleApparition and not noeud.get_parent() is Ennemi
@@ -809,8 +848,10 @@ func _montrer_message_pause(texte: String) -> void:
 		message_pause = Label.new()
 		message_pause.theme_type_variation = &"Titre"
 		message_pause.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		message_pause.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-		message_pause.position.y = 140.0
+		# Toute la largeur de l'écran, texte centré, un peu sous le haut.
+		message_pause.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+		message_pause.offset_top = 140.0
+		message_pause.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		message_pause.add_theme_constant_override(&"outline_size", 8)
 		message_pause.add_theme_color_override(&"font_outline_color", Color.BLACK)
 		calque.add_child(message_pause)
@@ -849,6 +890,69 @@ func _envoyer_gestes(joueur: Joueur) -> void:
 		var fiche := joueur.modele.resource_path if joueur.modele != null else ""
 		var arme := joueur.combat.arme.identifiant if joueur.combat.arme != null else ""
 		_apparence.rpc(fiche, arme)
+
+
+# Nos tirs (projectiles de notre arme et de nos sorts) : les autres joueurs en voient l'image.
+func _envoyer_tirs_allies() -> void:
+	var liste: Array = []
+	for noeud in get_tree().get_nodes_in_group(Projectile.GROUPE):
+		var tir := noeud as Projectile
+		if tir == null or tir.groupe_cibles == &"joueur" or tir.scene_file_path.is_empty():
+			continue
+		liste.append([tir.get_instance_id(), tir.scene_file_path, tir.global_position, tir.rotation.y])
+	var id := multiplayer.get_unique_id()
+	if not liste.is_empty() or tirs_allies.has(-id):
+		_tirs_allies.rpc(_lieu(), liste)
+	# (-id : on se souvient d'avoir envoyé des tirs, pour envoyer une fois la liste vide à la fin.)
+	if liste.is_empty():
+		tirs_allies.erase(-id)
+	else:
+		tirs_allies[-id] = true
+
+
+@rpc("any_peer", "call_remote", "unreliable_ordered")
+func _tirs_allies(endroit: String, liste: Array) -> void:
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	if multiplayer.is_server() or endroit != _lieu() or partie == null:
+		return
+	var salle := partie.get("salle_actuelle") as Node
+	var envoyeur := multiplayer.get_remote_sender_id()
+	var images: Dictionary = tirs_allies.get(envoyeur, {})
+	var vus := {}
+	for donnees: Array in liste:
+		var id := int(donnees[0])
+		vus[id] = true
+		var image: Variant = images.get(id)
+		if not is_instance_valid(image):
+			image = ProjectileDistant.creer(salle, str(donnees[1]), donnees[2] as Vector3)
+			images[id] = image
+		(image as ProjectileDistant).recevoir(donnees[2], float(donnees[3]))
+	_retirer_absents(images, vus)
+	tirs_allies[envoyeur] = images
+
+
+func _envoyer_effet_allie(effet: EffetPonctuel) -> void:
+	if is_instance_valid(effet) and not effet.scene_file_path.is_empty():
+		_effet_allie.rpc(_lieu(), effet.scene_file_path, effet.global_position, effet.taille, effet.teinte)
+
+
+@rpc("any_peer", "call_remote", "unreliable")
+func _effet_allie(endroit: String, chemin: String, lieu: Vector3, taille: float, teinte: Color) -> void:
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	if multiplayer.is_server() or endroit != _lieu() or partie == null:
+		return
+	var scene := load(chemin) as PackedScene
+	if scene == null:
+		return
+	var effet := scene.instantiate() as EffetPonctuel
+	if effet == null:
+		return
+	effet.set_meta(&"copie", true)
+	effet.taille = taille
+	effet.teinte = teinte
+	effet.top_level = true
+	effet.position = lieu
+	partie.add_child(effet)
 
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -995,7 +1099,9 @@ func _lieu() -> String:
 	if scene.scene_file_path == Jeu.SCENE_HUB:
 		return "hub"
 	if scene.is_in_group(&"partie"):
-		return "partie:%s:%s" % [scene.get("index_monde"), scene.get("numero_salle")]
+		var salle := scene.get("salle_actuelle") as Node
+		var plan := salle.scene_file_path.get_file() if salle != null else ""
+		return "partie:%s:%s:%s" % [scene.get("index_monde"), scene.get("numero_salle"), plan]
 	return ""
 
 

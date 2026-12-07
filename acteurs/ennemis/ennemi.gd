@@ -115,6 +115,10 @@ var temps_dans_etat: float = 0.0
 var attaque_en_cours: Attaque = null
 var cible: Node3D = null
 var recul: Vector3 = Vector3.ZERO
+# Le joueur qui marche contre lui le pousse doucement (étape 230) : vitesse donnée par le joueur
+# à chaque pas de physique où ils se touchent (voir Joueur._pousser_les_ennemis), remise à zéro
+# après chaque pas. Tous les ennemis, boss compris : encerclé, le joueur n'est jamais bloqué.
+var poussee_joueur: Vector3 = Vector3.ZERO
 # Amélioration « Collision » : juste après avoir été déplacé par le joueur (pendant
 # temps_collision secondes), s'il heurte un mur ou un autre ennemi, il subit degats_collision,
 # et/ou il reçoit statut_collision (Œil du cyclone : Sonné).
@@ -255,8 +259,10 @@ func _physics_process(delta: float) -> void:
 			if temps_dans_etat >= duree_etourdissement:
 				_changer_etat(Etat.POURSUITE)
 
-	velocity.x = vitesse_voulue.x + recul.x
-	velocity.z = vitesse_voulue.z + recul.z
+	vitesse_voulue = _ceder_a_la_poussee(vitesse_voulue)
+	velocity.x = vitesse_voulue.x + recul.x + poussee_joueur.x
+	velocity.z = vitesse_voulue.z + recul.z + poussee_joueur.z
+	poussee_joueur = Vector3.ZERO
 	recul = recul.move_toward(Vector3.ZERO, FREINAGE_RECUL * delta)
 	# La gravité (sauf pour un fantôme, qui flotte).
 	if not is_on_floor() and not traverse_les_obstacles:
@@ -267,6 +273,20 @@ func _physics_process(delta: float) -> void:
 	else:
 		_verifier_collision(delta)
 	_mettre_a_jour_visuel()
+
+
+# Poussé par le joueur pendant qu'il le poursuit : il cesse d'avancer vers lui (sinon il
+# avancerait plus vite qu'il n'est poussé, et la poussée ne servirait à rien). Le reste de son
+# mouvement est gardé. En pleine attaque (une ruée...), son élan n'est pas annulé.
+func _ceder_a_la_poussee(vitesse_voulue: Vector3) -> Vector3:
+	if poussee_joueur.length() < 0.01 or etat != Etat.POURSUITE:
+		return vitesse_voulue
+	var sens := poussee_joueur.normalized()
+	# dot() : la part de son mouvement qui va contre la poussée (vers le joueur).
+	var contre := vitesse_voulue.dot(-sens)
+	if contre > 0.0:
+		vitesse_voulue += sens * contre
+	return vitesse_voulue
 
 
 # La vitesse des phases d'attaque (préparation, coup, récupération) : 1 = normale ; un statut

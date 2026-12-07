@@ -35,6 +35,14 @@ extends Resource
 ## Si cette liste n'est pas vide, les obstacles carrés prennent une de ses pièces au hasard
 ## (au lieu de « pilier »).
 @export var piliers: PackedStringArray = []
+## Hauteur des piliers à l'écran, par rapport à leur boîte (1 = la même). Seulement l'allure :
+## la boîte du plan bloque toujours. Étape 233 : 1,4 au Glacier (des murs, pas du décor).
+@export var facteur_hauteur_piliers: float = 1.0
+## Une pièce posée en plus au pied de chaque pilier (vide = rien). Étape 233 : au Glacier,
+## « pilier_glace » (des cristaux) autour d'une colonne gelée.
+@export var habillage_piliers: String = ""
+## La taille de cet habillage par rapport à la boîte du pilier (largeur, hauteur, profondeur).
+@export var echelle_habillage_piliers: Vector3 = Vector3(1.3, 0.95, 1.3)
 ## La pièce des obstacles longs (murets) : répétée sur leur longueur.
 @export var muret: String = "muret"
 

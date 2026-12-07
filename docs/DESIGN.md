@@ -176,7 +176,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
 |---|---|---|
 | 🔥 **Boule de feu** | Projectile qui explose à l'impact : **60 dégâts** (30 avant l'étape 208 : dégâts de tous les sorts doublés, demande du 05/12/2026 ; 20 avant l'étape 89) et brûlure dans un rayon de 2,5 m | **12 s** (4 avant l'étape 89) |
 | 💨 **Bourrasque** | Cône de vent de 5 m devant soi (70°) : **32 dégâts** (16 avant l'étape 208, 8 avant l'étape 203 : dégâts doublés deux fois, demandes du 05/12/2026) et très fort recul. **Dissipe les projectiles ennemis** présents dans le cône. **Étape 155** : se lance **à tout moment**, même pendant une roulade, une attaque ou une spéciale, **sans les couper** (pas quand on est étourdi) | 5 s |
-| 💧 **Torrent** | Jet d'eau : **30 dégâts** (15 avant l'étape 208, 10 avant l'étape 198) et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | 4 s |
+| 💧 **Torrent** | Jet d'eau : **30 dégâts** (15 avant l'étape 208, 10 avant l'étape 198) et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | **7 s** (4 s avant l'étape 228) |
 | 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 5 s** (le personnage prend une teinte violette). Depuis l'étape 102, pendant la Surcharge, **chaque coup pose 1 charge de foudre en plus** (ou la foudre, si le coup n'en avait pas). Depuis l'étape 127 (demande du 02/12/2026), **tous les coups gagnent 10 % de la vitesse de déplacement en dégâts** : dégâts × (1 + 0,1 × vitesse par rapport à la normale) ; ex. +30 % de vitesse → +13 % de dégâts (niveau 3 : +14 % ; plus avec l'Agilité ou la Fureur). **Étape 209** (demande du 05/12/2026), à tous les niveaux : la **zone touchée par les coups de l'arme est 2 fois plus grande** (portée et largeur ×2, même angle ; projectiles et pièges de l'arme 2 fois plus gros) ; quand un coup frappe, la zone au sol **s'illumine** (couleur de la Surcharge, clignote) et **crépite de petits éclairs**, et la lame (ou sa traînée) s'allonge pendant l'attaque. Pas les sorts | 16 s (12 avant l'étape 56) |
 | 🌟 **Fouet de l'Osa** (étape 219, demande du 06/12/2026) | **Sort neutre** (sans élément, sous-onglet « ⭐ Neutre » du maître d'armes) d'amélioration : à chaque lancer, **soigne de 10 % de la vie maximum**, puis pendant **7 s** : **+10 % de vitesse d'attaque**, **+10 % de vitesse de déplacement**, **+10 % de dégâts** (statut « Fouet de l'Osa » : `facteur_vitesse_attaque`, `facteur_vitesse`, `facteur_degats_infliges` ; soin par `Sort.part_soin_lanceur`). Choix du 06/12/2026 : 7 s, 30 s de recharge. Pas encore de niveaux 2 et 3 | **30 s** |
 - **Images** : chaque sort et chaque objet a un **emoji** (cartes, menus, bouton tactile du sort).
@@ -386,6 +386,14 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   coupe net l'attaque en cours (avant : seulement pendant la récupération). Une **spéciale coupée avant de
   frapper** (pendant sa préparation) est **rendue** (la Potion n'est pas perdue pour 2 minutes).
 
+### Pousser les ennemis (étape 230, demande du 07/12/2026)
+- Le joueur qui marche (ou roule) contre un ennemi le **pousse doucement** : à la moitié de sa vitesse, au plus
+  3 m/s. **Tous les ennemis**, boss, mini-boss et M le Maudit compris : encerclé, on n'est jamais bloqué.
+- Pendant qu'il est poussé, l'ennemi qui le poursuit **n'avance plus vers le joueur** (sinon il avancerait plus
+  vite qu'il n'est poussé) ; le reste de son mouvement est gardé. En pleine attaque (ruée, bond...), son élan
+  n'est pas annulé : la poussée s'y ajoute seulement.
+- Ce n'est pas un coup : ni dégât, ni interruption, ni objet « quand un ennemi est déplacé ».
+
 ### Vie, mort et hub
 - Barre de points de vie en haut à gauche de l'écran.
 - À la mort : le personnage s'effondre, le message **« Tu es mort »** s'affiche avec un bouton
@@ -410,7 +418,23 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 
 ### Expérience et niveaux
 - Chaque ennemi vaincu rapporte **10 points d'expérience** à celui qui l'a terminé (dégâts de brûlure compris).
-- Niveau 2 à 20 points, puis 40, 60… de plus à chaque niveau (environ 6 niveaux par partie).
+- Niveau 2 à 20 points, puis 40, 60… de plus à chaque niveau (environ 6 niveaux par partie au début du projet).
+- **Courbe longue (étape 232, demande du 07/12/2026)** : pareille jusqu'au niveau 13 (20 × niveau), puis chaque
+  niveau coûte **10 % de plus, cumulés** (× 1,1 au niveau 14, × 1,21 au 15... : `Experience.croissance_par_niveau`
+  à partir de `niveau_debut_croissance`). But : **environ le niveau 30 à la fin du monde 5** (choix de la personne ;
+  2 mondes restent à créer). Coûts : niveau 13 → 14 : 260 ; 14 → 15 : 308 ; 19 → 20 : 779 ; 29 → 30 : 2665
+  (ancienne courbe : 580). XP totale pour le niveau 30 : environ **20 400** (8 700 avant).
+  Estimation (moyenne des types de salle pondérée par leur poids, ennemis en plus compris, boss, sans les
+  événements, M le Maudit ni les salles spéciales ; mondes 4 et 5 supposés à 11 salles, XP × 2,5 et × 3) :
+  | Fin du monde | XP gagnée (cumul) | Niveau avant | Niveau après |
+  |---|---|---|---|
+  | 1. Ruines | ~780 | 9,4 | 9,4 |
+  | 2. Glacier | ~3 500 | 19,3 | 18,2 |
+  | 3. Crypte | ~8 000 | 28,8 | 23,5 |
+  | 4. (à créer) | ~13 800 | 37,7 | 27,2 |
+  | 5. (à créer) | ~20 900 | 46,2 | 30,2 |
+  À revoir quand les mondes 4 et 5 existeront (voir PEAUFINAGE). Le lot « Niveaux » de la Loterie suit la
+  nouvelle courbe (`Experience.necessaire_au_niveau()`).
 - À chaque niveau, le jeu se met en pause. Depuis l'étape 48, le choix se fait **en deux étapes** :
   1. **2 éléments tirés au hasard** (3 avant l'étape 53 ; parmi ceux qui ont encore des bonus à prendre), chacun sur une carte
      (emoji, nom, nombre d'améliorations possibles ; ce qu'il fait n'y est plus écrit depuis l'étape 111 :
@@ -447,6 +471,13 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   Choix faits sans demander : vie, dégâts et tailles ci-dessus ; barre de vie et « Buddy niv. N » au-dessus
   de sa tête ; il ne reçoit pas de recul ; il ne prend pas les dégâts des ondes de choc et zones des boss
   (seulement leurs coups et projectiles).
+
+  **Part des caractéristiques du joueur** (étape 231, demande du 07/12/2026, choix « % des bonus du joueur ») :
+  Buddy gagne **10 %** des caractéristiques du héros, **25 % une fois évolué** : 10 % de ses **PV max** ajoutés à sa
+  vie (héros à 200 PV -> +20 PV ; un gain de PV max du héros est aussi rendu à Buddy), et 10 % de ses **bonus** de
+  dégâts (héros à +40 % -> Buddy +4 %), de vitesse, de vitesse d'attaque (Cadence) et de protection (Peau dure).
+  Seuls les bonus durables comptent (bonus neutres, objets), pas les statuts du moment.
+  Réglages : `AmeliorationBuddy.part_du_joueur` (0,1) et `part_du_joueur_evolue` (0,25).
 - **Évolutions de Buddy** (étape 224, demande du 07/12/2026) : quand le joueur atteint le **niveau neutre 14**
   avec Buddy, un écran de choix « Buddy peut évoluer ! » s'ouvre (une seule fois, sans « or à la place » ni
   relance). Les cartes proposées : celle de la **carte neutre la plus prise** parmi Puissance, Vigueur,
@@ -518,10 +549,11 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | ⛓ Réaction en chaîne (étape 148, après Combo de foudre) | la foudre | Quand la foudre **étourdit** un ennemi, **2 charges** sautent sur l'ennemi le plus proche (8 m), qui peut être étourdi à son tour |
   | 🕸 Champ électrique (étape 148, après Tourbillon de foudre) | la foudre | Tes coups font **+3 % de dégâts par charge de foudre** sur l'ennemi |
   | 🪨 Collision (étape 149, après Tourbillon de vent) | le vent | Un ennemi **déplacé** (repoussé, attiré) qui **heurte un mur ou un autre ennemi** dans les 0,8 s suivantes, encore lancé, subit **10 dégâts** (une fois par déplacement) |
-  | 💨 Vent arrière (étape 149, après Combo de vent) | le vent | Chaque ennemi **déplacé** te donne **+15 % de vitesse pendant 2 s** (3 cumuls au plus : +45 %). **Étape 155** : pendant ce bonus, la **roulade** est aussi **5 % plus rapide par cumul** (+15 % au plus ; même distance, en moins de temps) |
+  | 💨 Vent arrière (étape 149, après Combo de vent ; **+ vent niveau 2** depuis l'étape 228) | le vent | Chaque ennemi **déplacé** te donne **+15 % de vitesse pendant 3 s** (2 s avant l'étape 228 ; 3 cumuls au plus : +45 %). **Étape 155** : pendant ce bonus, la **roulade** est aussi **5 % plus rapide par cumul** (+15 % au plus ; même distance, en moins de temps) |
   | 🪓 Coupe-vent (étape 149, après Estoc de vent) | le vent | Un ennemi **déplacé** est **Fragilisé** 2 s : il subit **20 % de dégâts en plus** (de toutes les sources du joueur) |
   | 🌀 Tourbillon de vent 2 (étape 160, après Tourbillon de vent) | le vent | Chaque ennemi **touché par l'attaque chargée de vent** est **Sonné 0,5 s** (immobile, sans résistance ensuite, comme avec l'Œil du cyclone) ; pas les boss, mini-boss ni golems de glace (qui résistent aux interruptions). **Étape 165** : il reçoit aussi l'**Aspiration** pendant 2 s (boss compris) |
-  | 💨 Tourbillon de vent 3 (étape 160, après Tourbillon de vent 2) | le vent | Chaque ennemi **touché par l'attaque chargée de vent** donne au joueur **1 Vent arrière** (3 au plus) |
+  | ~~💨 Tourbillon de vent 3~~ (étape 160) | le vent | **Retiré à l'étape 228** (demande du 07/12/2026). Il donnait 1 Vent arrière par ennemi touché par l'attaque chargée de vent |
+  | 💨 Combo de vent 3 (étape 228, après Combo de vent 2 **+ vent niveau 2**) | le vent | **Tous les 6 coups du combo de vent qui touchent**, le joueur gagne **1 Vent arrière** (un coup qui touche 3 ennemis compte 3 fois) |
   | 🎯 Allonge | rien | L'**attaque chargée** porte **50 % plus loin** (zone plus grande au corps à corps, projectiles qui vont plus loin). Depuis l'étape 100, elle est **derrière la carte « Général »** (une seule fois) |
   Un bonus déjà pris n'est plus proposé, sauf **Marée haute, Fournaise et Haute tension** : depuis l'étape 128
   (demande du 02/12/2026), chacune peut être prise **3 fois** (+20 % par prise, qui s'additionnent : +20 %,
@@ -554,13 +586,12 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | ⛓ Réaction en chaîne | **⚡ Foudre niveau 8** (étape 151 ; avant : Combo de foudre) |
   | 🕸 Champ électrique | Tourbillon de foudre **+ ⚡ Foudre niveau 6** (étape 151) |
   | 🪨 Collision | Tourbillon de vent |
-  | 💨 Vent arrière | Combo de vent |
+  | 💨 Vent arrière | Combo de vent **+ 💨 Vent niveau 2** (étape 228) |
   | 🪓 Coupe-vent | Estoc de vent |
   | 🌀 Tourbillon de vent 2 | Tourbillon de vent |
-  | 💨 Tourbillon de vent 3 | Tourbillon de vent 2 |
   | 💜 Haute tension | **⚡ Foudre niveau 5** (étape 151 ; avant : 2 bonus de foudre) |
   | Combo d'eau / de feu / de foudre 2 | le niveau 1 du même combo |
-  | Combo d'eau / de feu / de foudre 3 | le niveau 2 du même combo **+ niveau 2 de cet élément** (étape 225 ; niveau 5 depuis l'étape 152). Le vent n'a pas de Combo 3 : Combo de vent 2 ne demande que Combo de vent |
+  | Combo d'eau / de feu / de foudre / de vent 3 | le niveau 2 du même combo **+ niveau 2 de cet élément** (étape 225 ; niveau 5 depuis l'étape 152 ; Combo de vent 3 depuis l'étape 228). Combo de vent 2 ne demande que Combo de vent |
   | 🌊 Ressac 2 | Ressac |
   | 🌞 Doux foyer | Tourbillon de feu **+ 🔥 Feu niveau 4** (étape 161) ; **pas si Combustion a été prise** (et Combustion n'est plus proposée après Doux foyer) |
   | 🪤 Doux foyer 2 | Doux foyer |
@@ -593,7 +624,11 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Combo de Njord | **tous les coups** du combo portent l'eau ET le vent (Mouillé ; les premiers attirent, le dernier repousse) ; le dernier pose **2 Mouillé** |
   | Tourbillon de Njord | l'attaque chargée porte l'eau ET le vent ; **2 Mouillé** |
   | Estoc de Njord | la spéciale porte l'eau ET le vent ; **2 Mouillé** |
-  | 🌀 Typhon mystique | quand le joueur lance son sort (**n'importe lequel**) et qu'il y a **au moins une orbe d'eau** sur le terrain, **toutes** les orbes d'eau volent vers lui et **tourbillonnent** autour de lui (cercle de 2 m, 1 tour par seconde). Chaque orbe inflige **20 dégâts par tour** à chaque ennemi touché (au plus 1 coup par tour et par ennemi ; sans recul, sinon chaque coup donnerait un Vent arrière). Pendant le typhon, les orbes sont **indestructibles** : elles ne soignent pas, ne s'évaporent pas, n'explosent pas (Torrent 3). Durée : **3 s + 1 s par Vent arrière** porté au lancer, puis **+1 s à chaque nouveau Vent arrière** reçu. À la fin, les orbes restent où elles sont et reprennent leur vie normale (leur temps de vie était arrêté). Un sort relancé pendant le typhon y ajoute les nouvelles orbes |
+  | 🌀 Typhon mystique | quand le joueur lance son sort (**n'importe lequel**) et qu'il y a **au moins une orbe d'eau** sur le terrain, **toutes** les orbes d'eau volent vers lui et **tourbillonnent** autour de lui (cercle de 2 m, 1 tour par seconde). Chaque orbe inflige **5 dégâts par tour** (20 avant l'étape 229) à chaque ennemi touché (au plus 1 coup par tour et par ennemi ; sans recul, sinon chaque coup donnerait un Vent arrière). Pendant le typhon, les orbes sont **indestructibles** : elles ne soignent pas, ne s'évaporent pas, n'explosent pas (Torrent 3). Durée : **3 s + 1 s par Vent arrière** porté au lancer, puis **+1 s à chaque nouveau Vent arrière** reçu. À la fin, les orbes restent où elles sont et reprennent leur vie normale (leur temps de vie était arrêté). Un sort relancé pendant le typhon y ajoute les nouvelles orbes |
+  | 🌀 Typhon mystique 2 (étape 229, après Typhon mystique **+ Njord niveau 3**) | pendant le typhon, les orbes tournent **15 % plus vite par Vent arrière** porté par le joueur (+45 % avec 3) : plus de coups par seconde |
+  | 🌀 Typhon mystique 3 (étape 229, après Typhon mystique 2 **+ Njord niveau 5**) | les orbes d'eau du joueur sont **50 % plus grosses** (toujours : dessin et zone qui touche) ; pendant le typhon, **10 dégâts par tour** au lieu de 5 |
+  | 💧 Source de Njord (étape 229, après Typhon mystique) | chaque fois que la **spéciale part** (Estoc, Potion...), **3 orbes d'eau** apparaissent en cercle autour du joueur (1,6 m, sur le sol où l'on marche) |
+  - **Étape 229** (demande du 07/12/2026) : Njord a des **« cartes seules »** (comme Aquafulgur) et **Typhon mystique est sa 1re carte, proposée seule** : Combo, Tourbillon et Estoc de Njord, Source de Njord et Typhon mystique 2 demandent Typhon mystique. Typhon 2 et 3 sont des `AmeliorationTyphon` aux réglages plus forts (la dernière carte prise règle le typhon, comme Kirin 2).
   | 💧⚡ Aquafulgur (Eau niveau 7 + Foudre niveau 7 ; étape 171, demande du 03/12/2026) | Effet |
   |---|---|
   | ~~Combo / Tourbillon / Estoc d'Aquafulgur~~ | **retirés à l'étape 204** (demande du 05/12/2026) : Aquafulgur n'a plus que Kirin et Kirin 2, **proposées seules** (pas de cartes sans élément pour compléter, `Element.cartes_seules`) : Kirin est donc le **premier et unique choix** la 1re fois qu'on choisit Aquafulgur |
@@ -659,6 +694,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Potion de Njord (eau + vent) | Régénération + poussée ; les ennemis repoussés sont **mouillés** (2 Mouillé) |
   | Potion Supersub (vent + foudre) | Célérité + poussée ; **2 charges de foudre** aux ennemis repoussés |
   | Potion ardente (feu + vent) | zone de feu + poussée ; **2 Brûlures** aux ennemis repoussés |
+  - **Étape 228** (demande du 07/12/2026) : chaque carte Potion demande le **niveau 4 de son élément** (Potion de
+    Njord : Njord niveau 4...). Avant, la carte de la spéciale n'est pas proposée du tout au joueur à la Potion.
   - Plusieurs cartes Potion se cumulent (ex. Potion d'eau + Potion de vent : Régénération + poussée qui mouille).
   - Elles comptent pour le **niveau d'élément** comme les cartes de l'Estoc. Une carte qui demande un Estoc
     (**Coupe-vent** : Estoc de vent ; **Pas de l'éclair** : Estoc de foudre) accepte aussi **sa Potion**
@@ -713,6 +750,9 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   Les ennemis sont plus solides dans les mondes suivants (étape 39, `Monde.multiplicateur_vie_ennemis`) :
   **PV × 1,5** dans le Glacier, **× 2** dans la Crypte. Pas les boss (PV réglés à la main), mais bien les
   créatures qu'ils invoquent.
+  **Étape 228** (demande du 07/12/2026) : en partie, les PV de **tous les ennemis** sont **× 1,1** (+10 %, créatures
+  invoquées comprises) et ceux des **boss** (boss de monde, mini-boss, M le Maudit, mini-boss du Parieur) **× 1,2**
+  (`Salle.FACTEUR_VIE_ENNEMIS` / `FACTEUR_VIE_BOSS`). Zango les affiche déjà multipliés. Pas dans le bac à sable.
   En plus, la **difficulté monte à chaque salle** de la partie (étape 67, réglages de la partie) :
   **+5 % de PV** par salle déjà traversée (3 % avant l'étape 70 ; en plus du monde ; ex. 20e salle : × 2), et
   **+1 ennemi par vague toutes les 4 salles** (5 avant l'étape 70 ; jusqu'à +5). Pas dans la salle du boss.
@@ -1061,6 +1101,16 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   au milieu (Crypte). Un monde = une palette de couleurs + ses objets : Ruines (pierre grise, herbes, terre,
   tonneaux, bannières rouges), Glacier (glace bleue, piliers et amas de cristaux, bannières bleues), Crypte
   (pierre violacée, ardoise, tombes, cercueils, crânes à bougies, bannières vertes).
+- **Piliers du Glacier (étape 233, demande du 07/12/2026)** : les obstacles carrés du Glacier étaient des amas de
+  cristaux, pris pour du décor. Ce sont maintenant des **colonnes gelées pleines** (la colonne de pierre du kit,
+  aux couleurs de glace), **1,4 fois plus hautes** que leur boîte (3,5 m, un peu plus que les murs), avec les
+  **cristaux autour de leur pied** : on voit tout de suite que c'est un mur. Réglages `DecorMonde` :
+  `facteur_hauteur_piliers`, `habillage_piliers`, `echelle_habillage_piliers`. Pas plus haut, pour ne pas trop
+  cacher le héros quand il passe derrière.
+- **Fontaine de soin (étape 233, demande du 07/12/2026 : « plus belle »)** : socle et bassin de pierre à 8 côtés
+  (style toon) avec un rebord, eau verte qui brille en « respirant », **jet d'eau** au centre (gouttes qui
+  montent et retombent), **étincelles de soin** qui s'élèvent, lueur verte au sol. Vide : eau grise, plus de
+  jet ni d'étincelles. Construite en code (`niveaux/commun/fontaine.gd`).
 - **L'ambiance lumineuse** (étape 186) : chaque monde a sa lumière. **Ruines** = fin d'après-midi (soleil
   doré et bas, longues ombres bleutées, brume chaude, poussière dorée ; **plein jour depuis l'étape 221**) ; **Glacier** = lumière froide et
   claire (ombres bleues, brume bleue, neige qui tombe) ; **Crypte** = clair de lune violet (brume au ras

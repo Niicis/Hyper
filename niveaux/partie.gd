@@ -631,14 +631,15 @@ func _salle_a_une_fontaine() -> bool:
 
 
 # Les portes disparaissent, l'annonce s'affiche en grand et en rouge, et M surgit loin du
-# joueur. Ses PV suivent ceux des ennemis de la salle (monde, difficulté qui monte).
+# joueur. Ses PV suivent ceux des ennemis de la salle (monde, difficulté qui monte), + 20 %
+# comme tous les boss (Salle.FACTEUR_VIE_BOSS).
 func _lancer_maudit() -> void:
 	retirer_portes()
 	hud.annoncer("« M le Maudit » vous attaque !", COULEUR_MAUDIT, TAILLE_ANNONCE_MAUDIT)
 	_afficher("%s  —  M le Maudit surgit !" % _titre_salle())
 	Statistiques.noter_salle(numero_salle, false, "%s · M le Maudit" % _nom_salle())
 	maudit = scene_maudit.instantiate() as Ennemi
-	maudit.renforcer_vie(salle_actuelle.multiplicateur_vie)
+	maudit.renforcer_vie(salle_actuelle.multiplicateur_vie * Salle.FACTEUR_VIE_BOSS)
 	maudit.multiplicateur_degats = salle_actuelle.multiplicateur_degats
 	maudit.experience_donnee *= monde.multiplicateur_experience
 	salle_actuelle.add_child(maudit)

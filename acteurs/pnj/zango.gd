@@ -36,8 +36,9 @@ func _montrer_sommaire() -> void:
 func _quand_monde_choisi(index: int) -> void:
 	if index < mondes.size():
 		var monde := mondes[index]
+		var fois := monde.multiplicateur_vie_ennemis * Salle.FACTEUR_VIE_ENNEMIS
 		var note := "Les ennemis ordinaires ont %s fois leurs PV de base ici, puis +5 %% par salle " \
-			% String.num(monde.multiplicateur_vie_ennemis, 1) + "traversée. Boss : PV fixes. " \
+			% String.num(fois, 2) + "traversée. Boss : PV fixes (déjà comptés). " \
 			+ "Les dégâts de tous montent de 2 % par salle traversée."
 		if monde.multiplicateur_experience != 1.0:
 			note += " Ici, l'expérience est multipliée par %s (déjà comptée)." \
@@ -72,8 +73,10 @@ func _quand_page_fermee(index: int) -> void:
 func _ligne(scene: PackedScene, multiplicateur: float, multiplicateur_xp: float) -> String:
 	var ennemi := scene.instantiate() as Ennemi
 	var pv: float = (ennemi.get_node("PointsDeVie") as PointsDeVie).maximum
-	if not ennemi is Boss:
-		pv *= multiplicateur
+	if ennemi is Boss:
+		pv *= Salle.FACTEUR_VIE_BOSS
+	else:
+		pv *= multiplicateur * Salle.FACTEUR_VIE_ENNEMIS
 	var xp := roundi(ennemi.experience_donnee * multiplicateur_xp)
 	var ligne := "%s — PV %d — XP %d" % [ennemi.nom_bestiaire, roundi(pv), xp]
 	ennemi.free()

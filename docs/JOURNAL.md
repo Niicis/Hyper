@@ -4313,7 +4313,125 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Un repère tourné** : `Basis(travers, haut, devant)` donne à la traînée ses propres axes (Z = le long du
   rayon) ; `to_local(point)` dit où est un point dans ce repère.
 
-## Étape 228 : le compteur d'images par seconde
+## Étape 228 : réglages du vent, des potions, du Torrent et des PV des ennemis
+
+**Ce qu'on a fait**
+- **Vent arrière** : la carte demande maintenant Combo de vent **et** le niveau 2 de vent ; le bonus dure 3 s.
+- **Combo de vent 3** (nouvelle carte, après Combo de vent 2 + vent niveau 2) : tous les 6 coups du combo de vent
+  qui touchent, le joueur gagne 1 Vent arrière. **Tourbillon de vent 3** est retiré du jeu.
+- **Cartes Potion** élémentaires : elles demandent le niveau 4 de leur élément.
+- **Torrent** : 7 s de recharge (4 avant).
+- **PV des ennemis** : +10 % pour tous (créatures invoquées comprises), +20 % pour les boss (mini-boss, M le
+  Maudit et mini-boss du Parieur compris). Zango les affiche déjà multipliés.
+
+**Notions apprises**
+- **Réutiliser une classe avec un réglage de plus** : `AmeliorationStatutCoup` donnait un statut au joueur à
+  chaque coup ; avec le nouveau réglage `coups_par_statut_joueur` (1 par défaut, donc rien ne change pour les
+  anciennes cartes), la même classe fait aussi « 1 statut tous les 6 coups ». Combo de vent 3 n'est qu'un
+  nouveau fichier `.tres`.
+- **Un compteur rangé sur le joueur** : `joueur.set_meta(cle, valeur)` / `get_meta(cle, 0)`. La carte (une
+  ressource) est partagée entre toutes les parties : si elle gardait le compte elle-même, il continuerait
+  d'une partie à l'autre.
+- **Une constante de classe** (`const FACTEUR_VIE_BOSS: float = 1.2` dans `salle.gd`) se lit de partout avec
+  le nom de la classe : `Salle.FACTEUR_VIE_BOSS` (ainsi Zango, la partie et le Parieur utilisent le même chiffre).
+
+## Étape 229 : Njord (Typhon mystique 2 et 3, Source de Njord)
+
+**Ce qu'on a fait**
+- La 1re fois qu'on choisit 💧💨 Njord, **seul Typhon mystique** est proposé : les autres cartes de Njord (Combo,
+  Tourbillon, Estoc, Source de Njord, Typhon 2) demandent maintenant Typhon mystique, et Njord a des « cartes
+  seules » (pas de cartes sans élément pour compléter, comme Aquafulgur).
+- **Typhon mystique** : 5 dégâts par tour (20 avant).
+- **Typhon mystique 2** (Njord niveau 3) : les orbes tournent 15 % plus vite par Vent arrière porté.
+- **Typhon mystique 3** (après le 2, Njord niveau 5) : les orbes d'eau du joueur sont 50 % plus grosses, et le
+  typhon fait 10 dégâts par tour.
+- **Source de Njord** (après Typhon mystique) : chaque spéciale fait apparaître 3 orbes d'eau autour du joueur.
+
+**Notions apprises**
+- **Une carte « niveau 2 » qui reprend la classe du niveau 1** : Typhon 2 et 3 sont des `AmeliorationTyphon` avec
+  des réglages en plus (`acceleration_par_statut`, `taille_orbes`). Le nœud `TyphonMystique` garde la DERNIÈRE
+  carte prise ; chaque carte contient donc aussi les effets des cartes d'avant.
+- **`scale` d'un nœud** : agrandir l'orbe entière (`scale = Vector3.ONE * 1.5`) agrandit son dessin ET sa zone de
+  collision (ses enfants suivent).
+- **`signal.connect(fonction.bind(valeur))`** : `bind` ajoute une valeur (ici le joueur) à celles que le signal
+  envoie ; la carte (une ressource) sait ainsi quel joueur a lancé sa spéciale.
+
+## Étape 230 : pousser les ennemis
+
+**Ce qu'on a fait**
+- En marchant (ou en roulant) contre un ennemi, le joueur le pousse doucement : la moitié de sa vitesse, au plus
+  3 m/s. Tous les ennemis, boss compris : encerclé, on n'est plus bloqué.
+- L'ennemi poussé cesse d'avancer vers le joueur, mais garde le reste de son mouvement.
+
+**Notions apprises**
+- **Les contacts d'un `move_and_slide()`** : après le mouvement, `get_slide_collision_count()` dit combien d'objets
+  le corps a touchés, et `get_slide_collision(i)` donne chaque contact : `get_collider()` (l'objet touché) et
+  `get_normal()` (la direction du contact, de l'objet touché vers nous).
+- **Le produit scalaire `dot()`** : `a.dot(b)` (avec `b` de longueur 1) donne la part de `a` qui va dans le sens
+  de `b`. Positif = vers lui, négatif = à l'opposé. Il sert deux fois ici : « le joueur va-t-il vers l'ennemi ? »
+  et « l'ennemi avance-t-il contre la poussée ? ».
+- **Un corps ne pousse pas un autre corps tout seul** : deux `CharacterBody3D` se bloquent l'un l'autre. Pour une
+  poussée, le joueur donne une vitesse à l'ennemi (`poussee_joueur`), que l'ennemi ajoute à la sienne à son
+  prochain pas de physique, puis remet à zéro.
+
+## Étape 231 : Buddy suit les caractéristiques du joueur
+
+**Ce qu'on a fait**
+- Buddy gagne 10 % des caractéristiques du héros (25 % une fois évolué) : 10 % de ses PV max en plus de sa vie,
+  et 10 % de ses bonus de dégâts, de vitesse, de vitesse d'attaque (Cadence) et de protection (Peau dure).
+- Quand le héros gagne des PV max, Buddy aussi (et ce gain lui est rendu tout de suite).
+
+**Notions apprises**
+- **Calculer plutôt que copier** : Buddy ne garde pas une copie des bonus du joueur ; il les relit au moment où il
+  en a besoin (`joueur.facteur_degats` dans `facteur_degats()`, `joueur.bonus_vitesse` dans `_facteur_vitesse()`).
+  Ainsi, une nouvelle carte prise par le joueur compte aussitôt, sans rien prévenir.
+- **Prendre une part d'un bonus** : un bonus de +40 % s'écrit 1,4 ; la part du bonus est `facteur - 1` (0,4) ;
+  10 % de cette part = 0,04, donc Buddy multiplie par `1 + 0,1 × (1,4 - 1)` = 1,04 (+4 %).
+- **L'opérateur ternaire** `a if condition else b` : `reglages.part_du_joueur_evolue if evolution != null else
+  reglages.part_du_joueur` choisit 25 % une fois évolué, 10 % sinon, en une ligne.
+
+## Étape 232 : une courbe d'expérience plus longue
+
+**Ce qu'on a fait**
+- Jusqu'au niveau 13, rien ne change (20 XP × le niveau). Ensuite, chaque niveau coûte 10 % de plus, et ces 10 %
+  se cumulent : × 1,1 au niveau 14, × 1,21 au 15, × 1,33 au 16... Le niveau 29 → 30 demande 2665 XP (580 avant).
+- Pour choisir le chiffre, on a estimé l'XP gagnée dans chaque monde à partir des données du jeu (salles,
+  vagues, ennemis en plus, XP des ennemis et des boss, multiplicateurs des mondes), en supposant les mondes 4 et
+  5 semblables à la Crypte (XP × 2,5 et × 3). Résultat : niveau ≈ 9 à la fin des Ruines, 18 au Glacier,
+  23 à la Crypte, 27 au monde 4 et 30 au monde 5 (avant : 29 dès la Crypte).
+- Le lot « Niveaux » de la Loterie utilise la même courbe.
+
+**Notions apprises**
+- **Une croissance « composée »** (comme des intérêts à la banque) : `pow(1.1, n)` multiplie n fois par 1,1. Petite
+  au début (+10 %), elle devient grande à la fin (× 4,6 au bout de 16 niveaux) : c'est ce qui rend les derniers
+  niveaux « de plus en plus longs ».
+- **Une seule fonction pour un calcul** : `Experience.necessaire_au_niveau(n)` est utilisée par la jauge ET par la
+  Loterie. Avant, la Loterie recopiait la formule : en changeant la courbe, elle se serait trompée.
+- **Estimer avant de régler** : un petit programme (Python, hors du jeu : `outils/equilibrage/estimer_experience.py`) a simulé une partie « moyenne » pour
+  trouver le taux qui donne le niveau 30 à la fin du monde 5 (recherche par dichotomie : on coupe l'intervalle
+  en deux jusqu'à tomber sur le bon chiffre, ici 0,103, arrondi à 0,1).
+
+## Étape 233 : piliers du Glacier et fontaines
+
+**Ce qu'on a fait**
+- **Glacier** : chaque obstacle carré est maintenant une colonne gelée pleine (la colonne du kit, aux couleurs de
+  la glace), 1,4 fois plus haute (3,5 m), avec des cristaux autour de son pied. Avant, un simple amas de
+  cristaux, qu'on prenait pour du décor.
+- **Fontaine de soin** : socle et bassin de pierre à 8 côtés, rebord, eau verte qui brille doucement, jet d'eau
+  au centre, étincelles qui montent, lueur verte au sol.
+
+**Notions apprises**
+- **Ce qu'on voit et ce qui bloque sont deux choses différentes** : la boîte de collision du pilier (dans le plan
+  de salle) ne change pas ; seule la pièce de décor posée dessus est plus haute. On peut donc rendre un obstacle
+  plus imposant sans changer le jeu.
+- **Poser deux pièces au même endroit** : la colonne (étirée à la taille de la boîte) puis les cristaux (un peu
+  plus larges, tournés d'un demi-tour une fois sur deux), pour un pilier qui a l'air « habillé ».
+- **Construire en code** (`TorusMesh`, `CylinderMesh` à 8 côtés, `CPUParticles3D`) : pas de fichier à importer.
+  Un `CPUParticles3D` fait jaillir de petites formes (gouttes, étincelles) ; la gravité les fait retomber.
+- **Éviter une recompilation** : pour « éteindre » l'eau, on met sa lumière au noir (`emission = Color.BLACK`)
+  plutôt que de couper `emission_enabled`, qui changerait le shader du matériau (à-coup sur le web).
+
+## Étape 234 : le compteur d'images par seconde
 
 **Ce qu'on a fait** : une option « Images par seconde » dans Pause > Options. Cochée, elle affiche en haut à
 gauche le nombre d'images dessinées par seconde et la plus longue image des dernières 0,5 s. Avant
@@ -4328,7 +4446,7 @@ d'optimiser, on mesure : sinon on risque de passer du temps sur ce qui ne ralent
 - **Une option de plus** : une variable dans l'autoload `Options`, sauvée dans `user://options.cfg`, une case
   `CheckButton` dans le menu Pause, et le signal `options_changees` pour que le compteur s'affiche ou se cache.
 
-## Étape 229 : premier essai de coop en ligne (se voir dans le hub)
+## Étape 235 : premier essai de coop en ligne (se voir dans le hub)
 
 **Ce qu'on a fait** : le PC B fait tourner le jeu SANS ÉCRAN en « serveur » ; un tunnel Cloudflare lui donne
 une adresse https. Chaque téléphone s'y connecte (Pause > Options > Coop) et envoie 15 fois par seconde la
@@ -4347,7 +4465,7 @@ position de son héros ; le serveur la renvoie aux autres, qui affichent un `Coe
 - **Un tunnel** : `cloudflared` relie le PC B à Cloudflare, qui donne une adresse https publique sans
   ouvrir de porte sur la box internet.
 
-## Étape 230 : partir ensemble en salle (coop)
+## Étape 236 : partir ensemble en salle (coop)
 
 **Ce qu'on a fait** : le premier joueur connecté est l'HÔTE. Quand il prend le portail du hub, le serveur
 dit à tout le monde de lancer la partie ; quand il franchit une porte, tout le monde le suit. Pour que
@@ -4364,7 +4482,7 @@ chacun ait LA MÊME salle, l'hôte envoie aussi une « graine » de hasard.
   encore de lui. Le passer à une fonction qui attend un `Node3D` fait planter le script : on vérifie
   avec `is_instance_valid()` (ou on ne type pas ce paramètre).
 
-## Étape 231 : les mêmes ennemis pour tous (coop)
+## Étape 237 : les mêmes ennemis pour tous (coop)
 
 **Ce qu'on a fait** : en coop, le PC B joue la salle sans écran : lui seul fait apparaître les ennemis et
 les fait réfléchir. Il place une « doublure » invisible de chaque joueur (là où son téléphone dit qu'il
@@ -4380,7 +4498,7 @@ le téléphone montre des « pantins » qui imitent les vrais.
 - **Un numéro par ennemi** : pour savoir quel pantin bouger, chaque ennemi reçoit un numéro réseau
   (`set_meta`). Un ennemi qui n'est plus envoyé a été vaincu : son pantin disparaît.
 
-## Étape 232 : nos coups touchent les ennemis du serveur (coop)
+## Étape 238 : nos coups touchent les ennemis du serveur (coop)
 
 **Ce qu'on a fait** : le pantin d'un ennemi est maintenant « solide » et dans le groupe `ennemis`, comme le
 mannequin du hub : l'épée, les sorts et les projectiles le trouvent. Quand il reçoit un coup, il affiche
@@ -4395,7 +4513,7 @@ ennemi. Quand il n'y a plus d'ennemis, la salle se termine chez tout le monde.
 - **Réponse immédiate** : le chiffre de dégâts s'affiche sans attendre le serveur, pour que le jeu reste
   vif même avec un peu de délai sur internet.
 
-## Étape 233 : une partie complète à plusieurs (coop)
+## Étape 239 : une partie complète à plusieurs (coop)
 
 **Ce qu'on a fait** : quand un ennemi du serveur frappe la doublure d'un joueur, le coup est renvoyé à son
 téléphone, qui l'applique au vrai héros (avec ses défenses et sa roulade). À 0 PV, on tombe à terre ; un

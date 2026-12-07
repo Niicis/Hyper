@@ -189,8 +189,7 @@ func _donner_lot(lot: Dictionary) -> void:
 			var experience := joueur.experience
 			var montant := 0.0
 			for i in nombre_niveaux:
-				montant += experience.experience_base \
-					+ experience.experience_par_niveau * (experience.niveau - 1 + i)
+				montant += experience.necessaire_au_niveau(experience.niveau + i)
 			experience.gagner(montant)
 		Lot.OR:
 			joueur.gagner_or(or_gagne)

@@ -139,7 +139,15 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Visée automatique des sorts (ennemi le plus en face), option du menu Pause (étape 226).
   - [x] Blaster contre les boss (2 charges, rayon × 2) ; ralentissements du rayon corrigés (traînée d'un
     seul morceau, micro-pause plus douce) ; Buddy vérifié (étape 227).
-  - [x] Compteur d'images par seconde (option du menu Pause) pour mesurer la fluidité (étape 228).
+  - [x] Réglages du 07/12/2026 (3) (étape 228) : Vent arrière (Combo de vent + vent 2, 3 s), Combo de vent 3,
+    Tourbillon de vent 3 retiré, Potions niveau 4, Torrent 7 s, PV des ennemis +10 % et des boss +20 %.
+  - [x] Njord (étape 229) : Typhon mystique seul au 1er choix, 5 dégâts ; Typhon mystique 2 et 3 ; Source de Njord.
+  - [x] Le joueur pousse doucement les ennemis contre lesquels il marche, boss compris (étape 230).
+  - [x] Buddy gagne 10 % des caractéristiques du joueur, 25 % une fois évolué (étape 231).
+  - [x] Courbe d'expérience : pareille jusqu'au niveau 13, puis +10 % cumulés par niveau (≈ niveau 30 à la fin du
+    monde 5) (étape 232).
+  - [x] Piliers du Glacier en colonnes gelées plus hautes ; fontaines de soin plus belles (étape 233).
+  - [x] Compteur d'images par seconde (option du menu Pause) pour mesurer la fluidité (étape 234).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs
@@ -169,13 +177,13 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 
 ## Jalon 6 bis : Coop en ligne (jusqu'à 3 joueurs, décidé le 07/12/2026 : voir DESIGN.md)
 - [x] Premier essai : relais sur le PC B (jeu sans écran en serveur WebSocket + Cloudflare Tunnel), section
-  « Coop (essai) » du menu Pause, les héros des autres joueurs visibles dans le hub (étape 229).
+  « Coop (essai) » du menu Pause, les héros des autres joueurs visibles dans le hub (étape 235).
 - [x] Partir ensemble : l'hôte (1er connecté) lance la partie et choisit les portes, tout le monde le suit,
-  avec la même graine de hasard (mêmes salles) ; on se voit dans la salle (étape 230).
+  avec la même graine de hasard (mêmes salles) ; on se voit dans la salle (étape 236).
 - [x] Mêmes ennemis pour tous : le serveur les calcule (doublures `JoueurDistant` des joueurs), les
-  téléphones montrent des pantins (`EnnemiDistant`) ; fin de salle décidée par le serveur (étape 231).
-- [x] Les coups des joueurs touchent les ennemis du serveur (étape 232).
-- [x] Partie complète à plusieurs (étape 233) : coups des ennemis renvoyés au téléphone, à terre / relevé,
+  téléphones montrent des pantins (`EnnemiDistant`) ; fin de salle décidée par le serveur (étape 237).
+- [x] Les coups des joueurs touchent les ennemis du serveur (étape 238).
+- [x] Partie complète à plusieurs (étape 239) : coups des ennemis renvoyés au téléphone, à terre / relevé,
   défaite d'équipe, expérience et or partagés, zones d'attaque et tirs ennemis visibles, difficulté
   selon le nombre de joueurs.
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,

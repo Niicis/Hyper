@@ -97,7 +97,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Fluidité (étapes 210-211)** : shaders gardés et préchauffés derrière « Chargement… », fondu au noir
   entre deux salles. Restent possibles : la 1re apparition d'un effet fabriqué en code jamais vu (un
   seul à-coup, puis noté pour les fois suivantes), la construction du décor d'une salle en GDScript
-  (cachée par le fondu). Si des à-coups restent : compteur d'images par seconde ajouté (étape 228,
+  (cachée par le fondu). Si des à-coups restent : compteur d'images par seconde ajouté (étape 234,
   Pause > Options). Mesure du 07/12/2026 sur iPhone (web) : ~30 images/s (60 sans Économie d'énergie ?),
   petits à-coups rouges de 60 à 80 ms à l'entrée des salles et parfois au hub : pas dérangeant, laissé pour
   le peaufinage ;
@@ -289,7 +289,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 ## Petits défauts connus
 - Portes (réglé à l'étape 82) : ternes pendant leur 1re seconde, puis allumées ; une porte qui s'ouvre sous
   le joueur s'utilise en restant 1 s dessus (un anneau se remplit). Durée à régler à l'usage.
-- **Coop (étape 233), écarts avec les décisions de DESIGN.md, à reprendre** : portes choisies par l'hôte seul
+- **Courbe d'expérience (étape 232)** : réglée sur une ESTIMATION (≈ niveau 30 à la fin du monde 5, mondes 4 et 5
+  supposés à 11 salles et XP × 2,5 / × 3). À vérifier en jouant, et à revoir quand les mondes 4 et 5 existeront
+  (`Experience.croissance_par_niveau` = 0,1, `niveau_debut_croissance` = 13). Script d'estimation :
+  `python3 outils/equilibrage/estimer_experience.py` (chiffres des mondes à mettre à jour dedans).
+
+- **Coop (étape 239), écarts avec les décisions de DESIGN.md, à reprendre** : portes choisies par l'hôte seul
   (pas encore de vote) ; un coffre par joueur au lieu d'« à tour de rôle » ; M le Maudit coupé en coop ;
   ondes de choc et pièges posés par les ennemis pas encore montrés sur les téléphones ; pantins sans
   gestes d'attaque ; bonus du joueur lus via `coup.source is Joueur` (Champ électrique, Coup de grâce,

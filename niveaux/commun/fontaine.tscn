@@ -6,20 +6,6 @@
 height = 2.0
 radius = 1.2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bassin"]
-albedo_color = Color(0.6, 0.6, 0.65, 1)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_bassin"]
-material = SubResource("StandardMaterial3D_bassin")
-top_radius = 1.4
-bottom_radius = 1.5
-height = 0.4
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_eau"]
-top_radius = 1.2
-bottom_radius = 1.2
-height = 0.1
-
 [node name="Fontaine" type="Area3D"]
 script = ExtResource("1_fontaine")
 part_soignee = 0.5
@@ -28,16 +14,8 @@ part_soignee = 0.5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_zone")
 
-[node name="Bassin" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-mesh = SubResource("CylinderMesh_bassin")
-
-[node name="Eau" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
-mesh = SubResource("CylinderMesh_eau")
-
 [node name="Etiquette" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
 pixel_size = 0.01
 billboard = 1
 no_depth_test = true

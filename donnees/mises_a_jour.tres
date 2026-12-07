@@ -30,66 +30,87 @@ resume = "• Roulade possible à tout moment, même en pleine frappe : elle cou
 script = ExtResource("2_mise_a_jour")
 numero = 3
 date = "07/12/2026"
-resume = "• Nouvelle option dans Pause > Options : « Images par seconde ». Elle affiche en haut à gauche le nombre d'images par seconde et la plus longue image récente (en millisecondes) : jaune au-dessus de 25 ms, rouge au-dessus de 50 ms (un à-coup qu'on sent). Pratique pour repérer où le jeu rame."
+resume = "• Vent arrière : proposé après Combo de vent ET le niveau 2 de vent ; il dure maintenant 3 s (+15 % de vitesse, roulade 5 % plus rapide, 3 au plus).
+• Nouveau : Combo de vent 3 (après Combo de vent 2 + vent niveau 2) : tous les 6 coups de ton combo de vent qui touchent, tu gagnes 1 Vent arrière.
+• Tourbillon de vent 3 est retiré.
+• Cartes Potion élémentaires : il faut le niveau 4 de leur élément.
+• Torrent : 3 s de recharge en plus (7 s).
+• Tous les ennemis ont 10 % de PV en plus, les boss (mini-boss et M le Maudit compris) 20 %.
+• Njord : la 1re fois que tu le choisis, seul Typhon mystique est proposé ; ses autres cartes viennent ensuite.
+• Typhon mystique : 5 dégâts par tour (au lieu de 20).
+• Nouveau : Typhon mystique 2 (Njord niveau 3) : les orbes tournent 15 % plus vite par Vent arrière que tu portes.
+• Nouveau : Typhon mystique 3 (Njord niveau 5) : tes orbes d'eau sont 50 % plus grosses et le typhon fait 10 dégâts par tour.
+• Nouveau : Source de Njord : chaque spéciale fait apparaître 3 orbes d'eau autour de toi.
+• En marchant contre un ennemi, tu le pousses doucement (tous, boss compris) : encerclé, tu n'es plus bloqué.
+• Buddy gagne 10 % de tes caractéristiques (25 % une fois évolué) : 10 % de tes PV max en plus de sa vie, et 10 % de tes bonus de dégâts, de vitesse, de vitesse d'attaque et de protection. Ex. : héros à 200 PV et +40 % de dégâts -> Buddy +20 PV et +4 % de dégâts.
+• Niveaux : la même expérience qu'avant jusqu'au niveau 13, puis chaque niveau demande 10 % de plus (cumulés) : vers le niveau 23 à la fin de la Crypte (29 avant), pour viser le niveau 30 à la fin du monde 5.
+• Glacier : les piliers de glace sont maintenant de hautes colonnes gelées, entourées de cristaux : on voit bien que ce sont des murs.
+• Fontaines de soin plus belles : bassin de pierre, eau verte qui brille, jet d'eau et étincelles de soin."
 
 [sub_resource type="Resource" id="Resource_maj_4"]
 script = ExtResource("2_mise_a_jour")
 numero = 4
 date = "07/12/2026"
-resume = "• Premier essai de COOP en ligne : dans Pause > Options, section « Coop (essai) », entre ton pseudo et l'adresse du relais, puis « Rejoindre ». Les autres joueurs connectés apparaissent dans le hub (un chevalier avec leur pseudo au-dessus) et tu les vois se déplacer. Pour l'instant, seulement dans le hub : la partie à plusieurs viendra ensuite."
+resume = "• Nouvelle option dans Pause > Options : « Images par seconde ». Elle affiche en haut à gauche le nombre d'images par seconde et la plus longue image récente (en millisecondes) : jaune au-dessus de 25 ms, rouge au-dessus de 50 ms (un à-coup qu'on sent). Pratique pour repérer où le jeu rame."
 
 [sub_resource type="Resource" id="Resource_maj_5"]
 script = ExtResource("2_mise_a_jour")
 numero = 5
 date = "07/12/2026"
-resume = "• Coop (essai) sur téléphone : toucher le champ du pseudo ou de l'adresse ouvre maintenant une petite fenêtre du navigateur avec le clavier du téléphone."
+resume = "• Premier essai de COOP en ligne : dans Pause > Options, section « Coop (essai) », entre ton pseudo et l'adresse du relais, puis « Rejoindre ». Les autres joueurs connectés apparaissent dans le hub (un chevalier avec leur pseudo au-dessus) et tu les vois se déplacer. Pour l'instant, seulement dans le hub : la partie à plusieurs viendra ensuite."
 
 [sub_resource type="Resource" id="Resource_maj_6"]
 script = ExtResource("2_mise_a_jour")
 numero = 6
 date = "07/12/2026"
-resume = "• Coop (essai) : plus besoin de taper l'adresse du serveur ! Laisse le champ adresse vide : le jeu la trouve tout seul. Il suffit d'entrer ton pseudo et d'appuyer sur « Rejoindre »."
+resume = "• Coop (essai) sur téléphone : toucher le champ du pseudo ou de l'adresse ouvre maintenant une petite fenêtre du navigateur avec le clavier du téléphone."
 
 [sub_resource type="Resource" id="Resource_maj_7"]
 script = ExtResource("2_mise_a_jour")
 numero = 7
 date = "07/12/2026"
-resume = "• Coop (essai) : correctif, la recherche du serveur restait bloquée quand on appuyait sur « Rejoindre » depuis le menu Pause (le jeu en pause arrêtait aussi le réseau)."
+resume = "• Coop (essai) : plus besoin de taper l'adresse du serveur ! Laisse le champ adresse vide : le jeu la trouve tout seul. Il suffit d'entrer ton pseudo et d'appuyer sur « Rejoindre »."
 
 [sub_resource type="Resource" id="Resource_maj_8"]
 script = ExtResource("2_mise_a_jour")
 numero = 8
 date = "07/12/2026"
-resume = "• Coop (essai) : au doigt, toucher le champ du pseudo ouvre un clavier DANS le jeu (lettres, chiffres, Maj, Effacer, OK) à la place de la fenêtre du navigateur, qui pouvait rester bloquée."
+resume = "• Coop (essai) : correctif, la recherche du serveur restait bloquée quand on appuyait sur « Rejoindre » depuis le menu Pause (le jeu en pause arrêtait aussi le réseau)."
 
 [sub_resource type="Resource" id="Resource_maj_9"]
 script = ExtResource("2_mise_a_jour")
 numero = 9
 date = "07/12/2026"
-resume = "• Coop (essai) : correctif d'un bug quand un joueur partait en salle puis qu'un autre quittait (le jeu se servait du chevalier de l'autre joueur alors qu'il avait déjà disparu). En revenant au hub, on revoit bien les autres."
+resume = "• Coop (essai) : au doigt, toucher le champ du pseudo ouvre un clavier DANS le jeu (lettres, chiffres, Maj, Effacer, OK) à la place de la fenêtre du navigateur, qui pouvait rester bloquée."
 
 [sub_resource type="Resource" id="Resource_maj_10"]
 script = ExtResource("2_mise_a_jour")
 numero = 10
 date = "07/12/2026"
-resume = "• Coop (essai) : on part ENSEMBLE ! Le premier connecté est l'hôte (« Tu es l'hôte » dans Pause > Options > Coop). Quand il prend le portail du hub, tout le monde entre dans la même salle, et quand il franchit une porte, tout le monde le suit dans la même salle suivante. On voit les autres joueurs dans la salle. Les ennemis ne sont pas encore les mêmes pour tous : ce sera la prochaine étape.
-• Correctif : une erreur quand un statut venait d'un ennemi qui avait disparu."
+resume = "• Coop (essai) : correctif d'un bug quand un joueur partait en salle puis qu'un autre quittait (le jeu se servait du chevalier de l'autre joueur alors qu'il avait déjà disparu). En revenant au hub, on revoit bien les autres."
 
 [sub_resource type="Resource" id="Resource_maj_11"]
 script = ExtResource("2_mise_a_jour")
 numero = 11
 date = "07/12/2026"
-resume = "• Coop (essai) : les MÊMES ennemis pour tous ! En coop, c'est le serveur (le PC B) qui fait apparaître et commande les ennemis ; chaque téléphone les montre au même endroit, avec leur barre de vie, et ils viennent vers vous. Pour l'instant, on ne peut pas encore les frapper et ils ne font pas encore de dégâts (prochaines étapes). M le Maudit ne vient pas en coop pour le moment."
+resume = "• Coop (essai) : on part ENSEMBLE ! Le premier connecté est l'hôte (« Tu es l'hôte » dans Pause > Options > Coop). Quand il prend le portail du hub, tout le monde entre dans la même salle, et quand il franchit une porte, tout le monde le suit dans la même salle suivante. On voit les autres joueurs dans la salle. Les ennemis ne sont pas encore les mêmes pour tous : ce sera la prochaine étape.
+• Correctif : une erreur quand un statut venait d'un ennemi qui avait disparu."
 
 [sub_resource type="Resource" id="Resource_maj_12"]
 script = ExtResource("2_mise_a_jour")
 numero = 12
 date = "07/12/2026"
-resume = "• Coop (essai) : vos coups touchent les ennemis ! Chaque coup (épée, sort, projectile) est envoyé au serveur, qui retire la vie au vrai ennemi : tout le monde le voit perdre sa vie et disparaître. Quand tous les ennemis de la salle sont vaincus, la salle se termine pour tout le monde et les portes apparaissent. Les ennemis ne vous font pas encore de dégâts."
+resume = "• Coop (essai) : les MÊMES ennemis pour tous ! En coop, c'est le serveur (le PC B) qui fait apparaître et commande les ennemis ; chaque téléphone les montre au même endroit, avec leur barre de vie, et ils viennent vers vous. Pour l'instant, on ne peut pas encore les frapper et ils ne font pas encore de dégâts (prochaines étapes). M le Maudit ne vient pas en coop pour le moment."
 
 [sub_resource type="Resource" id="Resource_maj_13"]
 script = ExtResource("2_mise_a_jour")
 numero = 13
+date = "07/12/2026"
+resume = "• Coop (essai) : vos coups touchent les ennemis ! Chaque coup (épée, sort, projectile) est envoyé au serveur, qui retire la vie au vrai ennemi : tout le monde le voit perdre sa vie et disparaître. Quand tous les ennemis de la salle sont vaincus, la salle se termine pour tout le monde et les portes apparaissent. Les ennemis ne vous font pas encore de dégâts."
+
+[sub_resource type="Resource" id="Resource_maj_14"]
+script = ExtResource("2_mise_a_jour")
+numero = 14
 date = "07/12/2026"
 resume = "• Coop (essai) : on peut faire une partie COMPLÈTE à plusieurs !
 • Les ennemis vous font des dégâts (avec vos défenses, et la roulade pour esquiver). On voit au sol la zone de leur attaque, ils rougissent quand ils vont frapper, et on voit arriver leurs tirs (flèches, boules de feu...).
@@ -101,4 +122,4 @@ resume = "• Coop (essai) : on peut faire une partie COMPLÈTE à plusieurs !
 
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13"), SubResource("Resource_maj_14")])

@@ -21,6 +21,11 @@ const GROUPE: StringName = &"salle"
 const DISTANCE_APPARITION_MIN: float = 5.0
 # Si une vague n'est pas vaincue au bout de ce temps (s), la suivante arrive quand même.
 const DELAI_VAGUE_SUIVANTE: float = 27.0
+## Les PV de TOUS les ennemis qui apparaissent en partie (créatures invoquées comprises) sont
+## multipliés par ça (étape 228, demande du 07/12/2026 : +10 %).
+const FACTEUR_VIE_ENNEMIS: float = 1.1
+## Les PV des boss (boss de monde, mini-boss, M le Maudit) sont multipliés par ça (+20 %).
+const FACTEUR_VIE_BOSS: float = 1.2
 
 ## Où le joueur arrive dans la salle.
 @export var point_depart: Marker3D
@@ -171,15 +176,17 @@ func _faire_apparaitre(scene: PackedScene, position_apparition: Vector3) -> Enne
 	var ennemi := scene.instantiate() as Ennemi
 	ennemi.experience_donnee *= type.multiplicateur_experience * multiplicateur_experience
 	ennemi.or_donne = roundi(ennemi.or_donne * type.multiplicateur_or)
-	# Plus de points de vie dans les mondes suivants ; un boss garde les siens, mais
-	# les créatures invoquées (par un boss ou un nécromancien) sont renforcées.
-	ennemi.multiplicateur_vie_invocations = multiplicateur_vie
+	# Plus de points de vie dans les mondes suivants ; un boss garde les siens (+20 % pour
+	# tous), mais les créatures invoquées (par un boss ou un nécromancien) sont renforcées.
+	ennemi.multiplicateur_vie_invocations = multiplicateur_vie * FACTEUR_VIE_ENNEMIS
 	# Tous (boss compris) frappent un peu plus fort au fil de la partie.
 	ennemi.multiplicateur_degats = multiplicateur_degats
 	if not ennemi is Boss:
-		ennemi.renforcer_vie(multiplicateur_vie)
-	elif salle_du_boss:
-		(ennemi as Boss).fin_de_salle_a_sa_mort = true
+		ennemi.renforcer_vie(multiplicateur_vie * FACTEUR_VIE_ENNEMIS)
+	else:
+		ennemi.renforcer_vie(FACTEUR_VIE_BOSS)
+		if salle_du_boss:
+			(ennemi as Boss).fin_de_salle_a_sa_mort = true
 	add_child(ennemi)
 	ennemi.global_position = position_apparition
 	return ennemi

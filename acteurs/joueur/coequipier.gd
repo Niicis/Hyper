@@ -1,5 +1,5 @@
 # coequipier.gd
-# Le héros d'un autre joueur, vu dans notre hub (coop, étape 229). Il ne fait que suivre les
+# Le héros d'un autre joueur, vu dans notre hub (coop, étape 235). Il ne fait que suivre les
 # positions reçues par l'autoload Reseau, en glissant doucement de l'une à l'autre.
 # Il disparaît s'il ne reçoit plus rien (l'autre est parti en partie ou s'est déconnecté).
 class_name Coequipier

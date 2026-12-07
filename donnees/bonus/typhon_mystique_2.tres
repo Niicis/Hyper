@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="AmeliorationTyphon" format=3 uid="uid://3e5tve453vt0"]
+
+[ext_resource type="Script" uid="uid://d4lc07y1kkjk5" path="res://systemes/objets/amelioration_typhon.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://drs7dhl7rxkjq" path="res://donnees/elements/njord.tres" id="2_njord"]
+[ext_resource type="Resource" uid="uid://bqesx478hi7ct" path="res://donnees/statuts/vent_arriere.tres" id="3_vent_arriere"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="4_attaque"]
+[ext_resource type="Resource" uid="uid://i6aixs1aaamv" path="res://donnees/bonus/typhon_mystique.tres" id="5_requis"]
+
+[sub_resource type="Resource" id="Attaque_typhon"]
+script = ExtResource("4_attaque")
+nom = "Typhon mystique"
+degats = 5.0
+categorie = &"eau"
+recul = 0.0
+couleur = Color(0.35, 0.75, 1, 1)
+
+[resource]
+script = ExtResource("1_script")
+duree_de_base = 3.0
+statut_prolongeant = ExtResource("3_vent_arriere")
+secondes_par_statut = 1.0
+attaque = SubResource("Attaque_typhon")
+rayon = 2.0
+tours_par_seconde = 1.0
+acceleration_par_statut = 0.15
+taille_orbes = 1.0
+element_requis = ExtResource("2_njord")
+bonus_requis = ExtResource("5_requis")
+element_des_bonus_requis = ExtResource("2_njord")
+nombre_bonus_element_requis = 3
+nom = "Typhon mystique 2"
+description = "Typhon mystique : tes orbes d'eau tournent 15 % plus vite pour chaque Vent arrière que tu portes (3 Vent arrière : +45 %). Plus vite = elles frappent plus souvent."
+couleur = Color(0.3, 0.6, 1, 1)
+icone = "🌀"

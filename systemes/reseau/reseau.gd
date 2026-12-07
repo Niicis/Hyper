@@ -1,15 +1,15 @@
 # reseau.gd
-# Autoload « Reseau » : la coop en ligne (étape 229, premier essai).
+# Autoload « Reseau » : la coop en ligne (étape 235, premier essai).
 # Le PC B fait tourner le jeu sans écran comme SERVEUR (« -- --serveur ») ; chaque téléphone s'y
 # connecte comme CLIENT avec l'adresse https du relais (Cloudflare Tunnel), en WebSocket.
 # Chacun envoie la position de son héros et voit celui des autres qui sont au même endroit (hub, ou
 # même salle de la partie) : `Coequipier`. Les messages passent par le serveur, qui les renvoie
 # aux autres (server_relay). L'HÔTE = le premier connecté : lui seul lance la partie et choisit les
 # portes ; tout le monde le suit, avec la même graine de hasard (mêmes salles pour tous).
-# Étape 231 : en partie, seul le SERVEUR fait apparaître et calcule les ennemis ; il les vise sur des
+# Étape 237 : en partie, seul le SERVEUR fait apparaître et calcule les ennemis ; il les vise sur des
 # doublures des joueurs (`JoueurDistant`) et envoie leur état 15 fois par seconde aux téléphones,
 # qui montrent des pantins (`EnnemiDistant`). La fin de la salle vient aussi du serveur.
-# Étape 233 (partie complète) : les coups reçus par une doublure sont renvoyés au téléphone ; un
+# Étape 239 (partie complète) : les coups reçus par une doublure sont renvoyés au téléphone ; un
 # joueur à 0 PV tombe À TERRE, un allié reste 3 s à côté pour le relever (30 % de vie) ; toute
 # l'équipe à terre = partie perdue. Chaque ennemi vaincu donne son expérience et son or à TOUS.
 # Les tirs ennemis (`ProjectileDistant`) et les zones d'attaque des pantins sont montrés.

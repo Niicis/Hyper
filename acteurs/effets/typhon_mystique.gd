@@ -40,6 +40,13 @@ static func ajouter(le_joueur: Joueur, ses_reglages: AmeliorationTyphon) -> void
 	le_joueur.add_child(typhon)
 
 
+# Le typhon de ce joueur (null s'il n'a pas la carte, ou si ce n'est pas un joueur).
+static func de(noeud: Node) -> TyphonMystique:
+	if not is_instance_valid(noeud):
+		return null
+	return noeud.get_node_or_null(^"TyphonMystique") as TyphonMystique
+
+
 func _ready() -> void:
 	joueur = get_parent() as Joueur
 	joueur.lanceur_sort.sort_lance.connect(_quand_sort_lance)
@@ -124,7 +131,10 @@ func _physics_process(delta: float) -> void:
 	if orbes.is_empty() or temps_restant <= 0.0 or joueur.est_mort:
 		_finir()
 		return
-	angle += TAU * reglages.tours_par_seconde * delta
+	# Typhon mystique 2 : plus vite, selon les Vent arrière que porte le joueur.
+	var cumuls := joueur.statuts.cumuls_de(reglages.statut_prolongeant)
+	var vitesse := reglages.tours_par_seconde * (1.0 + reglages.acceleration_par_statut * cumuls)
+	angle += TAU * vitesse * delta
 	for i in orbes.size():
 		var orbe := orbes[i]
 		# Les orbes sont réparties régulièrement sur le cercle.

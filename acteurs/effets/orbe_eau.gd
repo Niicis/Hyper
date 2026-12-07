@@ -10,7 +10,8 @@
 # (NuageKirin) s'il l'accueille, et le fait grossir en arrivant ; en route, elle ne soigne ni ne
 # blesse. Sinon (nuage plein ou en attente), elle reste au sol, normale.
 # Le Typhon mystique peut la « capturer » : elle tourne alors autour du joueur, sans pouvoir
-# être ramassée, ni s'user, ni exploser, jusqu'à la fin du typhon.
+# être ramassée, ni s'user, ni exploser, jusqu'à la fin du typhon. Avec Typhon mystique 3
+# (étape 229), les orbes du joueur sont plus grosses (AmeliorationTyphon.taille_orbes).
 class_name OrbeEau
 extends Area3D
 
@@ -48,6 +49,10 @@ var nuage: NuageKirin = null
 func _ready() -> void:
 	add_to_group(&"orbes")
 	forme.scale = Vector3.ONE * taille_depart
+	# Typhon mystique 3 : l'orbe entière (dessin ET zone qui touche) est plus grosse.
+	var typhon := TyphonMystique.de(lanceur)
+	if typhon != null and typhon.reglages != null:
+		scale = Vector3.ONE * typhon.reglages.taille_orbes
 	# Kirin : le nuage du joueur la prend-il ? (Il lui garde alors une place.)
 	var son_nuage := NuageKirin.de(lanceur)
 	if son_nuage != null and son_nuage.accueillir_orbe():

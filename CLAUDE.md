@@ -53,7 +53,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Ennemi.multiplicateur_degats` (à transmettre à tout ennemi qu'on fait apparaître ; appliqué dans
   `Joueur.recevoir_coup` / `subir_degats_statut`, fois `Ennemi.facteur_degats` = 1,2 par défaut, M le Maudit 2,4,
   via `Joueur._multiplicateur_de()`), `salles_par_ennemi_en_plus` → `Salle.ennemis_en_plus_par_vague`).
-  Vague suivante au plus tard `Salle.DELAI_VAGUE_SUIVANTE` (27 s) après la précédente. Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
+  Vague suivante au plus tard `Salle.DELAI_VAGUE_SUIVANTE` (27 s) après la précédente. PV en partie (étape 228) :
+  × `Salle.FACTEUR_VIE_ENNEMIS` (1,1, invocations comprises) ou × `Salle.FACTEUR_VIE_BOSS` (1,2 : boss, mini-boss,
+  Maudit, mini-boss du Parieur) ; tout nouvel ennemi qu'on fait apparaître en partie doit les recevoir. Plans de salle : `niveaux/salles/*.tscn` (racine `salle.gd`, repères
   PointDepart / PointsApparition / PointsPortes). Types de salle : `donnees/salles/*.tres` (`TypeSalle`).
   Événements de salle : `EvenementSalle` (`donnees/evenements/`, liste `evenements` de la partie), tirés
   par `partie._tirer_evenement()` ; `EvenementSalle.coffre_sans_tresor` (coffre de statistique,
@@ -135,6 +137,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `peut_etre_touche` (faux en roulade : les projectiles le traversent).
   Roulade à tout moment (étape 225) : `Roulade.peut_rouler()` ne demande plus `peut_etre_interrompu()` ;
   `CombatJoueur.interrompre()` rend une spéciale coupée pendant sa PREPARATION.
+  Poussée (étape 230) : `Joueur._pousser_les_ennemis()` (contacts du `move_and_slide`) → `Ennemi.poussee_joueur`
+  (`PART_POUSSEE` 0,5, `POUSSEE_MAX` 3 m/s ; `Ennemi._ceder_a_la_poussee()`), tous les ennemis.
 - Autoload `Progression` : maîtrise des armes, SAUVEGARDÉE dans `user://progression.cfg` (section =
   `Arme.identifiant`, combo = chemins des fichiers d'attaque). Une utilisation = une attaque qui touche un
   `Ennemi` pendant une partie (`Jeu.en_partie`). `CombatJoueur.charger_arme()` applique le combo choisi.
@@ -154,6 +158,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   dans `donnees/collection/catalogue.tres` (35 Essence par défaut pour un objet), pour que les onglets de
   la Collectionneuse (À acheter / Armes / Sorts / Objets, sous-onglets par élément = famille de l'objet,
   élément du sort) restent complets ; ils se remplissent tout seuls depuis ce catalogue.
+- Courbe d'expérience (étape 232) : `Experience.necessaire_au_niveau(n)` (20 × n, puis × (1 + `croissance_par_niveau`)
+  par niveau après `niveau_debut_croissance` = 13) ; ne jamais recopier la formule ailleurs (Loterie : lot Niveaux).
 - Autoload `Statistiques` : tout nouvel évènement à compter passe par `Statistiques.noter_...()`
   (sans effet hors partie). Tout soin du joueur passe par `Joueur.soigner(montant, depuis_fontaine)`.
 - Groupes utilisés : `joueur` (cible des ennemis, retiré à la mort), `ennemis` (cibles du joueur ;
@@ -252,6 +258,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Buddy.Etat.POUVOIR`, soin, sorts en projectiles `source = buddy`, Fureur / Damoclès par coups portés) ;
   Buddy a un composant `Statuts` (`facteur_vitesse`, `_rythme()` = vitesse d'attaque, `facteur_degats()`).
   Modèles `donnees/modeles/buddy_{puissance,vigueur,agilite,concentration}.tres`.
+  Part des caractéristiques du joueur (étape 231) : `AmeliorationBuddy.part_du_joueur` (0,1) / `part_du_joueur_evolue`
+  (0,25) : `Buddy._vie_max_voulue()` (+ part de `points_de_vie.maximum`, suivie par `_suivre_la_vie_du_joueur()`),
+  `facteur_degats()`, `_facteur_vitesse()`, `_rythme()` (Cadence), `_subir()` (protection).
 - Bonus généraux : `BonusGeneral extends Bonus` (`vie_max`, `degats`, `vitesse`, `recharge`, `protection`,
   `vitesse_combo`, `rapidite_charge`, `bonus_or`, `prises_max` : 0 = sans limite), carte « Général » de
   la montée de niveau ; `Bonus.est_cumulable()` (repris sans limite) ; côté joueur
@@ -306,7 +315,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Crochet `quand_joueur_touche(joueur, attaquant, degats)` (via `Objet.notifier_joueur_touche()`, appelé par
   `Joueur.recevoir_coup` si la source est un `Ennemi`) ; `AmeliorationStatutZone` (Doux foyer → Bouclier de feu),
   `AmeliorationRiposte` (Doux foyer 2). `AmeliorationStatutCoup` (statut sur l'ennemi/le joueur à chaque coup
-  d'une partie portant un élément : Tourbillon de vent 2 et 3 ; `statut_ennemi_en_plus`, un statut qui
+  d'une partie portant un élément : Tourbillon de vent 2, Combo de vent 3 = 1 Vent arrière tous les
+  `coups_par_statut_joueur` (6) coups ; `statut_ennemi_en_plus`, un statut qui
   immobilise épargne ceux qui ne sont pas `interrompu_par_les_coups`) ; `Statut.scene_pendant` (scène posée
   sur le porteur tant que le statut dure, `StatutActif.effet`) : Aspiration (`acteurs/effets/aspiration.gd`,
   attire ennemis, projectiles ennemis = `groupe_cibles == &"joueur"`, et `TornadeFeu`) ; `ObjetStatutCombo`
@@ -324,11 +334,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   proposés par le HUD aux niveaux 10 et 20 (`ModeChoix.SORT`). Réglages des niveaux : `Attaque.projectiles_en_orbite`,
   `eclats_a_l_impact`/`attaque_eclats`, `scene_zone_impact` ; `Sort.prolongation_par_victoire`, `echos`/`attaque_echo`. Inventaire du menu Pause : `interface/inventaire.gd`.
 - Typhon mystique (Njord) : `AmeliorationTyphon` (réglages ; `appliquer()` ajoute au joueur le nœud
-  `TyphonMystique`, `acteurs/effets/typhon_mystique.gd`), branché sur les signaux `LanceurSort.sort_lance`
+  `TyphonMystique`, `acteurs/effets/typhon_mystique.gd`, `TyphonMystique.de(noeud)` ; Typhon 2 et 3 = même classe,
+  la dernière carte prise règle : `acceleration_par_statut`, `taille_orbes` lu par `OrbeEau._ready()`), branché sur les signaux `LanceurSort.sort_lance`
   (tout sort lancé) et `Statuts.statut_applique` (Vent arrière reçu = +1 s). Orbe capturée :
   `OrbeEau.capturer()` / `liberer()` / `capturee` (ni usure, ni soin, ni coup, ni `exploser`).
 - Éclair (30 dégâts + 1 charge de foudre, `donnees/attaques/eclair.tres`) : `Eclair.frapper(joueur, cible,
-  attaque, depart)`, `Eclair.depuis_le_ciel()` (`acteurs/effets/eclair.gd`). `Element.cartes_seules` (Aquafulgur) :
+  attaque, depart)`, `Eclair.depuis_le_ciel()` (`acteurs/effets/eclair.gd`). `Element.cartes_seules` (Aquafulgur, Njord) :
   à la montée de niveau, pas de cartes sans élément pour compléter (`Hud._bonus_de_l_element`).
   `ObjetStatutPose` (quand le joueur pose un statut, ex. Étourdi : statut sur le joueur et/ou éclair,
   via `call_deferred`) : Boucle d'Enel, Mjölnir.
@@ -410,28 +421,28 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `partie._entrer_dans_monde()` (écran « Chargement… ») et `_changer_de_salle()` (fondu) passent par le
   `Rideau` (`interface/rideau.gd`, CanvasLayer 90 fait en code) et `_finir_le_changement()` ;
   `Salle.en_attente` retient les vagues ; `changement_en_cours` évite de partir deux fois.
-- Coop en ligne (étape 229, décisions dans DESIGN.md) : autoload `Reseau` (`systemes/reseau/reseau.gd`) :
+- Coop en ligne (étape 235, décisions dans DESIGN.md) : autoload `Reseau` (`systemes/reseau/reseau.gd`) :
   le PC B lance le jeu sans écran avec `-- --serveur` (WebSocket, port `Reseau.PORT` 8910, derrière un
   Cloudflare Tunnel https) ; les clients `Reseau.rejoindre(adresse, pseudo)` (wss ; adresse vide = lue dans `Reseau.ADRESSE_AUTO`,
   fichier `relais.txt` de la branche `relais` du fork Niicis/Hyper, publié par le PC B ; pseudo dans `user://coop.cfg`), section
   « Coop (essai) » de Pause > Options (`interface/panneau_coop.gd`). Messages = `@rpc` de l'autoload (le
   serveur les renvoie aux autres) ; héros distants = `Coequipier` (`acteurs/joueur/coequipier.gd`), montrés si même `Reseau._lieu()` (hub ou
-  salle). Étape 230 : hôte = 1er connecté (`Reseau.est_hote()`) ; `Jeu.commencer_partie()` passe par
+  salle). Étape 236 : hôte = 1er connecté (`Reseau.est_hote()`) ; `Jeu.commencer_partie()` passe par
   `Reseau.demander_depart()` (graine → `Reseau.graine`, lue par `Partie._ready()` pour `hasard`), portes par
   `Reseau.demander_porte(chemin_type)` → `Partie.suivre_porte(chemin_type, graine)` chez tous (vide = monde
   suivant). Tout tirage de salle doit passer par `Partie.hasard` pour rester le même chez tous.
-  Étape 231 : en coop, seul le SERVEUR fait apparaître les ennemis (`Salle._physics_process` s'arrête si
+  Étape 237 : en coop, seul le SERVEUR fait apparaître les ennemis (`Salle._physics_process` s'arrête si
   `Reseau.ennemis_du_serveur()`) ; son héros est retiré du groupe `joueur` et désactivé ; il vise des
   doublures `JoueurDistant` (`acteurs/joueur/joueur_distant.gd`, groupe `joueur`, placées par les positions
   reçues) ; `Reseau._serveur_envoyer_ennemis()` envoie 15×/s [id, scène, position, angle, vitesse, part de vie]
   → pantins `EnnemiDistant` (`acteurs/ennemis/ennemi_distant.gd`, `Reseau.pantins`) ; fin de salle :
   `Reseau.serveur_salle_terminee()` → `Salle.terminer_a_distance()`. M le Maudit coupé en coop
   (`Reseau.en_coop()`).
-  Étape 232 : `EnnemiDistant` est un `StaticBody3D` du groupe `ennemis` (comme le mannequin) avec la forme
+  Étape 238 : `EnnemiDistant` est un `StaticBody3D` du groupe `ennemis` (comme le mannequin) avec la forme
   `Collision` du vrai ; son `recevoir_coup()` affiche le chiffre puis `Reseau.envoyer_coup(id, coup)` →
   `_serveur_coup` refait un `Coup` (source = doublure, éléments par chemin de fichier) sur le vrai ennemi
   (`Reseau.ennemis_par_id`). Les bonus du joueur lus via `coup.source is Joueur` ne comptent pas encore.
-  Étape 233 : `JoueurDistant.recevoir_coup` / `subir_degats_statut` → `Reseau.serveur_blesser*` → le téléphone
+  Étape 239 : `JoueurDistant.recevoir_coup` / `subir_degats_statut` → `Reseau.serveur_blesser*` → le téléphone
   applique au vrai `Joueur` ; positions envoyées avec `peut_etre_touche()` et `est_mort` (à terre) ; HUD :
   `_quand_joueur_meurt` ne montre l'écran de mort en coop que si `Reseau.partie_perdue` ; relève dans
   `Reseau._relever_les_allies` (DISTANCE/DUREE_RELEVE) → `_etre_releve` ; `Ennemi._mourir` appelle
@@ -509,6 +520,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   chaque pan, repère = haut de la face avant) ; dehors `_planter_le_dehors()` : arbres sauf au sud et sauf
   `_cacherait_le_sol()`, sinon `plantes_basses`). Exports du groupe « Plein air » (faux/vides par défaut) ;
   `DecorMonde.piliers` (obstacles carrés au hasard). Copies du décor rangées par `[Mesh, ombre]`.
+  Piliers (étape 233) : `DecorMonde.facteur_hauteur_piliers`, `habillage_piliers` (+ `echelle_habillage_piliers`),
+  posés par `ConstructeurDecor._poser_le_pilier()` (Glacier : colonne `pilier` × 1,4 + `pilier_glace` au pied).
+  Fontaine de soin construite en code (`niveaux/commun/fontaine.gd`, étape 233).
   Pièces faites en code (`kit_decor.py` : `boule`, `buisson`, `touffe`, `lierre`, `arbre_feuillu`,
   `changer_de_case`) ; verts peints dans les cases (3..6, 3) de `texture_cimetiere.png`.
 - Thème des menus : `interface/theme_grimoire.tres` (réglage du projet `gui/theme/custom`) : polices

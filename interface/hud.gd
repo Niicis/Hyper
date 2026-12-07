@@ -140,6 +140,8 @@ var temps_avant_choix: float = 0.0
 	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste/CaseTremblement
 @onready var case_lumieres: CheckButton = \
 	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste/CaseLumieres
+@onready var case_compteur: CheckButton = \
+	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste/CaseCompteur
 @onready var bouton_reprendre: Button = \
 	$EcranPause/Defilement/Centre/Panneau/Boite/BoutonReprendre
 @onready var bouton_abandonner: Button = \
@@ -163,6 +165,7 @@ func _ready() -> void:
 	case_aide_visee.toggled.connect(Options.definir_aide_visee)
 	case_tremblement.toggled.connect(Options.definir_tremblement_ecran)
 	case_lumieres.toggled.connect(Options.definir_lumieres_torches)
+	case_compteur.toggled.connect(Options.definir_compteur_images)
 	commandes_tactiles.pause_demandee.connect(ouvrir_pause)
 	# La forme de l'écran ou la façon de jouer change : on réorganise l'affichage.
 	Ecran.disposition_changee.connect(_adapter_a_l_ecran)
@@ -887,6 +890,7 @@ func ouvrir_pause() -> void:
 	case_aide_visee.set_pressed_no_signal(Options.aide_visee)
 	case_tremblement.set_pressed_no_signal(Options.tremblement_ecran)
 	case_lumieres.set_pressed_no_signal(Options.lumieres_torches)
+	case_compteur.set_pressed_no_signal(Options.compteur_images)
 	# Abandonner : seulement pendant une partie (pas au hub ni dans le bac à sable).
 	bouton_abandonner.visible = Jeu.en_partie
 	bouton_abandonner.text = TEXTE_ABANDON

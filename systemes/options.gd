@@ -15,6 +15,8 @@ var tremblement_ecran: bool = true
 # Les torches et bougies du décor éclairent vraiment autour d'elles (plus beau, mais plus
 # lourd à dessiner : à décocher si le jeu rame). Voir LueurDecor.
 var lumieres_torches: bool = true
+# Affiche le compteur d'images par seconde en haut à gauche (voir CompteurImages).
+var compteur_images: bool = false
 
 
 func _ready() -> void:
@@ -39,6 +41,12 @@ func definir_lumieres_torches(active: bool) -> void:
 	options_changees.emit()
 
 
+func definir_compteur_images(active: bool) -> void:
+	compteur_images = active
+	sauvegarder()
+	options_changees.emit()
+
+
 func charger() -> void:
 	var fichier := ConfigFile.new()
 	if fichier.load(CHEMIN) != OK:
@@ -47,6 +55,7 @@ func charger() -> void:
 	aide_visee = bool(fichier.get_value("commandes", "aide_visee", aide_visee))
 	tremblement_ecran = bool(fichier.get_value("affichage", "tremblement_ecran", tremblement_ecran))
 	lumieres_torches = bool(fichier.get_value("affichage", "lumieres_torches", lumieres_torches))
+	compteur_images = bool(fichier.get_value("affichage", "compteur_images", compteur_images))
 
 
 func sauvegarder() -> void:
@@ -54,4 +63,5 @@ func sauvegarder() -> void:
 	fichier.set_value("commandes", "aide_visee", aide_visee)
 	fichier.set_value("affichage", "tremblement_ecran", tremblement_ecran)
 	fichier.set_value("affichage", "lumieres_torches", lumieres_torches)
+	fichier.set_value("affichage", "compteur_images", compteur_images)
 	fichier.save(CHEMIN)

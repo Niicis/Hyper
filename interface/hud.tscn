@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://ci0ws5ni3n2p3" path="res://interface/notification_nouveaute.gd" id="22_notification"]
 [ext_resource type="Script" uid="uid://dbfbksdxh65ki" path="res://interface/plaque_joueur.gd" id="23_plaque"]
 [ext_resource type="Script" uid="uid://bsakuy5prta08" path="res://interface/icone_sort.gd" id="24_icone_sort"]
+[ext_resource type="Script" uid="uid://ho3a2thw5dcq" path="res://interface/compteur_images.gd" id="25_compteur"]
 
 [node name="Hud" type="CanvasLayer"]
 process_mode = 3
@@ -22,6 +23,18 @@ offset_right = 332.0
 offset_bottom = 104.0
 mouse_filter = 2
 script = ExtResource("23_plaque")
+
+[node name="CompteurImages" type="Label" parent="."]
+visible = false
+offset_left = 12.0
+offset_top = 108.0
+offset_right = 332.0
+offset_bottom = 132.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+mouse_filter = 2
+script = ExtResource("25_compteur")
 
 [node name="Aide" type="Label" parent="."]
 anchors_preset = 2
@@ -402,6 +415,18 @@ layout_mode = 2
 theme_type_variation = &"Explication"
 theme_override_font_sizes/font_size = 15
 text = "Les torches et les bougies éclairent vraiment autour d'elles. Décoche si le jeu rame."
+autowrap_mode = 3
+
+[node name="CaseCompteur" type="CheckButton" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Images par seconde"
+
+[node name="ExplicationCompteur" type="Label" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
+layout_mode = 2
+theme_type_variation = &"Explication"
+theme_override_font_sizes/font_size = 15
+text = "Affiche en haut à gauche le nombre d'images par seconde et la plus longue image (en millisecondes). Au-dessus de 50 ms (rouge), on sent un à-coup."
 autowrap_mode = 3
 
 [node name="BoutonReprendre" type="Button" parent="EcranPause/Defilement/Centre/Panneau/Boite"]

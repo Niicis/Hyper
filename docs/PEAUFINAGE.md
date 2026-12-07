@@ -97,7 +97,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Fluidité (étapes 210-211)** : shaders gardés et préchauffés derrière « Chargement… », fondu au noir
   entre deux salles. Restent possibles : la 1re apparition d'un effet fabriqué en code jamais vu (un
   seul à-coup, puis noté pour les fois suivantes), la construction du décor d'une salle en GDScript
-  (cachée par le fondu). Si des à-coups restent : ajouter un petit compteur d'images par seconde et
+  (cachée par le fondu). Si des à-coups restent : compteur d'images par seconde ajouté (étape 225,
+  Pause > Options) ;
   mesurer ensemble ce qui coûte (durées du fondu à régler aussi : 0,15 s + 0,25 s).
 - **Boutons tactiles** : taille et place à régler à l'usage ; des icônes à la place des mots ;
   vibrations au toucher.

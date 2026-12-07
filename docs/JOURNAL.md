@@ -4251,3 +4251,18 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Repeindre une texture** : une texture KayKit est une grille de cases de couleur ; le script
   `outils/modeles/repeindre_textures.py` change la couleur de certaines cases (cape, armure...).
 
+
+## Étape 225 : le compteur d'images par seconde
+
+**Ce qu'on a fait** : une option « Images par seconde » dans Pause > Options. Cochée, elle affiche en haut à
+gauche le nombre d'images dessinées par seconde et la plus longue image des dernières 0,5 s. Avant
+d'optimiser, on mesure : sinon on risque de passer du temps sur ce qui ne ralentit rien.
+
+**Notions apprises**
+- **Images par seconde et durée d'une image** : à 60 images/s, chaque image dure environ 16 ms. La moyenne
+  peut sembler bonne alors qu'UNE image a duré 100 ms : c'est cet à-coup qu'on sent. Le compteur montre donc
+  aussi la « pire » image (jaune au-dessus de 25 ms, rouge au-dessus de 50 ms).
+- **Temps réel ou temps du jeu** : le `delta` de `_process` ralentit quand `Engine.time_scale` change (les
+  micro-pauses de `Ressenti`). Pour mesurer, on lit l'horloge réelle : `Time.get_ticks_usec()`.
+- **Une option de plus** : une variable dans l'autoload `Options`, sauvée dans `user://options.cfg`, une case
+  `CheckButton` dans le menu Pause, et le signal `options_changees` pour que le compteur s'affiche ou se cache.

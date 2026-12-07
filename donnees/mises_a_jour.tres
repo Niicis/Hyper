@@ -12,6 +12,12 @@ resume = "• Hub : la statue d'or du héros regarde maintenant vers toi.
 • Nouvel élément 🔥⚡ Plasma (Feu 7 + Foudre 7) et sa carte 💥 Blaster : les coups de ton arme ne brûlent plus, mais chaque ennemi étourdi donne 1 charge de plasma. À 5 charges : 7 s d'état Plasma (+25 % de vitesse et de vitesse d'attaque) et le 3e coup du combo lance un rayon d'énergie (200 dégâts, 5 Brûlures, traînée de feu 10 s). L'état revient au plus tôt 10 s après.
 • Buddy évolue au niveau neutre 14 (d'après ta carte neutre la plus prise) : 🪓 Puissance (petit barbare, tournoiement + épée de Damoclès), 💚 Vigueur (petit paladin, te soigne de 30 % sous 50 % de vie), 🪶 Agilité (petit voleur, Fouet de l'Osa sur lui et sur toi + Fureur), 🔮 Concentration (petit mage, Torrent et Boule de feu + Fureur). Chacun a son modèle et le 2e coup du combo."
 
+[sub_resource type="Resource" id="Resource_maj_2"]
+script = ExtResource("2_mise_a_jour")
+numero = 2
+date = "07/12/2026"
+resume = "• Nouvelle option dans Pause > Options : « Images par seconde ». Elle affiche en haut à gauche le nombre d'images par seconde et la plus longue image récente (en millisecondes) : jaune au-dessus de 25 ms, rouge au-dessus de 50 ms (un à-coup qu'on sent). Pratique pour repérer où le jeu rame."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2")])

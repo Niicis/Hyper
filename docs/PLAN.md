@@ -134,6 +134,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     Plasma, rayon d'énergie du 3e coup (étape 223).
   - [x] 4 évolutions de Buddy au niveau neutre 14 (Puissance, Vigueur, Agilité, Concentration), chacune
     avec son modèle et son pouvoir (étape 224).
+  - [x] Compteur d'images par seconde (option du menu Pause) pour mesurer la fluidité (étape 225).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

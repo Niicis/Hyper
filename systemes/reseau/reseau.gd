@@ -1,5 +1,5 @@
 # reseau.gd
-# Autoload « Reseau » : la coop en ligne (étape 226, premier essai).
+# Autoload « Reseau » : la coop en ligne (étape 229, premier essai).
 # Le PC B fait tourner le jeu sans écran comme SERVEUR (« -- --serveur ») ; chaque téléphone s'y
 # connecte comme CLIENT avec l'adresse https du relais (Cloudflare Tunnel), en WebSocket.
 # Pour l'instant : chacun envoie la position de son héros dans le hub, et voit celui des autres

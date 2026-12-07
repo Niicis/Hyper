@@ -136,6 +136,8 @@ var temps_avant_choix: float = 0.0
 # Les réglages sont dans l'onglet « Options » du menu Pause (étape 167).
 @onready var case_aide_visee: CheckButton = \
 	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste/CaseAideVisee
+@onready var case_visee_sorts: CheckButton = \
+	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste/CaseViseeSorts
 @onready var case_tremblement: CheckButton = \
 	$EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste/CaseTremblement
 @onready var case_lumieres: CheckButton = \
@@ -163,6 +165,7 @@ func _ready() -> void:
 	bouton_reprendre.pressed.connect(fermer_pause)
 	bouton_abandonner.pressed.connect(_abandonner)
 	case_aide_visee.toggled.connect(Options.definir_aide_visee)
+	case_visee_sorts.toggled.connect(Options.definir_visee_auto_sorts)
 	case_tremblement.toggled.connect(Options.definir_tremblement_ecran)
 	case_lumieres.toggled.connect(Options.definir_lumieres_torches)
 	case_compteur.toggled.connect(Options.definir_compteur_images)
@@ -632,8 +635,9 @@ func _creer_carte(bonus: Bonus) -> CarteChoix:
 	return carte
 
 
-# La carte d'un élément (1re étape de la montée de niveau) : son nom et combien
-# d'améliorations il propose encore. (Ce qu'il fait est expliqué dans le Lexique.)
+# La carte d'un élément (1re étape de la montée de niveau) : son nom, combien
+# d'améliorations il propose encore, et en bas son niveau (comme la carte neutre, étape 225).
+# (Ce qu'il fait est expliqué dans le Lexique.)
 func _creer_carte_element(element: Element) -> CarteChoix:
 	var carte := _nouvelle_carte()
 	var nombre := 0
@@ -646,6 +650,7 @@ func _creer_carte_element(element: Element) -> CarteChoix:
 		nom_categorie, element.icone, element.nom, reste, element.couleur,
 		element.couleur_secondaire
 	)
+	carte.ajouter_ligne("Niveau %d" % Bonus.niveau_element(joueur, element))
 	return carte
 
 
@@ -888,6 +893,7 @@ func ouvrir_pause() -> void:
 	ecran_niveau.visible = false
 	# set_pressed_no_signal : on coche la case sans déclencher « toggled ».
 	case_aide_visee.set_pressed_no_signal(Options.aide_visee)
+	case_visee_sorts.set_pressed_no_signal(Options.visee_auto_sorts)
 	case_tremblement.set_pressed_no_signal(Options.tremblement_ecran)
 	case_lumieres.set_pressed_no_signal(Options.lumieres_torches)
 	case_compteur.set_pressed_no_signal(Options.compteur_images)

@@ -16,44 +16,58 @@ resume = "• Hub : la statue d'or du héros regarde maintenant vers toi.
 script = ExtResource("2_mise_a_jour")
 numero = 2
 date = "07/12/2026"
-resume = "• Nouvelle option dans Pause > Options : « Images par seconde ». Elle affiche en haut à gauche le nombre d'images par seconde et la plus longue image récente (en millisecondes) : jaune au-dessus de 25 ms, rouge au-dessus de 50 ms (un à-coup qu'on sent). Pratique pour repérer où le jeu rame."
+resume = "• Roulade possible à tout moment, même en pleine frappe : elle coupe l'attaque (une spéciale coupée avant de frapper n'est pas perdue).
+• Potion : 2 minutes de recharge (au lieu de 50 coups).
+• Combo de feu, d'eau et de foudre 3 : il suffit du Combo 2 et du niveau 2 de l'élément (au lieu du niveau 5).
+• Orbes d'eau : dégâts × 3 (36). Gouttes d'eau : dégâts × 2 (12).
+• Étourdissement : 1,5 s (Coup de pommeau, charges de foudre, Écrasement de Buddy...).
+• Montée de niveau : chaque carte d'élément affiche son niveau, comme la carte neutre.
+• Visée automatique des sorts : ton sort part vers l'ennemi le plus en face de toi (60° de chaque côté, 14 m). Option à cocher ou décocher dans Pause > Options.
+• Blaster : un boss étourdi donne 2 charges de plasma, et le rayon fait 2 fois plus de dégâts aux boss (400).
+• Fluidité : la traînée de feu du rayon est maintenant d'un seul morceau (au lieu d'une vingtaine de petites zones par rayon, qui ralentissaient le jeu), et le rayon fige moins l'image quand il touche."
 
 [sub_resource type="Resource" id="Resource_maj_3"]
 script = ExtResource("2_mise_a_jour")
 numero = 3
 date = "07/12/2026"
-resume = "• Premier essai de COOP en ligne : dans Pause > Options, section « Coop (essai) », entre ton pseudo et l'adresse du relais, puis « Rejoindre ». Les autres joueurs connectés apparaissent dans le hub (un chevalier avec leur pseudo au-dessus) et tu les vois se déplacer. Pour l'instant, seulement dans le hub : la partie à plusieurs viendra ensuite."
+resume = "• Nouvelle option dans Pause > Options : « Images par seconde ». Elle affiche en haut à gauche le nombre d'images par seconde et la plus longue image récente (en millisecondes) : jaune au-dessus de 25 ms, rouge au-dessus de 50 ms (un à-coup qu'on sent). Pratique pour repérer où le jeu rame."
 
 [sub_resource type="Resource" id="Resource_maj_4"]
 script = ExtResource("2_mise_a_jour")
 numero = 4
 date = "07/12/2026"
-resume = "• Coop (essai) sur téléphone : toucher le champ du pseudo ou de l'adresse ouvre maintenant une petite fenêtre du navigateur avec le clavier du téléphone."
+resume = "• Premier essai de COOP en ligne : dans Pause > Options, section « Coop (essai) », entre ton pseudo et l'adresse du relais, puis « Rejoindre ». Les autres joueurs connectés apparaissent dans le hub (un chevalier avec leur pseudo au-dessus) et tu les vois se déplacer. Pour l'instant, seulement dans le hub : la partie à plusieurs viendra ensuite."
 
 [sub_resource type="Resource" id="Resource_maj_5"]
 script = ExtResource("2_mise_a_jour")
 numero = 5
 date = "07/12/2026"
-resume = "• Coop (essai) : plus besoin de taper l'adresse du serveur ! Laisse le champ adresse vide : le jeu la trouve tout seul. Il suffit d'entrer ton pseudo et d'appuyer sur « Rejoindre »."
+resume = "• Coop (essai) sur téléphone : toucher le champ du pseudo ou de l'adresse ouvre maintenant une petite fenêtre du navigateur avec le clavier du téléphone."
 
 [sub_resource type="Resource" id="Resource_maj_6"]
 script = ExtResource("2_mise_a_jour")
 numero = 6
 date = "07/12/2026"
-resume = "• Coop (essai) : correctif, la recherche du serveur restait bloquée quand on appuyait sur « Rejoindre » depuis le menu Pause (le jeu en pause arrêtait aussi le réseau)."
+resume = "• Coop (essai) : plus besoin de taper l'adresse du serveur ! Laisse le champ adresse vide : le jeu la trouve tout seul. Il suffit d'entrer ton pseudo et d'appuyer sur « Rejoindre »."
 
 [sub_resource type="Resource" id="Resource_maj_7"]
 script = ExtResource("2_mise_a_jour")
 numero = 7
 date = "07/12/2026"
-resume = "• Coop (essai) : au doigt, toucher le champ du pseudo ouvre un clavier DANS le jeu (lettres, chiffres, Maj, Effacer, OK) à la place de la fenêtre du navigateur, qui pouvait rester bloquée."
+resume = "• Coop (essai) : correctif, la recherche du serveur restait bloquée quand on appuyait sur « Rejoindre » depuis le menu Pause (le jeu en pause arrêtait aussi le réseau)."
 
 [sub_resource type="Resource" id="Resource_maj_8"]
 script = ExtResource("2_mise_a_jour")
 numero = 8
 date = "07/12/2026"
+resume = "• Coop (essai) : au doigt, toucher le champ du pseudo ouvre un clavier DANS le jeu (lettres, chiffres, Maj, Effacer, OK) à la place de la fenêtre du navigateur, qui pouvait rester bloquée."
+
+[sub_resource type="Resource" id="Resource_maj_9"]
+script = ExtResource("2_mise_a_jour")
+numero = 9
+date = "07/12/2026"
 resume = "• Coop (essai) : correctif d'un bug quand un joueur partait en salle puis qu'un autre quittait (le jeu se servait du chevalier de l'autre joueur alors qu'il avait déjà disparu). En revenant au hub, on revoit bien les autres."
 
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9")])

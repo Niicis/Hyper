@@ -134,7 +134,12 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     Plasma, rayon d'énergie du 3e coup (étape 223).
   - [x] 4 évolutions de Buddy au niveau neutre 14 (Puissance, Vigueur, Agilité, Concentration), chacune
     avec son modèle et son pouvoir (étape 224).
-  - [x] Compteur d'images par seconde (option du menu Pause) pour mesurer la fluidité (étape 225).
+  - [x] Réglages du 07/12/2026 (étape 225) : roulade à tout moment, Potion 2 min, Combo 3 = Combo 2 +
+    niveau 2, orbes d'eau × 3, gouttes × 2, étourdissement 1,5 s, niveau sur les cartes d'élément.
+  - [x] Visée automatique des sorts (ennemi le plus en face), option du menu Pause (étape 226).
+  - [x] Blaster contre les boss (2 charges, rayon × 2) ; ralentissements du rayon corrigés (traînée d'un
+    seul morceau, micro-pause plus douce) ; Buddy vérifié (étape 227).
+  - [x] Compteur d'images par seconde (option du menu Pause) pour mesurer la fluidité (étape 228).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs
@@ -164,7 +169,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 
 ## Jalon 6 bis : Coop en ligne (jusqu'à 3 joueurs, décidé le 07/12/2026 : voir DESIGN.md)
 - [x] Premier essai : relais sur le PC B (jeu sans écran en serveur WebSocket + Cloudflare Tunnel), section
-  « Coop (essai) » du menu Pause, les héros des autres joueurs visibles dans le hub (étape 226).
+  « Coop (essai) » du menu Pause, les héros des autres joueurs visibles dans le hub (étape 229).
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

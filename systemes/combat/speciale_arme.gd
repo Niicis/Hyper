@@ -18,16 +18,21 @@ extends Resource
 ## Recharge en secondes (utilisée si « Coups Pour Recharge » vaut 0).
 @export var recharge: float = 2.5
 ## Recharge en COUPS : la spéciale est de nouveau prête après ce nombre de coups de l'arme
-## (combo et attaque chargée) qui touchent un ennemi. 0 = recharge en secondes. Potion : 25.
+## (combo et attaque chargée) qui touchent un ennemi. 0 = recharge en secondes (la Potion,
+## depuis l'étape 225 : 120 s).
 @export var coups_pour_recharge: int = 0
 ## Si coché : elle peut couper un coup du combo (voir Arme.speciale_coupe_combo).
 @export var coupe_combo: bool = false
 
 
-# Le texte de sa recharge, ex. « Recharge : 2,5 s » ou « Recharge : 50 coups qui touchent ».
+# Le texte de sa recharge, ex. « Recharge : 2,5 s », « Recharge : 2 min » ou
+# « Recharge : 50 coups qui touchent ».
 func texte_recharge() -> String:
 	if coups_pour_recharge > 0:
 		return "Recharge : %d coups qui touchent un ennemi" % coups_pour_recharge
+	# Une minute ou plus, en minutes entières : « 2 min ».
+	if recharge >= 60.0 and is_zero_approx(fmod(recharge, 60.0)):
+		return "Recharge : %d min" % roundi(recharge / 60.0)
 	var secondes := str(roundi(recharge)) if is_equal_approx(recharge, roundf(recharge)) \
 		else ("%.1f" % recharge).replace(".", ",")
 	return "Recharge : %s s" % secondes

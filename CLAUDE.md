@@ -133,6 +133,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   construit depuis les catalogues. Pratique pour faire tester une nouveauté.
 - Le joueur a aussi un composant `Statuts` ; il implémente `recevoir_coup`, `subir_degats_statut`,
   `peut_etre_touche` (faux en roulade : les projectiles le traversent).
+  Roulade à tout moment (étape 225) : `Roulade.peut_rouler()` ne demande plus `peut_etre_interrompu()` ;
+  `CombatJoueur.interrompre()` rend une spéciale coupée pendant sa PREPARATION.
 - Autoload `Progression` : maîtrise des armes, SAUVEGARDÉE dans `user://progression.cfg` (section =
   `Arme.identifiant`, combo = chemins des fichiers d'attaque). Une utilisation = une attaque qui touche un
   `Ennemi` pendant une partie (`Jeu.en_partie`). `CombatJoueur.charger_arme()` applique le combo choisi.
@@ -217,6 +219,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Commandes tactiles : `interface/commandes_tactiles.gd` (nœud du HUD), via `Input.action_press`.
   Une nouvelle chose avec laquelle on interagit : groupe `interactifs` + `peut_interagir()` +
   `texte_action()` (déjà fourni par `Interactif`). Aide à la visée : `Joueur.viser_ennemi_proche()`.
+  Visée automatique des sorts (étape 226) : `Options.visee_auto_sorts` (case `CaseViseeSorts` du menu Pause),
+  `LanceurSort._direction_du_sort()` (ennemi le plus en face, 60°, 14 m ; tourne le joueur si `peut_tourner`).
 - Les clics de souris des actions (Input Map) sont sur l'appareil 0 (`"device":0`) : les touchers créent
   de faux clics (appareil -1) qui ne doivent pas attaquer. Garder ce réglage pour tout nouveau clic.
 - Action `pause` (Échap, Start) : menu Pause du HUD, avec l'inventaire (`TabContainer` « Onglets » :
@@ -344,7 +348,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `EtatPlasma` (`acteurs/effets/etat_plasma.gd`, `EtatPlasma.de(joueur)`) ; charges = statut `charge_plasma.tres`,
   état = statut `plasma.tres` (aura `aura_plasma.tscn`) ; signal `CombatJoueur.frappe_lancee(attaque, partie,
   numero)` (début de la phase active) → rayon `RayonPlasma.creer()` (`acteurs/effets/rayon_plasma.gd`, en code),
-  coups de `rayon_plasma.tres` (partie -1), traînée `zone_feu_rayon.tscn` sur le sol navigable.
+  coups de `rayon_plasma.tres` (partie -1, × `facteur_degats_boss` sur un `Boss`), traînée `zone_feu_rayon.tscn`
+  = UNE `ZoneTrainee` par rayon (`acteurs/effets/zone_trainee.gd`, `extends ZoneElement` : `largeur`, `troncons`
+  de sol navigable, `contient()` refait ; étape 227 : 20 zones rondes par rayon ralentissaient) ;
+  `EtatPlasma.gagner_charge(nombre)` (`charges_si_boss` = 2). Beaucoup de zones qui durent = lent : préférer une seule.
 - Dégâts contre un statut : `ObjetDegatsContreStatut` (Coup de grâce, × 2 sur les étourdis) →
   `Joueur.multiplicateurs_contre_statut` (tag -> facteur), lu par `Ennemi._multiplicateur_degats_recus()`.
   Micro-pause plus douce pour une attaque : `Attaque.facteur_ressenti` (Éclair 0,6), lu par `Ressenti`.
@@ -403,7 +410,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `partie._entrer_dans_monde()` (écran « Chargement… ») et `_changer_de_salle()` (fondu) passent par le
   `Rideau` (`interface/rideau.gd`, CanvasLayer 90 fait en code) et `_finir_le_changement()` ;
   `Salle.en_attente` retient les vagues ; `changement_en_cours` évite de partir deux fois.
-- Coop en ligne (étape 226, décisions dans DESIGN.md) : autoload `Reseau` (`systemes/reseau/reseau.gd`) :
+- Coop en ligne (étape 229, décisions dans DESIGN.md) : autoload `Reseau` (`systemes/reseau/reseau.gd`) :
   le PC B lance le jeu sans écran avec `-- --serveur` (WebSocket, port `Reseau.PORT` 8910, derrière un
   Cloudflare Tunnel https) ; les clients `Reseau.rejoindre(adresse, pseudo)` (wss ; adresse vide = lue dans `Reseau.ADRESSE_AUTO`,
   fichier `relais.txt` de la branche `relais` du fork Niicis/Hyper, publié par le PC B ; pseudo dans `user://coop.cfg`), section

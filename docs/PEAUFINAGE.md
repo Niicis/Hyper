@@ -97,7 +97,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Fluidité (étapes 210-211)** : shaders gardés et préchauffés derrière « Chargement… », fondu au noir
   entre deux salles. Restent possibles : la 1re apparition d'un effet fabriqué en code jamais vu (un
   seul à-coup, puis noté pour les fois suivantes), la construction du décor d'une salle en GDScript
-  (cachée par le fondu). Si des à-coups restent : compteur d'images par seconde ajouté (étape 225,
+  (cachée par le fondu). Si des à-coups restent : compteur d'images par seconde ajouté (étape 228,
   Pause > Options). Mesure du 07/12/2026 sur iPhone (web) : ~30 images/s (60 sans Économie d'énergie ?),
   petits à-coups rouges de 60 à 80 ms à l'entrée des salles et parfois au hub : pas dérangeant, laissé pour
   le peaufinage ;
@@ -280,7 +280,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   « résistance » de quelques dixièmes de seconde après une interruption (`Ennemi._est_interrompu_par()`).
 - Blaster (étape 223) : les cartes de feu de l'arme (Combo de feu, Tourbillon de feu...) restent proposées
   après le Blaster alors qu'elles ne brûlent plus (elles comptent toujours pour le niveau de feu) ; rayon
-  réglé au jugé (28 m de long, 1,6 m de large, traînée de petites zones tous les 1,6 m).
+  réglé au jugé (28 m de long, 1,6 m de large, traînée d'un seul morceau depuis l'étape 227 : elle pose le feu
+  1 fois par seconde, alors qu'un ennemi entre deux petites zones pouvait en recevoir 2 avant ; boss × 2).
 - Évolutions de Buddy (étape 224) : la Fureur (+15 % par cumul, 10 cumuls = +150 %) rend Buddy Agilité et
   Concentration très rapides ; le tournoiement (50 dégâts fixes toutes les 0,5 s) est très fort à côté de ses
   autres coups (8 à 22 dégâts) ; couleurs des 4 modèles choisies sans les voir dans le jeu.

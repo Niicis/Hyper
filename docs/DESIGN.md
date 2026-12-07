@@ -28,6 +28,12 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 ### Visée
 - Le personnage attaque **dans la direction où il regarde**, c'est-à-dire là où il marche.
 - Au tactile seulement : **aide à la visée** (voir ci-dessous), qu'on peut couper dans le menu Pause.
+- **Visée automatique des sorts (étape 226, demande du 07/12/2026)** : partout (clavier, manette, doigt),
+  un sort qui part devant (projectile ou zone) vise l'ennemi **le plus en face** du personnage : le plus
+  petit angle avec son regard, **60° au plus de chaque côté**, **14 m au plus** (choix de la personne). Le
+  personnage se tourne vers lui (sauf en pleine roulade). Aucun ennemi devant : le sort part tout droit.
+  Option **« Visée automatique des sorts »** du menu Pause (Options), **cochée par défaut**
+  (`Options.visee_auto_sorts`, `LanceurSort._direction_du_sort()`).
 
 ### Téléphone et commandes tactiles (étape 13)
 - Sur téléphone, on joue **tenu à la verticale** (portrait) ; sur ordinateur, à l'horizontale.
@@ -99,7 +105,7 @@ appuyé juste après, il coupe la fin du coup (réglage « Spéciale coupe combo
 | Spéciale (épée) | Effet | Recharge |
 |---|---|---|
 | Estoc (de base) | bond de 4 m vers l'avant, 32,5 dégâts | 2,5 s |
-| 🧪 **Potion** | ne frappe pas : le héros boit une potion, **+50 PV** (éclat vert) | **50 coups qui touchent un ennemi** (25 avant l'étape 216) |
+| 🧪 **Potion** | ne frappe pas : le héros boit une potion, **+50 PV** (éclat vert) | **2 minutes** depuis l'étape 225 (avant : 50 coups qui touchent un ennemi ; 25 avant l'étape 216) |
 - La recharge **en coups** compte les coups de l'arme (combo et attaque chargée, projectiles compris) qui
   touchent un ennemi ; **un coup = un ennemi touché** (un coup qui touche 3 ennemis compte 3). Les sorts,
   orbes et dégâts dans le temps ne comptent pas. Le mannequin du hub compte aussi (pour l'essayer).
@@ -140,7 +146,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | Onde tranchante | 500 | la lame lance une **onde** qui traverse les ennemis sur 6 m (7 dégâts) ; elle porte les éléments du combo |
   | Double entaille | 600 | **2 frappes** rapides dans le même coup (2 × 6 dégâts) : 2 cumuls d'élément, et les objets « à chaque coup » agissent deux fois |
   | Retraite tranchante | 700 | frappe en arc (140°, 9 dégâts) en **reculant de 2,5 m** : frapper puis se mettre hors de portée |
-  | Coup de pommeau | 850 | tout petit coup (4 dégâts, 1,5 m) qui **étourdit 0,6 s** ; depuis l'étape 178, il étourdit aussi les boss, mini-boss et M le Maudit ; seul le golem de glace y reste insensible. Réveille l'Éclat de rage, doublé par le Marteau sonnant |
+  | Coup de pommeau | 850 | tout petit coup (4 dégâts, 1,5 m) qui **étourdit 1,5 s** (0,6 s avant l'étape 225) ; depuis l'étape 178, il étourdit aussi les boss, mini-boss et M le Maudit ; seul le golem de glace y reste insensible. Réveille l'Éclat de rage, doublé par le Marteau sonnant |
   | Traversée | 1000 | une **roulade invincible** à travers l'ennemi le plus proche devant soi (5 m, cône de 120°) : on passe à travers les ennemis et on atterrit **dans son dos**, puis on se retourne et on frappe (15 dégâts, arc de 140°). Sans ennemi devant : roulade de 3 m, puis la frappe vers l'arrière |
   Seuils volontairement rapides pour tester ; à ralentir au peaufinage.
 - Le **niveau** d'une arme = 1 + le nombre de coups débloqués par l'utilisation.
@@ -182,7 +188,7 @@ Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la port
   | 🔥 Boule de feu | **2 boules en plus tournent** autour de la première (1,1 m) | En plus : **explosion plus grande** (3,5 m au lieu de 2,5), **zone de feu** au sol (3 s), et chaque boule **se divise en 3 éclats** (24 dégâts depuis l'étape 208, 12 avant ; petite explosion) qui s'éloignent de la cible (ils ne se divisent pas) |
   | 🌩 Surcharge | Vitesse d'attaque **+40 %** (au lieu de 30) ; chaque ennemi vaincu pendant l'effet le **prolonge de 1 s** | Attaque **+50 %**, déplacement **+40 %** ; chaque ennemi vaincu le **prolonge de 2 s** |
   | 💨 Bourrasque | Vent sur **180°**, **200 %** des dégâts (64 depuis l'étape 208) ; puis le vent **souffle encore 2 fois** (1 par seconde, devant le joueur, 100 % = 32 dégâts, dissipe aussi les projectiles) | Vent sur **160°**, **300 %** (96) ; puis **3 souffles** (1 par seconde, 200 % = 64) |
-  | 💧 Torrent | **2 cumuls** de Mouillé par jet ; **1 orbe d'eau derrière** le joueur au lancer, et **2 à côté de l'ennemi touché** | **4 cumuls** ; 1 orbe derrière, **3 autour** de l'ennemi touché ; **3 s après chaque lancer, toutes les orbes d'eau explosent**, chacune en **3 gouttes** (6 dégâts) vers les ennemis les plus proches |
+  | 💧 Torrent | **2 cumuls** de Mouillé par jet ; **1 orbe d'eau derrière** le joueur au lancer, et **2 à côté de l'ennemi touché** | **4 cumuls** ; 1 orbe derrière, **3 autour** de l'ennemi touché ; **3 s après chaque lancer, toutes les orbes d'eau explosent**, chacune en **3 gouttes** (12 dégâts depuis l'étape 225) vers les ennemis les plus proches |
 
 ### Objets
 - Passifs, gardés jusqu'à la fin de la partie (tout repart à zéro au hub). Un objet ne se possède qu'une fois.
@@ -212,16 +218,16 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 🔋 Conducteur | Élémentaire | 2 charges de foudre par coup au lieu d'1 | 90 |
 | ⚙ Transformateur (étape 180, demande du 03/12/2026) | Foudre | Le joueur gagne **10 % de sa vitesse de déplacement actuelle en vitesse d'attaque** : +10 % à vitesse normale, +13 % s'il va 30 % plus vite (Agilité, Surcharge, Vent arrière...). Calculé à chaque instant (`Joueur.facteur_vitesse_attaque`) ; accélère les coups et la charge de l'attaque chargée | 90 |
 | 🧿 Amulette des marées | Élémentaire | 2 cumuls de **Mouillé** par coup d'eau au lieu d'1 (les ennemis éclatent deux fois plus vite) | 90 |
-| 🧪 Fiole d'averse | Effet déclenché | Quand une **attaque ou un sort** touche un ennemi **déjà mouillé** (avant le coup), **1 goutte d'eau** jaillit de lui vers l'ennemi le plus proche (6 dégâts ; sur lui-même s'il est seul). Les gouttes ne déclenchent rien (pas de réaction en chaîne) | 90 |
+| 🧪 Fiole d'averse | Effet déclenché | Quand une **attaque ou un sort** touche un ennemi **déjà mouillé** (avant le coup), **1 goutte d'eau** jaillit de lui vers l'ennemi le plus proche (12 dégâts depuis l'étape 225, 6 avant ; sur lui-même s'il est seul). Les gouttes ne déclenchent rien (pas de réaction en chaîne) | 90 |
 | 🔮 Lentille du mage | Projectiles | Les **projectiles des sorts et des éléments** (boule de feu, torrent, gouttes d'eau du Mouillé...) font **+50 % de dégâts**. Pas ceux de l'arme (shurikens, kunai, pièges de l'arme de jet) | 90 |
 | 🐉 Écaille de dragon | Zone | Dans une **zone de feu** (Bottes de braise, Boule de feu niv. 3, Tempête de fuego 2), le joueur regagne **1 PV toutes les 0,5 s** (une seule fois même dans plusieurs zones) | 90 |
 | 🌋 Cœur de volcan | Zone | Dans une **zone de feu**, les **coups de feu** du joueur font **+20 % de dégâts** (pas la brûlure dans le temps) | 90 |
-| 🔨 Marteau sonnant (étape 96) | Neutre | Les **étourdissements** que le joueur pose sur les ennemis durent **2 fois plus longtemps** (foudre : 2 s au lieu de 1 ; le Sablier ne les allonge plus depuis l'étape 174) | 90 |
+| 🔨 Marteau sonnant (étape 96) | Neutre | Les **étourdissements** que le joueur pose sur les ennemis durent **2 fois plus longtemps** (foudre : 3 s au lieu de 1,5 depuis l'étape 225 ; le Sablier ne les allonge plus depuis l'étape 174) | 90 |
 | 🕯 Chandelle infernale (étape 96) | Feu | La **brûlure** que pose le joueur peut monter jusqu'à **15 cumuls** au lieu de 10 (**+5**, depuis l'étape 164 ; avant : 20 cumuls) | 90 |
 | 💥 Éclat de rage (étape 104) | Effet déclenché | Chaque fois que le joueur **étourdit** un ennemi, il gagne **1 cumul de Fureur** (+15 % de vitesse de déplacement et d'attaque par cumul, 10 au plus, -1 cumul toutes les 3 s) | 90 |
 | 🧲 Aimant brutal (étape 104) | Effet déclenché | Chaque ennemi **déplacé** par le joueur (repoussé ou attiré par le vent : combo, Bourrasque ; poussé par la Roulade tempête ; ou un coup de recul 14 ou plus) subit **20 dégâts** | 90 |
 | 💍 Anneau des marées (étape 113) | Effet déclenché | Quand le **dernier coup du combo** touche un ennemi, **3 gouttes d'eau** jaillissent de lui (pour chaque ennemi touché) et filent vers les ennemis les plus proches | 90 |
-| 💙 Source vive (étape 85) | Effet déclenché | À **chaque soin reçu** (orbe, Sangsue, Coupe, Vigueur...), une **goutte d'eau** jaillit du joueur et file vers l'ennemi le plus proche (6 dégâts ; 15 m au plus ; une goutte toutes les 0,3 s au plus) | 90 |
+| 💙 Source vive (étape 85) | Effet déclenché | À **chaque soin reçu** (orbe, Sangsue, Coupe, Vigueur...), une **goutte d'eau** jaillit du joueur et file vers l'ennemi le plus proche (12 dégâts depuis l'étape 225 ; 15 m au plus ; une goutte toutes les 0,3 s au plus) | 90 |
 | 💧 Larme d'ondine (étape 199, demande du 05/12/2026) | Eau | **+50 PV maximum** (et 50 PV soignés tout de suite) | 90 |
 | 🩹 Baume du guérisseur (étape 118) | Soin | **Chaque soin reçu rend 1 PV de plus** (orbes d'eau, fontaine, Coupe, Sangsue, Vigueur...) ; le « +PV » affiché en tient compte | 70 |
 | 🪄 Baguette vorace | Sort | Chaque ennemi que le joueur **achève** retire de l'attente de son sort **10 % de la recharge totale** (ex. Boule de feu, 12 s : 1,2 s de moins ; étape 218, demande du 06/12/2026 ; 30 % de l'étape 90 à l'étape 217 ; avant : 1 utilisation rendue) | 90 |
@@ -376,7 +382,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - Bouton « esquive » (Espace, Maj ou A) : roulade de 4 m en 0,35 s dans la direction des commandes
   (droit devant si on ne touche à rien).
 - Invulnérable pendant les 80 % premiers de la roulade ; 0,8 s d'attente avant la suivante.
-- Elle peut couper la fin d'une attaque (récupération), mais pas un coup en train de partir.
+- **Depuis l'étape 225 (demande du 07/12/2026)**, elle part **à tout moment**, même en pleine frappe : elle
+  coupe net l'attaque en cours (avant : seulement pendant la récupération). Une **spéciale coupée avant de
+  frapper** (pendant sa préparation) est **rendue** (la Potion n'est pas perdue pour 2 minutes).
 
 ### Vie, mort et hub
 - Barre de points de vie en haut à gauche de l'écran.
@@ -406,7 +414,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - À chaque niveau, le jeu se met en pause. Depuis l'étape 48, le choix se fait **en deux étapes** :
   1. **2 éléments tirés au hasard** (3 avant l'étape 53 ; parmi ceux qui ont encore des bonus à prendre), chacun sur une carte
      (emoji, nom, nombre d'améliorations possibles ; ce qu'il fait n'y est plus écrit depuis l'étape 111 :
-     c'est dans le Lexique du menu Pause) : le joueur en choisit **1** ;
+     c'est dans le Lexique du menu Pause ; en bas, **son niveau** depuis l'étape 225, comme la carte neutre) :
+     le joueur en choisit **1** ;
   2. **3 bonus de cet élément** tirés au hasard (ses bonus de combo / attaque chargée / spéciale, et ses
      cartes « Amélioration ») : il en choisit **1**. S'il en reste moins de 3, on complète avec les bonus
      sans élément (ex. Allonge).
@@ -551,7 +560,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 💨 Tourbillon de vent 3 | Tourbillon de vent 2 |
   | 💜 Haute tension | **⚡ Foudre niveau 5** (étape 151 ; avant : 2 bonus de foudre) |
   | Combo d'eau / de feu / de foudre 2 | le niveau 1 du même combo |
-  | Combo d'eau / de feu / de foudre 3 | le niveau 2 du même combo **+ niveau 5 de cet élément** (étape 152) |
+  | Combo d'eau / de feu / de foudre 3 | le niveau 2 du même combo **+ niveau 2 de cet élément** (étape 225 ; niveau 5 depuis l'étape 152). Le vent n'a pas de Combo 3 : Combo de vent 2 ne demande que Combo de vent |
   | 🌊 Ressac 2 | Ressac |
   | 🌞 Doux foyer | Tourbillon de feu **+ 🔥 Feu niveau 4** (étape 161) ; **pas si Combustion a été prise** (et Combustion n'est plus proposée après Doux foyer) |
   | 🪤 Doux foyer 2 | Doux foyer |
@@ -598,7 +607,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🌙 Supersub | chaque ennemi **étourdi** par le joueur lui donne **1 cumul de Supersub** (statut sur le joueur, 10 au plus). À **10 cumuls** : **état Supersub** (anneau aux pieds du joueur). Pendant l'état, chaque ennemi touché par un coup de l'**arme** (combo, attaque chargée, spéciale ; pas les sorts ni les effets) reçoit une **lame**, en alternance : **lame d'éclair** (10 dégâts + 1 charge de foudre), puis **lame de vent** (10 dégâts, l'ennemi est **attiré** vers le joueur, 7 m/s). L'état **consomme 2 cumuls par seconde** (5 s) et s'arrête à 0 ; **pas de cumul gagné pendant l'état**. Choix du 03/12/2026 : coup 1 lame d'éclair, coup 2 lame de vent, etc. ; l'alternance se fait sur toutes les lames (pas par ennemi) |
   | 🔥⚡ Plasma (Feu niveau 7 + Foudre niveau 7 ; étape 223, demande du 07/12/2026, sur le modèle d'Aquafulgur : une carte, proposée seule) | Effet |
   |---|---|
-  | 💥 Blaster | les coups de l'**arme** (combo, attaque chargée, spéciale) ne posent **plus de Brûlure** et ne laissent **plus de zone de feu** (les sorts gardent leur feu). Chaque ennemi **étourdi** par le joueur lui donne **1 charge de plasma** (statut sur le joueur, 5 au plus, **jamais perdues**). À **5 charges** : **état Plasma**, 7 s : **+25 %** de vitesse de déplacement et d'attaque, et le **3e coup du combo** lance un **rayon d'énergie** (jaune au bord rouge) tout droit, **28 m**, **1,6 m** de large : **200 dégâts + 5 Brûlures** à chaque ennemi touché, **traînée de feu** au sol pendant **10 s**. L'état ne revient que **10 s après sa fin** |
+  | 💥 Blaster | les coups de l'**arme** (combo, attaque chargée, spéciale) ne posent **plus de Brûlure** et ne laissent **plus de zone de feu** (les sorts gardent leur feu). Chaque ennemi **étourdi** par le joueur lui donne **1 charge de plasma** (**2** pour un boss, mini-boss et M le Maudit compris : étape 227) (statut sur le joueur, 5 au plus, **jamais perdues**). À **5 charges** : **état Plasma**, 7 s : **+25 %** de vitesse de déplacement et d'attaque, et le **3e coup du combo** lance un **rayon d'énergie** (jaune au bord rouge) tout droit, **28 m**, **1,6 m** de large : **200 dégâts + 5 Brûlures** à chaque ennemi touché (**× 2 sur un boss** : 400, étape 227), **traînée de feu** au sol pendant **10 s** (d'un seul morceau depuis l'étape 227, coupée dans les murs ; elle pose le feu 1 fois par seconde ; le rayon fige peu l'image : `facteur_ressenti` 0,3). L'état ne revient que **10 s après sa fin** |
   Choix faits sans demander (07/12/2026) : le rayon **traverse tout** (murs, ennemis) ; la traînée de feu =
   petites zones tous les 1,6 m, seulement sur le sol où l'on marche ; pas de charge gagnée PENDANT l'état,
   mais on en gagne pendant les 10 s d'attente ; si les 5 charges sont là à la fin de l'attente, l'état
@@ -623,7 +632,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | Élément | Effet sur la cible touchée |
 |---|---|
 | **Feu** | **Brûlure** : chaque coup ajoute **1 cumul (10 au plus)** ; **1,5 dégât par seconde par cumul** (étape 140, divisé par 2 ; 3 entre les étapes 66 et 140, 5 avant : 3 cumuls = 4,5/s, 10 cumuls = 15/s), pendant 3 s (un nouveau coup relance les 3 s ; tous les cumuls partent ensemble à la fin). Le mini-boss aussi est limité à 10 cumuls. |
-| **Eau** (étape 21) | **Mouillé** : 1 cumul par coup (**5 au plus**, s'efface après 4 s sans coup). À **5 cumuls**, ou quand un ennemi mouillé **meurt**, il lâche **une goutte par cumul** : elles flottent 0,5 s puis foncent sur les ennemis les plus proches (6 dégâts chacune ; sur lui-même s'il est seul). **Tous les 5 coups d'eau**, une **orbe d'eau** apparaît entre l'ennemi touché et le joueur : le joueur qui la ramasse regagne **1 PV** (8 avant l'étape 40, 4 avant l'étape 83, 2 avant l'étape 152 ; **+1 avec Ressac 2**), l'ennemi qui la touche subit **12 dégâts**. Elle n'est **active qu'1 s après son apparition** (elle grossit pendant ce temps) et s'évapore après **15 s** (10 avant l'étape 56). |
+| **Eau** (étape 21) | **Mouillé** : 1 cumul par coup (**5 au plus**, s'efface après 4 s sans coup). À **5 cumuls**, ou quand un ennemi mouillé **meurt**, il lâche **une goutte par cumul** : elles flottent 0,5 s puis foncent sur les ennemis les plus proches (**12 dégâts** chacune depuis l'étape 225, 6 avant ; sur lui-même s'il est seul). **Tous les 5 coups d'eau**, une **orbe d'eau** apparaît entre l'ennemi touché et le joueur : le joueur qui la ramasse regagne **1 PV** (8 avant l'étape 40, 4 avant l'étape 83, 2 avant l'étape 152 ; **+1 avec Ressac 2**), l'ennemi qui la touche subit **36 dégâts** (12 avant l'étape 225). Elle n'est **active qu'1 s après son apparition** (elle grossit pendant ce temps) et s'évapore après **15 s** (10 avant l'étape 56). |
 | **Vent** | **Gros recul** : chaque coup repousse l'ennemi bien plus loin (+10 de recul). Pas de statut. **Sur le combo** (étape 94) : les coups **avant le dernier attirent** l'ennemi vers le joueur (environ 1 m), le **dernier le repousse** (gros recul). **Étape 177** : avec la carte **Combo de vent**, le dernier coup **ne repousse plus** (`BonusElement.recul_dernier_coup` = 0) ; la nouvelle carte **Combo de vent 2** (après Combo de vent) le fait **repousser légèrement** (× 0,5). Les combos des combinaisons (Combo ardent, de Njord, Supersub) gardent leur gros recul, sauf si le joueur a aussi Combo de vent. |
 | **Foudre** | **1 charge de foudre** par coup. À **5 charges**, la cible est **étourdie 1 s** (elle ne bouge plus et n'attaque plus) et les charges disparaissent. Les charges s'effacent après 4 s sans nouveau coup. **Résistance (étape 153)** : un ennemi étourdi ne peut plus l'être pendant **10 s après la fin** de son étourdissement (« Résiste » s'affiche ; les charges disparaissent quand même à 5). Vaut pour tout statut Étourdi (Coup de pommeau, Réaction en chaîne...), pas pour la courte interruption des gros coups, et pas pour le joueur. |
 - Les éléments, les statuts et les bonus sont des fichiers de données (`donnees/elements/`,

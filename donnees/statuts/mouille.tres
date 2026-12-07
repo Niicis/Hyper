@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="Attaque_eclaboussure"]
 script = ExtResource("2_attaque")
 nom = "Éclaboussure"
-degats = 6.0
+degats = 12.0
 categorie = &"eau"
 recul = 2.0
 vitesse_projectile = 14.0

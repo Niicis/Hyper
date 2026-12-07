@@ -18,7 +18,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Les commandes"
 icone = ""
-texte = "Combo : appui court (jusqu'à 3 coups qui s'enchaînent). Attaque chargée : appui long. Spéciale : 2e bouton (elle se recharge). Roulade : tu es invulnérable presque toute sa durée (plus longtemps avec le Voile du zéphyr). Sort : il se recharge (certains ont plusieurs utilisations)."
+texte = "Combo : appui court (jusqu'à 3 coups qui s'enchaînent). Attaque chargée : appui long. Spéciale : 2e bouton (elle se recharge). Roulade : tu es invulnérable presque toute sa durée (plus longtemps avec le Voile du zéphyr), et elle coupe ton attaque en cours, même en pleine frappe. Sort : il se recharge (certains ont plusieurs utilisations) ; avec la visée automatique (Pause > Options, cochée au départ), il part vers l'ennemi le plus en face de toi."
 
 [sub_resource type="Resource" id="Entree_1"]
 script = ExtResource("2_entree")
@@ -67,21 +67,21 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Charges de foudre"
 icone = "⚡"
-texte = "À 5 charges, l'ennemi est étourdi 1 s (les boss en demandent plus)."
+texte = "À 5 charges, l'ennemi est étourdi 1,5 s (les boss en demandent plus)."
 
 [sub_resource type="Resource" id="Entree_8"]
 script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Mouillé"
 icone = "💧"
-texte = "À 5 cumuls, ou quand l'ennemi meurt, des gouttes jaillissent vers les ennemis proches."
+texte = "À 5 cumuls, ou quand l'ennemi meurt, des gouttes jaillissent vers les ennemis proches (12 dégâts chacune). Tous les 5 coups d'eau, une orbe d'eau apparaît au sol : elle te soigne si tu la ramasses, et explose sur un ennemi qui la touche (36 dégâts)."
 
 [sub_resource type="Resource" id="Entree_9"]
 script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Étourdi"
 icone = ""
-texte = "Il ne bouge plus et n'attaque plus (5 charges de foudre, ou le Coup de pommeau de l'épée). Les boss et mini-boss aussi (il leur faut plus de charges) : leur attaque en cours s'arrête net. Ensuite, l'ennemi « Résiste » aux étourdissements pendant 10 s. Toi aussi, tu peux être étourdi, si les élémentaires de foudre te chargent. L'objet Coup de grâce double les dégâts de tes coups sur un ennemi étourdi."
+texte = "Il ne bouge plus et n'attaque plus pendant 1,5 s (5 charges de foudre, ou le Coup de pommeau de l'épée). Les boss et mini-boss aussi (il leur faut plus de charges) : leur attaque en cours s'arrête net. Ensuite, l'ennemi « Résiste » aux étourdissements pendant 10 s. Toi aussi, tu peux être étourdi, si les élémentaires de foudre te chargent. L'objet Coup de grâce double les dégâts de tes coups sur un ennemi étourdi."
 
 [sub_resource type="Resource" id="Entree_10"]
 script = ExtResource("2_entree")
@@ -266,7 +266,7 @@ icone = ""
 texte = "Les cartes « Amélioration » renforcent un élément que tu as déjà sur ton arme. Chacune ne se prend qu'une fois, sauf Marée haute, Fournaise et Haute tension : jusqu'à 3 fois (+20 % par prise).
 Le NIVEAU d'un élément (visible dans ce menu, onglet Améliorations) : chaque carte de cet élément prise pendant la partie ajoute 1 (Combo d'eau 1, 2, 3, Vague chargée, chaque prise de Marée haute...), et chaque objet de sa famille aussi. Le combo de l'eau, du feu et de la foudre a 3 niveaux : 1 = le dernier coup pose 1 cumul, 2 = il en pose 2, 3 = chaque coup en pose 1 (le dernier toujours 2).
 Certaines améliorations n'apparaissent qu'à partir d'un niveau d'élément (la carte l'indique : « ✨ Débloqué par ») :
-Le Combo 3 (eau, feu, foudre) demande aussi le niveau 5 de son élément.
+Le Combo 3 (eau, feu, foudre) demande le Combo 2 et le niveau 2 de son élément.
 Eau : Ressac (Vague chargée + niveau 4), Ressac 2 (après Ressac : +1 PV par orbe d'eau), Marée haute (niveau 3 ; gouttes, orbes et sorts d'eau : +20 %), Eau lourde (niveau 8). Feu : Combustion (Combo de feu 1 + niveau 4), Fournaise (niveau 5), Doux foyer (Tourbillon de feu + niveau 4 ; pas avec Combustion), Doux foyer 2 (après Doux foyer). Foudre : Pas de l'éclair (Estoc de foudre + niveau 3 ; ta roulade lance un éclair de 15 dégâts), Pas de l'éclair 2 (après Pas de l'éclair + niveau 4 : 2 cibles, 30 dégâts, 20 m), Haute tension (niveau 5), Champ électrique (Tourbillon de foudre + niveau 6), Réaction en chaîne (niveau 8).
 Feu : Combustion : au maximum de brûlures, l'ennemi explose et enflamme ses voisins. Eau : Eau lourde : les ennemis mouillés frappent 15 % moins fort. Foudre : Réaction en chaîne : un ennemi étourdi par la foudre envoie 2 charges à son voisin ; Champ électrique : +3 % de dégâts par charge de foudre sur l'ennemi. Vent : Collision (après Tourbillon de vent) : un ennemi déplacé qui heurte un mur ou un autre ennemi subit 10 dégâts ; Vent arrière (après Combo de vent) : chaque ennemi déplacé te rend 15 % plus rapide 2 s (3 fois au plus) ; Coupe-vent (après Estoc de vent) : un ennemi déplacé est Fragilisé (+20 % de dégâts subis, 2 s) ; Tourbillon de vent 2 (après Tourbillon de vent) : les ennemis touchés par l'attaque chargée de vent sont Sonnés 0,5 s ; Tourbillon de vent 3 (après le 2) : 1 Vent arrière par ennemi touché. Vents ardents (combinaison Feu 7 + Vent 7) : Tempête de fuego, puis Tempête de fuego 2. Njord (combinaison Eau 7 + Vent 7) : Typhon mystique. Aquafulgur (combinaison Eau 7 + Foudre 7) : Kirin, puis Kirin 2. Supersub (combinaison Vent 7 + Foudre 7) : Supersub. Plasma (combinaison Feu 7 + Foudre 7) : Blaster."
 
@@ -426,7 +426,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "La Potion"
 icone = "🧪"
-texte = "Une attaque spéciale de l'épée, à choisir chez le maître d'armes à la place de l'Estoc. Elle ne frappe pas : tu bois une potion qui te rend 50 PV. Elle se recharge en COUPS et non en secondes : il faut 50 coups de ton arme (combo ou attaque chargée) qui touchent un ennemi (sur le téléphone, le bouton affiche combien il en manque)."
+texte = "Une attaque spéciale de l'épée, à choisir chez le maître d'armes à la place de l'Estoc. Elle ne frappe pas : tu bois une potion qui te rend 50 PV. Une fois bue, il faut attendre 2 minutes avant la suivante (moins avec les bonus de recharge). Si tu roules pendant que tu commences à la boire, elle n'est pas perdue."
 
 [sub_resource type="Resource" id="Entree_58"]
 script = ExtResource("2_entree")
@@ -461,21 +461,21 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Buddy"
 icone = "🛡"
-texte = "Un petit chevalier blanc et or, ton allié (carte « Buddy ! » de l'élément neutre, dès le niveau neutre 7). Il te suit, fonce sur les ennemis proches de toi et les attire à lui. Il évolue avec ton niveau neutre : niveau 1, Bond griffu (il bondit et lacère) ; niveau neutre 14, + Toupie (2 frappes tout autour de lui), plus de vie et de dégâts, et il grandit ; niveau neutre 21, + Écrasement (il saute haut et retombe : onde de choc qui repousse et étourdit 1 s). Ses victoires te rapportent expérience et or. Vaincu, il revient 30 s plus tard à côté de toi. Au niveau neutre 14, il propose d'ÉVOLUER (voir « Évolutions de Buddy »)."
+texte = "Un petit chevalier blanc et or, ton allié (carte « Buddy ! » de l'élément neutre, dès le niveau neutre 7). Il te suit, fonce sur les ennemis proches de toi et les attire à lui. Il évolue avec ton niveau neutre : niveau 1, Bond griffu (il bondit et lacère) ; niveau neutre 14, + Toupie (2 frappes tout autour de lui), plus de vie et de dégâts, et il grandit ; niveau neutre 21, + Écrasement (il saute haut et retombe : onde de choc qui repousse et étourdit 1,5 s). Ses victoires te rapportent expérience et or. Vaincu, il revient 30 s plus tard à côté de toi. Au niveau neutre 14, il propose d'ÉVOLUER (voir « Évolutions de Buddy »)."
 
 [sub_resource type="Resource" id="Entree_63"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Blaster"
 icone = "💥"
-texte = "Carte des 🔥⚡ Plasma (combinaison Feu 7 + Foudre 7, proposée seule). Tes coups d'arme (combo, attaque chargée, spéciale) ne posent plus de Brûlure et ne laissent plus de flammes au sol (tes sorts, eux, brûlent toujours). Chaque ennemi que tu étourdis te donne 1 charge de plasma (« Plasma 3/5 » au-dessus de toi ; elles ne se perdent jamais). À 5 charges, tu entres dans l'ÉTAT Plasma pendant 7 s (des étincelles jaunes et rouges t'entourent) : tu te déplaces et tu attaques 25 % plus vite, et le 3e coup de ton combo lance un RAYON D'ÉNERGIE, jaune au bord rouge, tout droit devant toi et très loin (il traverse les murs) : 200 dégâts et 5 Brûlures à chaque ennemi touché, et une traînée de feu au sol pendant 10 s. Pendant l'état, tu ne gagnes pas de charge. Il ne peut revenir que 10 s après sa fin (si tu as déjà 5 charges, il revient tout seul à ce moment-là)."
+texte = "Carte des 🔥⚡ Plasma (combinaison Feu 7 + Foudre 7, proposée seule). Tes coups d'arme (combo, attaque chargée, spéciale) ne posent plus de Brûlure et ne laissent plus de flammes au sol (tes sorts, eux, brûlent toujours). Chaque ennemi que tu étourdis te donne 1 charge de plasma, et un boss étourdi 2 charges (« Plasma 3/5 » au-dessus de toi ; elles ne se perdent jamais). À 5 charges, tu entres dans l'ÉTAT Plasma pendant 7 s (des étincelles jaunes et rouges t'entourent) : tu te déplaces et tu attaques 25 % plus vite, et le 3e coup de ton combo lance un RAYON D'ÉNERGIE, jaune au bord rouge, tout droit devant toi et très loin (il traverse les murs) : 200 dégâts (400 sur un boss, mini-boss et M le Maudit compris) et 5 Brûlures à chaque ennemi touché, et une traînée de feu au sol pendant 10 s. Pendant l'état, tu ne gagnes pas de charge. Il ne peut revenir que 10 s après sa fin (si tu as déjà 5 charges, il revient tout seul à ce moment-là)."
 
 [sub_resource type="Resource" id="Entree_64"]
 script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "État plasma"
 icone = "🔥⚡"
-texte = "Sur toi (carte Blaster, à 5 charges de plasma) : pendant 7 s, +25 % de vitesse de déplacement et d'attaque, et le 3e coup de ton combo lance un rayon d'énergie (200 dégâts, 5 Brûlures, traînée de feu 10 s)."
+texte = "Sur toi (carte Blaster, à 5 charges de plasma) : pendant 7 s, +25 % de vitesse de déplacement et d'attaque, et le 3e coup de ton combo lance un rayon d'énergie (200 dégâts, 400 sur un boss, 5 Brûlures, traînée de feu 10 s)."
 
 [sub_resource type="Resource" id="Entree_65"]
 script = ExtResource("2_entree")

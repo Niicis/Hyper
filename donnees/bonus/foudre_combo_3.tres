@@ -13,4 +13,4 @@ nom = "Combo de foudre 3"
 description = "Chaque coup du combo pose 1 charge de foudre (le dernier en pose toujours 2)."
 couleur = Color(0.7, 0.6, 1, 1)
 element_des_bonus_requis = ExtResource("2_ref")
-nombre_bonus_element_requis = 5
+nombre_bonus_element_requis = 2

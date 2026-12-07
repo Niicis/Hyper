@@ -4251,8 +4251,69 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 - **Repeindre une texture** : une texture KayKit est une grille de cases de couleur ; le script
   `outils/modeles/repeindre_textures.py` change la couleur de certaines cases (cape, armure...).
 
+## Étape 225 : réglages du 07/12 (roulade, Potion, combos, eau, étourdissement)
 
-## Étape 225 : le compteur d'images par seconde
+**Ce qu'on a fait**
+- La **roulade** part à tout moment, même en pleine frappe : elle coupe l'attaque. Une spéciale coupée
+  avant de frapper est rendue.
+- La **Potion** se recharge en **2 minutes** (au lieu de 50 coups) ; le bouton tactile écrit « 1:45 ».
+- **Combo 3** (feu, eau, foudre) : Combo 2 + niveau 2 de l'élément suffisent.
+- **Orbes d'eau** : 36 dégâts (× 3). **Gouttes d'eau** : 12 dégâts (× 2).
+- **Étourdissement** : 1,5 s partout (statut Étourdi, Coup de pommeau, Écrasement de Buddy).
+- Les cartes d'élément de la montée de niveau affichent leur **niveau**.
+
+**Notions apprises**
+- **Une condition qui bloque** : la roulade vérifiait `peut_etre_interrompu()` (« le combat accepte-t-il
+  d'être coupé ? »). Enlever cette condition suffit : `_commencer()` appelait déjà `interrompre()`.
+- **Rendre ce qu'on a payé** : la recharge de la spéciale est « dépensée » au lancement. Si le coup est
+  coupé pendant sa préparation (état `PREPARATION`), on remet la recharge à zéro.
+- **Un réglage partagé** : toutes les gouttes d'eau (statut Mouillé, Fiole d'averse, Source vive, Anneau des
+  marées) utilisent la même attaque, celle du statut Mouillé : on change un seul chiffre.
+
+## Étape 226 : la visée automatique des sorts
+
+**Ce qu'on a fait**
+- Quand on lance un sort qui part devant (Boule de feu, Torrent, Bourrasque...), il vise l'ennemi **le plus
+  en face** du personnage (jusqu'à 60° de chaque côté, à 14 m au plus), et le personnage se tourne vers lui.
+- Nouvelle case **« Visée automatique des sorts »** dans Pause > Options (cochée au départ), sauvegardée.
+
+**Notions apprises**
+- **L'angle entre deux directions** : `regard.angle_to(vers_ennemi)` donne l'écart (en radians) entre là où
+  l'on regarde et là où est l'ennemi. On garde l'ennemi qui a le plus petit écart.
+- **`deg_to_rad(60)`** : Godot compte les angles en radians (un tour = `TAU`, environ 6,28) ; cette fonction
+  convertit des degrés, plus faciles à lire.
+- **Une option sauvegardée** : l'autoload `Options` garde le réglage dans `user://options.cfg`
+  (`ConfigFile`) ; la case du menu l'appelle quand on la coche (`toggled`).
+
+## Étape 227 : le Blaster contre les boss, et les ralentissements du rayon
+
+**Ce qu'on a fait**
+- Un **boss étourdi** (boss de monde, mini-boss, M le Maudit) donne **2 charges de plasma** au lieu d'une.
+- Le **rayon d'énergie** fait **2 fois plus de dégâts aux boss** (400 au lieu de 200).
+- **Ralentissements** : la cause principale était la traînée de feu du rayon. Chaque rayon posait une petite zone
+  ronde tous les 1,6 m, soit près de **20 zones par rayon**, et chacune restait 10 s. Pendant l'état Plasma, on
+  tire environ 5 rayons : près de **100 zones** en même temps, chacune avec sa forme de collision, son dessin
+  transparent et son calcul à chaque image. Maintenant, chaque rayon laisse **une seule traînée** (`ZoneTrainee`) :
+  une longue bande, coupée là où il n'y a pas de sol.
+- Le rayon faisait aussi une **micro-pause** (l'image qui se fige un instant, voir le Ressenti) à chaque tir, au
+  maximum de sa force car il fait 200 dégâts : elle est 3 fois plus courte (`facteur_ressenti` = 0,3).
+- **Buddy** vérifié : ce qu'il calcule à chaque image (chercher un ennemi, son chemin toutes les 0,3 s) est léger ;
+  il n'était pas la cause.
+
+**Notions apprises**
+- **Le coût d'un nœud** : chaque nœud qui a un `_physics_process`, une forme de collision et un dessin
+  transparent coûte un peu à chaque image. Un seul, ça ne se voit pas ; une centaine en même temps, ça ralentit,
+  surtout sur téléphone. Mieux vaut un seul nœud plus gros que beaucoup de petits.
+- **Un dessin fait en code** (`ArrayMesh`) : on donne une liste de points (`ARRAY_VERTEX`) et, trois par trois,
+  les numéros des points de chaque triangle (`ARRAY_INDEX`). Godot montre la face d'un triangle dont les points
+  tournent dans le sens des aiguilles d'une montre quand on la regarde.
+- **Hériter pour changer une seule chose** : `ZoneTrainee extends ZoneElement` garde tout (élément posé, joueur
+  prévenu, disparition) et ne refait que la forme et `contient()`. Le reste du jeu (Écaille de dragon,
+  exploits...) la traite comme n'importe quelle zone.
+- **Un repère tourné** : `Basis(travers, haut, devant)` donne à la traînée ses propres axes (Z = le long du
+  rayon) ; `to_local(point)` dit où est un point dans ce repère.
+
+## Étape 228 : le compteur d'images par seconde
 
 **Ce qu'on a fait** : une option « Images par seconde » dans Pause > Options. Cochée, elle affiche en haut à
 gauche le nombre d'images dessinées par seconde et la plus longue image des dernières 0,5 s. Avant
@@ -4267,7 +4328,7 @@ d'optimiser, on mesure : sinon on risque de passer du temps sur ce qui ne ralent
 - **Une option de plus** : une variable dans l'autoload `Options`, sauvée dans `user://options.cfg`, une case
   `CheckButton` dans le menu Pause, et le signal `options_changees` pour que le compteur s'affiche ou se cache.
 
-## Étape 226 : premier essai de coop en ligne (se voir dans le hub)
+## Étape 229 : premier essai de coop en ligne (se voir dans le hub)
 
 **Ce qu'on a fait** : le PC B fait tourner le jeu SANS ÉCRAN en « serveur » ; un tunnel Cloudflare lui donne
 une adresse https. Chaque téléphone s'y connecte (Pause > Options > Coop) et envoie 15 fois par seconde la

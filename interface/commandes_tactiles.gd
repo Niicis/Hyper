@@ -399,6 +399,10 @@ func _dessiner_charges(bouton: BoutonTactile, charges: int, charges_max: int, co
 
 # 3.4 s -> « 4 » ; sous une seconde : 0.6 s -> « 0,6 ».
 func _texte_secondes(secondes: float) -> String:
+	# Une minute ou plus (la Potion : 2 min) : « 1:45 ».
+	if secondes >= 60.0:
+		var total := ceili(secondes)
+		return "%d:%02d" % [floori(total / 60.0), total % 60]
 	if secondes >= 1.0:
 		return str(ceili(secondes))
 	return ("%.1f" % secondes).replace(".", ",")

@@ -12,8 +12,6 @@
 class_name FrappeAuSol
 extends Node3D
 
-# Temps (s) pour s'effacer après la frappe.
-const DUREE_EFFACEMENT: float = 0.35
 # Une cible est « dessus » si elle est à moins de rayon + cette marge (la moitié d'un corps).
 const MARGE_CORPS: float = 0.3
 # Les flammes de la frappe (les mêmes que l'impact de la boule de feu).
@@ -32,6 +30,8 @@ var attente: float = 0.0
 var couleur: Color = Color(1.0, 0.45, 0.1)
 ## Faut-il secouer l'écran au moment de la frappe ?
 var secousse: bool = true
+## Temps (s) pour s'effacer après la frappe.
+var duree_effacement: float = 0.35
 
 var temps: float = 0.0
 var a_frappe: bool = false
@@ -64,10 +64,11 @@ func _physics_process(delta: float) -> void:
 	visible = true
 	if a_frappe:
 		# Elle s'efface : de plus en plus transparente, un peu plus grande.
-		var fin := clampf((ecoule - delai) / DUREE_EFFACEMENT, 0.0, 1.0)
+		var fin := clampf((ecoule - delai) / maxf(duree_effacement, 0.01), 0.0, 1.0)
 		materiau_remplissage.albedo_color.a = 0.85 * (1.0 - fin)
 		materiau_disque.albedo_color.a = 0.3 * (1.0 - fin)
 		remplissage.scale = Vector3.ONE * (1.0 + 0.3 * fin)
+		_pendant_l_effacement(fin)
 		if fin >= 1.0:
 			queue_free()
 		return
@@ -84,6 +85,12 @@ func _physics_process(delta: float) -> void:
 # À remplacer : ce qui se passe pendant l'annonce (ex. le météore qui tombe du ciel).
 # « ecoule » : le temps depuis l'apparition du disque.
 func _pendant_l_annonce(_ecoule: float) -> void:
+	pass
+
+
+# À remplacer : ce qui se passe pendant l'effacement, après la frappe (ex. la colonne de feu
+# d'un geyser). « fin » va de 0 (la frappe) à 1 (tout a disparu).
+func _pendant_l_effacement(_fin: float) -> void:
 	pass
 
 

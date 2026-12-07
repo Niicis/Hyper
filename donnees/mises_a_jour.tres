@@ -74,7 +74,11 @@ resume = "• 👑 Le boss du Volcan est là : le ROI DES CENDRES, un géant d'o
 • 🔨 Marteau de forge : il frappe le sol devant lui, et une fissure de lave reste 6 secondes : elle brûle qui marche dessus (on peut la franchir en roulant).
 • 🪨 Pluie de météores : 5 cercles rouges au sol, dont un sous toi. Les météores tombent 1,5 s plus tard et laissent des rochers pendant 8 secondes : ils arrêtent les projectiles... et sa charge.
 • Charge du titan : il fonce en ligne droite. S'il heurte un mur ou un rocher, il est sonné 2 secondes : frappe-le !
-• 🔥 Souffle ardent : un cône de flammes devant lui, qui pose 5 Brûlures d'un coup."
+• 🔥 Souffle ardent : un cône de flammes devant lui, qui pose 5 Brûlures d'un coup.
+• À la moitié de sa vie, il s'énerve et gagne 3 attaques :
+• 🌋 Marée de lave : la moitié de la salle où tu es clignote en rouge, puis devient lave pendant 6 secondes. Change de côté !
+• 🔥 Geysers en spirale : des colonnes de feu jaillissent l'une après l'autre, en spirale autour de lui.
+• 💀 Cœur en fusion : un bouclier de basalte le protège presque de tout, et 3 Squelettes calcinés arrivent. Seule l'explosion d'un squelette près de lui brise le bouclier (il est alors sonné) : achève-les à côté de lui !"
 
 [resource]
 script = ExtResource("1_notes")

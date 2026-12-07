@@ -75,6 +75,53 @@ avancee = 0.0
 facteur_deplacement = 0.0
 couleur = Color(1, 0.5, 0.1, 1)
 
+[sub_resource type="Resource" id="Attaque_maree"]
+script = ExtResource("3_attaque")
+nom = "Marée de lave"
+geste = 6
+degats = 8.0
+recul = 0.0
+portee = 0.0
+angle = 360.0
+duree_preparation = 1.0
+duree_active = 0.1
+duree_recuperation = 0.8
+elements = Array[ExtResource("4_element")]([ExtResource("5_feu")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.2, 0.05, 1)
+
+[sub_resource type="Resource" id="Attaque_geysers"]
+script = ExtResource("3_attaque")
+nom = "Geysers en spirale"
+geste = 7
+degats = 18.0
+recul = 7.0
+portee = 0.0
+angle = 360.0
+duree_preparation = 0.9
+duree_active = 0.1
+duree_recuperation = 0.8
+elements = Array[ExtResource("4_element")]([ExtResource("5_feu")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.45, 0.1, 1)
+
+[sub_resource type="Resource" id="Attaque_coeur"]
+script = ExtResource("3_attaque")
+nom = "Cœur en fusion"
+geste = 7
+degats = 0.0
+recul = 0.0
+portee = 2.5
+angle = 360.0
+duree_preparation = 1.2
+duree_active = 0.1
+duree_recuperation = 0.6
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.95, 0.55, 0.3, 1)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_roi"]
 radius = 1.0
 height = 3.4
@@ -98,6 +145,7 @@ acceleration_colere = 1.2
 couleur_colere = Color(0.6, 0.15, 0.05, 1)
 lueur_colere = Color(1, 0.4, 0.05, 0.5)
 attaque_onde = null
+attaque_invocation = SubResource("Attaque_coeur")
 creatures = Array[PackedScene]([ExtResource("8_squelette")])
 nombre_invocations = 3
 invocations_max = 3
@@ -107,6 +155,8 @@ attaque_meteores = SubResource("Attaque_meteores")
 statut_sonne = ExtResource("6_sonne")
 attaque_souffle = SubResource("Attaque_souffle")
 scene_souffle = ExtResource("7_souffle")
+attaque_maree = SubResource("Attaque_maree")
+attaque_geysers = SubResource("Attaque_geysers")
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)

@@ -483,6 +483,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   effets, sinon `multiplicateur`, `attente`, crochet `_pendant_l_annonce()`), base d'`ExplosionCalcinee` et de
   `MeteoreVolcan`. Modèle `donnees/modeles/roi_cendres.tres` (barbare × 1,75, `barbare_cendres_texture.png`,
   marteau `modeles/creatures/marteau_forge.glb` fait par `preparer_volcan.py`, `ecrire_objet()` avec émission).
+  Seconde phase du Roi (étape 240, dans `_choisir_grande_attaque()`, espacées de `pause_grandes_attaques`) :
+  `attaque_maree` → `MareeLave` (`acteurs/effets/maree_lave.gd` : moitié du sol où est le joueur, annonce rouge
+  puis lave, `subir_degats_statut` + Brûlure), `attaque_geysers` → spirale de `GeyserFeu extends FrappeAuSol`
+  (colonne via le crochet `_pendant_l_effacement(fin)`, `duree_effacement`), Cœur en fusion = `attaque_invocation`
+  (`_invoquer()` + bouclier : dégâts × `facteur_degats_bouclier`, immobile, rappel des squelettes) ; brisé par
+  `briser_bouclier()` (public), appelé par `ExplosionCalcinee` (portée `MARGE_GRAND_CORPS` pour ce qui l'a).
 - Décor des salles : `Monde.decor` (`DecorMonde`, `systemes/visuel/decor_monde.gd`, fiches `donnees/decors/*.tres`)
   → `ConstructeurDecor` (`constructeur_decor.gd`), appelé à la fin de `Monde.habiller()` avant `add_child` :
   pièces des kits (`modeles/kaykit/donjon/pieces_donjon.glb`, `cimetiere/pieces_cimetiere.glb` : un nœud racine

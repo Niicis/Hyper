@@ -4601,3 +4601,45 @@ profitent aussi : seules les flammes et les cristaux brillent maintenant.
 6. À moyenne distance : le **Souffle ardent** (un cône orange au sol, puis des flammes) ; touché, tu as
    5 Brûlures.
 7. Le frapper jusqu'à la moitié de ses PV : « Le Roi des cendres s'énerve ! », il brille et va plus vite.
+
+## Étape 240 : la seconde phase du Roi des cendres (3 attaques de plus)
+
+**Ce qu'on a fait**
+- À la moitié de sa vie, le Roi des cendres s'énerve et gagne 3 attaques (le « Choc thermique » n'a pas été fait,
+  comme demandé) :
+  - **Marée de lave** : la salle est coupée en deux ; la moitié où tu te tiens **clignote en rouge 2 s**, puis se
+    couvre de **lave pendant 6 s** (dégâts et Brûlures toutes les 0,5 s). Il faut changer de côté ;
+  - **Geysers en spirale** : 16 petits cercles s'allument l'un après l'autre en **spirale** autour de lui, et une
+    **colonne de feu** jaillit de chacun. Il faut lire la spirale pour passer entre les geysers ;
+  - **Cœur en fusion** : il se couvre d'un **bouclier de basalte** (il ne subit presque plus de dégâts et ne
+    bouge plus) et appelle **3 Squelettes calcinés**. Seule l'**explosion d'un Squelette calciné** près de lui
+    brise le bouclier : il est alors **sonné 2 s**. S'il n'y a plus de squelette pendant 3 s, il en rappelle ;
+    le bouclier se fissure tout seul après 25 s (au cas où).
+- Ses « grandes » attaques (météores, marée, geysers, cœur) ont au moins 3 s entre elles, pour souffler.
+
+**Notions apprises**
+- **Réutiliser une classe** : chaque geyser est une `FrappeAuSol` (comme les météores) ; il ajoute seulement sa
+  colonne de feu, grâce à un nouveau crochet vide, `_pendant_l_effacement()`.
+- **Un rectangle vu de dessus** (`Rect2`) : la zone du sol de la salle ; on le coupe en deux en divisant sa
+  largeur (ou sa profondeur) par 2, et `has_point()` dit si quelqu'un est dedans.
+- **Une spirale** : un angle qui augmente (`cos` et `sin` donnent la direction) et une distance qui augmente
+  en même temps.
+- **Remplacer une fonction du parent pour un cas précis** : pendant le bouclier, le Roi remplace
+  `_multiplicateur_degats_recus()` (× 0,1) et `_poursuivre()` (vitesse nulle), puis appelle `super()` pour
+  garder tout le reste.
+- **« Demander » si une méthode existe** (`has_method("briser_bouclier")`) : l'explosion du squelette n'a pas
+  besoin de connaître le Roi ; tout ennemi qui aurait un bouclier à briser serait traité pareil.
+
+**Comment tester (éditeur Godot)**
+1. Fermer Godot avant de récupérer la mise à jour (nouveaux `class_name` : `GeyserFeu`, `MareeLave`), puis le
+   rouvrir.
+2. Lancer le jeu (F5), aller à la **salle d'essai**, ouvrir le **pupitre**, faire apparaître « Roi cendres ».
+3. Le frapper jusqu'à la moitié de ses PV : « ÉNERVÉ ! », puis presque tout de suite **« Cœur en fusion ! »** :
+   une coque sombre et orange l'entoure, « Bouclier de basalte » s'affiche, 3 Squelettes calcinés arrivent.
+4. Le frapper : « Protégé » et de tout petits dégâts. Il ne se déplace plus.
+5. Attirer un squelette tout près de lui et l'achever là : un disque orange, puis l'explosion :
+   **« Bouclier brisé ! »**, la coque disparaît et il est sonné. Le frapper : les dégâts sont normaux.
+6. Attendre la **Marée de lave** : la moitié de la salle où tu es clignote en rouge ; passer de l'autre côté
+   avant qu'elle devienne orange. Rester dedans : des dégâts et des Brûlures.
+7. Attendre les **Geysers en spirale** : des cercles s'allument en spirale autour de lui, puis des colonnes
+   de feu ; un geyser touché = dégâts + Brûlure.

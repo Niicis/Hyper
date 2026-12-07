@@ -78,7 +78,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] le boss du Volcan, le Roi des cendres : son modèle et ses 4 attaques (étape 239 : Marteau de forge
     et sa fissure de lave, Pluie de météores et ses rochers, Charge du titan qui l'assomme contre un mur,
     Souffle ardent) ;
-  - [ ] sa seconde phase : 3 attaques de plus (Marée de lave, Geysers en spirale, Cœur en fusion).
+  - [x] sa seconde phase : 3 attaques de plus (étape 240 : Marée de lave, Geysers en spirale, Cœur en fusion).
   (Étape 16 : 2 nouveaux objets, le mini-boss s'énerve, des emojis pour les sorts et objets.)
 - ~~Progression entre les parties : l'Essence (monnaie permanente) et la Collectionneuse (débloquer
   armes, sorts et objets).~~ (étape 15)

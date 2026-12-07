@@ -48,6 +48,12 @@ numero = 7
 date = "07/12/2026"
 resume = "• Coop (essai) : au doigt, toucher le champ du pseudo ouvre un clavier DANS le jeu (lettres, chiffres, Maj, Effacer, OK) à la place de la fenêtre du navigateur, qui pouvait rester bloquée."
 
+[sub_resource type="Resource" id="Resource_maj_8"]
+script = ExtResource("2_mise_a_jour")
+numero = 8
+date = "07/12/2026"
+resume = "• Coop (essai) : correctif d'un bug quand un joueur partait en salle puis qu'un autre quittait (le jeu se servait du chevalier de l'autre joueur alors qu'il avait déjà disparu). En revenant au hub, on revoit bien les autres."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8")])

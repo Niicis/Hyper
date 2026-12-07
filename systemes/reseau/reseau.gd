@@ -125,8 +125,8 @@ func _recevoir_position(lieu: Vector3, angle: float, vitesse: float, nom: String
 	if multiplayer.is_server() or not _dans_le_hub():
 		return
 	var id := multiplayer.get_remote_sender_id()
-	var coequipier := coequipiers.get(id) as Coequipier
-	if not is_instance_valid(coequipier):
+	var coequipier := _coequipier(id)
+	if coequipier == null:
 		coequipier = Coequipier.creer(get_tree().current_scene, lieu)
 		coequipiers[id] = coequipier
 	coequipier.recevoir(lieu, angle, vitesse, nom if not nom.is_empty() else "Joueur %d" % (id % 1000))
@@ -137,9 +137,19 @@ func _dans_le_hub() -> bool:
 	return scene != null and scene.scene_file_path == Jeu.SCENE_HUB
 
 
+# Le Coequipier de ce joueur, ou null. Il est effacé avec le hub quand on change de lieu :
+# on vérifie qu'il existe encore AVANT de s'en servir (un objet effacé fait planter le script).
+func _coequipier(id: int) -> Coequipier:
+	var objet: Variant = coequipiers.get(id)
+	if not is_instance_valid(objet):
+		coequipiers.erase(id)
+		return null
+	return objet as Coequipier
+
+
 func _quand_joueur_parti(id: int) -> void:
-	var coequipier := coequipiers.get(id) as Coequipier
-	if is_instance_valid(coequipier):
+	var coequipier := _coequipier(id)
+	if coequipier != null:
 		coequipier.queue_free()
 	coequipiers.erase(id)
 

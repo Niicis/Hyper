@@ -47,6 +47,13 @@ jobs:
       - name: Importer le projet (première ouverture par Godot)
         run: godot --headless --import || godot --headless --editor --quit
 
+      # Godot charge tous les scripts et construit le décor d'une salle de chaque monde :
+      # les erreurs (et les lignes « VERIF ») s'écrivent dans le journal de cette étape.
+      # Elle ne bloque jamais la publication (continue-on-error).
+      - name: Vérifier les scripts et le décor des salles
+        continue-on-error: true
+        run: timeout 300 godot --headless --script res://outils/tests/verifier_decor.gd
+
       - name: Exporter la version web
         run: |
           mkdir -v -p build/web

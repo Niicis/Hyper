@@ -25,6 +25,8 @@ var coequipiers: Dictionary = {}
 
 
 func _ready() -> void:
+	# On rejoint depuis le menu Pause : le jeu est alors en pause, mais le réseau doit continuer.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_charger()
 	multiplayer.connected_to_server.connect(_changer_etat.bind("Connecté !"))
 	multiplayer.connection_failed.connect(_changer_etat.bind("Connexion impossible"))

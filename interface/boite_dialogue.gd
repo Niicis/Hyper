@@ -44,7 +44,8 @@ func montrer(
 		# bind() : le bouton saura quel numéro de choix il est.
 		bouton.pressed.connect(_choisir.bind(i))
 		liste_choix.add_child(bouton)
-	get_tree().paused = true
+	if not Reseau.choix_sans_pause():
+		get_tree().paused = true
 	visible = true
 	if liste_choix.get_child_count() > 0:
 		(liste_choix.get_child(0) as Button).grab_focus.call_deferred()

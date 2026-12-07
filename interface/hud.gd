@@ -252,7 +252,10 @@ func _annoncer(texte: String, couleur: Color = COULEUR_ANNONCE) -> void:
 # --- Écran de choix : niveau, trésor, boutique ----------------------------------------
 
 func _quand_niveau_gagne(_niveau: int) -> void:
+	# (Coop : à terre, le niveau est gardé ; il sera proposé une fois relevé, voir Reseau.)
 	if joueur.est_mort:
+		if Reseau.en_coop():
+			niveaux_en_attente += 1
 		return
 	niveaux_en_attente += 1
 	if not choix_en_cours:
@@ -506,8 +509,10 @@ func _afficher_choix(
 	mode_choix = mode
 	offres_affichees = offres
 	choix_en_cours = true
-	# Pause : tout s'arrête, sauf ce HUD (réglé sur « Process > Mode : Always »).
-	get_tree().paused = true
+	# Pause : tout s'arrête, sauf ce HUD (réglé sur « Process > Mode : Always »). En coop, une fois
+	# la salle finie (coffres, personnages...), pas de pause : voir Reseau.choix_sans_pause().
+	if not Reseau.choix_sans_pause():
+		get_tree().paused = true
 	titre_niveau.text = titre
 	sous_titre_choix.text = sous_titre
 	# La boutique a un bouton « Partir » : on peut acheter plusieurs objets, ou aucun.
@@ -801,7 +806,8 @@ func _fermer_choix() -> void:
 	cartes_imposees = false
 	# D'autres niveaux (ou améliorations offertes, récompenses de boss) en attente ?
 	# On propose le choix suivant ; sinon le jeu reprend.
-	while _choix_en_attente() and not choix_en_cours:
+	# (Coop : à terre, les niveaux attendent qu'on soit relevé, voir Reseau._etre_releve.)
+	while _choix_en_attente() and not choix_en_cours and not (joueur.est_mort and Reseau.en_coop()):
 		if niveaux_en_attente > 0:
 			_proposer_niveau()
 		elif cadeaux_en_attente > 0:

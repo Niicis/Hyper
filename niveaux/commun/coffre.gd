@@ -33,6 +33,8 @@ var dialogue: BoiteDialogue = null
 
 
 func _ready() -> void:
+	# (Coop : les portails attendent que chacun ait ouvert ses coffres, voir Reseau.)
+	add_to_group(&"coffres")
 	interaction.interagi.connect(_ouvrir)
 	# Le vrai coffre 3D remplace les deux boîtes (gardées s'il ne s'est pas construit).
 	if modele != null and modele.construit:

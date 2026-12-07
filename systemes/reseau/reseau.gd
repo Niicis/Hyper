@@ -85,6 +85,10 @@ var roulait: bool = false
 var temps_apparence: float = 0.0
 # Vrai si le serveur nous a refusés (autre version) : le message reste affiché.
 var version_refusee: bool = false
+# Étape 319 : les portails attendent que chacun ait fini (coffres ouverts, menus fermés).
+# Serveur : identifiant -> occupé ? ; téléphone : les pseudos de ceux qu'on attend.
+var joueurs_occupes: Dictionary = {}
+var attendus: PackedStringArray = PackedStringArray()
 # Téléphone : les auras de notre héros déjà envoyées (chemins des statuts).
 var auras_envoyees: PackedStringArray = PackedStringArray()
 # Téléphone : les images des tirs des autres joueurs (identifiant du joueur -> {numéro -> image}) ;
@@ -177,6 +181,7 @@ func _serveur_joueur_arrive(id: int) -> void:
 func _serveur_joueur_parti(id: int) -> void:
 	print("SERVEUR joueur parti : ", id)
 	arrivees.erase(id)
+	joueurs_occupes.erase(id)
 	joueurs_en_pause.erase(id)
 	noms.erase(id)
 	_serveur_annoncer_hote()
@@ -196,6 +201,16 @@ func _definir_hote(id: int) -> void:
 
 func est_serveur() -> bool:
 	return multiplayer.multiplayer_peer is WebSocketMultiplayerPeer and multiplayer.is_server()
+
+
+# Coop (étape 319) : une fois la salle finie, les choix (coffres, personnages, boutique) ne mettent
+# personne en pause ; le héros de celui qui choisit reste juste immobile.
+func choix_sans_pause() -> bool:
+	if not est_connecte():
+		return false
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	var salle := partie.get("salle_actuelle") as Salle if partie != null else null
+	return salle != null and salle.est_terminee
 
 
 # Vrai pour le serveur comme pour un téléphone connecté : la partie se joue alors à plusieurs.
@@ -356,18 +371,19 @@ func _process(delta: float) -> void:
 	var mort: bool = joueur.get("est_mort") == true
 	var touchable: bool = joueur.has_method("peut_etre_touche") and joueur.call("peut_etre_touche")
 	_recevoir_position.rpc(joueur.global_position, joueur.rotation.y, vitesse, pseudo, _lieu(),
-		touchable, mort, get_tree().paused and not pause_imposee)
+		touchable, mort, get_tree().paused and not pause_imposee, _suis_occupe(mort))
 	if not mort:
 		_relever_les_allies(joueur, INTERVALLE_ENVOI)
 	if joueur is Joueur:
 		_envoyer_gestes(joueur as Joueur)
+		_appliquer_attente(joueur as Joueur)
 
 
 # Reçu des autres joueurs (renvoyé par le serveur). « unreliable_ordered » : rapide, et une
 # position perdue n'est pas grave, la suivante arrive aussitôt.
 @rpc("any_peer", "call_remote", "unreliable_ordered")
 func _recevoir_position(lieu: Vector3, angle: float, vitesse: float, nom: String, endroit: String,
-		touchable: bool, a_terre: bool, en_pause: bool) -> void:
+		touchable: bool, a_terre: bool, en_pause: bool, occupe: bool) -> void:
 	# On ne montre que les joueurs au même endroit que nous (hub, ou même salle de la partie).
 	if endroit != _lieu():
 		if multiplayer.is_server():
@@ -377,6 +393,7 @@ func _recevoir_position(lieu: Vector3, angle: float, vitesse: float, nom: String
 	if multiplayer.is_server():
 		_serveur_placer_doublure(id, lieu, angle, touchable, a_terre)
 		joueurs_en_pause[id] = en_pause
+		joueurs_occupes[id] = occupe
 		noms[id] = nom
 		return
 	var coequipier := _coequipier(id)
@@ -574,6 +591,12 @@ func _serveur_envoyer_ennemis() -> void:
 		if id in multiplayer.get_peers() and joueurs_en_pause[id]:
 			en_pause.append([id, str(noms.get(id, ""))])
 	_pause_equipe.rpc(en_pause)
+	# Ceux qui n'ont pas fini (coffre pas ouvert, menu ouvert) : les portails les attendent.
+	var occupes := PackedStringArray()
+	for id: int in joueurs_occupes.keys():
+		if id in multiplayer.get_peers() and joueurs_occupes[id]:
+			occupes.append(str(noms.get(id, "")) if not str(noms.get(id, "")).is_empty() else "un joueur")
+	_attente_portails.rpc(occupes)
 	var endroit := _lieu()
 	if not endroit.begins_with("partie"):
 		return
@@ -1021,6 +1044,56 @@ func _montrer_message_pause(texte: String) -> void:
 	message_pause.visible = not texte.is_empty()
 
 
+# A-t-on encore quelque chose à faire avant de partir : un menu ouvert (choix, boutique, dialogue)
+# ou, salle finie, un de nos coffres pas encore ouvert ? (À terre : on n'attend pas après nous.)
+func _suis_occupe(mort: bool) -> bool:
+	if mort:
+		return false
+	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
+	if hud != null and hud.ecran_niveau.visible:
+		return true
+	for boite in get_tree().root.find_children("*", "BoiteDialogue", true, false):
+		if (boite as CanvasItem).visible:
+			return true
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	var salle := partie.get("salle_actuelle") as Salle if partie != null else null
+	if salle == null or not salle.est_terminee:
+		return false
+	for coffre in get_tree().get_nodes_in_group(&"coffres"):
+		if salle.is_ancestor_of(coffre) and coffre.get("ouvert") == false:
+			return true
+	return false
+
+
+@rpc("authority", "call_remote", "unreliable_ordered")
+func _attente_portails(occupes: PackedStringArray) -> void:
+	attendus = occupes
+
+
+# Les portails de la salle restent éteints tant qu'on attend quelqu'un (et disent qui) ; et notre
+# héros reste immobile pendant un choix sans pause.
+func _appliquer_attente(joueur: Joueur) -> void:
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	var salle := partie.get("salle_actuelle") as Salle if partie != null else null
+	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
+	var en_menu := hud != null and hud.ecran_niveau.visible and not get_tree().paused
+	joueur.process_mode = Node.PROCESS_MODE_DISABLED if en_menu else Node.PROCESS_MODE_INHERIT
+	if salle == null:
+		return
+	for noeud in salle.find_children("*", "Portail", true, false):
+		var portail := noeud as Portail
+		if portail.franchi_deja:
+			continue
+		if not attendus.is_empty():
+			portail.actif = false
+			portail.set_meta(&"attente", true)
+			portail.etiquette.text = "%s\n(on attend : %s)" % [portail.texte, ", ".join(attendus)]
+		elif portail.has_meta(&"attente"):
+			portail.remove_meta(&"attente")
+			portail.actif = portail.temps_avant_actif <= 0.0
+			portail.etiquette.text = portail.texte
+
+
 # --- Téléphone : ce que les autres joueurs voient de notre héros ----------------------
 
 # Branché sur notre héros (un nouveau à chaque lieu) : ses attaques et ses sorts sont envoyés.
@@ -1306,6 +1379,10 @@ func _etre_releve() -> void:
 		joueur.modele_anime.est_mort = false
 		joueur.modele_anime.arreter_action()
 	_annoncer("Relevé !")
+	# Les niveaux gagnés pendant qu'on était à terre : on les choisit maintenant.
+	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
+	if hud != null and hud.niveaux_en_attente > 0 and not hud.choix_en_cours:
+		hud._proposer_niveau()
 
 
 @rpc("authority", "call_remote", "reliable")

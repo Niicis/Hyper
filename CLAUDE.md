@@ -506,6 +506,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Étape 318 : `Ennemi._au_sol_le_plus_proche(point)` (carte de navigation) pour poser une créature invoquée
   (Nécromancien, boss) : sans lui, elle pouvait naître dans un mur et tomber (salle bloquée, même en solo) ;
   `Reseau.partager_experience(montant)` pour toute expérience gagnée par un seul joueur (lot de la loterie).
+  Étape 319 : `Reseau.choix_sans_pause()` (coop + salle finie) : `Hud._afficher_choix` et `BoiteDialogue.montrer`
+  ne mettent alors pas en pause ; `Reseau._appliquer_attente()` immobilise le héros (process DISABLED) pendant
+  un tel choix et éteint les `Portail` de la salle tant que le serveur signale des joueurs occupés
+  (`_suis_occupe()` : menu ouvert ou coffre du groupe `coffres` pas `ouvert` ; envoyé avec la position ;
+  `_attente_portails`). À terre, `Hud._quand_niveau_gagne` garde le niveau (`niveaux_en_attente`), proposé par
+  `Reseau._etre_releve`.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

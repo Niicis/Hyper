@@ -219,6 +219,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   boss coupés sur les miroirs (étape 317).
 - [x] Partie complète avec deux robots « réalistes » (marche, coffres, personnages, portails, pause, relève) ;
   correctifs : invocations posées sur le sol, expérience de la loterie partagée (étape 318).
+- [x] Après le 3e essai : niveaux gardés à terre, pas de pause pour les coffres et personnages une fois la
+  salle finie, portails qui attendent tout le monde (étape 319).
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

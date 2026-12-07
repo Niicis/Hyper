@@ -1274,6 +1274,11 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
     ou choix de carte), **les ennemis s'arrêtent aussi** (remplace « le jeu continue pendant les choix »).
     Précisé après le 1er vrai test : **tout le monde est figé** (les autres joueurs ne peuvent plus bouger
     ni frapper), avec le message « En pause : <pseudo> ».
+    Révisé le 07/12/2026 (3e essai) : une fois la salle FINIE, les choix (coffres, personnages, boutique)
+    ne mettent plus personne en pause (le héros de celui qui choisit reste immobile) ; pendant un combat,
+    montées de niveau et menu Pause figent toujours tout le monde. Les PORTAILS attendent que chaque joueur
+    ait ouvert ses coffres et fermé ses menus (ils affichent « on attend : ... ») ; un joueur à terre n'est
+    pas attendu. Un joueur à terre garde les niveaux gagnés et les choisit une fois relevé.
 
 ---
 

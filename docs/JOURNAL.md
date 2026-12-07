@@ -4899,3 +4899,17 @@ le lot « niveaux » de la loterie ne faisait monter que celui qui tournait la r
   proche. Pratique pour poser une créature sans qu'elle naisse dans un mur.
 - **Un robot plus réaliste trouve plus de bugs** : les robots qui se téléportaient ne voyaient ni les
   portails, ni les obstacles, ni les invocations près des murs.
+
+## Étape 319 : choisir sans tout arrêter, et des portails qui attendent (coop)
+
+**Ce qu'on a fait** : un joueur à terre gardait mal les niveaux de l'équipe (il ne pouvait pas choisir) : ils
+sont maintenant gardés et proposés quand il est relevé. Une fois la salle finie, ouvrir un coffre ou parler
+à un personnage ne met plus tout le monde en pause. En échange, les portails restent éteints tant qu'un
+joueur n'a pas ouvert ses coffres ou a un menu ouvert, et ils disent qui on attend. Testé avec deux robots :
+le portail de A affiche « on attend : B » pendant que B ouvre son coffre, puis s'allume ; B, à terre, garde
+ses 2 niveaux et les choisit une fois relevé.
+
+**Notion apprise**
+- **Un mouchard pour comprendre un test** : quand un résultat surprend, on ajoute un message au moment exact
+  où la chose arrive (ici : « niveau gagné, à terre ? »). Il a montré que le jeu faisait bien son travail et
+  que c'était le test qui regardait trop tard.

@@ -35,6 +35,8 @@ var graine: int = 0
 # Serveur : identifiant du joueur -> sa doublure (JoueurDistant) ; numéro donné au prochain ennemi.
 var doublures: Dictionary = {}
 var prochain_id_ennemi: int = 0
+# Serveur : numéro réseau -> vrai ennemi (pour lui appliquer les coups des joueurs).
+var ennemis_par_id: Dictionary = {}
 # Téléphone : numéro d'ennemi -> son pantin (EnnemiDistant).
 var pantins: Dictionary = {}
 
@@ -283,12 +285,54 @@ func _serveur_envoyer_ennemis() -> void:
 		if not ennemi.has_meta(&"id_reseau"):
 			prochain_id_ennemi += 1
 			ennemi.set_meta(&"id_reseau", prochain_id_ennemi)
+			ennemis_par_id[prochain_id_ennemi] = ennemi
 		var vie := ennemi.points_de_vie
 		var part := vie.actuels / vie.maximum if vie != null and vie.maximum > 0.0 else 1.0
 		var v := ennemi.velocity
 		liste.append([ennemi.get_meta(&"id_reseau"), ennemi.scene_file_path, ennemi.global_position,
 			ennemi.rotation.y, Vector2(v.x, v.z).length(), part])
 	_etat_ennemis.rpc(endroit, liste)
+
+
+# Téléphone : un coup du joueur sur un pantin, envoyé au serveur (ses éléments par chemin de fichier).
+func envoyer_coup(id_ennemi: int, coup: Coup) -> void:
+	if not est_connecte():
+		return
+	var elements := PackedStringArray()
+	var cumuls := PackedInt32Array()
+	for element in coup.elements:
+		elements.append(element.resource_path)
+		cumuls.append(int(coup.cumuls_bonus.get(element, 0)))
+	_serveur_coup.rpc_id(1, id_ennemi, coup.degats, coup.recul, coup.direction, elements, cumuls,
+		coup.interrompt)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _serveur_coup(id_ennemi: int, degats: float, recul: float, direction: Vector3,
+		elements: PackedStringArray, cumuls: PackedInt32Array, interrompt: bool) -> void:
+	if not est_serveur():
+		return
+	var ennemi: Variant = ennemis_par_id.get(id_ennemi)
+	if not is_instance_valid(ennemi):
+		ennemis_par_id.erase(id_ennemi)
+		return
+	var vrai := ennemi as Ennemi
+	var coup := Coup.new()
+	var doublure: Variant = doublures.get(multiplayer.get_remote_sender_id())
+	coup.source = doublure as Node3D if is_instance_valid(doublure) else null
+	coup.degats = degats
+	coup.recul = recul
+	coup.direction = direction
+	# Comme un coup du joueur : il interrompt l'ennemi qui prépare ou porte son attaque.
+	var attaque_en_cours := vrai.etat == Ennemi.Etat.PREPARATION or vrai.etat == Ennemi.Etat.ACTIVE
+	coup.interrompt = interrompt or attaque_en_cours
+	for i in elements.size():
+		var element := load(elements[i]) as Element
+		if element != null:
+			coup.elements.append(element)
+			if cumuls[i] > 0:
+				coup.cumuls_bonus[element] = cumuls[i]
+	vrai.recevoir_coup(coup)
 
 
 # Appelé par la partie du serveur quand sa salle est finie : les téléphones finissent la leur.
@@ -313,7 +357,7 @@ func _etat_ennemis(endroit: String, liste: Array) -> void:
 		vus[id] = true
 		var pantin: Variant = pantins.get(id)
 		if not is_instance_valid(pantin):
-			pantin = EnnemiDistant.creer(salle, str(donnees[1]), donnees[2] as Vector3)
+			pantin = EnnemiDistant.creer(salle, id, str(donnees[1]), donnees[2] as Vector3)
 			pantins[id] = pantin
 		(pantin as EnnemiDistant).recevoir(donnees[2], float(donnees[3]), float(donnees[4]), float(donnees[5]))
 	# Ceux que le serveur n'envoie plus sont vaincus.

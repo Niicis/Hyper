@@ -2,8 +2,12 @@
 # Sur un TÉLÉPHONE en coop : le « pantin » d'un ennemi calculé par le serveur (PC B). Il ne pense
 # pas : il glisse vers les positions reçues (15 par seconde) et joue la marche de son modèle.
 # Il disparaît quand le serveur ne l'envoie plus (ennemi vaincu).
+# Comme le mannequin du hub, il est dans le groupe « ennemis » avec une forme solide : les coups du
+# joueur le trouvent, et recevoir_coup() les envoie au serveur, qui les applique au vrai ennemi.
 class_name EnnemiDistant
-extends Node3D
+extends StaticBody3D
+
+var id_reseau: int = 0
 
 var cible: Vector3 = Vector3.ZERO
 var angle_cible: float = 0.0
@@ -12,10 +16,12 @@ var anime: ModeleAnime = null
 var barre: MeshInstance3D = null
 
 
-static func creer(parent: Node, chemin_scene: String, lieu: Vector3) -> EnnemiDistant:
+static func creer(parent: Node, id: int, chemin_scene: String, lieu: Vector3) -> EnnemiDistant:
 	var pantin := EnnemiDistant.new()
-	pantin.name = "EnnemiDistant"
+	pantin.name = "EnnemiDistant%d" % id
+	pantin.id_reseau = id
 	pantin.cible = lieu
+	pantin.add_to_group(&"ennemis")
 	parent.add_child(pantin)
 	pantin.global_position = lieu
 	pantin._habiller(chemin_scene)
@@ -36,11 +42,15 @@ func _habiller(chemin_scene: String) -> void:
 		if corps != null:
 			var copie := corps.duplicate() as Node3D
 			add_child(copie)
+	# Sa forme solide (pour être touché par les coups et les projectiles du joueur).
+	var forme := modele_vrai.get_node_or_null(^"Collision") as Node3D
+	if forme != null:
+		add_child(forme.duplicate() as Node3D)
 	modele_vrai.free()
 	barre = MeshInstance3D.new()
-	var forme := QuadMesh.new()
-	forme.size = Vector2(1.0, 0.08)
-	barre.mesh = forme
+	var plaque := QuadMesh.new()
+	plaque.size = Vector2(1.0, 0.08)
+	barre.mesh = plaque
 	var materiau := StandardMaterial3D.new()
 	materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	materiau.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
@@ -57,6 +67,20 @@ func recevoir(lieu: Vector3, angle: float, nouvelle_vitesse: float, part_de_vie:
 	vitesse = nouvelle_vitesse
 	if barre != null:
 		barre.scale.x = maxf(part_de_vie, 0.01)
+
+
+# Un coup du joueur : on l'affiche tout de suite (chiffre, micro-pause) et on l'envoie au serveur.
+func recevoir_coup(coup: Coup) -> void:
+	if coup.degats > 0.0:
+		ChiffreDegats.afficher(self, coup.degats, Color.WHITE)
+	if coup.source is Joueur:
+		Ressenti.quand_coup_porte(coup)
+		(coup.source as Joueur).combat.compter_coup_pour_la_speciale(coup)
+	Reseau.envoyer_coup(id_reseau, coup)
+
+
+func peut_etre_touche() -> bool:
+	return true
 
 
 func _process(delta: float) -> void:

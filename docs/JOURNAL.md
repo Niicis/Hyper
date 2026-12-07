@@ -4379,3 +4379,18 @@ le téléphone montre des « pantins » qui imitent les vrais.
   démarre pas), puis on la jette (`free()`).
 - **Un numéro par ennemi** : pour savoir quel pantin bouger, chaque ennemi reçoit un numéro réseau
   (`set_meta`). Un ennemi qui n'est plus envoyé a été vaincu : son pantin disparaît.
+
+## Étape 232 : nos coups touchent les ennemis du serveur (coop)
+
+**Ce qu'on a fait** : le pantin d'un ennemi est maintenant « solide » et dans le groupe `ennemis`, comme le
+mannequin du hub : l'épée, les sorts et les projectiles le trouvent. Quand il reçoit un coup, il affiche
+le chiffre de dégâts tout de suite, puis envoie le coup au serveur ; le serveur le rejoue sur le vrai
+ennemi. Quand il n'y a plus d'ennemis, la salle se termine chez tout le monde.
+
+**Notions apprises**
+- **Réutiliser un modèle qui marche** : le mannequin du hub prouvait déjà qu'une cible qui n'est pas un
+  `Ennemi` peut être frappée, si elle a `recevoir_coup()`. Le pantin fait pareil.
+- **Envoyer une ressource par le réseau** : on n'envoie pas l'objet `Element` lui-même, mais le chemin de
+  son fichier (`resource_path`) ; le serveur le recharge avec `load()`.
+- **Réponse immédiate** : le chiffre de dégâts s'affiche sans attendre le serveur, pour que le jeu reste
+  vif même avec un peu de délai sur internet.

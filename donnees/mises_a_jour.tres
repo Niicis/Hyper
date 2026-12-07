@@ -81,6 +81,12 @@ numero = 11
 date = "07/12/2026"
 resume = "• Coop (essai) : les MÊMES ennemis pour tous ! En coop, c'est le serveur (le PC B) qui fait apparaître et commande les ennemis ; chaque téléphone les montre au même endroit, avec leur barre de vie, et ils viennent vers vous. Pour l'instant, on ne peut pas encore les frapper et ils ne font pas encore de dégâts (prochaines étapes). M le Maudit ne vient pas en coop pour le moment."
 
+[sub_resource type="Resource" id="Resource_maj_12"]
+script = ExtResource("2_mise_a_jour")
+numero = 12
+date = "07/12/2026"
+resume = "• Coop (essai) : vos coups touchent les ennemis ! Chaque coup (épée, sort, projectile) est envoyé au serveur, qui retire la vie au vrai ennemi : tout le monde le voit perdre sa vie et disparaître. Quand tous les ennemis de la salle sont vaincus, la salle se termine pour tout le monde et les portes apparaissent. Les ennemis ne vous font pas encore de dégâts."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12")])

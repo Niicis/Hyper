@@ -427,6 +427,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   → pantins `EnnemiDistant` (`acteurs/ennemis/ennemi_distant.gd`, `Reseau.pantins`) ; fin de salle :
   `Reseau.serveur_salle_terminee()` → `Salle.terminer_a_distance()`. M le Maudit coupé en coop
   (`Reseau.en_coop()`).
+  Étape 232 : `EnnemiDistant` est un `StaticBody3D` du groupe `ennemis` (comme le mannequin) avec la forme
+  `Collision` du vrai ; son `recevoir_coup()` affiche le chiffre puis `Reseau.envoyer_coup(id, coup)` →
+  `_serveur_coup` refait un `Coup` (source = doublure, éléments par chemin de fichier) sur le vrai ennemi
+  (`Reseau.ennemis_par_id`). Les bonus du joueur lus via `coup.source is Joueur` ne comptent pas encore.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

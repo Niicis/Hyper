@@ -318,3 +318,17 @@ repeindre('barbare_texture.png', 'barbare_cendres_texture.png', {
     (3, 2): ((0.08, 0.06, 0.06), (0.24, 0.19, 0.18)),   # jambes -> cendre sombre
     (7, 2): ((0.55, 0.08, 0.02), (1.00, 0.42, 0.06)),   # bandes des bras -> lave
 })
+
+# La tenue Ninja de l'ombre (étape 242) : le voleur à capuche en bleu nuit presque noir, bandes
+# rouges aux bras (comme son écharpe), cuir et bottes noirs, boucle d'acier.
+repeindre('voleur_texture.png', 'voleur_ninja_texture.png', {
+    (1, 1): ((0.04, 0.05, 0.09), (0.17, 0.19, 0.30)),   # capuche -> bleu nuit
+    (0, 1): ((0.06, 0.07, 0.11), (0.22, 0.24, 0.34)),   # tunique -> bleu nuit plus clair
+    (5, 2): ((0.35, 0.03, 0.05), (0.80, 0.10, 0.12)),   # bandes des bras -> rouge
+    (5, 0): ((0.05, 0.04, 0.05), (0.18, 0.15, 0.17)),   # cuir -> noir
+    (6, 0): ((0.05, 0.04, 0.05), (0.18, 0.15, 0.17)),
+    (3, 0): ((0.35, 0.37, 0.42), (0.80, 0.82, 0.88)),   # boucle -> acier
+    (3, 2): ((0.05, 0.06, 0.10), (0.18, 0.20, 0.30)),   # jambes -> bleu nuit
+    (7, 1): ((0.03, 0.03, 0.04), (0.12, 0.12, 0.15)),   # bottes -> noires
+    (1, 0): ((0.03, 0.03, 0.04), (0.12, 0.11, 0.13)),   # cheveux -> noirs
+})

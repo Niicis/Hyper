@@ -1,24 +1,86 @@
 [gd_scene format=3 uid="uid://blirqbutk532b"]
 
-[ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_projectile"]
+[ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_script"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
 radius = 0.3
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
-albedo_color = Color(1, 0.55, 0.2, 1)
-metallic = 0.6
-roughness = 0.35
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_acier"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(1, 0.6, 0.25, 1)
+roughness = 0.45
 emission_enabled = true
 emission = Color(1, 0.4, 0.05, 1)
 emission_energy_multiplier = 2.0
 
-[sub_resource type="BoxMesh" id="BoxMesh_branche"]
-material = SubResource("StandardMaterial3D_metal")
-size = Vector3(0.55, 0.04, 0.12)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_moyeu"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.3, 0.1, 0.05, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trou"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.05, 0.05, 0.07, 1)
+roughness = 0.45
+
+[sub_resource type="PrismMesh" id="PrismMesh_lame"]
+material = SubResource("StandardMaterial3D_acier")
+left_to_right = 0.2
+size = Vector3(0.165, 0.264, 0.0385)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_moyeu"]
+material = SubResource("StandardMaterial3D_moyeu")
+top_radius = 0.0825
+bottom_radius = 0.0825
+height = 0.05500000000000001
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trou"]
+material = SubResource("StandardMaterial3D_trou")
+top_radius = 0.033
+bottom_radius = 0.033
+height = 0.06160000000000001
+radial_segments = 8
+rings = 1
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trainee"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_trainee"]
+material = SubResource("StandardMaterial3D_trainee")
+size = Vector2(0.16, 0.16)
+
+[sub_resource type="Curve" id="Curve_trainee"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_trainee"]
+offsets = PackedFloat32Array(0.00, 0.50, 1.00)
+colors = PackedColorArray(1.0, 0.95, 0.6, 1.0, 1.0, 0.5, 0.12, 0.85, 0.6, 0.15, 0.05, 0.0)
 
 [node name="ShurikenExplosif" type="Area3D"]
-script = ExtResource("1_projectile")
+script = ExtResource("1_script")
 rotation_forme = 900.0
 
 [node name="Zone" type="CollisionShape3D" parent="."]
@@ -26,11 +88,49 @@ shape = SubResource("SphereShape3D_zone")
 
 [node name="Forme" type="Node3D" parent="."]
 
-[node name="Branche1" type="MeshInstance3D" parent="Forme"]
+[node name="Lame1" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.1705)
 cast_shadow = 0
-mesh = SubResource("BoxMesh_branche")
+mesh = SubResource("PrismMesh_lame")
 
-[node name="Branche2" type="MeshInstance3D" parent="Forme"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+[node name="Lame2" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, -0.1705, 0, 0)
 cast_shadow = 0
-mesh = SubResource("BoxMesh_branche")
+mesh = SubResource("PrismMesh_lame")
+
+[node name="Lame3" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(-1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0.1705)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_lame")
+
+[node name="Lame4" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, 0.1705, 0, 0)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_lame")
+
+[node name="Moyeu" type="MeshInstance3D" parent="Forme"]
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_moyeu")
+
+[node name="Trou" type="MeshInstance3D" parent="Forme"]
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_trou")
+
+[node name="Trainee" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 22
+lifetime = 0.32
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_trainee")
+emission_shape = 1
+emission_sphere_radius = 0.132
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -2.5, 0)
+initial_velocity_min = 0.4
+initial_velocity_max = 1.0
+scale_amount_min = 0.6
+scale_amount_max = 1.0
+scale_amount_curve = SubResource("Curve_trainee")
+color_ramp = SubResource("Gradient_trainee")

@@ -19,6 +19,8 @@ signal niveau_gagne(niveau: int)
 @export var niveau_debut_croissance: int = 13
 ## ... de cette part en plus, qui se cumule à chaque niveau (0,1 : × 1,1, puis × 1,21...).
 @export var croissance_par_niveau: float = 0.1
+## Points de vie maximum gagnés à chaque nouveau niveau (rendus tout de suite).
+@export var vie_par_niveau: float = 5.0
 
 var niveau: int = 1
 var actuelle: float = 0.0
@@ -45,5 +47,19 @@ func gagner(montant: float) -> void:
 	while actuelle >= necessaire():
 		actuelle -= necessaire()
 		niveau += 1
+		_gagner_la_vie_du_niveau()
 		niveau_gagne.emit(niveau)
 	experience_changee.emit(actuelle, necessaire(), niveau)
+
+
+# Chaque niveau rend le joueur plus solide (demande du 08/12/2026) : + vie_par_niveau PV
+# maximum, et autant de PV rendus (pas rendus sous l'anti-soin de M le Maudit).
+func _gagner_la_vie_du_niveau() -> void:
+	var joueur := get_parent() as Joueur
+	if joueur == null or vie_par_niveau <= 0.0:
+		return
+	var vie := joueur.points_de_vie
+	vie.maximum += vie_par_niveau
+	if joueur.soigner(vie_par_niveau) <= 0.0:
+		# Pas de soin : on prévient quand même la plaque que le maximum a changé.
+		vie.points_changes.emit(vie.actuels, vie.maximum)

@@ -107,6 +107,10 @@ const RAYON_CIBLE: float = 0.4
 @export var avancee: float = 0.0
 ## Vitesse de déplacement autorisée pendant l'attaque (0 = immobile, 1 = normale).
 @export_range(0.0, 1.0) var facteur_deplacement: float = 0.2
+## Si coché (joueur) : pendant le coup (phase active), le héros fait un SAUT PÉRILLEUX vers
+## l'arrière (un tour complet en l'air). Avec une « Avancee » négative, il recule en même temps
+## (ex. le Parchemin explosif de l'arme de jet).
+@export var saut_perilleux: bool = false
 
 @export_group("Traversée")
 ## Si coché : pendant la préparation, le joueur ROULE à travers l'ennemi le plus proche devant lui

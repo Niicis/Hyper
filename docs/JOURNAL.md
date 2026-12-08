@@ -4970,3 +4970,46 @@ clair, au lieu de jouer une partie un peu différente des téléphones.
 6. **Buddy** : en partie, une fois le niveau neutre 7 atteint, choisir « ⭐ Neutre » : la carte « Buddy ! » est
    dans les 3 cartes. Ne pas la prendre : au choix neutre suivant, elle peut revenir ou non (hasard).
 7. **PV des boss** : dans la salle d'essai, faire apparaître le Vampire (5 616 PV) et le Roi des cendres (6 720).
+
+## Étape 242 : +5 PV par niveau, Parchemin explosif, arme de jet redessinée, tenue Ninja
+
+**Ce qu'on a fait**
+- **Montée de niveau** : à chaque niveau, le héros gagne **+5 PV maximum** et récupère ces 5 PV.
+- **Parchemin explosif**, nouvelle spéciale de l'arme de jet (au choix chez le maître d'armes, à la place du
+  Piège) : le héros lance un parchemin devant lui et fait **en même temps un saut périlleux arrière**. Le
+  parchemin s'accroche au **premier ennemi** touché, ou tombe **au sol au bout de 5 m**. Un cercle au sol se
+  remplit pendant **2 secondes**, puis tout explose (rayon **1,5 m**, 91 dégâts). Recharge : **10 s**.
+- **Arme de jet redessinée** : shurikens à 4 lames, kunai avec poignée enroulée et anneau, shuriken géant à
+  anneau rouge, kunai explosif avec un papier-sceau, traînées d'air ou d'étincelles, piège = kunai planté dans
+  un cercle. Le héros tient maintenant un **kunai** dans la main.
+- **Tenue « Ninja de l'ombre »** chez Zango (Sapologie) : le voleur à capuche du kit, repeint en bleu nuit, avec
+  un **masque sur la bouche** et une **longue écharpe rouge** à deux pans qui **flotte** derrière lui (1,5 fois
+  la longueur des capes des autres modèles).
+
+**Notions apprises**
+- **L'héritage** : `ParcheminExplosif extends Projectile` reprend tout ce que sait un projectile (voler, toucher,
+  exploser, disparaître) et ne change que ce qui est nouveau : s'accrocher puis attendre 2 s.
+- **Un ruban simulé** : l'écharpe est une chaîne de 12 morceaux. À chaque image, chaque morceau se rapproche
+  de la place qu'il « voudrait » (derrière le morceau d'avant, un peu vers le bas, avec une ondulation), sans
+  changer de longueur. Comme ces places sont calculées dans le monde, l'écharpe traîne quand le héros court.
+  On la dessine avec un `ImmediateMesh` (des triangles refaits à chaque image).
+- **Lancer des rayons** pour fabriquer le masque : depuis l'intérieur de la tête, le script lance des rayons
+  vers l'avant et regarde où ils sortent du visage ; le masque suit ainsi exactement la forme du visage, avec
+  un petit écart.
+- **Un angle négatif** : la roulade fait tourner le modèle vers l'avant (angle positif) ; le saut périlleux
+  utilise la même fonction avec un angle négatif (vers l'arrière), plus une petite levée (un arc de sinus).
+- **Un chemin de scène dans une fiche** : `objets_des_armes` pouvait seulement montrer/cacher un objet du
+  modèle ; il accepte maintenant aussi le chemin d'une scène (`res://...`), accrochée à la main au besoin.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot**, faire le Pull dans GitHub Desktop, puis rouvrir le projet (deux nouvelles classes :
+   `ParcheminExplosif`, `EcharpeFlottante`). Laisser Godot importer les nouveaux fichiers.
+2. **Tenue Ninja** : lancer le jeu (F5), aller voir **Zango** → **✨ Sapologie** → choisir **🌑 Ninja de
+   l'ombre**. Le héros a une capuche, un masque et une écharpe rouge. Courir : l'écharpe flotte derrière lui.
+3. **Kunai en main** : chez le **maître d'armes**, choisir l'**arme de jet** : le héros tient un kunai.
+4. **Parchemin explosif** : chez le maître d'armes (arme de jet), choisir la spéciale **📜 Parchemin
+   explosif**. Aller dans la **salle d'essai** (ou une partie), viser un ennemi et appuyer sur Spéciale : le
+   héros fait un saut périlleux arrière, le parchemin se colle à l'ennemi, le cercle se remplit et clignote,
+   puis explosion 2 s plus tard. Sans ennemi devant : le parchemin tombe au sol à 5 m et explose aussi.
+5. **+5 PV** : en partie, monter d'un niveau : le maximum de la barre de vie gagne 5 (100 → 105).
+6. **Lexique** (menu Pause) : nouvelle entrée « L'arme de jet » ; « Niveaux » parle des +5 PV.

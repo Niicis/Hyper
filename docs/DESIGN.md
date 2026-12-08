@@ -112,7 +112,8 @@ appuyé juste après, il coupe la fin du coup (réglage « Spéciale coupe combo
   Les bonus « recharge » réduisent le nombre de coups (arrondi au-dessus).
 - La Potion est prête en début de partie. « Potion prête ! » s'affiche quand elle se recharge ; appuyer
   trop tôt affiche « Encore N coups ». Au tactile, le bouton Spéciale affiche le nombre de coups qui manquent.
-- La Potion est disponible **dès le départ** (pas de déblocage). L'arme de jet n'a pour l'instant que son Piège.
+- La Potion est disponible **dès le départ** (pas de déblocage). L'arme de jet a deux spéciales : le Piège
+  (de base) et le **Parchemin explosif** (étape 242), lui aussi disponible dès le départ.
 - Données : `SpecialeArme` (`donnees/armes/epee/potion.tres`), liste `Arme.speciales`.
 
 ### Deuxième arme : l'arme de jet (`donnees/armes/jet.tres`)
@@ -124,12 +125,26 @@ Une arme à distance : shurikens et kunai lancés dans la direction où l'on reg
 | Combo 3 | Shuriken géant | 18 | Plus lent, **traverse** les ennemis (touche chacun une fois) |
 | Chargée | Kunai explosif | 28 | Un kunai qui **explose** à l'impact (rayon 2,5 m) |
 | Spéciale | Piège à kunai | 35 | Posé au sol ; explose (2,6 m) quand un ennemi entre dans son cercle ; recharge 5 s |
+| Spéciale (au choix) | Parchemin explosif | 91 | Voir plus bas ; recharge 10 s |
 
 Coups à débloquer : **Éventail** (30 utilisations : 5 shurikens en large éventail), **Kunai perforant**
 (80 : très rapide, longue portée, traverse), **Salve** (150 : 5 kunai serrés droit devant),
 **Shuriken explosif** (250 : explose à l'impact). Une utilisation = un lancer dont au moins un
 projectile touche un ennemi. Les pièges disparaissent au bout de 20 s, ou quand on change de salle.
 Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la portée de tir.
+
+**Parchemin explosif (étape 242, demande du 08/12/2026)** : 2e spéciale de l'arme de jet, choisie chez le
+maître d'armes. Le héros lance devant lui un parchemin qui **s'accroche au premier ennemi touché**, ou **tombe
+au sol au bout de 5 m** (ou contre un mur). En même temps, le héros fait un **saut périlleux arrière** (il recule
+d'environ 1,5 m ; seulement l'allure : pas d'invulnérabilité). Le parchemin **explose 2 secondes après s'être
+accroché** (rayon **1,5 m**, 91 dégâts, flammes) ; un cercle au sol se remplit et clignote pour annoncer
+l'explosion. Si l'ennemi meurt avant, le parchemin tombe au sol et explose quand même. Recharge **10 s**.
+Les parchemins disparaissent au changement de salle (groupe des pièges).
+
+**Allure des armes de jet (étape 242)** : shurikens à 4 lames avec un trou au milieu, kunai avec poignée
+enroulée et anneau, shuriken géant à anneau rouge, kunai explosif avec un papier-sceau, traînées d'air ou
+d'étincelles, piège = kunai planté la pointe en bas dans un cercle. Le héros tient un **kunai** en main
+(au lieu de rien) quand l'arme de jet est équipée.
 
 ### Maîtrise des armes (progression permanente)
 - Chaque arme compte ses **utilisations** : une attaque (combo, chargée ou spéciale) qui touche
@@ -362,7 +377,11 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🪶 Nomade des sables | sable, terre cuite, turquoise, laiton | casque + **longue plume turquoise**, **sans cape**, bouclier carré |
   | ⚔ Légionnaire de bronze | bronze, tabard crème, cape cramoisie | casque + **crête rouge**, cape, grand bouclier carré |
   | 🌙 Prince de la nuit | acier bleu nuit, cape violette, argent | **tête nue** (cheveux sombres) + **couronne d'argent**, cape, bouclier à pointes |
+  | 🌑 Ninja de l'ombre (étape 242) | bleu nuit, cuir sombre, écharpe rouge | **capuche** + **masque sur la bouche**, **longue écharpe rouge qui flotte** derrière lui (1,5 × la cape des autres), sans cape ni bouclier, dague (épée) ou kunai (jet) |
 
+  Le Ninja (demande du 08/12/2026) n'est pas un chevalier : c'est le **voleur à capuche** du même kit (même
+  squelette, mêmes animations), repeint, avec un masque construit pour suivre la forme du visage et une écharpe
+  à deux pans animée en code (elle traîne derrière quand il court).
   Le noir à cape rouge reste au Frère de sang. Les tenues ne changent **rien au jeu** (seulement l'allure).
   Fichiers : `Tenue` (`donnees/tenues/*.tres`), catalogue `donnees/tenues/catalogue.tres` (ordre de la page).
 
@@ -435,6 +454,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   de plusieurs salles, au jalon 2).
 
 ### Expérience et niveaux
+- **+5 PV maximum à chaque niveau** (étape 242, demande du 08/12/2026) : le maximum monte de 5 et le héros
+  récupère ces 5 PV (`Experience.vie_par_niveau`).
 - Chaque ennemi vaincu rapporte **10 points d'expérience** à celui qui l'a terminé (dégâts de brûlure compris).
 - Niveau 2 à 20 points, puis 40, 60… de plus à chaque niveau (environ 6 niveaux par partie au début du projet).
 - **Courbe longue (étape 232, demande du 07/12/2026)** : pareille jusqu'au niveau 13 (20 × niveau), puis chaque

@@ -20,6 +20,8 @@ extends Resource
 @export var objets_caches: PackedStringArray = []
 ## L'objet tenu selon l'arme du héros : { identifiant de l'arme : nom de l'objet }.
 ## Les objets de cette liste qui ne vont pas avec l'arme du moment sont cachés.
+## Le nom peut aussi être le chemin d'une scène (« res://... ») : elle est accrochée à la main
+## droite (ex. le kunai de l'arme de jet : res://modeles/armes/kunai_en_main.tscn).
 @export var objets_des_armes: Dictionary = {}
 ## Le moment où le coup porte dans les animations d'attaque (0,4 = aux 40 % de l'animation) :
 ## sert à caler l'animation sur le moment où l'attaque touche vraiment.

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Tenue" format=3 uid="uid://b2w3l0fjtohdd"]
+
+[ext_resource type="Script" uid="uid://dj4mwusgr5ms8" path="res://systemes/visuel/tenue.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://b2kfiu1x25212" path="res://donnees/modeles/ninja.tres" id="2_modele"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Ninja de l'ombre"
+icone = "🌑"
+description = "Capuche bleu nuit, le bas du visage masqué ; une longue écharpe rouge flotte derrière lui. Un couteau à la place de l'épée, un kunai avec l'arme de jet."
+modele = ExtResource("2_modele")

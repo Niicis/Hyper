@@ -163,6 +163,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Réglages du 07/12/2026 (6) (étape 241) : Tourbillon de hache du Boss des Ruines (puis tournis), PV du
     Vampire +30 % et du Roi des cendres +40 %, vie des ennemis × 2 à deux en coop, Surcharge 2 et 3 +15 % / +30 %
     de dégâts, Potion 1 min 30, Allonge (combo 30 % plus loin), carte Buddy proposée d'office au niveau neutre 7.
+  - [x] Lot du 08/12/2026 (étape 242) : +5 PV par montée de niveau, spéciale Parchemin explosif de l'arme de
+    jet (saut périlleux arrière), projectiles de l'arme de jet redessinés et kunai tenu en main, tenue Ninja de
+    l'ombre (masque, longue écharpe qui flotte). 6 nouveaux coups de l'arme de jet proposés (à choisir).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

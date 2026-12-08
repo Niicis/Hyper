@@ -301,3 +301,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   revenu au hub.
 - **Coop : ennemis « dehors et invincibles »** : cause trouvée et corrigée à l'étape 314 (les doublures des
   joueurs déclenchaient les portails du serveur). Le filet de sécurité de l'étape 313 reste en place.
+- **Parchemin explosif (étape 242)** : en coop, les coéquipiers voient le parchemin et l'explosion, mais pas
+  le saut périlleux du héros qui le lance (il recule simplement). Le saut ne rend pas invulnérable : à
+  décider en jouant (et les 91 dégâts sont à régler).
+- **Ninja (étape 242)** : l'écharpe est simulée en code ; vérifier qu'elle ne traverse pas trop le corps dans
+  certaines animations (roulade, attaques).

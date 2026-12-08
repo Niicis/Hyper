@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cvam3qmge6ts6"]
+
+[ext_resource type="PackedScene" uid="uid://04enlxbpycml" path="res://modeles/tenues/masque_ninja.glb" id="1_masque"]
+[ext_resource type="Script" uid="uid://cgx6a82bvs6i5" path="res://systemes/visuel/echarpe_flottante.gd" id="2_echarpe"]
+
+[node name="Ninja" type="Node3D"]
+
+[node name="Masque" parent="." instance=ExtResource("1_masque")]
+
+[node name="PanLong" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.03, -0.47)
+script = ExtResource("2_echarpe")
+
+[node name="PanCourt" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.03, -0.47)
+script = ExtResource("2_echarpe")
+longueur = 1.2
+largeur_depart = 0.18
+largeur_bout = 0.13
+phase = 1.7
+souplesse = 11.0

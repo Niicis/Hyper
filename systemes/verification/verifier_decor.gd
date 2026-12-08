@@ -166,9 +166,15 @@ func _verifier_tenues() -> void:
 		var fiche: Resource = tenue.get("modele")
 		var texture := str(fiche.get("texture"))
 		var ornement := str(fiche.get("objet_tete"))
+		# Les objets d'arme faits d'une scène (le kunai de l'arme de jet, étape 242).
+		var objets_ok := true
+		var objets: Dictionary = fiche.get("objets_des_armes")
+		for objet: Variant in objets.values():
+			if str(objet).begins_with("res://") and load(str(objet)) == null:
+				objets_ok = false
 		printerr(
 			"VERIF tenue ", tenue.get("nom"), " : texture ",
 			texture.is_empty() or load(texture) != null, ", ornement ",
-			ornement.is_empty() or load(ornement) != null
+			ornement.is_empty() or load(ornement) != null, ", objets d'arme ", objets_ok
 		)
 

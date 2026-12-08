@@ -555,6 +555,15 @@ func _frapper_les_ennemis_marques(element: Element) -> void:
 		)
 
 
+# Le saut périlleux du coup en cours (réglage « Saut Perilleux » de l'attaque, ex. le Parchemin
+# explosif) : de 0 (il commence) à 1 (il retombe), ou -1 s'il n'y en a pas en ce moment.
+# Lu par le joueur pour faire tourner son modèle.
+func avancee_saut_perilleux() -> float:
+	if etat != Etat.ACTIVE or attaque_en_cours == null or not attaque_en_cours.saut_perilleux:
+		return -1.0
+	return _progression(attaque_en_cours.duree_active)
+
+
 # De 0 (vient d'être lancée) à 1 (prête) : la recharge de l'attaque spéciale, pour l'affichage.
 func progression_recharge_speciale() -> float:
 	if arme == null:

@@ -8,5 +8,6 @@ fichier = "res://modeles/kaykit/chevalier.glb"
 echelle = 0.82
 objets_caches = PackedStringArray("1H_Sword_Offhand", "2H_Sword", "Badge_Shield", "Rectangle_Shield", "Spike_Shield")
 objets_des_armes = {
-"epee": "1H_Sword"
+"epee": "1H_Sword",
+"jet": "res://modeles/armes/kunai_en_main.tscn"
 }

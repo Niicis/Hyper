@@ -95,7 +95,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   fiche `donnees/modeles/chevalier_*.tres`), `CatalogueTenues` (`donnees/tenues/catalogue.tres`, `portee()`),
   choix sauvé dans `Options.tenue` (chemin ; signal `Options.tenue_changee` → `Joueur._changer_de_tenue()`,
   `Joueur.modele_de_base`). Ornements : `outils/modeles/construire_tenues.py` → `modeles/tenues/*.glb`
-  (repère de l'os `head`) ; couleurs : `repeindre_textures.py`. Vérifiées par `verifier_decor.gd`. `Attaque.categorie` (ex. &"eau") et
+  (repère de l'os `head`) ; couleurs : `repeindre_textures.py`. Vérifiées par `verifier_decor.gd`.
+  Tenue Ninja (étape 242) : `donnees/modeles/ninja.tres` = voleur à capuche (`voleur_capuche.glb`, même squelette),
+  `objet_tete` = `modeles/tenues/ninja.tscn` (masque `masque_ninja()` de `construire_tenues.py`, fait par lancer de
+  rayons sur la tête du voleur, + 2 `EcharpeFlottante` = ruban simulé en code, `systemes/visuel/echarpe_flottante.gd`). `Attaque.categorie` (ex. &"eau") et
   `Joueur.multiplicateurs_categories` / `multiplicateurs_statuts` (`AmeliorationDegats`) ; `Coup.numero`.
 - Salles spéciales : `TypeSalle.chance_speciale` + liste `Partie.types_speciaux` (`_ajouter_salles_speciales`) :
   coffre-fort de Midas (`nombre_coffres`, `coffre_en_plus` = `coffre_midas.tscn`, coffre avec `tout_proposer`),
@@ -201,6 +204,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`remplace` = la carte de l'Estoc, `statut_joueur`, `duree_zone`, `rayon_poussee` ; « potion »).
   Prérequis : `Bonus._prises_de()` compte aussi `bonus_remplace()` ; texte via `nom_dans_prerequis()`.
   `Statut.soin_par_seconde` (Régénération, soin par `Statuts._soigner_porteur()`) ; Célérité = `facteur_vitesse`.
+  Parchemin explosif (étape 242, 2e spéciale du jet, `donnees/armes/jet/parchemin_explosif.tres`) :
+  `ParcheminExplosif extends Projectile` (`acteurs/projectiles/parchemin_explosif.gd`, groupe `pieges` : s'accroche
+  au 1er ennemi ou tombe au sol en fin de portée, explose après `delai_explosion`) ; saut périlleux arrière =
+  `Attaque.saut_perilleux` → `CombatJoueur.avancee_saut_perilleux()` (-1 si aucun) → `Joueur._animer_modele()` →
+  `ModeleAnime.pivoter_en_avant(-TAU * avancee, hauteur, levee)` (pas montré aux coéquipiers en coop).
+  Montée de niveau : `Experience.vie_par_niveau` (+5 PV max et rendus, `_gagner_la_vie_du_niveau()`).
   Un coup à 0 dégât n'affiche pas de chiffre (`Ennemi.recevoir_coup`).
 - Les ressources (`epee.tres`, attaques des ennemis) sont partagées entre toutes les instances :
   le joueur travaille sur une copie de son arme (`Arme.copier()`, appelée dans `combat_joueur.gd`).
@@ -543,6 +552,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `ModeleAnime.creer(parent, fiche)` (null si pas de fichier : garder la capsule) : `mettre_a_jour(delta,
   vitesse)`, `jouer_action(nom, duree, prioritaire)`, `jouer_attaque(attaque, vitesse_attaque)`,
   `mourir()`, `voiler(couleur)` (material_overlay), `montrer_objets(identifiant_arme)`.
+  `objets_des_armes` accepte aussi un chemin de scène `res://...` (étape 242 : `modeles/armes/kunai_en_main.tscn`),
+  accrochée à la main droite au 1er besoin par `ModeleAnime._montrer_objet_en_main()` (`objets_en_main`).
   `DescriptionModele.texture` : autre image des couleurs (modèle repeint, ex. Frère de sang =
   `chevalier_noir_texture.png`, `outils/modeles/repeindre_textures.py`) ; PNJ animé : `ModeleAnime.creer()`
   + `mettre_a_jour(delta, 0.0)` dans `_process` (`frere_de_sang.gd`). Geste d'un coup :

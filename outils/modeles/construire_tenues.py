@@ -4,7 +4,11 @@
 #   - cornes.glb    : deux cornes recourbées sur les côtés du casque (Chef de clan) ;
 #   - plumet.glb    : une longue plume turquoise plantée à l'arrière du casque (Nomade des sables) ;
 #   - crete.glb     : une crête rouge, de l'avant à l'arrière du casque (Légionnaire de bronze) ;
-#   - couronne.glb  : une couronne d'argent sur la tête nue (Prince de la nuit).
+#   - couronne.glb  : une couronne d'argent sur la tête nue (Prince de la nuit) ;
+#   - masque_ninja.glb : le masque qui couvre le bas du visage du voleur à capuche, le col de
+#     l'écharpe et son nœud dans le dos (Ninja de l'ombre, étape 242). Le masque épouse la forme
+#     du visage : il est calculé en lançant des rayons sur la tête de modeles/kaykit/voleur_capuche.glb.
+#     (Les longs pans de l'écharpe, qui flottent, sont faits en code : EcharpeFlottante.)
 # Usage : python3 outils/modeles/construire_tenues.py <dossier du projet>
 # Les formes sont dessinées dans le repère de l'os « head » du chevalier KayKit : le dessus du
 # casque est à y = 1,22, ses côtés à x = ±0,55, le visage regarde vers +Z ; le dessus des
@@ -189,6 +193,101 @@ def couronne():
     return {'argent': triangles, 'pierre': pierre}
 
 
+def _tete_du_voleur():
+    """Les triangles de la tête du voleur à capuche, dans le repère de l'os « head »."""
+    sys.path.insert(0, os.path.join(ICI, '..', 'decor'))
+    from lire_glb import lire
+    js, binaire = lire(os.path.join(PROJET, 'modeles', 'kaykit', 'voleur_capuche.glb'))
+
+    def tableau(index, colonnes):
+        acc = js['accessors'][index]
+        vue = js['bufferViews'][acc['bufferView']]
+        types = {5126: np.float32, 5123: np.uint16, 5125: np.uint32}
+        debut = vue.get('byteOffset', 0) + acc.get('byteOffset', 0)
+        return np.frombuffer(binaire, dtype=types[acc['componentType']],
+                             count=acc['count'] * colonnes, offset=debut).reshape(-1, colonnes)
+
+    noeuds = js['nodes']
+    parents = {e: i for i, n in enumerate(noeuds) for e in n.get('children', [])}
+    # Hauteur de l'os « head » au repos : la somme des hauteurs de ses parents.
+    i = next(k for k, n in enumerate(noeuds) if n.get('name') == 'head')
+    hauteur = 0.0
+    while i is not None:
+        hauteur += noeuds[i].get('translation', [0, 0, 0])[1]
+        i = parents.get(i)
+    tete = next(n for n in noeuds if n.get('name') == 'Rogue_Head_Hooded')
+    forme = js['meshes'][tete['mesh']]['primitives'][0]
+    points = tableau(forme['attributes']['POSITION'], 3).astype(float) - np.array([0, hauteur, 0])
+    indices = tableau(forme['indices'], 1).reshape(-1, 3)
+    return points[indices]
+
+
+def _rayon_le_plus_loin(triangles, origine, direction):
+    """Distance du point le plus loin où le rayon sort de la tête (None : il ne la touche pas)."""
+    a, b, c = triangles[:, 0], triangles[:, 1], triangles[:, 2]
+    e1, e2 = b - a, c - a
+    p = np.cross(direction, e2)
+    det = np.einsum('ij,ij->i', e1, p)
+    ok = np.abs(det) > 1e-9
+    inv = np.where(ok, 1.0 / np.where(ok, det, 1.0), 0.0)
+    t_vec = origine - a
+    u = np.einsum('ij,ij->i', t_vec, p) * inv
+    q = np.cross(t_vec, e1)
+    v = np.einsum('j,ij->i', direction, q) * inv
+    t = np.einsum('ij,ij->i', e2, q) * inv
+    touche = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0)
+    return float(t[touche].max()) if touche.any() else None
+
+
+def masque_ninja():
+    # Le masque : une bande de tissu qui suit le visage, du menton jusque sous les yeux (les yeux
+    # du voleur sont entre y = 0,30 et 0,43), un peu plus haute sur les joues ; écartée de la peau
+    # de « ECART ». Des deux côtés (dessus et dessous), avec un ourlet roulé en haut et en bas.
+    tete = _tete_du_voleur()
+    ECART = 0.035
+    angles = np.radians(np.linspace(-78, 78, 27))
+    lignes = 8
+    grille = []
+    for ligne in range(lignes):
+        rang = []
+        for angle in angles:
+            cote = abs(angle) / math.radians(78)
+            haut = 0.265 + 0.05 * cote * cote   # sous les yeux, plus haut sur les joues
+            bas = -0.05 + 0.08 * cote          # sous le menton, plus haut sur les côtés
+            y = bas + (haut - bas) * ligne / (lignes - 1)
+            direction = np.array([math.sin(angle), 0.0, math.cos(angle)])
+            origine = np.array([0.0, y, -0.05])
+            distance = _rayon_le_plus_loin(tete, origine, direction)
+            if distance is None:   # (sous le menton : on garde la distance de la ligne du dessus)
+                distance = grille[-1][len(rang)][1] if grille else 0.4
+            rang.append((origine + direction * (distance + ECART), distance))
+        grille.append(rang)
+    points = [[p for p, _ in rang] for rang in grille]
+    triangles = []
+    for i in range(lignes - 1):
+        for k in range(len(angles) - 1):
+            a, b = points[i][k], points[i][k + 1]
+            c, d = points[i + 1][k + 1], points[i + 1][k]
+            triangles += [[a, b, c], [a, c, d]]
+    # L'autre côté (le dedans du masque), pour qu'il ne disparaisse sous aucun angle.
+    triangles += [[t[0], t[2], t[1]] for t in triangles]
+    # Les ourlets : un petit tube le long du bord du haut et du bord du bas.
+    for rang in (points[0], points[-1]):
+        triangles += _anneaux(rang, [0.022] * len(rang), 6)
+    tissu = triangles
+    # Le col de l'écharpe autour du cou (sous la tête) et son nœud dans le dos, d'où partent les
+    # deux pans qui flottent (faits en code).
+    col = []
+    tour = [(0.40 * math.cos(a), 0.02 + 0.02 * math.cos(a), 0.36 * math.sin(a) - 0.02)
+            for a in np.linspace(0, 2 * math.pi, 20, endpoint=False)]
+    col += _anneaux(tour, [0.085] * 20, 8, ferme=True)
+    col += _anneaux([(0.0, 0.03, -0.36), (0.0, 0.03, -0.47)], [0.09, 0.07], 8)
+    for cote in (-1.0, 1.0):   # les deux boucles du nœud
+        col += _anneaux([(0.0, 0.05, -0.42), (0.13 * cote, 0.11, -0.44), (0.2 * cote, 0.05, -0.43)],
+                        [0.06, 0.07, 0.0], 7)
+    return {'tissu': tissu, 'echarpe': col}
+
+
 # Les couleurs (sRGB) des matériaux des ornements.
 COULEURS = {
     'or': (1.00, 0.80, 0.30),
@@ -197,6 +296,8 @@ COULEURS = {
     'crin': (0.78, 0.10, 0.12),
     'argent': (0.84, 0.86, 0.94),
     'pierre': (0.62, 0.30, 0.95),
+    'tissu': (0.15, 0.16, 0.25),
+    'echarpe': (0.80, 0.10, 0.12),
 }
 
 ORNEMENTS = {
@@ -205,6 +306,7 @@ ORNEMENTS = {
     'plumet': plumet,
     'crete': crete,
     'couronne': couronne,
+    'masque_ninja': masque_ninja,
 }
 
 
@@ -243,6 +345,8 @@ def ecrire(nom, parties, chemin):
     js['buffers'] = [{'byteLength': len(binaire)}]
     ecrire_glb(js, binaire, chemin)
 
+
+PROJET = sys.argv[1] if len(sys.argv) > 1 else '.'
 
 if __name__ == '__main__':
     SORTIE = os.path.join(sys.argv[1], 'modeles', 'tenues')

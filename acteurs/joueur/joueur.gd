@@ -26,6 +26,8 @@ const COULEUR_BLESSE: Color = Color(1.0, 0.35, 0.35)
 const COULEUR_ANTI_SOIN: Color = Color(0.75, 0.35, 1.0)
 # Hauteur (m) du point autour duquel le modèle tourne pendant une vraie roulade (Souplesse).
 const HAUTEUR_PIVOT_ROULADE: float = 0.8
+# Hauteur (m) du saut périlleux d'une attaque (Parchemin explosif), au milieu du saut.
+const HAUTEUR_SAUT_PERILLEUX: float = 1.1
 
 ## Vitesse de déplacement, en mètres par seconde.
 @export var vitesse: float = 6.0
@@ -129,6 +131,8 @@ var modele_anime: ModeleAnime = null
 # tenue choisie chez Zango (étape 235).
 var modele_de_base: DescriptionModele = null
 var roulait: bool = false
+# Vrai si le modèle faisait un saut périlleux à l'image d'avant (pour le remettre droit après).
+var sautait: bool = false
 
 @onready var points_de_vie: PointsDeVie = $PointsDeVie
 @onready var corps: MeshInstance3D = $Corps
@@ -589,9 +593,18 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 		modele_anime.arreter_action()
 	roulait = roulade.en_cours
 	modele_anime.mettre_a_jour(delta, Vector2(velocity.x, velocity.z).length())
+	# Le saut périlleux arrière d'une attaque (Parchemin explosif) : un tour vers l'arrière, en l'air
+	# (sin(PI × avancée) : 0 au départ, 1 au milieu, 0 à l'arrivée).
+	var saut := combat.avancee_saut_perilleux()
+	if saut >= 0.0:
+		var levee := sin(PI * saut) * HAUTEUR_SAUT_PERILLEUX
+		modele_anime.pivoter_en_avant(-TAU * saut, HAUTEUR_PIVOT_ROULADE, levee)
 	# Avec Souplesse : une vraie roulade, un tour complet vers l'avant autour de la taille.
-	if roulade.roulade_complete:
+	elif roulade.roulade_complete:
 		modele_anime.pivoter_en_avant(TAU * roulade.avancee(), HAUTEUR_PIVOT_ROULADE)
+	elif sautait:
+		modele_anime.pivoter_en_avant(0.0, 0.0)
+	sautait = saut >= 0.0
 	if temps_flash > 0.0:
 		modele_anime.voiler(Color(COULEUR_BLESSE, 0.55))
 	elif invulnerable:

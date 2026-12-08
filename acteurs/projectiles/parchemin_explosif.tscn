@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://bavo26g7jhn0g"]
+
+[ext_resource type="Script" uid="uid://bh1aca6cp07rx" path="res://acteurs/projectiles/parchemin_explosif.gd" id="1_parchemin"]
+[ext_resource type="PackedScene" uid="uid://x0y13i4jti5o" path="res://acteurs/effets/sorts/impact_feu.tscn" id="2_impact"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 0.32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_papier"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.95, 0.86, 0.64, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rouleau"]
+material = SubResource("StandardMaterial3D_papier")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.36
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bois"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.36, 0.13, 0.08, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_baguette"]
+material = SubResource("StandardMaterial3D_bois")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.5
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cordon"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.78, 0.08, 0.1, 1)
+roughness = 0.5
+
+[sub_resource type="TorusMesh" id="TorusMesh_cordon"]
+material = SubResource("StandardMaterial3D_cordon")
+inner_radius = 0.075
+outer_radius = 0.1
+rings = 16
+ring_segments = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_bande"]
+material = SubResource("StandardMaterial3D_papier")
+size = Vector3(0.1, 0.008, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sceau"]
+albedo_color = Color(1, 0.35, 0.12, 1)
+emission_enabled = true
+emission = Color(1, 0.3, 0.05, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_sceau"]
+material = SubResource("StandardMaterial3D_sceau")
+radius = 0.055
+height = 0.11
+radial_segments = 10
+rings = 5
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_etincelle"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_etincelle"]
+material = SubResource("StandardMaterial3D_etincelle")
+size = Vector2(0.14, 0.14)
+
+[sub_resource type="Curve" id="Curve_etincelle"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_etincelle"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.5, 0.1, 0.9, 0.6, 0.15, 0.05, 0)
+
+[node name="ParcheminExplosif" type="Area3D"]
+script = ExtResource("1_parchemin")
+scene_impact = ExtResource("2_impact")
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="Forme" type="Node3D" parent="."]
+
+[node name="Rouleau" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_rouleau")
+
+[node name="Baguette" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_baguette")
+
+[node name="Cordon" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_cordon")
+
+[node name="Bande" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 0.94, -0.34, 0, 0.34, 0.94, 0, 0.045, 0.14)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_bande")
+
+[node name="Sceau" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_sceau")
+
+[node name="Trainee" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 24
+lifetime = 0.35
+lifetime_randomness = 0.4
+mesh = SubResource("QuadMesh_etincelle")
+emission_shape = 1
+emission_sphere_radius = 0.08
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -3, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 1.4
+scale_amount_min = 0.5
+scale_amount_max = 1.0
+scale_amount_curve = SubResource("Curve_etincelle")
+color_ramp = SubResource("Gradient_etincelle")

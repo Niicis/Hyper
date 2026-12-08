@@ -209,6 +209,15 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   au 1er ennemi ou tombe au sol en fin de portée, explose après `delai_explosion`) ; saut périlleux arrière =
   `Attaque.saut_perilleux` → `CombatJoueur.avancee_saut_perilleux()` (-1 si aucun) → `Joueur._animer_modele()` →
   `ModeleAnime.pivoter_en_avant(-TAU * avancee, hauteur, levee)` (pas montré aux coéquipiers en coop).
+  Étape 243 (Éventail et Salve RETIRÉS ; `Progression.combo_choisi()` reprend `Arme.combo` si un coup sauvé ne se
+  charge plus) : Lune revenante = `ShurikenRevenant extends Projectile` (`acteurs/projectiles/shuriken_revenant.gd`,
+  aller puis `revient`, statut `donnees/statuts/lune_rattrapee.tres` si rattrapé) ; Grues de papier = `GruePapier
+  extends Projectile` (`grue_papier.gd` : talisman puis grue qui vire vers `cible`, nœud `Forme/Grue` caché DANS la
+  scène pour la copie coop) ; Danse des ombres (3e spéciale, `danse_des_ombres.tres`) = Traversée avec
+  `Attaque.traverse_tout` (ruée de `roulade_sans_cible` m, ni culbute ni demi-tour), `scene_marque` (un
+  `ParcheminExplosif` planté par `ParcheminExplosif.planter(corps, delai)` dans chaque ennemi frôlé, explosion
+  `delai_marques` s après la ruée), `scene_trainee` (fumée, `CombatJoueur._allumer_la_trainee_de_traversee()`) ;
+  `CombatJoueur.en_ombre` → voile `Joueur.COULEUR_OMBRE`. `verifier_decor.gd` crée les scènes des coups de chaque arme.
   Montée de niveau : `Experience.vie_par_niveau` (+5 PV max et rendus, `_gagner_la_vie_du_niveau()`).
   Un coup à 0 dégât n'affiche pas de chiffre (`Ennemi.recevoir_coup`).
 - Les ressources (`epee.tres`, attaques des ennemis) sont partagées entre toutes les instances :

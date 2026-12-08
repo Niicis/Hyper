@@ -122,6 +122,18 @@ const RAYON_CIBLE: float = 0.4
 @export var portee_traversee: float = 5.0
 ## Longueur de la roulade (m) quand aucun ennemi n'est devant.
 @export var roulade_sans_cible: float = 3.0
+## Si coché (avec « Traverse La Cible ») : une RUÉE en ligne droite, toujours longue de
+## « Roulade Sans Cible » m, à travers TOUS les ennemis du chemin, sans culbute et sans se
+## retourner à la fin (ex. la Danse des ombres de l'arme de jet).
+@export var traverse_tout: bool = false
+## Un objet planté dans chaque ennemi frôlé par la ruée (une scène ParcheminExplosif : ex. un
+## kunai d'ombre qui explose). Ses dégâts et son rayon d'explosion sont ceux de cette attaque.
+@export var scene_marque: PackedScene
+## Les objets plantés explosent tous ensemble, ce temps (s) après la fin de la ruée.
+@export var delai_marques: float = 1.0
+## Des particules laissées derrière le joueur pendant la ruée (un CPUParticles3D : ex. une
+## fumée d'ombre).
+@export var scene_trainee: PackedScene
 
 @export_group("Projectile")
 ## Si renseigné, l'attaque tire ce projectile (une flèche...) au lieu de frapper au corps à corps.

@@ -1,5 +1,6 @@
 # parchemin_explosif.gd
 # Le « Parchemin explosif », une spéciale de l'arme de jet (étape 242, demande du 08/12/2026).
+# (Sert aussi aux kunai d'ombre de la Danse des ombres, étape 243 : plantés par planter().)
 # Lancé devant le joueur (qui fait en même temps un saut périlleux arrière), il vole en
 # culbutant et S'ACCROCHE :
 # - au premier ennemi qu'il touche (il le suit dans ses déplacements) ;
@@ -100,6 +101,14 @@ func _accrocher(corps: Node3D) -> void:
 	if forme != null:
 		forme.rotation = Vector3.ZERO
 	_creer_les_disques()
+
+
+# Le planter tout de suite dans « corps » (un ennemi ; null = là où il est), pour qu'il explose
+# dans « delai » secondes, sans voler (Danse des ombres : les kunai plantés pendant la ruée).
+# À appeler une fois l'objet ajouté à la salle et placé.
+func planter(corps: Node3D, delai: float) -> void:
+	delai_explosion = delai
+	_accrocher(corps)
 
 
 # Il suit l'ennemi qui le porte ; sans porteur (vaincu, ou jamais eu), il reste en place, ou

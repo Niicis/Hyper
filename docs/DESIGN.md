@@ -112,8 +112,8 @@ appuyé juste après, il coupe la fin du coup (réglage « Spéciale coupe combo
   Les bonus « recharge » réduisent le nombre de coups (arrondi au-dessus).
 - La Potion est prête en début de partie. « Potion prête ! » s'affiche quand elle se recharge ; appuyer
   trop tôt affiche « Encore N coups ». Au tactile, le bouton Spéciale affiche le nombre de coups qui manquent.
-- La Potion est disponible **dès le départ** (pas de déblocage). L'arme de jet a deux spéciales : le Piège
-  (de base) et le **Parchemin explosif** (étape 242), lui aussi disponible dès le départ.
+- La Potion est disponible **dès le départ** (pas de déblocage). L'arme de jet a trois spéciales : le Piège
+  (de base), le **Parchemin explosif** (étape 242) et la **Danse des ombres** (étape 243), disponibles dès le départ.
 - Données : `SpecialeArme` (`donnees/armes/epee/potion.tres`), liste `Arme.speciales`.
 
 ### Deuxième arme : l'arme de jet (`donnees/armes/jet.tres`)
@@ -126,10 +126,13 @@ Une arme à distance : shurikens et kunai lancés dans la direction où l'on reg
 | Chargée | Kunai explosif | 28 | Un kunai qui **explose** à l'impact (rayon 2,5 m) |
 | Spéciale | Piège à kunai | 35 | Posé au sol ; explose (2,6 m) quand un ennemi entre dans son cercle ; recharge 5 s |
 | Spéciale (au choix) | Parchemin explosif | 91 | Voir plus bas ; recharge 10 s |
+| Spéciale (au choix) | Danse des ombres | 39 par kunai | Voir plus bas ; recharge 12 s |
 
-Coups à débloquer : **Éventail** (30 utilisations : 5 shurikens en large éventail), **Kunai perforant**
-(80 : très rapide, longue portée, traverse), **Salve** (150 : 5 kunai serrés droit devant),
-**Shuriken explosif** (250 : explose à l'impact). Une utilisation = un lancer dont au moins un
+Coups à débloquer : **Lune revenante** (30 utilisations, étape 243), **Kunai perforant**
+(80 : très rapide, longue portée, traverse), **Grues de papier** (150, étape 243),
+**Shuriken explosif** (250 : explose à l'impact). Éventail (5 shurikens en large éventail) et Salve
+(5 kunai serrés) ont été **retirés à l'étape 243** (demande du 08/12/2026) : un combo sauvegardé qui en
+contenait un revient au combo de départ de l'arme. Une utilisation = un lancer dont au moins un
 projectile touche un ennemi. Les pièges disparaissent au bout de 20 s, ou quand on change de salle.
 Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la portée de tir.
 
@@ -140,6 +143,27 @@ d'environ 1,5 m ; seulement l'allure : pas d'invulnérabilité). Le parchemin **
 accroché** (rayon **1,5 m**, 91 dégâts, flammes) ; un cercle au sol se remplit et clignote pour annoncer
 l'explosion. Si l'ennemi meurt avant, le parchemin tombe au sol et explose quand même. Recharge **10 s**.
 Les parchemins disparaissent au changement de salle (groupe des pièges).
+
+**Lune revenante (étape 243, coup du combo, 30 utilisations)** : un grand shuriken en croissant de lune
+(14 dégâts) lancé à 9 m. Il **traverse** les ennemis à l'aller (chacun touché une fois) en ralentissant au
+bout de sa course, fait demi-tour (tout de suite s'il heurte un mur) et **revient vers le héros** (il le suit
+s'il bouge, passe au-dessus des murs, chaque ennemi peut être touché une 2e fois). Si le héros le
+**rattrape** (le shuriken arrive à 1 m de lui), il gagne le statut **Lune rattrapée** : attaques **50 % plus
+rapides pendant 2,5 s** (« Rattrapée ! » s'affiche). Au bout de 3 s de retour, il disparaît.
+
+**Grues de papier (étape 243, coup du combo, 150 utilisations)** : trois talismans (9 dégâts chacun) lancés
+en éventail (70°). Chacun file tout droit 0,3 s en ralentissant, puis **se plie en grue de papier** qui
+**chasse** l'ennemi le plus proche (jusqu'à 14 m) : elle vire peu à peu vers lui (320° par seconde au plus)
+et vole par-dessus les murs. Les grues d'un même lancer se partagent les ennemis (un ennemi déjà chassé
+compte comme 6 m plus loin). Sans ennemi, la grue va tout droit et disparaît au bout de 16 m (ou de 4 s).
+
+**Danse des ombres (étape 243, 3e spéciale, recharge 12 s)** : le héros **devient une ombre** (voile sombre,
+fumée violette derrière lui) et **fonce tout droit sur 6 m** en 0,3 s, **invincible**, à travers les ennemis
+(vers l'ennemi le plus en face s'il y en a un, sinon droit devant ; les murs l'arrêtent). Il ne se retourne
+pas à la fin. Chaque ennemi frôlé (à moins de 0,9 m de son bord) reçoit un **kunai d'ombre** planté (une fois
+par ennemi) ; tous les kunai **explosent ensemble 1 s après la fin de la ruée** (rayon 1,2 m, 39 dégâts
+chacun ; des ennemis serrés peuvent prendre plusieurs explosions). Si un ennemi meurt avant, son kunai tombe
+et explose quand même. Réglages : `Attaque.traverse_tout`, `scene_marque`, `delai_marques`, `scene_trainee`.
 
 **Allure des armes de jet (étape 242)** : shurikens à 4 lames avec un trou au milieu, kunai avec poignée
 enroulée et anneau, shuriken géant à anneau rouge, kunai explosif avec un papier-sceau, traînées d'air ou

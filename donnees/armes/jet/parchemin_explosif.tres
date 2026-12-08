@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="Attaque_parchemin"]
 script = ExtResource("2_attaque")
 nom = "Parchemin explosif"
-description = "S'accroche au premier ennemi (ou au sol à 5 m), explose 2 s plus tard (1,5 m). Saut périlleux arrière."
+description = "Collé, explose 2 s après. Saut arrière."
 degats = 91.0
 recul = 10.0
 portee = 1.0

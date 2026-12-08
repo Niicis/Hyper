@@ -166,6 +166,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Lot du 08/12/2026 (étape 242) : +5 PV par montée de niveau, spéciale Parchemin explosif de l'arme de
     jet (saut périlleux arrière), projectiles de l'arme de jet redessinés et kunai tenu en main, tenue Ninja de
     l'ombre (masque, longue écharpe qui flotte). 6 nouveaux coups de l'arme de jet proposés (à choisir).
+  - [x] Arme de jet (étape 243) : coups Lune revenante (boomerang, rattrapée = attaques plus rapides) et Grues
+    de papier (chercheuses), spéciale Danse des ombres (ruée d'ombre, kunai qui explosent ensemble) ; Éventail
+    et Salve retirés.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

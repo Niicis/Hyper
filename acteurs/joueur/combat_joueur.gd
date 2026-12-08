@@ -41,6 +41,10 @@ const DISTANCE_TIR: float = 0.7
 # atterrit à cette distance (m) au-delà de son bord.
 const ANGLE_TRAVERSEE: float = 120.0
 const DISTANCE_DERRIERE: float = 0.9
+# La Danse des ombres : un ennemi est marqué quand la ruée passe à moins de cette distance (m) de
+# son bord ; la marque est plantée à cette hauteur (m) sur lui.
+const DISTANCE_MARQUE: float = 0.9
+const HAUTEUR_MARQUE: float = 1.0
 # Tourbillon de vent : l'attraction commence après ce temps de charge (s), pour ne pas tirer
 # les ennemis à chaque coup du combo ; elle s'arrête à cette distance (m) du joueur.
 const DEBUT_ATTRACTION: float = 0.15
@@ -92,6 +96,14 @@ var traversee_en_cours: bool = false
 var direction_traversee: Vector3 = Vector3.ZERO
 var distance_traversee: float = 0.0
 var corps_traverses: Array[PhysicsBody3D] = []
+# La Danse des ombres (une ruée qui traverse tout, réglage « Traverse Tout ») : les ennemis déjà
+# marqués pendant la ruée, le « lancer » partagé par leurs marques (une seule utilisation de
+# l'arme comptée), et la fumée laissée derrière soi.
+var ennemis_marques: Array[Node3D] = []
+var lancer_marques: Dictionary = {}
+var trainee_traversee: CPUParticles3D = null
+# Vrai pendant cette ruée : le héros devient une ombre (le joueur pose un voile sombre).
+var en_ombre: bool = false
 var materiau_lame := StandardMaterial3D.new()
 # Vrai quand le héros a un modèle 3D qui tient sa propre arme : la lame n'est plus
 # qu'une traînée lumineuse, visible seulement quand le coup balaie ou pendant la charge.
@@ -734,10 +746,17 @@ func _commencer_traversee(attaque: Attaque) -> void:
 		direction_traversee = vers_cible.normalized()
 		# On atterrit au-delà de l'ennemi : son centre, puis son rayon, puis un peu plus.
 		distance_traversee = vers_cible.length() + _rayon_au_sol(cible) + DISTANCE_DERRIERE
+	# Danse des ombres : toujours la même longueur, à travers tous les ennemis du chemin.
+	if attaque.traverse_tout:
+		distance_traversee = attaque.roulade_sans_cible
 	joueur.rotation.y = atan2(-direction_traversee.x, -direction_traversee.z)
 	joueur.peut_tourner = false
 	joueur.invulnerable = true
 	traversee_en_cours = true
+	ennemis_marques.clear()
+	lancer_marques = {"compte": false}
+	en_ombre = attaque.traverse_tout
+	_allumer_la_trainee_de_traversee(attaque)
 	# Les « exceptions de collision » : le joueur et les ennemis se traversent (dans les deux
 	# sens). Les murs, eux, arrêtent toujours la roulade.
 	for noeud in joueur.get_tree().get_nodes_in_group(GROUPE_CIBLES):
@@ -753,6 +772,11 @@ func _commencer_traversee(attaque: Attaque) -> void:
 func _rouler_pendant_traversee(attaque: Attaque, vitesse_attaque: float) -> void:
 	var duree := maxf(attaque.duree_preparation, 0.01)
 	joueur.elan = direction_traversee * (distance_traversee / duree * vitesse_attaque)
+	# La Danse des ombres ne culbute pas (une ruée) : elle marque les ennemis qu'elle frôle.
+	if attaque.traverse_tout:
+		if attaque.scene_marque != null:
+			_planter_les_marques(attaque, vitesse_attaque)
+		return
 	joueur.corps.rotation.x = -TAU * _progression(duree)
 
 
@@ -760,6 +784,9 @@ func _rouler_pendant_traversee(attaque: Attaque, vitesse_attaque: float) -> void
 func _retourner_apres_traversee() -> void:
 	joueur.elan = Vector3.ZERO
 	joueur.corps.rotation.x = 0.0
+	# La Danse des ombres ne se retourne pas : le héros reste dos aux ennemis marqués.
+	if attaque_en_cours != null and attaque_en_cours.traverse_tout:
+		return
 	# Regarder vers « -direction » : l'inverse de l'angle de la roulade.
 	joueur.rotation.y = atan2(direction_traversee.x, direction_traversee.z)
 
@@ -769,6 +796,8 @@ func _finir_traversee() -> void:
 	if not traversee_en_cours:
 		return
 	traversee_en_cours = false
+	en_ombre = false
+	_eteindre_la_trainee_de_traversee()
 	joueur.invulnerable = false
 	joueur.corps.rotation.x = 0.0
 	for corps in corps_traverses:
@@ -777,6 +806,60 @@ func _finir_traversee() -> void:
 			joueur.remove_collision_exception_with(corps)
 			corps.remove_collision_exception_with(joueur)
 	corps_traverses.clear()
+
+
+# Danse des ombres : un objet (kunai d'ombre) est planté dans chaque ennemi que la ruée frôle,
+# une fois chacun. Ils explosent tous ensemble « Delai Marques » secondes après la fin de la
+# ruée : chacun attend le reste de la ruée, plus ce délai.
+func _planter_les_marques(attaque: Attaque, vitesse_attaque: float) -> void:
+	var reste := maxf(attaque.duree_preparation - temps_dans_etat, 0.0) / maxf(vitesse_attaque, 0.01)
+	for noeud in joueur.get_tree().get_nodes_in_group(GROUPE_CIBLES):
+		var ennemi := noeud as Node3D
+		if ennemi == null or ennemi in ennemis_marques:
+			continue
+		if ennemi.has_method("peut_etre_touche") and not ennemi.call("peut_etre_touche"):
+			continue
+		var vers := ennemi.global_position - joueur.global_position
+		vers.y = 0.0
+		if vers.length() > _rayon_au_sol(ennemi) + DISTANCE_MARQUE:
+			continue
+		ennemis_marques.append(ennemi)
+		var marque := attaque.scene_marque.instantiate() as ParcheminExplosif
+		if marque == null:
+			continue
+		_preparer_projectile(marque, attaque, lancer_marques)
+		joueur.get_parent().add_child(marque)
+		marque.global_position = ennemi.global_position + Vector3(0.0, HAUTEUR_MARQUE, 0.0)
+		marque.reset_physics_interpolation()
+		marque.planter(ennemi, reste + attaque.delai_marques)
+
+
+# Les particules laissées derrière soi pendant la ruée (fumée d'ombre), s'il y en a. Elles sont
+# « dans le monde » (pas attachées au joueur) : celles déjà lancées restent où elles sont.
+func _allumer_la_trainee_de_traversee(attaque: Attaque) -> void:
+	_eteindre_la_trainee_de_traversee()
+	if attaque.scene_trainee == null:
+		return
+	trainee_traversee = attaque.scene_trainee.instantiate() as CPUParticles3D
+	if trainee_traversee == null:
+		return
+	# Placée AVANT d'entrer dans l'arbre : des particules naissent dès ce moment-là.
+	trainee_traversee.position = Vector3(0.0, HAUTEUR_TIR * 0.8, 0.0)
+	joueur.add_child(trainee_traversee)
+
+
+# Fin de la ruée : la fumée arrête d'en lancer, et disparaît quand les dernières sont éteintes.
+func _eteindre_la_trainee_de_traversee() -> void:
+	var trainee := trainee_traversee
+	trainee_traversee = null
+	if not is_instance_valid(trainee):
+		return
+	trainee.emitting = false
+	if joueur.get_parent() == null or not is_inside_tree():
+		trainee.queue_free()
+		return
+	trainee.reparent(joueur.get_parent())
+	get_tree().create_timer(trainee.lifetime).timeout.connect(trainee.queue_free)
 
 
 # L'ennemi le plus proche devant soi (dans le cône ANGLE_TRAVERSEE), à moins de « portee » m.

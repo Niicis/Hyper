@@ -141,7 +141,10 @@ func combo_choisi(arme: Arme) -> Array[Attaque]:
 		for attaque in debloques:
 			if attaque.resource_path == chemin and not attaque in combo:
 				combo.append(attaque)
-	if combo.is_empty():
+	# Rien de choisi, ou un coup choisi qui n'existe plus (ex. Éventail et Salve, retirés à
+	# l'étape 243) : on reprend le combo de départ de l'arme.
+	if combo.is_empty() or combo.size() < chemins.size():
+		combo.clear()
 		combo.append_array(arme.combo)
 	while combo.size() > Arme.TAILLE_COMBO_MAX:
 		combo.pop_back()

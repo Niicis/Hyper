@@ -5013,3 +5013,60 @@ clair, au lieu de jouer une partie un peu différente des téléphones.
    puis explosion 2 s plus tard. Sans ennemi devant : le parchemin tombe au sol à 5 m et explose aussi.
 5. **+5 PV** : en partie, monter d'un niveau : le maximum de la barre de vie gagne 5 (100 → 105).
 6. **Lexique** (menu Pause) : nouvelle entrée « L'arme de jet » ; « Niveaux » parle des +5 PV.
+
+---
+
+## Étape 243 : Lune revenante, Grues de papier, Danse des ombres (arme de jet)
+
+**Ce qu'on a fait**
+- **Lune revenante** (nouveau coup du combo, débloqué après **30 utilisations** de l'arme de jet, à la place
+  d'Éventail) : un grand shuriken en croissant de lune qui part à 9 m en ralentissant, puis **revient comme un
+  boomerang**. Il touche chaque ennemi à l'aller ET au retour. Si le héros le **rattrape**, il gagne « **Lune
+  rattrapée** » : ses attaques vont **50 % plus vite pendant 2,5 s**.
+- **Grues de papier** (nouveau coup, débloqué après **150 utilisations**, à la place de Salve) : trois
+  talismans qui filent tout droit, puis **se plient en grues de papier** et **chassent** chacune un ennemi
+  (en virant peu à peu vers lui, par-dessus les murs).
+- **Danse des ombres** (3e spéciale au choix, recharge **12 s**, disponible tout de suite) : le héros devient
+  une **ombre**, fonce tout droit sur **6 m**, invincible, à travers les ennemis, et plante un **kunai d'ombre**
+  dans chacun ; tous explosent **ensemble 1 s après**.
+- **Éventail et Salve sont retirés.** Un combo sauvegardé qui en contenait un revient au combo de départ.
+- La vérification automatique de GitHub crée maintenant chaque scène des coups de chaque arme et signale celle
+  dont le script ne marche pas (lignes « VERIF arme ... »).
+
+**Notions apprises**
+- **Un projectile en deux phases** : la Lune revenante a une variable `revient` (faux à l'aller, vrai au
+  retour). Sa fonction `_physics_process` choisit quoi faire selon cette variable : `_partir()` ou `_revenir()`.
+  C'est une petite « machine à états », comme les ennemis (PREPARATION, ACTIVE...).
+- **`get_overlapping_bodies()`** : une `Area3D` sait quels corps sont DÉJÀ dedans. Au demi-tour, le shuriken
+  touche ainsi un ennemi sur lequel il se trouve (le signal `body_entered` ne prévient qu'à l'entrée).
+- **Viser en tournant peu à peu** : une grue ne se tourne pas d'un coup vers sa cible. À chaque image, elle
+  calcule l'angle qui manque (`angle_to`) et n'en fait qu'une partie (`slerp` = un mélange de deux directions,
+  ici limité à 320° par seconde). C'est ce qui donne la jolie courbe des missiles « à tête chercheuse ».
+- **Une animation de pliage avec un `Tween`** : au pliage, la grue apparaît toute petite et grandit en 0,15 s ;
+  `TRANS_BACK` la fait un peu dépasser sa taille avant de revenir (effet « pop »).
+- **Réutiliser plutôt que réécrire** : la Danse des ombres reprend la Traversée (déjà là pour l'épée :
+  invincibilité, ennemis qu'on traverse) avec un nouveau réglage `traverse_tout`, et ses kunai d'ombre sont des
+  `ParcheminExplosif` (étape 242) plantés tout de suite par une nouvelle fonction `planter()`.
+- **Une sauvegarde qui reste valable** : le combo choisi est sauvé avec les chemins des fichiers des coups. Un
+  fichier supprimé (Éventail, Salve) ne se charge plus ; `combo_choisi()` voit qu'il manque un coup et reprend
+  le combo de départ, au lieu de laisser un combo troué.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot**, faire le Pull dans GitHub Desktop, puis rouvrir le projet (deux nouvelles classes :
+   `ShurikenRevenant`, `GruePapier`).
+2. **Danse des ombres** : lancer le jeu (F5), aller voir le **maître d'armes**, choisir l'**arme de jet**, puis la
+   spéciale **🌑 Danse des ombres**. Aller dans la **salle d'essai** (ou une partie), se placer face à 2 ou 3
+   ennemis et appuyer sur Spéciale : le héros devient sombre, fonce à travers eux en laissant une fumée
+   violette, un kunai reste planté dans chacun et ils explosent tous ensemble 1 s plus tard.
+3. **Les deux coups** se débloquent après 30 et 150 utilisations de l'arme de jet. Pour les essayer tout de
+   suite : dans le panneau FileSystem, double-cliquer `donnees/armes/jet.tres` ; dans l'Inspecteur, ouvrir
+   **Coups**, puis le coup « Lune revenante » et mettre **Utilisations Requises** à 0 (pareil pour « Grues de
+   papier »). Chez le maître d'armes, les mettre dans le combo. **Après l'essai**, remettre 30 et 150 (ou, dans
+   GitHub Desktop, clic droit sur `jet.tres` → « Discard changes »).
+4. **Lune revenante** : en salle d'essai, la lancer vers un ennemi : elle le traverse, ralentit, revient et le
+   touche encore. Rester sur place pour la rattraper : « Rattrapée ! » s'affiche et les coups suivants partent
+   plus vite. En se déplaçant, elle suit le héros.
+5. **Grues de papier** : les lancer à côté des ennemis (pas droit dessus) : les talismans tournoient, se plient
+   en grues qui battent des ailes, puis virent chacune vers un ennemi différent.
+6. **Lexique** (menu Pause) : « L'arme de jet » parle des nouveaux coups et des trois spéciales ; « Le maître
+   d'armes » cite la Danse des ombres. Le **panneau en bois** devant la statue montre la mise à jour n° 33.

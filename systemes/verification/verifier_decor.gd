@@ -29,6 +29,11 @@ const PROPRIETES: Array[String] = [
 ]
 ## Les tenues du héros (étape 235) : leur texture et leur ornement doivent se charger.
 const TENUES: String = "res://donnees/tenues/catalogue.tres"
+## Les armes (étape 243) : les scènes de leurs coups (projectiles, pièges...) doivent se charger.
+const ARMES: String = "res://donnees/armes/catalogue.tres"
+const SCENES_DES_COUPS: Array[String] = [
+	"scene_projectile", "scene_posee", "scene_marque", "scene_trainee", "scene_zone_impact",
+]
 const CONSTRUCTEUR: String = "res://systemes/visuel/constructeur_decor.gd"
 const PLEIN_AIR: String = "res://systemes/visuel/constructeur_plein_air.gd"
 const ETAPES_DONJON: Array[String] = [
@@ -54,6 +59,7 @@ func _verifier() -> void:
 	await get_tree().create_timer(3.0, true, false, true).timeout
 	printerr("VERIF hub : ", _decrire(get_tree().current_scene))
 	_verifier_tenues()
+	_verifier_armes()
 	# Une vraie partie, comme en jouant : le jeu construit la première salle du monde 1.
 	get_node(^"/root/Jeu").call("commencer_partie")
 	await get_tree().create_timer(8.0, true, false, true).timeout
@@ -153,6 +159,56 @@ func _decrire(lieu: Node) -> String:
 	var sol_cache := sol != null and not sol.visible
 	var herbe := lieu.get_node_or_null(^"Herbe") != null
 	return "%d formes, %d copies, sol caché = %s, herbe = %s" % [formes, copies, sol_cache, herbe]
+
+
+# Chaque coup de chaque arme (combo, coups à débloquer, spéciales, étape 243) : ses scènes
+# se créent-elles, avec leur script ? (Une erreur de script ne se verrait qu'en jouant.)
+func _verifier_armes() -> void:
+	var catalogue: Resource = load(ARMES)
+	if catalogue == null:
+		printerr("VERIF armes : catalogue introuvable")
+		return
+	for arme: Resource in catalogue.get("armes"):
+		var attaques: Array[Resource] = []
+		for attaque: Resource in arme.get("combo"):
+			attaques.append(attaque)
+		for coup: Resource in arme.get("coups"):
+			attaques.append(coup.get("attaque"))
+		for speciale: Resource in arme.get("speciales"):
+			attaques.append(speciale.get("attaque"))
+		attaques.append(arme.get("attaque_chargee"))
+		attaques.append(arme.get("attaque_speciale"))
+		var scenes := 0
+		var problemes: Array[String] = []
+		for attaque: Resource in attaques:
+			if attaque == null:
+				continue
+			for propriete in SCENES_DES_COUPS:
+				var scene := attaque.get(propriete) as PackedScene
+				if scene == null:
+					continue
+				scenes += 1
+				var noeud := scene.instantiate()
+				if noeud == null:
+					problemes.append("%s (%s)" % [attaque.get("nom"), propriete])
+					continue
+				var script := noeud.get_script() as Script
+				if _a_un_script(scene) and (script == null or not script.can_instantiate()):
+					problemes.append("%s (%s)" % [attaque.get("nom"), propriete])
+				noeud.free()
+		printerr(
+			"VERIF arme ", arme.get("nom"), " : ", attaques.size(), " coups, ", scenes,
+			" scènes, en erreur : ", problemes
+		)
+
+
+# La scène dit-elle que son nœud principal a un script ? (Une traînée de particules n'en a pas.)
+func _a_un_script(scene: PackedScene) -> bool:
+	var etat := scene.get_state()
+	for i in etat.get_node_property_count(0):
+		if etat.get_node_property_name(0, i) == &"script":
+			return true
+	return false
 
 
 # Chaque tenue du héros (étape 235) : sa texture repeinte et son ornement se chargent-ils ?

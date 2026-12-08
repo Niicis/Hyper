@@ -28,6 +28,8 @@ const COULEUR_ANTI_SOIN: Color = Color(0.75, 0.35, 1.0)
 const HAUTEUR_PIVOT_ROULADE: float = 0.8
 # Hauteur (m) du saut périlleux d'une attaque (Parchemin explosif), au milieu du saut.
 const HAUTEUR_SAUT_PERILLEUX: float = 1.1
+# Le voile du héros devenu ombre (ruée de la Danse des ombres).
+const COULEUR_OMBRE: Color = Color(0.1, 0.04, 0.18, 0.8)
 
 ## Vitesse de déplacement, en mètres par seconde.
 @export var vitesse: float = 6.0
@@ -607,6 +609,8 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 	sautait = saut >= 0.0
 	if temps_flash > 0.0:
 		modele_anime.voiler(Color(COULEUR_BLESSE, 0.55))
+	elif combat.en_ombre:
+		modele_anime.voiler(COULEUR_OMBRE)
 	elif invulnerable:
 		modele_anime.voiler(Color(1.0, 1.0, 1.0, 0.3))
 	elif teinte.a > 0.0:

@@ -54,6 +54,9 @@ extends Resource
 ## Si coché : pendant ce statut, la zone des coups du joueur s'illumine de petits éclairs
 ## (de la couleur du statut). Ex. la Surcharge.
 @export var eclairs_zone_coups: bool = false
+## Si coché : le porteur est CACHÉ, les ennemis ne le visent plus (ils l'oublient et ne le
+## choisissent plus comme cible). Ex. « Invisible », après la Substitution de l'arme de jet.
+@export var invisible: bool = false
 
 @export_group("Cumuls")
 ## Nombre maximum de cumuls (« stacks »). 1 = pas de cumul.

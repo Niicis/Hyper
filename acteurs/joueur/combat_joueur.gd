@@ -104,6 +104,10 @@ var lancer_marques: Dictionary = {}
 var trainee_traversee: CPUParticles3D = null
 # Vrai pendant cette ruée : le héros devient une ombre (le joueur pose un voile sombre).
 var en_ombre: bool = false
+# La Substitution (spéciale de l'arme de jet) : l'attaque qui l'a préparée (sa bûche, ses dégâts),
+# et la force de ses dégâts (les objets du joueur, comme pour une autre attaque). Voir Substitution.
+var attaque_substitution: Attaque = null
+var multiplicateur_substitution: float = 1.0
 var materiau_lame := StandardMaterial3D.new()
 # Vrai quand le héros a un modèle 3D qui tient sa propre arme : la lame n'est plus
 # qu'une traînée lumineuse, visible seulement quand le coup balaie ou pendant la charge.
@@ -548,6 +552,11 @@ func _effets_sur_le_lanceur(attaque: Attaque) -> void:
 			joueur.statuts.appliquer(statut, joueur)
 	if attaque.duree_zone_lanceur > 0.0:
 		_laisser_zones(attaque, attaque.duree_zone_lanceur)
+	# Substitution : le joueur est prêt à esquiver le prochain coup (voir Substitution.tenter).
+	if attaque.statut_substitution != null:
+		attaque_substitution = attaque
+		multiplicateur_substitution = multiplicateur_degats
+		joueur.statuts.appliquer(attaque.statut_substitution, joueur)
 
 
 # Un éclair tombe du ciel sur chaque ennemi qui porte déjà l'élément (à n'importe quelle

@@ -5070,3 +5070,51 @@ clair, au lieu de jouer une partie un peu différente des téléphones.
    en grues qui battent des ailes, puis virent chacune vers un ennemi différent.
 6. **Lexique** (menu Pause) : « L'arme de jet » parle des nouveaux coups et des trois spéciales ; « Le maître
    d'armes » cite la Danse des ombres. Le **panneau en bois** devant la statue montre la mise à jour n° 33.
+
+---
+
+## Étape 244 : la Substitution (arme de jet)
+
+**Ce qu'on a fait**
+- **Substitution**, 4e attaque spéciale de l'arme de jet (au choix chez le maître d'armes, recharge **10 s**) :
+  le héros fait un signe et des **feuilles tourbillonnent** autour de lui pendant **2 s**. Le **premier coup**
+  reçu pendant ce temps ne lui fait **rien** : une **bûche piégée** apparaît à sa place dans un nuage de fumée
+  et **explose** (50 dégâts, rayon 2 m), et le héros **réapparaît derrière l'ennemi** qui l'a frappé, tourné
+  vers lui.
+- Après la substitution, le héros est **Invisible pendant 1,5 s** : il devient pâle comme de la fumée et **les
+  ennemis ne le visent plus** (ils oublient leur cible ; Buddy peut être visé à sa place).
+- Lexique : fiches « Lune rattrapée », « Substitution » et « Invisible » (onglet Statuts).
+
+**Notions apprises**
+- **Intercepter un évènement** : quand un coup arrive, `Joueur.recevoir_coup()` demande d'abord à la
+  Substitution « veux-tu ce coup ? ». Si oui (`tenter()` renvoie vrai), la fonction s'arrête tout de suite avec
+  `return` : le reste (perdre des PV, reculer...) n'est jamais fait.
+- **Une classe sans nœud** : `Substitution extends RefCounted` ne contient que des fonctions `static`. On ne la
+  place nulle part dans une scène : on l'appelle directement par son nom (`Substitution.tenter(...)`), depuis
+  le joueur comme depuis les ennemis (`Substitution.est_cache(...)`).
+- **Un statut comme « fenêtre de temps »** : plutôt que de compter 2 s nous-mêmes, on pose un statut de 2 s sur
+  le joueur. Tant qu'il l'a, la substitution est prête ; le composant `Statuts` le retire tout seul à la fin
+  (et retire l'aura de feuilles avec lui).
+- **Un réglage partagé par tous les ennemis** : l'invisibilité est une simple case à cocher du `Statut`
+  (`invisible`). La fonction des ennemis qui choisit leur cible saute les joueurs qui ont ce statut : TOUS les
+  ennemis (et les boss) en profitent sans rien changer à chacun d'eux.
+- **Se téléporter sans tomber dans un mur** : le point « derrière l'ennemi » peut être dans un mur ou un
+  pilier. On demande à la carte de navigation le point marchable le plus proche
+  (`NavigationServer3D.map_get_closest_point`), comme pour les créatures invoquées.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot**, faire le Pull dans GitHub Desktop, puis rouvrir le projet (nouvelle classe :
+   `Substitution`).
+2. Lancer le jeu (F5), aller voir le **maître d'armes**, choisir l'**arme de jet**, puis la spéciale
+   **💨 Substitution**.
+3. Aller dans la **salle d'essai**, faire apparaître un ennemi qui frappe au corps à corps (ex. un
+   squelette), s'en approcher et appuyer sur **Spéciale** : des feuilles tournent autour du héros
+   (« Substitution » s'écrit au-dessus de lui).
+4. Se laisser frapper dans les 2 s : « Substitution ! » s'affiche, aucun PV n'est perdu, une bûche apparaît dans
+   la fumée là où le héros était, puis explose (cercle orange au sol). Le héros est **derrière l'ennemi**,
+   tourné vers lui, tout pâle.
+5. Pendant 1,5 s, l'ennemi ne le poursuit plus (il s'arrête ou attaque ailleurs). Ensuite, il le vise de
+   nouveau.
+6. Essayer aussi avec un **archer** (tir de loin) : le héros réapparaît derrière l'archer.
+7. **Lexique** (menu Pause) : « L'arme de jet » parle des quatre spéciales ; onglet **Statuts** : nouvelles
+   fiches. Le **panneau en bois** du hub montre la mise à jour n° 34.

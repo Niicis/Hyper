@@ -870,6 +870,9 @@ func _joueur_vainqueur() -> Joueur:
 
 # Peut-il viser ce nœud ? Le joueur (vivant) ou un allié (pas K.O.).
 func _est_visable(noeud: Node3D) -> bool:
+	# Un joueur caché (Invisible, après une Substitution) ne peut pas être visé.
+	if Substitution.est_cache(noeud):
+		return false
 	return noeud.is_in_group(GROUPE_CIBLES) or noeud.is_in_group(GROUPE_ALLIES)
 
 
@@ -879,12 +882,19 @@ func _choisir_cible() -> Node3D:
 	# Le joueur le plus proche (en coop, il y en a plusieurs sur le serveur).
 	var meilleure: Node3D = null
 	var meilleure_distance := INF
+	var un_joueur_cache := false
 	for noeud in get_tree().get_nodes_in_group(GROUPE_CIBLES):
 		var joueur := noeud as Node3D
-		if joueur != null and global_position.distance_to(joueur.global_position) < meilleure_distance:
+		if joueur == null:
+			continue
+		# Un joueur caché (Invisible) n'est pas visé, mais ses alliés (Buddy) peuvent l'être.
+		if Substitution.est_cache(joueur):
+			un_joueur_cache = true
+			continue
+		if global_position.distance_to(joueur.global_position) < meilleure_distance:
 			meilleure = joueur
 			meilleure_distance = global_position.distance_to(joueur.global_position)
-	if meilleure == null:
+	if meilleure == null and not un_joueur_cache:
 		return null
 	for noeud in get_tree().get_nodes_in_group(GROUPE_ALLIES):
 		var allie := noeud as Node3D

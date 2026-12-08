@@ -30,6 +30,9 @@ const HAUTEUR_PIVOT_ROULADE: float = 0.8
 const HAUTEUR_SAUT_PERILLEUX: float = 1.1
 # Le voile du héros devenu ombre (ruée de la Danse des ombres).
 const COULEUR_OMBRE: Color = Color(0.1, 0.04, 0.18, 0.8)
+# Le voile du héros caché (Invisible, après une Substitution) : pâle, comme une silhouette de
+# fumée ; il palpite doucement.
+const COULEUR_CACHE: Color = Color(0.78, 0.84, 0.95, 0.72)
 
 ## Vitesse de déplacement, en mètres par seconde.
 @export var vitesse: float = 6.0
@@ -458,6 +461,9 @@ func soigner(montant: float, depuis_fontaine: bool = false) -> float:
 func recevoir_coup(coup: Coup) -> void:
 	if est_mort or invulnerable or invincible:
 		return
+	# La Substitution (spéciale de l'arme de jet) : le coup est évité, une bûche explose à sa place.
+	if Substitution.tenter(self, coup):
+		return
 	# Les ennemis frappent plus fort au fil de la partie (voir Partie.bonus_degats_par_salle).
 	coup.degats *= Joueur._multiplicateur_de(coup.source) * facteur_degats_subis
 	coup.degats *= _reduction_contre(coup.source)
@@ -611,6 +617,9 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 		modele_anime.voiler(Color(COULEUR_BLESSE, 0.55))
 	elif combat.en_ombre:
 		modele_anime.voiler(COULEUR_OMBRE)
+	elif Substitution.est_cache(self):
+		var palpitation := 0.12 * sin(Time.get_ticks_msec() * 0.008)
+		modele_anime.voiler(Color(COULEUR_CACHE, COULEUR_CACHE.a + palpitation))
 	elif invulnerable:
 		modele_anime.voiler(Color(1.0, 1.0, 1.0, 0.3))
 	elif teinte.a > 0.0:

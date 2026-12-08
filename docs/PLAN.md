@@ -169,6 +169,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Arme de jet (étape 243) : coups Lune revenante (boomerang, rattrapée = attaques plus rapides) et Grues
     de papier (chercheuses), spéciale Danse des ombres (ruée d'ombre, kunai qui explosent ensemble) ; Éventail
     et Salve retirés.
+  - [x] Spéciale Substitution de l'arme de jet (étape 244) : 2 s pour esquiver un coup, bûche qui explose à sa
+    place, réapparition derrière l'attaquant, Invisible 1,5 s (les ennemis ne visent plus le joueur).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

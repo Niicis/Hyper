@@ -218,6 +218,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `ParcheminExplosif` planté par `ParcheminExplosif.planter(corps, delai)` dans chaque ennemi frôlé, explosion
   `delai_marques` s après la ruée), `scene_trainee` (fumée, `CombatJoueur._allumer_la_trainee_de_traversee()`) ;
   `CombatJoueur.en_ombre` → voile `Joueur.COULEUR_OMBRE`. `verifier_decor.gd` crée les scènes des coups de chaque arme.
+  Substitution (étape 244, 4e spéciale du jet, `substitution.tres`) : `Attaque.statut_substitution` (posé par
+  `CombatJoueur._effets_sur_le_lanceur()`, qui garde `attaque_substitution` / `multiplicateur_substitution`),
+  `statut_apres_substitution`, `scene_fumee` (EffetPonctuel) ; bûche = `scene_marque` (ParcheminExplosif planté,
+  `delai_marques`). Logique : `Substitution` (`acteurs/joueur/substitution.gd`, static) : `tenter(joueur, coup)`
+  appelé au début de `Joueur.recevoir_coup` (pas par `subir_degats_statut`) ; `est_cache(noeud)` = un statut
+  `Statut.invisible` (lu par `Ennemi._est_visable()` et `_choisir_cible()`, et le voile `Joueur.COULEUR_CACHE`).
+  Tout nouveau choix de cible d'un ennemi doit ignorer un joueur `Substitution.est_cache()`.
   Montée de niveau : `Experience.vie_par_niveau` (+5 PV max et rendus, `_gagner_la_vie_du_niveau()`).
   Un coup à 0 dégât n'affiche pas de chiffre (`Ennemi.recevoir_coup`).
 - Les ressources (`epee.tres`, attaques des ennemis) sont partagées entre toutes les instances :

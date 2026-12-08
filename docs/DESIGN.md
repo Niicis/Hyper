@@ -112,8 +112,9 @@ appuyé juste après, il coupe la fin du coup (réglage « Spéciale coupe combo
   Les bonus « recharge » réduisent le nombre de coups (arrondi au-dessus).
 - La Potion est prête en début de partie. « Potion prête ! » s'affiche quand elle se recharge ; appuyer
   trop tôt affiche « Encore N coups ». Au tactile, le bouton Spéciale affiche le nombre de coups qui manquent.
-- La Potion est disponible **dès le départ** (pas de déblocage). L'arme de jet a trois spéciales : le Piège
-  (de base), le **Parchemin explosif** (étape 242) et la **Danse des ombres** (étape 243), disponibles dès le départ.
+- La Potion est disponible **dès le départ** (pas de déblocage). L'arme de jet a quatre spéciales : le Piège
+  (de base), le **Parchemin explosif** (étape 242), la **Danse des ombres** (étape 243) et la **Substitution**
+  (étape 244), disponibles dès le départ.
 - Données : `SpecialeArme` (`donnees/armes/epee/potion.tres`), liste `Arme.speciales`.
 
 ### Deuxième arme : l'arme de jet (`donnees/armes/jet.tres`)
@@ -127,6 +128,7 @@ Une arme à distance : shurikens et kunai lancés dans la direction où l'on reg
 | Spéciale | Piège à kunai | 35 | Posé au sol ; explose (2,6 m) quand un ennemi entre dans son cercle ; recharge 5 s |
 | Spéciale (au choix) | Parchemin explosif | 91 | Voir plus bas ; recharge 10 s |
 | Spéciale (au choix) | Danse des ombres | 39 par kunai | Voir plus bas ; recharge 12 s |
+| Spéciale (au choix) | Substitution | 50 | Voir plus bas ; recharge 10 s |
 
 Coups à débloquer : **Lune revenante** (30 utilisations, étape 243), **Kunai perforant**
 (80 : très rapide, longue portée, traverse), **Grues de papier** (150, étape 243),
@@ -164,6 +166,22 @@ pas à la fin. Chaque ennemi frôlé (à moins de 0,9 m de son bord) reçoit un 
 par ennemi) ; tous les kunai **explosent ensemble 1 s après la fin de la ruée** (rayon 1,2 m, 39 dégâts
 chacun ; des ennemis serrés peuvent prendre plusieurs explosions). Si un ennemi meurt avant, son kunai tombe
 et explose quand même. Réglages : `Attaque.traverse_tout`, `scene_marque`, `delai_marques`, `scene_trainee`.
+
+**Substitution (étape 244, demande du 08/12/2026, 4e spéciale, recharge 10 s)** : la technique des ninjas.
+Le héros fait un signe (geste d'invocation) et des **feuilles tourbillonnent** autour de lui pendant **2 s**
+(statut « Substitution »). Pendant ce temps, le **premier coup** qu'il reçoit (un coup ou un tir, pas les dégâts
+dans le temps) **ne lui fait rien** :
+- **un nuage de fumée** et une **bûche piégée** apparaissent là où il a été frappé ; la bûche **explose 0,3 s
+  plus tard** (50 dégâts, rayon **2 m**, flammes ; le cercle au sol annonce la zone) ;
+- le héros **réapparaît derrière l'ennemi qui l'a frappé** (de l'autre côté de lui, vu depuis l'endroit du
+  coup, juste derrière son corps, toujours sur le sol où l'on marche), **tourné vers lui**, dans un 2e nuage ;
+- il devient **Invisible pendant 1,5 s** : silhouette pâle comme de la fumée, et **les ennemis ne le visent
+  plus** (ils oublient leur cible ; un allié comme Buddy peut être visé à sa place). Un coup déjà lancé peut
+  quand même le toucher (invisible ne veut pas dire invincible).
+Une seule substitution par spéciale lancée. Si l'attaquant est inconnu (tir d'un ennemi déjà vaincu, coop),
+le héros réapparaît derrière l'ennemi le plus proche (12 m au plus) ; sans ennemi, il reste sur place.
+Données : `donnees/armes/jet/substitution.tres` ; statuts `substitution.tres` (2 s, aura de feuilles) et
+`invisible.tres` (`Statut.invisible`).
 
 **Allure des armes de jet (étape 242)** : shurikens à 4 lames avec un trou au milieu, kunai avec poignée
 enroulée et anneau, shuriken géant à anneau rouge, kunai explosif avec un papier-sceau, traînées d'air ou

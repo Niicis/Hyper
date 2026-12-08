@@ -311,3 +311,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   papier (3 × 9 dégâts, virage 320°/s : trop sûres ? pas assez ?), Danse des ombres (39 dégâts par kunai, rayon
   1,2 m : des ennemis serrés prennent plusieurs explosions ; 6 m, recharge 12 s). En coop, les coéquipiers ne
   voient pas le héros devenir une ombre (seulement la ruée, la fumée n'est pas recopiée).
+- **Substitution (étape 244)** : réglages à décider en jouant (fenêtre 2 s, bûche 50 dégâts rayon 2 m, Invisible
+  1,5 s, recharge 10 s). L'invisibilité n'est qu'un voile pâle sur le modèle (une vraie transparence demanderait
+  de changer ses matériaux). En coop, les ennemis du SERVEUR ne savent pas que le joueur est invisible (il
+  faudrait l'envoyer avec sa position : à voir avec Nicolas) ; la substitution et la téléportation marchent, le
+  héros réapparaît derrière l'ennemi le plus proche (le serveur ne dit pas qui a frappé). Les dégâts dans le
+  temps (brûlure, lave) ne déclenchent pas la substitution.

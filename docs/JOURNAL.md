@@ -5174,3 +5174,19 @@ clair, au lieu de jouer une partie un peu différente des téléphones.
    (16 dégâts par kunai). **Après l'essai**, remettre 350 et 450 (ou, dans GitHub Desktop, clic droit sur
    `jet.tres` → « Discard changes »).
 8. Le **panneau en bois** du hub montre la mise à jour n° 35.
+
+## Étape 246 : la Substitution se recharge en 15 s
+
+**Ce qu'on a fait** (demande du 08/12/2026)
+- La recharge de la 💨 Substitution (spéciale de l'arme de jet) passe de 10 s à **15 s** (réglage
+  « Recharge » du fichier `donnees/armes/jet/substitution.tres`). Lexique et mise à jour n° 36 à jour.
+
+**Notions apprises**
+- **Régler sans toucher au code** : la recharge d'une spéciale est une donnée de sa fiche (`SpecialeArme`).
+  Changer un nombre dans le fichier suffit ; le maître d'armes et le bouton Spéciale lisent cette valeur.
+
+**Comment tester (éditeur Godot)**
+1. Faire le Pull dans GitHub Desktop (pas besoin de fermer Godot : aucune nouvelle classe).
+2. **Maître d'armes**, arme de jet : la carte de la Substitution indique une recharge de **15 s**.
+3. En salle d'essai, lancer la Substitution : le bouton Spéciale redevient prêt 15 s plus tard (et non 10 s).
+4. Le **panneau en bois** du hub montre la mise à jour n° 36.

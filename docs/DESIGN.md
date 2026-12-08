@@ -134,7 +134,7 @@ Une arme à distance : shurikens et kunai lancés dans la direction où l'on reg
 | Combo 3 | Shuriken géant | 18 | Plus lent, **traverse** les ennemis (touche chacun une fois) |
 | Chargée | Kunai explosif | 28 | Un kunai qui **explose** à l'impact (rayon 2,5 m) |
 | Spéciale | Piège à kunai | 35 | Posé au sol ; explose (2,6 m) quand un ennemi entre dans son cercle ; recharge 5 s |
-| Spéciale (au choix) | Substitution | 50 | Voir plus bas ; recharge 10 s |
+| Spéciale (au choix) | Substitution | 50 | Voir plus bas ; recharge 15 s (10 s avant l'étape 246) |
 | Coup (350 utilisations) | Parchemin explosif | 26 | Voir plus bas (spéciale à 91 avant l'étape 245) |
 | Coup (450 utilisations) | Danse des ombres | 15,6 par kunai | Voir plus bas (spéciale à 39 avant l'étape 245) |
 
@@ -181,7 +181,7 @@ par ennemi) ; tous les kunai **explosent ensemble 1 s après la fin de la ruée*
 chacun ; des ennemis serrés peuvent prendre plusieurs explosions). Si un ennemi meurt avant, son kunai tombe
 et explose quand même. Réglages : `Attaque.traverse_tout`, `scene_marque`, `delai_marques`, `scene_trainee`.
 
-**Substitution (étape 244, demande du 08/12/2026, 4e spéciale, recharge 10 s)** : la technique des ninjas.
+**Substitution (étape 244, demande du 08/12/2026, recharge 15 s depuis l'étape 246, 10 s avant)** : la technique des ninjas.
 Le héros fait un signe (geste d'invocation) et des **feuilles tourbillonnent** autour de lui pendant **2 s**
 (statut « Substitution »). Pendant ce temps, le **premier coup** qu'il reçoit (un coup ou un tir, pas les dégâts
 dans le temps) **ne lui fait rien** :

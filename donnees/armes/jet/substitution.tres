@@ -34,4 +34,4 @@ script = ExtResource("1_speciale")
 icone = "💨"
 description = "Pendant 2 s, le premier coup que tu reçois ne te fait rien : une bûche apparaît à ta place dans un nuage de fumée et explose (rayon 2 m), et tu réapparais derrière l'ennemi qui t'a frappé, invisible pendant 1,5 s (les ennemis ne te visent plus)."
 attaque = SubResource("Attaque_substitution")
-recharge = 10.0
+recharge = 15.0

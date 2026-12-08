@@ -174,6 +174,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 245 : Parchemin explosif (350 utilisations) et Danse des ombres (450) deviennent des coups du
     combo de l'arme de jet (dégâts baissés) ; Pause > Options > Image : curseurs Luminosité et Contraste
     (50 à 150 %) et bouton « Par défaut ».
+  - [x] Étape 246 : recharge de la Substitution 15 s (au lieu de 10 s).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

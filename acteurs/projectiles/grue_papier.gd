@@ -33,6 +33,8 @@ const DETOUR_CIBLE_PRISE: float = 6.0
 var temps: float = 0.0
 var pliee: bool = false
 var cible: Node3D = null
+# Taille de la grue réglée dans la scène (nœud Forme/Grue) : elle grandit jusqu'à elle en se pliant.
+var taille_grue: Vector3 = Vector3.ONE
 
 @onready var talisman: Node3D = get_node_or_null(^"Forme/Talisman") as Node3D
 @onready var grue: Node3D = get_node_or_null(^"Forme/Grue") as Node3D
@@ -43,6 +45,7 @@ var cible: Node3D = null
 func _ready() -> void:
 	super()
 	if grue != null:
+		taille_grue = grue.scale
 		grue.visible = false
 
 
@@ -94,8 +97,8 @@ func _se_plier() -> void:
 		talisman.visible = false
 	if grue != null:
 		grue.visible = true
-		grue.scale = Vector3.ONE * 0.2
-		create_tween().tween_property(grue, "scale", Vector3.ONE, 0.15) \
+		grue.scale = taille_grue * 0.2
+		create_tween().tween_property(grue, "scale", taille_grue, 0.15) \
 			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 

@@ -5190,3 +5190,55 @@ clair, au lieu de jouer une partie un peu différente des téléphones.
 2. **Maître d'armes**, arme de jet : la carte de la Substitution indique une recharge de **15 s**.
 3. En salle d'essai, lancer la Substitution : le bouton Spéciale redevient prêt 15 s plus tard (et non 10 s).
 4. Le **panneau en bois** du hub montre la mise à jour n° 36.
+
+## Étape 247 : Shuriken géant et Surcharge, arme de jet rééquilibrée, monstres plus forts, Buddy plus malin
+
+**Ce qu'on a fait** (demande du 08/12/2026, 8 points)
+- **Bug** : pendant la Surcharge, le **Shuriken géant** ne partait pas. La Surcharge rend les projectiles 2 fois
+  plus gros ; sa sphère de collision (0,75 m de rayon → 1,5 m), lancée à 1,1 m de haut, **touchait le sol** dès le
+  départ. Or le projectile prenait tout `StaticBody3D` pour un mur : il disparaissait aussitôt. Le sol (nœud
+  « Sol ») n'est plus un obstacle (`Projectile.est_un_obstacle()`).
+- **Arme de jet** : dégâts des **coups du combo ÷ 2** (pas l'attaque chargée ni les spéciales) ; **Grues de papier
+  à 7** dégâts et **2,4 fois plus grandes** (l'animation du pliage remettait leur taille à 1).
+- **Coup à plusieurs projectiles** : un ennemi touché par plusieurs projectiles du même lancer prend tous les
+  dégâts, mais ne reçoit **qu'une fois** les effets (statuts, cumuls, objets, compteurs).
+- **Monstres** : +4 % de dégâts par salle, puis la hausse accélère après 13 salles (× 2,2 après 20 salles,
+  × 5,8 après 40), comme la courbe d'expérience.
+- **Buddy** : il grandit en évoluant (un peu plus petit que le héros) ; **prudent** sous 35 % de vie (il s'écarte
+  des ennemis qui vont frapper, recule après son combo, achève les blessés) ; **saute de joie** à la fin de
+  chaque salle (« Youpi ! »). Salle d'essai : nouveau bouton **Finir la salle**.
+
+**Notions apprises**
+- **Formes de collision et échelle** : agrandir un nœud (`scale`) agrandit aussi sa forme de collision ; un objet
+  agrandi peut donc toucher des choses qu'il ne touchait pas (ici le sol).
+- **Une donnée partagée** : un même dictionnaire (`lancer`) donné à plusieurs projectiles est le MÊME objet pour
+  tous ; ce que l'un y écrit (« j'ai touché cet ennemi »), les autres le lisent.
+- **Courbe qui accélère** : `pow(1.03, n)` multiplie n fois par 1,03 : +3 % qui se cumulent (intérêts composés).
+- **Hystérésis** : deux seuils différents (35 % pour devenir prudent, 55 % pour redevenir hardi), pour que Buddy
+  ne change pas d'avis à chaque petit coup.
+- **Découper un script trop long** : la prudence et la fête de Buddy sont dans deux petits scripts à part
+  (`RefCounted` : de simples objets de données), car `buddy.gd` approchait les 1000 lignes.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot** avant le Pull dans GitHub Desktop (deux nouvelles classes : `PrudenceBuddy`, `FeteBuddy`),
+   puis le rouvrir.
+2. **Shuriken géant** : chez le maître d'armes, prendre l'arme de jet ; entrer dans la **salle d'essai** ; dans le
+   menu des outils, se donner la **Surcharge** et faire apparaître un ennemi. Lancer la Surcharge, puis faire le
+   combo : au 3e coup, un **très gros** shuriken part, traverse l'ennemi et le blesse.
+3. **Dégâts** : chez le maître d'armes, les cartes des coups montrent « 2 × 4 dégâts » (Deux shurikens),
+   « 3 × 3 dégâts » (Trois kunai), « 12 dégâts » (Shuriken géant) ; les Grues « 3 × 7 dégâts ».
+   Pour voir les grues : dans `donnees/armes/jet.tres`, Inspecteur → **Coups** → « Grues de papier » →
+   **Utilisations Requises** à 0, les mettre dans le combo et frapper : de grandes grues blanches chassent les
+   ennemis. **Après l'essai**, remettre 150 (ou « Discard changes » dans GitHub Desktop).
+4. **Un seul effet par ennemi** : en salle d'essai, se donner une carte de **feu** pour le combo, se coller à un
+   ennemi et lancer **Trois kunai** : même si les 3 kunai le touchent, il ne prend **qu'une** Brûlure par lancer
+   (3 chiffres de dégâts, 1 cumul).
+5. **Monstres** : chez **Zango**, le bestiaire d'un monde dit maintenant « +4 % par salle traversée, puis de plus
+   en plus vite après 13 salles ». En partie, les coups font mal plus vite au fil des salles.
+6. **Buddy** : en salle d'essai, se donner la carte **Buddy !**, puis une évolution (ex. **Buddy Vigueur**) : il
+   grandit d'un coup jusqu'à presque ta taille, barre de vie au-dessus de sa tête. Faire apparaître plusieurs
+   ennemis et le laisser se faire taper : sous 35 % de vie, « **Prudence !** » s'affiche ; il recule quand un
+   ennemi prépare son coup, puis revient frapper. Enfin, bouton **Finir la salle** du menu des outils, puis fermer
+   le menu : Buddy se tourne vers toi et **saute deux fois de joie** (« Youpi ! »). En partie, il le fait à la fin
+   de chaque salle.
+7. Le **panneau en bois** du hub montre la mise à jour n° 37.

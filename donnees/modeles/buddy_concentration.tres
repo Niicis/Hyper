@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_script")
 fichier = "res://modeles/kaykit/mage.glb"
-echelle = 0.47
+echelle = 0.71
 texture = "res://modeles/kaykit/mage_concentration_texture.png"
 objets_caches = PackedStringArray("Spellbook", "Spellbook_open", "1H_Wand")
 anim_taille = "2H_Melee_Attack_Chop"

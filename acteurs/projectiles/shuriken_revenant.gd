@@ -87,7 +87,7 @@ func _quand_un_corps_entre(corps: Node3D) -> void:
 	if _est_une_cible(corps):
 		deja_touches.append(corps)
 		_toucher(corps, direction)
-	elif corps is StaticBody3D and not revient:
+	elif Projectile.est_un_obstacle(corps) and not revient:
 		# Un mur, un pilier : demi-tour tout de suite (au retour, il passe au-dessus).
 		_faire_demi_tour()
 

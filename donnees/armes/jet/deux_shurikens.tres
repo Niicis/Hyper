@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Deux shurikens"
-degats = 7.8
+degats = 3.9
 recul = 2.0
 portee = 1.0
 angle = 60.0

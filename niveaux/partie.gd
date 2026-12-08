@@ -44,10 +44,16 @@ const DUREE_OUVERTURE_MONDE: float = 0.4
 ## Les PV des ennemis augmentent de ce pourcentage (0,05 = 5 %) pour chaque salle déjà traversée
 ## depuis le début de la partie (en plus du multiplicateur du monde). Pas les boss.
 @export var bonus_vie_par_salle: float = 0.05
-## Les dégâts des ennemis augmentent de ce pourcentage (0,03 = 3 %) pour chaque salle déjà
-## traversée (boss compris) : une hausse progressive (20e salle : +60 %, 40e : +120 %).
-## Étape 236 (demande du 07/12/2026) : 3 % au lieu de 2 %. Zango le dit dans son bestiaire.
-@export var bonus_degats_par_salle: float = 0.03
+## Les dégâts des ennemis augmentent de ce pourcentage (0,04 = 4 %) pour chaque salle déjà
+## traversée (boss compris). Étape 247 (demande du 08/12/2026) : 4 % au lieu de 3 %, et la hausse
+## ACCÉLÈRE ensuite, comme la courbe d'expérience (voir « Croissance Degats Par Salle »).
+## Zango le dit dans son bestiaire.
+@export var bonus_degats_par_salle: float = 0.04
+## Après « Salle Debut Croissance Degats » salles traversées, les dégâts sont en plus multipliés
+## par (1 + ce nombre) à chaque salle (0,03 = × 1,03 par salle, et ça se cumule).
+## Exemple : 20 salles traversées : × 2,2 ; 40 : × 5,8 (avant l'étape 247 : × 1,6 et × 2,2).
+@export var croissance_degats_par_salle: float = 0.03
+@export var salle_debut_croissance_degats: int = 13
 ## Un ennemi de plus par vague toutes les « N » salles traversées (0 = jamais). Pas chez les boss.
 @export var salles_par_ennemi_en_plus: int = 4
 @export_group("")
@@ -267,7 +273,7 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	salles_traversees += 1
 	salle_actuelle.multiplicateur_vie = monde.multiplicateur_vie_ennemis \
 		* (1.0 + bonus_vie_par_salle * progression)
-	salle_actuelle.multiplicateur_degats = 1.0 + bonus_degats_par_salle * progression
+	salle_actuelle.multiplicateur_degats = _multiplicateur_degats_apres(progression)
 	salle_actuelle.multiplicateur_experience = monde.multiplicateur_experience
 	if type != monde.type_boss and salles_par_ennemi_en_plus > 0:
 		# floori : on arrondit vers le bas (0 à 4 salles : 0 ; 5 à 9 : 1...).
@@ -690,3 +696,13 @@ func recompenser_maudit(lieu: Vector3) -> void:
 func _afficher(texte: String) -> void:
 	if message != null:
 		message.text = texte
+
+
+# Multiplicateur des dégâts des ennemis après « progression » salles traversées (étape 247) : il
+# monte en ligne droite, puis de plus en plus vite après « salle_debut_croissance_degats » salles :
+# la même forme que la courbe d'expérience (Experience.necessaire_au_niveau).
+# pow(a, b) = a multiplié b fois par lui-même ; maxi(x, 0) = x, mais jamais moins de 0.
+func _multiplicateur_degats_apres(progression: int) -> float:
+	var droite := 1.0 + bonus_degats_par_salle * progression
+	var salles_en_plus := maxi(progression - salle_debut_croissance_degats, 0)
+	return droite * pow(1.0 + croissance_degats_par_salle, salles_en_plus)

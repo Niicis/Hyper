@@ -49,7 +49,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   matériaux appliqués aux nœuds Sol/Murs/Obstacles des plans, ciel, lumière, `multiplicateur_vie_ennemis`
   appliqué par la salle via `Ennemi.renforcer_vie()` avant `add_child`, sauf aux boss ; `Monde.multiplicateur_experience`
   → `Salle.multiplicateur_experience` (× `experience_donnee` de chaque ennemi, boss et Maudit compris) ; difficulté qui monte
-  à chaque salle : `Partie.bonus_vie_par_salle`, `bonus_degats_par_salle` → `Salle.multiplicateur_degats` →
+  à chaque salle : `Partie.bonus_vie_par_salle`, `bonus_degats_par_salle` (+ `croissance_degats_par_salle` après
+  `salle_debut_croissance_degats`, étape 247 : courbe comme l'XP, `partie._multiplicateur_degats_apres()`) → `Salle.multiplicateur_degats` →
   `Ennemi.multiplicateur_degats` (à transmettre à tout ennemi qu'on fait apparaître ; appliqué dans
   `Joueur.recevoir_coup` / `subir_degats_statut`, fois `Ennemi.facteur_degats` = 1,2 par défaut, M le Maudit 2,4,
   via `Joueur._multiplicateur_de()`), `salles_par_ennemi_en_plus` → `Salle.ennemis_en_plus_par_vague`).
@@ -189,7 +190,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Attaque.element_eclair` via `_frapper_les_ennemis_marques()` ; `BonusElement.facteur_recul` →
   `Attaque.facteur_recul`, × la poussée dans `creer_coup`, ex. Tourbillon de vent 0,5). Tous les projectiles
   sont dans le groupe `Projectile.GROUPE` ; `Attaque.annule_projectiles` (Bourrasque) les dissipe. `Arme.taille_lame`
-  et `couleur_lame` règlent l'arme tenue en main.
+  et `couleur_lame` règlent l'arme tenue en main. Obstacle d'un projectile : `Projectile.est_un_obstacle(corps)`
+  (StaticBody3D SAUF le sol, nœud `Projectile.NOM_SOL` = « Sol » ; étape 247 : le Shuriken géant agrandi par la
+  Surcharge touchait le sol) : toute nouvelle collision de projectile doit l'utiliser. Lancer partagé de l'arme
+  (étape 247) : `Projectile.lancer` (dictionnaire de `CombatJoueur._lancer_projectiles`, copié par
+  `_copier_reglages`) → `_noter_la_cible_du_lancer()` → `Coup.effets_deja_poses` (2e projectile du lancer sur la même
+  cible) : `Ennemi.recevoir_coup` ne fait alors que les dégâts (ni statut, ni réaction, ni objet, ni compteur).
 - Spéciale au choix (étape 214) : `SpecialeArme` (`systemes/combat/speciale_arme.gd` : `attaque`, `recharge`,
   `coups_pour_recharge` (recharge en COUPS qui touchent, 0 = en secondes), `coupe_combo`, `sorte` (&"potion"),
   `icone`, `description`), liste `Arme.speciales` (la spéciale de base reste dans l'arme : `speciale_de_base()`),
@@ -299,6 +305,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Part des caractéristiques du joueur (étape 231) : `AmeliorationBuddy.part_du_joueur` (0,1) / `part_du_joueur_evolue`
   (0,25) : `Buddy._vie_max_voulue()` (+ part de `points_de_vie.maximum`, suivie par `_suivre_la_vie_du_joueur()`),
   `facteur_degats()`, `_facteur_vitesse()`, `_rythme()` (Cadence), `_subir()` (protection).
+  Étape 247 : évolué, `Buddy._taille()` = 1 (la fiche `buddy_*.tres` règle sa taille, ≈ 0,72 contre 0,82 pour le
+  héros), `_grandir_depuis()`, `_s_adapter_a_sa_taille()` (barre, collision) ; prudence à vie basse = `PrudenceBuddy`
+  (`acteurs/allies/prudence_buddy.gd` : `active`, `menace()`, `point_d_abri()`, `score_cible()`) ; joie de fin de
+  salle = `FeteBuddy` (`fete_buddy.gd`), via `Buddy.feter()` appelé par `AmeliorationBuddy.quand_salle_terminee()`.
+  `buddy.gd` approche 1000 lignes : mettre tout nouveau comportement dans un script à part comme ceux-là.
 - Bonus généraux : `BonusGeneral extends Bonus` (`vie_max`, `degats`, `vitesse`, `recharge`, `protection`,
   `vitesse_combo`, `rapidite_charge`, `bonus_or`, `prises_max` : 0 = sans limite), carte « Général » de
   la montée de niveau ; `Bonus.est_cumulable()` (repris sans limite) ; côté joueur

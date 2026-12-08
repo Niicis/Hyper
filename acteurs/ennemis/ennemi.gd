@@ -603,6 +603,11 @@ func recevoir_coup(coup: Coup) -> void:
 	# instant même s'il n'attaquait pas (sauf s'il résiste : boss, mini-boss, golem).
 	if _est_interrompu_par(coup):
 		_changer_etat(Etat.ETOURDI)
+	# Un autre projectile du même lancer l'a déjà touché (Trois kunai...) : ce coup ne fait que
+	# ses dégâts, sans statut, ni réaction, ni effet d'objet (étape 247).
+	if coup.effets_deja_poses:
+		points_de_vie.subir_degats(coup.degats)
+		return
 	# Une réaction élémentaire (ex. du vent sur 10 Brûlures : Tempête de fuego), avant les
 	# dégâts : elle a lieu même si ce coup le termine.
 	_declencher_reactions(coup)

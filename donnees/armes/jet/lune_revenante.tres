@@ -7,7 +7,7 @@
 script = ExtResource("1_script")
 nom = "Lune revenante"
 description = "Revient ; rattrapée : coups plus vifs."
-degats = 14.3
+degats = 7.15
 recul = 3.0
 portee = 1.0
 angle = 120.0

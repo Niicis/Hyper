@@ -129,14 +129,30 @@ appuyé juste après, il coupe la fin du coup (réglage « Spéciale coupe combo
 Une arme à distance : shurikens et kunai lancés dans la direction où l'on regarde.
 | Partie | Attaque | Dégâts | Description |
 |---|---|---|---|
-| Combo 1 | Deux shurikens | 2 × 6 | Deux shurikens en petit éventail |
-| Combo 2 | Trois kunai | 3 × 5 | Trois kunai en éventail |
-| Combo 3 | Shuriken géant | 18 | Plus lent, **traverse** les ennemis (touche chacun une fois) |
-| Chargée | Kunai explosif | 28 | Un kunai qui **explose** à l'impact (rayon 2,5 m) |
-| Spéciale | Piège à kunai | 35 | Posé au sol ; explose (2,6 m) quand un ennemi entre dans son cercle ; recharge 5 s |
+| Combo 1 | Deux shurikens | 2 × 3,9 | Deux shurikens en petit éventail |
+| Combo 2 | Trois kunai | 3 × 3,25 | Trois kunai en éventail |
+| Combo 3 | Shuriken géant | 11,7 | Plus lent, **traverse** les ennemis (touche chacun une fois) |
+| Chargée | Kunai explosif | 36,4 | Un kunai qui **explose** à l'impact (rayon 2,5 m) |
+| Spéciale | Piège à kunai | 45,5 | Posé au sol ; explose (2,6 m) quand un ennemi entre dans son cercle ; recharge 5 s |
 | Spéciale (au choix) | Substitution | 50 | Voir plus bas ; recharge 15 s (10 s avant l'étape 246) |
-| Coup (350 utilisations) | Parchemin explosif | 26 | Voir plus bas (spéciale à 91 avant l'étape 245) |
-| Coup (450 utilisations) | Danse des ombres | 15,6 par kunai | Voir plus bas (spéciale à 39 avant l'étape 245) |
+| Coup (350 utilisations) | Parchemin explosif | 13 | Voir plus bas (spéciale à 91 avant l'étape 245) |
+| Coup (450 utilisations) | Danse des ombres | 7,8 par kunai | Voir plus bas (spéciale à 39 avant l'étape 245) |
+
+**Étape 247 (demande du 08/12/2026)** : les dégâts de **tous les coups du combo** sont **divisés par 2** (choix
+« coups du combo seulement » : l'attaque chargée et les spéciales ne changent pas) : Lune revenante 7,15,
+Kunai perforant 9,1, Shuriken explosif 10,4, Parchemin explosif 13, Danse des ombres 7,8 par kunai (valeurs
+ci-dessus). Les **Grues de papier** passent à **7 dégâts** chacune (choix : 7, pas divisé par 2) et les grues
+sont **plus grandes** (× 2,4 au lieu de × 1 : l'animation du pliage écrasait la taille × 1,5 réglée dans la
+scène ; talisman × 1,6, traînée plus large).
+**Plusieurs projectiles d'un même coup** (étape 247, choix « un seul par ennemi ») : un ennemi touché par
+plusieurs projectiles du même lancer (Deux shurikens, Trois kunai, Grues, explosions des marques de la Danse
+des ombres...) reçoit **tous les dégâts**, mais **une seule fois les effets** : statuts et cumuls des éléments,
+réactions élémentaires, statut posé par le coup, effets des objets (`quand_coup_porte`, ennemi déplacé),
+compteurs (orbes, Soif de sang, recharge en coups de la Potion...). Trois ennemis différents en reçoivent un
+chacun, comme pour un coup d'épée. Le MÊME projectile qui retouche un ennemi (Lune revenante au retour) pose
+de nouveau ses effets. Les sorts ne sont pas concernés.
+**Surcharge et projectiles** (bug corrigé à l'étape 247) : le Shuriken géant agrandi × 2 touchait le **sol**
+dès son lancer et disparaissait ; le sol (nœud `Sol`) ne compte plus comme un obstacle pour les projectiles.
 
 Coups à débloquer : **Lune revenante** (30 utilisations, étape 243), **Kunai perforant**
 (80 : très rapide, longue portée, traverse), **Grues de papier** (150, étape 243),
@@ -164,7 +180,7 @@ s'il bouge, passe au-dessus des murs, chaque ennemi peut être touché une 2e fo
 **rattrape** (le shuriken arrive à 1 m de lui), il gagne le statut **Lune rattrapée** : attaques **50 % plus
 rapides pendant 2,5 s** (« Rattrapée ! » s'affiche). Au bout de 3 s de retour, il disparaît.
 
-**Grues de papier (étape 243, coup du combo, 150 utilisations)** : trois talismans (9 dégâts chacun) lancés
+**Grues de papier (étape 243, coup du combo, 150 utilisations)** : trois talismans (9 dégâts chacun, 7 depuis l'étape 247) lancés
 en éventail (70°). Chacun file tout droit 0,3 s en ralentissant, puis **se plie en grue de papier** qui
 **chasse** l'ennemi le plus proche (jusqu'à 14 m) : elle vire peu à peu vers lui (320° par seconde au plus)
 et vole par-dessus les murs. Les grues d'un même lancer se partagent les ennemis (un ennemi déjà chassé
@@ -593,6 +609,23 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   « Ferveur » = la **Fureur** existante (choix du 07/12/2026) : +15 % de vitesse et de vitesse d'attaque
   **par cumul**, 10 au plus, 1 cumul perdu toutes les 3 s sans en gagner. Buddy porte maintenant des statuts
   (composant `Statuts`). Les dégâts du tournoiement sont fixes (50) ; ceux des sorts suivent ceux de Buddy.
+  **Taille d'évolué (étape 247, demande du 08/12/2026)** : en évoluant, le nouveau modèle apparaît à la taille de
+  l'ancien puis **grandit d'un coup** (0,6 s, petit rebond) jusqu'à être **un peu plus petit que le héros**
+  (fiches `buddy_*.tres` : 0,7 à 0,74, le héros est à 0,82 ; il ne grandit plus avec son niveau ensuite). Sa barre
+  de vie, son nom et ses statuts montent au-dessus de sa tête, et sa forme de collision grandit.
+- **Prudence de Buddy** (étape 247, demande du 08/12/2026, « plus intelligent : vie basse, se battre avec plus de
+  précaution, mais continuer à se battre » ; règles choisies sans demander) : sous **35 % de sa vie**, « Prudence ! »
+  s'affiche et il devient prudent jusqu'à repasser **au-dessus de 55 %** (soin, retour après un K.O.) :
+  - un ennemi tout près **prépare ou porte une attaque** qui peut l'atteindre (portée du coup ou de l'explosion
+    + 1,5 m, 7 m au plus) : il **s'écarte** de 3 m (il recule) ; contre un **tireur qui le vise** (jusqu'à 12 m),
+    il fait un **pas de côté**, du côté du joueur. Il revient frapper quand l'ennemi a fini (sa récupération) ;
+  - après son combo, il **recule** à 2,8 m au lieu de rester collé, et sa **pause est × 1,8** (1,26 s) ;
+  - pour choisir sa cible, il préfère un ennemi **déjà blessé** (à achever) et évite celui qui attaque.
+  Code : `PrudenceBuddy` (`acteurs/allies/prudence_buddy.gd`).
+- **Joie de Buddy** (étape 247, demande du 08/12/2026) : à la **fin de chaque salle**, dès qu'il a fini son coup,
+  il se tourne vers le héros, fait **deux petits bonds** bras levés (animation « Cheer » des modèles KayKit),
+  « Youpi ! » et un éclat doré (1,5 s ; il ne bouge pas pendant ce temps). Code : `FeteBuddy`
+  (`acteurs/allies/fete_buddy.gd`), lancé par la carte (`AmeliorationBuddy.quand_salle_terminee`).
 - **Bonus simples** (étape 72, choix du 01/12/2026) : à la 1re étape, à côté des 2 éléments, une 3e carte
   **« ⭐ Général »** (« ⭐ Neutre » depuis l'étape 219 ; toujours là) mène à 3 bonus généraux tirés parmi 4. Ils sont **cumulables sans
   limite** (on peut reprendre le même autant de fois qu'on veut ; l'inventaire affiche « ×3 ») :
@@ -901,8 +934,14 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   projectiles, zones et dégâts dans le temps ; ex. 1er boss +12 %, 20e salle +40 %).
   **Étape 236 (demande du 07/12/2026, « augmente les dégâts de tous les ennemis de manière progressive »)** :
   **+3 % par salle** au lieu de +2 % (choix fait sans demander : la 1re salle ne change pas, l'écart grandit à
-  mesure qu'on avance : 10e salle +30 % au lieu de +20 %, 20e +60 % au lieu de +40 %, 40e +120 % au lieu de +80 %). La **victoire** (et sa prime
-  d'Essence) arrive quand le boss du dernier monde est vaincu.
+  mesure qu'on avance : 10e salle +30 % au lieu de +20 %, 20e +60 % au lieu de +40 %, 40e +120 % au lieu de +80 %).
+  **Étape 247 (demande du 08/12/2026, « augmente les dégâts des monstres, courbe comme celle de l'XP », choix
+  « Forte »)** : **+4 % par salle**, puis, après **13 salles traversées**, × **1,03 de plus à chaque salle**
+  (ça se cumule), comme la courbe d'expérience (droite jusqu'au niveau 13, puis +10 % par niveau) :
+  multiplicateur = (1 + 0,04 × salles) × 1,03^(salles − 13). Exemples : 10 salles × 1,4 (avant 1,3) ;
+  20 salles × 2,2 (avant 1,6) ; 30 salles × 3,6 ; 40 salles × 5,8 (avant 2,2). Réglages de la partie :
+  `bonus_degats_par_salle` (0,04), `croissance_degats_par_salle` (0,03), `salle_debut_croissance_degats` (13).
+  La **victoire** (et sa prime d'Essence) arrive quand le boss du dernier monde est vaincu.
   Depuis l'étape 163 (demande du 03/12/2026) : **tous les ennemis font 20 % de dégâts en plus** (réglage
   « Facteur Degats » de chaque ennemi, 1,2 ; boss compris ; en plus de la difficulté qui monte), et **une vague
   qui n'est pas vaincue en 27 s** (7 s à l'étape 163, +10 s aux étapes 169 et 192) est rejointe par **la vague suivante** (s'il en reste une) : on ne peut plus

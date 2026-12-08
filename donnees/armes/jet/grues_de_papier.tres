@@ -7,7 +7,7 @@
 script = ExtResource("1_script")
 nom = "Grues de papier"
 description = "Trois grues qui chassent les ennemis."
-degats = 9.1
+degats = 7.0
 recul = 1.5
 portee = 1.0
 angle = 90.0

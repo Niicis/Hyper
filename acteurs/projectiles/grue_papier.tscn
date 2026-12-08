@@ -88,7 +88,7 @@ billboard_mode = 3
 
 [sub_resource type="QuadMesh" id="QuadMesh_trainee"]
 material = SubResource("StandardMaterial3D_trainee")
-size = Vector2(0.12, 0.12)
+size = Vector2(0.2, 0.2)
 
 [sub_resource type="Curve" id="Curve_trainee"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
@@ -107,6 +107,7 @@ shape = SubResource("SphereShape3D_zone")
 [node name="Forme" type="Node3D" parent="."]
 
 [node name="Talisman" type="Node3D" parent="Forme"]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 
 [node name="Papier" type="MeshInstance3D" parent="Forme/Talisman"]
 cast_shadow = 0
@@ -118,7 +119,7 @@ cast_shadow = 0
 mesh = SubResource("BoxMesh_encre")
 
 [node name="Grue" type="Node3D" parent="Forme"]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 0, 0, 0)
 visible = false
 
 [node name="Corps" type="MeshInstance3D" parent="Forme/Grue"]
@@ -165,7 +166,7 @@ lifetime = 0.3
 lifetime_randomness = 0.3
 mesh = SubResource("QuadMesh_trainee")
 emission_shape = 1
-emission_sphere_radius = 0.08
+emission_sphere_radius = 0.15
 direction = Vector3(0, 1, 0)
 spread = 180.0
 gravity = Vector3(0, -0.5, 0)

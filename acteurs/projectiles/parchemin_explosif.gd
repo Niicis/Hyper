@@ -87,8 +87,8 @@ func _quand_un_corps_entre(corps: Node3D) -> void:
 		return
 	if _est_une_cible(corps):
 		_accrocher(corps)
-	elif corps is StaticBody3D:
-		# Un mur, un pilier : il s'y colle.
+	elif Projectile.est_un_obstacle(corps):
+		# Un mur, un pilier : il s'y colle (pas au sol : il y tombe tout seul en fin de course).
 		_accrocher(null)
 
 

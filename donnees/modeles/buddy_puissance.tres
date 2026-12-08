@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_script")
 fichier = "res://modeles/kaykit/barbare.glb"
-echelle = 0.46
+echelle = 0.7
 texture = "res://modeles/kaykit/barbare_puissance_texture.png"
 objets_caches = PackedStringArray("1H_Axe_Offhand", "Barbarian_Round_Shield", "1H_Axe", "Mug")
 objets_des_armes = {

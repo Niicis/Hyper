@@ -29,6 +29,10 @@ var interrompt: bool = true
 var par_projectile: bool = false
 ## Vrai si le coup vient d'un sort du joueur (boule de feu, bourrasque, torrent...).
 var par_sort: bool = false
+## Vrai si un AUTRE projectile du même lancer de l'arme (Trois kunai, Grues de papier...) a déjà
+## touché cette cible : ce coup ne fait que ses dégâts (ni statut, ni cumul, ni effet d'objet).
+## Rempli par Projectile._noter_la_cible_du_lancer() (étape 247, demande du 08/12/2026).
+var effets_deja_poses: bool = false
 ## Les statuts (leur « tag ») que la cible avait juste AVANT ce coup (ex. &"mouille").
 ## Rempli par la cible quand elle reçoit le coup.
 var statuts_avant: Array[StringName] = []

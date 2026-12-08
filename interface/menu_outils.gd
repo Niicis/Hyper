@@ -83,6 +83,7 @@ func _construire(message: String) -> void:
 	for scene in ennemis:
 		_ajouter_bouton(boite_ennemis, _nom_de_scene(scene), _faire_apparaitre.bind(scene))
 	_ajouter_bouton(boite_ennemis, "Vider la salle", _vider_la_salle)
+	_ajouter_bouton(boite_ennemis, "Finir la salle", _finir_la_salle)
 	if catalogue_elements != null:
 		for bonus in catalogue_elements.bonus:
 			_ajouter_bouton(boite_elements, bonus.nom_avec_icone(), _donner.bind(bonus))
@@ -136,6 +137,16 @@ func _vider_la_salle() -> void:
 		if noeud is Ennemi:
 			noeud.queue_free()
 	_construire("Salle vidée.")
+
+
+# Comme à la fin d'une vraie salle (étape 247) : les ennemis disparaissent, et les améliorations
+# du joueur qui agissent en fin de salle se déclenchent (Combativité, joie de Buddy...).
+func _finir_la_salle() -> void:
+	_vider_la_salle()
+	var joueur := _joueur()
+	if joueur != null and not joueur.est_mort:
+		Amelioration.notifier_salle_terminee(joueur)
+	_construire("Salle finie : les effets de fin de salle ont lieu (Combativité, joie de Buddy...).")
 
 
 func _donner(bonus: Bonus) -> void:

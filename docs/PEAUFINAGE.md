@@ -324,3 +324,14 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Réglages Luminosité / Contraste (étape 245)** : ils ne changent que l'image 3D, pas les menus ni le HUD
   (dessinés par-dessus). Si la personne veut aussi assombrir les menus, il faudrait un filtre plein écran
   (plus coûteux sur téléphone).
+- **Arme de jet ÷ 2 et dégâts des monstres (étape 247, 08/12/2026)** : les coups du combo du jet sont à moitié
+  (l'attaque chargée et les spéciales non) et les monstres frappent bien plus fort au fil des salles (× 5,8 après
+  40 salles) : l'équilibre global (arme de jet trop faible ? fin de partie trop dure ?) est à revoir après essai.
+- **Grues de papier (étape 247)** : grues × 2,4 ; pendant la Surcharge (projectiles × 2), elles deviennent très
+  grandes (environ 3 m d'envergure) : à réduire si c'est gênant.
+- **Un seul effet par ennemi pour les coups à plusieurs projectiles (étape 247)** : la Lune revenante pose de
+  nouveau ses effets au retour (c'est le même projectile) ; les sorts à plusieurs projectiles (éclats de la
+  Boule de feu 3...) ne sont pas concernés. À décider si on l'étend.
+- **Prudence de Buddy (étape 247)** : il évite les attaques des ennemis, mais pas les zones au sol (lave, zone
+  maudite, ondes annoncées) ; il recule tout droit (il peut buter contre un mur). Réglages (35 % / 55 %, 3 m,
+  pause × 1,8) choisis sans essai.

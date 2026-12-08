@@ -47,6 +47,13 @@ func appliquer(joueur: Joueur) -> void:
 	Buddy.ajouter(joueur, self)
 
 
+# La salle est terminée (étape 247) : Buddy saute de joie.
+func quand_salle_terminee(joueur: Joueur) -> void:
+	var buddy := Buddy.de(joueur)
+	if buddy != null:
+		buddy.feter()
+
+
 # Le niveau de Buddy (1, 2 ou 3) pour le niveau neutre actuel du joueur : le dernier palier
 # atteint (jamais plus que le nombre de coups de son combo).
 func niveau_pour(joueur: Joueur) -> int:

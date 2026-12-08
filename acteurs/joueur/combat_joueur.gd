@@ -443,7 +443,8 @@ func _toucher_les_cibles() -> void:
 # Lance les projectiles de l'attaque (en éventail s'il y en a plusieurs).
 func _lancer_projectiles(attaque: Attaque) -> void:
 	# Un « lancer » partagé par tous les projectiles de ce coup : l'arme ne compte
-	# qu'une utilisation, même si plusieurs projectiles touchent.
+	# qu'une utilisation, même si plusieurs projectiles touchent, et un ennemi touché par
+	# plusieurs d'entre eux ne reçoit qu'une fois les effets (statuts, cumuls, objets).
 	var lancer := {"compte": false}
 	var depart := joueur.global_position + Vector3(0.0, HAUTEUR_TIR, 0.0)
 	for direction in attaque.directions_projectiles(joueur.direction_regard()):
@@ -495,6 +496,9 @@ func _preparer_projectile(projectile: Projectile, attaque: Attaque, lancer: Dict
 	# bind() : quand le projectile appellera cette fonction avec la cible touchée,
 	# elle recevra aussi « lancer » (pour ne compter qu'une utilisation par lancer).
 	projectile.quand_cible_touchee = _quand_projectile_touche.bind(lancer)
+	# Le projectile garde aussi le lancer : un ennemi touché par plusieurs projectiles de ce coup
+	# ne reçoit ses effets (statuts, cumuls, objets) qu'une fois (étape 247).
+	projectile.lancer = lancer
 
 
 # Un de nos projectiles a touché une cible : la première fois, pendant une partie,

@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://cmghdtj44g3qe" path="res://niveaux/hub/statue_heros.tscn" id="96_statue"]
 [ext_resource type="PackedScene" uid="uid://dfej6m4qv3uo6" path="res://interface/vignette.tscn" id="97_vignette"]
 [ext_resource type="PackedScene" uid="uid://nsua0dt8p7mm" path="res://niveaux/hub/panneau_nouveautes.tscn" id="98_panneau"]
+[ext_resource type="Script" uid="uid://d2312dxcuwtc1" path="res://systemes/visuel/environnement_reglable.gd" id="99_environnement"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.36, 0.5, 0.72, 1)
@@ -50,6 +51,7 @@ size = Vector3(34, 1, 34)
 
 [node name="Environnement" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_hub")
+script = ExtResource("99_environnement")
 
 [node name="Soleil" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.819152, 0.469846, -0.32899, 0, 0.573576, 0.819152, 0.573576, -0.67101, 0.469846, 0, 10, 0)

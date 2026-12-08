@@ -1,15 +1,14 @@
-[gd_resource type="Resource" script_class="SpecialeArme" format=3 uid="uid://c8y7fafrn2kqu"]
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://c8y7fafrn2kqu"]
 
-[ext_resource type="Script" uid="uid://d2nslux2r5fay" path="res://systemes/combat/speciale_arme.gd" id="1_speciale"]
-[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
-[ext_resource type="PackedScene" uid="uid://bavo26g7jhn0g" path="res://acteurs/projectiles/parchemin_explosif.tscn" id="3_parchemin"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bavo26g7jhn0g" path="res://acteurs/projectiles/parchemin_explosif.tscn" id="2_parchemin"]
 
-[sub_resource type="Resource" id="Attaque_parchemin"]
-script = ExtResource("2_attaque")
+[resource]
+script = ExtResource("1_script")
 nom = "Parchemin explosif"
 description = "Collé, explose 2 s après. Saut arrière."
-degats = 91.0
-recul = 10.0
+degats = 26.0
+recul = 8.0
 portee = 1.0
 angle = 0.0
 duree_preparation = 0.08
@@ -25,11 +24,5 @@ nombre_projectiles = 1
 ecart_projectiles = 0.0
 perforant = false
 couleur = Color(1, 0.4, 0.15, 1)
-scene_projectile = ExtResource("3_parchemin")
-
-[resource]
-script = ExtResource("1_speciale")
-icone = "📜"
-description = "Tu lances devant toi un parchemin explosif et tu fais un saut périlleux arrière. Il s'accroche au premier ennemi touché (sinon au sol, à 5 m) et explose 2 s plus tard (rayon 1,5 m)."
-attaque = SubResource("Attaque_parchemin")
-recharge = 10.0
+balayage_inverse = false
+scene_projectile = ExtResource("2_parchemin")

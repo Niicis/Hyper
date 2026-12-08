@@ -404,6 +404,38 @@ corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glissiere"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.05, 0.04, 0.07, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.29, 0.2, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glissiere_pleine"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.85, 0.66, 0.28, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glissiere_pleine_survol"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.95, 0.81, 0.42, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [resource]
 default_font = SubResource("FontVariation_texte")
 default_font_size = 16
@@ -564,3 +596,6 @@ HScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_poignee_survol")
 HScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_poignee_tenue")
 HScrollBar/styles/scroll = SubResource("StyleBoxFlat_defilement")
 HScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_defilement")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_glissiere_pleine")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_glissiere_pleine_survol")
+HSlider/styles/slider = SubResource("StyleBoxFlat_glissiere")

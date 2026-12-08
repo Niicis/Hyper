@@ -204,7 +204,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`remplace` = la carte de l'Estoc, `statut_joueur`, `duree_zone`, `rayon_poussee` ; « potion »).
   Prérequis : `Bonus._prises_de()` compte aussi `bonus_remplace()` ; texte via `nom_dans_prerequis()`.
   `Statut.soin_par_seconde` (Régénération, soin par `Statuts._soigner_porteur()`) ; Célérité = `facteur_vitesse`.
-  Parchemin explosif (étape 242, 2e spéciale du jet, `donnees/armes/jet/parchemin_explosif.tres`) :
+  Parchemin explosif (étape 242 ; COUP du combo depuis l'étape 245, 350 utilisations, `donnees/armes/jet/parchemin_explosif.tres` = une `Attaque`) :
   `ParcheminExplosif extends Projectile` (`acteurs/projectiles/parchemin_explosif.gd`, groupe `pieges` : s'accroche
   au 1er ennemi ou tombe au sol en fin de portée, explose après `delai_explosion`) ; saut périlleux arrière =
   `Attaque.saut_perilleux` → `CombatJoueur.avancee_saut_perilleux()` (-1 si aucun) → `Joueur._animer_modele()` →
@@ -213,12 +213,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   charge plus) : Lune revenante = `ShurikenRevenant extends Projectile` (`acteurs/projectiles/shuriken_revenant.gd`,
   aller puis `revient`, statut `donnees/statuts/lune_rattrapee.tres` si rattrapé) ; Grues de papier = `GruePapier
   extends Projectile` (`grue_papier.gd` : talisman puis grue qui vire vers `cible`, nœud `Forme/Grue` caché DANS la
-  scène pour la copie coop) ; Danse des ombres (3e spéciale, `danse_des_ombres.tres`) = Traversée avec
+  scène pour la copie coop) ; Danse des ombres (COUP du combo depuis l'étape 245, 450 utilisations, `danse_des_ombres.tres` = une `Attaque`) = Traversée avec
   `Attaque.traverse_tout` (ruée de `roulade_sans_cible` m, ni culbute ni demi-tour), `scene_marque` (un
   `ParcheminExplosif` planté par `ParcheminExplosif.planter(corps, delai)` dans chaque ennemi frôlé, explosion
   `delai_marques` s après la ruée), `scene_trainee` (fumée, `CombatJoueur._allumer_la_trainee_de_traversee()`) ;
   `CombatJoueur.en_ombre` → voile `Joueur.COULEUR_OMBRE`. `verifier_decor.gd` crée les scènes des coups de chaque arme.
-  Substitution (étape 244, 4e spéciale du jet, `substitution.tres`) : `Attaque.statut_substitution` (posé par
+  Substitution (étape 244, 2e spéciale du jet avec le Piège, `substitution.tres`) : `Attaque.statut_substitution` (posé par
   `CombatJoueur._effets_sur_le_lanceur()`, qui garde `attaque_substitution` / `multiplicateur_substitution`),
   `statut_apres_substitution`, `scene_fumee` (EffetPonctuel) ; bûche = `scene_marque` (ParcheminExplosif planté,
   `delai_marques`). Logique : `Substitution` (`acteurs/joueur/substitution.gd`, static) : `tenter(joueur, coup)`
@@ -262,7 +262,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Action `pause` (Échap, Start) : menu Pause du HUD, avec l'inventaire (`TabContainer` « Onglets » :
   Améliorations / Objets / Lexique / Options, script `Inventaire`, `remplir(joueur)` ; un nouveau réglage
   va dans `Onglets/Options/Liste`, branché par `hud.gd`) et le message du lieu (`MessageLieu`,
-  caché en jeu, lu via le groupe `MessageLieu.GROUPE`). Réglages joueur : autoload `Options`
+  caché en jeu, lu via le groupe `MessageLieu.GROUPE`). Section « Image » (étape 245, `interface/reglages_image.gd`,
+  construite en code comme `panneau_coop.gd`) : `Options.luminosite` / `contraste` (0,5 à 1,5), signal `image_changee`,
+  `remettre_image_par_defaut()` ; appliqués par `EnvironnementReglable extends WorldEnvironment`
+  (`systemes/visuel/environnement_reglable.gd`, script du nœud « Environnement » du hub, de la partie et du bac à sable :
+  règle une COPIE de l'Environment, × les réglages de couleurs du lieu, suit le changement d'Environment de la partie) ;
+  tout nouveau lieu 3D doit mettre ce script sur son WorldEnvironment. Curseurs du thème : `HSlider/styles/*`. Réglages joueur : autoload `Options`
   (`user://options.cfg`).
 - Emojis (images des sorts et objets) : `Bonus.icone` / `Sort.icone`, affichés via `nom_avec_icone()`.
   La police `interface/polices/emoji.ttf` (ajoutée en secours par `Ecran`) n'en contient qu'une sélection :

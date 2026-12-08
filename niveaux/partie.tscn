@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://bns7mhhwufyup" path="res://acteurs/pnj/marche_noir.tscn" id="22_marche_noir"]
 [ext_resource type="PackedScene" uid="uid://dv5ua2qu23jxc" path="res://niveaux/commun/coffre_midas.tscn" id="91_coffre_midas"]
 [ext_resource type="Resource" uid="uid://b400ldj62mct6" path="res://donnees/salles/loterie.tres" id="92_loterie"]
+[ext_resource type="Script" uid="uid://d2312dxcuwtc1" path="res://systemes/visuel/environnement_reglable.gd" id="99_environnement"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -66,6 +67,7 @@ vignette = NodePath("Vignette")
 
 [node name="Environnement" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_partie")
+script = ExtResource("99_environnement")
 
 [node name="Soleil" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.819152, 0.469846, -0.32899, 0, 0.573576, 0.819152, 0.573576, -0.67101, 0.469846, 0, 10, 0)

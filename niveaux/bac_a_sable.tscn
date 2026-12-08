@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dwh2sp260oimq" path="res://acteurs/pnj/interaction.tscn" id="7_interaction"]
 [ext_resource type="Script" uid="uid://c5nt7i4w1he2m" path="res://interface/message_lieu.gd" id="90_message"]
 [ext_resource type="Script" uid="uid://dxyuryntfwai5" path="res://niveaux/commun/carte_navigation.gd" id="91_navigation"]
+[ext_resource type="Script" uid="uid://d2312dxcuwtc1" path="res://systemes/visuel/environnement_reglable.gd" id="99_environnement"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -69,6 +70,7 @@ size = Vector3(1.2, 1.1, 0.7)
 
 [node name="Environnement" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_essai")
+script = ExtResource("99_environnement")
 
 [node name="Soleil" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.819152, 0.469846, -0.32899, 0, 0.573576, 0.819152, 0.573576, -0.67101, 0.469846, 0, 10, 0)

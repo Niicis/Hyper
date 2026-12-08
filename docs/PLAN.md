@@ -171,6 +171,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     et Salve retirés.
   - [x] Spéciale Substitution de l'arme de jet (étape 244) : 2 s pour esquiver un coup, bûche qui explose à sa
     place, réapparition derrière l'attaquant, Invisible 1,5 s (les ennemis ne visent plus le joueur).
+  - [x] Étape 245 : Parchemin explosif (350 utilisations) et Danse des ombres (450) deviennent des coups du
+    combo de l'arme de jet (dégâts baissés) ; Pause > Options > Image : curseurs Luminosité et Contraste
+    (50 à 150 %) et bouton « Par défaut ».
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

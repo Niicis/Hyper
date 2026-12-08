@@ -524,6 +524,13 @@ func _decrire(attaque: Attaque) -> String:
 		if attaque.rayon_explosion > 0.0:
 			texte += " · explosion %s m" % _nombre(attaque.rayon_explosion)
 		return texte
+	# Une ruée qui plante un objet dans chaque ennemi frôlé (Danse des ombres).
+	if attaque.traverse_tout:
+		var distance := _nombre(attaque.roulade_sans_cible)
+		var ruee := "%d dégâts · ruée %s m" % [roundi(attaque.degats), distance]
+		if attaque.rayon_explosion > 0.0:
+			ruee += " · explosion %s m" % _nombre(attaque.rayon_explosion)
+		return ruee
 	var portee := ("%.1f" % attaque.portee).replace(".", ",")
 	var degats := "%d dégâts" % roundi(attaque.degats)
 	# Plusieurs frappes (Double entaille) : « 2 × 6 dégâts ».

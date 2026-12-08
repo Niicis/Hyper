@@ -317,3 +317,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   faudrait l'envoyer avec sa position : à voir avec Nicolas) ; la substitution et la téléportation marchent, le
   héros réapparaît derrière l'ennemi le plus proche (le serveur ne dit pas qui a frappé). Les dégâts dans le
   temps (brûlure, lave) ne déclenchent pas la substitution.
+- **Coups Parchemin explosif et Danse des ombres (étape 245, 08/12/2026)** : dégâts choisis sans essai en jeu
+  (26 et 15,6 par kunai, au lieu de 91 et 39 en spéciale) et seuils de déblocage 350 / 450 utilisations : à
+  rééquilibrer après essai. La Danse reste une ruée invincible à chaque tour de combo (comme la Traversée de
+  l'épée) : à surveiller si elle rend le jeu trop facile.
+- **Réglages Luminosité / Contraste (étape 245)** : ils ne changent que l'image 3D, pas les menus ni le HUD
+  (dessinés par-dessus). Si la personne veut aussi assombrir les menus, il faudrait un filtre plein écran
+  (plus coûteux sur téléphone).

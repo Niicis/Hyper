@@ -5118,3 +5118,59 @@ clair, au lieu de jouer une partie un peu différente des téléphones.
 6. Essayer aussi avec un **archer** (tir de loin) : le héros réapparaît derrière l'archer.
 7. **Lexique** (menu Pause) : « L'arme de jet » parle des quatre spéciales ; onglet **Statuts** : nouvelles
    fiches. Le **panneau en bois** du hub montre la mise à jour n° 34.
+
+## Étape 245 : Parchemin explosif et Danse des ombres deviennent des coups ; luminosité et contraste
+
+**Ce qu'on a fait** (demande du 08/12/2026)
+- Arme de jet : le **📜 Parchemin explosif** et la **🌑 Danse des ombres** ne sont plus des attaques
+  spéciales mais des **coups du combo**, à débloquer en jouant puis à placer chez le maître d'armes :
+  - Parchemin explosif : **350 utilisations**, **26 dégâts** (91 en spéciale), recul 8 ; toujours collé au
+    premier ennemi, explosion 2 s après (1,5 m) et saut périlleux arrière ;
+  - Danse des ombres : **450 utilisations**, **15,6 dégâts par kunai** (39 en spéciale) ; toujours une ruée
+    invincible de 6 m, kunai qui explosent ensemble 1 s après.
+  Les dégâts sont baissés car un coup du combo n'a pas de recharge : on peut le relancer à chaque tour de
+  combo (un même coup ne peut être qu'une fois dans le combo).
+- Les spéciales de l'arme de jet sont maintenant le Piège à kunai et la Substitution. Si le Parchemin ou la
+  Danse était la spéciale choisie, le jeu reprend le Piège (rien à faire : `Arme.speciale_choisie()` ne
+  trouve plus le fichier dans la liste des spéciales).
+- Chez le maître d'armes, la carte de la Danse des ombres dit « 16 dégâts · ruée 6 m · explosion 1,2 m ».
+- Menu Pause > **Options** : nouvelle section **Image**, avec deux curseurs, **Luminosité** et **Contraste**
+  (de 50 % à 150 %), et un bouton **« Par défaut »** qui remet les deux à 100 %. Les réglages sont sauvegardés.
+- Les curseurs ont le style du thème Grimoire (glissière sombre bordée d'or, partie remplie dorée).
+
+**Notions apprises**
+- **Changer le type d'un fichier sans changer son chemin** : `parchemin_explosif.tres` était une
+  `SpecialeArme` (une attaque + une recharge) ; il devient une simple `Attaque`. On garde le même chemin et
+  le même UID : le combo est sauvegardé par chemin de fichier, et l'arme (`jet.tres`) y fait déjà référence.
+- **Les « réglages de couleurs » d'un Environment** (`adjustment_brightness`, `adjustment_contrast`) : Godot
+  les applique à toute l'image 3D, après le calcul de la lumière, presque sans coût. Les menus (dessinés
+  par-dessus) ne changent pas.
+- **Étendre un nœud de Godot avec un script** : `EnvironnementReglable extends WorldEnvironment` garde tout ce
+  que fait un WorldEnvironment et ajoute notre réglage. On a seulement mis ce script sur le nœud
+  « Environnement » du hub, de la partie et du bac à sable.
+- **Régler une copie** : si on modifiait l'Environment de la scène, il resterait modifié en mémoire et serait
+  assombri encore une fois à chaque retour au hub. On travaille donc sur une copie (`duplicate()`).
+- **Repérer un changement** : la partie remplace l'Environment à chaque nouveau monde. Chaque image,
+  `_process` compare l'Environment actuel avec celui qu'on a réglé ; s'ils sont différents, on règle le nouveau.
+- **Ne pas écrire le fichier à chaque petit pas** : en faisant glisser un curseur, la valeur change des dizaines
+  de fois. L'autoload Options attend 0,5 s (un minuteur qui marche même en pause) avant de sauvegarder.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot**, faire le Pull dans GitHub Desktop, puis rouvrir le projet (nouvelle classe :
+   `EnvironnementReglable`).
+2. Lancer le jeu (F5). Ouvrir le **menu Pause** (Échap), onglet **Options** : sous « Images par seconde »,
+   la section **Image** montre Luminosité 100 % et Contraste 100 %.
+3. Faire glisser **Luminosité** vers la gauche : le hub derrière le menu s'assombrit, le pourcentage baisse.
+   Même chose avec **Contraste** : les couleurs deviennent plus grises.
+4. Fermer le menu, entrer dans une partie : l'image reste réglée (dans chaque monde). Quitter le jeu et le
+   relancer : les réglages sont gardés.
+5. Appuyer sur **Par défaut** : les deux curseurs reviennent à 100 % et l'image redevient normale.
+6. **Maître d'armes**, arme de jet : il n'y a plus que deux spéciales (Piège à kunai, Substitution). Dans les
+   coups, **Parchemin explosif** (« Débloqué à 350 utilisations ») et **Danse des ombres** (450).
+7. Pour les essayer tout de suite : dans le panneau FileSystem, double-cliquer `donnees/armes/jet.tres` ;
+   dans l'Inspecteur, ouvrir **Coups**, puis « Parchemin explosif » et « Danse des ombres », et mettre
+   **Utilisations Requises** à 0. Chez le maître d'armes, les mettre dans le combo, puis frapper en salle
+   d'essai : le 📜 parchemin se colle et explose 2 s après (26 dégâts), la 🌑 Danse traverse les ennemis
+   (16 dégâts par kunai). **Après l'essai**, remettre 350 et 450 (ou, dans GitHub Desktop, clic droit sur
+   `jet.tres` → « Discard changes »).
+8. Le **panneau en bois** du hub montre la mise à jour n° 35.

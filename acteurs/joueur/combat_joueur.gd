@@ -49,6 +49,11 @@ const HAUTEUR_MARQUE: float = 1.0
 # les ennemis à chaque coup du combo ; elle s'arrête à cette distance (m) du joueur.
 const DEBUT_ATTRACTION: float = 0.15
 const DISTANCE_MIN_ATTRACTION: float = 1.3
+# Aide à la visée de l'attaque chargée (comme celle des commandes tactiles) : portée minimale,
+# part de la portée du tir, et poussée du joystick au-delà de laquelle on vise soi-même.
+const PORTEE_VISEE_CHARGEE: float = 7.0
+const PART_PORTEE_TIR: float = 0.85
+const SEUIL_DIRECTION_VISEE: float = 0.2
 
 ## L'arme utilisée si rien n'a été choisi chez le maître d'armes.
 @export var arme: Arme
@@ -73,9 +78,6 @@ var temps_depuis_attaque: float = 0.0
 var peut_enchainer: bool = false
 # Vrai si le joueur a appuyé sur « attaque » pendant une attaque (on s'en souvient).
 var demande_suivante: bool = false
-# Vrai si le joueur a appuyé sur « attaque_speciale » pendant un coup du combo
-# (armes dont la spéciale coupe le combo, comme l'épée) : elle partira dès que possible.
-var demande_speciale: bool = false
 var en_charge: bool = false
 var charge: float = 0.0
 var recharge_speciale: float = 0.0
@@ -96,6 +98,8 @@ var traversee_en_cours: bool = false
 var direction_traversee: Vector3 = Vector3.ZERO
 var distance_traversee: float = 0.0
 var corps_traverses: Array[PhysicsBody3D] = []
+# L'ennemi visé par la Traversée en cours (la Danse des ombres se retourne vers lui à la fin).
+var cible_traversee: Node3D = null
 # La Danse des ombres (une ruée qui traverse tout, réglage « Traverse Tout ») : les ennemis déjà
 # marqués pendant la ruée, le « lancer » partagé par leurs marques (une seule utilisation de
 # l'arme comptée), et la fumée laissée derrière soi.
@@ -183,15 +187,14 @@ func _physics_process(delta: float) -> void:
 
 
 func _lire_commandes(delta: float) -> void:
-	# Attaque spéciale : hors attaque, ou pendant un coup du combo si l'arme le permet
-	# (elle part alors dès que ce coup a frappé), et si la recharge est finie.
+	# Attaque spéciale (étape 248) : à tout moment, dès que sa recharge est finie. Elle coupe
+	# net le coup en cours (combo, attaque chargée, même avant qu'il ait frappé) et la fin
+	# d'un sort.
 	if Input.is_action_just_pressed("attaque_speciale"):
-		if _speciale_possible_maintenant():
+		if _speciale_prete():
 			_lancer_speciale()
 			return
-		if _peut_couper_le_combo():
-			demande_speciale = true
-		elif coups_avant_speciale > 0:
+		if coups_avant_speciale > 0:
 			# Une spéciale qui se recharge en coups (la Potion) : on rappelle combien il en manque.
 			var texte := "Encore %d coup%s" % [coups_avant_speciale, "s" if coups_avant_speciale > 1 else ""]
 			ChiffreDegats.afficher_texte(joueur, texte, COULEUR_RAPPEL)
@@ -216,6 +219,7 @@ func _lire_commandes(delta: float) -> void:
 			en_charge = false
 			if charge >= _duree_charge() and arme.attaque_chargee != null:
 				index_combo = 0
+				_viser_pour_la_chargee(arme.attaque_chargee)
 				_lancer(arme.attaque_chargee, false, Arme.Partie.CHARGEE)
 			else:
 				_lancer_coup_du_combo()
@@ -245,31 +249,28 @@ func _attirer_pendant_charge() -> void:
 			ennemi.recul = vers_joueur / distance * vitesse
 
 
+# Aide à la visée (étape 248, écran tactile) : une attaque chargée qui lance un projectile (le
+# Kunai explosif de l'arme de jet) part vers l'ennemi le plus proche quand on la lâche, si on ne
+# dirige pas le héros à ce moment-là (pendant la charge, il a pu se tourner en marchant).
+func _viser_pour_la_chargee(attaque: Attaque) -> void:
+	if not Options.aide_visee or not Ecran.tactile or attaque.scene_projectile == null:
+		return
+	if joueur.direction_commandes().length() > SEUIL_DIRECTION_VISEE:
+		return
+	joueur.viser_ennemi_proche(maxf(PORTEE_VISEE_CHARGEE, attaque.portee_projectile * PART_PORTEE_TIR))
+
+
 func _speciale_prete() -> bool:
 	return recharge_speciale <= 0.0 and coups_avant_speciale <= 0 and arme.attaque_speciale != null
-
-
-# Vrai si l'attaque en cours est un coup du combo que la spéciale a le droit de couper.
-func _peut_couper_le_combo() -> bool:
-	return (
-		arme.speciale_coupe_combo and _speciale_prete()
-		and etat != Etat.LIBRE and partie_en_cours == Arme.Partie.COMBO
-	)
-
-
-# Hors attaque ; ou, pour une arme qui le permet, pendant la récupération d'un coup du combo
-# (le coup a déjà frappé : on peut le couper sans rien perdre).
-func _speciale_possible_maintenant() -> bool:
-	if not _speciale_prete():
-		return false
-	return etat == Etat.LIBRE or (_peut_couper_le_combo() and etat == Etat.RECUPERATION)
 
 
 func _lancer_speciale() -> void:
 	en_charge = false
 	demande_suivante = false
-	demande_speciale = false
 	index_combo = 0
+	# Une Traversée en cours (Danse des ombres du combo) est rangée : invulnérabilité et
+	# collisions redeviennent normales avant que la spéciale parte.
+	_finir_traversee()
 	# Recharge en coups qui touchent (la Potion) ou en secondes (l'Estoc...).
 	if arme.coups_recharge_speciale > 0:
 		coups_avant_speciale = _coups_recharge_speciale()
@@ -370,17 +371,13 @@ func _avancer_attaque(delta: float) -> void:
 				_finir_traversee()
 				_changer_etat(Etat.RECUPERATION)
 		Etat.RECUPERATION:
-			# La spéciale demandée pendant le coup part tout de suite (avant la suite du combo).
-			if demande_speciale and _speciale_possible_maintenant():
-				_lancer_speciale()
-			elif demande_suivante and peut_enchainer:
+			if demande_suivante and peut_enchainer:
 				_lancer_coup_du_combo()
 			elif temps_dans_etat >= attaque.duree_recuperation:
 				_terminer_attaque()
 
 
 func _terminer_attaque() -> void:
-	demande_speciale = false
 	_finir_traversee()
 	_changer_etat(Etat.LIBRE)
 	attaque_en_cours = null
@@ -729,7 +726,6 @@ func interrompre() -> void:
 		coups_avant_speciale = 0
 	en_charge = false
 	demande_suivante = false
-	demande_speciale = false
 	joueur.elan = Vector3.ZERO
 	joueur.peut_tourner = true
 	if etat != Etat.LIBRE:
@@ -753,6 +749,10 @@ func _commencer_traversee(attaque: Attaque) -> void:
 	direction_traversee = devant.normalized()
 	distance_traversee = attaque.roulade_sans_cible
 	var cible := _ennemi_a_traverser(attaque.portee_traversee)
+	# Danse des ombres (étape 248) : personne devant ? L'ennemi le plus proche, où qu'il soit.
+	if cible == null and attaque.traverse_tout:
+		cible = _ennemi_a_traverser(attaque.portee_traversee, 360.0)
+	cible_traversee = cible
 	if cible != null:
 		var vers_cible := cible.global_position - joueur.global_position
 		vers_cible.y = 0.0
@@ -797,8 +797,13 @@ func _rouler_pendant_traversee(attaque: Attaque, vitesse_attaque: float) -> void
 func _retourner_apres_traversee() -> void:
 	joueur.elan = Vector3.ZERO
 	joueur.corps.rotation.x = 0.0
-	# La Danse des ombres ne se retourne pas : le héros reste dos aux ennemis marqués.
+	# Danse des ombres (étape 248) : après la ruée, le héros se tourne vers sa cible (là où elle
+	# est maintenant ; sans cible, il garde la direction de sa ruée).
 	if attaque_en_cours != null and attaque_en_cours.traverse_tout:
+		if is_instance_valid(cible_traversee):
+			var vers_cible := cible_traversee.global_position - joueur.global_position
+			if Vector2(vers_cible.x, vers_cible.z).length() > 0.1:
+				joueur.rotation.y = atan2(-vers_cible.x, -vers_cible.z)
 		return
 	# Regarder vers « -direction » : l'inverse de l'angle de la roulade.
 	joueur.rotation.y = atan2(direction_traversee.x, direction_traversee.z)
@@ -875,8 +880,9 @@ func _eteindre_la_trainee_de_traversee() -> void:
 	get_tree().create_timer(trainee.lifetime).timeout.connect(trainee.queue_free)
 
 
-# L'ennemi le plus proche devant soi (dans le cône ANGLE_TRAVERSEE), à moins de « portee » m.
-func _ennemi_a_traverser(portee: float) -> Node3D:
+# L'ennemi le plus proche devant soi (dans un cône de « angle_cone » degrés, ANGLE_TRAVERSEE par
+# défaut ; 360 = tout autour), à moins de « portee » m.
+func _ennemi_a_traverser(portee: float, angle_cone: float = ANGLE_TRAVERSEE) -> Node3D:
 	var devant := joueur.direction_regard()
 	devant.y = 0.0
 	devant = devant.normalized()
@@ -894,7 +900,7 @@ func _ennemi_a_traverser(portee: float) -> Node3D:
 		var distance := vers.length()
 		if distance < 0.01 or distance >= distance_min:
 			continue
-		if rad_to_deg(devant.angle_to(vers / distance)) <= ANGLE_TRAVERSEE / 2.0:
+		if rad_to_deg(devant.angle_to(vers / distance)) <= angle_cone / 2.0:
 			distance_min = distance
 			meilleur = ennemi
 	return meilleur

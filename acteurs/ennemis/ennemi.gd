@@ -191,6 +191,7 @@ func _ready() -> void:
 	if modele_anime != null:
 		corps.visible = false
 		modele_anime.montrer_objets("")
+	Elite.habiller(self)  # Un ennemi d'élite (étape 248) : plus grand, doré.
 	# On « branche » le signal « mort » des points de vie sur notre fonction _mourir.
 	points_de_vie.mort.connect(_mourir)
 	if duree_apparition > 0.0:

@@ -65,6 +65,10 @@ func _quand_monde_choisi(index: int) -> void:
 		if monde.multiplicateur_experience != 1.0:
 			note += " Ici, l'expérience est multipliée par %s (déjà comptée)." \
 				% String.num(monde.multiplicateur_experience, 1)
+		# Les élites (étape 248) : à partir du 3e monde.
+		if index >= 2:
+			note += " Ici, 3 ennemis en plus d'une vague forment un ÉLITE (doré, plus grand) : " \
+				+ "PV × 3, coups +30 %, XP et or × 3."
 		_montrer_liste(monde.nom, _scenes_du_monde(monde), monde.multiplicateur_vie_ennemis, note,
 			monde.multiplicateur_experience)
 	elif index == mondes.size():

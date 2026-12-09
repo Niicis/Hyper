@@ -8,6 +8,6 @@ script = ExtResource("1_script")
 element = ExtResource("2_ref")
 partie = 1
 cumuls_en_plus_dernier_coup = 1
-nom = "Tourbillon Supersub"
+nom = "Attaque chargée Supersub"
 description = "L'attaque chargée porte le vent ET la foudre : elle pose 2 charges de foudre aux ennemis autour de toi et les repousse loin."
 couleur = Color(0.7, 1, 0.85, 1)

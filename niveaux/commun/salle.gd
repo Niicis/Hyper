@@ -44,6 +44,9 @@ var multiplicateur_experience: float = 1.0
 var multiplicateur_degats: float = 1.0
 # Ennemis en plus dans chaque vague (la difficulté monte pendant la partie ; réglé par la partie).
 var ennemis_en_plus_par_vague: int = 0
+# Ennemis d'élite (réglé par la partie, à partir du 3e monde) : chaque groupe de ce nombre
+# d'ennemis en plus devient UN élite (0 = pas d'élites).
+var ennemis_par_elite: int = 0
 # Vrai dans la salle du boss d'un monde (réglé par la partie) : sa mort termine la salle.
 var salle_du_boss: bool = false
 # Un événement de salle (ex. la maison de monstres), tiré par la partie ; null = aucun.
@@ -131,7 +134,14 @@ func positions_portes() -> Array[Vector3]:
 
 
 func _lancer_vague() -> void:
-	var nombre := type.vagues[vagues_lancees] + ennemis_en_plus_par_vague
+	# Élites (étape 248) : chaque groupe de « ennemis_par_elite » ennemis en plus devient UN
+	# ennemi d'élite (aussi fort qu'eux tous) ; le reste de la division donne des ennemis normaux.
+	var en_plus := ennemis_en_plus_par_vague
+	var elites := 0
+	if ennemis_par_elite > 0:
+		elites = floori(en_plus / float(ennemis_par_elite))
+		en_plus -= elites * ennemis_par_elite
+	var nombre := type.vagues[vagues_lancees] + en_plus + elites
 	# Un événement peut augmenter le nombre d'ennemis (maison de monstres : × 2).
 	if evenement != null:
 		nombre = roundi(nombre * evenement.multiplicateur_vagues)
@@ -153,7 +163,8 @@ func _lancer_vague() -> void:
 		var decalage := Vector3.ZERO
 		if i >= points.size():
 			decalage = Vector3(randf_range(-1.0, 1.0), 0.0, randf_range(-1.0, 1.0))
-		_faire_apparaitre(scene, point.global_position + decalage)
+		# Les premiers de la vague sont les élites.
+		_faire_apparaitre(scene, point.global_position + decalage, i < elites)
 
 
 # Les points d'apparition à au moins DISTANCE_APPARITION_MIN du joueur (tous, s'il n'y en a aucun).
@@ -170,8 +181,10 @@ func _points_loin_du_joueur() -> Array[Node]:
 	return loin if not loin.is_empty() else points
 
 
-# Fabrique un ennemi de cette scène et le place à cette position.
-func _faire_apparaitre(scene: PackedScene, position_apparition: Vector3) -> Ennemi:
+# Fabrique un ennemi de cette scène et le place à cette position (élite : voir Elite).
+func _faire_apparaitre(
+	scene: PackedScene, position_apparition: Vector3, elite: bool = false
+) -> Ennemi:
 	# instantiate() fabrique un nouvel exemplaire de la scène.
 	var ennemi := scene.instantiate() as Ennemi
 	ennemi.experience_donnee *= type.multiplicateur_experience * multiplicateur_experience
@@ -187,6 +200,8 @@ func _faire_apparaitre(scene: PackedScene, position_apparition: Vector3) -> Enne
 		ennemi.renforcer_vie(FACTEUR_VIE_BOSS)
 		if salle_du_boss:
 			(ennemi as Boss).fin_de_salle_a_sa_mort = true
+	if elite and not ennemi is Boss:
+		Elite.rendre_elite(ennemi)
 	add_child(ennemi)
 	ennemi.global_position = position_apparition
 	return ennemi

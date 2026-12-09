@@ -881,6 +881,10 @@ func _afficher_fin(titre: String, couleur: Color) -> void:
 	titre_fin.text = titre
 	titre_fin.add_theme_color_override("font_color", couleur)
 	TableauFin.remplir(colonne_gauche, colonne_droite, joueur)
+	# Coop (étape 248) : on partage son bilan ; le bouton lance la cérémonie des meilleurs.
+	if Reseau.est_connecte():
+		Reseau.bilan.envoyer_mon_bilan(joueur)
+		bouton_hub.text = "La cérémonie !"
 	# Pause : tout s'arrête, sauf ce HUD (réglé sur « Process > Mode : Always »).
 	get_tree().paused = true
 	ecran_fin.visible = true
@@ -889,6 +893,10 @@ func _afficher_fin(titre: String, couleur: Color) -> void:
 
 
 func _quand_bouton_hub_appuye() -> void:
+	# Coop (étape 248) : la cérémonie des meilleurs (interface/ceremonie.gd) ramène ensuite au hub.
+	if Reseau.est_connecte() and Ceremonie.lancer(self, Reseau.bilan.bilans_de_la_partie()) != null:
+		ecran_fin.visible = false
+		return
 	Jeu.aller_au_hub()
 
 

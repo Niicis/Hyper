@@ -120,5 +120,4 @@ attaque_chargee = SubResource("Resource_tourbillon")
 duree_charge = 0.45
 attaque_speciale = SubResource("Resource_estoc")
 recharge_speciale = 2.5
-speciale_coupe_combo = true
 speciales = Array[ExtResource("29_speciale")]([ExtResource("30_potion")])

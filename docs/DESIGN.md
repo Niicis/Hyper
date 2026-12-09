@@ -103,8 +103,10 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 | Chargée | Tourbillon | 30 | Coup circulaire tout autour du personnage. **Depuis l'étape 161, il ne laisse plus de sol enflammé** (avant : avec le feu, une **zone de feu** de 2,6 m pendant 3 s, seulement s'il touchait, brûlure toutes les 2 s) |
 | Spéciale | Estoc | 25 | Bond de 4 m vers l'avant, recharge 2,5 s |
 
-L'estoc peut **couper le combo** : appuyé pendant un coup du combo, il part dès que ce coup a frappé ;
-appuyé juste après, il coupe la fin du coup (réglage « Spéciale coupe combo » de l'arme).
+**La spéciale part à tout moment (étape 248, demande du 09/12/2026)** : dès qu'elle est prête, elle part
+tout de suite, même au milieu d'un coup du combo, de l'attaque chargée, d'une autre attaque ou pendant le geste
+d'un sort (elle les coupe). Seule exception (choix fait sans demander) : **pas pendant une roulade**. Avant :
+l'estoc pouvait seulement « couper le combo » (réglage « Spéciale coupe combo » de l'arme, retiré).
 
 **Attaque spéciale au choix (étape 214, demande du 05/12/2026)** : chez le maître d'armes, section
 « Attaque spéciale (une au choix) », on choisit la spéciale de l'arme (sauvegardé, par arme) :
@@ -132,7 +134,7 @@ Une arme à distance : shurikens et kunai lancés dans la direction où l'on reg
 | Combo 1 | Deux shurikens | 2 × 3,9 | Deux shurikens en petit éventail |
 | Combo 2 | Trois kunai | 3 × 3,25 | Trois kunai en éventail |
 | Combo 3 | Shuriken géant | 11,7 | Plus lent, **traverse** les ennemis (touche chacun une fois) |
-| Chargée | Kunai explosif | 36,4 | Un kunai qui **explose** à l'impact (rayon 2,5 m) |
+| Chargée | Kunai explosif | 36,4 | Un kunai qui **explose** à l'impact (rayon 2,5 m). Étape 248 : profite de l'**aide à la visée** (tactile), vers l'ennemi le plus proche à portée de tir |
 | Spéciale | Piège à kunai | 45,5 | Posé au sol ; explose (2,6 m) quand un ennemi entre dans son cercle ; recharge 5 s |
 | Spéciale (au choix) | Substitution | 50 | Voir plus bas ; recharge 15 s (10 s avant l'étape 246) |
 | Coup (350 utilisations) | Parchemin explosif | 13 | Voir plus bas (spéciale à 91 avant l'étape 245) |
@@ -191,8 +193,9 @@ compte comme 6 m plus loin). Sans ennemi, la grue va tout droit et disparaît au
 coup ne peut être qu'une fois dans le combo : une ruée invincible au plus par tour de combo, comme la
 Traversée de l'épée). le héros **devient une ombre** (voile sombre,
 fumée violette derrière lui) et **fonce tout droit sur 6 m** en 0,3 s, **invincible**, à travers les ennemis
-(vers l'ennemi le plus en face s'il y en a un, sinon droit devant ; les murs l'arrêtent). Il ne se retourne
-pas à la fin. Chaque ennemi frôlé (à moins de 0,9 m de son bord) reçoit un **kunai d'ombre** planté (une fois
+(vers l'ennemi le plus en face s'il y en a un, sinon droit devant ; les murs l'arrêtent). **Étape 248 (demande
+du 09/12/2026)** : avant la ruée, il se **tourne vers sa cible** (l'ennemi le plus en face, sinon le plus proche
+tout autour de lui) et, après la ruée, il se **retourne vers elle** (avant : il ne se retournait pas). Chaque ennemi frôlé (à moins de 0,9 m de son bord) reçoit un **kunai d'ombre** planté (une fois
 par ennemi) ; tous les kunai **explosent ensemble 1 s après la fin de la ruée** (rayon 1,2 m, 15,6 dégâts
 chacun ; des ennemis serrés peuvent prendre plusieurs explosions). Si un ennemi meurt avant, son kunai tombe
 et explose quand même. Réglages : `Attaque.traverse_tout`, `scene_marque`, `delai_marques`, `scene_trainee`.
@@ -205,13 +208,12 @@ dans le temps) **ne lui fait rien** :
   plus tard** (50 dégâts, rayon **2 m**, flammes ; le cercle au sol annonce la zone) ;
 - le héros **réapparaît derrière l'ennemi qui l'a frappé** (de l'autre côté de lui, vu depuis l'endroit du
   coup, juste derrière son corps, toujours sur le sol où l'on marche), **tourné vers lui**, dans un 2e nuage ;
-- il devient **Invisible pendant 1,5 s** : silhouette pâle comme de la fumée, et **les ennemis ne le visent
-  plus** (ils oublient leur cible ; un allié comme Buddy peut être visé à sa place). Un coup déjà lancé peut
-  quand même le toucher (invisible ne veut pas dire invincible).
+- (étapes 244 à 247 : il devenait aussi **Invisible pendant 1,5 s**, les ennemis ne le visaient plus ;
+  **retiré à l'étape 248**, demande du 09/12/2026 : les ennemis le revoient tout de suite.)
 Une seule substitution par spéciale lancée. Si l'attaquant est inconnu (tir d'un ennemi déjà vaincu, coop),
 le héros réapparaît derrière l'ennemi le plus proche (12 m au plus) ; sans ennemi, il reste sur place.
-Données : `donnees/armes/jet/substitution.tres` ; statuts `substitution.tres` (2 s, aura de feuilles) et
-`invisible.tres` (`Statut.invisible`).
+Données : `donnees/armes/jet/substitution.tres` ; statut `substitution.tres` (2 s, aura de feuilles).
+(`invisible.tres` et `Statut.invisible` restent dans le jeu, sans plus servir à la Substitution.)
 
 **Allure des armes de jet (étape 242)** : shurikens à 4 lames avec un trou au milieu, kunai avec poignée
 enroulée et anneau, shuriken géant à anneau rouge, kunai explosif avec un papier-sceau, traînées d'air ou
@@ -773,7 +775,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🌙 Supersub | chaque ennemi **étourdi** par le joueur lui donne **1 cumul de Supersub** (statut sur le joueur, 10 au plus). À **10 cumuls** : **état Supersub** (anneau aux pieds du joueur). Pendant l'état, chaque ennemi touché par un coup de l'**arme** (combo, attaque chargée, spéciale ; pas les sorts ni les effets) reçoit une **lame**, en alternance : **lame d'éclair** (10 dégâts + 1 charge de foudre), puis **lame de vent** (10 dégâts, l'ennemi est **attiré** vers le joueur, 7 m/s). L'état **consomme 2 cumuls par seconde** (5 s) et s'arrête à 0 ; **pas de cumul gagné pendant l'état**. Choix du 03/12/2026 : coup 1 lame d'éclair, coup 2 lame de vent, etc. ; l'alternance se fait sur toutes les lames (pas par ennemi) |
   | 🔥⚡ Plasma (Feu niveau 7 + Foudre niveau 7 ; étape 223, demande du 07/12/2026, sur le modèle d'Aquafulgur : une carte, proposée seule) | Effet |
   |---|---|
-  | 💥 Blaster | les coups de l'**arme** (combo, attaque chargée, spéciale) ne posent **plus de Brûlure** et ne laissent **plus de zone de feu** (les sorts gardent leur feu). Chaque ennemi **étourdi** par le joueur lui donne **1 charge de plasma** (**2** pour un boss, mini-boss et M le Maudit compris : étape 227) (statut sur le joueur, 5 au plus, **jamais perdues**). À **5 charges** : **état Plasma**, 7 s : **+25 %** de vitesse de déplacement et d'attaque, et le **3e coup du combo** lance un **rayon d'énergie** (jaune au bord rouge) tout droit, **28 m**, **1,6 m** de large : **200 dégâts + 5 Brûlures** à chaque ennemi touché (**× 2 sur un boss** : 400, étape 227), **traînée de feu** au sol pendant **10 s** (d'un seul morceau depuis l'étape 227, coupée dans les murs ; elle pose le feu 1 fois par seconde ; le rayon fige peu l'image : `facteur_ressenti` 0,3). L'état ne revient que **10 s après sa fin** |
+  | 💥 Blaster | les coups de l'**arme** (combo, attaque chargée, spéciale) ne posent **plus de Brûlure** et ne laissent **plus de zone de feu** (les sorts gardent leur feu). Chaque ennemi **étourdi** par le joueur lui donne **1 charge de plasma** (**2** pour un boss, mini-boss et M le Maudit compris : étape 227) (statut sur le joueur, 5 au plus, **jamais perdues**). À **5 charges** : **état Plasma**, 7 s : **+25 %** de vitesse de déplacement et d'attaque, et le **3e coup du combo** lance un **rayon d'énergie** (jaune au bord rouge) tout droit, **28 m**, **1,6 m** de large : **133 dégâts + 5 Brûlures** à chaque ennemi touché (**× 1,34 sur un boss** : 178 ; étape 248, demande du 09/12/2026 : un tiers en moins, et un tiers de moins sur les boss ; avant : 200, et × 2 sur un boss = 400, étape 227), **traînée de feu** au sol pendant **10 s** (d'un seul morceau depuis l'étape 227, coupée dans les murs ; elle pose le feu 1 fois par seconde ; le rayon fige peu l'image : `facteur_ressenti` 0,3). L'état ne revient que **10 s après sa fin** |
   Choix faits sans demander (07/12/2026) : le rayon **traverse tout** (murs, ennemis) ; la traînée de feu =
   petites zones tous les 1,6 m, seulement sur le sol où l'on marche ; pas de charge gagnée PENDANT l'état,
   mais on en gagne pendant les 10 s d'attente ; si les 5 charges sont là à la fin de l'attente, l'état
@@ -929,6 +931,13 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   En plus, la **difficulté monte à chaque salle** de la partie (étape 67, réglages de la partie) :
   **+5 % de PV** par salle déjà traversée (3 % avant l'étape 70 ; en plus du monde ; ex. 20e salle : × 2), et
   **+1 ennemi par vague toutes les 4 salles** (5 avant l'étape 70 ; jusqu'à +5). Pas dans la salle du boss.
+  **Ennemis d'élite (étape 248, demande du 09/12/2026 : « trop d'ennemis à partir du monde 3, mais les salles
+  doivent rester difficiles » ; solution choisie par Noé parmi 3)** : à partir du **3e monde** (la Crypte), chaque
+  groupe de **3 ennemis en plus** d'une vague (ceux ajoutés par la difficulté ci-dessus) devient **UN élite** :
+  plus grand (× 1,3), lueur dorée et anneau d'or au sol, **PV × 3**, **dégâts +30 %**, **expérience et or × 3**
+  (`Partie.monde_debut_elites` = 3, `ennemis_par_elite` = 3 ; ex. +5 ennemis = 1 élite + 2 ennemis). Jamais un
+  boss ni un mini-boss. En coop, le serveur dit aux téléphones quels ennemis sont des élites. Chez Zango, le
+  bestiaire de la Crypte et du Volcan le rappelle.
   Depuis l'étape 124 (demande du 02/12/2026), les **dégâts des ennemis** montent aussi, très doucement :
   **+2 % par salle déjà traversée** (boss, mini-boss, M le Maudit et créatures invoquées compris ; coups,
   projectiles, zones et dégâts dans le temps ; ex. 1er boss +12 %, 20e salle +40 %).
@@ -1100,6 +1109,20 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 - **Bonus choisis** pendant la partie.
 - La « graine » de partie est abandonnée.
 
+### Coop : la cérémonie des meilleurs (étape 248, demande du 09/12/2026)
+Après l'écran de fin d'une partie **à plusieurs**, le bouton devient « **La cérémonie !** » (choix de Noé : un
+bouton sur l'écran de fin) : la cérémonie dure **10 s au plus** (bouton « Passer »), puis retour au hub.
+- **💚 Le plus grand soutien** : le plus de « points de soutien » donnés aux alliés = **PV soignés** + **20 points
+  par bonus** donné (Fouet de l'Osa sur Buddy ou un coéquipier). Pour qu'il y ait de quoi compter, le **Fouet de
+  l'Osa** atteint aussi les **coéquipiers à moins de 10 m** (même bonus de 7 s, soin de 10 % de LEUR vie).
+- **🩹 Le sauveteur** : le plus d'alliés relevés. **💀 Le chasseur** : le plus d'ennemis vaincus.
+- **⭐ Le MVP** : le plus de **dégâts infligés** (ceux du tableau de fin). Son héros (sa tenue, son arme) **monte
+  sur un podium en tournant**, sous **3 projecteurs** qui s'allument, avec une gerbe de **confettis** et des
+  étincelles dorées, puis **fête sa victoire** (animation « Cheer »).
+- Égalité : tous les gagnants sont nommés (« Léa et Tom ») ; tout le monde à 0 : « Personne cette fois-ci ».
+- Chaque téléphone envoie son bilan aux autres quand l'écran de fin s'affiche (`BilanCoop`) ; un joueur parti
+  avant la fin n'y figure pas.
+
 ### Mini-boss
 - **Récompense du boss d'un monde** (étape 125, demande du 02/12/2026) : à sa mort, en plus du portail vers le
   monde suivant, un **coffre de statistique** apparaît devant le portail : **un bonus général au choix**
@@ -1169,6 +1192,9 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
   - son allure (étape 80, formes simples) : il court **penché en avant, par petits bonds** ; avant la ruée
     il se **ramasse** (tassé, de plus en plus penché) ; pendant le bond il s'**étire presque à
     l'horizontale** ; en retombant il s'**écrase** un instant puis reprend sa forme.
+  - **Étape 248 (demande du 09/12/2026)** : il **enchaîne** la course et la ruée **de 1 à 3 fois de suite**
+    (tiré au hasard à chaque fois) : après une ruée, il repart aussitôt en course. Le cercle reste autour du
+    centre de l'arène (choix fait sans demander). La recharge de 9 s part après la dernière ruée.
 
 ### Boss de la Crypte : le Vampire (étape 55)
 - **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152, puis -10 % à l'étape 161 sauf les boss de monde** (demande du 03/12/2026 : champion 1166, loup alpha 1478, colosse 1944, M le Maudit 1296 ; ennemi de base 104, archer 65, golem 311 ; boss de monde inchangés : boss des Ruines 2160, loup-garou 3888, Vampire 4320) ; les chiffres plus bas peuvent être ceux d'avant.

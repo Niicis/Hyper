@@ -56,6 +56,11 @@ const DUREE_OUVERTURE_MONDE: float = 0.4
 @export var salle_debut_croissance_degats: int = 13
 ## Un ennemi de plus par vague toutes les « N » salles traversées (0 = jamais). Pas chez les boss.
 @export var salles_par_ennemi_en_plus: int = 4
+## Ennemis d'élite (étape 248, demande du 09/12/2026 : trop d'ennemis à partir du monde 3) : à
+## partir de ce monde (1 = le premier), chaque groupe de « Ennemis Par Elite » ennemis en plus
+## d'une vague devient UN élite (voir Elite). 0 = jamais.
+@export var monde_debut_elites: int = 3
+@export var ennemis_par_elite: int = 3
 @export_group("")
 
 ## Les événements de salle possibles (ex. la maison de monstres), tirés en entrant dans
@@ -261,6 +266,11 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	# call_group : appelle queue_free() sur chaque nœud du groupe « pieges » (et « orbes »).
 	get_tree().call_group(&"pieges", "queue_free")
 	get_tree().call_group(&"orbes", "queue_free")
+	# Les zones au sol posées par le joueur (traînées de feu du Plasma, des Bottes de braise, du
+	# Tourbillon...) et les Tempêtes de fuego : elles sont posées à côté du héros, pas dans la
+	# salle, et restaient dans la salle suivante jusqu'à leur fin (étape 248).
+	get_tree().call_group(ZoneElement.GROUPE, "queue_free")
+	get_tree().call_group(TornadeFeu.GROUPE, "queue_free")
 	# 2. On fabrique la nouvelle à partir d'un des plans possibles, tiré au hasard.
 	var plan := _tirer_plan(type)
 	salle_actuelle = plan.instantiate() as Salle
@@ -278,6 +288,8 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	if type != monde.type_boss and salles_par_ennemi_en_plus > 0:
 		# floori : on arrondit vers le bas (0 à 4 salles : 0 ; 5 à 9 : 1...).
 		salle_actuelle.ennemis_en_plus_par_vague = floori(progression / float(salles_par_ennemi_en_plus))
+		if monde_debut_elites > 0 and index_monde + 1 >= monde_debut_elites:
+			salle_actuelle.ennemis_par_elite = ennemis_par_elite
 	# Un événement de salle ? (une maison de monstres, une fois sur vingt...)
 	evenement_actuel = _tirer_evenement(type)
 	salle_actuelle.evenement = evenement_actuel

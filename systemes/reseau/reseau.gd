@@ -61,6 +61,8 @@ var hote: int = 0
 var arrivees: Array[int] = []
 # Graine du hasard de la partie à venir (0 = hasard normal), lue par Partie._ready().
 var graine: int = 0
+# Ce que chaque joueur fait pour l'équipe (cérémonie des meilleurs, étape 248) : voir BilanCoop.
+var bilan := BilanCoop.new()
 # Serveur : identifiant du joueur -> sa doublure (JoueurDistant) ; numéro donné au prochain ennemi.
 var doublures: Dictionary = {}
 var prochain_id_ennemi: int = 0
@@ -111,6 +113,9 @@ func _ready() -> void:
 	# On rejoint depuis le menu Pause : le jeu est alors en pause, mais le réseau doit continuer.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_charger()
+	# Étape 248 : le bilan de chacun pour la cérémonie des meilleurs (et le Fouet aux coéquipiers).
+	bilan.name = BilanCoop.NOM
+	add_child(bilan)
 	multiplayer.connected_to_server.connect(_changer_etat.bind("Connecté !"))
 	multiplayer.connection_failed.connect(_changer_etat.bind("Connexion impossible"))
 	multiplayer.server_disconnected.connect(_quand_serveur_perdu)
@@ -658,7 +663,7 @@ func _serveur_envoyer_ennemis() -> void:
 		var bouclier: bool = ennemi.get("bouclier_actif") == true
 		liste.append([ennemi.get_meta(&"id_reseau"), ennemi.scene_file_path, ennemi.global_position,
 			ennemi.rotation.y, ennemi.velocity, vie.actuels, vie.maximum, int(ennemi.etat), chemin_attaque,
-			statuts_vrai, bouclier])
+			statuts_vrai, bouclier, Elite.est_elite(ennemi)])
 	# Les tirs ennemis (vers les joueurs), pour qu'on les voie arriver.
 	var projectiles: Array = []
 	for noeud in get_tree().get_nodes_in_group(Projectile.GROUPE):
@@ -866,7 +871,9 @@ func _etat_ennemis(endroit: String, liste: Array, projectiles: Array) -> void:
 		miroirs_vus[id] = maintenant
 		var miroir: Variant = miroirs.get(id)
 		if not is_instance_valid(miroir):
-			miroir = _creer_miroir(salle, id, str(donnees[1]), donnees[2] as Vector3)
+			# (Étape 248 : un ennemi d'élite est montré en élite : plus grand, doré.)
+			var elite: bool = donnees.size() > 11 and donnees[11] == true
+			miroir = _creer_miroir(salle, id, str(donnees[1]), donnees[2] as Vector3, elite)
 			if miroir == null:
 				continue
 			miroirs[id] = miroir
@@ -890,7 +897,9 @@ func _etat_ennemis(endroit: String, liste: Array, projectiles: Array) -> void:
 
 
 # Un vrai ennemi de la même scène, en miroir : il ne pense pas, ses dégâts partent au serveur.
-func _creer_miroir(salle: Node, id: int, chemin_scene: String, lieu: Vector3) -> Ennemi:
+func _creer_miroir(
+	salle: Node, id: int, chemin_scene: String, lieu: Vector3, elite: bool = false
+) -> Ennemi:
 	var scene := load(chemin_scene) as PackedScene
 	if scene == null:
 		return null
@@ -898,6 +907,8 @@ func _creer_miroir(salle: Node, id: int, chemin_scene: String, lieu: Vector3) ->
 	if miroir == null:
 		return null
 	miroir.miroir = true
+	if elite:
+		miroir.set_meta(Elite.META, true)
 	miroir.set_meta(&"id_reseau", id)
 	miroir.lieu_serveur = lieu
 	salle.add_child(miroir)
@@ -1322,6 +1333,8 @@ func _ennemi_vaincu(endroit: String, id: int, tueur: int, experience: float, mon
 	var joueur := _joueur()
 	if joueur == null or endroit != _lieu():
 		return
+	if tueur == multiplayer.get_unique_id():
+		bilan.noter_vaincu()
 	var miroir: Variant = miroirs.get(id)
 	miroirs.erase(id)
 	if is_instance_valid(miroir) and (miroir as Ennemi).etat != Ennemi.Etat.MORT:
@@ -1385,6 +1398,7 @@ func _relever_les_allies(joueur: Node3D, duree: float) -> void:
 		allie.montrer_releve(temps / DUREE_RELEVE)
 		if temps >= DUREE_RELEVE:
 			temps_releve.erase(id)
+			bilan.noter_releve()
 			_serveur_relever.rpc_id(1, id)
 
 

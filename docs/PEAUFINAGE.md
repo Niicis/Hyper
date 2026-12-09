@@ -335,3 +335,16 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Prudence de Buddy (étape 247)** : il évite les attaques des ennemis, mais pas les zones au sol (lave, zone
   maudite, ondes annoncées) ; il recule tout droit (il peut buter contre un mur). Réglages (35 % / 55 %, 3 m,
   pause × 1,8) choisis sans essai.
+- **Spéciale pendant une roulade (étape 248, choix fait sans demander)** : la spéciale part maintenant à tout
+  moment (combo, attaque chargée, geste d'un sort), SAUF pendant une roulade. À ouvrir aussi à la roulade si on
+  le souhaite (attention à la Traversée et à la Danse des ombres, qui sont déjà des ruées).
+- **Cérémonie des meilleurs (étape 248)** : moments (prix à 0,7 / 1,9 / 3,1 s, MVP à 4,5 s), podium, projecteurs
+  et confettis choisis sans essai sur téléphone. Chacun la voit de son côté (pas en même temps que les autres) ;
+  un joueur parti avant la fin n'y figure pas. Le « soutien » ne compte que le Fouet de l'Osa (et le soin des
+  Buddy) : à élargir si d'autres soins ou bonus aux alliés arrivent.
+- **Ennemis d'élite (étape 248)** : PV × 3, coups +30 %, XP et or × 3, taille × 1,3, à partir du 3e monde et pour
+  3 ennemis en plus : réglages à revoir après essai (salles assez difficiles ? élites trop longs à abattre ?).
+  Un élite qui invoque (Nécromancien) invoque des créatures normales.
+- **gdlint de `systemes/reseau/reseau.gd` (code de la coop, Nicolas)** : 32 remarques déjà là avant l'étape 248
+  (fichier de plus de 1000 lignes, plus de 20 fonctions publiques, lignes trop longues). Les nouveautés de
+  l'étape 248 n'en ajoutent aucune ; à découper un jour (comme `BilanCoop`), d'accord avec Nicolas.

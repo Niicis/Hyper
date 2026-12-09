@@ -34,7 +34,8 @@ extends Amelioration
 ## Le rayon : ses dégâts (200), sa longueur (portée) et sa largeur (largeur_rectangle), son élément.
 @export var attaque_rayon: Attaque
 ## Les dégâts du rayon sont multipliés par ça contre un boss (mini-boss et M le Maudit compris).
-@export var facteur_degats_boss: float = 2.0
+## (Étape 248 : × 1,34 au lieu de × 2, et le rayon passe de 200 à 133 dégâts.)
+@export var facteur_degats_boss: float = 1.34
 ## Les Brûlures posées par le rayon sur chaque ennemi touché.
 @export var cumuls_brulure_rayon: int = 5
 ## La traînée de feu laissée au sol tout le long du rayon (une scène ZoneTrainee, d'un seul

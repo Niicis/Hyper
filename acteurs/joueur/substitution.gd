@@ -4,8 +4,9 @@
 # le PREMIER coup que le joueur reçoit ne lui fait rien. À sa place :
 # - une bûche apparaît dans un nuage de fumée, là où le coup l'a frappé, et explose aussitôt
 #   (une scène ParcheminExplosif, avec les dégâts et le rayon de l'attaque de la spéciale) ;
-# - le joueur réapparaît DERRIÈRE l'ennemi qui l'a frappé, tourné vers lui, et devient
-#   « Invisible » un court moment : les ennemis ne le visent plus.
+# - le joueur réapparaît DERRIÈRE l'ennemi qui l'a frappé, tourné vers lui. (Jusqu'à l'étape 247,
+#   il devenait aussi « Invisible » 1,5 s : retiré à l'étape 248. Le réglage « Statut Apres
+#   Substitution » de l'attaque et est_cache() restent prêts pour un autre usage.)
 # Ici, rien que des fonctions « static » (pas de nœud) : le joueur appelle tenter() quand il
 # reçoit un coup, et les ennemis appellent est_cache() pour savoir s'ils peuvent le viser.
 class_name Substitution

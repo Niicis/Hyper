@@ -13,6 +13,6 @@ distance = 1.6
 element_requis = ExtResource("3_njord")
 bonus_requis = ExtResource("4_typhon")
 nom = "Source de Njord"
-description = "Chaque fois que ta spéciale part (Estoc, Potion...), 3 orbes d'eau apparaissent autour de toi. Ramasse-les pour te soigner, ou lance ton sort pour les faire tourner avec le Typhon mystique."
+description = "Chaque fois que ta spéciale part (attaque spéciale, Potion...), 3 orbes d'eau apparaissent autour de toi. Ramasse-les pour te soigner, ou lance ton sort pour les faire tourner avec le Typhon mystique."
 couleur = Color(0.3, 0.6, 1, 1)
 icone = "💧"

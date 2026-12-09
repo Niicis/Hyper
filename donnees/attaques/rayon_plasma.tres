@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Rayon de plasma"
-degats = 200.0
+degats = 133.0
 categorie = &"feu"
 portee = 28.0
 largeur_rectangle = 1.6

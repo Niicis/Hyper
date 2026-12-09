@@ -5242,3 +5242,70 @@ clair, au lieu de jouer une partie un peu différente des téléphones.
    le menu : Buddy se tourne vers toi et **saute deux fois de joie** (« Youpi ! »). En partie, il le fait à la fin
    de chaque salle.
 7. Le **panneau en bois** du hub montre la mise à jour n° 37.
+
+## Étape 248 : cérémonie des meilleurs (coop), ennemis d'élite, spéciales à tout moment, Plasma −1/3
+
+**Ce qu'on a fait** (demande du 09/12/2026, 14 points ; 4 choix posés à Noé, réponses : les options conseillées)
+- **Cérémonie des meilleurs** (coop) : après l'écran de fin d'une partie à plusieurs, le bouton « **La cérémonie !** »
+  lance 10 s de remise des prix : 💚 soutien (PV soignés + 20 points par bonus donné), 🩹 sauveteur (alliés
+  relevés), 💀 chasseur (ennemis vaincus), puis le ⭐ **MVP** (le plus de dégâts) : son héros monte sur un podium en
+  tournant, sous trois projecteurs, avec des confettis, et fête sa victoire. Bouton « Passer ».
+- **Fouet de l'Osa** : en coop, il soigne et renforce aussi les coéquipiers à moins de 10 m (sinon, le prix du
+  soutien n'aurait presque rien à compter).
+- **Ennemis d'élite** (« trop d'ennemis à partir du monde 3 ») : dès la Crypte, 3 ennemis ajoutés par la
+  difficulté deviennent UN élite (plus grand, doré, anneau d'or) : PV × 3, coups +30 %, expérience et or × 3.
+- **Spéciales** : elles partent à tout moment dès qu'elles sont prêtes (combo, attaque chargée, geste d'un sort),
+  sauf pendant une roulade.
+- **Arme de jet** : le kunai explosif (attaque chargée) profite de l'aide à la visée ; la Substitution ne rend plus
+  invisible ; la Danse des ombres tourne le héros vers sa cible avant ET après la ruée.
+- **Textes** : cartes « Estoc de ... » → « Spéciale de ... », « Tourbillon de ... » → « Attaque chargée de ... ».
+- **Plasma** : rayon 133 dégâts (au lieu de 200), 178 sur un boss (au lieu de 400).
+- **Bug** : des traces de feu au sol restaient d'une salle à l'autre (elles appartenaient à la partie, pas à la
+  salle) : elles sont maintenant effacées à chaque changement de salle.
+- **Loup-garou** : une fois énervé, il enchaîne course + ruée 1 à 3 fois de suite.
+- Salle d'essai : boutons « **Élite : oui/non** » et « **Cérémonie (essai)** ».
+
+**Notions apprises**
+- **SubViewport** : une « fenêtre » qui dessine sa propre scène 3D (ici avec son PROPRE monde, `own_world_3d`) ;
+  un `SubViewportContainer` l'affiche comme un élément d'interface. La cérémonie a ainsi son podium, sa caméra
+  et ses lumières, sans rien voir de la salle derrière.
+- **Message réseau d'un joueur à un autre** : `rpc_id(numero, ...)` envoie un message à UN joueur ; le serveur le
+  fait passer (relais), et `get_remote_sender_id()` dit qui l'a envoyé (ici : « merci, ton Fouet m'a soigné de
+  37 PV » revient vers celui qui l'a lancé, qui compte ses points de soutien).
+- **Données de jeu en « dictionnaire »** : le bilan de chaque joueur est un `Dictionary` (« pseudo », « dégâts »...),
+  facile à envoyer par le réseau et à comparer.
+- **Un nœud qui appartient à qui ?** Les traces de feu étaient ajoutées à la partie (qui dure toute la run) et pas
+  à la salle (remplacée à chaque porte) : il fallait donc les effacer nous-mêmes, comme les pièges et les orbes.
+- **Égalité** : pour trouver « le meilleur », on garde la liste de TOUS ceux qui ont le record.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot** avant le Pull dans GitHub Desktop (nouvelles classes : `Elite`, `BilanCoop`, `Ceremonie`),
+   puis le rouvrir.
+2. **Cérémonie** : entrer dans la **salle d'essai**, ouvrir le menu des outils, bouton **Cérémonie (essai)** (dans
+   « Joueur »). On doit voir : le titre « 🏆 Cérémonie des meilleurs », puis l'un après l'autre « Le plus grand
+   soutien : Léa », « Le sauveteur : Tom », « Le chasseur : Léa » ; vers 4,5 s, « ⭐ MVP de la partie : Toi » :
+   les projecteurs s'allument, ton héros (avec ta tenue et ton arme) sort du podium en tournant, les confettis
+   jaillissent, il fait un geste de joie. Vers 9 s l'écran s'assombrit, puis retour au hub. Recommencer et appuyer
+   sur **Passer** : retour au hub tout de suite. Essayer aussi avec la fenêtre en largeur et en hauteur.
+3. **Élites** : menu des outils, **Élite : non** → il passe à « oui » ; faire apparaître un ennemi : il est plus
+   grand, brille en doré, avec un anneau d'or à ses pieds, et a 3 fois plus de vie. En partie, c'est à partir de
+   la Crypte (3e monde), quand la difficulté ajoute 3 ennemis ou plus à une vague.
+4. **Spéciales** : en salle d'essai, faire le combo et appuyer sur la spéciale au milieu d'un coup : elle part
+   aussitôt (avant, il fallait attendre que le coup ait frappé). Pendant une roulade : elle ne part pas.
+5. **Substitution** (arme de jet) : lancer la Substitution, se faire frapper : la bûche explose, tu réapparais
+   derrière l'ennemi, tourné vers lui, et les ennemis te visent tout de suite (plus de silhouette pâle).
+6. **Danse des ombres** : mettre le coup dans le combo (dans `donnees/armes/jet.tres`, Utilisations Requises à 0
+   pour l'essai, puis remettre 450) : le héros se tourne vers l'ennemi, fonce à travers lui, puis se retourne
+   vers lui.
+7. **Cartes** : menu des outils, onglet des éléments : les cartes « Spéciale de feu », « Attaque chargée de
+   foudre »... (plus de « Estoc » ni de « Tourbillon »).
+8. **Plasma** : se donner Feu 7 + Foudre 7 puis le **Blaster** : la carte dit « 133 dégâts (178 sur un boss) ».
+9. **Loup-garou** : en salle d'essai, faire apparaître le loup-garou et le descendre sous la moitié de sa vie : il
+   tourne autour de la salle puis bondit, et parfois recommence tout de suite (jusqu'à 3 fois).
+10. **Traces de feu** : en partie, avec l'attaque chargée de feu (ou le rayon du Plasma), laisser du feu au sol
+    et passer une porte juste après : dans la salle suivante, plus aucune trace.
+11. **Kunai explosif visé** : sur le téléphone (version web), arme de jet, sans diriger le héros, maintenir puis
+    lâcher l'attaque : le kunai part vers l'ennemi le plus proche.
+12. **Coop** (2 téléphones) : le Fouet de l'Osa de l'un soigne l'autre s'il est à moins de 10 m (« +N PV » vert) ;
+    à la fin de la partie, le bouton dit « La cérémonie ! ».
+13. Le **panneau en bois** du hub montre la mise à jour n° 38.

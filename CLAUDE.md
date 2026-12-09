@@ -170,7 +170,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Courbe d'expérience (étape 232) : `Experience.necessaire_au_niveau(n)` (20 × n, puis × (1 + `croissance_par_niveau`)
   par niveau après `niveau_debut_croissance` = 13) ; ne jamais recopier la formule ailleurs (Loterie : lot Niveaux).
 - Autoload `Statistiques` : tout nouvel évènement à compter passe par `Statistiques.noter_...()`
-  (sans effet hors partie). Tout soin du joueur passe par `Joueur.soigner(montant, depuis_fontaine)`.
+  (sans effet hors partie ; `statistiques.gd` est à 20 fonctions publiques : nouvelles fonctions privées ou
+  ailleurs ; les compteurs de l'ÉQUIPE en coop passent par `Reseau.bilan.noter_...()`, voir étape 248). Tout soin du joueur passe par `Joueur.soigner(montant, depuis_fontaine)`.
 - Groupes utilisés : `joueur` (cible des ennemis, retiré à la mort), `ennemis` (cibles du joueur ;
   une salle est terminée quand ce groupe est vide).
 - Armes : `donnees/armes/*.tres` + leurs coups dans `donnees/armes/<arme>/` + `donnees/armes/catalogue.tres`.
@@ -197,7 +198,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `_copier_reglages`) → `_noter_la_cible_du_lancer()` → `Coup.effets_deja_poses` (2e projectile du lancer sur la même
   cible) : `Ennemi.recevoir_coup` ne fait alors que les dégâts (ni statut, ni réaction, ni objet, ni compteur).
 - Spéciale au choix (étape 214) : `SpecialeArme` (`systemes/combat/speciale_arme.gd` : `attaque`, `recharge`,
-  `coups_pour_recharge` (recharge en COUPS qui touchent, 0 = en secondes), `coupe_combo`, `sorte` (&"potion"),
+  `coups_pour_recharge` (recharge en COUPS qui touchent, 0 = en secondes), `sorte` (&"potion"),
   `icone`, `description`), liste `Arme.speciales` (la spéciale de base reste dans l'arme : `speciale_de_base()`),
   `speciales_possibles()`, `speciale_choisie()` / `choisir_speciale()` (sauvée par chemin de fichier, clé
   `speciale` de la section de l'arme : ne pas déplacer `donnees/armes/epee/potion.tres`), `equiper_speciale()`
@@ -226,7 +227,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `CombatJoueur.en_ombre` → voile `Joueur.COULEUR_OMBRE`. `verifier_decor.gd` crée les scènes des coups de chaque arme.
   Substitution (étape 244, 2e spéciale du jet avec le Piège, `substitution.tres`) : `Attaque.statut_substitution` (posé par
   `CombatJoueur._effets_sur_le_lanceur()`, qui garde `attaque_substitution` / `multiplicateur_substitution`),
-  `statut_apres_substitution`, `scene_fumee` (EffetPonctuel) ; bûche = `scene_marque` (ParcheminExplosif planté,
+  `statut_apres_substitution` (vide depuis l'étape 248 : plus d'invisibilité), `scene_fumee` (EffetPonctuel) ; bûche = `scene_marque` (ParcheminExplosif planté,
   `delai_marques`). Logique : `Substitution` (`acteurs/joueur/substitution.gd`, static) : `tenter(joueur, coup)`
   appelé au début de `Joueur.recevoir_coup` (pas par `subir_degats_statut`) ; `est_cache(noeud)` = un statut
   `Statut.invisible` (lu par `Ennemi._est_visable()` et `_choisir_cible()`, et le voile `Joueur.COULEUR_CACHE`).
@@ -566,6 +567,29 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `relais.txt`, tous les autres `officiel.txt` (branche `relais` du fork, `Reseau._adresse_du_serveur()`). Version
   vérifiée = numéro de la DERNIÈRE MiseAJour + liste des @rpc : tout changement du jeu doit ajouter une MiseAJour
   (règle déjà en place), sinon un serveur pas à jour serait accepté.
+- Étape 248 (lot du 09/12/2026) :
+  Cérémonie des meilleurs (coop) : `BilanCoop` (`systemes/reseau/bilan_coop.gd`, nœud enfant de l'autoload :
+  `Reseau.bilan`, ses @rpc ne sont pas dans l'empreinte de version). Compteurs de CE joueur `noter_vaincu()`
+  (`Reseau._ennemi_vaincu`, si `tueur` = soi), `noter_releve()` (`_relever_les_allies`), `noter_soutien(points)`
+  (PV soignés + `POINTS_PAR_BONUS` par bonus donné), remis à 0 à chaque nouvelle graine. Le Fouet de l'Osa atteint
+  les coéquipiers : `LanceurSort._donner_aux_allies()` → `Reseau.bilan.donner_soutien()` (`PORTEE_SOUTIEN` 10 m).
+  Fin : `Hud._afficher_fin` → `envoyer_mon_bilan(joueur)` (dégâts = `Statistiques.degats_infliges`, fiche de la
+  tenue, arme) et bouton « La cérémonie ! » → `Ceremonie.lancer(parent, bilans_de_la_partie())`
+  (`interface/ceremonie.gd`, CanvasLayer 95 fait en code : SubViewport `own_world_3d`, podium, projecteurs,
+  confettis, `ModeleAnime` du MVP ; 10 s en temps réel, puis `Jeu.aller_au_hub()`). Essai : bouton « Cérémonie
+  (essai) » du menu des outils de la salle d'essai.
+  Élites : `Elite` (`acteurs/ennemis/elite.gd`, static : `rendre_elite()` AVANT `add_child` (PV × 3, dégâts × 1,3,
+  XP et or × 3, meta `Elite.META`), `habiller()` appelé par `Ennemi._ready()`), `Salle.ennemis_par_elite` (réglé par
+  `Partie.monde_debut_elites` / `ennemis_par_elite`), envoyé aux miroirs (index 11 de l'état des ennemis). Bouton
+  « Élite : oui/non » du menu des outils. `ennemi.gd` est à 994 lignes : tout nouveau comportement d'ennemi dans
+  un script à part (comme `Elite`).
+  Spéciale à tout moment (sauf en roulade) : `CombatJoueur._lire_commandes()` la lance dès `_speciale_prete()`
+  (`_lancer_speciale()` finit d'abord une Traversée) ; `Arme.speciale_coupe_combo` / `SpecialeArme.coupe_combo`
+  RETIRÉS. Visée de l'attaque chargée à projectile : `CombatJoueur._viser_pour_la_chargee()`. Danse des ombres
+  (`traverse_tout`) : `cible_traversee` (avant, cône puis tout autour) → `_retourner_apres_traversee()`.
+  Traces au sol : `partie._entrer_dans_salle()` libère les groupes `ZoneElement.GROUPE` et `TornadeFeu.GROUPE`
+  (comme pièges et orbes) : tout effet qui dure au sol doit être dans un de ces groupes (ou `pieges`).
+  Loup-garou : `Boss.courses_min` / `courses_max` (1 à 3 courses + ruées d'affilée, `courses_restantes`).
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.
@@ -710,7 +734,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Progression.coup_debloque` / `nouveautes_changees`) ; `Progression.nouveaux_coups(marquer_vus)` (section
   `nouveautes` de la sauvegarde), vidée à l'ouverture du menu du maître d'armes (« ! » au-dessus de lui).
   `progression.gd` est à 20 fonctions publiques (limite gdlint) : ajouter plutôt des fonctions privées.
-- `interface/hud.gd` approche la limite de 1000 lignes de gdlint (973 à l'étape 241) : avant d'y ajouter beaucoup, en extraire
+- `interface/hud.gd` approche la limite de 1000 lignes de gdlint (981 à l'étape 248) : avant d'y ajouter beaucoup, en extraire
   une partie dans un script à part (comme `inventaire.gd`, `tableau_fin.gd` = tableau de fin de partie).
   Menu Pause ouvrable depuis l'écran de choix (`Hud.pause_sur_choix`, bouton `BoutonMenuPause` ; fermer la
   pause rouvre le choix sans relancer le jeu).

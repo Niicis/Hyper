@@ -369,5 +369,10 @@ func _donner_aux_allies() -> void:
 		if sort.statut_lanceur != null:
 			allie.statuts.appliquer(sort.statut_lanceur, allie)
 			ChiffreDegats.afficher_texte(allie, sort.statut_lanceur.nom, sort.couleur)
+			Reseau.bilan.noter_soutien(BilanCoop.POINTS_PAR_BONUS)
 		if sort.part_soin_lanceur > 0.0:
+			var avant := allie.vie
 			allie.soigner(allie.vie_max * sort.part_soin_lanceur)
+			Reseau.bilan.noter_soutien(allie.vie - avant)
+	# Coop (étape 248) : les coéquipiers proches reçoivent aussi le bonus et le soin.
+	Reseau.bilan.donner_soutien(sort.statut_lanceur, sort.part_soin_lanceur, joueur.global_position)

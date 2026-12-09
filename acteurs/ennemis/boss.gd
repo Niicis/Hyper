@@ -9,7 +9,8 @@
 # - l'onde de choc : un anneau qui s'élargit autour de lui (à éviter) ;
 # - l'invocation : il fait apparaître des créatures du bestiaire ;
 # - la course du loup (le loup-garou du Glacier) : il court en cercle autour de l'arène,
-#   puis bondit en ligne droite à travers elle, jusqu'au côté opposé (gros dégâts sur la ligne).
+#   puis bondit en ligne droite à travers elle, jusqu'au côté opposé (gros dégâts sur la ligne) ;
+#   1 à 3 fois d'affilée (étape 248, « Courses Min / Max »).
 # Le tourbillon (le Boss des Ruines, dès le début du combat) : il tourne sur lui-même, hache
 # tendue, en avançant vers sa cible (toute la zone autour de lui frappe plusieurs fois), puis
 # il a le TOURNIS : il titube sur place et prend plus de dégâts (le moment de le punir).
@@ -84,6 +85,10 @@ const MARGE_LIGNE_RUEE: float = 1.0
 ## cette chance (0,5 = une fois sur deux).
 @export_range(0.0, 1.0) var chance_demi_tour: float = 0.5
 @export var recharge_course: float = 9.0
+## Il enchaîne entre « Courses Min » et « Courses Max » courses (chacune suivie de sa ruée)
+## d'affilée, nombre tiré au hasard (étape 248 : 1 à 3). La recharge part de la dernière ruée.
+@export var courses_min: int = 1
+@export var courses_max: int = 3
 ## Hauteur du bond (m), pour l'effet visuel.
 @export var hauteur_ruee: float = 1.2
 
@@ -124,6 +129,8 @@ var sens_course: float = 1.0
 # Le temps de course tiré au hasard, et le temps avant le prochain essai de demi-tour.
 var duree_course_tiree: float = 0.0
 var temps_avant_demi_tour: float = 0.0
+# Les courses qu'il lui reste à enchaîner après celle en cours (voir « Courses Max »).
+var courses_restantes: int = 0
 # La ruée : d'où il part, et dans quelle direction (vers le centre, puis au-delà).
 var depart_ruee: Vector3 = Vector3.ZERO
 var direction_ruee: Vector3 = Vector3.FORWARD
@@ -190,6 +197,7 @@ func _attaque_de_colere(distance: float) -> Attaque:
 		return attaque_onde
 	if _peut_courir():
 		temps_avant_course = recharge_course
+		courses_restantes = randi_range(courses_min, maxi(courses_max, courses_min)) - 1
 		_commencer_course()
 		return attaque_course
 	return null
@@ -519,6 +527,19 @@ func _changer_etat(nouvel_etat: Etat) -> void:
 	# Fin de la ruée (ou ruée coupée : étourdi, vaincu) : il retombe au sol.
 	var fin_ruee := etat == Etat.ACTIVE and attaque_ruee != null \
 		and attaque_en_cours == attaque_ruee and nouvel_etat != Etat.ACTIVE
+	# Une ruée finie normalement : il repart courir s'il lui reste des courses (étape 248).
+	if fin_ruee and nouvel_etat == Etat.RECUPERATION:
+		if courses_restantes > 0 and cible != null:
+			courses_restantes -= 1
+			_redresser_corps(true)
+			attaque_en_cours = attaque_course
+			_commencer_course()
+			super(Etat.PREPARATION)
+			return
+		# La série est finie : la recharge de la course part de maintenant.
+		temps_avant_course = recharge_course
+	if fin_ruee and nouvel_etat != Etat.RECUPERATION:
+		courses_restantes = 0
 	super(nouvel_etat)
 	if fin_ruee:
 		_redresser_corps(true)

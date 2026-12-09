@@ -253,6 +253,17 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [ ] Version web : serveur relais (WebSocket/WebRTC, adresse https), code de partie, hub commun.
 - **C'est fini quand** Noé, David et Nicolas finissent une partie ensemble, chacun sur son iPhone.
 
+## Jalon 6 ter : Arbre d'avancement (souhait de Noé du 09/12/2026, « à terme »)
+Le joueur débloque le contenu du jeu (objets, améliorations, combinaisons) par un arbre d'avancement
+permanent, visible dans le jeu, tiré de l'arborescence des cartes. Pistes, conseils et questions à trancher :
+`docs/PEAUFINAGE.md` (partie « Essence et Collectionneuse »). À faire quand la liste du contenu sera à peu près
+stable.
+- [ ] Trancher les questions (ce qui est ouvert au départ, prérequis en partie gardés ou non, rôle de la
+  Collectionneuse, coups des armes et tenues à part ou non, affichage sur téléphone).
+- [ ] Les données de l'arbre (un nœud = contenus, prix, parents, exploit, place), en gardant les achats déjà faits.
+- [ ] L'écran de l'arbre (téléphone debout) et son lieu dans le hub.
+- **C'est fini quand** un nouveau joueur voit, dès sa 1re visite, ce qu'il peut débloquer ensuite et pourquoi.
+
 ## Jalon 7 : Optimisation et tests
 - Performances sur téléphone (fluidité, batterie, chauffe), poids de l'application.
   - [x] Moins d'à-coups : les shaders déjà fabriqués sont gardés (gardien `GardeMateriaux`), et la carte

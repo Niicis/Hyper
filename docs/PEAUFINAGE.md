@@ -141,6 +141,30 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   Plutôt à faire quand la liste du contenu sera à peu près stable, et peut-être comme un jalon à part
   entière (ce n'est pas un petit réglage) : la règle « chaque nouveauté = un `Deblocage` » deviendrait alors
   « chaque nouveauté = un nœud de l'arbre ».
+  **Conseils de Claude (notés à la demande de Noé, 09/12/2026)** :
+  - *Pourquoi c'est une bonne idée* : le joueur voit où il va (cases « ??? » à découvrir : envie de relancer une
+    partie) ; l'arbre colle au cœur du jeu (une combinaison = un pont entre deux branches, il apprend les
+    synergies sans passer par le Lexique) ; les premières parties sont plus lisibles (plus de 90 cartes
+    aujourd'hui : moins au départ, puis le jeu s'enrichit) ; presque tout existe déjà (Essence, exploits,
+    `Deblocage`, filtre des tirages, prérequis des cartes).
+  - *Ne pas avoir deux arbres qui se ressemblent* : l'arbre permanent (ce qu'on a le droit de trouver) et les
+    prérequis pendant une partie (3 Agilité → Souplesse). Choisir : garder les deux (et bien les distinguer à
+    l'écran) ou laisser l'arbre remplacer les prérequis.
+  - *Ne pas trop verrouiller* : la 1re partie doit rester amusante ; l'arbre débloque surtout de la VARIÉTÉ
+    (nouvelles cartes, objets, combinaisons), avec peu de bonus de puissance pure, pour ne pas devenir une
+    corvée (farmer de l'Essence) ; la PREMIÈRE combinaison doit arriver vite.
+  - *Ne pas diluer les tirages* : plus de contenu = moins de chances de tomber sur la carte voulue ; les
+    branches par élément aident ; plus tard, pouvoir « mettre en sommeil » un contenu débloqué.
+  - *Affichage sur téléphone debout* (500 px) : une branche à la fois (comme les sous-onglets de la
+    Collectionneuse) ou un arbre qu'on fait glisser et zoomer au doigt. C'est la plus grosse partie du travail.
+  - *Garder les achats déjà faits* au passage à l'arbre (sauvegarde par chemin de fichier).
+  - *Lieu* : un grand arbre ancien au milieu de la clairière du hub, où l'on dépense son Essence ; la
+    Collectionneuse peut en être la gardienne.
+  - *Moment* : quand la liste du contenu sera à peu près stable (sinon chaque nouveauté doit trouver sa place
+    dans l'arbre).
+  - *Taille* : une vraie fonctionnalité, pas un réglage : un jalon à part dans `docs/PLAN.md` (« Jalon 6 ter »).
+  - *Pour commencer* : trancher d'abord les questions ci-dessus (ce qui est ouvert au départ, sort des
+    prérequis en partie, rôle de la Collectionneuse, affichage).
 
 ## Statistiques
 - Les dégâts comptés sont ceux du coup, même au-delà des points de vie restants (un coup de 20 sur

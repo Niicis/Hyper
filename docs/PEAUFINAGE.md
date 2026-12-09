@@ -118,6 +118,29 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - Au départ, aucun objet : les premières salles au trésor ne donnent que de l'Essence.
 - La salle d'essai (pupitre) donne accès à tout, même à ce qui n'est pas débloqué (outil de test).
 - Plus tard : d'autres choses à débloquer (améliorations ? départ amélioré ?) si on le souhaite.
+- **Arbre d'avancement (souhait de Noé, 09/12/2026, « à terme »)** : transformer l'arborescence des cartes (les
+  prérequis : niveaux d'élément, cartes débloquées par d'autres cartes, combinaisons à Feu 7 + Foudre 7...) en
+  un **arbre d'avancement** permanent, visible dans le jeu. C'est par lui que le joueur **débloquera le contenu**
+  (objets, améliorations, combinaisons), à la place (ou en plus) de la liste de la Collectionneuse.
+  Pistes proposées par Claude (rien n'est décidé) :
+  - **Forme** : un tronc « Neutre » au centre (bases, Buddy, Fouet de l'Osa) et une branche par élément (Feu, Eau,
+    Foudre, Vent : carte de base → améliorations → objets de sa famille) ; chaque **combinaison** est un **pont**
+    entre deux branches (Vents ardents entre Feu et Vent), qui s'ouvre quand les deux côtés sont assez avancés :
+    l'arbre apprend les synergies au joueur.
+  - **Où** : un grand arbre ancien au milieu de la clairière du hub (le hub est déjà une clairière), ou la
+    Collectionneuse qui en devient la gardienne.
+  - **Prix** : l'Essence, comme aujourd'hui ; certains nœuds demandent aussi un exploit (« ??? » tant qu'il
+    n'est pas réussi), comme les `Deblocage` actuels.
+  - **Données** : un nœud = une ressource (contenus débloqués, prix, nœuds parents, exploit, place), comme
+    `Deblocage` aujourd'hui ; l'arbre peut être en grande partie construit depuis les prérequis déjà écrits.
+  Questions à trancher : qu'est-ce qui est ouvert dès la 1re partie (assez pour qu'elle reste amusante) ? les
+  prérequis PENDANT une partie (3 Agilité → Souplesse) restent-ils, ou l'arbre les remplace-t-il ? la
+  Collectionneuse disparaît-elle ? les achats déjà faits sont-ils gardés (sauvegarde par chemin de fichier) ?
+  les coups des armes (maître d'armes) et les tenues (Zango) restent-ils à part ? comment l'afficher sur un
+  téléphone debout (500 px de large : une branche à la fois, ou un arbre qu'on fait glisser et zoomer) ?
+  Plutôt à faire quand la liste du contenu sera à peu près stable, et peut-être comme un jalon à part
+  entière (ce n'est pas un petit réglage) : la règle « chaque nouveauté = un `Deblocage` » deviendrait alors
+  « chaque nouveauté = un nœud de l'arbre ».
 
 ## Statistiques
 - Les dégâts comptés sont ceux du coup, même au-delà des points de vie restants (un coup de 20 sur

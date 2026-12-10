@@ -61,6 +61,9 @@ extends Resource
 @export_group("Cumuls")
 ## Nombre maximum de cumuls (« stacks »). 1 = pas de cumul.
 @export var cumuls_max: int = 1
+## Maximum de cumuls SUR LE HÉROS, s'il est plus petit (0 = comme cumuls_max). Ex. la Fureur :
+## 10 pour le loup-garou, 3 pour le héros (étape 249).
+@export var cumuls_max_joueur: int = 0
 ## Statut déclenché quand on atteint le maximum de cumuls (les cumuls disparaissent).
 @export var statut_au_max: Statut
 ## Si coché : les dégâts par seconde sont multipliés par le nombre de cumuls
@@ -89,3 +92,11 @@ extends Resource
 @export var attaque_eclatement: Attaque
 ## Temps (s) pendant lequel les projectiles flottent avant de partir.
 @export var delai_eclatement: float = 0.5
+
+
+# Est-ce un MALUS (il gêne son porteur) ? Sinon c'est un bonus. Sert à ranger les statuts du
+# héros en deux lignes de carrés de couleur (StatutsHeros, étape 249).
+func est_un_malus() -> bool:
+	return degats_par_seconde > 0.0 or immobilise or bloque_soins or facteur_vitesse < 1.0 \
+		or facteur_vitesse_attaque < 1.0 or degats_recus_en_plus > 0.0 \
+		or facteur_degats_infliges < 1.0 or facteur_vitesse_roulade < 1.0

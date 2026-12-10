@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://gj628uue6mhy"]
+
+[ext_resource type="PackedScene" uid="uid://d224mcurea2o" path="res://acteurs/pnj/para.tscn" id="1_para"]
+[ext_resource type="PackedScene" uid="uid://s18kxyqcyacb" path="res://acteurs/pnj/doxe.tscn" id="2_doxe"]
+
+[node name="Antichambre" type="Node3D"]
+
+[node name="Para" parent="." instance=ExtResource("1_para")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 0)
+
+[node name="Doxe" parent="." instance=ExtResource("2_doxe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 0)

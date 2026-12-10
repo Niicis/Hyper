@@ -395,3 +395,15 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **gdlint de `systemes/reseau/reseau.gd` (code de la coop, Nicolas)** : 32 remarques déjà là avant l'étape 248
   (fichier de plus de 1000 lignes, plus de 20 fonctions publiques, lignes trop longues). Les nouveautés de
   l'étape 248 n'en ajoutent aucune ; à découper un jour (comme `BilanCoop`), d'accord avec Nicolas.
+- **gdlint de `systemes/effets/statuts.gd`** : 21 fonctions publiques (limite 20), déjà le cas avant l'étape 249
+  (toutes servent ailleurs). À découper un jour (ex. l'affichage des statuts dans un script à part).
+- **Para présentera les nouveaux boss (étape 249)** : pour l'instant il ne fait que l'annoncer. Idées : une fiche
+  du prochain boss (nom, attaques, faiblesse), ou une petite scène où il apparaît.
+- **Doxe (étape 249)** : 2 objets à 400 💎, un seul achat par partie ; à revoir après essai (prix, nombre d'objets,
+  objets plus rares ?). En coop, chacun a ses propres offres.
+- **Course « bras en arrière » du Ninja (étape 249)** : angles choisis sans essai (buste penché de 29°, bras vers
+  l'arrière, un peu vers le bas et écartés) : à régler en jeu (`CourseBrasEnArriere`, constantes PENCHE, BAS, ECART).
+- **Ralentissements (étape 249)** : corrigés d'après la lecture du code (pas de mesure possible dans le cloud).
+  Ombres du soleil en une seule passe (`directional_shadow_mode = 0`) : si elles paraissent moins nettes, essayer
+  2 passes. Pistes encore ouvertes si des salles pleines restent lentes : le contour des personnages est aussi
+  dessiné dans les ombres (inutile), et chaque ennemi a son squelette animé à chaque image.

@@ -332,3 +332,26 @@ repeindre('voleur_texture.png', 'voleur_ninja_texture.png', {
     (7, 1): ((0.03, 0.03, 0.04), (0.12, 0.12, 0.15)),   # bottes -> noires
     (1, 0): ((0.03, 0.03, 0.04), (0.12, 0.11, 0.13)),   # cheveux -> noirs
 })
+
+# Para, le héraut de la salle d'entrée (étape 249) : le mage en bleu nuit et argent.
+PARA = {
+    (0, 1): ((0.03, 0.06, 0.16), (0.14, 0.24, 0.48)),   # robe violette -> bleu nuit
+    (1, 1): ((0.03, 0.06, 0.16), (0.14, 0.24, 0.48)),
+    (7, 1): ((0.02, 0.03, 0.08), (0.08, 0.12, 0.26)),   # violet foncé -> presque noir
+    (2, 1): ((0.40, 0.42, 0.50), (0.86, 0.88, 0.95)),   # cape rose -> argent
+    (5, 0): ((0.55, 0.58, 0.66), (0.95, 0.96, 1.00)),   # bordures orange -> argent clair
+    (2, 2): ((0.70, 0.55, 0.10), (1.00, 0.90, 0.45)),   # pierres -> or
+    (6, 2): ((0.70, 0.55, 0.10), (1.00, 0.90, 0.45)),   # pierre du bâton -> or
+}
+repeindre('mage_texture.png', 'mage_para_texture.png', PARA)
+
+# Doxe, le marchand de la salle d'entrée (étape 249) : le voleur à capuche en bleu Essence.
+DOXE = {
+    (1, 1): ((0.03, 0.10, 0.22), (0.16, 0.42, 0.72)),   # capuche et cape -> bleu profond
+    (0, 1): ((0.06, 0.24, 0.36), (0.30, 0.72, 0.92)),   # tunique -> bleu Essence
+    (5, 2): ((0.05, 0.16, 0.26), (0.22, 0.50, 0.70)),   # bandes des bras
+    (3, 0): ((0.40, 0.75, 0.95), (0.85, 0.98, 1.00)),   # boucle -> cristal
+    (3, 2): ((0.04, 0.06, 0.10), (0.16, 0.20, 0.28)),   # jambes -> sombres
+    (7, 1): ((0.03, 0.04, 0.06), (0.14, 0.16, 0.20)),   # bottes -> noires
+}
+repeindre('voleur_texture.png', 'voleur_doxe_texture.png', DOXE)

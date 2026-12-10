@@ -33,6 +33,8 @@ const COULEUR_OMBRE: Color = Color(0.1, 0.04, 0.18, 0.8)
 # Le voile du héros caché (Invisible, après une Substitution) : pâle, comme une silhouette de
 # fumée ; il palpite doucement.
 const COULEUR_CACHE: Color = Color(0.78, 0.84, 0.95, 0.72)
+## Après le choix d'une montée de niveau : tant de secondes sans subir de dégâts (étape 249).
+const PROTECTION_APRES_NIVEAU: float = 0.5
 
 ## Vitesse de déplacement, en mètres par seconde.
 @export var vitesse: float = 6.0
@@ -51,6 +53,9 @@ var peut_tourner: bool = true
 var elan: Vector3 = Vector3.ZERO
 # Vrai pendant la roulade : les coups ennemis ne nous font rien.
 var invulnerable: bool = false
+# Secondes de protection restantes (aucun dégât, ni coup ni statut), réglées par le HUD après
+# le choix d'une montée de niveau (voir PROTECTION_APRES_NIVEAU).
+var protection_restante: float = 0.0
 
 var est_mort: bool = false
 # Salle d'essai : si vrai, le joueur ne perd plus de points de vie.
@@ -173,6 +178,7 @@ func _physics_process(delta: float) -> void:
 	velocity.z = direction.z * vitesse_marche + elan.z + recul.z
 	# move_toward() rapproche le recul de zéro : il s'éteint en douceur.
 	recul = recul.move_toward(Vector3.ZERO, FREINAGE_RECUL * delta)
+	protection_restante = maxf(protection_restante - delta, 0.0)
 
 	# 3. Gravité : si on n'est pas au sol, on accélère vers le bas.
 	# get_gravity() donne la gravité du monde (9,8 m/s² vers le bas).
@@ -203,7 +209,7 @@ func _physics_process(delta: float) -> void:
 	var teinte := statuts.couleur_dominante()
 	if temps_flash > 0.0:
 		materiau.albedo_color = COULEUR_BLESSE
-	elif invulnerable:
+	elif invulnerable or protection_restante > 0.0:
 		materiau.albedo_color = couleur.lightened(0.5)
 	elif teinte.a > 0.0:
 		materiau.albedo_color = couleur.lerp(teinte, 0.5)
@@ -272,7 +278,7 @@ func peut_agir() -> bool:
 
 # Le joueur peut-il être touché ? (les flèches traversent un joueur qui roule)
 func peut_etre_touche() -> bool:
-	return not est_mort and not invulnerable
+	return not est_mort and not invulnerable and protection_restante <= 0.0
 
 
 # Applique un bonus (carte de niveau, trésor, achat), et s'en souvient.
@@ -459,7 +465,7 @@ func soigner(montant: float, depuis_fontaine: bool = false) -> float:
 
 # Appelée par une attaque ennemie qui nous touche.
 func recevoir_coup(coup: Coup) -> void:
-	if est_mort or invulnerable or invincible:
+	if est_mort or invulnerable or invincible or protection_restante > 0.0:
 		return
 	# La Substitution (spéciale de l'arme de jet) : le coup est évité, une bûche explose à sa place.
 	if Substitution.tenter(self, coup):
@@ -504,7 +510,7 @@ func _renvoyer_degats(attaquant: Ennemi, degats: float) -> void:
 
 # Appelée par le composant Statuts pour les dégâts dans le temps (brûlure...).
 func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void:
-	if est_mort or invincible:
+	if est_mort or invincible or protection_restante > 0.0:
 		return
 	montant *= Joueur._multiplicateur_de(source) * facteur_degats_subis
 	Statistiques.noter_degats_subis(montant)
@@ -620,7 +626,7 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 	elif Substitution.est_cache(self):
 		var palpitation := 0.12 * sin(Time.get_ticks_msec() * 0.008)
 		modele_anime.voiler(Color(COULEUR_CACHE, COULEUR_CACHE.a + palpitation))
-	elif invulnerable:
+	elif invulnerable or protection_restante > 0.0:
 		modele_anime.voiler(Color(1.0, 1.0, 1.0, 0.3))
 	elif teinte.a > 0.0:
 		modele_anime.voiler(Color(teinte, 0.35))

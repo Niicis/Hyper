@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://dv5ua2qu23jxc" path="res://niveaux/commun/coffre_midas.tscn" id="91_coffre_midas"]
 [ext_resource type="Resource" uid="uid://b400ldj62mct6" path="res://donnees/salles/loterie.tres" id="92_loterie"]
 [ext_resource type="Script" uid="uid://d2312dxcuwtc1" path="res://systemes/visuel/environnement_reglable.gd" id="99_environnement"]
+[ext_resource type="Resource" uid="uid://dll8rqothoqe2" path="res://donnees/salles/antichambre.tres" id="93_antichambre"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -54,6 +55,7 @@ scene_maudit = ExtResource("15_maudit")
 scene_coffre_midas = ExtResource("91_coffre_midas")
 types_speciaux = Array[ExtResource("16_type_salle")]([ExtResource("17_midas"), ExtResource("18_parieur"), ExtResource("20_frere_de_sang")])
 type_loterie = ExtResource("92_loterie")
+type_antichambre = ExtResource("93_antichambre")
 chance_boutique = 0.3
 scene_marche_noir = ExtResource("22_marche_noir")
 joueur = NodePath("Joueur")
@@ -72,6 +74,8 @@ script = ExtResource("99_environnement")
 [node name="Soleil" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.819152, 0.469846, -0.32899, 0, 0.573576, 0.819152, 0.573576, -0.67101, 0.469846, 0, 10, 0)
 shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 40.0
 
 [node name="SalleActuelle" type="Node3D" parent="."]
 

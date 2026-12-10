@@ -590,6 +590,29 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Traces au sol : `partie._entrer_dans_salle()` libère les groupes `ZoneElement.GROUPE` et `TornadeFeu.GROUPE`
   (comme pièges et orbes) : tout effet qui dure au sol doit être dans un de ces groupes (ou `pieges`).
   Loup-garou : `Boss.courses_min` / `courses_max` (1 à 3 courses + ruées d'affilée, `courses_restantes`).
+- Étape 249 (lot du 10/12/2026) :
+  Antichambre : `Partie.type_antichambre` (`donnees/salles/antichambre.tres`, scène `acteurs/pnj/antichambre.tscn` =
+  Para + Doxe) : 1re salle du 1er monde, ne compte pas (`_entrer_dans_salle` : ni `numero_salle`, ni
+  `salles_traversees`, ni `Statistiques.noter_salle`), une seule porte vers `monde.type_premiere_salle`, jamais de
+  Maudit. Para (`para.gd`) / Doxe (`doxe.gd` : `catalogue` = celui du Shopper, `nombre_offres` 2, `prix_essence` 400,
+  un achat) ; modèle posé par `PersonnageAntichambre.habiller()`. `Progression.ajouter_essence(montant)` accepte un
+  montant NÉGATIF (jamais sous 0) : sauvegarder après.
+  Barre des boss : `BarreBoss` (`interface/barre_boss.gd`, nœud du HUD) : boss de monde (salle du boss), M le Maudit,
+  ou tout ennemi du groupe `BarreBoss.GROUPE` (salle d'essai). Carrés des statuts du héros : `StatutsHeros`
+  (`interface/statuts_heros.gd`, sous la ligne des IPS) ; malus = `Statut.est_un_malus()` ; le composant `Statuts`
+  du joueur a `textes_au_dessus = false`. `Statut.cumuls_max_joueur` (Fureur : 3) lu par `Statuts.cumuls_max_de()`.
+  Protection après une montée de niveau : `Joueur.protection_restante` (`PROTECTION_APRES_NIVEAU` 0,5 s, posée par
+  `Hud._fermer_choix()`). Buddy niveau 3 : `AuraBuddy` (`acteurs/allies/aura_buddy.gd` : `verifier()`,
+  `taille_voulue()`, `rapport_de_taille()`) ; `AmeliorationEvolutionBuddy.style_aura` / `couleur_aura`.
+  Parieur : `parieur.gd._cacher_les_personnages(cacher)`. Course « bras en arrière » : `DescriptionModele.course_bras_en_arriere`
+  → `CourseBrasEnArriere extends SkeletonModifier3D` (`systemes/visuel/course_bras_en_arriere.gd`, sous le squelette,
+  `suivre(delta, en_course)` appelé par `ModeleAnime.mettre_a_jour`).
+  Fluidité : `Jeu._changer_de_scene()` ferme son `Rideau` (« Chargement… ») 2 images avant de changer de scène et le
+  rouvre 3 images après (le changement est donc différé : `Jeu.changement_en_cours`) ; soleils en
+  `directional_shadow_mode = 0` (une passe) ; formes partagées dans `TraitLumineux` et `CercleApparition` (préférer
+  `material_override` + une forme `static` pour tout effet fréquent) ; `ChiffreDegats.NOMBRE_MAX` (24) ; statue du
+  hub : copies transparentes préparées et échangées (ne jamais changer `transparency` d'un matériau en jeu) ;
+  `Statuts` ne refait ses textes que quand ils changent. `ennemi.gd` est à 998 lignes (limite 1000).
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.
@@ -734,7 +757,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Progression.coup_debloque` / `nouveautes_changees`) ; `Progression.nouveaux_coups(marquer_vus)` (section
   `nouveautes` de la sauvegarde), vidée à l'ouverture du menu du maître d'armes (« ! » au-dessus de lui).
   `progression.gd` est à 20 fonctions publiques (limite gdlint) : ajouter plutôt des fonctions privées.
-- `interface/hud.gd` approche la limite de 1000 lignes de gdlint (981 à l'étape 248) : avant d'y ajouter beaucoup, en extraire
+- `interface/hud.gd` approche la limite de 1000 lignes de gdlint (984 à l'étape 249) : avant d'y ajouter beaucoup, en extraire
   une partie dans un script à part (comme `inventaire.gd`, `tableau_fin.gd` = tableau de fin de partie).
   Menu Pause ouvrable depuis l'écran de choix (`Hud.pause_sur_choix`, bouton `BoutonMenuPause` ; fermer la
   pause rouvre le choix sans relancer le jeu).

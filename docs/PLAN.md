@@ -182,6 +182,11 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     l'Osa aux coéquipiers, ennemis d'élite dès le 3e monde, spéciales à tout moment (sauf roulade), visée du
     kunai explosif, Substitution sans invisibilité, Danse des ombres tournée vers sa cible, cartes « Spéciale »
     et « Attaque chargée », Plasma −1/3, traces de feu effacées entre les salles, loup-garou 1 à 3 courses.
+  - [x] Étape 249 : l'antichambre avant le donjon (Para, Doxe : 1 objet sur 2 pour 400 💎), barre de vie des
+    boss de monde et de M le Maudit, carrés des bonus/malus du héros, 0,5 s de protection après une montée de
+    niveau, Fureur 3 au plus pour le héros, Buddy géant avec une aura au niveau 3, personnages du Parieur cachés
+    pendant les mini-boss, course « bras en arrière » du Ninja de l'ombre, Plasma ÷ 2, Estoc +17 dégâts et
+    +1,4 m, moins de ralentissements (statue, changements de lieu, ombres, éclairs, chiffres de dégâts).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

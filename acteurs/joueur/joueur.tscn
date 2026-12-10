@@ -83,6 +83,7 @@ script = ExtResource("7_experience")
 
 [node name="Statuts" type="Node3D" parent="."]
 script = ExtResource("8_statuts")
+textes_au_dessus = false
 
 [node name="LanceurSort" type="Node3D" parent="."]
 script = ExtResource("9_lanceur")

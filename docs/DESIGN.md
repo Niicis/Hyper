@@ -101,7 +101,7 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 | Combo 2 | Coup puissant | 20 | Arc plus large, fort recul, plus lent |
 | Combo 3 | (vide) | | À remplir chez le maître d'armes avec un coup débloqué |
 | Chargée | Tourbillon | 30 | Coup circulaire tout autour du personnage. **Depuis l'étape 161, il ne laisse plus de sol enflammé** (avant : avec le feu, une **zone de feu** de 2,6 m pendant 3 s, seulement s'il touchait, brûlure toutes les 2 s) |
-| Spéciale | Estoc | 25 | Bond de 4 m vers l'avant, recharge 2,5 s |
+| Spéciale | Estoc | 49,5 | Bond de 4 m vers l'avant, portée 3 m, recharge 2,5 s (étape 249, demande du 10/12/2026 : +17 dégâts et +1,4 m de portée ; avant : 32,5 et 1,6 m) |
 
 **La spéciale part à tout moment (étape 248, demande du 09/12/2026)** : dès qu'elle est prête, elle part
 tout de suite, même au milieu d'un coup du combo, de l'attaque chargée, d'une autre attaque ou pendant le geste
@@ -112,7 +112,7 @@ l'estoc pouvait seulement « couper le combo » (réglage « Spéciale coupe com
 « Attaque spéciale (une au choix) », on choisit la spéciale de l'arme (sauvegardé, par arme) :
 | Spéciale (épée) | Effet | Recharge |
 |---|---|---|
-| Estoc (de base) | bond de 4 m vers l'avant, 32,5 dégâts | 2,5 s |
+| Estoc (de base) | bond de 4 m vers l'avant, 49,5 dégâts, portée 3 m (étape 249) | 2,5 s |
 | 🧪 **Potion** | ne frappe pas : le héros boit une potion, **+50 PV** (éclat vert) | **1 min 30** depuis le 07/12/2026 (2 minutes depuis l'étape 225 ; avant : 50 coups qui touchent un ennemi ; 25 avant l'étape 216) |
 - La recharge **en coups** compte les coups de l'arme (combo et attaque chargée, projectiles compris) qui
   touchent un ennemi ; **un coup = un ennemi touché** (un coup qui touche 3 ennemis compte 3). Les sorts,
@@ -313,7 +313,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 🌋 Cœur de volcan | Zone | Dans une **zone de feu**, les **coups de feu** du joueur font **+20 % de dégâts** (pas la brûlure dans le temps) | 90 |
 | 🔨 Marteau sonnant (étape 96) | Neutre | Les **étourdissements** que le joueur pose sur les ennemis durent **2 fois plus longtemps** (foudre : 3 s au lieu de 1,5 depuis l'étape 225 ; le Sablier ne les allonge plus depuis l'étape 174) | 90 |
 | 🕯 Chandelle infernale (étape 96) | Feu | La **brûlure** que pose le joueur peut monter jusqu'à **15 cumuls** au lieu de 10 (**+5**, depuis l'étape 164 ; avant : 20 cumuls) | 90 |
-| 💥 Éclat de rage (étape 104) | Effet déclenché | Chaque fois que le joueur **étourdit** un ennemi, il gagne **1 cumul de Fureur** (+15 % de vitesse de déplacement et d'attaque par cumul, 10 au plus, -1 cumul toutes les 3 s) | 90 |
+| 💥 Éclat de rage (étape 104) | Effet déclenché | Chaque fois que le joueur **étourdit** un ennemi, il gagne **1 cumul de Fureur** (+15 % de vitesse de déplacement et d'attaque par cumul, 10 au plus, -1 cumul toutes les 3 s ; **3 au plus pour le héros** depuis l'étape 249, demande du 10/12/2026 : `Statut.cumuls_max_joueur`) | 90 |
 | 🧲 Aimant brutal (étape 104) | Effet déclenché | Chaque ennemi **déplacé** par le joueur (repoussé ou attiré par le vent : combo, Bourrasque ; poussé par la Roulade tempête ; ou un coup de recul 14 ou plus) subit **20 dégâts** | 90 |
 | 💍 Anneau des marées (étape 113) | Effet déclenché | Quand le **dernier coup du combo** touche un ennemi, **3 gouttes d'eau** jaillissent de lui (pour chaque ennemi touché) et filent vers les ennemis les plus proches | 90 |
 | 💙 Source vive (étape 85) | Effet déclenché | À **chaque soin reçu** (orbe, Sangsue, Coupe, Vigueur...), une **goutte d'eau** jaillit du joueur et file vers l'ennemi le plus proche (12 dégâts depuis l'étape 225 ; 15 m au plus ; une goutte toutes les 0,3 s au plus) | 90 |
@@ -451,7 +451,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🪶 Nomade des sables | sable, terre cuite, turquoise, laiton | casque + **longue plume turquoise**, **sans cape**, bouclier carré |
   | ⚔ Légionnaire de bronze | bronze, tabard crème, cape cramoisie | casque + **crête rouge**, cape, grand bouclier carré |
   | 🌙 Prince de la nuit | acier bleu nuit, cape violette, argent | **tête nue** (cheveux sombres) + **couronne d'argent**, cape, bouclier à pointes |
-  | 🌑 Ninja de l'ombre (étape 242) | bleu nuit, cuir sombre, écharpe rouge | **capuche** + **masque sur la bouche**, **longue écharpe rouge qui flotte** derrière lui (1,5 × la cape des autres), sans cape ni bouclier, dague (épée) ou kunai (jet) |
+  | 🌑 Ninja de l'ombre (étape 242) | bleu nuit, cuir sombre, écharpe rouge | **capuche** + **masque sur la bouche**, **longue écharpe rouge qui flotte** derrière lui (1,5 × la cape des autres), sans cape ni bouclier, dague (épée) ou kunai (jet) ; étape 249 : il **court penché en avant, les bras tendus vers l'arrière** (`CourseBrasEnArriere`) |
 
   Le Ninja (demande du 08/12/2026) n'est pas un chevalier : c'est le **voleur à capuche** du même kit (même
   squelette, mêmes animations), repeint, avec un masque construit pour suivre la forme du visage et une écharpe
@@ -581,6 +581,10 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 3 | 21 | 160 | ×1,5 | ×1,3 | + **Écrasement** : saute haut et retombe, onde de choc de 22 dégâts (2,6 m), gros recul, **étourdit 1 s** |
 
   Quand il évolue : annonce « Buddy évolue ! », éclat doré, vie rendue. Pause de 0,7 s entre deux combos.
+  **Niveau 3** (étape 249, demande du 10/12/2026) : Buddy devient **géant, 1,5 fois la taille du héros** (barre de
+  vie, nom et collision suivent), avec une **aura** selon son évolution (`AuraBuddy`) : flammes orange (Puissance),
+  bulles vertes de vie (Vigueur), vent bleu clair qui tourne (Agilité), éclats violets d'arcanes (Concentration),
+  éclats dorés sans évolution. Le 3e coup (Écrasement) venait déjà avec ce niveau.
   Seul l'Écrasement interrompt les ennemis. Ses victoires rapportent **expérience, or et Essence au joueur**
   (comme si le joueur les avait vaincus) ; ses coups ne déclenchent PAS les objets ni les éléments du joueur.
   **Vaincu**, il disparaît et **revient 30 s plus tard** à côté du joueur, avec toute sa vie.
@@ -775,7 +779,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🌙 Supersub | chaque ennemi **étourdi** par le joueur lui donne **1 cumul de Supersub** (statut sur le joueur, 10 au plus). À **10 cumuls** : **état Supersub** (anneau aux pieds du joueur). Pendant l'état, chaque ennemi touché par un coup de l'**arme** (combo, attaque chargée, spéciale ; pas les sorts ni les effets) reçoit une **lame**, en alternance : **lame d'éclair** (10 dégâts + 1 charge de foudre), puis **lame de vent** (10 dégâts, l'ennemi est **attiré** vers le joueur, 7 m/s). L'état **consomme 2 cumuls par seconde** (5 s) et s'arrête à 0 ; **pas de cumul gagné pendant l'état**. Choix du 03/12/2026 : coup 1 lame d'éclair, coup 2 lame de vent, etc. ; l'alternance se fait sur toutes les lames (pas par ennemi) |
   | 🔥⚡ Plasma (Feu niveau 7 + Foudre niveau 7 ; étape 223, demande du 07/12/2026, sur le modèle d'Aquafulgur : une carte, proposée seule) | Effet |
   |---|---|
-  | 💥 Blaster | les coups de l'**arme** (combo, attaque chargée, spéciale) ne posent **plus de Brûlure** et ne laissent **plus de zone de feu** (les sorts gardent leur feu). Chaque ennemi **étourdi** par le joueur lui donne **1 charge de plasma** (**2** pour un boss, mini-boss et M le Maudit compris : étape 227) (statut sur le joueur, 5 au plus, **jamais perdues**). À **5 charges** : **état Plasma**, 7 s : **+25 %** de vitesse de déplacement et d'attaque, et le **3e coup du combo** lance un **rayon d'énergie** (jaune au bord rouge) tout droit, **28 m**, **1,6 m** de large : **133 dégâts + 5 Brûlures** à chaque ennemi touché (**× 1,34 sur un boss** : 178 ; étape 248, demande du 09/12/2026 : un tiers en moins, et un tiers de moins sur les boss ; avant : 200, et × 2 sur un boss = 400, étape 227), **traînée de feu** au sol pendant **10 s** (d'un seul morceau depuis l'étape 227, coupée dans les murs ; elle pose le feu 1 fois par seconde ; le rayon fige peu l'image : `facteur_ressenti` 0,3). L'état ne revient que **10 s après sa fin** |
+  | 💥 Blaster | les coups de l'**arme** (combo, attaque chargée, spéciale) ne posent **plus de Brûlure** et ne laissent **plus de zone de feu** (les sorts gardent leur feu). Chaque ennemi **étourdi** par le joueur lui donne **1 charge de plasma** (**2** pour un boss, mini-boss et M le Maudit compris : étape 227) (statut sur le joueur, 5 au plus, **jamais perdues**). À **5 charges** : **état Plasma**, 7 s : **+25 %** de vitesse de déplacement et d'attaque, et le **3e coup du combo** lance un **rayon d'énergie** (jaune au bord rouge) tout droit, **28 m**, **1,6 m** de large : **66,5 dégâts + 5 Brûlures** à chaque ennemi touché (**× 1,34 sur un boss** : 89 ; étape 249, demande du 10/12/2026 : dégâts ÷ 2 ; avant : 133, et 178 sur un boss ; étape 248, demande du 09/12/2026 : un tiers en moins, et un tiers de moins sur les boss ; avant : 200, et × 2 sur un boss = 400, étape 227), **traînée de feu** au sol pendant **10 s** (d'un seul morceau depuis l'étape 227, coupée dans les murs ; elle pose le feu 1 fois par seconde ; le rayon fige peu l'image : `facteur_ressenti` 0,3). L'état ne revient que **10 s après sa fin** |
   Choix faits sans demander (07/12/2026) : le rayon **traverse tout** (murs, ennemis) ; la traînée de feu =
   petites zones tous les 1,6 m, seulement sur le sol où l'on marche ; pas de charge gagnée PENDANT l'état,
   mais on en gagne pendant les 10 s d'attente ; si les 5 charges sont là à la fin de l'attente, l'état
@@ -1053,7 +1057,9 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   - **le Parieur gagne** : **2 mini-boss** surgissent. Une fois vaincus, le Parieur propose une **revanche**
     (gagnée : **2 trésors** ; perdue : **3 mini-boss**, puis 2 trésors) ou de **partir sans rien**.
 - Les mini-boss sont tirés au hasard parmi le Champion des Ruines, le Loup alpha et le Colosse d'os (sans
-  doublon). Pendant leur combat, les **portes disparaissent** ; elles reviennent une fois tous vaincus.
+  doublon). Pendant leur combat, les **portes disparaissent** ; elles reviennent une fois tous vaincus. Depuis
+  l'étape 249 (demande du 10/12/2026), le **Parieur et les autres personnages de la salle disparaissent** aussi
+  dans un nuage pendant ce combat, et reviennent avec les portes.
 - Pour le tester : bac à sable, pupitre → « Poser : Parieur ».
 
 ### La salle de la Loterie (étape 200, demande du 05/12/2026)
@@ -1122,6 +1128,25 @@ bouton sur l'écran de fin) : la cérémonie dure **10 s au plus** (bouton « Pa
 - Égalité : tous les gagnants sont nommés (« Léa et Tom ») ; tout le monde à 0 : « Personne cette fois-ci ».
 - Chaque téléphone envoie son bilan aux autres quand l'écran de fin s'affiche (`BilanCoop`) ; un joueur parti
   avant la fin n'y figure pas.
+
+### L'antichambre : Para et Doxe (étape 249, demande du 10/12/2026)
+Après le portail du hub, on entre d'abord dans **l'antichambre** (`donnees/salles/antichambre.tres`, plan de l'arène
+ouverte) : **pas d'ennemis**, et elle **ne compte pas** dans les salles du monde (la salle suivante reste la
+« salle 1 »), ni dans la difficulté, ni dans le tableau de fin. Ni trésor, ni boutique, ni M le Maudit ; **une seule
+porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages :
+- **Para** (le mage, en bleu nuit et argent) : le héraut des boss. Pour l'instant il annonce qu'il présentera
+  bientôt les nouveaux boss (la présentation elle-même est à faire : voir PEAUFINAGE).
+- **Doxe** (le voleur à capuche, en bleu Essence) : choix de Noé, il **montre 2 objets** (tirés comme ceux du
+  Shopper, parmi les objets débloqués que le joueur n'a pas) et en **vend UN seul**, pour **400 💎 Essence** (la
+  monnaie permanente). L'objet va tout de suite dans le sac : on entre dans le donjon avec.
+
+### Interface en combat (étape 249)
+- **Barre de vie des boss** (choix de Noé : en haut de l'écran) : boss de monde et M le Maudit (en salle d'essai :
+  tout boss) ; nom, vie avec la traînée des dégâts, pourcentage ; rouge vif et battante en colère.
+- **Bonus et malus du héros** : petits carrés de couleur sous la ligne des images par seconde, bonus sur la
+  1re ligne, malus sur la 2e ; chaque carré se vide avec le temps qui reste, clignote sous 1 s et montre ses
+  cumuls. Les textes au-dessus du héros sont retirés (ceux des ennemis restent).
+- **0,5 s de protection** après le choix d'une montée de niveau (élément, carte, sort).
 
 ### Mini-boss
 - **Récompense du boss d'un monde** (étape 125, demande du 02/12/2026) : à sa mort, en plus du portail vers le

@@ -13,3 +13,4 @@ objets_des_armes = {
 "jet": "res://modeles/armes/kunai_en_main.tscn"
 }
 objet_tete = "res://modeles/tenues/ninja.tscn"
+course_bras_en_arriere = true

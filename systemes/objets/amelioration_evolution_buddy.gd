@@ -28,6 +28,9 @@ extends Amelioration
 @export var modele: DescriptionModele
 ## Les coups de son combo qu'il a au moins, une fois évolué (2 : le Bond griffu et la Toupie).
 @export var coups_minimum: int = 2
+## Son aura au niveau 3 (étape 249, voir AuraBuddy) : sa forme et sa couleur.
+@export_enum("Flammes", "Vie", "Vent", "Arcanes") var style_aura: int = 3
+@export var couleur_aura: Color = Color(1.0, 0.85, 0.4)
 
 @export_group("Tournoiement (Puissance)")
 ## Le tournoiement : ses dégâts (50, fixes) et sa zone autour de Buddy. Vide = pas de tournoiement.

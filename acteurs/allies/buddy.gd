@@ -630,6 +630,9 @@ func _changer_niveau(nouveau: int) -> void:
 	var evolue := niveau > 0 and nouveau > niveau
 	var premier_niveau := niveau == 0
 	niveau = nouveau
+	if niveau >= AuraBuddy.NIVEAU:
+		_s_adapter_a_sa_taille()
+		AuraBuddy.verifier(self)
 	vie_max = _vie_max_voulue()
 	# À son arrivée, toute sa vie (avec la part des PV max du joueur).
 	vie = vie_max if premier_niveau else minf(vie, vie_max)
@@ -657,6 +660,9 @@ func _changer_niveau(nouveau: int) -> void:
 # Sa taille (échelle du support du modèle). Évolué, c'est la fiche de son nouveau modèle qui la
 # règle (un peu plus petit que le héros, étape 247) : il ne grandit plus avec son niveau.
 func _taille() -> float:
+	# Au niveau 3, il devient géant : 1,5 fois le héros (étape 249, AuraBuddy).
+	if niveau >= AuraBuddy.NIVEAU:
+		return AuraBuddy.taille_voulue(self, _fiche_modele())
 	if evolution != null:
 		return 1.0
 	return AmeliorationBuddy.selon_niveau(reglages.taille_par_niveau, niveau, 1.0)
@@ -708,15 +714,17 @@ func evoluer(carte: AmeliorationEvolutionBuddy) -> void:
 # Évolué, il est plus grand : sa barre de vie, son nom et ses statuts montent au-dessus de sa
 # tête, et sa forme de collision grandit.
 func _s_adapter_a_sa_taille() -> void:
-	barre.position.y = HAUTEUR_BARRE_EVOLUE
-	etiquette.position.y = HAUTEUR_BARRE_EVOLUE + 0.22
-	statuts.hauteur_textes = HAUTEUR_BARRE_EVOLUE + 0.55
+	# Géant au niveau 3 : tout monte et grandit encore (rapport = 1 avant, voir AuraBuddy).
+	var rapport := AuraBuddy.rapport_de_taille(self)
+	barre.position.y = HAUTEUR_BARRE_EVOLUE * rapport
+	etiquette.position.y = HAUTEUR_BARRE_EVOLUE * rapport + 0.22
+	statuts.hauteur_textes = HAUTEUR_BARRE_EVOLUE * rapport + 0.55
 	var forme := collision.shape as CapsuleShape3D
 	if forme != null:
-		forme.radius = RAYON_EVOLUE
-		forme.height = HAUTEUR_EVOLUE
+		forme.radius = RAYON_EVOLUE * minf(rapport, 1.4)
+		forme.height = HAUTEUR_EVOLUE * rapport
 		# Ses pieds restent au sol : sa capsule grandit vers le haut.
-		collision.position.y = HAUTEUR_EVOLUE / 2.0
+		collision.position.y = forme.height / 2.0
 
 
 # Le nouveau modèle apparaît à la taille de l'ancien, puis grandit d'un coup (avec un petit

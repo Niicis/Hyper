@@ -210,10 +210,11 @@ func essence() -> int:
 	return donnees.get_value("joueur", "essence", 0)
 
 
+# Un montant négatif en RETIRE (un achat chez Doxe, étape 249) ; jamais en dessous de 0.
 func ajouter_essence(montant: int) -> void:
-	if montant <= 0:
+	if montant == 0:
 		return
-	donnees.set_value("joueur", "essence", essence() + montant)
+	donnees.set_value("joueur", "essence", maxi(essence() + montant, 0))
 	essence_changee.emit(essence())
 
 

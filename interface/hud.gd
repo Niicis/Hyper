@@ -840,6 +840,9 @@ func _fermer_choix() -> void:
 		# set_deferred : la pause s'arrête à la fin de l'image en cours. Ainsi, le
 		# bouton utilisé pour choisir (Espace, A...) ne déclenche pas aussi une roulade.
 		get_tree().set_deferred("paused", false)
+		# Après une montée de niveau : 0,5 s sans dégâts pour reprendre ses esprits (étape 249).
+		if mode_choix in [ModeChoix.NIVEAU, ModeChoix.ELEMENT, ModeChoix.SORT]:
+			joueur.protection_restante = Joueur.PROTECTION_APRES_NIVEAU
 
 
 # --- Fin de partie : mort ou victoire -------------------------------------------

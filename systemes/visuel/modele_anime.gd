@@ -42,6 +42,8 @@ var instance_modele: Node3D = null
 # Les objets d'arme faits d'une SCÈNE (ex. le kunai de l'arme de jet), accrochés à la main
 # droite la première fois qu'ils sont montrés : chemin de la scène -> l'objet.
 var objets_en_main: Dictionary = {}
+# La course « bras en arrière » (si la fiche la demande), posée sur le squelette.
+var bras_en_arriere: CourseBrasEnArriere = null
 
 
 # Crée le modèle décrit par cette fiche et l'ajoute sous « parent ».
@@ -95,6 +97,8 @@ func _preparer(instance: Node3D) -> void:
 	lecteur = instance.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if lecteur == null:
 		return
+	if description.course_bras_en_arriere:
+		bras_en_arriere = CourseBrasEnArriere.creer(instance)
 	# Les animations de déplacement tournent en boucle (les autres se jouent une fois).
 	for nom in [description.anim_repos, description.anim_marche, description.anim_course]:
 		if lecteur.has_animation(nom):
@@ -190,6 +194,9 @@ func _montrer_objet_en_main(chemin: String, visible_ou_non: bool) -> void:
 # À appeler à chaque image : repos, marche ou course selon la vitesse (m/s), sauf pendant
 # une action. L'animation de marche/course est accélérée ou ralentie pour suivre la vitesse.
 func mettre_a_jour(delta: float, vitesse: float) -> void:
+	if bras_en_arriere != null and lecteur != null:
+		var en_course := lecteur.current_animation == description.anim_course
+		bras_en_arriere.suivre(delta, en_course and action.is_empty() and not est_mort)
 	if lecteur == null or est_mort:
 		return
 	if not action.is_empty():
@@ -299,6 +306,9 @@ func pivoter_en_avant(angle: float, hauteur: float, levee: float = 0.0) -> void:
 # Il tombe (animation de mort), et ne bouge plus.
 func mourir() -> void:
 	pivoter_en_avant(0.0, 0.0)
+	# La course « bras en arrière » s'arrête net (sa pose ne se mélange pas à la chute).
+	if bras_en_arriere != null:
+		bras_en_arriere.suivre(1.0, false)
 	if lecteur != null and lecteur.has_animation(description.anim_mort):
 		lecteur.get_animation(description.anim_mort).loop_mode = Animation.LOOP_NONE
 		_jouer(description.anim_mort, 1.0)

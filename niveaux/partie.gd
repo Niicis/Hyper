@@ -73,6 +73,10 @@ const DUREE_OUVERTURE_MONDE: float = 0.4
 ## porte, et revient tant qu'on n'y est pas entré. Au dernier choix avant le boss, si on ne l'a
 ## toujours pas visitée, c'est la seule porte.
 @export var type_loterie: TypeSalle
+## L'antichambre (étape 249) : la salle d'entrée, avant la 1re salle du 1er monde, avec Para et
+## Doxe (donnees/salles/antichambre.tres). Pas d'ennemis ; elle ne compte pas dans les salles.
+## Vide = on entre tout de suite dans le donjon.
+@export var type_antichambre: TypeSalle
 @export_group("M le Maudit (embuscade au départ d'une salle)")
 ## Le boss qui surgit parfois quand on touche une porte pour partir.
 @export var scene_maudit: PackedScene
@@ -172,13 +176,19 @@ func _entrer_dans_monde(index: int) -> void:
 		monde.ambiance.appliquer(environnement, soleil, vignette)
 	elif vignette != null:
 		vignette.regler(Color.BLACK, 0.0)
-	_entrer_dans_salle(monde.type_premiere_salle)
+	# Au tout début de la partie, on passe d'abord par l'antichambre (Para et Doxe).
+	if index == 0 and type_antichambre != null:
+		_entrer_dans_salle(type_antichambre)
+	else:
+		_entrer_dans_salle(monde.type_premiere_salle)
 	# Ce qu'on prépare : le monde (ses salles, ses ennemis...), le catalogue des bonus (sorts,
 	# éléments, objets...), l'arme du joueur, et les scènes de la partie (coffres, portail...).
 	var sources: Array[Resource] = [monde, scene_portail, scene_coffre, scene_coffre_boss]
 	sources.append_array([scene_coffre_midas, scene_maudit, scene_shopper, scene_marche_noir])
 	sources.append_array(types_speciaux)
 	sources.append_array(evenements)
+	if index == 0 and type_antichambre != null:
+		sources.append(type_antichambre)
 	if hud != null:
 		sources.append(hud.catalogue)
 	if joueur != null and joueur.combat != null:
@@ -253,7 +263,10 @@ func _modeles_du_monde() -> Array[DescriptionModele]:
 
 
 func _entrer_dans_salle(type: TypeSalle) -> void:
-	numero_salle += 1
+	# L'antichambre ne compte pas : la 1re salle du donjon reste la « salle 1 ».
+	var compte := type != type_antichambre
+	if compte:
+		numero_salle += 1
 	type_actuel = type
 	maudit_tente = false
 	if type == type_loterie:
@@ -280,7 +293,8 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	# traversée : plus de PV, des vagues plus nombreuses (pas chez les boss), et des coups un peu
 	# plus forts (boss compris).
 	var progression := salles_traversees
-	salles_traversees += 1
+	if compte:
+		salles_traversees += 1
 	salle_actuelle.multiplicateur_vie = monde.multiplicateur_vie_ennemis \
 		* (1.0 + bonus_vie_par_salle * progression)
 	salle_actuelle.multiplicateur_degats = _multiplicateur_degats_apres(progression)
@@ -293,7 +307,8 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	# Un événement de salle ? (une maison de monstres, une fois sur vingt...)
 	evenement_actuel = _tirer_evenement(type)
 	salle_actuelle.evenement = evenement_actuel
-	Statistiques.noter_salle(numero_salle, type == monde.type_boss, _nom_salle())
+	if compte:
+		Statistiques.noter_salle(numero_salle, type == monde.type_boss, _nom_salle())
 	if evenement_actuel != null and evenement_actuel.avec_mini_boss:
 		salle_actuelle.mini_boss = monde.mini_boss
 	# Coop (serveur) : la salle est plus dure à plusieurs.
@@ -325,6 +340,8 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 
 
 func _titre_salle() -> String:
+	if type_actuel == type_antichambre:
+		return "%s, avant %s" % [type_actuel.nom, monde.nom]
 	if type_actuel == monde.type_boss:
 		return "%s : %s !" % [monde.nom, type_actuel.nom]
 	var titre := "%s · salle %d / %d : %s" % [
@@ -391,6 +408,12 @@ func _quand_salle_terminee() -> void:
 			Statistiques.noter_prime_victoire(prime_victoire)
 			hud.afficher_victoire()
 		return
+	# L'antichambre : une seule porte, vers la 1re salle du donjon (ni trésor, ni boutique).
+	if type_actuel == type_antichambre:
+		_afficher("%s : la porte du donjon est ouverte." % _titre_salle())
+		types_portes = [monde.type_premiere_salle]
+		ouvrir_portes()
+		return
 	# Quels types derrière les portes ?
 	var types: Array[TypeSalle] = []
 	if numero_salle >= monde.nombre_salles:
@@ -449,6 +472,8 @@ func ouvrir_portes() -> void:
 		var porte := scene_portail.instantiate() as Portail
 		porte.destination = Portail.Destination.SALLE
 		porte.texte = "%s\n%s" % [types[i].nom, types[i].description]
+		if type_actuel == type_antichambre:
+			porte.texte = "Vers le donjon\n%s" % monde.nom
 		porte.couleur = types[i].couleur
 		porte.delai_activation = 1.0
 		salle_actuelle.add_child(porte)
@@ -629,7 +654,8 @@ func _partir_par_la_porte(type: TypeSalle) -> void:
 # Une seule chance par salle (chance_maudit), jamais dans la salle du boss,
 # ni dans une salle où se trouve une fontaine.
 func _le_maudit_surgit() -> bool:
-	if maudit_tente or scene_maudit == null or type_actuel == monde.type_boss:
+	if maudit_tente or scene_maudit == null or type_actuel == monde.type_boss \
+		or type_actuel == type_antichambre:
 		return false
 	if _salle_a_une_fontaine():
 		return false

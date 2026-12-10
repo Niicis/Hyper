@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://ho3a2thw5dcq" path="res://interface/compteur_images.gd" id="25_compteur"]
 [ext_resource type="Script" uid="uid://pe4womvixuem" path="res://interface/panneau_coop.gd" id="26_coop"]
 [ext_resource type="Script" uid="uid://3ciy60ajxjaw" path="res://interface/reglages_image.gd" id="27_image"]
+[ext_resource type="Script" uid="uid://88yg5qx01o51" path="res://interface/barre_boss.gd" id="28_barre_boss"]
+[ext_resource type="Script" uid="uid://bg08x4gvyt0nf" path="res://interface/statuts_heros.gd" id="29_statuts_heros"]
 
 [node name="Hud" type="CanvasLayer"]
 process_mode = 3
@@ -37,6 +39,25 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 16
 mouse_filter = 2
 script = ExtResource("25_compteur")
+
+[node name="StatutsHeros" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 12.0
+offset_top = 136.0
+offset_right = 332.0
+offset_bottom = 172.0
+mouse_filter = 2
+script = ExtResource("29_statuts_heros")
+
+[node name="BarreBoss" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_left = 410.0
+offset_top = 14.0
+offset_right = 870.0
+offset_bottom = 68.0
+mouse_filter = 2
+script = ExtResource("28_barre_boss")
 
 [node name="Aide" type="Label" parent="."]
 anchors_preset = 2

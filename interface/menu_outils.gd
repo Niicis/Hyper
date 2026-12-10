@@ -132,6 +132,9 @@ func _faire_apparaitre(scene: PackedScene) -> void:
 	var ennemi := scene.instantiate() as Node3D
 	if en_elite and ennemi is Ennemi and not ennemi is Boss:
 		Elite.rendre_elite(ennemi as Ennemi)
+	# Salle d'essai : tout boss (mini-boss compris) a sa grande barre de vie en haut (BarreBoss).
+	if ennemi is Boss:
+		ennemi.add_to_group(BarreBoss.GROUPE)
 	get_tree().current_scene.add_child(ennemi)
 	var depart := point_apparition.global_position if point_apparition != null else Vector3.ZERO
 	ennemi.global_position = depart + Vector3(randf_range(-2.0, 2.0), 0.0, randf_range(-1.0, 1.0))

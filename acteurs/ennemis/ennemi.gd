@@ -934,10 +934,14 @@ func _mettre_a_jour_visuel() -> void:
 	# lumineux par-dessus (material_overlay), qui marche même s'il brille déjà (boss énervé).
 	if temps_flash > 0.0:
 		couleur_affichee = Color.WHITE
-	corps.material_overlay = _materiau_flash() if temps_flash > 0.0 else null
+	# (Seulement quand ça change : beaucoup d'ennemis à chaque image, ça compte ; étape 249.)
+	var voile_voulu: Material = _materiau_flash() if temps_flash > 0.0 else null
+	if corps.material_overlay != voile_voulu:
+		corps.material_overlay = voile_voulu
 	# Transparent si c'est un spectre, et presque invisible quand il est intangible.
 	couleur_affichee.a = opacite * (0.25 if est_intangible() else 1.0)
-	materiau.albedo_color = couleur_affichee
+	if materiau.albedo_color != couleur_affichee:
+		materiau.albedo_color = couleur_affichee
 	# Style toon : un contour sombre, qui s'efface quand il devient transparent
 	# (spectre, vampire intangible) : le contour, lui, resterait bien visible.
 	var contour_voulu: Material = StyleToon.contour() if couleur_affichee.a >= 1.0 else null

@@ -5309,3 +5309,77 @@ clair, au lieu de jouer une partie un peu différente des téléphones.
 12. **Coop** (2 téléphones) : le Fouet de l'Osa de l'un soigne l'autre s'il est à moins de 10 m (« +N PV » vert) ;
     à la fin de la partie, le bouton dit « La cérémonie ! ».
 13. Le **panneau en bois** du hub montre la mise à jour n° 38.
+
+## Étape 249 : l'antichambre (Para et Doxe), barre de vie des boss, carrés des statuts, Buddy géant, moins de ralentissements
+
+**Ce qu'on a fait** (demande du 10/12/2026, 14 points ; 3 choix posés à Noé : Doxe montre 2 objets à 400 💎 Essence ;
+ralentissements dans les salles pleines, les effets et sorts, les changements de lieu et derrière la statue du hub ;
+barre des boss en haut de l'écran)
+- **L'antichambre** : après le portail du hub, une salle sans ennemis (elle ne compte pas dans les salles du monde),
+  avec **Para** (héraut en bleu nuit et argent : il présentera bientôt les nouveaux boss) et **Doxe** (marchand en
+  bleu Essence : 2 objets débloqués au choix, UN seul acheté, 400 💎, tout de suite dans le sac). Une seule porte,
+  « Vers le donjon ».
+- **Barre de vie des boss** (boss de monde et M le Maudit) en haut de l'écran : nom, vie avec la traînée des dégâts,
+  pourcentage ; rouge vif et battante en colère.
+- **Bonus et malus du héros** : petits carrés de couleur sous la ligne des images par seconde (1re ligne : bonus,
+  2e : malus), qui se vident avec le temps, clignotent à la fin et montrent leurs cumuls. Plus de textes au-dessus du
+  héros.
+- **Après une montée de niveau** : 0,5 s sans dégâts une fois l'amélioration choisie.
+- **Fureur** : 3 cumuls au plus pour le héros (10 pour le loup-garou et Buddy).
+- **Buddy niveau 3** (niveau neutre 21) : géant (1,5 fois le héros) et une aura selon son évolution ; son 3e coup
+  (l'Écrasement) venait déjà avec ce niveau.
+- **Parieur** : pendant le combat des mini-boss, les personnages de la salle disparaissent dans un nuage, puis
+  reviennent.
+- **Ninja de l'ombre** : il court penché en avant, les bras tendus vers l'arrière.
+- **Plasma** ÷ 2 (66,5 dégâts, 89 sur un boss). **Estoc** : 49,5 dégâts, portée 3 m.
+- **Ralentissements** : statue du hub (matériaux transparents préparés à l'avance), écran « Chargement… » pendant la
+  construction du hub et de la partie, ombres du soleil en une seule passe (au lieu de 4), éclairs et cercles
+  d'apparition qui partagent leurs formes, 24 chiffres de dégâts au plus, textes des statuts des ennemis mis à jour
+  seulement quand ils changent, ennemis qui ne renvoient plus leurs couleurs à la carte graphique à chaque image.
+
+**Notions apprises**
+- **Modificateur de squelette** (`SkeletonModifier3D`) : un nœud placé sous le squelette, qui passe JUSTE APRÈS
+  l'animation, à chaque image, et peut changer la pose des os. Sa force (`influence`, de 0 à 1) mélange sa pose avec
+  celle de l'animation : on s'en sert pour un fondu doux entre la course normale et la course « bras en arrière ».
+- **Repère d'un os** : un os est toujours posé par rapport à son parent. Pour le tourner « dans le monde », on calcule
+  l'orientation voulue, puis on la ramène dans le repère du parent (`parent.inverse() * voulue`).
+- **Pourquoi un jeu se fige** : la carte graphique a besoin d'un petit programme (shader) par sorte de matériau ; en
+  changer un réglage comme la transparence en fabrique un nouveau. Mieux vaut préparer les deux versions à l'avance
+  et les échanger.
+- **Partager une forme** : 100 éclairs peuvent utiliser la MÊME boîte de 1 m, chacun étirée à sa taille (`scale`) et
+  avec son propre matériau (`material_override`), au lieu de fabriquer 100 formes.
+- **Ombres en « morceaux »** : le soleil découpe la vue en 4 parties pour ses ombres (4 dessins de chaque objet) ; avec
+  notre caméra fixe et proche, une seule partie suffit.
+- **Monnaie qu'on dépense** : `Progression.ajouter_essence(-400)` retire de l'Essence (jamais sous 0), puis on
+  sauvegarde.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot** avant le Pull dans GitHub Desktop (nouvelles classes : `AuraBuddy`, `BarreBoss`,
+   `StatutsHeros`, `CourseBrasEnArriere`, `PersonnageAntichambre`), puis le rouvrir. Deux nouvelles images
+   (`mage_para_texture.png`, `voleur_doxe_texture.png`) ont leur `.import` déjà écrit : si Godot en modifie un,
+   committer le changement.
+2. **Antichambre** : depuis le hub, prendre le portail de la partie : on arrive dans « L'antichambre, avant Ruines »,
+   sans ennemis, avec Para (à gauche) et Doxe (à droite). Parler à Para (E ou B) : il annonce de nouveaux boss.
+   Parler à Doxe : 2 objets avec leur effet et leur prix (400 💎). Sans assez d'Essence : « Il te manque N 💎 ». Avec
+   assez : l'objet choisi est dans le sac (Pause > Objets), l'Essence baisse de 400, Doxe devient « Doxe (vendu) ».
+   La porte « Vers le donjon » mène à la salle 1 / 8 des Ruines.
+3. **Barre des boss** : salle d'essai, faire apparaître un boss : sa barre apparaît en haut (nom, vie, %). Le
+   descendre sous 50 % : elle devient rouge vif et bat. En partie : au boss de chaque monde et contre M le Maudit.
+4. **Carrés des statuts** : salle d'essai, se donner un sort qui pose un bonus (Fouet de l'Osa, Surcharge) : un
+   carré de sa couleur apparaît sous les images par seconde, se vide, clignote, disparaît. Se faire brûler par un
+   ennemi de feu : un carré sur la 2e ligne.
+5. **Protection** : salle d'essai, menu des outils, « Gagner un niveau », choisir : pendant 0,5 s, les coups ne font
+   rien (le héros a un léger voile).
+6. **Fureur** : avec l'Éclat de rage, les cumuls de Fureur s'arrêtent à 3 (carré « 3 »).
+7. **Buddy** : se donner Buddy puis monter le niveau neutre jusqu'à 21 (cartes neutres) : il devient plus grand que
+   le héros, avec une aura (dorée sans évolution ; flammes, bulles, vent ou arcanes s'il a évolué au niveau 14).
+8. **Parieur** : en partie, perdre au pierre-feuille-ciseaux : le Parieur disparaît dans un nuage pendant le combat
+   des mini-boss, puis revient.
+9. **Ninja de l'ombre** : chez Zango, Sapologie, prendre la tenue ; courir dans le hub : buste penché, bras tendus
+   vers l'arrière ; en marchant, attaquant ou roulant, les bras reprennent leurs gestes habituels.
+10. **Plasma / Estoc** : carte Blaster « 66,5 dégâts (89 sur un boss) » ; l'Estoc va plus loin (3 m) et frappe plus
+    fort.
+11. **Ralentissements** : passer derrière la statue du hub (plus d'arrêt) ; prendre le portail : écran
+    « Chargement… » au lieu d'une image figée ; dans une salle pleine avec des éclairs, comparer le compteur
+    d'images par seconde.
+12. Le **panneau en bois** du hub montre la mise à jour n° 39.

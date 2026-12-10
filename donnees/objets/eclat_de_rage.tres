@@ -8,6 +8,6 @@ script = ExtResource("1_script")
 statut_gagne = ExtResource("2_fureur")
 prix = 90
 nom = "Éclat de rage"
-description = "Chaque fois que tu étourdis un ennemi, tu gagnes 1 cumul de Fureur : +15 % de vitesse de déplacement et d'attaque par cumul (10 au plus ; tu en perds 1 toutes les 3 s)."
+description = "Chaque fois que tu étourdis un ennemi, tu gagnes 1 cumul de Fureur : +15 % de vitesse de déplacement et d'attaque par cumul (3 au plus ; tu en perds 1 toutes les 3 s)."
 couleur = Color(1, 0.45, 0.2, 1)
 icone = "💥"

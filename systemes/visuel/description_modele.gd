@@ -50,6 +50,9 @@ extends Resource
 ## Vitesse (m/s) à laquelle l'animation de course est jouée à vitesse normale (taille 1).
 @export var vitesse_course: float = 6.0
 @export var anim_roulade: String = "Dodge_Forward"
+## Vrai : en course, le buste se penche et les bras partent tendus vers l'arrière
+## (CourseBrasEnArriere, par-dessus l'animation de course ; tenue Ninja de l'ombre, étape 249).
+@export var course_bras_en_arriere: bool = false
 
 @export_group("Réactions")
 @export var anim_touche: String = "Hit_A"

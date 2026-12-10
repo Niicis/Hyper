@@ -25,6 +25,6 @@ duree_zone_rayon = 10.0
 ecart_zones_rayon = 0.8
 element_requis = ExtResource("8_plasma")
 nom = "Blaster"
-description = "Tes coups d'arme (combo, attaque chargée, spéciale) ne posent plus de Brûlure ni de flammes au sol. Chaque ennemi que tu étourdis te donne 1 charge de plasma, et un boss 2 (elles ne se perdent jamais). À 5 charges, tu entres dans l'état Plasma pendant 7 s : +25 % de vitesse et de vitesse d'attaque, et ton 3e coup du combo lance un rayon d'énergie tout droit, très loin : 133 dégâts (178 sur un boss) et 5 Brûlures à chaque ennemi touché, et une traînée de feu au sol pendant 10 s. L'état revient au plus tôt 10 s après sa fin."
+description = "Tes coups d'arme (combo, attaque chargée, spéciale) ne posent plus de Brûlure ni de flammes au sol. Chaque ennemi que tu étourdis te donne 1 charge de plasma, et un boss 2 (elles ne se perdent jamais). À 5 charges, tu entres dans l'état Plasma pendant 7 s : +25 % de vitesse et de vitesse d'attaque, et ton 3e coup du combo lance un rayon d'énergie tout droit, très loin : 66,5 dégâts (89 sur un boss) et 5 Brûlures à chaque ennemi touché, et une traînée de feu au sol pendant 10 s. L'état revient au plus tôt 10 s après sa fin."
 couleur = Color(1, 0.8, 0.25, 1)
 icone = "💥"

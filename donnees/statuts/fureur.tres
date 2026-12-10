@@ -13,5 +13,6 @@ immobilise = false
 facteur_vitesse = 1.15
 facteur_vitesse_attaque = 1.15
 cumuls_max = 10
+cumuls_max_joueur = 3
 vitesse_par_cumul = true
 perte_cumul_intervalle = 3.0

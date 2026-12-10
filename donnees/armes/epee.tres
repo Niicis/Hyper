@@ -96,9 +96,9 @@ balayage_inverse = false
 [sub_resource type="Resource" id="Resource_estoc"]
 script = ExtResource("1_attaque")
 nom = "Estoc"
-degats = 32.5
+degats = 49.5
 recul = 7.0
-portee = 1.6
+portee = 3.0
 angle = 50.0
 duree_preparation = 0.12
 duree_active = 0.25

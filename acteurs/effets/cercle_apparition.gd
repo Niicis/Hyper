@@ -8,6 +8,11 @@ extends Node3D
 # Temps (s) pour s'effacer, une fois l'ennemi arrivé.
 const DUREE_EFFACEMENT: float = 0.3
 
+# Les formes (disque, anneau) partagées par tous les cercles (étape 249) : une vague de
+# 8 ennemis en fabriquait 16 d'un coup, et le jeu marquait un petit arrêt.
+static var _forme_disque: CylinderMesh = null
+static var _forme_anneau: TorusMesh = null
+
 var couleur: Color = Color(0.9, 0.3, 0.35)
 var duree: float = 0.9
 var temps: float = 0.0
@@ -31,19 +36,20 @@ func _ready() -> void:
 	for materiau: StandardMaterial3D in [materiau_disque, materiau_anneau]:
 		materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	var forme_disque := CylinderMesh.new()
-	forme_disque.top_radius = 0.9
-	forme_disque.bottom_radius = 0.9
-	forme_disque.height = 0.01
+	if _forme_disque == null:
+		_forme_disque = CylinderMesh.new()
+		_forme_disque.top_radius = 0.9
+		_forme_disque.bottom_radius = 0.9
+		_forme_disque.height = 0.01
+		_forme_anneau = TorusMesh.new()
+		_forme_anneau.inner_radius = 0.85
+		_forme_anneau.outer_radius = 1.0
 	var disque := MeshInstance3D.new()
-	disque.mesh = forme_disque
+	disque.mesh = _forme_disque
 	disque.material_override = materiau_disque
 	add_child(disque)
-	var forme_anneau := TorusMesh.new()
-	forme_anneau.inner_radius = 0.85
-	forme_anneau.outer_radius = 1.0
 	anneau = MeshInstance3D.new()
-	anneau.mesh = forme_anneau
+	anneau.mesh = _forme_anneau
 	anneau.material_override = materiau_anneau
 	add_child(anneau)
 	_mettre_a_jour()

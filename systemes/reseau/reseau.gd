@@ -573,6 +573,9 @@ func _serveur_annoncer_effet(noeud: Node3D) -> void:
 			sorte = "geyser"
 		d["reglages"] = Vector4(frappe.rayon, frappe.delai, frappe.attente, 1.0 if frappe.secousse else 0.0)
 		d["couleur"] = frappe.couleur
+		# Étape 251 : la classe exacte (dalle, stalactite...) et ses réglages en plus.
+		d["classe"] = (frappe.get_script() as Script).resource_path
+		d["en_plus"] = frappe.reglages_coop()
 		if noeud is MeteoreVolcan:
 			d["rocher"] = Vector2((noeud as MeteoreVolcan).duree_rocher, (noeud as MeteoreVolcan).rayon_rocher)
 	elif noeud is MareeLave:
@@ -995,11 +998,7 @@ func _effet_pose(endroit: String, sorte: String, d: Dictionary) -> void:
 		salle.add_child(maree)
 		return
 	elif sorte == "frappe" or sorte == "meteore" or sorte == "geyser":
-		var frappe: FrappeAuSol = FrappeAuSol.new()
-		if sorte == "meteore":
-			frappe = MeteoreVolcan.new()
-		elif sorte == "geyser":
-			frappe = GeyserFeu.new()
+		var frappe := _nouvelle_frappe(sorte, str(d.get("classe", "")))
 		var reglages := d["reglages"] as Vector4
 		frappe.rayon = reglages.x
 		frappe.delai = reglages.y
@@ -1010,6 +1009,7 @@ func _effet_pose(endroit: String, sorte: String, d: Dictionary) -> void:
 			var rocher := d["rocher"] as Vector2
 			(frappe as MeteoreVolcan).duree_rocher = rocher.x
 			(frappe as MeteoreVolcan).rayon_rocher = rocher.y
+		frappe.appliquer_reglages_coop(d.get("en_plus", {}) as Dictionary)
 		# (Sans attaque : la copie ne touche personne.)
 		frappe.top_level = true
 		frappe.position = d["lieu"] as Vector3
@@ -1032,6 +1032,21 @@ func _effet_pose(endroit: String, sorte: String, d: Dictionary) -> void:
 		effet = CercleApparition.creer(d["couleur"] as Color, float(d["duree"]))
 	salle.add_child(effet)
 	effet.global_position = d["lieu"] as Vector3
+
+
+# La copie d'une frappe au sol : de la même classe que celle du serveur (étape 251 : dalles de
+# l'Écho, stalactites...), sinon une frappe simple.
+func _nouvelle_frappe(sorte: String, classe: String) -> FrappeAuSol:
+	var script := load(classe) as Script if classe.begins_with("res://") else null
+	if script != null:
+		var copie := script.new() as FrappeAuSol
+		if copie != null:
+			return copie
+	if sorte == "meteore":
+		return MeteoreVolcan.new()
+	if sorte == "geyser":
+		return GeyserFeu.new()
+	return FrappeAuSol.new()
 
 
 # Une copie de l'attaque, avec la force de l'ennemi qui l'a lancée (il n'existe que sur le serveur).

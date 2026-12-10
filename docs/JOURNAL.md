@@ -5415,3 +5415,46 @@ barre des boss en haut de l'écran)
 4. **Barre des boss** : dans la salle d'essai, faire apparaître un boss : sur grand écran, la barre est en haut, à droite
    des carrés ; en fenêtre étroite (rétrécir la fenêtre en largeur), elle est juste sous la plaque du héros.
 5. Le **panneau en bois** du hub montre la mise à jour n° 40.
+
+## Étape 251 : deux boss par monde, et l'Écho des Ruines (10/12/2026)
+
+**Ce qu'on a fait**
+- **Deux boss par monde** : la salle du boss tire son boss au hasard dans sa liste d'ennemis (comme une salle normale
+  tire ses ennemis). La porte n'en dit plus le nom : « Le boss — Qui garde la sortie ? ».
+- **L'Écho des Ruines**, le second boss des Ruines : un mage de pierre qui combat de loin. Son **écho** rejoue chacune
+  de ses attaques 1,5 s plus tard au même endroit. Il lève des **dalles** en ligne, lance un **disque qui ricoche**
+  sur les murs, et pose des **statues** (3 coups chacune) d'où partent aussi ses attaques.
+- **Synergies** : la foudre saute de statue en statue jusqu'à lui ; la Bourrasque lui renvoie son disque.
+- **Essai automatique des boss** : sur GitHub, chaque boss est posé quelques secondes dans une vraie salle, ses
+  attaques prêtes, puis énervé : une erreur dans son script apparaît dans le journal (lignes « VERIF boss »).
+- **Coop** : une frappe au sol (dalle, météore...) est recopiée sur les téléphones avec SA classe exacte
+  (`Reseau._nouvelle_frappe`) : les dalles y sont de vraies dalles, pas un simple disque.
+
+**Notions apprises**
+- **Un « écho » = une liste de choses à refaire plus tard** : à chaque attaque, on note `{temps, sorte, départ,
+  direction}` dans un tableau ; à chaque pas de physique, on retire du temps à chacune, et celles arrivées à 0 sont
+  rejouées puis retirées (on parcourt le tableau à l'envers pour pouvoir retirer sans se tromper d'indice).
+- **Faire rebondir un objet** : un « rayon de test » (`intersect_ray`) regarde s'il va toucher un mur pendant ce
+  pas ; s'il en touche un, `direction.bounce(normale)` donne la nouvelle direction, comme une balle (la normale = la
+  direction perpendiculaire au mur).
+- **Compter les coups au lieu des dégâts** : la statue multiplie chaque coup par `1 / dégâts` : il ne lui retire
+  donc qu'un point, et elle a 3 points de vie.
+- **Une classe recréée depuis son chemin** : `load(chemin).new()` fabrique un objet du même script ; c'est ainsi que
+  la coop recopie n'importe quelle frappe au sol sans devoir les connaître toutes.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull** (nouvelles classes : `EchoRuines`, `StatueEcho`, `DalleLevee`, `DisqueRicochet`), puis
+   le rouvrir. Il importera la nouvelle texture `mage_pierre_texture.png` : committer le `.import` s'il change.
+2. Salle d'essai (bouton du hub, ou `Jeu.aller_au_bac_a_sable()`) : menu des outils > « Echo ruines ». Il apparaît,
+   recule si tu t'approches, puis lance ses dalles (cercles gris en ligne vers toi, puis dalles de pierre) ; 1,5 s
+   après, les mêmes dalles en bleu pâle au même endroit (une silhouette bleue y attend).
+3. Son disque : il rebondit 3 fois sur les murs. Avec la Bourrasque (sort de vent), lance-la quand le disque arrive :
+   « Renvoyé ! », il repart vers l'Écho et le frappe fort.
+4. Ses statues (3, autour de lui) : chacune se brise en 3 coups. Tant qu'il en reste, ses dalles partent aussi d'elles.
+   Avec une arme de foudre : frappe une statue, un éclair saute vers les autres et vers lui.
+5. Enlève-lui la moitié de sa vie : « L'Écho des Ruines s'énerve ! », « Double écho ! » (deux échos par attaque) ;
+   frappe-le très vite : « Caché ! », il prend la place d'une statue.
+6. Une partie : à la fin des Ruines, la porte dit « Le boss — Qui garde la sortie ? » ; c'est l'un ou l'autre des deux
+   boss (plusieurs parties pour voir les deux).
+7. Le **panneau en bois** du hub montre la mise à jour n° 41.
+

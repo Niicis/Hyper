@@ -32,6 +32,9 @@ var couleur: Color = Color(1.0, 0.45, 0.1)
 var secousse: bool = true
 ## Temps (s) pour s'effacer après la frappe.
 var duree_effacement: float = 0.35
+## L'effet de la frappe (des flammes par défaut ; null = aucun). Une sous-classe peut le changer
+## dans son _init() (ex. la poussière des dalles de l'Écho des Ruines, étape 251).
+var scene_impact: PackedScene = SCENE_IMPACT
 
 var temps: float = 0.0
 var a_frappe: bool = false
@@ -82,6 +85,21 @@ func _physics_process(delta: float) -> void:
 		_frapper()
 
 
+# À remplacer : la teinte de l'effet de la frappe (transparent = ses couleurs d'origine).
+func _teinte_impact() -> Color:
+	return Color(0.0, 0.0, 0.0, 0.0)
+
+
+# Coop (étape 251) : les réglages en plus d'une sous-classe, envoyés aux téléphones avec la
+# copie de la frappe (Reseau recrée la même classe, puis appelle appliquer_reglages_coop()).
+func reglages_coop() -> Dictionary:
+	return {}
+
+
+func appliquer_reglages_coop(_reglages: Dictionary) -> void:
+	pass
+
+
 # À remplacer : ce qui se passe pendant l'annonce (ex. le météore qui tombe du ciel).
 # « ecoule » : le temps depuis l'apparition du disque.
 func _pendant_l_annonce(_ecoule: float) -> void:
@@ -100,7 +118,8 @@ func _frapper() -> void:
 	materiau_remplissage.albedo_color = Color(couleur.lightened(0.5), 0.85)
 	if secousse:
 		Ressenti.quand_explosion()
-	EffetPonctuel.creer(SCENE_IMPACT, get_parent(), global_position, rayon)
+	if scene_impact != null:
+		EffetPonctuel.creer(scene_impact, get_parent(), global_position, rayon, _teinte_impact())
 	if attaque == null:
 		return
 	var lanceur: Ennemi = source if is_instance_valid(source) else null

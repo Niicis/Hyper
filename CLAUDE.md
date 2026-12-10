@@ -617,6 +617,17 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `material_override` + une forme `static` pour tout effet fréquent) ; `ChiffreDegats.NOMBRE_MAX` (24) ; statue du
   hub : copies transparentes préparées et échangées (ne jamais changer `transparency` d'un matériau en jeu) ;
   `Statuts` ne refait ses textes que quand ils changent. `ennemi.gd` est à 998 lignes (limite 1000).
+- Étape 251+ (lot du 10/12/2026) : DEUX boss par monde : `Monde.type_boss.ennemis` en contient deux (tirage
+  `pick_random()` de `Salle._lancer_vague`) ; les `TypeSalle` des boss s'appellent « Le boss » (ne jamais y remettre
+  le nom d'un boss). Tout nouveau boss : l'ajouter à cette liste ET au menu des outils (`menu_outils.tscn`).
+  `verifier_decor.gd._essayer_les_boss()` pose chaque boss de chaque monde 3 × 1,6 s dans la 1re salle (recharges
+  `temps_avant_*` à 0, puis `_s_enerver()`) : lignes « VERIF boss » (nommer les recharges `temps_avant_...`).
+  `FrappeAuSol.scene_impact` (null = rien, réglé dans `_init()`), `_teinte_impact()`, `reglages_coop()` /
+  `appliquer_reglages_coop()` : la coop recrée la MÊME classe (`Reseau._nouvelle_frappe`, chemin du script).
+  L'Écho des Ruines (`EchoRuines extends Boss`, `echo_ruines.gd`) : `echos` (à rejouer), `_jouer(sorte, depart,
+  direction, spectrale)`, `_poser_fantome()` ; `DalleLevee extends FrappeAuSol` (`spectrale`) ; `DisqueRicochet extends
+  Projectile` (`rebonds` par `intersect_ray` + `bounce`, `dissiper()` = renvoi) ; `StatueEcho extends Ennemi` (3 coups :
+  `_multiplicateur_degats_recus` = 1 / dégâts ; foudre → `_relayer_la_foudre`, `fissurer()`).
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://yml88mc67rmc"]
+
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://cg4imacqcv8vo" path="res://acteurs/ennemis/statue_echo.gd" id="2_script"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_statue"]
+radius = 0.55
+height = 2.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_statue"]
+top_radius = 0.38
+bottom_radius = 0.55
+height = 2.2
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tete"]
+albedo_color = Color(0.62, 0.6, 0.55, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_tete"]
+material = SubResource("StandardMaterial3D_tete")
+radius = 0.36
+height = 0.72
+radial_segments = 10
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yeux"]
+shading_mode = 0
+albedo_color = Color(0.45, 0.85, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yeux"]
+material = SubResource("StandardMaterial3D_yeux")
+size = Vector3(0.42, 0.08, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_socle"]
+material = SubResource("StandardMaterial3D_tete")
+size = Vector3(1.25, 0.3, 1.25)
+
+[node name="StatueEcho" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+modele = null
+attaque = null
+vitesse = 0.0
+vitesse_rotation = 2.0
+couleur = Color(0.55, 0.53, 0.48, 1)
+experience_donnee = 0.0
+or_donne = 0
+essence_donnee = 0
+nom_bestiaire = "Statue d'écho"
+interrompu_par_les_coups = false
+etourdi_par_les_coups = false
+resistance_recul = 1.0
+
+[node name="Collision" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CapsuleShape3D_statue")
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("CylinderMesh_statue")
+
+[node name="Yeux" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.3)
+mesh = SubResource("BoxMesh_yeux")
+
+[node name="Tete" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("SphereMesh_tete")
+
+[node name="Socle" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, 0)
+mesh = SubResource("BoxMesh_socle")
+
+[node name="PointsDeVie" parent="."]
+maximum = 3.0
+
+[node name="Statuts" parent="."]
+hauteur_textes = 3.0

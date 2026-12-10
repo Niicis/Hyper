@@ -355,3 +355,22 @@ DOXE = {
     (7, 1): ((0.03, 0.04, 0.06), (0.14, 0.16, 0.20)),   # bottes -> noires
 }
 repeindre('voleur_texture.png', 'voleur_doxe_texture.png', DOXE)
+
+# L'Écho des Ruines, second boss des Ruines (étape 251) : le mage taillé dans la pierre des ruines,
+# yeux et pierres d'un bleu pâle d'écho.
+repeindre('mage_texture.png', 'mage_pierre_texture.png', {
+    (0, 1): ((0.34, 0.33, 0.30), (0.66, 0.64, 0.59)),   # robe violette -> pierre grise
+    (1, 1): ((0.34, 0.33, 0.30), (0.66, 0.64, 0.59)),
+    (7, 1): ((0.20, 0.20, 0.19), (0.42, 0.41, 0.38)),   # violet foncé -> pierre sombre
+    (2, 1): ((0.24, 0.32, 0.34), (0.48, 0.60, 0.62)),   # cape rose -> pierre bleutée (mousse)
+    (5, 0): ((0.36, 0.62, 0.70), (0.70, 0.92, 1.00)),   # bordures orange -> bleu d'écho
+    (3, 0): ((0.30, 0.28, 0.24), (0.58, 0.55, 0.48)),   # métal -> pierre ancienne
+    (4, 0): ((0.30, 0.28, 0.24), (0.58, 0.55, 0.48)),
+    (0, 0): ((0.48, 0.47, 0.44), (0.74, 0.72, 0.68)),   # peau -> pierre claire
+    (7, 2): ((0.48, 0.47, 0.44), (0.74, 0.72, 0.68)),   # mains
+    (1, 0): ((0.40, 0.39, 0.36), (0.62, 0.60, 0.56)),   # cheveux -> pierre
+    (2, 0): ((0.35, 0.80, 1.00), (0.80, 0.97, 1.00)),   # yeux -> bleu d'écho lumineux
+    (2, 2): ((0.35, 0.80, 1.00), (0.80, 0.97, 1.00)),   # pierres -> bleu d'écho
+    (6, 2): ((0.35, 0.80, 1.00), (0.80, 0.97, 1.00)),   # pierre du bâton -> bleu d'écho
+    (3, 2): ((0.22, 0.21, 0.20), (0.44, 0.42, 0.40)),   # jambes -> pierre sombre
+})

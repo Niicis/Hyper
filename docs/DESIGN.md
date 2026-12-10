@@ -1254,6 +1254,32 @@ porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages 
     la brûlure dans le temps ne suffit pas, mais un étourdissement l'arrête aussi).
 - Vaincu, ses corbeaux s'effondrent avec lui (étape 93).
 
+### Deux boss par monde (étape 251, demande du 10/12/2026)
+- Chaque monde a **deux boss** : la salle du boss (`Monde.type_boss`) en tire **un au hasard** dans sa liste
+  `ennemis` (50/50, le même peut revenir deux fois de suite : choix par défaut, à revoir si Noé veut « jamais deux
+  fois de suite »). La porte et le titre ne disent plus qui attend : « **Le boss** » + « Qui garde la sortie ? »
+  (Ruines), « Qui règne sur la Crypte ? »... On découvre le boss en entrant (sa barre de vie dit son nom).
+- Les 4 nouveaux boss ont été proposés le 10/12/2026 et validés tels quels (« Tous les boss sont incroyables »).
+
+#### L'Écho des Ruines (Ruines, étape 251)
+- Mage de pierre (mage KayKit repeint `mage_pierre_texture.png`, × 1,5), **1 450 PV**, combat **à distance** : il
+  recule si le héros est à moins de 5 m, reste sur place jusqu'à 8 m.
+- **Écho** : chaque Dalles levées et chaque Disque est **rejoué 1,5 s plus tard au même endroit** (dalles et disque
+  bleu pâle, silhouette bleu pâle à l'endroit du lancer). Énervé (50 %) : **deux échos** (1,5 s et 3 s).
+- **Dalles levées** (recharge 4,5 s) : 7 dalles en ligne vers le héros, 1,6 m d'écart, cercle de 0,9 m, 0,8 s
+  d'annonce, 0,09 s entre deux dalles ; 18 dégâts chacune.
+- **Disque ricochet** (recharge 7 s) : 9 m/s, **3 rebonds** sur les murs et piliers, traverse ce qu'il touche et peut
+  retoucher après un rebond ; 14 dégâts.
+- **Statues d'écho** : 3 statues autour de lui (5,5 m), **3 coups chacune** (chaque coup retire 1 point, les malus ne
+  font rien) ; tant qu'elles tiennent, ses dalles et disques partent **aussi d'elles** (pas d'écho pour ceux des
+  statues). Il n'en repose que quand **toutes** sont brisées (et pas avant 20 s).
+- **Onde de pierre** (héros à 2,8 m ou moins) : 360°, 3,4 m, 12 dégâts, gros recul.
+- **Cachette** (énervé) : s'il perd 6 % de sa vie en ~3 s (recharge 10 s), il prend la place de la statue la plus
+  loin du héros (elle vole en éclats, sans rien rapporter).
+- **Synergies** : un coup de **foudre** sur une statue → éclair vers les autres statues (1 point de moins chacune) et
+  vers l'Écho (les dégâts du coup) ; la **Bourrasque** (toute attaque qui dissipe les projectiles) **renvoie** le disque
+  vers lui, dégâts × 4 (coup du joueur : ses bonus comptent).
+
 ### Ennemis
 Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés le 01/12/2026, puis +20 % le 02/12/2026, boss compris).
 

@@ -190,6 +190,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 250 : plus de fausse « barre de chargement » (barre des boss sans boss), barre des boss plus haute,
     carrés des bonus/malus à droite de la barre de vie du héros, antichambre plus petite ; 4 idées de second
     boss par monde proposées.
+  - [x] Étape 251 : deux boss par monde (tirés au hasard, porte « Le boss ») ; nouveau boss des Ruines, l'Écho des
+    Ruines (écho de ses attaques, dalles levées, disque ricochet, statues d'écho ; foudre et vent) ; chaque boss
+    essayé automatiquement sur GitHub.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

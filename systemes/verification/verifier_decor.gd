@@ -19,7 +19,10 @@ const MONDES: Array[String] = [
 ]
 const DOSSIER_PLANS: String = "res://niveaux/salles/"
 ## Au bout de tant de secondes, on quitte quoi qu'il arrive (même après une erreur).
-const DUREE_MAX: float = 90.0
+const DUREE_MAX: float = 200.0
+## Chaque boss essayé dans la salle (étape 251) : temps (s) de chaque moment (calme, attaques
+## prêtes, énervé).
+const DUREE_MOMENT_BOSS: float = 1.6
 ## Les constructeurs de décor, et les étapes de leur construire(), essayées une à une :
 ## la version publiée de Godot n'écrit pas les erreurs de script (la fonction s'arrête
 ## sans rien dire), alors on écrit le résultat de chaque étape.
@@ -65,6 +68,7 @@ func _verifier() -> void:
 	await get_tree().create_timer(8.0, true, false, true).timeout
 	for salle in get_tree().get_nodes_in_group(&"salle"):
 		printerr("VERIF partie, ", salle.name, " : ", _decrire(salle))
+	await _essayer_les_boss()
 	_pas_a_pas(MONDES[0], PLEIN_AIR, ETAPES_PLEIN_AIR)
 	_pas_a_pas(MONDES[1], CONSTRUCTEUR, ETAPES_DONJON)
 	for chemin_monde in MONDES:
@@ -234,3 +238,58 @@ func _verifier_tenues() -> void:
 			ornement.is_empty() or load(ornement) != null, ", objets d'arme ", objets_ok
 		)
 
+
+# Les boss de chaque monde (étape 251 : deux par monde) : chacun est posé un instant dans la
+# première salle de la partie, puis ses attaques sont rendues prêtes, puis il s'énerve. Une erreur
+# dans son script s'écrit alors dans le journal (avec l'éditeur).
+func _essayer_les_boss() -> void:
+	var salle := get_tree().get_first_node_in_group(&"salle") as Node3D
+	var joueur := get_tree().get_first_node_in_group(&"joueur") as Node3D
+	if salle == null or joueur == null:
+		printerr("VERIF boss : pas de salle ou pas de héros")
+		return
+	joueur.set("invulnerable", true)
+	for chemin_monde in MONDES:
+		var monde: Resource = load(chemin_monde)
+		var type_boss: Resource = monde.get("type_boss")
+		for scene: PackedScene in type_boss.get("ennemis"):
+			await _essayer_le_boss(scene, salle, joueur)
+	if is_instance_valid(joueur):
+		joueur.set("invulnerable", false)
+
+
+func _essayer_le_boss(scene: PackedScene, salle: Node3D, joueur: Node3D) -> void:
+	var boss := scene.instantiate() as Node3D
+	var script := boss.get_script() as Script
+	var nom := str(boss.get("nom_bestiaire"))
+	if script == null or not script.can_instantiate():
+		printerr("VERIF boss ", nom, " : script en erreur")
+		boss.free()
+		return
+	salle.add_child(boss)
+	boss.global_position = joueur.global_position + Vector3(0.0, 0.0, -4.0)
+	await get_tree().create_timer(DUREE_MOMENT_BOSS, true, false, true).timeout
+	_rendre_les_attaques_pretes(boss)
+	await get_tree().create_timer(DUREE_MOMENT_BOSS, true, false, true).timeout
+	if is_instance_valid(boss) and boss.has_method("_s_enerver"):
+		boss.call("_s_enerver")
+		_rendre_les_attaques_pretes(boss)
+	await get_tree().create_timer(DUREE_MOMENT_BOSS, true, false, true).timeout
+	printerr(
+		"VERIF boss ", nom, " : essayé (jeu en pause = ", get_tree().paused,
+		"), encore là = ", is_instance_valid(boss)
+	)
+	for groupe: StringName in [&"ennemis", &"effets_ennemis", &"projectiles"]:
+		for noeud in get_tree().get_nodes_in_group(groupe):
+			noeud.queue_free()
+	await get_tree().process_frame
+
+
+# Toutes ses recharges (« temps_avant_... ») à 0 : il choisit tout de suite une autre attaque.
+func _rendre_les_attaques_pretes(boss: Node) -> void:
+	if not is_instance_valid(boss):
+		return
+	for propriete in boss.get_property_list():
+		var nom := str(propriete["name"])
+		if nom.begins_with("temps_avant_") and typeof(boss.get(nom)) == TYPE_FLOAT:
+			boss.set(nom, 0.0)

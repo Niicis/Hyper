@@ -407,3 +407,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   Ombres du soleil en une seule passe (`directional_shadow_mode = 0`) : si elles paraissent moins nettes, essayer
   2 passes. Pistes encore ouvertes si des salles pleines restent lentes : le contour des personnages est aussi
   dessiné dans les ombres (inutile), et chaque ennemi a son squelette animé à chaque image.
+- **Deux boss par monde (étape 251)** : tirage 50/50, le même boss peut revenir deux parties de suite. Option : ne
+  jamais tirer deux fois de suite le même (à mémoriser dans la sauvegarde).
+- **L'Écho des Ruines en coop (étape 251)** : ses dalles (copies exactes) et ses statues (ennemis) se voient sur les
+  téléphones, mais pas la silhouette bleu pâle de son écho ; son disque y est une boule simple (comme tout tir
+  d'ennemi). Le renvoi du disque par la Bourrasque ne marche qu'en solo (les tirs sont calculés par le serveur).
+- **Réglages de l'Écho des Ruines (étape 251)** : chiffres choisis sans essai (PV 1 450, dégâts, recharges, 3 coups
+  par statue, cachette à 6 % de vie perdue en 3 s, renvoi × 4) : à régler en jouant.

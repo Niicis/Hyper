@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://x75awoq42rcl"]
+
+[ext_resource type="Script" uid="uid://c88kd88g324bx" path="res://acteurs/projectiles/disque_ricochet.gd" id="1_disque"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pierre"]
+albedo_color = Color(0.6, 0.58, 0.52, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_disque"]
+material = SubResource("StandardMaterial3D_pierre")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.12
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_runes"]
+shading_mode = 0
+albedo_color = Color(0.45, 0.85, 1, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_runes"]
+material = SubResource("StandardMaterial3D_runes")
+inner_radius = 0.3
+outer_radius = 0.38
+rings = 12
+ring_segments = 4
+
+[node name="DisqueRicochet" type="Area3D"]
+script = ExtResource("1_disque")
+rotation_forme = 900.0
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="Forme" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_disque")
+
+[node name="Runes" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_runes")

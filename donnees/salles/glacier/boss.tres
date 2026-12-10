@@ -8,8 +8,8 @@
 
 [resource]
 script = ExtResource("1_script")
-nom = "Loup-garou"
-description = "Le seigneur du Glacier"
+nom = "Le boss"
+description = "Qui règne sur le Glacier ?"
 couleur = Color(0.6, 0.85, 1, 1)
 plans = Array[PackedScene]([ExtResource("p_arene_boss"), ExtResource("p_arene_boss_cour"), ExtResource("p_arene_boss_croix")])
 ennemis = Array[PackedScene]([ExtResource("e_boss")])

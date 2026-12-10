@@ -8,8 +8,8 @@
 
 [resource]
 script = ExtResource("1_script")
-nom = "Roi des cendres"
-description = "Le seigneur du Volcan"
+nom = "Le boss"
+description = "Qui règne sur le Volcan ?"
 couleur = Color(0.7, 1, 0.7, 1)
 plans = Array[PackedScene]([ExtResource("p_arene_boss"), ExtResource("p_arene_boss_cour"), ExtResource("p_arene_boss_croix")])
 ennemis = Array[PackedScene]([ExtResource("e_boss")])

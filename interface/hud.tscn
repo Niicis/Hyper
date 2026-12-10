@@ -42,19 +42,19 @@ script = ExtResource("25_compteur")
 
 [node name="StatutsHeros" type="Control" parent="."]
 anchors_preset = 0
-offset_left = 12.0
-offset_top = 136.0
-offset_right = 332.0
-offset_bottom = 172.0
+offset_left = 332.0
+offset_top = 28.0
+offset_right = 512.0
+offset_bottom = 104.0
 mouse_filter = 2
 script = ExtResource("29_statuts_heros")
 
 [node name="BarreBoss" type="Control" parent="."]
 visible = false
 anchors_preset = 0
-offset_left = 410.0
+offset_left = 508.0
 offset_top = 14.0
-offset_right = 870.0
+offset_right = 968.0
 offset_bottom = 68.0
 mouse_filter = 2
 script = ExtResource("28_barre_boss")

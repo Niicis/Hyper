@@ -579,7 +579,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "L'antichambre"
 icone = "🌙"
-texte = "La salle d'entrée, juste après le portail du hub, avant la 1re salle du donjon. Pas d'ennemis, et elle ne compte pas dans les salles du monde. Deux personnages t'y attendent : Para et Doxe. Une seule porte, « Vers le donjon », mène à la 1re salle des Ruines."
+texte = "La petite salle d'entrée, juste après le portail du hub, avant la 1re salle du donjon. Pas d'ennemis, et elle ne compte pas dans les salles du monde. Deux personnages t'y attendent : Para et Doxe. Une seule porte, « Vers le donjon », mène à la 1re salle des Ruines."
 
 [sub_resource type="Resource" id="Entree_80"]
 script = ExtResource("2_entree")
@@ -600,7 +600,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Bonus et malus du héros"
 icone = "✨"
-texte = "En haut à gauche, sous la ligne des images par seconde : de petits carrés de couleur. Première ligne : tes bonus (Célérité, Fureur, Surcharge...) ; deuxième ligne : tes malus (Brûlure, Anti-soin, Étourdi...). Chaque carré a la couleur du statut, se vide à mesure que le temps passe et clignote juste avant de finir ; le chiffre dedans est son nombre de cumuls."
+texte = "En haut, juste à droite de ta barre de vie : de petits carrés de couleur. Première ligne : tes bonus (Célérité, Fureur, Surcharge...) ; deuxième ligne : tes malus (Brûlure, Anti-soin, Étourdi...). Chaque carré a la couleur du statut, se vide à mesure que le temps passe et clignote juste avant de finir ; le chiffre dedans est son nombre de cumuls."
 
 [resource]
 script = ExtResource("1_lexique")

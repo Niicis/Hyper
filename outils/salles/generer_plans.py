@@ -394,6 +394,15 @@ PLANS = [
         'portes': [(0, -11)],
         'centre_libre': 6,
     },
+    {   # L'antichambre (étape 250) : une petite salle sans ennemis, avant le donjon. Para et Doxe
+        # sont au milieu (acteurs/pnj/antichambre.tscn), la porte vers le donjon juste derrière eux.
+        'nom': 'antichambre',
+        'sols': [(-6, -5, 6, 5)],
+        'obstacles': [],
+        'depart': (0, 3.5),
+        'apparitions': [(-4.5, -3.5), (4.5, -3.5), (-4.5, 3), (4.5, 3)],
+        'portes': [(0, -3.5)],
+    },
 ]
 
 if __name__ == '__main__':

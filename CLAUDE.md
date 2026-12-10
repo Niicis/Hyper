@@ -594,12 +594,16 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Antichambre : `Partie.type_antichambre` (`donnees/salles/antichambre.tres`, scène `acteurs/pnj/antichambre.tscn` =
   Para + Doxe) : 1re salle du 1er monde, ne compte pas (`_entrer_dans_salle` : ni `numero_salle`, ni
   `salles_traversees`, ni `Statistiques.noter_salle`), une seule porte vers `monde.type_premiere_salle`, jamais de
-  Maudit. Para (`para.gd`) / Doxe (`doxe.gd` : `catalogue` = celui du Shopper, `nombre_offres` 2, `prix_essence` 400,
+  Maudit ; petit plan `niveaux/salles/antichambre.tscn` (12 × 10 m, dans `outils/salles/generer_plans.py`).
+  Para (`para.gd`) / Doxe (`doxe.gd` : `catalogue` = celui du Shopper, `nombre_offres` 2, `prix_essence` 400,
   un achat) ; modèle posé par `PersonnageAntichambre.habiller()`. `Progression.ajouter_essence(montant)` accepte un
   montant NÉGATIF (jamais sous 0) : sauvegarder après.
   Barre des boss : `BarreBoss` (`interface/barre_boss.gd`, nœud du HUD) : boss de monde (salle du boss), M le Maudit,
-  ou tout ennemi du groupe `BarreBoss.GROUPE` (salle d'essai). Carrés des statuts du héros : `StatutsHeros`
-  (`interface/statuts_heros.gd`, sous la ligne des IPS) ; malus = `Statut.est_un_malus()` ; le composant `Statuts`
+  ou tout ennemi du groupe `BarreBoss.GROUPE` (salle d'essai) ; jamais sans boss (`_part_vie`/`_part_trainee` à 0
+  au départ, étape 250) ; portrait : sous la plaque (`HAUT_ETROIT`), grand écran : à droite de `GAUCHE_MIN_LARGE`.
+  Carrés des statuts du héros : `StatutsHeros` (`interface/statuts_heros.gd`, À DROITE DE LA BARRE DE VIE de
+  `PlaqueJoueur` depuis l'étape 250 : `GAUCHE`/`HAUT` suivent `PlaqueJoueur.CADRE_VIE`, s'arrêtent avant le bouton
+  Pause tactile et la barre des boss, `_fin_de_ligne()`) ; malus = `Statut.est_un_malus()` ; le composant `Statuts`
   du joueur a `textes_au_dessus = false`. `Statut.cumuls_max_joueur` (Fureur : 3) lu par `Statuts.cumuls_max_de()`.
   Protection après une montée de niveau : `Joueur.protection_restante` (`PROTECTION_APRES_NIVEAU` 0,5 s, posée par
   `Hud._fermer_choix()`). Buddy niveau 3 : `AuraBuddy` (`acteurs/allies/aura_buddy.gd` : `verifier()`,

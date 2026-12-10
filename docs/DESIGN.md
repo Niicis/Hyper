@@ -1130,8 +1130,8 @@ bouton sur l'écran de fin) : la cérémonie dure **10 s au plus** (bouton « Pa
   avant la fin n'y figure pas.
 
 ### L'antichambre : Para et Doxe (étape 249, demande du 10/12/2026)
-Après le portail du hub, on entre d'abord dans **l'antichambre** (`donnees/salles/antichambre.tres`, plan de l'arène
-ouverte) : **pas d'ennemis**, et elle **ne compte pas** dans les salles du monde (la salle suivante reste la
+Après le portail du hub, on entre d'abord dans **l'antichambre** (`donnees/salles/antichambre.tres`, petit plan
+`niveaux/salles/antichambre.tscn` de 12 m × 10 m depuis l'étape 250, porte juste derrière Para et Doxe) : **pas d'ennemis**, et elle **ne compte pas** dans les salles du monde (la salle suivante reste la
 « salle 1 »), ni dans la difficulté, ni dans le tableau de fin. Ni trésor, ni boutique, ni M le Maudit ; **une seule
 porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages :
 - **Para** (le mage, en bleu nuit et argent) : le héraut des boss. Pour l'instant il annonce qu'il présentera
@@ -1142,9 +1142,12 @@ porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages 
 
 ### Interface en combat (étape 249)
 - **Barre de vie des boss** (choix de Noé : en haut de l'écran) : boss de monde et M le Maudit (en salle d'essai :
-  tout boss) ; nom, vie avec la traînée des dégâts, pourcentage ; rouge vif et battante en colère.
-- **Bonus et malus du héros** : petits carrés de couleur sous la ligne des images par seconde, bonus sur la
-  1re ligne, malus sur la 2e ; chaque carré se vide avec le temps qui reste, clignote sous 1 s et montre ses
+  tout boss) ; nom, vie avec la traînée des dégâts, pourcentage ; rouge vif et battante en colère. Étape 250 :
+  montée (téléphone : juste sous la plaque du héros ; grand écran : en haut, décalée à droite des carrés des
+  statuts) ; jamais montrée sans boss (au lancement, elle ressemblait à une barre de chargement).
+- **Bonus et malus du héros** : petits carrés de couleur JUSTE À DROITE DE LA BARRE DE VIE du héros (étape 250 ;
+  avant : sous la ligne des images par seconde), bonus sur la 1re ligne, malus sur la 2e (s'il y en a trop, une
+  ligne de plus en dessous, avant le bouton Pause du tactile et la barre des boss) ; chaque carré se vide avec le temps qui reste, clignote sous 1 s et montre ses
   cumuls. Les textes au-dessus du héros sont retirés (ceux des ennemis restent).
 - **0,5 s de protection** après le choix d'une montée de niveau (élément, carte, sort).
 

@@ -5383,3 +5383,35 @@ barre des boss en haut de l'écran)
     « Chargement… » au lieu d'une image figée ; dans une salle pleine avec des éclairs, comparer le compteur
     d'images par seconde.
 12. Le **panneau en bois** du hub montre la mise à jour n° 39.
+
+## Étape 250 : la fausse barre de chargement, la place des barres en haut de l'écran, une antichambre plus petite
+
+**Ce qu'on a fait**
+- La « grosse barre de chargement » qu'on voyait au lancement du jeu et au début d'une partie était en fait la
+  **barre de vie des boss** (étape 249) : elle commençait PLEINE alors qu'il n'y avait pas de boss, s'affichait, puis
+  se vidait toute seule. Elle commence maintenant VIDE et ne se montre qu'avec un vrai boss.
+- La barre des boss est **plus haute** : sur téléphone (écran étroit), juste sous la plaque du héros ; sur grand
+  écran, toujours tout en haut, un peu décalée vers la droite pour laisser la place aux carrés des statuts.
+- Les **carrés des bonus et malus** sont **à droite de la barre de vie** du héros (1re ligne les bonus, 2e les malus).
+  S'il y en a trop, une ligne de plus se forme en dessous, sans passer sous le bouton Pause ni sous la barre des boss.
+- **L'antichambre** a son propre petit plan : 12 m sur 10 (au lieu de l'arène de 18 sur 18), ajouté au générateur de
+  plans `outils/salles/generer_plans.py`.
+
+**Notions apprises**
+- **Une valeur de départ compte** : `var _part_vie: float = 1.0` suffisait à faire croire au script qu'il y avait une
+  barre à montrer. Quand on écrit une interface qui « apparaît quand il se passe quelque chose », il faut vérifier
+  ce qu'elle fait au tout premier instant, quand rien ne s'est encore passé.
+- **Placer en code plutôt qu'avec des ancres** : la barre et les carrés se placent dans `_se_placer()`, appelée à
+  chaque changement d'écran (`Ecran.disposition_changee`, en différé avec `CONNECT_DEFERRED` pour que la nouvelle
+  taille soit connue). Les carrés se règlent sur la plaque du héros (constantes `GAUCHE`, `HAUT`).
+- **Générer un plan de salle** : on décrit le sol, les obstacles et les repères dans le script Python ; il calcule les
+  murs et écrit la scène `.tscn` (en gardant les UID des plans qui existent déjà).
+
+**Comment tester (éditeur Godot)**
+1. Lancer le jeu (F5) : plus de barre qui apparaît puis se vide au hub. Prendre le portail : pas de barre non plus.
+2. **Antichambre** : elle est nettement plus petite ; Para et Doxe au milieu, la porte « Vers le donjon » juste derrière.
+3. **Carrés** : dans la salle d'essai, lancer la Surcharge ou le Fouet de l'Osa : le carré apparaît juste à droite de la
+   barre de vie (1re ligne) ; se faire brûler : un carré sur la 2e ligne.
+4. **Barre des boss** : dans la salle d'essai, faire apparaître un boss : sur grand écran, la barre est en haut, à droite
+   des carrés ; en fenêtre étroite (rétrécir la fenêtre en largeur), elle est juste sous la plaque du héros.
+5. Le **panneau en bois** du hub montre la mise à jour n° 40.

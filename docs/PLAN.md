@@ -187,6 +187,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     niveau, Fureur 3 au plus pour le héros, Buddy géant avec une aura au niveau 3, personnages du Parieur cachés
     pendant les mini-boss, course « bras en arrière » du Ninja de l'ombre, Plasma ÷ 2, Estoc +17 dégâts et
     +1,4 m, moins de ralentissements (statue, changements de lieu, ombres, éclairs, chiffres de dégâts).
+  - [x] Étape 250 : plus de fausse « barre de chargement » (barre des boss sans boss), barre des boss plus haute,
+    carrés des bonus/malus à droite de la barre de vie du héros, antichambre plus petite ; 4 idées de second
+    boss par monde proposées.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

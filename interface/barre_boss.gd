@@ -1,7 +1,10 @@
 class_name BarreBoss
 extends Control
 ## La grande barre de vie d'un BOSS DE MONDE et de M le Maudit (étape 249, demande du 10/12/2026),
-## en haut de l'écran, au milieu (sous la plaque du héros sur un écran étroit, en portrait).
+## en haut de l'écran, au milieu (juste sous la plaque du héros sur un écran étroit, en portrait).
+## Étape 250 : montée (portrait), décalée à droite des carrés des statuts du héros (StatutsHeros)
+## sur un grand écran, et plus jamais montée sans boss (au lancement, elle se vidait toute seule
+## et ressemblait à une barre de chargement).
 ## Son nom au-dessus, la vie perdue laisse une traînée claire, et la barre passe au rouge vif
 ## (et bat) quand le boss entre en colère. Elle se vide puis s'efface quand il tombe.
 ## Nœud du HUD ; elle cherche elle-même le boss à montrer, toutes les INTERVALLE_RECHERCHE s :
@@ -15,9 +18,17 @@ const INTERVALLE_RECHERCHE: float = 0.3
 const HAUTEUR: float = 54.0
 const LARGEUR_LARGE: float = 460.0
 const HAUT_LARGE: float = 14.0
-## Écran étroit : sous la plaque du héros, la ligne des images par seconde et ses statuts.
-const HAUT_ETROIT: float = 178.0
+## Grand écran : elle commence au moins ici, pour laisser la place aux carrés des statuts
+## du héros (StatutsHeros, à droite de sa barre de vie : 8 carrés au moins).
+const GAUCHE_MIN_LARGE: float = \
+	StatutsHeros.GAUCHE + 8.0 * (StatutsHeros.COTE + StatutsHeros.ECART) + 16.0
+## Écran étroit : juste sous la plaque du héros (et sous la ligne des images par seconde si elle
+## est affichée).
+const HAUT_ETROIT: float = 110.0
+const HAUT_ETROIT_SOUS_COMPTEUR: float = 136.0
 const MARGE_ETROIT: float = 16.0
+## À droite, sur un écran tactile : la place du bouton Pause (rond « II » en haut à droite).
+const MARGE_DROITE_TACTILE: float = 84.0
 const HAUTEUR_NOM: float = 22.0
 const ATTENTE_TRAINEE: float = 0.35
 const VITESSE_TRAINEE: float = 0.6
@@ -33,8 +44,9 @@ const COULEUR_CONTOUR: Color = Color(0.03, 0.02, 0.04, 0.9)
 
 var boss: Ennemi = null
 var _nom: String = ""
-var _part_vie: float = 1.0
-var _part_trainee: float = 1.0
+# Vides au départ : sans boss, rien à montrer (pleines, elles faisaient apparaître la barre).
+var _part_vie: float = 0.0
+var _part_trainee: float = 0.0
 var _attente_trainee: float = 0.0
 var _en_colere: bool = false
 ## 0 = cachée, 1 = toute visible (elle apparaît et s'efface en douceur).
@@ -56,23 +68,32 @@ func _ready() -> void:
 	_boite_fond.shadow_size = 4
 	_boite_plein.set_corner_radius_all(4)
 	_dernier_instant = Time.get_ticks_msec() / 1000.0
-	Ecran.disposition_changee.connect(_se_placer)
+	# Différé : la nouvelle taille de l'écran est alors bien connue.
+	Ecran.disposition_changee.connect(_se_placer, CONNECT_DEFERRED)
+	Options.options_changees.connect(_se_placer)
 	_se_placer()
 	visible = false
 
 
-# En haut au milieu ; sur un écran étroit, toute la largeur, sous la plaque du héros.
+# En haut au milieu (un peu à droite s'il le faut, pour les carrés des statuts du héros) ;
+# sur un écran étroit, toute la largeur, juste sous la plaque du héros.
 func _se_placer() -> void:
-	var etroit := Ecran.est_etroit()
-	if etroit:
-		set_anchor_and_offset(SIDE_LEFT, 0.0, MARGE_ETROIT)
-		set_anchor_and_offset(SIDE_RIGHT, 1.0, -MARGE_ETROIT)
-		set_anchor_and_offset(SIDE_TOP, 0.0, HAUT_ETROIT)
+	var largeur_ecran := Ecran.largeur()
+	var gauche := largeur_ecran / 2.0 - LARGEUR_LARGE / 2.0
+	var haut := HAUT_LARGE
+	var droite := largeur_ecran - MARGE_ETROIT
+	if Ecran.tactile:
+		droite = largeur_ecran - MARGE_DROITE_TACTILE
+	if Ecran.est_etroit():
+		gauche = MARGE_ETROIT
+		droite = largeur_ecran - MARGE_ETROIT
+		haut = HAUT_ETROIT_SOUS_COMPTEUR if Options.compteur_images else HAUT_ETROIT
 	else:
-		set_anchor_and_offset(SIDE_LEFT, 0.5, -LARGEUR_LARGE / 2.0)
-		set_anchor_and_offset(SIDE_RIGHT, 0.5, LARGEUR_LARGE / 2.0)
-		set_anchor_and_offset(SIDE_TOP, 0.0, HAUT_LARGE)
-	set_anchor_and_offset(SIDE_BOTTOM, 0.0, offset_top + HAUTEUR)
+		gauche = maxf(gauche, GAUCHE_MIN_LARGE)
+		droite = minf(gauche + LARGEUR_LARGE, droite)
+	set_anchors_preset(Control.PRESET_TOP_LEFT)
+	position = Vector2(gauche, haut)
+	size = Vector2(maxf(droite - gauche, 100.0), HAUTEUR)
 
 
 # Animée en temps réel (Engine.time_scale change avec le Ressenti des coups).
@@ -101,7 +122,8 @@ func _process(_delta: float) -> void:
 		_part_trainee = _part_vie
 		_attente_trainee = ATTENTE_TRAINEE
 	# Elle apparaît avec le boss ; une fois la traînée vidée (boss vaincu), elle s'efface.
-	var voulue := 1.0 if vivant or _part_trainee > 0.001 else 0.0
+	# Jamais sans boss : la traînée ne la garde que si elle était déjà montrée.
+	var voulue := 1.0 if vivant or (_apparition > 0.0 and _part_trainee > 0.001) else 0.0
 	_apparition = move_toward(_apparition, voulue, pas / DUREE_APPARITION)
 	visible = _apparition > 0.0
 	modulate.a = _apparition

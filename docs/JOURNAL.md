@@ -5499,3 +5499,48 @@ barre des boss en haut de l'écran)
    lumière. À sa mort, la lumière revient.
 8. Une partie : à la fin de la Crypte, c'est le Vampire OU la Dame (plusieurs parties pour voir les deux). Le panneau
    du hub montre la mise à jour n° 42.
+
+## Étape 253 : la Valseuse de givre, second boss du Glacier (10/12/2026)
+
+**Ce qu'on a fait**
+- **La Valseuse de givre** : une patineuse de glace, qui alterne au hasard avec le Loup-garou à la fin du Glacier.
+- Ses attaques : **Arabesque** (elle patine un grand 8 et laisse des murs de glace), **Verglas** (des plaques où
+  l'on glisse), **Pluie de stalactites**, **Galerie des glaces** (des miroirs où rebondissent ses éclats ; chaque
+  miroir brisé la fait tomber), **Pirouette** de près.
+- **Énervée** : le **blizzard** souffle et pousse le héros (une flèche annonce d'où vient le vent).
+- **Synergies** : le feu fait fondre sa glace autour du héros ; le vent la fait tomber quand elle patine.
+- Nouveau réglage des statuts : **l'adhérence** (`Statut.adherence`). En dessous de 1, le héros glisse : il met du
+  temps à démarrer et à s'arrêter. Le malus **Verglas** l'utilise ; un futur sol glissant pourra le réutiliser.
+
+**Notions apprises**
+- **L'inertie (glisser)** : au lieu de donner tout de suite au héros la vitesse voulue, on la fait approcher peu à
+  peu avec `move_toward(voulue, pas)` : `pas` = accélération × délai d'une image. Plus `pas` est petit, plus on
+  glisse.
+- **Un chemin en forme de 8** (une « lemniscate ») : `x = A × sin(t)` et `z = B × sin(2t)`. Quand `t` va de 0 à
+  2π (`TAU`), le point dessine un 8 complet. Pour avancer à vitesse constante, on avance `t` d'un pas = distance /
+  longueur de la dérivée.
+- **Créer un mur en code** : un `StaticBody3D` avec une `CollisionShape3D` (une `BoxShape3D`) bloque les corps.
+  `add_collision_exception_with()` laisse passer un corps précis (la Valseuse traverse ses propres murs).
+- **Un projectile qui rebondit** : il vise d'abord un miroir ; arrivé tout près, il change de direction vers le
+  héros le plus proche et remet sa distance parcourue à 0.
+- **Ranger plusieurs informations dans un nombre (bits)** : la phase du blizzard (2 bits), sa direction (2 bits) et
+  « elle patine » (1 bit) partent en un seul nombre vers les téléphones.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull** (nouvelles classes : `ValseuseGivre`, `MurGlace`, `PlaqueVerglas`,
+   `StalactiteGivre`, `BlizzardValseuse`, `MiroirGivre`, `EclatGivre`), puis le rouvrir. Il importera la nouvelle
+   texture `voleur_givre_texture.png` : committer le `.import` s'il change.
+2. Salle d'essai : menu des outils > « Valseuse Givre ». Une patineuse blanche et bleue arrive.
+3. Arabesque : elle file au centre puis patine en grand 8 ; des murs de glace se dressent derrière elle. Frappe un
+   mur 3 fois : il se fend puis se brise.
+4. Verglas : des cercles bleus au sol, puis des plaques de glace. Marche dessus : tu glisses (carré « Verglas » à
+   droite de ta barre de vie), tu as du mal à t'arrêter.
+5. Stalactites : des ombres au sol, un pic tremble au-dessus puis tombe.
+6. Galerie des glaces : 3 miroirs sortent du sol ; ses éclats foncent vers un miroir, brillent, puis repartent vers
+   toi. Brise un miroir (3 coups) : « Reflet brisé ! », elle tombe, sonnée.
+7. Avec un coup de feu sur elle : « Fondu ! », les murs et le verglas près de toi fondent. Avec un coup de vent
+   pendant son arabesque : « Déséquilibrée ! », elle tombe.
+8. Enlève-lui la moitié de sa vie : « Le blizzard se lève ! ». Une flèche « Blizzard → » annonce le vent, puis la
+   neige file et te pousse.
+9. Une partie : à la fin du Glacier, c'est le Loup-garou OU la Valseuse (plusieurs parties pour voir les deux). Le
+   panneau du hub montre la mise à jour n° 43.

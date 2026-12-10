@@ -420,3 +420,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Réglages de la Dame aux Cierges (étape 252)** : chiffres choisis sans essai (PV 5 200, Ténèbres 5 par seconde,
   12 % de lumière, cercles de 3,2 m, flaques 6 s, danse 3 sauts, traînée 4 s) : à régler en jouant. Si la salle est
   trop sombre sur un téléphone, monter `part_lumiere`.
+- **La Valseuse de givre en coop (étape 253)** : chaque appareil a ses propres murs de glace (copies) : un mur brisé
+  ou fondu par un joueur reste debout chez les autres jusqu'à sa fin (10 s). Le vent du blizzard pousse chacun
+  sur son téléphone (la direction est la même pour tous). Un miroir brisé la fait tomber sur le serveur.
+- **Réglages de la Valseuse de givre (étape 253)** : chiffres choisis sans essai (PV 3 900, Verglas : adhérence
+  0,12, murs 10 s et 3 coups, grand 8 de 7 × 3,5 m à 10 m/s, blizzard 3,6 m/s, éclats toutes les 4,5 s) : à régler
+  en jouant. Si le Verglas est trop pénible, monter `adherence` dans `donnees/statuts/verglas.tres`.

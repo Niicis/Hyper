@@ -51,6 +51,9 @@ extends Resource
 ## Multiplie la taille de la zone touchée par les coups de l'ARME du joueur qui le porte
 ## (2 = deux fois plus grande : portée et largeur ; ses projectiles aussi). Ex. la Surcharge.
 @export_range(0.1, 4.0) var facteur_zone_coups: float = 1.0
+## L'adhérence au sol du joueur (étape 253, le Verglas) : 1 = normale ; plus petite, il GLISSE
+## (sa marche change de direction lentement, il garde son élan).
+@export_range(0.02, 1.0) var adherence: float = 1.0
 ## Si coché : pendant ce statut, la zone des coups du joueur s'illumine de petits éclairs
 ## (de la couleur du statut). Ex. la Surcharge.
 @export var eclairs_zone_coups: bool = false
@@ -99,4 +102,4 @@ extends Resource
 func est_un_malus() -> bool:
 	return degats_par_seconde > 0.0 or immobilise or bloque_soins or facteur_vitesse < 1.0 \
 		or facteur_vitesse_attaque < 1.0 or degats_recus_en_plus > 0.0 \
-		or facteur_degats_infliges < 1.0 or facteur_vitesse_roulade < 1.0
+		or facteur_degats_infliges < 1.0 or facteur_vitesse_roulade < 1.0 or adherence < 1.0

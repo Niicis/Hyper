@@ -1304,6 +1304,30 @@ porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages 
   (1 par seconde au plus) ; **Mouillée** (eau) : toutes ses flaques et flammes s'éteignent (vapeur), et si elle
   danse, elle est **sonnée 2 s**.
 
+#### La Valseuse de givre (Glacier, étape 253)
+- Patineuse de glace (voleur KayKit à capuche repeint `voleur_givre_texture.png`, × 1,35, sans armes), **3 900 PV**
+  (le Loup-garou : 3 888). Elle s'approche du héros (vitesse 3,4).
+- **Arabesque** (recharge 16 s) : elle glisse au centre du sol puis patine un **grand 8** (7 m × 3,5 m, le long du
+  grand côté du sol) à 10 m/s ; contact 16 dégâts (Givre), une fois par boucle. Elle pose un **mur de glace**
+  (`MurGlace`, 1,8 m de long, 1,8 m de haut) tous les 1,7 m, en travers de sa trace, sauf si un héros est tout près.
+  Un mur dure **10 s**, bloque héros et projectiles (pas elle), se brise en **3 coups** (arme ou projectile du
+  joueur) et **fond** au feu (coup de feu, zone de feu ou tornade de feu tout près).
+- **Verglas** (recharge 10 s) : **3 plaques** de 2,4 m de rayon autour du héros (0,8 s d'annonce, 10 dégâts),
+  qui durent **12 s** : malus **Verglas** (`Statut.adherence` 0,12 : le héros accélère et freine 8 fois moins vite,
+  `Joueur._glisser()`). Elles fondent au feu.
+- **Pluie de stalactites** (recharge 9 s) : **7 pics** (11 énervée) autour du héros, ombre de 1,2 m, 1,4 s
+  d'annonce, 20 dégâts.
+- **Galerie des glaces** (recharge 22 s, s'il n'y a plus de miroir) : **3 miroirs** (`MiroirGivre`, 3 coups chacun)
+  en cercle à 6,5 m du centre. Tant qu'il en reste, **éclats** (recharge 4,5 s) : un éclat vers chaque miroir, qui
+  **rebondit** vers le héros le plus proche (14 dégâts), plus un éclat direct. **Chaque miroir brisé la fait tomber :
+  sonnée 2 s.**
+- **Pirouette** (héros à 2,6 m ou moins) : 360°, 2,6 m, 20 dégâts, Givre.
+- **Énervée** (50 %) : attaques plus rapides, arabesque plus rapide, **blizzard** : toutes les 8 s, 1 s d'annonce
+  (flèche « Blizzard → » et neige), puis 2,5 s de vent qui pousse le héros à 3,6 m/s dans une des 4 directions.
+- **Synergies** : **coup de feu** sur elle → sa glace (murs et verglas) fond dans 4,5 m autour du héros (1 fois
+  par seconde au plus) ; **coup de vent** pendant l'arabesque → elle tombe, **sonnée 2 s** ; coup de vent quand
+  elle est sur son propre verglas → recul × 2,5.
+
 ### Ennemis
 Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés le 01/12/2026, puis +20 % le 02/12/2026, boss compris).
 

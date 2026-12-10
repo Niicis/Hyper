@@ -393,3 +393,19 @@ repeindre('mage_texture.png', 'mage_cierges_texture.png', {
     (2, 2): ((0.95, 0.70, 0.30), (1.00, 0.92, 0.60)),   # pierres -> or de flamme
     (3, 2): ((0.04, 0.03, 0.06), (0.18, 0.14, 0.24)),   # jambes -> noir-violet
 })
+
+
+# La Valseuse de givre, second boss du Glacier (étape 253) : la voleuse à capuche en patineuse :
+# capuche et cape blanc givré, tunique bleu glace, bandes et boucle de cristal, bottes argent.
+repeindre('voleur_texture.png', 'voleur_givre_texture.png', {
+    (1, 1): ((0.62, 0.72, 0.82), (0.96, 0.98, 1.00)),   # capuche et cape -> blanc givré
+    (0, 1): ((0.22, 0.44, 0.66), (0.58, 0.82, 0.98)),   # tunique -> bleu glace
+    (5, 2): ((0.40, 0.72, 0.92), (0.82, 0.96, 1.00)),   # bandes des bras -> cristal
+    (5, 0): ((0.30, 0.40, 0.52), (0.66, 0.78, 0.90)),   # cuir -> argent bleuté
+    (6, 0): ((0.30, 0.40, 0.52), (0.66, 0.78, 0.90)),
+    (3, 0): ((0.45, 0.80, 0.98), (0.88, 0.99, 1.00)),   # boucle -> cristal
+    (3, 2): ((0.16, 0.30, 0.48), (0.42, 0.62, 0.84)),   # jambes -> bleu nuit glacé
+    (7, 1): ((0.55, 0.62, 0.70), (0.92, 0.95, 1.00)),   # bottes -> patins d'argent
+    (1, 0): ((0.80, 0.86, 0.92), (0.98, 0.99, 1.00)),   # cheveux -> blancs
+    (0, 0): ((0.66, 0.72, 0.80), (0.90, 0.93, 0.98)),   # peau -> pâle et froide
+})

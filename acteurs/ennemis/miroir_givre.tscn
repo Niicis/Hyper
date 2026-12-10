@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://lsfg2bvhglnf"]
+
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://dq1met7i8bo0l" path="res://acteurs/ennemis/miroir_givre.gd" id="2_script"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_miroir"]
+radius = 0.6
+height = 2.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cadre"]
+albedo_color = Color(0.86, 0.95, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cadre"]
+material = SubResource("StandardMaterial3D_cadre")
+size = Vector3(1.35, 2.5, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glace"]
+albedo_color = Color(0.55, 0.8, 1, 1)
+emission_enabled = true
+emission = Color(0.55, 0.85, 1, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_glace"]
+material = SubResource("StandardMaterial3D_glace")
+size = Vector3(1.05, 2.1, 0.26)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yeux"]
+shading_mode = 0
+albedo_color = Color(0.9, 0.98, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yeux"]
+material = SubResource("StandardMaterial3D_yeux")
+size = Vector3(0.12, 0.12, 0.3)
+
+[sub_resource type="PrismMesh" id="PrismMesh_pointe"]
+material = SubResource("StandardMaterial3D_cadre")
+size = Vector3(0.9, 0.45, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_socle"]
+material = SubResource("StandardMaterial3D_cadre")
+size = Vector3(1.5, 0.25, 0.7)
+
+[node name="MiroirGivre" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+modele = null
+attaque = null
+vitesse = 0.0
+vitesse_rotation = 0.0
+couleur = Color(0.86, 0.95, 1, 1)
+experience_donnee = 0.0
+or_donne = 0
+essence_donnee = 0
+nom_bestiaire = "Miroir de givre"
+interrompu_par_les_coups = false
+etourdi_par_les_coups = false
+resistance_recul = 1.0
+
+[node name="Collision" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("CapsuleShape3D_miroir")
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("BoxMesh_cadre")
+
+[node name="Yeux" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.75, -0.05)
+mesh = SubResource("BoxMesh_yeux")
+
+[node name="Glace" type="MeshInstance3D" parent="Corps"]
+mesh = SubResource("BoxMesh_glace")
+
+[node name="Pointe" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.47, 0)
+mesh = SubResource("PrismMesh_pointe")
+
+[node name="Socle" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.18, 0)
+mesh = SubResource("BoxMesh_socle")
+
+[node name="PointsDeVie" parent="."]
+maximum = 3.0
+
+[node name="Statuts" parent="."]
+hauteur_textes = 3.0

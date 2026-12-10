@@ -121,6 +121,9 @@ func _quand_un_corps_entre(corps: Node3D) -> void:
 	elif Projectile.est_un_obstacle(corps):
 		# Un mur, un pilier : le projectile s'y écrase (et explose s'il le peut).
 		a_touche = true
+		# Un projectile du joueur ébrèche un mur de glace de la Valseuse (étape 253).
+		if groupe_cibles == &"ennemis":
+			MurGlace.ebrecher(corps, attaque)
 		if attaque.rayon_explosion > 0.0:
 			_exploser()
 		_apres_impact(null)

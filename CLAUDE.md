@@ -634,6 +634,15 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   synergies via `statuts.statut_applique`. `ObscuriteSalle` (static) : `assombrir(noeud, part, duree)` /
   `eclaircir()` (soleil + lumière ambiante, valeurs d'avant en meta). Coop : un ennemi peut avoir `etat_special()`
   (int, envoyé en index 12 de l'état des ennemis) et `recevoir_etat_special(code)` sur le miroir.
+  La Valseuse de givre (étape 253, `ValseuseGivre extends Boss`, `est_une_valseuse()`) : `MurGlace extends FrappeAuSol`
+  (groupe `MurGlace.GROUPE`, StaticBody3D fait en code, `frapper(attaque)` appelé par `CombatJoueur._toucher_les_cibles()`,
+  `MurGlace.ebrecher(corps, attaque)` par `Projectile` (obstacle touché par un tir du joueur), `fondre()`) ;
+  `PlaqueVerglas extends FrappeAuSol` (statut `verglas.tres`, `feu_tout_pres(noeud, distance)`, `sur_la_glace()`) ;
+  `StalactiteGivre extends FrappeAuSol` ; `BlizzardValseuse` (Node3D enfant du boss : `changer(phase, sens)`,
+  `pousser(delta)` = `recul` du héros LOCAL) ; `MiroirGivre extends Ennemi` (3 coups, `miroir_brise()` du boss) ;
+  `EclatGivre extends Projectile` (rebond sur un miroir). Glisser : `Statut.adherence` (< 1 = malus) →
+  `Joueur._glisser()` (`marche_glissee`, `ACCELERATION_GLISSADE`). Synergie vent : `coup.elements` dans
+  `recevoir_coup` (l'élément Vent n'a pas de statut).
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

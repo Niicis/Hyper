@@ -35,6 +35,9 @@ const COULEUR_OMBRE: Color = Color(0.1, 0.04, 0.18, 0.8)
 const COULEUR_CACHE: Color = Color(0.78, 0.84, 0.95, 0.72)
 ## Après le choix d'une montée de niveau : tant de secondes sans subir de dégâts (étape 249).
 const PROTECTION_APRES_NIVEAU: float = 0.5
+# Sur le verglas (étape 253) : la marche rattrape la direction voulue à cette vitesse (m/s par
+# seconde) multipliée par l'adhérence des statuts (Verglas : 0,1).
+const ACCELERATION_GLISSADE: float = 60.0
 
 ## Vitesse de déplacement, en mètres par seconde.
 @export var vitesse: float = 6.0
@@ -141,6 +144,8 @@ var modele_anime: ModeleAnime = null
 # tenue choisie chez Zango (étape 235).
 var modele_de_base: DescriptionModele = null
 var roulait: bool = false
+# La marche gardée d'une image à l'autre (sur le verglas, elle change lentement : on glisse).
+var marche_glissee: Vector3 = Vector3.ZERO
 # Vrai si le modèle faisait un saut périlleux à l'image d'avant (pour le remettre droit après).
 var sautait: bool = false
 
@@ -174,8 +179,9 @@ func _physics_process(delta: float) -> void:
 	# 2. Vitesse horizontale = notre marche + l'élan (attaque, roulade) + le recul d'un coup reçu.
 	# Les statuts peuvent ralentir la marche.
 	var vitesse_marche := vitesse * _facteur_vitesse_deplacement() * facteur_vitesse
-	velocity.x = direction.x * vitesse_marche + elan.x + recul.x
-	velocity.z = direction.z * vitesse_marche + elan.z + recul.z
+	var marche := _glisser(direction * vitesse_marche, delta)
+	velocity.x = marche.x + elan.x + recul.x
+	velocity.z = marche.z + elan.z + recul.z
 	# move_toward() rapproche le recul de zéro : il s'éteint en douceur.
 	recul = recul.move_toward(Vector3.ZERO, FREINAGE_RECUL * delta)
 	protection_restante = maxf(protection_restante - delta, 0.0)
@@ -376,6 +382,18 @@ func _retirer_elements_de_l_arme(coup: Coup, partie: int) -> void:
 	for element in elements_retires_de_l_arme:
 		coup.elements.erase(element)
 		coup.cumuls_bonus.erase(element)
+
+
+# Sur le verglas (statut à « adherence » < 1, étape 253) : la marche ne suit la direction voulue
+# que lentement, on garde son élan (on glisse). Sinon elle la suit tout de suite.
+func _glisser(marche_voulue: Vector3, delta: float) -> Vector3:
+	var adherence := statuts.produit(&"adherence")
+	if adherence >= 1.0 or est_mort:
+		marche_glissee = marche_voulue
+	else:
+		var pas := ACCELERATION_GLISSADE * adherence * delta
+		marche_glissee = marche_glissee.move_toward(marche_voulue, pas)
+	return marche_glissee
 
 
 # La vitesse de déplacement par rapport à la normale (1 = normale ; 1,3 = 30 % plus vite) :

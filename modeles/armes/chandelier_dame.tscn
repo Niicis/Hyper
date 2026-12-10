@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://br1fl7gj25o0d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fer"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.22, 0.2, 0.26, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cire"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.96, 0.92, 0.8, 1)
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_poignee"]
+material = SubResource("StandardMaterial3D_fer")
+top_radius = 0.03
+bottom_radius = 0.035
+height = 0.3
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_coupelle"]
+material = SubResource("StandardMaterial3D_fer")
+top_radius = 0.13
+bottom_radius = 0.05
+height = 0.05
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cierge"]
+material = SubResource("StandardMaterial3D_cire")
+top_radius = 0.05
+bottom_radius = 0.055
+height = 0.26
+radial_segments = 8
+rings = 1
+
+[node name="ChandelierDame" type="Node3D"]
+
+[node name="Poignee" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_poignee")
+
+[node name="Coupelle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_coupelle")
+
+[node name="Cierge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_cierge")
+
+[node name="FlammeChandelier" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53, 0)

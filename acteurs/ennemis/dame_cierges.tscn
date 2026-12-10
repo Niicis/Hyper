@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://crb0antw5yw4c"]
+
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://db386pm6ddfdf" path="res://acteurs/ennemis/dame_cierges.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="4_element"]
+[ext_resource type="Resource" uid="uid://ci2jt7pkjfnuu" path="res://donnees/elements/givre.tres" id="5_givre"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="6_feu"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="7_eau"]
+[ext_resource type="Resource" uid="uid://nccoypcpjoa2" path="res://donnees/statuts/tenebres.tres" id="8_tenebres"]
+[ext_resource type="Resource" uid="uid://b0wbpyrbwn2fa" path="res://donnees/statuts/cire.tres" id="9_cire"]
+[ext_resource type="Resource" uid="uid://b0lm0x0rx1ubc" path="res://donnees/statuts/sonne.tres" id="10_sonne"]
+[ext_resource type="PackedScene" uid="uid://bedlfboy8nyou" path="res://acteurs/effets/sorts/souffle_glace.tscn" id="11_souffle"]
+[ext_resource type="Resource" uid="uid://clmvvxdk5v1e6" path="res://donnees/modeles/dame_cierges.tres" id="95_modele"]
+
+[sub_resource type="Resource" id="Attaque_chandelier"]
+script = ExtResource("3_attaque")
+nom = "Coup de chandelier"
+geste = 2
+degats = 22.0
+recul = 9.0
+portee = 2.8
+angle = 140.0
+duree_preparation = 0.7
+duree_active = 0.15
+duree_recuperation = 0.7
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.7, 0.3, 1)
+
+[sub_resource type="Resource" id="Attaque_souffle"]
+script = ExtResource("3_attaque")
+nom = "Souffle glacé"
+geste = 5
+degats = 16.0
+recul = 6.0
+portee = 7.0
+angle = 60.0
+duree_preparation = 0.9
+duree_active = 0.4
+duree_recuperation = 0.8
+elements = Array[ExtResource("4_element")]([ExtResource("5_givre")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.7, 0.9, 1, 1)
+
+[sub_resource type="Resource" id="Attaque_pluie"]
+script = ExtResource("3_attaque")
+nom = "Pluie de cire"
+geste = 7
+degats = 14.0
+recul = 4.0
+portee = 0.0
+angle = 360.0
+duree_preparation = 1.0
+duree_active = 0.1
+duree_recuperation = 0.8
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.96, 0.9, 0.72, 1)
+
+[sub_resource type="Resource" id="Attaque_danse"]
+script = ExtResource("3_attaque")
+nom = "Danse des flammes"
+geste = 7
+degats = 18.0
+recul = 8.0
+portee = 1.4
+angle = 360.0
+duree_preparation = 0.9
+duree_active = 12.0
+duree_recuperation = 0.9
+elements = Array[ExtResource("4_element")]([ExtResource("6_feu")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.6, 0.2, 1)
+
+[node name="DameCierges" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+modele = ExtResource("95_modele")
+vitesse = 2.6
+couleur = Color(0.3, 0.22, 0.38, 1)
+attaque_balayage = SubResource("Attaque_chandelier")
+attaque_charge = null
+distance_balayage = 2.6
+nom_annonce = "La Dame aux Cierges"
+seuil_colere = 0.5
+acceleration_colere = 1.2
+couleur_colere = Color(0.45, 0.5, 0.75, 1)
+lueur_colere = Color(0.78, 0.82, 1, 0.5)
+attaque_onde = null
+attaque_invocation = null
+creatures = Array[PackedScene]([])
+nom_bestiaire = "La Dame aux Cierges"
+statut_tenebres = ExtResource("8_tenebres")
+element_feu = ExtResource("6_feu")
+element_eau = ExtResource("7_eau")
+statut_sonnee = ExtResource("10_sonne")
+attaque_souffle = SubResource("Attaque_souffle")
+scene_souffle = ExtResource("11_souffle")
+attaque_pluie = SubResource("Attaque_pluie")
+statut_cire = ExtResource("9_cire")
+attaque_danse = SubResource("Attaque_danse")
+
+[node name="PointsDeVie" parent="."]
+maximum = 5200.0
+
+[node name="Statuts" parent="."]
+hauteur_textes = 3.6

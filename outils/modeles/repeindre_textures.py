@@ -374,3 +374,22 @@ repeindre('mage_texture.png', 'mage_pierre_texture.png', {
     (6, 2): ((0.35, 0.80, 1.00), (0.80, 0.97, 1.00)),   # pierre du bâton -> bleu d'écho
     (3, 2): ((0.22, 0.21, 0.20), (0.44, 0.42, 0.40)),   # jambes -> pierre sombre
 })
+
+
+# La Dame aux Cierges, second boss de la Crypte (étape 252) : la mage en robe de deuil noire et
+# violette, voile couleur de cire, peau blême, cheveux blancs, bordures dorées de chandelle.
+repeindre('mage_texture.png', 'mage_cierges_texture.png', {
+    (0, 1): ((0.06, 0.04, 0.09), (0.24, 0.17, 0.32)),   # robe violette -> deuil noir-violet
+    (1, 1): ((0.06, 0.04, 0.09), (0.24, 0.17, 0.32)),
+    (7, 1): ((0.03, 0.02, 0.05), (0.14, 0.10, 0.20)),   # violet foncé -> presque noir
+    (2, 1): ((0.62, 0.58, 0.48), (0.96, 0.92, 0.80)),   # cape rose -> voile couleur de cire
+    (5, 0): ((0.62, 0.40, 0.12), (1.00, 0.80, 0.42)),   # bordures orange -> or de chandelle
+    (3, 0): ((0.30, 0.26, 0.20), (0.62, 0.55, 0.42)),   # métal -> laiton terni
+    (4, 0): ((0.30, 0.26, 0.20), (0.62, 0.55, 0.42)),
+    (0, 0): ((0.62, 0.64, 0.70), (0.86, 0.88, 0.93)),   # peau -> blême
+    (7, 2): ((0.62, 0.64, 0.70), (0.86, 0.88, 0.93)),   # mains
+    (1, 0): ((0.78, 0.78, 0.82), (0.98, 0.98, 1.00)),   # cheveux -> blancs
+    (2, 0): ((0.95, 0.70, 0.30), (1.00, 0.92, 0.60)),   # yeux -> or de flamme
+    (2, 2): ((0.95, 0.70, 0.30), (1.00, 0.92, 0.60)),   # pierres -> or de flamme
+    (3, 2): ((0.04, 0.03, 0.06), (0.18, 0.14, 0.24)),   # jambes -> noir-violet
+})

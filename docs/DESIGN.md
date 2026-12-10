@@ -1280,6 +1280,30 @@ porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages 
   vers l'Écho (les dégâts du coup) ; la **Bourrasque** (toute attaque qui dissipe les projectiles) **renvoie** le disque
   vers lui, dégâts × 4 (coup du joueur : ses bonus comptent).
 
+#### La Dame aux Cierges (Crypte, étape 252)
+- Dame en deuil (mage KayKit repeint `mage_cierges_texture.png`, × 1,45, sans chapeau ni bâton, un chandelier allumé
+  à la main), **5 200 PV** (le Vampire : 5 616). Elle s'approche du héros (vitesse 2,6).
+- **Salle sombre** : à son arrivée, soleil et lumière ambiante passent à **12 %** en 1,5 s (`ObscuriteSalle`), et
+  reviennent à sa mort. **6 cierges** (`CiergeDame`, pas des ennemis : ni frappés, ni bloquants) en cercle à 6,5 m du
+  centre du sol ; chacun allumé fait un **cercle de lumière de 3,2 m**.
+- **Ténèbres** (malus, `tenebres.tres`) : hors de toute lumière, le héros le reçoit (vérifié 4 fois par seconde,
+  après 3 s de répit au début) : **5 dégâts par seconde** (× sa difficulté), il dure 0,6 s après la sortie du noir.
+- **Souffle glacé** (héros à 7 m ou moins, recharge 6 s) : cône de 7 m et 60°, 16 dégâts, Givre (Gelure) ; il
+  **éteint** les cierges du cône.
+- **Pluie de cire** (recharge 8 s) : 6 gouttes (9 énervée) : une sur le héros, une sur 2 cercles de lumière, les
+  autres autour du héros ; cercle de 1,3 m, 1,2 s d'annonce, 14 dégâts ; puis une **flaque** de 6 s : malus **Cire
+  collante** (vitesse × 0,5 tant qu'on marche dedans ; la roulade passe au-dessus).
+- **Danse des flammes** (recharge 12 s, dès qu'il y a 2 cierges) : elle devient une flamme et fait **3 sauts** (4
+  énervée) de cierge en cierge, à 13 m/s, 0,3 s posée sur chaque ; elle traverse le héros (contact : 18 dégâts, Feu)
+  et laisse une **traînée de feu** (une flamme tous les 1,1 m, 0,8 m de rayon, 4 s : une Brûlure toutes les 0,5 s).
+  Chaque cierge atteint est **rallumé** (énervée : **éteint**, elle avale la flamme).
+- **Coup de chandelier** (héros à 2,6 m ou moins) : 140°, 2,8 m, 22 dégâts.
+- **Énervée** (50 %) : tous les cierges s'éteignent ; sa **lueur** (3,6 m autour d'elle) devient la seule lumière
+  sûre ; attaques plus rapides.
+- **Synergies** : chaque **Brûlure posée sur elle** (coup de feu) rallume le cierge éteint le plus proche du héros
+  (1 par seconde au plus) ; **Mouillée** (eau) : toutes ses flaques et flammes s'éteignent (vapeur), et si elle
+  danse, elle est **sonnée 2 s**.
+
 ### Ennemis
 Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés le 01/12/2026, puis +20 % le 02/12/2026, boss compris).
 

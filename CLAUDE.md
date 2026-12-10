@@ -628,6 +628,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   direction, spectrale)`, `_poser_fantome()` ; `DalleLevee extends FrappeAuSol` (`spectrale`) ; `DisqueRicochet extends
   Projectile` (`rebonds` par `intersect_ray` + `bounce`, `dissiper()` = renvoi) ; `StatueEcho extends Ennemi` (3 coups :
   `_multiplicateur_degats_recus` = 1 / dégâts ; foudre → `_relayer_la_foudre`, `fissurer()`).
+  La Dame aux Cierges (étape 252, `DameCierges extends Boss`) : `CiergeDame` (Node3D, pas un ennemi, `eclaire()`,
+  `allumer()` / `eteindre()`), `est_eclaire(point)`, malus `tenebres.tres` posé par CHAQUE appareil sur son héros
+  (aussi par un miroir), `CireAuSol extends FrappeAuSol` (groupe `CireAuSol.GROUPE`, `enflammee`, `eteindre()`),
+  synergies via `statuts.statut_applique`. `ObscuriteSalle` (static) : `assombrir(noeud, part, duree)` /
+  `eclaircir()` (soleil + lumière ambiante, valeurs d'avant en meta). Coop : un ennemi peut avoir `etat_special()`
+  (int, envoyé en index 12 de l'état des ennemis) et `recevoir_etat_special(code)` sur le miroir.
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

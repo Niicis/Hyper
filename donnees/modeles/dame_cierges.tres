@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://clmvvxdk5v1e6"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/kaykit/mage.glb"
+echelle = 1.45
+texture = "res://modeles/kaykit/mage_cierges_texture.png"
+objets_caches = PackedStringArray("Spellbook", "Spellbook_open", "1H_Wand", "2H_Staff", "Mage_Hat")
+objet_main_droite = "res://modeles/armes/chandelier_dame.tscn"
+anim_invocation = "Spellcast_Long"
+anim_taille = "Spellcast_Shoot"
+anim_balayage = "1H_Melee_Attack_Slice_Horizontal"
+anim_estoc = "Spellcast_Long"
+anim_tournoiement = "Spellcast_Long"
+anim_lancer = "Spellcast_Shoot"
+anim_ecrasement = "Spellcast_Long"

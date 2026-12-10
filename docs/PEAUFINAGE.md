@@ -414,3 +414,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   d'ennemi). Le renvoi du disque par la Bourrasque ne marche qu'en solo (les tirs sont calculés par le serveur).
 - **Réglages de l'Écho des Ruines (étape 251)** : chiffres choisis sans essai (PV 1 450, dégâts, recharges, 3 coups
   par statue, cachette à 6 % de vie perdue en 3 s, renvoi × 4) : à régler en jouant.
+- **La Dame aux Cierges en coop (étape 252)** : les cierges, la nuit et sa danse se voient sur les téléphones (l'état
+  des cierges part avec celui des ennemis), mais les dégâts des Ténèbres n'y suivent pas la difficulté de la salle
+  (un miroir n'a pas la force du vrai boss) ; le souffle glacé ne s'y dessine pas (seule sa zone d'attaque).
+- **Réglages de la Dame aux Cierges (étape 252)** : chiffres choisis sans essai (PV 5 200, Ténèbres 5 par seconde,
+  12 % de lumière, cercles de 3,2 m, flaques 6 s, danse 3 sauts, traînée 4 s) : à régler en jouant. Si la salle est
+  trop sombre sur un téléphone, monter `part_lumiere`.

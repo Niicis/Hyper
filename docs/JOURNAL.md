@@ -5458,3 +5458,44 @@ barre des boss en haut de l'écran)
    boss (plusieurs parties pour voir les deux).
 7. Le **panneau en bois** du hub montre la mise à jour n° 41.
 
+## Étape 252 : la Dame aux Cierges, second boss de la Crypte (10/12/2026)
+
+**Ce qu'on a fait**
+- **La Dame aux Cierges** : quand elle arrive, la salle s'assombrit. Six grands cierges font des cercles de lumière
+  au sol ; dans le noir, le héros reçoit le malus **Ténèbres** (des dégâts tant qu'il y reste).
+- Ses attaques : **Souffle glacé** (il éteint les cierges), **Pluie de cire** (des flaques qui collent aux pieds),
+  **Danse des flammes** (elle file de cierge en cierge en flamme, avec une traînée de feu), **Coup de chandelier**.
+- **Énervée** : tous les cierges s'éteignent ; il ne reste que sa lueur autour d'elle.
+- **Synergies** : le feu rallume un cierge ; l'eau éteint sa cire et ses flammes, et la sonne si elle danse.
+- **Coop** : un boss peut maintenant envoyer aux téléphones un petit nombre qui résume son état (`etat_special()` /
+  `recevoir_etat_special()`) : ici, quels cierges sont allumés.
+
+**Notions apprises**
+- **Assombrir une scène** : la lumière d'une scène 3D vient du soleil (`DirectionalLight3D.light_energy`) et de
+  l'environnement (`Environment.ambient_light_energy`). On les baisse avec un `Tween`, après avoir noté leur valeur
+  d'avant (`set_meta`) pour pouvoir la remettre.
+- **Une lumière ponctuelle** (`OmniLight3D`) éclaire autour d'elle, comme une bougie (`omni_range` = sa portée).
+- **Ranger plusieurs vrai/faux dans un seul nombre** (« bits ») : le cierge n° 3 allumé = le bit 3 vaut 1
+  (`code |= 1 << 3`) ; pour le relire : `(code & (1 << 3)) != 0`. Pratique pour envoyer beaucoup d'informations en
+  une seule valeur sur le réseau.
+- **Écouter un signal** : `statuts.statut_applique.connect(...)` : la Dame est prévenue chaque fois qu'un statut lui
+  est posé (une Brûlure = un coup de feu, Mouillé = de l'eau).
+- **Passer à travers quelqu'un** : `add_collision_exception_with(corps)` fait que deux corps ne se bloquent plus
+  (pendant la danse), `remove_collision_exception_with()` remet tout comme avant.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull** (nouvelles classes : `DameCierges`, `CiergeDame`, `CireAuSol`, `ObscuriteSalle`),
+   puis le rouvrir. Il importera la nouvelle texture `mage_cierges_texture.png` : committer le `.import` s'il change.
+2. Salle d'essai : menu des outils > « Dame cierges ». La salle devient sombre, six cierges s'allument en cercle.
+   Sors des cercles : un carré violet « Ténèbres » apparaît à droite de ta barre de vie, et tu perds de la vie.
+3. Approche-toi : son Souffle glacé (cône bleu) éteint les cierges devant elle (petite fumée).
+4. Pluie de cire : des cercles pâles au sol, des gouttes tombent du plafond ; marche dans une flaque : tu es ralenti
+   (carré « Cire collante »).
+5. Danse des flammes : elle disparaît dans une grande flamme, file de cierge en cierge (ils se rallument) en laissant
+   une traînée de feu (Brûlures si tu marches dedans).
+6. Avec un coup de feu (Tourbillon de feu...) : « Rallumé ! » sur un cierge éteint. Avec de l'eau pendant sa danse :
+   « Éteinte ! », elle est sonnée et ses flammes disparaissent en vapeur.
+7. Enlève-lui la moitié de sa vie : tous les cierges s'éteignent, un cercle bleu pâle l'entoure : c'est la seule
+   lumière. À sa mort, la lumière revient.
+8. Une partie : à la fin de la Crypte, c'est le Vampire OU la Dame (plusieurs parties pour voir les deux). Le panneau
+   du hub montre la mise à jour n° 42.

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bq4lk184c4s7t" path="res://niveaux/salles/arene_boss_cour.tscn" id="p_arene_boss_cour"]
 [ext_resource type="PackedScene" uid="uid://db5roihe5evgg" path="res://niveaux/salles/arene_boss_croix.tscn" id="p_arene_boss_croix"]
 [ext_resource type="PackedScene" uid="uid://cju1kb82nyxnl" path="res://acteurs/ennemis/vampire.tscn" id="e_boss"]
+[ext_resource type="PackedScene" uid="uid://crb0antw5yw4c" path="res://acteurs/ennemis/dame_cierges.tscn" id="e_dame"]
 
 [resource]
 script = ExtResource("1_script")
@@ -12,7 +13,7 @@ nom = "Le boss"
 description = "Qui règne sur la Crypte ?"
 couleur = Color(0.7, 1, 0.7, 1)
 plans = Array[PackedScene]([ExtResource("p_arene_boss"), ExtResource("p_arene_boss_cour"), ExtResource("p_arene_boss_croix")])
-ennemis = Array[PackedScene]([ExtResource("e_boss")])
+ennemis = Array[PackedScene]([ExtResource("e_boss"), ExtResource("e_dame")])
 vagues = Array[int]([1])
 multiplicateur_experience = 1.0
 poids = 0.0

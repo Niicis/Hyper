@@ -664,9 +664,11 @@ func _serveur_envoyer_ennemis() -> void:
 			statuts_vrai.append([actif.statut.resource_path, actif.cumuls, actif.temps_restant])
 		# Le bouclier du Roi des cendres (il réduit les dégâts : les téléphones doivent le savoir).
 		var bouclier: bool = ennemi.get("bouclier_actif") == true
+		# L'état propre à un boss (étape 252 : les cierges de la Dame), résumé en un nombre.
+		var special: int = int(ennemi.call("etat_special")) if ennemi.has_method("etat_special") else 0
 		liste.append([ennemi.get_meta(&"id_reseau"), ennemi.scene_file_path, ennemi.global_position,
 			ennemi.rotation.y, ennemi.velocity, vie.actuels, vie.maximum, int(ennemi.etat), chemin_attaque,
-			statuts_vrai, bouclier, Elite.est_elite(ennemi)])
+			statuts_vrai, bouclier, Elite.est_elite(ennemi), special])
 	# Les tirs ennemis (vers les joueurs), pour qu'on les voie arriver.
 	var projectiles: Array = []
 	for noeud in get_tree().get_nodes_in_group(Projectile.GROUPE):
@@ -947,6 +949,8 @@ func _mettre_a_jour_miroir(miroir: Ennemi, d: Array) -> void:
 		var visuel := miroir.get("bouclier_visuel") as Node3D
 		if visuel != null:
 			visuel.visible = bool(d[10])
+	if d.size() > 12 and miroir.has_method("recevoir_etat_special"):
+		miroir.call("recevoir_etat_special", int(d[12]))
 
 
 func _retirer_absents(images: Dictionary, vus: Dictionary) -> void:

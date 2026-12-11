@@ -298,7 +298,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - 💨 **Vent** : Œil du cyclone, Roulade tempête, Plume du vent, Aimant brutal, Siphon, Voile du zéphyr ;
 - ⚡ **Foudre** : Arc électrique, Conducteur, Boucle d'Enel, Mjölnir, Transformateur ;
 - **Neutre** : Baguette vorace, Baume du guérisseur, Coupe du vainqueur, Éclat de rage, Gantelets de force,
-  Lentille du mage, Marteau sonnant, Parchemin d'écho, Sablier ensorcelé, Sangsue, Coup de grâce, Talisman étoilé.
+  Lentille du mage, Marteau sonnant, Parchemin d'écho, Sablier ensorcelé, Sangsue, Coup de grâce, Talisman étoilé,
+  Sablier complice.
 
 | Objet | Catégorie | Effet | Prix |
 |---|---|---|---|
@@ -310,6 +311,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 📿 Boucle d'Enel (étape 170, demande du 03/12/2026) | Effet déclenché | Chaque ennemi que le joueur **étourdit** lui donne **+10 % de vitesse d'attaque** pendant **5 s** (statut « Boucle d'Enel », **3 cumuls** au plus = +30 % ; chaque étourdissement relance les 5 s) | 80 |
 | ☠ Coup de grâce (étape 175, demande du 03/12/2026) | Neutre | Les coups du joueur font **2 fois plus de dégâts** aux ennemis **étourdis** (statut Étourdi ; pas Sonné, ni les dégâts dans le temps) | 90 |
 | 🌟 Talisman étoilé (étape 269, demande du 11/12/2026) | Neutre | Les coups du joueur (arme, sorts, projectiles) font **+1 % de dégâts par niveau neutre** ⭐ (nombre de cartes neutres prises : niveau 20 = +20 %) | 80 |
+| ⌛ Sablier complice (étape 271, demande du 11/12/2026) | Neutre | Les **bonus** des sorts **neutres** du joueur (Fouet de l'Osa : sur lui et sur Buddy) et des **sorts de Buddy** durent **50 % plus longtemps** (7 s → 10,5 s). Les coéquipiers en coop gardent la durée normale | 80 |
 | 🌩 Mjölnir (étape 170, demande du 03/12/2026) | Effet déclenché | Chaque ennemi que le joueur **étourdit** reçoit **un éclair** (une fois par étourdissement) : **30 dégâts + 1 charge de foudre** (coup du joueur, partie -1 ; `donnees/attaques/eclair.tres`) | 90 |
 | ⏳ Braises tenaces | Élémentaire | Brûlure +2 s | 70 |
 | ⌛ Sablier ensorcelé | Élémentaire | Les malus posés sur les ennemis (brûlure, charges de foudre, mouillé) **durent deux fois plus longtemps** ; **pas les étourdissements** depuis l'étape 174 | 100 |
@@ -370,7 +372,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Sort Fouet de l'Osa (étape 219 ; exploit : lancer 60 sorts) | 40 |
   | Siphon, Boucle d'Enel, Mjölnir, Coup de grâce, Transformateur | 35 |
   | Larme d'ondine, Voile du zéphyr (étape 207, demande du 05/12/2026) | 35 |
-  | Talisman étoilé (étape 269, dès le départ) | 35 |
+  | Talisman étoilé (étape 269), Sablier complice (étape 271) : dès le départ | 35 |
 - **Règle (demande du 05/12/2026)** : **chaque nouvelle arme, chaque nouveau sort et chaque nouvel objet
   est ajouté à la Collectionneuse** (`donnees/collection/catalogue.tres`), pour que ses onglets soient
   toujours complets. Seuls l'épée et la Boule de feu (le départ) n'y sont pas.

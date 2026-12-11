@@ -211,10 +211,12 @@ func _lancer(sort: Sort) -> bool:
 		LanceurSort.SCENE_ECLAT_LANCER, salle, buddy.global_position, -1.0, sort.couleur
 	)
 	# Sort d'amélioration (Fouet de l'Osa) : sur Buddy ET sur le joueur ; Buddy se soigne aussi.
+	# (Le Sablier complice du joueur les fait durer plus longtemps : étape 271.)
 	if sort.statut_lanceur != null:
-		buddy.statuts.appliquer(sort.statut_lanceur, buddy)
+		var en_plus := ObjetDureeBonusSorts.duree_en_plus(buddy.joueur, sort.statut_lanceur)
+		buddy.statuts.appliquer(sort.statut_lanceur, buddy, null, 1, en_plus)
 		if not buddy.joueur.est_mort:
-			buddy.joueur.statuts.appliquer(sort.statut_lanceur, buddy.joueur)
+			buddy.joueur.statuts.appliquer(sort.statut_lanceur, buddy.joueur, null, 1, en_plus)
 			ChiffreDegats.afficher_texte(buddy.joueur, sort.statut_lanceur.nom, sort.couleur)
 		ChiffreDegats.afficher_texte(buddy, "Buddy : %s" % sort.nom, sort.couleur)
 		if sort.part_soin_lanceur > 0.0:

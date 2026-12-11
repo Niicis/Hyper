@@ -172,7 +172,7 @@ func lancer() -> void:
 		recharge_restante = _duree_recharge()
 	# Sort d'amélioration : un statut sur le joueur lui-même.
 	if sort.statut_lanceur != null:
-		joueur.statuts.appliquer(sort.statut_lanceur, joueur)
+		joueur.statuts.appliquer(sort.statut_lanceur, joueur, null, 1, _duree_en_plus_du_bonus())
 		ChiffreDegats.afficher_texte(joueur, sort.statut_lanceur.nom, sort.couleur)
 	# Un soin d'une part de la vie maximum (Fouet de l'Osa : 10 %).
 	if sort.part_soin_lanceur > 0.0:
@@ -359,6 +359,14 @@ func _duree_recharge() -> float:
 	return sort.recharge * joueur.facteur_recharge
 
 
+# Le bonus d'un sort NEUTRE (sans élément : le Fouet de l'Osa) dure plus longtemps avec l'objet
+# Sablier complice (étape 271). 0 pour les autres sorts.
+func _duree_en_plus_du_bonus() -> float:
+	if sort.element_du_sort() != null:
+		return 0.0
+	return ObjetDureeBonusSorts.duree_en_plus(joueur, sort.statut_lanceur)
+
+
 # Donne le statut et le soin du sort à chaque allié présent (Buddy...), s'il n'est pas K.O. :
 # chacun est soigné d'une part de SA vie maximum (10 % pour le Fouet de l'Osa).
 func _donner_aux_allies() -> void:
@@ -367,7 +375,7 @@ func _donner_aux_allies() -> void:
 		if allie == null or not allie.peut_etre_touche():
 			continue
 		if sort.statut_lanceur != null:
-			allie.statuts.appliquer(sort.statut_lanceur, allie)
+			allie.statuts.appliquer(sort.statut_lanceur, allie, null, 1, _duree_en_plus_du_bonus())
 			ChiffreDegats.afficher_texte(allie, sort.statut_lanceur.nom, sort.couleur)
 			Reseau.bilan.noter_soutien(BilanCoop.POINTS_PAR_BONUS)
 		if sort.part_soin_lanceur > 0.0:

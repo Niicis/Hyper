@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ObjetDureeBonusSorts" format=3 uid="uid://bq731gbku3f0s"]
+
+[ext_resource type="Script" uid="uid://bp5utlmx538lf" path="res://systemes/objets/objet_duree_bonus_sorts.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+multiplicateur = 1.5
+prix = 80
+nom = "Sablier complice"
+description = "Les bonus des sorts neutres (Fouet de l'Osa) et des sorts de Buddy durent 50 % plus longtemps."
+couleur = Color(0.95, 0.88, 0.65, 1)
+icone = "⌛"

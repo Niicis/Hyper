@@ -6005,3 +6005,25 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 2. Avant 25, la carte Complicité n'est jamais proposée ; à partir de 25, elle peut sortir (ou la prendre dans le menu).
 3. Comparer les chiffres de dégâts de Buddy sur le mannequin avant/après : au niveau neutre 30, +15 %.
 4. Le panneau du hub montre la mise à jour n° 60.
+
+## Étape 271 : l'objet Sablier complice (11/12/2026)
+
+**Ce qu'on a fait**
+- Nouvel objet NEUTRE ⌛ **Sablier complice** (`donnees/objets/sablier_complice.tres`) : les bonus des **sorts
+  neutres** (Fouet de l'Osa, sur toi et sur Buddy) et des **sorts de Buddy** durent **50 % plus longtemps**.
+- Son script `systemes/objets/objet_duree_bonus_sorts.gd` (`ObjetDureeBonusSorts`) donne, avec une fonction `static`,
+  le temps à ajouter ; le lanceur de sorts du joueur (`LanceurSort`) et les pouvoirs de Buddy (`PouvoirsBuddy`) le
+  passent à `Statuts.appliquer(..., duree_en_plus)`, un réglage qui existait déjà.
+- Trésors, boutiques, Collectionneuse (35 Essence, dès le départ), Lexique.
+
+**Notions apprises**
+- **Les paramètres par défaut** : `appliquer(statut, source, element = null, nombre_cumuls = 1, duree_en_plus = 0.0)`.
+  Pour donner le 5e, il faut aussi écrire les 3e et 4e (`null, 1`), même s'ils gardent leur valeur habituelle.
+- **Un sort « neutre »** : un sort sans élément (`element_du_sort()` renvoie `null`).
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : choisir le sort **Fouet de l'Osa** chez le maître d'armes (ou dans le menu des outils).
+2. Le lancer : le carré du bonus (à droite de ta barre de vie) dure 7 s.
+3. Prendre l'objet **Sablier complice** dans le menu des outils, relancer le sort : 10,5 s, pour toi et pour Buddy.
+4. Avec Buddy évolué en Agilité (il lance aussi le Fouet), son bonus dure aussi 50 % de plus.
+5. Le panneau du hub montre la mise à jour n° 61.

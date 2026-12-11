@@ -227,6 +227,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 273 : fluidité (roue de la Loterie, retour de Buddy, épée de Damoclès, effets nombreux, ombres).
   - [x] Étape 274 : réglages (Glacier 10 salles, Crypte 9, Substitution +10 PV, Blaster sans bonus contre les boss,
     Buddy 90 % des PV du héros à son dernier niveau).
+  - [x] Étape 275 : objet neutre Os du compagnon (invocations + 20 % de PV, dégâts, vitesse, vitesse d'attaque).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

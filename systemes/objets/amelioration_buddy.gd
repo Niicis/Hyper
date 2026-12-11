@@ -81,9 +81,23 @@ func part_de_vie(part: float, niveau: int) -> float:
 	return resultat
 
 
-# L'attaque en plus de Buddy donnée par la carte « Complicité » (étape 270 ; 1 sans elle).
+# L'attaque en plus de Buddy donnée par la carte « Complicité » (étape 270 ; 1 sans elle) et
+# par l'objet Os du compagnon (étape 275).
 func force(joueur: Joueur) -> float:
-	return AmeliorationForceBuddy.facteur(joueur)
+	return AmeliorationForceBuddy.facteur(joueur) * renfort(joueur)
+
+
+# Le renfort des invocations (objet Os du compagnon, étape 275 : × 1,2 ; 1 sans lui), pour
+# ses PV max, sa vitesse et sa vitesse d'attaque (ses dégâts passent par force()).
+func renfort(joueur: Joueur) -> float:
+	return ObjetRenfortInvocations.facteur(joueur)
+
+
+# Sa vitesse de déplacement venue du joueur : « part » de son bonus de vitesse, × le renfort.
+func vitesse(joueur: Joueur, part: float) -> float:
+	if not is_instance_valid(joueur):
+		return 1.0
+	return (1.0 + part * joueur.bonus_vitesse) * renfort(joueur)
 
 
 # Un réglage « par niveau » (vie, dégâts, taille) : la case de ce niveau, ou la dernière

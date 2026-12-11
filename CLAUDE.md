@@ -301,6 +301,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `ICONE_NEUTRE`, `COULEUR_NEUTRE` ; niveau neutre = `Bonus.niveau_neutre(joueur)` (cartes `est_general()` prises),
   prérequis `Bonus.niveau_neutre_requis`. Sort neutre = `Sort.element` vide (Fouet de l'Osa, `Sort.part_soin_lanceur` ;
   `Sort.aux_allies` : statut + soin aussi aux alliés, `LanceurSort._donner_aux_allies()`, étape 234).
+  Renfort des invocations (étape 275) : objet Os du compagnon = `ObjetRenfortInvocations.facteur(joueur)` (static, × 1,2),
+  lu par Buddy via `AmeliorationBuddy.renfort()` (PV max, rythme), `force()` (dégâts), `vitesse(joueur, part)`.
   Durée des bonus (étape 271) : objet Sablier complice = `ObjetDureeBonusSorts.duree_en_plus(joueur, statut)` (static),
   passé en `duree_en_plus` de `Statuts.appliquer` par `LanceurSort._duree_en_plus_du_bonus()` (sorts sans élément) et
   `PouvoirsBuddy._lancer()` (tous les sorts de Buddy) ; pas pour les coéquipiers en coop.

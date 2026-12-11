@@ -603,7 +603,7 @@ func _verifier_niveau(delta: float) -> void:
 func _vie_max_voulue() -> float:
 	var de_son_niveau := AmeliorationBuddy.selon_niveau(reglages.vie_par_niveau, niveau, 80.0)
 	var part := reglages.part_de_vie(_part_du_joueur(), niveau)
-	return de_son_niveau + part * joueur.points_de_vie.maximum
+	return (de_son_niveau + part * joueur.points_de_vie.maximum) * reglages.renfort(joueur)
 
 
 # Le joueur a gagné (ou perdu) des PV max : sa vie max suit. Un gain lui est aussi rendu.
@@ -623,9 +623,9 @@ func _part_du_joueur() -> float:
 	return reglages.part_du_joueur_evolue if evolution != null else reglages.part_du_joueur
 
 
-# Sa vitesse de déplacement : ses statuts, et une part du bonus de vitesse du joueur.
+# Sa vitesse : ses statuts, une part du bonus de vitesse du joueur, l'Os du compagnon.
 func _facteur_vitesse() -> float:
-	return statuts.produit(&"facteur_vitesse") * (1.0 + _part_du_joueur() * joueur.bonus_vitesse)
+	return statuts.produit(&"facteur_vitesse") * reglages.vitesse(joueur, _part_du_joueur())
 
 
 # Il passe à ce niveau : plus de vie (rendue en entier s'il évolue), plus grand, un coup de plus.
@@ -858,7 +858,7 @@ func _avancer_pendant_le_pouvoir(delta: float) -> Vector3:
 # Le rythme de ses coups (1 = normal ; la Fureur et le Fouet de l'Osa l'accélèrent).
 # Sa vitesse d'attaque : ses statuts (la Fureur...), × une part du bonus Cadence du joueur.
 func _rythme() -> float:
-	var du_joueur := 1.0 + _part_du_joueur() * joueur.bonus_vitesse_combo
+	var du_joueur := (1.0 + _part_du_joueur() * joueur.bonus_vitesse_combo) * reglages.renfort(joueur)
 	return statuts.facteur_vitesse_attaque() * du_joueur
 
 

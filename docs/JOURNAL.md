@@ -6115,3 +6115,24 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    tirer le rayon sur un boss : 66,5 dégâts (avant : 89).
 4. **Buddy** : salle d'essai, prendre Buddy et monter le niveau neutre à 28 : sa vie doit beaucoup grandir.
 5. Le panneau du hub montre la mise à jour n° 64.
+
+## Étape 275 : l'objet Os du compagnon (11/12/2026)
+
+**Ce qu'on a fait**
+- Nouvel objet NEUTRE 🦴 **Os du compagnon** (`donnees/objets/os_du_compagnon.tres`) : tes invocations (Buddy) ont
+  **+20 %** de PV max, de dégâts, de vitesse de déplacement et de vitesse d'attaque.
+- Son script `systemes/objets/objet_renfort_invocations.gd` (`ObjetRenfortInvocations`) donne le multiplicateur
+  (× 1,2) avec une fonction `static`. Buddy le lit à travers ses réglages (`AmeliorationBuddy.renfort()`, `force()`,
+  `vitesse()`), car son propre script est presque plein (près de 1 000 lignes).
+- Trésors, boutiques, Collectionneuse (35 Essence, dès le départ), Lexique.
+
+**Notions apprises**
+- **Passer par un intermédiaire** : quand un fichier est trop long, on met le calcul ailleurs (ici dans les réglages
+  de Buddy) et on ne change qu'un mot dans le fichier plein (`reglages.renfort(joueur)`).
+- **Multiplier plutôt qu'additionner** : (PV de base + part du héros) × 1,2 : le bonus s'applique à tout le total.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : prendre **Buddy** dans le menu des outils, regarder sa barre de vie.
+2. Prendre l'objet **Os du compagnon** : sa vie max grandit de 20 % (sa barre se remplit d'autant), il court et
+   frappe un peu plus vite, et ses chiffres de dégâts sont 20 % plus grands.
+3. Le panneau du hub montre la mise à jour n° 65.

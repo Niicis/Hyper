@@ -19,6 +19,9 @@ const SCENE_POUSSIERE: PackedScene = preload("res://acteurs/effets/sorts/fumee_s
 # Une statue ne naît pas à moins de cette distance (m) du héros (elle le coincerait).
 const DISTANCE_MIN_STATUE_HEROS: float = 1.8
 const HAUTEUR_FANTOME: float = 2.6
+# Le trait de visée au sol pendant qu'il prépare ses dalles ou son disque (étape 261).
+const LARGEUR_VISEE: float = 0.4
+const LONGUEUR_VISEE_DISQUE: float = 10.0
 
 @export_group("Écho")
 ## Temps (s) entre une attaque et son écho (et entre le premier et le second écho, énervé).
@@ -72,11 +75,16 @@ var degats_recents: float = 0.0
 var vie_precedente: float = -1.0
 # Les échos à rejouer : { "temps", "sorte", "depart", "direction" }.
 var echos: Array[Dictionary] = []
+# Les traits de visée (un par point de départ : lui et chacune de ses statues).
+var visees: Array[MeshInstance3D] = []
+var materiau_visee: StandardMaterial3D = null
 
 
 func _physics_process(delta: float) -> void:
 	# Coop : un miroir ne pense pas (ses attaques viennent du serveur).
 	if miroir or etat == Etat.MORT:
+		if etat == Etat.MORT:
+			_montrer_les_visees(false)
 		super(delta)
 		return
 	temps_avant_dalles = maxf(temps_avant_dalles - delta, 0.0)
@@ -139,11 +147,23 @@ func _toucher_les_cibles() -> void:
 	super()
 
 
-# Pendant ses attaques à distance, pas de zone autour de lui (les annonces sont au sol).
+# Pendant ses attaques à distance, pas de zone autour de lui (les annonces sont au sol), mais un
+# trait de visée au sol pendant qu'il prépare ses dalles ou son disque (étape 261).
 func _mettre_a_jour_visuel() -> void:
 	super()
 	if _attaque_a_distance(attaque_en_cours) and (etat == Etat.PREPARATION or etat == Etat.ACTIVE):
 		visuel_arc.cacher()
+	_montrer_les_visees(etat == Etat.PREPARATION and _vise_au_loin())
+
+
+# Prépare-t-il ses dalles ou son disque ? (Par le nom : sur un téléphone en coop, ou une fois
+# énervé, l'attaque en cours peut être une copie.)
+func _vise_au_loin() -> bool:
+	if attaque_en_cours == null:
+		return false
+	var nom := attaque_en_cours.nom
+	return (attaque_dalles != null and nom == attaque_dalles.nom) \
+		or (attaque_disque != null and nom == attaque_disque.nom)
 
 
 func _attaque_a_distance(attaque_testee: Attaque) -> bool:
@@ -220,6 +240,58 @@ func _lancer_le_disque(depart: Vector3, direction: Vector3, spectrale: bool) -> 
 	disque.reset_physics_interpolation()
 
 
+# Les traits de visée : de lui (et de chaque statue) vers le héros, là où les dalles vont jaillir
+# ou le disque partir. Ils clignotent ; « montrer » faux : tous cachés.
+func _montrer_les_visees(montrer: bool) -> void:
+	var departs: Array[Vector3] = []
+	if montrer:
+		departs.append(global_position)
+		for statue in _statues():
+			departs.append(statue.global_position)
+	while visees.size() < departs.size():
+		visees.append(_creer_visee())
+	if departs.is_empty():
+		for trait in visees:
+			trait.visible = false
+		return
+	var vise := cible.global_position if cible != null else global_position + direction_regard() * 5.0
+	var longueur := LONGUEUR_VISEE_DISQUE
+	if attaque_dalles != null and attaque_en_cours.nom == attaque_dalles.nom:
+		longueur = ecart_dalles * nombre_dalles
+	var eclat := 0.4 + 0.3 * sin(Time.get_ticks_msec() * 0.018)
+	materiau_visee.albedo_color = Color(attaque_en_cours.couleur.lightened(0.3), eclat)
+	for i in visees.size():
+		var trait := visees[i]
+		trait.visible = i < departs.size()
+		if not trait.visible:
+			continue
+		var direction := _direction_entre(departs[i], vise)
+		var milieu := departs[i] + direction * longueur / 2.0
+		trait.global_position = Vector3(milieu.x, global_position.y + 0.07, milieu.z)
+		trait.look_at(trait.global_position + direction, Vector3.UP)
+		trait.scale = Vector3(1.0, 1.0, longueur)
+
+
+# Un trait de visée : une bande plate au sol (longueur réglée par son échelle en Z).
+func _creer_visee() -> MeshInstance3D:
+	if materiau_visee == null:
+		materiau_visee = StandardMaterial3D.new()
+		materiau_visee.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		materiau_visee.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		materiau_visee.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		GardeMateriaux.garder(materiau_visee)
+	var forme := BoxMesh.new()
+	forme.size = Vector3(LARGEUR_VISEE, 0.02, 1.0)
+	var trait := MeshInstance3D.new()
+	trait.mesh = forme
+	trait.material_override = materiau_visee
+	trait.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	trait.top_level = true
+	trait.visible = false
+	add_child(trait)
+	return trait
+
+
 # La direction (à plat) de « depart » vers « vise ».
 func _direction_entre(depart: Vector3, vise: Vector3) -> Vector3:
 	var direction := vise - depart
@@ -281,11 +353,30 @@ func _poser_fantome(lieu: Vector3, duree: float) -> void:
 	fantome.top_level = true
 	fantome.position = lieu + Vector3.UP * HAUTEUR_FANTOME / 2.0
 	add_child(fantome)
+	# Étape 261 : plus visible, et un cercle au sol qui se remplit jusqu'au moment de l'écho.
+	var cercle := _cercle_du_fantome(fantome, materiau)
 	var animation := fantome.create_tween()
-	animation.tween_property(materiau, "albedo_color:a", 0.35, 0.25)
+	animation.tween_property(materiau, "albedo_color:a", 0.6, 0.25)
+	animation.parallel().tween_property(cercle, "scale", Vector3.ONE, maxf(duree, 0.1))
 	animation.tween_interval(maxf(duree - 0.25, 0.0))
 	animation.tween_property(materiau, "albedo_color:a", 0.0, 0.4)
 	animation.tween_callback(fantome.queue_free)
+
+
+# Le cercle au pied de la silhouette de l'écho (même matériau : il apparaît et s'efface avec elle).
+func _cercle_du_fantome(fantome: MeshInstance3D, materiau: Material) -> MeshInstance3D:
+	var forme := CylinderMesh.new()
+	forme.top_radius = 1.1
+	forme.bottom_radius = 1.1
+	forme.height = 0.01
+	var cercle := MeshInstance3D.new()
+	cercle.mesh = forme
+	cercle.material_override = materiau
+	cercle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	cercle.position.y = 0.06 - HAUTEUR_FANTOME / 2.0
+	cercle.scale = Vector3(0.15, 1.0, 0.15)
+	fantome.add_child(cercle)
+	return cercle
 
 
 # --- Statues ---------------------------------------------------------------------------

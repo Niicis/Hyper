@@ -1306,6 +1306,12 @@ porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages 
   vers l'Écho (les dégâts du coup) ; la **Bourrasque** (toute attaque qui dissipe les projectiles) **renvoie** le disque
   vers lui, dégâts × 4 (coup du joueur : ses bonus comptent).
 
+- **Étape 261 (demande du 11/12/2026)** : dégâts × 2 (`facteur_degats` 2,4 au lieu de 1,2). Attaques plus lisibles :
+  toute la ligne des Dalles levées s'annonce d'un coup (cercles vides au bord lumineux, qui se remplissent l'un
+  après l'autre), couleur orange ; trait de visée au sol (de lui et de chaque statue vers le héros) pendant la
+  préparation des dalles et du disque ; disque plus gros, traînée bleue et marque au sol ; silhouette de l'écho
+  plus opaque, avec un cercle au sol qui se remplit jusqu'à l'écho.
+
 #### La Dame aux Cierges (Crypte, étape 252)
 - Dame en deuil (mage KayKit repeint `mage_cierges_texture.png`, × 1,45, sans chapeau ni bâton, un chandelier allumé
   à la main), **5 200 PV** (le Vampire : 5 616). Elle s'approche du héros (vitesse 2,6).

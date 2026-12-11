@@ -5761,3 +5761,31 @@ barre des boss en haut de l'écran)
 3. Arme de jet avec la spéciale Substitution : la lancer ; « Substitution » s'écrit au-dessus du héros.
 4. Les autres bonus (ex. Célérité) restent seulement dans les petits carrés à côté de la barre de vie.
 5. Le panneau du hub montre la mise à jour n° 50.
+
+## Étape 261 : l'Écho des Ruines, plus fort et plus lisible (11/12/2026)
+
+**Ce qu'on a fait**
+- Ses dégâts sont doublés (réglage « Facteur dégâts » de sa scène : 2,4 au lieu de 1,2).
+- Les Dalles levées : toute la ligne de cercles apparaît d'un coup, en orange, avec un bord lumineux ; chaque cercle
+  se remplit ensuite à son tour, puis la dalle jaillit.
+- Pendant qu'il prépare ses dalles ou son disque, un trait clignotant au sol montre la direction (de lui, et de
+  chacune de ses statues).
+- Le disque est plus gros, laisse une traînée et a une marque au sol sous lui (plus facile à suivre vu de haut).
+- La silhouette de l'écho est plus visible, et un cercle grandit à ses pieds jusqu'au moment où l'écho rejoue.
+
+**Notions apprises**
+- **Un réglage hérité** : `facteur_degats` est défini dans `Ennemi` ; chaque scène d'ennemi peut le changer pour
+  elle seule (comme M le Maudit à 2,4).
+- **Une variable `static` partagée** (`DalleLevee._formes_bord`) : une seule forme d'anneau pour toutes les dalles de
+  même taille, au lieu d'une par dalle (moins de travail pour le téléphone).
+- **`look_at()` et l'échelle** : on tourne une bande vers le héros avec `look_at`, puis on l'allonge avec son échelle
+  en Z (sa longueur).
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : menu des outils, faire apparaître « L'Écho des Ruines ».
+2. Pendant qu'il lève le bras : un trait orange clignote au sol vers le héros ; puis toute une ligne de cercles orange
+   apparaît, qui se remplissent l'un après l'autre.
+3. Son disque : plus gros, avec une traînée bleue et une tache bleue au sol sous lui.
+4. Après chaque attaque, sa silhouette bleue reste sur place, avec un cercle qui grandit à ses pieds : quand il est
+   plein, l'écho rejoue l'attaque.
+5. Ses coups font 2 fois plus mal qu'avant. Le panneau du hub montre la mise à jour n° 51.

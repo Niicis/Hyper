@@ -30,6 +30,9 @@ var rayon: float = 2.5
 var delai: float = 1.1
 ## Temps (s) avant que le disque n'apparaisse.
 var attente: float = 0.0
+## Vrai : le disque (vide) est déjà montré pendant l'attente, et se remplit ensuite (étape 261 :
+## toute la ligne des dalles de l'Écho des Ruines s'annonce d'un coup).
+var visible_pendant_attente: bool = false
 var couleur: Color = Color(1.0, 0.45, 0.1)
 ## Faut-il secouer l'écran au moment de la frappe ?
 var secousse: bool = true
@@ -58,8 +61,8 @@ func _ready() -> void:
 	disque = _creer_disque(0.03, materiau_disque)
 	remplissage = _creer_disque(0.05, materiau_remplissage)
 	remplissage.scale = Vector3(0.01, 1.0, 0.01)
-	# Caché tant que l'attente n'est pas finie.
-	visible = attente <= 0.0
+	# Caché tant que l'attente n'est pas finie (sauf « visible_pendant_attente »).
+	visible = attente <= 0.0 or visible_pendant_attente
 
 
 func _physics_process(delta: float) -> void:

@@ -6159,3 +6159,33 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    110). Prendre des cartes neutres pour monter le niveau : les épées suivantes frappent plus fort.
 3. En partie, la carte n'apparaît qu'au niveau neutre 20 avec l'Épée de Damoclès.
 4. Le panneau du hub montre la mise à jour n° 66.
+
+## Étape 277 : la carte Buddy Puissance 2 (11/12/2026)
+
+**Ce qu'on a fait**
+- Nouvelle carte NEUTRE 🪓 **Buddy Puissance 2** (`donnees/bonus/buddy_puissance_2.tres`) : proposée au **niveau
+  neutre 28** (le dernier niveau de Buddy), seulement si Buddy a évolué en **Puissance**.
+- Buddy fait **2 fois plus de dégâts** : ses coups, son tournoiement et ses épées de Damoclès. (Les cartes Complicité
+  et l'objet Os du compagnon renforcent maintenant aussi son tournoiement et ses épées.)
+- **La Ruée** (`acteurs/allies/ruee_buddy.gd`, `RueeBuddy`) : toutes les 20 s, quand un ennemi est à moins de 5 m,
+  Buddy crie « Ruée ! » et fonce tout droit sur 5 m en 0,3 s. Il **traverse** les ennemis (on retire un moment les
+  collisions entre eux) et inflige **400 dégâts** à chacun quand il passe. Il s'arrête avant un mur.
+
+**Notions apprises**
+- **Un rayon (raycast)** : `intersect_ray` demande au moteur physique « qu'est-ce qui est touché entre ces deux
+  points ? ». On s'en sert pour arrêter la ruée avant un mur.
+- **Les exceptions de collision** : `add_collision_exception_with(ennemi)` laisse deux corps se traverser, puis
+  `remove_collision_exception_with` les rend solides à nouveau.
+- **Le produit scalaire** (`dot`) : il dit « de combien un point est devant moi » le long d'une direction. On l'utilise
+  pour savoir si un ennemi est dans le couloir de la ruée, et s'il est déjà dépassé.
+- **`RefCounted`** : un petit objet en mémoire, sans nœud dans la scène, gardé par `PouvoirsBuddy`.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull**, puis le rouvrir (nouvelles classes).
+2. Salle d'essai, menu des outils : prendre **Buddy !**, puis **Buddy Puissance**, puis **Buddy Puissance 2**
+   (monter le niveau neutre à 28 avec des cartes neutres pour voir son 3e coup).
+3. Faire apparaître des ennemis : quand l'un d'eux est près de Buddy, il crie « Ruée ! », fonce et traverse ceux qui
+   sont devant lui (chiffres de 400). Pas d'autre ruée pendant 20 s.
+4. Près d'un mur : il s'arrête avant le mur, sans le traverser.
+5. Les chiffres de ses coups et de son tournoiement sont 2 fois plus grands qu'avant la carte.
+6. Le panneau du hub montre la mise à jour n° 67.

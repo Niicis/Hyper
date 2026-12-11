@@ -81,10 +81,11 @@ func part_de_vie(part: float, niveau: int) -> float:
 	return resultat
 
 
-# L'attaque en plus de Buddy donnée par la carte « Complicité » (étape 270 ; 1 sans elle) et
-# par l'objet Os du compagnon (étape 275).
+# L'attaque en plus de Buddy donnée par la carte « Complicité » (étape 270 ; 1 sans elle), par
+# l'objet Os du compagnon (étape 275) et par la carte Buddy Puissance 2 (étape 277 : × 2).
 func force(joueur: Joueur) -> float:
-	return AmeliorationForceBuddy.facteur(joueur) * renfort(joueur)
+	var facteur := AmeliorationForceBuddy.facteur(joueur) * renfort(joueur)
+	return facteur * AmeliorationRueeBuddy.facteur(joueur)
 
 
 # Le renfort des invocations (objet Os du compagnon, étape 275 : × 1,2 ; 1 sans lui), pour

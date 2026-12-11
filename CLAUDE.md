@@ -333,6 +333,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `AmeliorationSoinBuddy` (`donnees/bonus/soins_partages.tres`, crochet `quand_soigne` → `Buddy.soigner()`, 25 %).
   Étape 270 : carte « Complicité » = `AmeliorationForceBuddy` (`donnees/bonus/complicite.tres`, niveau neutre 25,
   static `facteur(joueur)` = 1 + 0,5 % × niveau neutre), lue par `Buddy.facteur_degats()` via `AmeliorationBuddy.force()`.
+  Étape 277 : carte « Buddy Puissance 2 » = `AmeliorationRueeBuddy` (`donnees/bonus/buddy_puissance_2.tres`, après
+  `buddy_puissance.tres` + niveau neutre 28 ; static `de(joueur)`, `facteur(joueur)` = × 2 dans `force()`) ; ruée =
+  `RueeBuddy` (`acteurs/allies/ruee_buddy.gd`, RefCounted gardé par `PouvoirsBuddy.ruee` : `peut_foncer()`, `commencer()`
+  → état POUVOIR, `avancer()` appelé par `PouvoirsBuddy.tournoyer()`, exceptions de collision, `annuler()` si l'état change).
+  `AmeliorationBuddy.force()` (Complicité × Os du compagnon × Puissance 2) s'applique aussi au tournoiement et aux épées
+  de Damoclès de Buddy (`PouvoirsBuddy`).
   Étape 265 : modèle de Buddy selon la tenue : `Tenue.modeles_buddy` (un par niveau de Buddy, vide = normal ; Ninja =
   3 grenouilles `donnees/modeles/grenouille_{verte,orange,rouge}.tres`, faites par `outils/modeles/construire_grenouilles.py`
   sur le squelette du chevalier) ; `TenueBuddy` (`acteurs/allies/tenue_buddy.gd`, static : `fiche(buddy)` passe avant

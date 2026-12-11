@@ -456,3 +456,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Fluidité de la Dame aux Cierges (étape 268)** : on ne peut pas mesurer les images par seconde dans le conteneur.
   Si le combat rame encore sur téléphone, essayer l'option « Lumières des torches » (décochée = aucune vraie lampe),
   et noter à quel moment ça rame (tout le combat ? la Danse des flammes ? la Pluie de cire ?).
+- **Fluidité (étape 273)** : impossible de mesurer les images par seconde dans le conteneur. À vérifier sur
+  téléphone avec le compteur : salle de la Loterie, hub, retour de Buddy, épée de Damoclès, beaucoup d'effets.
+  Pistes encore possibles : flammes du décor (`LueurDecor` : 2 dessins et un `_process` par flamme), modèles des
+  PNJ du hub (chacun avec son contour), nombre d'effets permis (`EffetPonctuel.NOMBRE_MAX` = 14 : baisser si besoin).
+- **Coup critique (proposé à l'étape 273, « plus tard »)** : nouvelle statistique « chance de critique » (coup
+  × 1,5). Idées : Fouet de l'Osa = +20 % de chance de critique pendant le bonus ; 2 objets : +10 % de chance de
+  critique ; un critique pose +1 cumul de l'élément du coup. À décider ensemble au moment du peaufinage.

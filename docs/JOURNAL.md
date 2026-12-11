@@ -6053,3 +6053,38 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 5. Un objet « 🗝 ??? » (exploit pas réussi) ne peut pas être retiré.
 6. « Terminé » ferme la liste ; la sélection est gardée (rouvrir pour vérifier).
 7. Le panneau du hub montre la mise à jour n° 62.
+
+## Étape 273 : un jeu plus fluide (11/12/2026)
+
+**Ce qu'on a fait**
+- **Roue de la Loterie** : avant, chaque part, chaque séparation et chaque texte (avec son contour) était un objet
+  dessiné à part (une cinquantaine de « dessins »). Maintenant la face de la roue est **une seule image**, peinte une
+  fois au début (`FaceRoue`), et les 14 ampoules sont 2 groupes (`MultiMeshInstance3D`).
+- **Retour de Buddy** : après un K.O., le jeu recréait tout son modèle 3D (chargement + copie des matériaux), d'où
+  l'à-coup de 150 ms au « Buddy est de retour ! ». Maintenant il **relève le même modèle** (`ModeleAnime.ranimer`).
+- **Épée de Damoclès** : chaque épée fabriquait 10 formes et 5 matériaux. Maintenant les formes sont faites **une
+  seule fois** et partagées par toutes les épées (6 dessins au lieu de 10).
+- **Beaucoup d'effets en même temps** : au plus **14 effets de sort** à l'écran ; au-delà, l'effet en plus n'est pas
+  montré (les dégâts, eux, sont toujours faits). Le flash, l'onde et la lueur des effets partagent leurs formes.
+- **Ombres** : les particules et les textes 3D ne font plus d'ombre ; au hub, les ombres s'arrêtent à 40 m
+  (comme en partie).
+
+**Notions apprises**
+- **Un « dessin » (draw call)** : chaque objet visible demande au processeur graphique un travail à part. Sur
+  téléphone, c'est souvent le nombre de dessins qui ralentit, plus que la taille des objets. Le compteur d'images
+  affiche ce nombre (« dessins »).
+- **Peindre une image une seule fois** : un `SubViewport` en mode `UPDATE_ONCE` dessine son contenu (ici avec
+  `_draw()`, des polygones et du texte) puis garde le résultat comme une texture, qu'on colle sur un disque.
+- **MultiMesh** : beaucoup de copies d'une même forme en un seul dessin.
+- **`static var`** : une variable partagée par toutes les instances d'un script (les formes de l'épée).
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull**, puis le rouvrir (nouvelle classe `FaceRoue`).
+2. Afficher le compteur d'images (s'il n'est pas affiché : menu Pause > Options).
+3. **Loterie** : en partie, aller jusqu'à la salle de la Loterie (dernière porte avant le boss) ; la roue doit
+   montrer les mêmes parts, emojis et noms qu'avant, les ampoules clignoter, et la roue tourner. Comparer les
+   « dessins » et les images par seconde avec la photo d'avant (23 images/s, 366 dessins).
+4. **Buddy** : avec Buddy, le laisser tomber K.O. ; à son retour, il se relève sans figer le jeu.
+5. **Damoclès** : prendre l'Épée de Damoclès (salle d'essai, menu des outils) : les épées tombent comme avant.
+6. **Effets** : dans la salle d'essai, lancer beaucoup de sorts sur un groupe d'ennemis : le jeu doit moins ramer.
+7. Le panneau du hub montre la mise à jour n° 63.

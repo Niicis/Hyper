@@ -315,6 +315,22 @@ func mourir() -> void:
 	est_mort = true
 
 
+# Le personnage revient (ex. Buddy après un K.O., étape 273) : on GARDE ce modèle s'il a la
+# même fiche, et il se relève (animation de repos). Refaire un modèle tout neuf coûte cher
+# (une chute d'images). Renvoie faux s'il faut un modèle neuf (autre fiche) : celui-ci est retiré.
+func ranimer(fiche: DescriptionModele) -> bool:
+	if fiche != description:
+		queue_free()
+		return false
+	est_mort = false
+	action = ""
+	temps_action = 0.0
+	pivoter_en_avant(0.0, 0.0)
+	if lecteur != null:
+		_jouer(description.anim_repos, 1.0)
+	return true
+
+
 # Pose un voile de cette couleur par-dessus le modèle. Son alpha règle sa force
 # (0 = aucun voile). Ex. Color(1, 0, 0, 0.5) : rouge à moitié.
 func voiler(couleur: Color) -> void:

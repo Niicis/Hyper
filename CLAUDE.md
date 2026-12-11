@@ -114,6 +114,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `partie._proposer_loterie()` (dernière porte, seule porte au dernier choix avant le boss) ; stand
   `acteurs/pnj/loterie.tscn` (`loterie.gd` : lots, forain = `donnees/modeles/forain.tres`) + `RoueLoterie`
   (`roue_loterie.gd`, construite en code : `remplir(lots)`, `tourner(index)` → signal `arretee`, `disparaitre()`).
+  Étape 273 : face de la roue = UNE image (`FaceRoue extends Control`, `acteurs/pnj/face_roue.gd`, `FaceRoue.creer(disque,
+  lots, rayon)` : SubViewport `UPDATE_ONCE` dessiné par `_draw()`, posé sur un disque) ; ampoules = 2 MultiMesh.
   Lots de l'étape 213 : Super bingo (`Hud.offrir_bonus_general(nombre, titre)`), boutique pour la partie
   (`Joueur.relances_boutique`, `Joueur.facteur_prix_boutique`, prix via `Hud._prix_boutique()`,
   `Hud.ouvrir_boutique(offres, catalogue)` : la relance remplit la liste du marchand).
@@ -363,7 +365,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `AmeliorationUtilisationSort` (Focus), objet `ObjetVieMax` (Larme d'ondine),
   `AmeliorationSoifDeSang` (coups de l'arme comptés par `set_meta` sur le joueur, soin tous les 3),
   `AmeliorationDamocles` (compte les coups de l'arme par ennemi via `set_meta`, pose `EpeeDamocles`,
-  effet fait en code dans `acteurs/effets/epee_damocles.gd`, coup à partie -1).
+  effet fait en code dans `acteurs/effets/epee_damocles.gd`, coup à partie -1 ; étape 273 : formes `static`
+  `_formes` / `_materiaux` partagées par toutes les épées, 6 dessins par épée).
 - Crochet `quand_cumuls_max(joueur, ennemi, statut)` (appelé par `Statuts.appliquer` quand un malus du
   joueur VIENT d'atteindre son maximum ; poser d'autres statuts via `call_deferred`) : `AmeliorationCombustion`,
   `AmeliorationReactionChaine`. Réaction : `ReactionElementaire.delai_par_ennemi` (Tempête de fuego 10 s, meta sur l'ennemi).
@@ -712,7 +715,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   pendant le jeu, `echelle`, `objets_caches`, `objets_des_armes`, noms d'animations, `moment_du_coup`).
   `ModeleAnime.creer(parent, fiche)` (null si pas de fichier : garder la capsule) : `mettre_a_jour(delta,
   vitesse)`, `jouer_action(nom, duree, prioritaire)`, `jouer_attaque(attaque, vitesse_attaque)`,
-  `mourir()`, `voiler(couleur)` (material_overlay), `montrer_objets(identifiant_arme)`.
+  `mourir()`, `voiler(couleur)` (material_overlay), `montrer_objets(identifiant_arme)`, `ranimer(fiche)` (étape 273 :
+  relève le MÊME modèle au lieu d'en recréer un, faux = fiche différente, modèle libéré ; retour de Buddy).
   `objets_des_armes` accepte aussi un chemin de scène `res://...` (étape 242 : `modeles/armes/kunai_en_main.tscn`),
   accrochée à la main droite au 1er besoin par `ModeleAnime._montrer_objet_en_main()` (`objets_en_main`).
   `DescriptionModele.texture` : autre image des couleurs (modèle repeint, ex. Frère de sang =
@@ -833,6 +837,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   pas de `GeometryInstance3D.transparency` (ignorée) : un matériau par forme dont on anime l'alpha.
   Un CPUParticles3D émet DÈS son entrée dans l'arbre (et à `emitting = true`, `restart()`) : placer le
   nœud AVANT `add_child` (`top_level` + `position`).
+  Étape 273 : au plus `EffetPonctuel.NOMBRE_MAX` (14) effets à la fois (`nombre_actifs` ; au-delà `creer()` renvoie
+  null : ne jamais compter sur son retour) ; flash, onde et lueur = formes partagées (`_forme_partagee()`).
+  `GardeMateriaux` coupe l'ombre de tout `CPUParticles3D` et `Label3D` ajouté (ils n'en ont pas besoin).
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
 - Coup débloqué : `interface/notification_nouveaute.gd` (nœud du HUD, en haut à droite, écoute

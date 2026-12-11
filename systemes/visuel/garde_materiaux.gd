@@ -247,6 +247,10 @@ func _poser_formes(groupe: Node3D, carre: QuadMesh, materiau: Material) -> void:
 func _quand_noeud_ajoute(noeud: Node) -> void:
 	if not noeud is GeometryInstance3D:
 		return
+	# Étape 273 (fluidité) : les particules et les textes 3D ne font pas d'ombre (une ombre =
+	# un dessin de plus par image, pour chaque effet ; on ne la voyait presque pas).
+	if noeud is CPUParticles3D or noeud is Label3D:
+		(noeud as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# Le premier de l'image : on prévoit l'examen pour la fin de l'image.
 	if a_examiner.is_empty():
 		_examiner.call_deferred()

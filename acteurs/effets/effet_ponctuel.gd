@@ -11,6 +11,16 @@ extends Node3D
 
 # Hauteur (m) des dessins posés au sol (juste au-dessus des dalles).
 const HAUTEUR_SOL: float = 0.06
+# Le plus d'effets montrés à la fois (étape 273) : quand beaucoup d'effets arrivent en même
+# temps (gros combat, beaucoup de bonus), les suivants ne sont pas montrés. Ils ne font que
+# décorer, et trop de particules d'un coup font chuter les images sur téléphone.
+const NOMBRE_MAX: int = 14
+
+# Le nombre d'effets en ce moment (étape 273, voir NOMBRE_MAX).
+static var nombre_actifs: int = 0
+# Les formes des dessins (carré, plaque de l'onde, plaque de la lueur), faites une seule fois
+# et partagées par tous les effets (chacun les agrandit à sa taille).
+static var _formes: Dictionary = {}
 
 ## Durée de l'effet (s) : il disparaît ensuite (ses particules doivent avoir fini avant).
 @export var duree: float = 1.0
@@ -52,6 +62,8 @@ static func creer(
 ) -> EffetPonctuel:
 	if scene == null or parent == null or not parent.is_inside_tree():
 		return null
+	if nombre_actifs >= NOMBRE_MAX:
+		return null
 	var noeud := scene.instantiate()
 	var effet := noeud as EffetPonctuel
 	if effet == null:
@@ -65,6 +77,14 @@ static func creer(
 	effet.position = lieu
 	parent.add_child(effet)
 	return effet
+
+
+func _enter_tree() -> void:
+	nombre_actifs += 1
+
+
+func _exit_tree() -> void:
+	nombre_actifs -= 1
 
 
 func _ready() -> void:
@@ -102,7 +122,9 @@ func _lancer_particules(particules: CPUParticles3D, facteur: float) -> void:
 # L'éclair de lumière : une boule lumineuse face à la caméra, qui grossit en s'effaçant.
 # Elle passe devant le reste (comme un éblouissement).
 func _eclair_de_lumiere() -> void:
-	var flash := _forme(QuadMesh.new(), MateriauxEffets.image_ronde(), _teinter(couleur_flash))
+	var flash := _forme(
+		_forme_partagee(&"carre"), MateriauxEffets.image_ronde(), _teinter(couleur_flash)
+	)
 	var materiau := flash.material_override as StandardMaterial3D
 	materiau.no_depth_test = true
 	flash.position.y = hauteur_flash
@@ -117,9 +139,9 @@ func _eclair_de_lumiere() -> void:
 # L'onde : un anneau de lumière posé au sol, qui s'élargit jusqu'à la taille de l'effet
 # (pour une explosion : jusqu'au bord de la zone touchée).
 func _onde() -> void:
-	var plaque := PlaneMesh.new()
-	plaque.size = Vector2.ONE * 2.0 / MateriauxEffets.PLACE_ANNEAU
-	var onde := _forme(plaque, MateriauxEffets.image_anneau(), _teinter(couleur_onde))
+	var onde := _forme(
+		_forme_partagee(&"onde"), MateriauxEffets.image_anneau(), _teinter(couleur_onde)
+	)
 	onde.position.y = HAUTEUR_SOL - position.y
 	onde.scale = Vector3.ONE * taille * 0.15
 	var animation := onde.create_tween().set_parallel(true)
@@ -131,9 +153,9 @@ func _onde() -> void:
 
 # La lueur : une tache de lumière ronde au sol, qui s'efface (le sol éclairé par l'effet).
 func _lueur() -> void:
-	var plaque := PlaneMesh.new()
-	plaque.size = Vector2.ONE * 2.0
-	var lueur := _forme(plaque, MateriauxEffets.image_ronde(), _teinter(couleur_lueur))
+	var lueur := _forme(
+		_forme_partagee(&"lueur"), MateriauxEffets.image_ronde(), _teinter(couleur_lueur)
+	)
 	lueur.position.y = HAUTEUR_SOL + 0.01 - position.y
 	lueur.scale = Vector3.ONE * taille * part_lueur
 	var animation := lueur.create_tween()
@@ -151,6 +173,20 @@ func _forme(forme: PrimitiveMesh, image: Texture2D, couleur: Color) -> MeshInsta
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(instance)
 	return instance
+
+
+# Une forme partagée par tous les effets (faite la première fois) : le carré qui regarde la
+# caméra (« carre »), la plaque de l'onde (« onde ») ou celle de la lueur (« lueur »).
+static func _forme_partagee(nom: StringName) -> PrimitiveMesh:
+	if not _formes.has(nom):
+		if nom == &"carre":
+			_formes[nom] = QuadMesh.new()
+		else:
+			var plaque := PlaneMesh.new()
+			var cote := 2.0 / MateriauxEffets.PLACE_ANNEAU if nom == &"onde" else 2.0
+			plaque.size = Vector2.ONE * cote
+			_formes[nom] = plaque
+	return _formes[nom] as PrimitiveMesh
 
 
 # Une couleur de la scène, prise dans la teinte de l'effet (si l'effet en a une).

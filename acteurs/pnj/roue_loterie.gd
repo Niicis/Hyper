@@ -153,80 +153,38 @@ func _construire_support() -> void:
 	_forme(self, axe, COULEUR_OR, Vector3(0.0, HAUTEUR_CENTRE, -0.1), Vector3(PI / 2.0, 0.0, 0.0))
 
 
-# Les parts colorées (une forme faite de triangles, couleur par sommet), leurs séparations
-# dorées, et pour chaque part son emoji (au bord) et son texte (plus près du centre).
+# Les parts colorées, leurs séparations dorées, et pour chaque part son emoji (au bord) et son
+# texte (plus près du centre) : dessinés une seule fois dans une image (étape 273, voir FaceRoue).
 func _construire_parts(lots: Array[Dictionary]) -> void:
-	var part := TAU / nombre_lots
-	var outil := SurfaceTool.new()
-	outil.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var pas := 10
-	for i in nombre_lots:
-		var couleur: Color = lots[i]["couleur"]
-		for k in pas:
-			var a := i * part + k * part / pas
-			var b := a + part / pas
-			# Trois sommets : le centre, puis deux points du bord (sens des aiguilles d'une montre).
-			for angle: float in [-1.0, a, b]:
-				outil.set_color(couleur)
-				outil.set_normal(Vector3.BACK)
-				if angle < 0.0:
-					outil.add_vertex(Vector3(0.0, 0.0, 0.09))
-				else:
-					outil.add_vertex(Vector3(sin(angle), cos(angle), 0.0) * (RAYON - 0.04) \
-						+ Vector3(0.0, 0.0, 0.09))
-	var materiau := StandardMaterial3D.new()
-	materiau.vertex_color_use_as_albedo = true
-	materiau.cull_mode = BaseMaterial3D.CULL_DISABLED
-	StyleToon.rendre_toon(materiau)
-	var parts := MeshInstance3D.new()
-	parts.mesh = outil.commit()
-	parts.material_override = materiau
-	disque.add_child(parts)
-	var separation := BoxMesh.new()
-	separation.size = Vector3(0.05, RAYON - 0.2, 0.04)
-	for i in nombre_lots:
-		var angle := i * part
-		var direction := Vector3(sin(angle), cos(angle), 0.0)
-		var forme := _forme(disque, separation, COULEUR_OR, direction * (RAYON + 0.2) / 2.0 \
-			+ Vector3(0.0, 0.0, 0.11), Vector3(0.0, 0.0, -angle), false)
-		forme.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var milieu := angle + part / 2.0
-		var dehors := Vector3(sin(milieu), cos(milieu), 0.0)
-		_etiquette(lots[i]["icone"], 56, dehors * 1.12, milieu)
-		# Plus de 8 lots : les parts sont plus étroites, le texte un peu plus petit.
-		var taille_texte := roundi(28.0 * minf(1.0, 8.0 / nombre_lots))
-		_etiquette(lots[i]["texte"], taille_texte, dehors * 0.72, milieu)
+	FaceRoue.creer(disque, lots, RAYON)
 
 
-# Un texte posé sur la roue : son « haut » regarde vers le bord (comme sur une vraie roue).
-func _etiquette(texte: String, taille: int, lieu: Vector3, angle: float) -> void:
-	var etiquette := Label3D.new()
-	etiquette.text = texte
-	etiquette.font_size = taille
-	etiquette.pixel_size = 0.006
-	etiquette.outline_size = 10
-	etiquette.outline_modulate = Color(0.12, 0.05, 0.08)
-	etiquette.position = lieu + Vector3(0.0, 0.0, 0.13)
-	etiquette.rotation.z = -angle
-	disque.add_child(etiquette)
-
-
-# Les ampoules tout autour de la roue, une sur deux de chaque couleur.
+# Les ampoules tout autour de la roue, une sur deux de chaque couleur. Étape 273 : chaque
+# couleur est UN seul dessin (MultiMesh : la même boule répétée), au lieu d'un par ampoule.
 func _construire_ampoules() -> void:
 	ampoules_a = _materiau_ampoule(COULEUR_AMPOULE)
 	ampoules_b = _materiau_ampoule(COULEUR_AMPOULE_ETEINTE)
 	var boule := SphereMesh.new()
 	boule.radius = 0.07
 	boule.height = 0.14
-	for i in NOMBRE_AMPOULES:
-		var angle := TAU * i / NOMBRE_AMPOULES
-		var ampoule := MeshInstance3D.new()
-		ampoule.mesh = boule
-		ampoule.material_override = ampoules_a if i % 2 == 0 else ampoules_b
-		ampoule.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		ampoule.position = Vector3(sin(angle), cos(angle), 0.0) * (RAYON + 0.02) \
-			+ Vector3(0.0, 0.0, 0.14)
-		disque.add_child(ampoule)
+	boule.radial_segments = 12
+	boule.rings = 6
+	for groupe in 2:
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.mesh = boule
+		multi.instance_count = roundi(NOMBRE_AMPOULES / 2.0)
+		for k in multi.instance_count:
+			# Les ampoules paires (groupe 0) et impaires (groupe 1), en alternance.
+			var angle := TAU * (2 * k + groupe) / NOMBRE_AMPOULES
+			var lieu := Vector3(sin(angle), cos(angle), 0.0) * (RAYON + 0.02) \
+				+ Vector3(0.0, 0.0, 0.14)
+			multi.set_instance_transform(k, Transform3D(Basis.IDENTITY, lieu))
+		var ampoules := MultiMeshInstance3D.new()
+		ampoules.multimesh = multi
+		ampoules.material_override = ampoules_a if groupe == 0 else ampoules_b
+		ampoules.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		disque.add_child(ampoules)
 
 
 # Une ampoule brille toute seule (« unshaded » : ni ombre ni lumière).

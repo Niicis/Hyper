@@ -264,7 +264,7 @@ func _attendre_retour(delta: float) -> void:
 		_revenir()
 
 
-# Il revient à côté du joueur, avec toute sa vie (un modèle tout neuf : l'ancien est tombé).
+# Il revient à côté du joueur, avec toute sa vie ; il se relève (même modèle, étape 273).
 func _revenir() -> void:
 	vie = vie_max
 	_changer_etat(Etat.SUIVRE)
@@ -273,9 +273,8 @@ func _revenir() -> void:
 	salle_connue = get_tree().get_first_node_in_group(Salle.GROUPE)
 	global_position = _place_pres_du_joueur()
 	reset_physics_interpolation()
-	if modele_anime != null:
-		modele_anime.queue_free()
-	_creer_le_modele()
+	if modele_anime == null or not modele_anime.ranimer(_fiche_modele()):
+		_creer_le_modele()
 	pivot.visible = true
 	pivot.scale = Vector3.ONE * _taille()
 	barre.visible = true

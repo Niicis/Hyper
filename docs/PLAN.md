@@ -203,6 +203,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     Tempête de fuego proposée seule, vie des boss de monde +20 %).
   - [x] Étape 256 : cérémonie des meilleurs en 20 s, avec suspense (pseudos qui défilent, « Et le MVP est... »,
     projecteurs qui cherchent), MVP plus loin, bouton « Passer » en haut.
+  - [x] Étape 257 : plantages après le monde 3 : traversée des 4 mondes dans la vérification GitHub (mémoire stable,
+    pas de fuite), 2e ligne du compteur d'images (nœuds, dessins, mémoire vidéo), lumières de la Dame aux Cierges
+    liées à l'option « Lumières des torches ».
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

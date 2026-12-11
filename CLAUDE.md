@@ -254,6 +254,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Jeu._ready()`) ajoute `systemes/verification/verifier_decor.gd` (lignes « VERIF » du journal GitHub),
   lancée avec l'éditeur PUIS avec la version publiée de Godot sur le `.pck` exporté. La version publiée
   n'écrit PAS les erreurs de script (la fonction s'arrête et renvoie null) ; `outils/` n'est pas exporté.
+  Étape 257 : `_traverser_les_mondes()` (entrée + `SALLES_PAR_MONDE` salles de chaque monde, via `partie._entrer_dans_monde`
+  / `_changer_de_salle`) écrit des lignes « VERIF mémoire » (objets, nœuds, orphelins, ressources, groupes, classes
+  les plus nombreuses) : une fuite = un nombre qui monte de salle en salle. `CompteurImages` : 2e ligne (nœuds,
+  dessins, mémoire vidéo).
 - Téléphone tenu DEBOUT (portrait). Autoload `Ecran` (`systemes/ecran.gd`) : `Ecran.tactile`,
   `Ecran.portrait`, `Ecran.est_etroit()`, `Ecran.largeur()`, signal `disposition_changee`. Il règle
   `content_scale_size` (540 au tactile, 720 sinon, sur le petit côté). Tout menu doit tenir sur un écran

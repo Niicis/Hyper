@@ -5657,3 +5657,32 @@ barre des boss en haut de l'écran)
    arrivée : son nom, un flash blanc, les confettis.
 4. Le bouton « Passer » (en haut à droite) ramène au hub tout de suite. Sans le toucher, retour au hub après 20 s.
 5. Le panneau du hub montre la mise à jour n° 46.
+
+## Étape 257 : chercher la cause des plantages (11/12/2026)
+
+**Ce qu'on a fait**
+- La vérification automatique de GitHub **traverse les 4 mondes** comme en jouant (héros invincible) : l'entrée,
+  3 salles et la salle du boss de chaque monde. À chaque salle, elle écrit une ligne « VERIF mémoire » : objets,
+  nœuds, ressources, mémoire, ennemis, et les sortes de nœuds les plus nombreuses.
+- Résultat : **pas de fuite**. Dans une salle vide, on retrouve ~520 nœuds et ~5 400 objets, du monde 1 au monde 4 ;
+  la mémoire passe de 198 à 203 Mo (les modèles des nouveaux mondes), sans monter de salle en salle.
+- Le compteur d'images (Pause > Options) a une **2e ligne** : nœuds, dessins par image, mémoire vidéo.
+- Les lumières de la Dame aux Cierges suivent l'option « Lumières des torches ».
+
+**Notions apprises**
+- **Une fuite de mémoire** : des objets créés et jamais libérés. Elle se voit comme un nombre qui **monte sans jamais
+  redescendre** quand on refait la même chose (ici : changer de salle).
+- **`Performance.get_monitor()`** : les compteurs du moteur (objets, nœuds, ressources, mémoire, dessins par image,
+  mémoire vidéo). La version publiée ne compte pas la mémoire (elle affiche 0).
+- **Un nœud orphelin** : un nœud créé mais jamais ajouté à l'arbre (ni libéré) : il reste en mémoire pour rien.
+  Ici : 0.
+- **« draw call » (dessin)** : chaque objet visible demande au moins un dessin à la carte graphique ; sur téléphone,
+  c'est souvent ce nombre qui fait ramer.
+
+**Comment tester (éditeur Godot)**
+1. Pause > Options : cocher « Images par seconde ». En haut à gauche : la ligne habituelle, puis « … nœuds · …
+   dessins · … Mo vidéo ».
+2. Changer plusieurs fois de salle : le nombre de nœuds monte pendant les combats puis redescend.
+3. Sur le téléphone, si le jeu plante : refaire la partie avec le compteur affiché, et faire une capture d'écran
+   peu avant (surtout pendant un boss).
+4. Le panneau du hub montre la mise à jour n° 47.

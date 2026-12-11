@@ -206,7 +206,8 @@ func _s_enerver() -> void:
 	for cierge in cierges:
 		if is_instance_valid(cierge):
 			cierge.eteindre(true)
-	lueur.visible = true
+	# (Ses lumières suivent l'option « Lumières des torches » : décochée, le jeu est plus léger.)
+	lueur.visible = Options.lumieres_torches
 	cercle_lueur.visible = true
 	ChiffreDegats.afficher_texte(self, "Plus de lumière !", COULEUR_LUEUR)
 
@@ -591,6 +592,7 @@ func _creer_la_forme_de_flamme() -> void:
 	lumiere.light_energy = 2.0
 	lumiere.omni_range = 4.0
 	lumiere.position.y = 1.2
+	lumiere.visible = Options.lumieres_torches
 	forme_flamme.add_child(lumiere)
 
 
@@ -636,4 +638,5 @@ func _allumer_son_chandelier() -> void:
 	lumiere.light_color = Color(1.0, 0.72, 0.4)
 	lumiere.light_energy = 0.9
 	lumiere.omni_range = 2.5
+	lumiere.visible = Options.lumieres_torches
 	repere.add_child(lumiere)

@@ -462,7 +462,7 @@ text = "Images par seconde"
 layout_mode = 2
 theme_type_variation = &"Explication"
 theme_override_font_sizes/font_size = 15
-text = "Affiche en haut à gauche le nombre d'images par seconde et la plus longue image (en millisecondes). Au-dessus de 50 ms (rouge), on sent un à-coup."
+text = "Affiche en haut à gauche les images par seconde et la plus longue image (au-dessus de 50 ms, en rouge : un à-coup), puis les nœuds du jeu, les dessins par image et la mémoire vidéo (utile si le jeu plante)."
 autowrap_mode = 3
 
 [node name="Image" type="VBoxContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]

@@ -228,7 +228,7 @@ script = ExtResource("2_entree")
 categorie = "Personnages du hub"
 titre = "Le voyageur D.D"
 icone = "🎒"
-texte = "Retire jusqu'à 5 objets de tes parties : on ne les trouve plus nulle part. Les objets encore à découvrir restent des « ??? »."
+texte = "Retire jusqu'à 5 objets de tes parties : on ne les trouve plus nulle part. Ses objets sont rangés par élément, comme dans le trésor de Midas : touche une carte pour retirer l'objet, encore une fois pour le remettre. Les objets encore à découvrir restent des « ??? »."
 
 [sub_resource type="Resource" id="Entree_30"]
 script = ExtResource("2_entree")

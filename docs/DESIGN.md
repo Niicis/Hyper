@@ -443,6 +443,10 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   « 🗝 ??? » (ni nom ni famille) et ne peut pas être retiré ; un objet dont l'exploit est réussi mais pas
   encore acheté montre son nom avec « (à débloquer chez la Collectionneuse) ». Ordre : objets débloqués,
   puis à acheter, puis les « ??? ».
+  **Étape 272 (11/12/2026)** : même présentation que le **trésor de Midas** : cartes rangées par **élément**,
+  pastilles en haut pour n'en voir qu'un, mystères à part (« 🗝 Mystères », à la fin). Toucher une carte retire
+  l'objet (cadre lumineux, « ✖ RETIRÉ »), la toucher encore le remet ; compte « Retirés : n / 5 » sous le titre ;
+  bouton « Terminé » (ou Échap). Plus de boîte de dialogue.
 - **Zango le Dozo** (capsule verte, un livre) tient le **bestiaire** : tous les ennemis, avec leurs **PV**
   et l'**expérience** qu'ils rapportent, classés par **monde** (ennemis des salles, mini-boss, boss, et les
   créatures qu'ils invoquent), plus une page **« Partout »** (M le Maudit). Les PV affichés tiennent compte du

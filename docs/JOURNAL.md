@@ -6027,3 +6027,29 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 3. Prendre l'objet **Sablier complice** dans le menu des outils, relancer le sort : 10,5 s, pour toi et pour Buddy.
 4. Avec Buddy évolué en Agilité (il lance aussi le Fouet), son bonus dure aussi 50 % de plus.
 5. Le panneau du hub montre la mise à jour n° 61.
+
+## Étape 272 : le Voyageur D.D présenté comme le trésor de Midas (11/12/2026)
+
+**Ce qu'on a fait**
+- Le Voyageur D.D n'utilise plus une boîte de dialogue avec une longue liste de boutons : il ouvre une
+  **ListeVoyageur** (`interface/liste_voyageur.gd`), la même présentation que le trésor de Midas : cartes rangées par
+  élément, pastilles en haut pour filtrer, objets encore mystérieux à part, à la fin (« 🗝 Mystères »).
+- Toucher une carte **retire** l'objet (cadre lumineux, « ✖ RETIRÉ ») ; la toucher encore le **remet**. Sous le
+  titre : « Retirés : n / 5 ». Bouton « Terminé » (ou Échap) pour fermer.
+- `ListeMidas` a reçu deux petits « crochets » (`_avant_dans_la_liste`, `_texte_du_sous_titre`) pour que
+  `ListeVoyageur` puisse changer l'ordre et le texte sans recopier le reste.
+
+**Notions apprises**
+- **L'héritage pour réutiliser un écran** : `class_name ListeVoyageur extends ListeMidas`. La classe fille garde tout
+  (panneau, pastilles, défilement) et ne **remplace** que quelques fonctions (`_creer_carte`, `_famille_de`...).
+  Dans une fonction remplacée, `super(...)` appelle la version de la classe mère.
+- **Un écran fait en code** : `ListeVoyageur.new()` puis `add_child()` : pas besoin de scène `.tscn`.
+
+**Comment tester (éditeur Godot)**
+1. Lancer le jeu (hub), aller voir le **Voyageur D.D** (sac à dos), appuyer sur E (ou B).
+2. Une grande liste s'ouvre, comme celle du coffre de Midas : objets rangés par élément, pastilles en haut.
+3. Toucher un objet : il passe en « ✖ RETIRÉ » avec un cadre lumineux, le compte devient « Retirés : 1 / 5 ».
+4. Le toucher encore : il est remis. Au 6e objet : message « remets-en un d'abord ».
+5. Un objet « 🗝 ??? » (exploit pas réussi) ne peut pas être retiré.
+6. « Terminé » ferme la liste ; la sélection est gardée (rouvrir pour vérifier).
+7. Le panneau du hub montre la mise à jour n° 62.

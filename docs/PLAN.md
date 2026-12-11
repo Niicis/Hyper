@@ -223,6 +223,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 269 : objet neutre Talisman étoilé (+1 % de dégâts par niveau neutre).
   - [x] Étape 270 : carte neutre Complicité (niveau neutre 25) : Buddy +0,5 % d'attaque par niveau neutre.
   - [x] Étape 271 : objet neutre Sablier complice (bonus des sorts neutres et de Buddy + 50 % de durée).
+  - [x] Étape 272 : le Voyageur D.D présente ses objets comme le trésor de Midas (cartes par élément, pastilles).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

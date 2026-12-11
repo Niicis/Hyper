@@ -6,6 +6,8 @@
 # même carte une 2e fois). « Plus tard » (ou Échap) referme la liste sans rien prendre.
 # Construite tout en code, comme le panneau de la coop.
 # montrer(titre, sous_titre, offres, rappel) : « rappel » reçoit l'objet pris, ou null.
+# Le Voyageur D.D a la même présentation (ListeVoyageur, étape 272) : il remplace les fonctions
+# _avant_dans_la_liste, _texte_du_sous_titre, _famille_de, _creer_carte, _quand_carte_touchee...
 class_name ListeMidas
 extends CanvasLayer
 
@@ -106,12 +108,12 @@ func montrer(
 ) -> void:
 	rappel = quand_choisi
 	offres = liste.duplicate()
-	offres.sort_custom(func(a: Bonus, b: Bonus) -> bool: return Objet.avant(a, b))
+	offres.sort_custom(_avant_dans_la_liste)
 	bonus_choisi = null
 	if not famille_choisie in _familles():
 		famille_choisie = TOUS
 	_titre.text = texte_titre
-	_sous_titre.text = "%s (%d au choix)" % [texte_sous_titre, offres.size()]
+	_sous_titre.text = _texte_du_sous_titre(texte_sous_titre)
 	_placer_le_panneau()
 	_remplir_pastilles()
 	_remplir_liste()
@@ -122,6 +124,15 @@ func montrer(
 	visible = true
 	_defilement.scroll_vertical = 0
 	_donner_le_focus()
+
+
+# L'ordre de la liste : par élément, puis par nom.
+func _avant_dans_la_liste(a: Bonus, b: Bonus) -> bool:
+	return Objet.avant(a, b)
+
+
+func _texte_du_sous_titre(texte_sous_titre: String) -> String:
+	return "%s (%d au choix)" % [texte_sous_titre, offres.size()]
 
 
 func _unhandled_input(event: InputEvent) -> void:

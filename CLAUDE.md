@@ -93,7 +93,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `PanneauNouveautes`, E ou B pour lire, boutons « d'avant » / « suivante »). La statue regarde la caméra (support
   `Modele` tourné d'un demi-tour dans `statue_heros.tscn`).
 - Hub : Voyageur D.D (`acteurs/pnj/voyageur.gd`, objets retirés : `ObjetsRetires`, filtrés dans
-  `CatalogueBonus.disponibles_pour`) ; Zango le Dozo (onglets Bestiaire / Sapologie ; bestiaire lu dans les
+  `CatalogueBonus.disponibles_pour` ; liste = `ListeVoyageur extends ListeMidas`, `interface/liste_voyageur.gd`,
+  étape 272 : crochets `_avant_dans_la_liste`, `_texte_du_sous_titre`, `_famille_de`, `_creer_carte`...) ; Zango le Dozo (onglets Bestiaire / Sapologie ; bestiaire lu dans les
   `Monde` ; chaque ennemi a un `nom_bestiaire` : le remplir pour tout nouvel ennemi).
   Tenues du héros (étape 235) : `Tenue` (`systemes/visuel/tenue.gd`, `donnees/tenues/*.tres` : `modele` =
   fiche `donnees/modeles/chevalier_*.tres`), `CatalogueTenues` (`donnees/tenues/catalogue.tres`, `portee()`),

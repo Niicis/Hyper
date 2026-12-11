@@ -96,7 +96,7 @@ attaque_statues = SubResource("Attaque_statues")
 scene_statue = ExtResource("5_statue")
 
 [node name="PointsDeVie" parent="."]
-maximum = 1450.0
+maximum = 1740.0
 
 [node name="Statuts" parent="."]
 hauteur_textes = 3.8

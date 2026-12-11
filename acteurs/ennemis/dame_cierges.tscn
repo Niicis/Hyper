@@ -103,7 +103,7 @@ statut_cire = ExtResource("9_cire")
 attaque_danse = SubResource("Attaque_danse")
 
 [node name="PointsDeVie" parent="."]
-maximum = 5200.0
+maximum = 6240.0
 
 [node name="Statuts" parent="."]
 hauteur_textes = 3.6

@@ -5588,3 +5588,41 @@ barre des boss en haut de l'écran)
 8. Enlève-lui la moitié de sa vie : « Il se divise ! », un Serpenteau part de l'arrière de son corps.
 9. Une partie : à la fin du Volcan, c'est le Roi des cendres OU le Serpent (plusieurs parties pour voir les deux). Le
    panneau du hub montre la mise à jour n° 44.
+
+## Étape 255 : réglages de Kirin, Vent arrière, Sangsue, Tempête de fuego et des boss (11/12/2026)
+
+**Ce qu'on a fait**
+- 🐉 **Kirin** en deux temps : le nuage se **charge** (pas de pluie ; un éclair toutes les 5 orbes), puis, **plein**,
+  il **pleut** 35 s (50 s avec Kirin 2) en soignant et en foudroyant toutes les 5 s.
+- 💨 **Vent arrière** : 1 cumul tous les 5 ennemis déplacés.
+- 🩸 **Sangsue** : plus de soin quand une brûlure fait ses dégâts, ni quand une zone au sol pose un malus.
+- 🌪 **Tempête de fuego** : −20 % de dégâts, et 10 s avant que le même ennemi puisse en refaire naître une.
+- 🔥💨 **Vents ardents** : la 1re fois, la carte Tempête de fuego est proposée seule (Njord le faisait déjà avec
+  Typhon mystique).
+- **Boss de monde** : +20 % de vie.
+
+**Notions apprises**
+- **Un état de plus dans une « machine à états »** : le nuage avait PRET / FORMATION / DISSIPATION / ATTENTE ; on
+  ajoute PLUIE. Chaque état dit ce que le nuage fait à chaque image (`match etat`), et on passe de l'un à l'autre à
+  un moment précis (nuage plein → PLUIE ; temps écoulé → DISSIPATION).
+- **Le reste d'une division (`%`)** : `orbes % 5 == 0` est vrai à 5, 10, 15... orbes : un éclair toutes les 5 orbes.
+- **Une variable `static var`** partagée par toutes les zones : `ZoneElement.pose_en_cours` vaut vrai PENDANT qu'une
+  zone pose son élément ; la Sangsue la lit pour savoir que le malus ne vient pas d'un coup.
+- **Une « meta » avec une date** : l'ennemi note jusqu'à quand il ne peut plus déclencher la tempête
+  (`set_meta` + `Time.get_ticks_msec()`, des millisecondes).
+- **Surcharger une valeur dans une scène héritée** : `boss_ruines.tscn` hérite de `boss.tscn` (partagé par d'autres
+  boss) ; on écrit sa vie dans SA scène plutôt que de changer la scène de base.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, menu des outils : prends **Kirin**. Fais tomber des orbes d'eau (coups d'eau) : le nuage grossit
+   sans pleuvoir ; à 5, 10, 15... orbes, un éclair tombe sur l'ennemi le plus proche. À 35 : « Pluie de Kirin », il
+   pleut, le nuage affiche les secondes qui restent (35), soin toutes les 2 s, gros éclair bleu toutes les 5 s.
+   Avec Kirin 2 : 50 orbes, 50 s.
+2. **Vent arrière** : repousse des ennemis : le carré « Vent arrière » n'apparaît qu'au 5e ennemi déplacé.
+3. **Sangsue** (objet) : un coup de feu → +1 PV ; la brûlure qui tique ensuite ne soigne plus ; marcher les ennemis
+   dans une zone de feu ne soigne pas.
+4. **Tempête de fuego** : 10 Brûlures sur un ennemi puis un coup de vent : tornade. Remets-lui 10 Brûlures et frappe
+   de vent tout de suite : pas de tornade (ses Brûlures restent) ; 10 s plus tard, ça marche.
+5. Une partie avec Feu 7 + Vent 7 : en choisissant **Vents ardents** la 1re fois, une seule carte : Tempête de fuego.
+6. Un boss de monde (menu des outils) : sa barre de vie est 20 % plus longue (ex. Roi des cendres 8 064 PV).
+7. Le panneau du hub montre la mise à jour n° 45.

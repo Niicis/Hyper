@@ -7,6 +7,10 @@ extends Area3D
 # Toutes les zones sont dans ce groupe (pour savoir si le joueur se tient dans une zone de feu).
 const GROUPE: StringName = &"zones_element"
 
+# Vrai pendant qu'une zone pose son élément (étape 255) : la Sangsue ne soigne pas ces malus-là
+# (posés par un effet au sol, pas par un coup).
+static var pose_en_cours: bool = false
+
 ## Durée de vie de la zone, en secondes.
 @export var duree: float = 2.0
 ## Temps (s) entre deux applications de l'élément sur les ennemis présents.
@@ -90,6 +94,8 @@ func _appliquer_aux_ennemis() -> void:
 	if element == null:
 		return
 	var lanceur: Node3D = source if is_instance_valid(source) else null
+	pose_en_cours = true
 	for corps in get_overlapping_bodies():
 		if corps is Ennemi:
 			(corps as Ennemi).appliquer_element(element, lanceur)
+	pose_en_cours = false

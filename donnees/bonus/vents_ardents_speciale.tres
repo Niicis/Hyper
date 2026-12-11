@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dfce7u5o8ggok" path="res://systemes/progression/bonus_element.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://r0cco7x17ahs" path="res://donnees/elements/vents_ardents.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://b6oglbjmvi4hy" path="res://donnees/bonus/tempete_de_fuego.tres" id="9_tempete"]
 
 [resource]
 script = ExtResource("1_script")
+bonus_requis = ExtResource("9_tempete")
 element = ExtResource("2_ref")
 partie = 2
 cumuls_en_plus_dernier_coup = 1

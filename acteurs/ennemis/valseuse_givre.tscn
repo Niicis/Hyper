@@ -140,7 +140,7 @@ scene_miroir = ExtResource("10_miroir")
 attaque_eclats = SubResource("Attaque_eclats")
 
 [node name="PointsDeVie" parent="."]
-maximum = 3900.0
+maximum = 4680.0
 
 [node name="Statuts" parent="."]
 hauteur_textes = 3.4

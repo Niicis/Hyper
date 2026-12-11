@@ -268,7 +268,7 @@ Le NIVEAU d'un élément (visible dans ce menu, onglet Améliorations) : chaque 
 Certaines améliorations n'apparaissent qu'à partir d'un niveau d'élément (la carte l'indique : « ✨ Débloqué par ») :
 Le Combo 3 (eau, feu, foudre, vent) demande le Combo 2 et le niveau 2 de son élément.
 Eau : Ressac (Vague chargée + niveau 4), Ressac 2 (après Ressac : +1 PV par orbe d'eau), Marée haute (niveau 3 ; gouttes, orbes et sorts d'eau : +20 %), Eau lourde (niveau 8). Feu : Combustion (Combo de feu 1 + niveau 4), Fournaise (niveau 5), Doux foyer (Attaque chargée de feu + niveau 4 ; pas avec Combustion), Doux foyer 2 (après Doux foyer). Foudre : Pas de l'éclair (Spéciale de foudre + niveau 3 ; ta roulade lance un éclair de 15 dégâts), Pas de l'éclair 2 (après Pas de l'éclair + niveau 4 : 2 cibles, 30 dégâts, 20 m), Haute tension (niveau 5), Champ électrique (Attaque chargée de foudre + niveau 6), Réaction en chaîne (niveau 8).
-Feu : Combustion : au maximum de brûlures, l'ennemi explose et enflamme ses voisins. Eau : Eau lourde : les ennemis mouillés frappent 15 % moins fort. Foudre : Réaction en chaîne : un ennemi étourdi par la foudre envoie 2 charges à son voisin ; Champ électrique : +3 % de dégâts par charge de foudre sur l'ennemi. Vent : Collision (après Attaque chargée de vent) : un ennemi déplacé qui heurte un mur ou un autre ennemi subit 10 dégâts ; Vent arrière (après Combo de vent + niveau 2) : chaque ennemi déplacé te rend 15 % plus rapide (et ta roulade 5 % plus rapide) pendant 3 s (3 fois au plus) ; Combo de vent 3 (après Combo de vent 2 + niveau 2) : tous les 6 coups de ton combo de vent qui touchent, 1 Vent arrière ; Coupe-vent (après Spéciale de vent) : un ennemi déplacé est Fragilisé (+20 % de dégâts subis, 2 s) ; Attaque chargée de vent 2 (après Attaque chargée de vent) : les ennemis touchés par l'attaque chargée de vent sont Sonnés 0,5 s. Vents ardents (combinaison Feu 7 + Vent 7) : Tempête de fuego, puis Tempête de fuego 2. Njord (combinaison Eau 7 + Vent 7) : Typhon mystique (proposé SEUL la 1re fois que tu choisis Njord ; ses autres cartes viennent après), Source de Njord, Typhon mystique 2 (Njord niveau 3), Typhon mystique 3 (Njord niveau 5). Aquafulgur (combinaison Eau 7 + Foudre 7) : Kirin, puis Kirin 2. Supersub (combinaison Vent 7 + Foudre 7) : Supersub. Plasma (combinaison Feu 7 + Foudre 7) : Blaster."
+Feu : Combustion : au maximum de brûlures, l'ennemi explose et enflamme ses voisins. Eau : Eau lourde : les ennemis mouillés frappent 15 % moins fort. Foudre : Réaction en chaîne : un ennemi étourdi par la foudre envoie 2 charges à son voisin ; Champ électrique : +3 % de dégâts par charge de foudre sur l'ennemi. Vent : Collision (après Attaque chargée de vent) : un ennemi déplacé qui heurte un mur ou un autre ennemi subit 10 dégâts ; Vent arrière (après Combo de vent + niveau 2) : tous les 5 ennemis déplacés, 1 Vent arrière (15 % plus rapide, roulade 5 % plus rapide, 3 s, 3 fois au plus) ; Combo de vent 3 (après Combo de vent 2 + niveau 2) : tous les 6 coups de ton combo de vent qui touchent, 1 Vent arrière ; Coupe-vent (après Spéciale de vent) : un ennemi déplacé est Fragilisé (+20 % de dégâts subis, 2 s) ; Attaque chargée de vent 2 (après Attaque chargée de vent) : les ennemis touchés par l'attaque chargée de vent sont Sonnés 0,5 s. Vents ardents (combinaison Feu 7 + Vent 7) : Tempête de fuego (proposée SEULE la 1re fois que tu choisis les Vents ardents ; ses autres cartes viennent après), puis Tempête de fuego 2. Njord (combinaison Eau 7 + Vent 7) : Typhon mystique (proposé SEUL la 1re fois que tu choisis Njord ; ses autres cartes viennent après), Source de Njord, Typhon mystique 2 (Njord niveau 3), Typhon mystique 3 (Njord niveau 5). Aquafulgur (combinaison Eau 7 + Foudre 7) : Kirin, puis Kirin 2. Supersub (combinaison Vent 7 + Foudre 7) : Supersub. Plasma (combinaison Feu 7 + Foudre 7) : Blaster."
 
 [sub_resource type="Resource" id="Entree_34"]
 script = ExtResource("2_entree")
@@ -314,7 +314,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Vent arrière"
 icone = "💨"
-texte = "Donné par l'amélioration Vent arrière (chaque ennemi que tu déplaces) et par Combo de vent 3 (tous les 6 coups de ton combo de vent qui touchent) : te rend 15 % plus rapide, et ta roulade 5 % plus rapide, pendant 3 s (3 cumuls au plus : +45 % et +15 %). Il prolonge aussi le Typhon mystique (Njord) : +1 s par Vent arrière reçu."
+texte = "Donné par l'amélioration Vent arrière (tous les 5 ennemis que tu déplaces) et par Combo de vent 3 (tous les 6 coups de ton combo de vent qui touchent) : te rend 15 % plus rapide, et ta roulade 5 % plus rapide, pendant 3 s (3 cumuls au plus : +45 % et +15 %). Il prolonge aussi le Typhon mystique (Njord) : +1 s par Vent arrière reçu."
 
 [sub_resource type="Resource" id="Entree_40"]
 script = ExtResource("2_entree")
@@ -356,7 +356,7 @@ script = ExtResource("2_entree")
 categorie = "Réactions élémentaires"
 titre = "Tempête de fuego"
 icone = "🌪"
-texte = "Carte des 🔥💨 Vents ardents. Un coup de VENT (attaque ou sort) sur un ennemi qui a 10 Brûlures ou plus consomme toutes ses Brûlures : une tornade de feu naît à cet endroit. Elle dure 0,5 s par Brûlure consommée et inflige, chaque seconde, 10 dégâts par Brûlure consommée aux ennemis qui s'y trouvent. Les attaques qui déplacent les ennemis (Bourrasque, combo du vent...) la poussent aussi. Plus elle consomme de Brûlures, plus elle est grande (15 Brûlures : 1,5 fois plus grande). Tempête de fuego 2 : elle laisse une traînée de feu (jusqu'à 2 s après sa disparition)."
+texte = "1re carte des 🔥💨 Vents ardents (proposée seule). Un coup de VENT (attaque ou sort) sur un ennemi qui a 10 Brûlures ou plus consomme toutes ses Brûlures : une tornade de feu naît à cet endroit. Elle dure 0,5 s par Brûlure consommée et inflige, chaque seconde, 8 dégâts par Brûlure consommée aux ennemis qui s'y trouvent. L'ennemi qui l'a fait naître ne peut pas en refaire naître une avant 10 s. Les attaques qui déplacent les ennemis (Bourrasque, combo du vent...) la poussent aussi. Plus elle consomme de Brûlures, plus elle est grande (15 Brûlures : 1,5 fois plus grande). Tempête de fuego 2 : elle laisse une traînée de feu (jusqu'à 2 s après sa disparition)."
 
 [sub_resource type="Resource" id="Entree_45"]
 script = ExtResource("2_entree")
@@ -412,14 +412,14 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Kirin"
 icone = "🐉"
-texte = "1re carte des 💧⚡ Aquafulgur (proposée seule). Tes orbes d'eau s'envolent et forment au-dessus de toi un énorme NUAGE NOIR, qui te suit et grossit avec chaque orbe (35 au plus ; le nombre est écrit au milieu). Dès 10 orbes, il PLEUT : +5 PV toutes les 2 secondes jusqu'à la fin du nuage. À 15 orbes, puis à 20, 25, 30 et 35, le nuage FOUDROIE : un gros éclair bleu tombe là où il touchera le plus d'ennemis, 100 dégâts et 1 charge de foudre à chaque ennemi de la zone (s'il n'y a personne, il attend le prochain ennemi). Après son 5e foudroiement, il se dissipe. Un nouveau nuage ne peut se former que 30 s plus tard : en attendant, tes orbes d'eau restent au sol, normales."
+texte = "1re carte des 💧⚡ Aquafulgur (proposée seule). Tes orbes d'eau s'envolent et forment au-dessus de toi un NUAGE NOIR qui te suit et grossit avec chaque orbe (le nombre est écrit au milieu). Pendant qu'il se charge, toutes les 5 orbes, il lance un ÉCLAIR sur l'ennemi le plus proche (30 dégâts, 1 charge de foudre). Plein (35 orbes), il PLEUT pendant 35 s (le temps restant est écrit au milieu) : +5 PV toutes les 2 secondes, et toutes les 5 secondes il FOUDROIE : un gros éclair bleu tombe là où il touchera le plus d'ennemis, 100 dégâts et 1 charge de foudre à chaque ennemi de la zone. Puis il se dissipe ; un nouveau nuage ne peut se former que 30 s plus tard (en attendant, tes orbes d'eau restent au sol, normales)."
 
 [sub_resource type="Resource" id="Entree_56"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Kirin 2"
 icone = "🐉"
-texte = "2e carte des 💧⚡ Aquafulgur (après Kirin, proposée seule). Ton nuage de Kirin devient plus grand et plus fort : il peut contenir 50 orbes au lieu de 35, donc il foudroie 8 fois (à 15, 20, 25, 30, 35, 40, 45 et 50 orbes) avant de se dissiper. Ses foudroiements font 150 dégâts (au lieu de 100) et sa pluie soigne 10 PV toutes les 2 secondes (au lieu de 5)."
+texte = "2e carte des 💧⚡ Aquafulgur (après Kirin, proposée seule). Ton nuage de Kirin devient plus grand et plus fort : il contient 50 orbes au lieu de 35, et une fois plein il pleut pendant 50 s au lieu de 35. Ses foudroiements font 150 dégâts (au lieu de 100) et sa pluie soigne 10 PV toutes les 2 secondes (au lieu de 5)."
 
 [sub_resource type="Resource" id="Entree_51"]
 script = ExtResource("2_entree")

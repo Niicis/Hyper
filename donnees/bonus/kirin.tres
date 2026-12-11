@@ -3,21 +3,23 @@
 [ext_resource type="Script" uid="uid://d1dqun8irgmxc" path="res://systemes/objets/amelioration_kirin.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://61ig7g7fwhi0" path="res://donnees/attaques/foudroiement.tres" id="2_ref"]
 [ext_resource type="Resource" uid="uid://bb5lhmsqk1es8" path="res://donnees/elements/aquafulgur.tres" id="3_ref"]
+[ext_resource type="Resource" uid="uid://kh3b138mlytv" path="res://donnees/attaques/eclair.tres" id="4_ref"]
 
 [resource]
 script = ExtResource("1_script")
 orbes_max = 35
 delai_entre_nuages = 30.0
-orbes_pour_pluie = 10
+orbes_par_eclair = 5
+attaque_eclair = ExtResource("4_ref")
+duree_pluie = 35.0
 soin_pluie = 5.0
 intervalle_pluie = 2.0
-orbes_premier_foudroiement = 15
-orbes_entre_foudroiements = 5
+intervalle_foudroiements = 5.0
 attaque_foudroiement = ExtResource("2_ref")
 degats_foudroiement = 100.0
 rayon_foudroiement = 3.5
 element_requis = ExtResource("3_ref")
 nom = "Kirin"
-description = "Tes orbes d'eau s'envolent et forment au-dessus de toi un énorme nuage noir, qui grossit avec chaque orbe (35 au plus). Dès 10 orbes, il pleut : +5 PV toutes les 2 secondes jusqu'à la fin du nuage. À 15 orbes, puis toutes les 5 orbes, le nuage foudroie les ennemis : un éclair bleu de 100 dégâts dans une grande zone. Après son 5e foudroiement, il se dissipe ; le suivant ne peut se former que 30 s plus tard (en attendant, tes orbes restent au sol)."
+description = "Tes orbes d'eau s'envolent et forment au-dessus de toi un nuage noir, qui grossit avec chaque orbe. Toutes les 5 orbes, il lance un éclair sur l'ennemi le plus proche. Plein (35 orbes), il pleut pendant 35 s : +5 PV toutes les 2 s, et un foudroiement (100 dégâts dans une grande zone) toutes les 5 s. Puis il se dissipe ; le suivant se forme 30 s plus tard."
 couleur = Color(0.3, 0.6, 1, 1)
 icone = "🐉"

@@ -218,7 +218,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -
 mesh = SubResource("TorusMesh_collier")
 
 [node name="PointsDeVie" parent="."]
-maximum = 7200.0
+maximum = 8640.0
 
 [node name="Statuts" parent="."]
 hauteur_textes = 2.6

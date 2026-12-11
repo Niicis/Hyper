@@ -199,6 +199,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     glisse, stalactites, miroirs et éclats qui rebondissent, blizzard ; feu et vent).
   - [x] Étape 254 : nouveau boss du Volcan, le Serpent des braises (corps en anneaux qui brûle, plongeon sous la
     lave, anneau de feu, crachats et mares de lave, division en Serpenteau ; eau et foudre).
+  - [x] Étape 255 : réglages (Kirin en deux temps, Vent arrière tous les 5 ennemis, Sangsue, Tempête de fuego,
+    Tempête de fuego proposée seule, vie des boss de monde +20 %).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

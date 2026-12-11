@@ -1,24 +1,25 @@
 # nuage_kirin.gd
 # Le NUAGE NOIR de l'amélioration Kirin (étape 216). Ce nœud est ajouté au joueur quand il prend
 # la carte (AmeliorationKirin.appliquer) ; il flotte au-dessus de lui et le suit en douceur.
-# - Les orbes d'eau du joueur s'envolent vers lui (voir OrbeEau) : chaque orbe arrivée le fait
-#   grossir (le nombre d'orbes est écrit au milieu du nuage).
-# - Dès « orbes_pour_pluie » orbes, il pleut : le joueur est soigné toutes les « intervalle_pluie »
-#   secondes.
-# - À « orbes_premier_foudroiement » orbes, puis toutes les « orbes_entre_foudroiements », il
-#   FOUDROIE : un gros éclair bleu tombe là où il touchera le plus d'ennemis (large zone).
-#   S'il n'y a aucun ennemi à toucher, le foudroiement attend le prochain ennemi.
-# - Plein (« orbes_max ») et ses foudroiements tous tombés : il se dissipe. Il faut ensuite
-#   attendre « delai_entre_nuages » secondes avant qu'un nouveau nuage puisse se former
-#   (pendant ce temps, les orbes restent au sol, normales).
+# - Il SE CHARGE (FORMATION) : les orbes d'eau du joueur s'envolent vers lui (voir OrbeEau) ;
+#   chaque orbe arrivée le fait grossir (le nombre d'orbes est écrit au milieu du nuage). Toutes
+#   les « orbes_par_eclair » orbes, il lance un ÉCLAIR classique sur l'ennemi le plus proche.
+# - PLEIN (« orbes_max »), il PLEUT (PLUIE) pendant « duree_pluie » secondes (le temps qui reste
+#   est écrit au milieu) : le joueur est soigné toutes les « intervalle_pluie » secondes, et
+#   toutes les « intervalle_foudroiements » secondes il FOUDROIE : un gros éclair bleu tombe là
+#   où il touchera le plus d'ennemis (large zone).
+#   S'il n'y a aucun ennemi à toucher, un éclair ou un foudroiement attend le prochain ennemi.
+# - Après la pluie, il se dissipe. Il faut ensuite attendre « delai_entre_nuages » secondes
+#   avant qu'un nouveau nuage puisse se former (pendant ce temps, les orbes restent au sol).
 # Le nuage suit le joueur d'une salle à l'autre : c'est un enfant du joueur, mais « top_level »
 # (il se place lui-même dans le monde au lieu de bouger avec le joueur).
 class_name NuageKirin
 extends Node3D
 
 # PRET : pas de nuage, le prochain peut se former. FORMATION : le nuage existe et grossit.
-# DISSIPATION : il disparaît. ATTENTE : le délai avant un nouveau nuage.
-enum Etat { PRET, FORMATION, DISSIPATION, ATTENTE }
+# PLUIE : il est plein, il pleut. DISSIPATION : il disparaît. ATTENTE : le délai avant un nouveau
+# nuage.
+enum Etat { PRET, FORMATION, PLUIE, DISSIPATION, ATTENTE }
 
 const NOM_NOEUD: String = "NuageKirin"
 # Le nuage est un peu TRANSPARENT (alpha 0,55, étape 236) : on voit le terrain à travers.
@@ -41,7 +42,7 @@ const DISTANCE_SAUT: float = 10.0
 const TAILLE_DEPART: float = 0.5
 const TAILLE_PAR_ORBE: float = 0.05
 const DUREE_DISSIPATION: float = 1.5
-# Temps minimal (s) entre deux foudroiements (s'il en a plusieurs à lancer).
+# Temps minimal (s) entre deux éclairs ou deux foudroiements (s'il en a plusieurs à lancer).
 const INTERVALLE_FOUDROIEMENTS: float = 0.6
 # Les « bouffées » (des boules) qui forment le nuage : x, y, z et rayon, en mètres, à la taille 1.
 const BOUFFEES: Array = [
@@ -63,13 +64,15 @@ var etat: Etat = Etat.PRET
 # Les orbes arrivées dans le nuage, et celles qui sont en route vers lui (leur place est gardée).
 var orbes: int = 0
 var orbes_en_vol: int = 0
-# Le nombre d'orbes du prochain foudroiement, et les foudroiements qui attendent un ennemi.
-var prochain_foudroiement: int = 0
+# Les éclairs (pendant qu'il se charge) et les foudroiements (pendant la pluie) qui attendent
+# un ennemi, et le temps avant de pouvoir lancer le suivant.
+var eclairs_en_attente: int = 0
 var foudroiements_en_attente: int = 0
 var temps_avant_foudroiement: float = 0.0
-# Pendant la pluie : le temps écoulé depuis le dernier soin.
+# Pendant la pluie : le temps écoulé depuis le dernier soin, et depuis le dernier foudroiement.
 var temps_soin: float = 0.0
-# Le temps qui reste : de la dissipation, puis de l'attente avant un nouveau nuage.
+var temps_foudroiement: float = 0.0
+# Le temps qui reste : de la pluie, de la dissipation, puis de l'attente avant un nouveau nuage.
 var temps_restant: float = 0.0
 # La taille affichée (elle rejoint en douceur la taille voulue), et l'éclat après une foudre.
 var taille: float = 0.0
@@ -115,7 +118,7 @@ func _ready() -> void:
 func accueillir_orbe() -> bool:
 	if reglages == null or joueur == null or joueur.est_mort:
 		return false
-	if etat == Etat.DISSIPATION or etat == Etat.ATTENTE:
+	if etat != Etat.PRET and etat != Etat.FORMATION:
 		return false
 	if orbes + orbes_en_vol >= reglages.orbes_max:
 		return false
@@ -125,20 +128,19 @@ func accueillir_orbe() -> bool:
 	return true
 
 
-# Une orbe arrive dans le nuage : il grossit, et c'est peut-être l'heure de la pluie ou d'un
-# foudroiement.
+# Une orbe arrive dans le nuage : il grossit ; c'est peut-être l'heure d'un éclair, ou de la
+# pluie (il est plein).
 func recevoir_orbe() -> void:
 	orbes_en_vol = maxi(orbes_en_vol - 1, 0)
 	if etat != Etat.FORMATION:
 		return
 	orbes += 1
 	eclat = maxf(eclat, 0.3)
-	while prochain_foudroiement <= orbes and prochain_foudroiement <= reglages.orbes_max:
-		foudroiements_en_attente += 1
-		prochain_foudroiement += maxi(reglages.orbes_entre_foudroiements, 1)
-	if orbes == reglages.orbes_pour_pluie:
-		ChiffreDegats.afficher_texte(joueur, "Pluie de Kirin", COULEUR_SOIN)
+	if orbes % maxi(reglages.orbes_par_eclair, 1) == 0:
+		eclairs_en_attente += 1
 	etiquette.text = "%d / %d" % [orbes, reglages.orbes_max]
+	if orbes >= reglages.orbes_max:
+		_commencer_la_pluie()
 
 
 # Une orbe en route a disparu avant d'arriver (changement de salle...) : sa place est libérée.
@@ -166,8 +168,9 @@ func _physics_process(delta: float) -> void:
 		_commencer_dissipation()
 		return
 	_animer(delta)
-	_faire_pleuvoir(delta)
-	_mettre_a_jour_foudroiements(delta)
+	if etat == Etat.PLUIE:
+		_faire_pleuvoir(delta)
+	_mettre_a_jour_foudres(delta)
 
 
 func _place_voulue() -> Vector3:
@@ -195,12 +198,26 @@ func _animer(delta: float) -> void:
 	materiau.emission_energy_multiplier = eclat * 2.5
 
 
-# La pluie (assez d'orbes) : un soin toutes les « intervalle_pluie » secondes.
+# Le nuage est plein : la pluie commence (le temps qui reste est écrit au milieu du nuage).
+func _commencer_la_pluie() -> void:
+	etat = Etat.PLUIE
+	temps_restant = reglages.duree_pluie
+	temps_soin = 0.0
+	temps_foudroiement = 0.0
+	pluie.emitting = true
+	ChiffreDegats.afficher_texte(joueur, "Pluie de Kirin", COULEUR_SOIN)
+
+
+# La pluie : un soin toutes les « intervalle_pluie » secondes, un foudroiement toutes les
+# « intervalle_foudroiements » secondes ; à la fin, le nuage se dissipe.
 func _faire_pleuvoir(delta: float) -> void:
-	if orbes < reglages.orbes_pour_pluie:
-		return
-	if not pluie.emitting:
-		pluie.emitting = true
+	temps_restant -= delta
+	etiquette.text = "%d s" % ceili(maxf(temps_restant, 0.0))
+	temps_foudroiement += delta
+	var intervalle_foudre := maxf(reglages.intervalle_foudroiements, 0.5)
+	while temps_foudroiement >= intervalle_foudre:
+		temps_foudroiement -= intervalle_foudre
+		foudroiements_en_attente += 1
 	temps_soin += delta
 	var intervalle := maxf(reglages.intervalle_pluie, 0.1)
 	while temps_soin >= intervalle:
@@ -210,17 +227,42 @@ func _faire_pleuvoir(delta: float) -> void:
 		var rendu := joueur.soigner(reglages.soin_pluie)
 		if blesse and rendu > 0.0:
 			ChiffreDegats.afficher(joueur, rendu, COULEUR_SOIN)
+	if temps_restant <= 0.0:
+		_commencer_dissipation()
 
 
-func _mettre_a_jour_foudroiements(delta: float) -> void:
+# Les éclairs et les foudroiements qui attendent : un à la fois, au plus toutes les
+# INTERVALLE_FOUDROIEMENTS secondes (s'il n'y a personne à toucher, ils attendent).
+func _mettre_a_jour_foudres(delta: float) -> void:
 	temps_avant_foudroiement -= delta
-	if foudroiements_en_attente > 0 and temps_avant_foudroiement <= 0.0 and _foudroyer():
+	if temps_avant_foudroiement > 0.0:
+		return
+	if foudroiements_en_attente > 0 and _foudroyer():
 		foudroiements_en_attente -= 1
 		temps_avant_foudroiement = INTERVALLE_FOUDROIEMENTS
-	# Plein, et toutes ses foudres sont tombées : il se dissipe.
-	var plein := orbes >= reglages.orbes_max and orbes_en_vol == 0
-	if plein and foudroiements_en_attente == 0:
-		_commencer_dissipation()
+	elif eclairs_en_attente > 0 and _lancer_un_eclair():
+		eclairs_en_attente -= 1
+		temps_avant_foudroiement = INTERVALLE_FOUDROIEMENTS
+
+
+# Un éclair classique (pendant qu'il se charge) : sur l'ennemi le plus proche du joueur.
+# Renvoie faux s'il n'y a personne à toucher.
+func _lancer_un_eclair() -> bool:
+	var cible: Ennemi = null
+	var meilleure_distance := INF
+	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
+		var ennemi := noeud as Ennemi
+		if ennemi == null or not ennemi.peut_etre_touche():
+			continue
+		var distance := ennemi.global_position.distance_to(joueur.global_position)
+		if distance < meilleure_distance:
+			meilleure_distance = distance
+			cible = ennemi
+	if cible == null:
+		return false
+	eclat = 1.0
+	Eclair.frapper(joueur, cible, reglages.attaque_eclair, global_position + Vector3(0.0, -0.5, 0.0))
+	return true
 
 
 # Un gros éclair bleu tombe sur l'ennemi qui a le plus d'ennemis autour de lui, et frappe tous
@@ -293,8 +335,8 @@ func _commencer_formation() -> void:
 	etat = Etat.FORMATION
 	orbes = 0
 	orbes_en_vol = 0
+	eclairs_en_attente = 0
 	foudroiements_en_attente = 0
-	prochain_foudroiement = reglages.orbes_premier_foudroiement
 	temps_soin = 0.0
 	taille = 0.0
 	_replacer_les_bouffees(1.0)
@@ -327,6 +369,7 @@ func _dissiper(delta: float) -> void:
 		return
 	visible = false
 	orbes = 0
+	eclairs_en_attente = 0
 	foudroiements_en_attente = 0
 	etat = Etat.ATTENTE
 	temps_restant = reglages.delai_entre_nuages

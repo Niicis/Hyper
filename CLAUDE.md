@@ -337,7 +337,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   effet fait en code dans `acteurs/effets/epee_damocles.gd`, coup à partie -1).
 - Crochet `quand_cumuls_max(joueur, ennemi, statut)` (appelé par `Statuts.appliquer` quand un malus du
   joueur VIENT d'atteindre son maximum ; poser d'autres statuts via `call_deferred`) : `AmeliorationCombustion`,
-  `AmeliorationReactionChaine`. `AmeliorationDegats.element_des_coups` (Fournaise : coups de feu, via `modifier_coup`) et `element_des_sorts` (Marée haute : coups des sorts d'eau, `Coup.par_sort`) ; la brûlure de
+  `AmeliorationReactionChaine`. Réaction : `ReactionElementaire.delai_par_ennemi` (Tempête de fuego 10 s, meta sur l'ennemi).
+  Malus posé par une zone : `ZoneElement.pose_en_cours` (vrai pendant `_appliquer_aux_ennemis`, la Sangsue l'ignore).
+  `AmeliorationStatutDeplacement.deplacements_par_statut_joueur` (Vent arrière : 5). `AmeliorationDegats.element_des_coups` (Fournaise : coups de feu, via `modifier_coup`) et `element_des_sorts` (Marée haute : coups des sorts d'eau, `Coup.par_sort`) ; la brûlure de
   `TornadeFeu` et de `AmeliorationCombustion` suit aussi `Joueur.multiplicateurs_statuts`. Chandelle :
   `Joueur.cumuls_max_en_plus` (+5). `Joueur.reductions_selon_statut` (tag -> part en moins, Eau lourde,
   `_reduction_contre()`), `Joueur.bonus_degats_par_cumul` (Statut -> bonus, Champ électrique, lu par
@@ -396,8 +398,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Kirin (refait à l'étape 216) : `AmeliorationKirin` (réglages seuls ; Kirin 2 = même classe aux réglages plus
   forts : la DERNIÈRE carte prise règle le nuage), `appliquer()` ajoute au joueur le nœud `NuageKirin`
   (`acteurs/effets/nuage_kirin.gd`, `top_level`, `NuageKirin.de(joueur)`, états PRET / FORMATION / DISSIPATION /
-  ATTENTE ; étape 236 : transparent sans contour, `DECALAGE_PORTRAIT` si `Ecran.portrait`, pluie = `soin_pluie`
-  toutes les `intervalle_pluie` s). Une `OrbeEau` demande `accueillir_orbe()` dans son `_ready()` (place gardée : `orbes_en_vol`), vole
+  ATTENTE + PLUIE (étape 255) ; étape 236 : transparent sans contour, `DECALAGE_PORTRAIT` si `Ecran.portrait`).
+  Étape 255 : FORMATION = un éclair (`attaque_eclair`, `Eclair.frapper`) toutes les `orbes_par_eclair` orbes, sans pluie ;
+  plein (`orbes_max`) → PLUIE pendant `duree_pluie` s : soin `soin_pluie` toutes les `intervalle_pluie` s et foudroiement
+  toutes les `intervalle_foudroiements` s. Une `OrbeEau` demande `accueillir_orbe()` dans son `_ready()` (place gardée : `orbes_en_vol`), vole
   (`OrbeEau.nuage` non nul), puis `recevoir_orbe()` (ou `orbe_perdue()` si elle disparaît en route) ; une orbe
   en vol n'est ni ramassée, ni capturée (Typhon), ni explosée. Foudroiement : `donnees/attaques/foudroiement.tres`
   (dégâts remplacés par `degats_foudroiement`), sur l'ennemi qui a le plus de voisins dans `rayon_foudroiement`.

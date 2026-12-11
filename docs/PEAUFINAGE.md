@@ -433,3 +433,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Réglages du Serpent des braises (étape 254)** : chiffres choisis sans essai (PV 7 200, tête × 2 / corps × 0,5,
   10 anneaux, contact 10, mares 12 s, anneau de 3,6 m en 2,2 s, Serpenteau à 18 % des PV) : à régler en jouant.
   Formes simples (pas de modèle 3D) : un vrai modèle de serpent pourra venir au peaufinage.
+- **Kirin en deux temps (étape 255)** : chiffres demandés (éclair toutes les 5 orbes, pluie 35 / 50 s, foudroiement
+  toutes les 5 s) ; à voir en jouant si le nuage met trop longtemps à se remplir (35 orbes) avant la pluie.
+- **Délai de la Tempête de fuego (étape 255)** : compté en temps réel (`Time.get_ticks_msec`) : une pause ou un menu
+  le fait passer quand même. Sans importance pour 10 s ; à revoir s'il faut un délai exact.

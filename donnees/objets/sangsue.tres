@@ -5,9 +5,9 @@
 [resource]
 script = ExtResource("1_script")
 soin_par_statut = 1.0
-aussi_quand_il_agit = true
+aussi_quand_il_agit = false
 prix = 90
 nom = "Sangsue"
-description = "Chaque malus que tu poses sur un ennemi (brûlure, charge de foudre, étourdissement), et chaque dégât qu'il lui inflige ensuite (brûlure), te rend 1 PV."
+description = "Chaque malus que tu poses sur un ennemi avec un coup (brûlure, charge de foudre, étourdissement) te rend 1 PV."
 couleur = Color(0.85, 0.2, 0.3, 1)
 icone = "🩸"

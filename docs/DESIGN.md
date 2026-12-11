@@ -216,6 +216,7 @@ dans le temps) **ne lui fait rien** :
   plus tard** (50 dégâts, rayon **2 m**, flammes ; le cercle au sol annonce la zone) ;
 - le héros **réapparaît derrière l'ennemi qui l'a frappé** (de l'autre côté de lui, vu depuis l'endroit du
   coup, juste derrière son corps, toujours sur le sol où l'on marche), **tourné vers lui**, dans un 2e nuage ;
+- **étape 274 (demande du 11/12/2026)** : le héros **récupère 10 PV** (chiffre vert ; `Attaque.soin_substitution`) ;
 - (étapes 244 à 247 : il devenait aussi **Invisible pendant 1,5 s**, les ennemis ne le visaient plus ;
   **retiré à l'étape 248**, demande du 09/12/2026 : les ennemis le revoient tout de suite.)
 Une seule substitution par spéciale lancée. Si l'attaquant est inconnu (tir d'un ennemi déjà vaincu, coop),
@@ -629,6 +630,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   **Étape 264 (demande du 11/12/2026, choix « +10 % par niveau »)** : pour les **PV seulement**, la part des PV max
   du héros gagne **+10 % à chaque niveau** de Buddy : niveau 1 = 10 %, niveau 2 = 20 % (35 % s'il a évolué),
   niveau 3 = 30 % (45 % évolué). Les autres caractéristiques gardent 10 % / 25 %.
+  **Étape 274 (demande du 11/12/2026, choix « 90 % »)** : à son **dernier niveau** (niveau 3, niveau neutre 28),
+  Buddy gagne **90 %** des PV max du héros (`AmeliorationBuddy.part_vie_dernier_niveau`).
   **Étape 266 (demande du 11/12/2026)** : ses PV de base + 20 % (96 / 144 / 192 au lieu de 80 / 120 / 160).
   **Étape 267** : au changement de salle, Buddy est caché et ne réapparaît (à côté du héros) qu'une fois
   la salle prête, quand l'écran se rallume ; on ne le voit plus arriver avant le héros.
@@ -819,7 +822,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🌙 Supersub | chaque ennemi **étourdi** par le joueur lui donne **1 cumul de Supersub** (statut sur le joueur, 10 au plus). À **10 cumuls** : **état Supersub** (anneau aux pieds du joueur). Pendant l'état, chaque ennemi touché par un coup de l'**arme** (combo, attaque chargée, spéciale ; pas les sorts ni les effets) reçoit une **lame**, en alternance : **lame d'éclair** (10 dégâts + 1 charge de foudre), puis **lame de vent** (10 dégâts, l'ennemi est **attiré** vers le joueur, 7 m/s). L'état **consomme 2 cumuls par seconde** (5 s) et s'arrête à 0 ; **pas de cumul gagné pendant l'état**. Choix du 03/12/2026 : coup 1 lame d'éclair, coup 2 lame de vent, etc. ; l'alternance se fait sur toutes les lames (pas par ennemi) |
   | 🔥⚡ Plasma (Feu niveau 7 + Foudre niveau 7 ; étape 223, demande du 07/12/2026, sur le modèle d'Aquafulgur : une carte, proposée seule) | Effet |
   |---|---|
-  | 💥 Blaster | les coups de l'**arme** (combo, attaque chargée, spéciale) ne posent **plus de Brûlure** et ne laissent **plus de zone de feu** (les sorts gardent leur feu). Chaque ennemi **étourdi** par le joueur lui donne **1 charge de plasma** (**2** pour un boss, mini-boss et M le Maudit compris : étape 227) (statut sur le joueur, 5 au plus, **jamais perdues**). À **5 charges** : **état Plasma**, 7 s : **+25 %** de vitesse de déplacement et d'attaque, et le **3e coup du combo** lance un **rayon d'énergie** (jaune au bord rouge) tout droit, **28 m**, **1,6 m** de large : **66,5 dégâts + 5 Brûlures** à chaque ennemi touché (**× 1,34 sur un boss** : 89 ; étape 249, demande du 10/12/2026 : dégâts ÷ 2 ; avant : 133, et 178 sur un boss ; étape 248, demande du 09/12/2026 : un tiers en moins, et un tiers de moins sur les boss ; avant : 200, et × 2 sur un boss = 400, étape 227), **traînée de feu** au sol pendant **10 s** (d'un seul morceau depuis l'étape 227, coupée dans les murs ; elle pose le feu 1 fois par seconde ; le rayon fige peu l'image : `facteur_ressenti` 0,3). L'état ne revient que **10 s après sa fin** |
+  | 💥 Blaster | les coups de l'**arme** (combo, attaque chargée, spéciale) ne posent **plus de Brûlure** et ne laissent **plus de zone de feu** (les sorts gardent leur feu). Chaque ennemi **étourdi** par le joueur lui donne **1 charge de plasma** (**2** pour un boss, mini-boss et M le Maudit compris : étape 227) (statut sur le joueur, 5 au plus, **jamais perdues**). À **5 charges** : **état Plasma**, 7 s : **+25 %** de vitesse de déplacement et d'attaque, et le **3e coup du combo** lance un **rayon d'énergie** (jaune au bord rouge) tout droit, **28 m**, **1,6 m** de large : **66,5 dégâts + 5 Brûlures** à chaque ennemi touché (**même dégâts sur un boss** depuis l'étape 274, demande du 11/12/2026 ; avant : × 1,34 = 89 ; étape 249, demande du 10/12/2026 : dégâts ÷ 2 ; avant : 133, et 178 sur un boss ; étape 248, demande du 09/12/2026 : un tiers en moins, et un tiers de moins sur les boss ; avant : 200, et × 2 sur un boss = 400, étape 227), **traînée de feu** au sol pendant **10 s** (d'un seul morceau depuis l'étape 227, coupée dans les murs ; elle pose le feu 1 fois par seconde ; le rayon fige peu l'image : `facteur_ressenti` 0,3). L'état ne revient que **10 s après sa fin** |
   Choix faits sans demander (07/12/2026) : le rayon **traverse tout** (murs, ennemis) ; la traînée de feu =
   petites zones tous les 1,6 m, seulement sur le sol où l'on marche ; pas de charge gagnée PENDANT l'état,
   mais on en gagne pendant les 10 s d'attente ; si les 5 charges sont là à la fin de l'attente, l'état
@@ -913,10 +916,10 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   1. **Les Ruines** : **8 salles** (6 avant l'étape 212), puis le **mini-boss** ;
   2. le mini-boss vaincu, un **portail** mène au **Glacier** (sol gris-bleu, murs bleu sombre, piliers
      de glace pâle, ciel froid ; couleurs choisies pour bien voir la salle et les monstres) :
-     on y arrive dans une **fontaine de soin**, puis **11 salles** (fontaine comprise ; 6 avant l'étape 193, 7 avant l'étape 198, 9 avant l'étape 212, demandes du 05/12/2026) et le **boss du Glacier** ;
+     on y arrive dans une **fontaine de soin**, puis **10 salles** (11 avant l'étape 274 ; fontaine comprise ; 6 avant l'étape 193, 7 avant l'étape 198, 9 avant l'étape 212, demandes du 05/12/2026) et le **boss du Glacier** ;
   3. le loup-garou vaincu, un portail mène à **la Crypte** (étape 36 : sol de pierre sombre, murs presque
      noirs, tombeaux de pierre pâle verdâtre, ciel violet et brume verte, lumière de lune verdâtre) :
-     une fontaine, **11 salles** (6 avant l'étape 198, 9 avant l'étape 212) et le **Gardien de la Crypte**. Pas d'élément Ombre pour l'instant (choix du
+     une fontaine, **9 salles** (11 avant l'étape 274, 6 avant l'étape 198, 9 avant l'étape 212) et le **Gardien de la Crypte**. Pas d'élément Ombre pour l'instant (choix du
      30/11/2026). Ennemis **de la Crypte** depuis l'étape 52 (corbeaux, spectres, nécromanciens) ;
      son boss est le **Vampire** (étape 55) ;
   4. le Vampire vaincu, un portail mène au **Volcan** (étape 237, demande du 07/12/2026 « crée le monde 4 avec

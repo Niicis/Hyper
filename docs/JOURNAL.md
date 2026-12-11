@@ -6088,3 +6088,30 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 5. **Damoclès** : prendre l'Épée de Damoclès (salle d'essai, menu des outils) : les épées tombent comme avant.
 6. **Effets** : dans la salle d'essai, lancer beaucoup de sorts sur un groupe d'ennemis : le jeu doit moins ramer.
 7. Le panneau du hub montre la mise à jour n° 63.
+
+## Étape 274 : réglages (11/12/2026)
+
+**Ce qu'on a fait**
+- **Moins de salles** : le Glacier (monde 2) passe de 11 à **10 salles**, la Crypte (monde 3) de 11 à **9 salles**
+  (`nombre_salles` dans `donnees/mondes/glacier.tres` et `crypte.tres`).
+- **Substitution** : quand elle évite un coup, le héros **récupère 10 PV** (nouveau réglage « Soin Substitution »
+  de l'attaque, dans `donnees/armes/jet/substitution.tres`).
+- **Blaster** : le rayon fait les **mêmes dégâts** sur un boss que sur un autre ennemi (« Facteur Degats Boss » = 1).
+  Un boss étourdi donne toujours 2 charges.
+- **Buddy** : à son **dernier niveau** (niveau 3, niveau neutre 28), il gagne **90 %** des PV max du héros (45 %
+  avant s'il avait évolué).
+
+**Notions apprises**
+- **Un réglage dans les données** : plutôt qu'écrire « 10 » dans le code, on ajoute une variable exportée
+  (`soin_substitution`) à l'attaque. On peut ensuite la changer dans l'Inspecteur de Godot, sans toucher au code.
+- **`maxf(a, b)`** : garde le plus grand des deux nombres (Buddy n'a jamais moins de 90 % à son dernier niveau).
+
+**Comment tester (éditeur Godot)**
+1. **Substitution** : chez le maître d'armes, arme de jet, spéciale « Substitution ». En partie (ou salle d'essai),
+   perdre quelques PV, lancer la spéciale et se faire frapper : bûche, réapparition derrière l'ennemi et un
+   chiffre vert **+10** (rien si la vie est pleine).
+2. **Salles** : dans une partie, le Glacier affiche « Salle … / 10 » et la Crypte « … / 9 ».
+3. **Blaster** : salle d'essai, menu des outils, prendre Blaster, étourdir des ennemis jusqu'à 5 charges, puis
+   tirer le rayon sur un boss : 66,5 dégâts (avant : 89).
+4. **Buddy** : salle d'essai, prendre Buddy et monter le niveau neutre à 28 : sa vie doit beaucoup grandir.
+5. Le panneau du hub montre la mise à jour n° 64.

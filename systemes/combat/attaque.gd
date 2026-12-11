@@ -145,6 +145,8 @@ const RAYON_CIBLE: float = 0.4
 @export var statut_substitution: Statut
 ## Posé sur le joueur quand la substitution a lieu (ex. « Invisible »).
 @export var statut_apres_substitution: Statut
+## PV rendus au joueur quand la substitution a lieu (étape 274 : 10).
+@export var soin_substitution: float = 0.0
 ## Un nuage de fumée (une scène EffetPonctuel), là où le joueur disparaît et là où il réapparaît.
 @export var scene_fumee: PackedScene
 

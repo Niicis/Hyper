@@ -23,6 +23,7 @@ geste = 7
 scene_marque = ExtResource("5_buche")
 delai_marques = 0.3
 statut_substitution = ExtResource("3_statut")
+soin_substitution = 10.0
 scene_fumee = ExtResource("6_fumee")
 rayon_explosion = 2.0
 couleur = Color(1, 0.6, 0.25, 1)
@@ -30,6 +31,6 @@ couleur = Color(1, 0.6, 0.25, 1)
 [resource]
 script = ExtResource("1_speciale")
 icone = "💨"
-description = "Pendant 2 s, le premier coup que tu reçois ne te fait rien : une bûche apparaît à ta place dans un nuage de fumée et explose (rayon 2 m), et tu réapparais derrière l'ennemi qui t'a frappé, tourné vers lui."
+description = "Pendant 2 s, le premier coup que tu reçois ne te fait rien : une bûche apparaît à ta place dans un nuage de fumée et explose (rayon 2 m), tu réapparais derrière l'ennemi qui t'a frappé, tourné vers lui, et tu récupères 10 PV."
 attaque = SubResource("Attaque_substitution")
 recharge = 15.0

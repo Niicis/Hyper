@@ -4,6 +4,7 @@
 # le PREMIER coup que le joueur reçoit ne lui fait rien. À sa place :
 # - une bûche apparaît dans un nuage de fumée, là où le coup l'a frappé, et explose aussitôt
 #   (une scène ParcheminExplosif, avec les dégâts et le rayon de l'attaque de la spéciale) ;
+# - le joueur récupère 10 PV (« Soin Substitution » de l'attaque, étape 274) ;
 # - le joueur réapparaît DERRIÈRE l'ennemi qui l'a frappé, tourné vers lui. (Jusqu'à l'étape 247,
 #   il devenait aussi « Invisible » 1,5 s : retiré à l'étape 248. Le réglage « Statut Apres
 #   Substitution » de l'attaque et est_cache() restent prêts pour un autre usage.)
@@ -17,6 +18,7 @@ const HAUTEUR_FUMEE: float = 0.9
 # Sans ennemi qui l'a frappé (ex. en coop), on cherche l'ennemi le plus proche jusqu'à tant de m.
 const PORTEE_RECHERCHE: float = 12.0
 const COULEUR_TEXTE: Color = Color(1.0, 0.85, 0.55)
+const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 
 
 # Appelée par le joueur quand un coup va le toucher. Renvoie vrai si la Substitution l'a
@@ -46,6 +48,11 @@ static func tenter(joueur: Joueur, coup: Coup) -> bool:
 	if attaque.statut_apres_substitution != null:
 		joueur.statuts.appliquer(attaque.statut_apres_substitution, joueur)
 	ChiffreDegats.afficher_texte(joueur, "Substitution !", COULEUR_TEXTE)
+	# Le coup esquivé rend quelques PV (étape 274) ; on affiche ce qui a vraiment été rendu.
+	if attaque.soin_substitution > 0.0:
+		var rendu := joueur.soigner(attaque.soin_substitution)
+		if rendu > 0.0:
+			ChiffreDegats.afficher(joueur, rendu, COULEUR_SOIN)
 	return true
 
 

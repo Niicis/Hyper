@@ -34,6 +34,9 @@ extends Amelioration
 ## Pour ses PV seulement (étape 264) : la part des PV max du joueur grandit de tant à chaque
 ## niveau de Buddy (0,1 : +10 % au niveau 2, +20 % au niveau 3).
 @export var part_vie_en_plus_par_niveau: float = 0.1
+## À son DERNIER niveau (niveau 3, niveau neutre 28), la part des PV max du joueur qu'il gagne
+## (étape 274 : 90 %, au lieu de 45 % évolué). 0 = la règle des niveaux ci-dessus.
+@export var part_vie_dernier_niveau: float = 0.9
 
 @export_group("Évolution (étape 224)")
 ## Le niveau neutre où il propose d'évoluer.
@@ -70,9 +73,12 @@ func niveau_pour(joueur: Joueur) -> int:
 
 # La part des PV max du joueur que Buddy ajoute à sa vie, à ce niveau : sa part des
 # caractéristiques (10 %, 25 % une fois évolué) + 10 % par niveau au-dessus du 1er (étape 264).
-# Ex. : évolué, au niveau 3 -> 25 % + 20 % = 45 %.
+# Ex. : évolué, au niveau 2 -> 25 % + 10 % = 35 %. À son dernier niveau : 90 % (étape 274).
 func part_de_vie(part: float, niveau: int) -> float:
-	return part + part_vie_en_plus_par_niveau * maxi(niveau - 1, 0)
+	var resultat := part + part_vie_en_plus_par_niveau * maxi(niveau - 1, 0)
+	if niveau >= paliers.size() and part_vie_dernier_niveau > 0.0:
+		resultat = maxf(resultat, part_vie_dernier_niveau)
+	return resultat
 
 
 # L'attaque en plus de Buddy donnée par la carte « Complicité » (étape 270 ; 1 sans elle).

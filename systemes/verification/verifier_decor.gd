@@ -5,6 +5,7 @@
 # 1. regarde le hub (le décor de sa clairière) ;
 # 2. commence une vraie partie et regarde la première salle du monde 1 ;
 # 3. construit le décor de chaque plan de salle aux couleurs de chaque monde ;
+# 4. traverse les 4 mondes salle après salle en notant la mémoire (lignes « VERIF mémoire ») ;
 # et écrit tout dans le journal (lignes « VERIF »). Lancée deux fois : avec l'éditeur
 # (les scripts tels quels), puis avec la version « publiée » de Godot sur le jeu exporté
 # (comme le navigateur). Sert à trouver une erreur qu'on ne verrait sinon qu'en jouant.
@@ -19,10 +20,18 @@ const MONDES: Array[String] = [
 ]
 const DOSSIER_PLANS: String = "res://niveaux/salles/"
 ## Au bout de tant de secondes, on quitte quoi qu'il arrive (même après une erreur).
-const DUREE_MAX: float = 200.0
+const DUREE_MAX: float = 215.0
 ## Chaque boss essayé dans la salle (étape 251) : temps (s) de chaque moment (calme, attaques
 ## prêtes, énervé).
 const DUREE_MOMENT_BOSS: float = 1.6
+## La traversée (étape 257) : salles visitées dans chaque monde (la dernière = celle du boss),
+## temps passé dans chacune (s), groupes dont on compte les nœuds, nombre de classes écrites.
+const SALLES_PAR_MONDE: int = 4
+const DUREE_PAR_SALLE: float = 3.0
+const GROUPES_SUIVIS: Array[StringName] = [
+	&"ennemis", &"effets_ennemis", &"projectiles", &"pieges", &"orbes", &"invocations",
+]
+const CLASSES_ECRITES: int = 10
 ## Les constructeurs de décor, et les étapes de leur construire(), essayées une à une :
 ## la version publiée de Godot n'écrit pas les erreurs de script (la fonction s'arrête
 ## sans rien dire), alors on écrit le résultat de chaque étape.
@@ -73,6 +82,7 @@ func _verifier() -> void:
 	_pas_a_pas(MONDES[1], CONSTRUCTEUR, ETAPES_DONJON)
 	for chemin_monde in MONDES:
 		_essayer_le_monde(chemin_monde)
+	await _traverser_les_mondes()
 	printerr("VERIF fin")
 	_quitter()
 
@@ -293,3 +303,86 @@ func _rendre_les_attaques_pretes(boss: Node) -> void:
 		var nom := str(propriete["name"])
 		if nom.begins_with("temps_avant_") and typeof(boss.get(nom)) == TYPE_FLOAT:
 			boss.set(nom, 0.0)
+
+
+# La traversée (étape 257 : le jeu semblait plus fragile à partir de la fin du monde 3) : chaque
+# monde, salle après salle, comme en jouant (héros invincible), en notant la mémoire et le nombre
+# d'objets. Une fuite se voit comme un nombre qui monte sans jamais redescendre.
+func _traverser_les_mondes() -> void:
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	var joueur := get_tree().get_first_node_in_group(&"joueur")
+	if partie == null or joueur == null:
+		printerr("VERIF traversée : pas de partie ou pas de héros")
+		return
+	joueur.set("invulnerable", true)
+	_noter_la_memoire("avant la traversée")
+	var mondes: Array = partie.get("mondes")
+	var salles_avant := 0
+	for index in mondes.size():
+		var monde: Resource = mondes[index]
+		# Comme en vraie partie : la difficulté (ennemis en plus, élites) suit les salles passées.
+		partie.set("salles_traversees", salles_avant)
+		partie.call("_entrer_dans_monde", index)
+		await _attendre_le_changement(partie)
+		await _attendre(DUREE_PAR_SALLE)
+		_noter_la_memoire("monde %d, entrée" % (index + 1))
+		var a_visiter: Array[Resource] = []
+		for type: Resource in monde.get("types_au_choix"):
+			if a_visiter.size() < SALLES_PAR_MONDE - 1:
+				a_visiter.append(type)
+		a_visiter.append(monde.get("type_boss"))
+		for type in a_visiter:
+			partie.call("_changer_de_salle", type)
+			await _attendre_le_changement(partie)
+			await _attendre(DUREE_PAR_SALLE)
+			_noter_la_memoire("monde %d, %s" % [index + 1, type.get("nom")])
+		salles_avant += int(monde.get("nombre_salles"))
+	if is_instance_valid(joueur):
+		joueur.set("invulnerable", false)
+
+
+func _attendre(duree: float) -> void:
+	await get_tree().create_timer(duree, true, false, true).timeout
+
+
+# Attend la fin du changement de salle ou de monde (écran noir), 10 s au plus.
+func _attendre_le_changement(partie: Node) -> void:
+	await _attendre(0.1)
+	var tours := 0
+	while is_instance_valid(partie) and bool(partie.get("changement_en_cours")) and tours < 100:
+		await _attendre(0.1)
+		tours += 1
+
+
+# Une ligne « VERIF mémoire » : objets, nœuds, ressources, mémoire, puis les groupes suivis et
+# les classes de nœuds les plus nombreuses dans tout le jeu.
+func _noter_la_memoire(moment: String) -> void:
+	var texte := "objets %d, nœuds %d, orphelins %d, ressources %d, mémoire %.1f Mo" % [
+		Performance.get_monitor(Performance.OBJECT_COUNT),
+		Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
+		Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT),
+		Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT),
+		Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
+	]
+	var groupes: Array[String] = []
+	for groupe in GROUPES_SUIVIS:
+		groupes.append("%s %d" % [groupe, get_tree().get_nodes_in_group(groupe).size()])
+	printerr("VERIF mémoire ", moment, " : ", texte, " ; ", ", ".join(groupes))
+	printerr("VERIF   classes : ", _classes_nombreuses())
+
+
+# Les classes de nœuds les plus nombreuses (le nom du script s'il y en a un).
+func _classes_nombreuses() -> String:
+	var comptes: Dictionary = {}
+	for noeud in get_tree().root.find_children("*", "", true, false):
+		var nom := noeud.get_class()
+		var script := noeud.get_script() as Script
+		if script != null and not script.resource_path.is_empty():
+			nom = script.resource_path.get_file().get_basename()
+		comptes[nom] = int(comptes.get(nom, 0)) + 1
+	var noms: Array = comptes.keys()
+	noms.sort_custom(func(a: Variant, b: Variant) -> bool: return comptes[a] > comptes[b])
+	var morceaux: Array[String] = []
+	for nom: Variant in noms.slice(0, CLASSES_ECRITES):
+		morceaux.append("%s %d" % [nom, comptes[nom]])
+	return ", ".join(morceaux)

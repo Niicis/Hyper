@@ -426,3 +426,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Réglages de la Valseuse de givre (étape 253)** : chiffres choisis sans essai (PV 3 900, Verglas : adhérence
   0,12, murs 10 s et 3 coups, grand 8 de 7 × 3,5 m à 10 m/s, blizzard 3,6 m/s, éclats toutes les 4,5 s) : à régler
   en jouant. Si le Verglas est trop pénible, monter `adherence` dans `donnees/statuts/verglas.tres`.
+- **Le Serpent des braises en coop (étape 254)** : chaque appareil a ses propres mares (copies) : une mare durcie par
+  un coup d'eau ne l'est que chez celui qui l'a frappée (le serveur ne le sait pas : le serpent ne s'y cogne pas).
+  Mouillé sur le serpent durcit bien les mares du serveur. Sa tête laisse passer les héros pendant le plongeon et
+  l'anneau.
+- **Réglages du Serpent des braises (étape 254)** : chiffres choisis sans essai (PV 7 200, tête × 2 / corps × 0,5,
+  10 anneaux, contact 10, mares 12 s, anneau de 3,6 m en 2,2 s, Serpenteau à 18 % des PV) : à régler en jouant.
+  Formes simples (pas de modèle 3D) : un vrai modèle de serpent pourra venir au peaufinage.

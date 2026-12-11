@@ -1,0 +1,224 @@
+[gd_scene format=3 uid="uid://b0ht2d0ham1x6"]
+
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://c4u4fpyrnnqq5" path="res://acteurs/ennemis/serpent_braises.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="4_element"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="5_feu"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="6_eau"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="7_foudre"]
+[ext_resource type="Resource" uid="uid://b0lm0x0rx1ubc" path="res://donnees/statuts/sonne.tres" id="8_sonne"]
+[ext_resource type="PackedScene" uid="uid://bkf4b32gis0u1" path="res://acteurs/ennemis/anneau_serpent.tscn" id="9_anneau"]
+[ext_resource type="PackedScene" uid="uid://c742tk1ekbo03" path="res://acteurs/ennemis/serpenteau_braises.tscn" id="10_serpenteau"]
+
+[sub_resource type="Resource" id="Attaque_morsure"]
+script = ExtResource("3_attaque")
+nom = "Morsure de braise"
+degats = 24.0
+recul = 9.0
+portee = 2.8
+angle = 100.0
+duree_preparation = 0.6
+duree_active = 0.15
+duree_recuperation = 0.7
+elements = Array[ExtResource("4_element")]([ExtResource("5_feu")])
+avancee = 1.5
+facteur_deplacement = 0.0
+couleur = Color(1, 0.45, 0.08, 1)
+
+[sub_resource type="Resource" id="Attaque_contact"]
+script = ExtResource("3_attaque")
+nom = "Corps brûlant"
+degats = 10.0
+recul = 6.0
+portee = 0.0
+angle = 360.0
+duree_preparation = 0.0
+duree_active = 0.1
+duree_recuperation = 0.0
+elements = Array[ExtResource("4_element")]([ExtResource("5_feu")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.45, 0.08, 1)
+
+[sub_resource type="Resource" id="Attaque_plongeon"]
+script = ExtResource("3_attaque")
+nom = "Plongeon"
+degats = 28.0
+recul = 10.0
+portee = 0.0
+angle = 360.0
+duree_preparation = 0.7
+duree_active = 3.0
+duree_recuperation = 0.8
+elements = Array[ExtResource("4_element")]([ExtResource("5_feu")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.4, 0.05, 1)
+
+[sub_resource type="Resource" id="Attaque_anneau"]
+script = ExtResource("3_attaque")
+nom = "Anneau de feu"
+degats = 18.0
+recul = 9.0
+portee = 1.4
+angle = 360.0
+duree_preparation = 0.8
+duree_active = 5.0
+duree_recuperation = 1.0
+elements = Array[ExtResource("4_element")]([ExtResource("5_feu")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.45, 0.08, 1)
+
+[sub_resource type="Resource" id="Attaque_cercle"]
+script = ExtResource("3_attaque")
+nom = "Cercle embrasé"
+degats = 26.0
+recul = 10.0
+portee = 0.0
+angle = 360.0
+duree_preparation = 0.0
+duree_active = 0.1
+duree_recuperation = 0.0
+elements = Array[ExtResource("4_element")]([ExtResource("5_feu")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.35, 0.05, 1)
+
+[sub_resource type="Resource" id="Attaque_crachat"]
+script = ExtResource("3_attaque")
+nom = "Crachats de magma"
+degats = 16.0
+recul = 5.0
+portee = 0.0
+angle = 360.0
+duree_preparation = 0.7
+duree_active = 0.2
+duree_recuperation = 0.6
+elements = Array[ExtResource("4_element")]([ExtResource("5_feu")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.5, 0.1, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tete"]
+radius = 0.9
+
+[sub_resource type="SphereMesh" id="SphereMesh_tete"]
+radius = 0.95
+height = 1.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roche"]
+albedo_color = Color(0.24, 0.1, 0.06, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_museau"]
+material = SubResource("StandardMaterial3D_roche")
+radius = 0.55
+height = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lave"]
+shading_mode = 0
+albedo_color = Color(1, 0.5, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gueule"]
+material = SubResource("StandardMaterial3D_lave")
+size = Vector3(0.75, 0.14, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_machoire"]
+material = SubResource("StandardMaterial3D_roche")
+size = Vector3(0.8, 0.2, 0.85)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yeux"]
+shading_mode = 0
+albedo_color = Color(1, 0.85, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yeux"]
+material = SubResource("StandardMaterial3D_yeux")
+size = Vector3(1.05, 0.16, 0.25)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_corne"]
+material = SubResource("StandardMaterial3D_roche")
+top_radius = 0.0
+bottom_radius = 0.15
+height = 0.75
+radial_segments = 8
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_collier"]
+material = SubResource("StandardMaterial3D_lave")
+inner_radius = 0.82
+outer_radius = 1.02
+rings = 20
+ring_segments = 8
+
+[node name="SerpentBraises" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+modele = null
+vitesse = 3.6
+vitesse_rotation = 4.5
+couleur = Color(0.3, 0.12, 0.07, 1)
+attaque_balayage = SubResource("Attaque_morsure")
+attaque_charge = null
+distance_balayage = 2.6
+nom_annonce = "Le Serpent des braises"
+seuil_colere = 0.5
+acceleration_colere = 1.2
+couleur_colere = Color(0.55, 0.16, 0.05, 1)
+lueur_colere = Color(1, 0.45, 0.1, 0.5)
+attaque_onde = null
+attaque_invocation = null
+creatures = Array[PackedScene]([])
+nom_bestiaire = "Le Serpent des braises"
+scene_anneau = ExtResource("9_anneau")
+attaque_contact = SubResource("Attaque_contact")
+element_feu = ExtResource("5_feu")
+element_eau = ExtResource("6_eau")
+element_foudre = ExtResource("7_foudre")
+statut_sonnee = ExtResource("8_sonne")
+attaque_plongeon = SubResource("Attaque_plongeon")
+attaque_anneau = SubResource("Attaque_anneau")
+attaque_cercle = SubResource("Attaque_cercle")
+attaque_crachat = SubResource("Attaque_crachat")
+scene_serpenteau = ExtResource("10_serpenteau")
+
+[node name="Collision" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("SphereShape3D_tete")
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("SphereMesh_tete")
+
+[node name="Yeux" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.72)
+mesh = SubResource("BoxMesh_yeux")
+
+[node name="Museau" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -0.85)
+mesh = SubResource("SphereMesh_museau")
+
+[node name="Gueule" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, -0.8)
+mesh = SubResource("BoxMesh_gueule")
+
+[node name="Machoire" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48, -0.72)
+mesh = SubResource("BoxMesh_machoire")
+
+[node name="CorneGauche" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 0.825, -0.565, 0, 0.565, 0.825, -0.45, 0.72, 0.15)
+mesh = SubResource("CylinderMesh_corne")
+
+[node name="CorneDroite" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 0.825, -0.565, 0, 0.565, 0.825, 0.45, 0.72, 0.15)
+mesh = SubResource("CylinderMesh_corne")
+
+[node name="Collier" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.05, 0.4)
+mesh = SubResource("TorusMesh_collier")
+
+[node name="PointsDeVie" parent="."]
+maximum = 7200.0
+
+[node name="Statuts" parent="."]
+hauteur_textes = 2.6

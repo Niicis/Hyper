@@ -5544,3 +5544,47 @@ barre des boss en haut de l'écran)
    neige file et te pousse.
 9. Une partie : à la fin du Glacier, c'est le Loup-garou OU la Valseuse (plusieurs parties pour voir les deux). Le
    panneau du hub montre la mise à jour n° 43.
+
+## Étape 254 : le Serpent des braises, second boss du Volcan (11/12/2026)
+
+**Ce qu'on a fait**
+- **Le Serpent des braises** : un long serpent de roche et de lave, qui alterne au hasard avec le Roi des cendres à
+  la fin du Volcan. Les quatre mondes ont maintenant chacun **deux boss**.
+- Sa **tête** prend double dégâts ; son **corps** (10 anneaux) en prend moitié moins, et brûle au contact.
+- Ses attaques : **Plongeon** (il nage sous la lave et jaillit sous le héros), **Anneau de feu** (il s'enroule autour
+  du héros, puis l'intérieur s'embrase), **Crachats de magma** (des mares de lave), **Morsure** de près.
+- **Énervé**, il **se divise** : l'arrière de son corps devient un **Serpenteau**.
+- **Synergies** : l'**eau** durcit la lave (il se cogne s'il jaillit d'une mare durcie) ; la **foudre** court le
+  long de tous ses anneaux.
+- Les coups du joueur peuvent maintenant toucher des **effets au sol** (groupe `frappables_au_sol`) : les murs de
+  glace de la Valseuse et les mares du Serpent.
+
+**Notions apprises**
+- **Un corps qui suit comme un train** : la tête note ses positions (une « trace ») ; chaque anneau est posé sur
+  cette trace, à 1 m du précédent, en mesurant la distance LE LONG de la trace. Les anneaux passent donc exactement
+  par où la tête est passée, même dans les virages.
+- **Plonger sous le sol** : la tête ne s'enfonce pas vraiment (sa collision reste au sol) ; on note une trace SOUS le
+  sol, et seuls son dessin et ses anneaux descendent. Un anneau plus bas que le sol est caché et ne peut être touché.
+- **Les exceptions de collision** : `add_collision_exception_with(corps)` laisse deux corps se traverser (le héros
+  et les anneaux, la tête et son propre corps).
+- **Des fonctions `static`** partagées par deux classes (le boss et le Serpenteau) : `CorpsSerpent.accepter_coup()`,
+  `faire_courir_la_foudre()`... écrites une seule fois.
+- **Ranger plusieurs informations dans un nombre (bits)** : un anneau envoie aux téléphones « sous terre » (1 bit),
+  « du Serpenteau » (1 bit) et sa taille (4 bits) en un seul nombre.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull** (nouvelles classes : `SerpentBraises`, `AnneauSerpent`, `CorpsSerpent`,
+   `SerpenteauBraises`, `MareSerpent`), puis le rouvrir.
+2. Salle d'essai : menu des outils > « Serpent Braises ». Une tête ronde à cornes arrive, suivie de 10 anneaux.
+3. Frappe la tête : gros chiffres. Frappe le corps : chiffres plus petits. Marche dans le corps : tu brûles ; roule
+   à travers : rien.
+4. Plongeon : il pique du nez et disparaît dans une mare ; un cercle bouillonne sous toi : écarte-toi, il jaillit !
+   Marche dans une mare de lave : Brûlures.
+5. Anneau de feu : « Anneau de feu ! », il tourne autour de toi et le cercle se remplit : sors avant qu'il se
+   referme (ou roule par-dessus son corps).
+6. Crachats : il se dresse et crache 3 boules qui retombent en mares.
+7. Avec un coup d'eau sur une mare : « Durcie ! », elle devient noire. S'il jaillit dessus : « Il se cogne ! », il est
+   sonné. Avec un coup de foudre : un éclair court le long de ses anneaux, « Court-circuit ! ».
+8. Enlève-lui la moitié de sa vie : « Il se divise ! », un Serpenteau part de l'arrière de son corps.
+9. Une partie : à la fin du Volcan, c'est le Roi des cendres OU le Serpent (plusieurs parties pour voir les deux). Le
+   panneau du hub montre la mise à jour n° 44.

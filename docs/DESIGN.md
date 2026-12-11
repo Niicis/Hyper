@@ -1328,6 +1328,29 @@ porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages 
   par seconde au plus) ; **coup de vent** pendant l'arabesque → elle tombe, **sonnée 2 s** ; coup de vent quand
   elle est sur son propre verglas → recul × 2,5.
 
+#### Le Serpent des braises (Volcan, étape 254)
+- Formes simples (tête ronde à cornes, gueule de lave, collier de lave ; anneaux de roche ceinturés de lave).
+  **7 200 PV** (le Roi des cendres : 6 720), vitesse 3,6. **Tête : dégâts × 2 ; corps : dégâts × 0,5** (un coup sur
+  un anneau est transmis à la tête ; un coup large qui touche plusieurs anneaux ne compte qu'une fois).
+- **Corps** : **10 anneaux** (`AnneauSerpent`, 1 m d'écart, de plus en plus fins) qui suivent la trace de la tête.
+  On le traverse, mais il **brûle** au contact : 10 dégâts (Feu), une fois toutes les 0,7 s par cible ; pas en roulade.
+- **Plongeon** (recharge 12 s, le 1er après 5 s) : une mare se forme là où il plonge ; il nage sous le sol ;
+  la lave **bouillonne** sous le héros (cercle de 2,2 m) puis il **jaillit** (28 dégâts, Feu). Une mare reste.
+- **Mares de lave** (`MareSerpent`, 12 s) : 1 Brûlure toutes les 0,5 s au héros qui est dedans (pas en roulade).
+- **Anneau de feu** (recharge 16 s, héros à 10 m ou moins) : il rejoint un cercle de 3,6 m autour du héros
+  (12 m/s), en fait le tour en **2,2 s** (contact 18 dégâts), puis tout l'intérieur **s'embrase** (26 dégâts).
+  Il faut sortir avant, ou rouler par-dessus son corps.
+- **Crachats de magma** (recharge 7 s, héros à 3 m ou plus) : **3 boules** (5 énervé) sur et autour du héros
+  (cercles de 1,5 m, 16 dégâts), qui deviennent des mares.
+- **Morsure** (héros à 2,6 m ou moins) : 100°, 2,8 m, 24 dégâts, Feu.
+- **Énervé** (50 %) : attaques × 1,2 plus rapides, et il **se divise** : la moitié arrière de son corps devient le
+  **Serpenteau** (`SerpenteauBraises`, 18 % des PV max du boss, 5 anneaux ; morsure 14, crachat 12 toutes les 7 s,
+  mares de 8 s, contact 7). C'est une invocation : il s'effondre avec le boss.
+- **Synergies** : **eau** : un coup d'eau du joueur sur une mare la **durcit** (obsidienne, ne brûle plus) ; Mouillé
+  sur le serpent → les mares à 5 m autour de lui durcissent (1 fois par seconde au plus). S'il jaillit d'une mare
+  durcie : **« Il se cogne ! »**, sonné 2,5 s. **Foudre** (coup du joueur) : un éclair court le long de tous ses
+  anneaux hors du sol, **6 dégâts par anneau** (4 pour le Serpenteau), 1 fois par seconde au plus.
+
 ### Ennemis
 Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés le 01/12/2026, puis +20 % le 02/12/2026, boss compris).
 

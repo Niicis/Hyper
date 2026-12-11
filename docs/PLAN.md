@@ -197,6 +197,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     glacé, pluie de cire, danse des flammes ; feu et eau).
   - [x] Étape 253 : nouveau boss du Glacier, la Valseuse de givre (arabesque et murs de glace, verglas où l'on
     glisse, stalactites, miroirs et éclats qui rebondissent, blizzard ; feu et vent).
+  - [x] Étape 254 : nouveau boss du Volcan, le Serpent des braises (corps en anneaux qui brûle, plongeon sous la
+    lave, anneau de feu, crachats et mares de lave, division en Serpenteau ; eau et foudre).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

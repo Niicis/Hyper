@@ -14,6 +14,9 @@ extends Node3D
 
 # Une cible est « dessus » si elle est à moins de rayon + cette marge (la moitié d'un corps).
 const MARGE_CORPS: float = 0.3
+# Les effets au sol que les coups du JOUEUR peuvent toucher (étape 254) : CombatJoueur appelle
+# leur fonction frapper(attaque) (murs de glace de la Valseuse, mares de lave du Serpent).
+const GROUPE_FRAPPABLES: StringName = &"frappables_au_sol"
 # Les flammes de la frappe (les mêmes que l'impact de la boule de feu).
 const SCENE_IMPACT: PackedScene = preload("res://acteurs/effets/sorts/impact_feu.tscn")
 

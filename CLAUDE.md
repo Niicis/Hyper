@@ -643,6 +643,14 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `EclatGivre extends Projectile` (rebond sur un miroir). Glisser : `Statut.adherence` (< 1 = malus) →
   `Joueur._glisser()` (`marche_glissee`, `ACCELERATION_GLISSADE`). Synergie vent : `coup.elements` dans
   `recevoir_coup` (l'élément Vent n'a pas de statut).
+  Le Serpent des braises (étape 254, `SerpentBraises extends Boss`) : corps = `CorpsSerpent` (RefCounted : `creer()`,
+  `suivre(point)` = trace de la tête, `bruler_au_contact()`, `couper()`, `effondrer()` ; static `accepter_coup()`,
+  `anneaux_de()`, `faire_courir_la_foudre()`) qui pose des `AnneauSerpent extends Ennemi` (sans IA, groupe `invocations`,
+  coups transmis à `recevoir_coup_du_corps(coup)` de la tête, `est_petit()` pour reconnaître sa tête sur un téléphone,
+  `etat_special` = sous terre / petit / taille) ; `SerpenteauBraises extends Ennemi` (la division) ; `MareSerpent extends
+  FrappeAuSol` (groupe `MareSerpent.GROUPE`, `poser()`, `durcir()`, `durcie_sous()`, `durcir_autour()`). Effets au sol
+  frappables par le joueur : groupe `FrappeAuSol.GROUPE_FRAPPABLES` + `frapper(attaque)`, appelé par
+  `CombatJoueur._toucher_les_cibles()` (murs de glace et mares de lave).
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.

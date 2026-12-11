@@ -99,6 +99,7 @@ func _frapper() -> void:
 	corps_mur.add_child(collision)
 	add_child(corps_mur)
 	add_to_group(GROUPE)
+	add_to_group(GROUPE_FRAPPABLES)
 	_laisser_passer_la_valseuse()
 
 
@@ -166,6 +167,7 @@ func _se_briser(avec_bruit: bool) -> void:
 
 func _retirer_le_corps() -> void:
 	remove_from_group(GROUPE)
+	remove_from_group(GROUPE_FRAPPABLES)
 	if corps_mur != null:
 		corps_mur.queue_free()
 		corps_mur = null

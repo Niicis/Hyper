@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://d4hta62danggg"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/grenouille_verte.glb"
+echelle = 0.55

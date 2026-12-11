@@ -16,6 +16,9 @@ extends Resource
 @export_multiline var description: String = ""
 ## La fiche du modèle 3D : couleurs (texture repeinte), pièces cachées, ornement sur la tête.
 @export var modele: DescriptionModele
+## Le modèle que prend Buddy (l'allié) avec cette tenue, un par niveau de Buddy (étape 265 :
+## la tenue Ninja le change en grenouille). Vide = son modèle habituel. Voir TenueBuddy.
+@export var modeles_buddy: Array[DescriptionModele] = []
 
 
 # « 🌙 Prince de la nuit ».

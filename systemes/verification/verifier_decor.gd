@@ -247,6 +247,17 @@ func _verifier_tenues() -> void:
 			texture.is_empty() or load(texture) != null, ", ornement ",
 			ornement.is_empty() or load(ornement) != null, ", objets d'arme ", objets_ok
 		)
+		# Les modèles de Buddy avec cette tenue (étape 265 : les grenouilles de la tenue Ninja).
+		var modeles_buddy: Array = tenue.get("modeles_buddy")
+		if not modeles_buddy.is_empty():
+			var charges := 0
+			for modele_buddy: Resource in modeles_buddy:
+				if modele_buddy != null and load(str(modele_buddy.get("fichier"))) != null:
+					charges += 1
+			printerr(
+				"VERIF tenue ", tenue.get("nom"), " : modèles de Buddy chargés ", charges,
+				" sur ", modeles_buddy.size()
+			)
 
 
 # Les boss de chaque monde (étape 251 : deux par monde) : chacun est posé un instant dans la

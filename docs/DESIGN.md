@@ -465,6 +465,12 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   squelette, mêmes animations), repeint, avec un masque construit pour suivre la forme du visage et une écharpe
   à deux pans animée en code (elle traîne derrière quand il court).
   Le noir à cape rouge reste au Frère de sang. Les tenues ne changent **rien au jeu** (seulement l'allure).
+  **Buddy grenouille (étape 265, demande du 11/12/2026, choix « Une par niveau »)** : avec la tenue Ninja, Buddy
+  devient une grenouille, une par niveau de Buddy : **verte** toute simple (niveau 1), **orange avec un shuriken
+  dans le dos** (niveau 2, niveau neutre 14), **rouge avec une écharpe bleue et 2 katanas croisés dans le dos**
+  (niveau 3, niveau neutre 28, géante). Elle remplace aussi le modèle de son évolution ; ses pouvoirs restent.
+  Les grenouilles sont construites par un script (formes arrondies posées sur le squelette du chevalier : elles
+  ont toutes ses animations). Fichiers : `Tenue.modeles_buddy`, `TenueBuddy`.
   Fichiers : `Tenue` (`donnees/tenues/*.tres`), catalogue `donnees/tenues/catalogue.tres` (ordre de la page).
 
 ### Or, Shopper et trésors

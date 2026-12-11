@@ -323,6 +323,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Étape 264 : paliers 7 / 14 / 28 ; PV seulement : `AmeliorationBuddy.part_de_vie(part, niveau)` (+
   `part_vie_en_plus_par_niveau` 0,1 par niveau au-dessus du 1er) ; carte « Soins partagés » =
   `AmeliorationSoinBuddy` (`donnees/bonus/soins_partages.tres`, crochet `quand_soigne` → `Buddy.soigner()`, 25 %).
+  Étape 265 : modèle de Buddy selon la tenue : `Tenue.modeles_buddy` (un par niveau de Buddy, vide = normal ; Ninja =
+  3 grenouilles `donnees/modeles/grenouille_{verte,orange,rouge}.tres`, faites par `outils/modeles/construire_grenouilles.py`
+  sur le squelette du chevalier) ; `TenueBuddy` (`acteurs/allies/tenue_buddy.gd`, static : `fiche(buddy)` passe avant
+  l'évolution dans `Buddy._fiche_modele()`, `remplacer_modele(buddy)` dans `_changer_niveau()`). buddy.gd : 997 lignes.
   Étape 247 : évolué, `Buddy._taille()` = 1 (la fiche `buddy_*.tres` règle sa taille, ≈ 0,72 contre 0,82 pour le
   héros), `_grandir_depuis()`, `_s_adapter_a_sa_taille()` (barre, collision) ; prudence à vie basse = `PrudenceBuddy`
   (`acteurs/allies/prudence_buddy.gd` : `active`, `menace()`, `point_d_abri()`, `score_cible()`) ; joie de fin de

@@ -60,7 +60,7 @@ def vers(direction):
 
 # --- Formes de base : (positions, normales, triangles) ---------------------------------------
 
-def ellipsoide(centre, rayons, tourner=None, cotes=28, etages=18):
+def ellipsoide(centre, rayons, tourner=None, cotes=18, etages=12):
     """Une boule étirée (rayons x, y, z), tournée par la matrice « tourner »."""
     r = np.array(rayons, float)
     pos, nor = [], []
@@ -215,20 +215,20 @@ def sur_la_surface(boule, direction, retrait=0.0):
 
 def tache(g, matiere, boule, direction, taille, os, epaisseur=0.025):
     point, normale = sur_la_surface(boule, direction, 0.006)
-    g.ajouter(matiere, ellipsoide(point, (taille, epaisseur, taille), vers(normale), 14, 8), os)
+    g.ajouter(matiere, ellipsoide(point, (taille, epaisseur, taille), vers(normale), 12, 6), os)
 
 
 def corps(g):
     """Tout ce que les 3 grenouilles ont en commun."""
     # La tête : large et plate, des yeux ronds sur le dessus, un grand sourire.
-    g.ajouter('peau', ellipsoide(*TETE), 'head')
+    g.ajouter('peau', ellipsoide(*TETE, None, 32, 20), 'head')
     for cote in (1, -1):
         x = 0.28 * cote
         g.ajouter('peau', ellipsoide((x, 1.93, 0.10), (0.19, 0.19, 0.19)), 'head')
         g.ajouter('oeil', ellipsoide((x, 1.96, 0.19), (0.145, 0.145, 0.145)), 'head')
         g.ajouter('pupille', ellipsoide((x, 1.975, 0.322), (0.068, 0.08, 0.032)), 'head')
         g.ajouter('oeil', ellipsoide((x + 0.03 * cote, 2.01, 0.352), (0.022, 0.022, 0.012)), 'head')
-        tache(g, 'joue', TETE, (0.72 * cote, -0.28, 0.62), 0.085, 'head', 0.02)
+        tache(g, 'joue', TETE, (0.86 * cote, 0.02, 0.5), 0.08, 'head', 0.02)
         tache(g, 'bouche', TETE, (0.11 * cote, 0.30, 1.0), 0.022, 'head', 0.012)
     # Le sourire : un petit tube qui suit le devant de la tête, relevé aux coins.
     chemin = []
@@ -242,8 +242,9 @@ def corps(g):
     for bout in (chemin[0], chemin[-1]):
         g.ajouter('bouche', ellipsoide(bout, (0.021, 0.021, 0.021), None, 8, 6), 'head')
     # Le corps tout rond, et son ventre clair.
-    g.ajouter('peau', ellipsoide(*TRONC), melange_tronc)
-    g.ajouter('ventre', ellipsoide((0.0, 0.80, 0.11), (0.32, 0.38, 0.28)), melange_tronc)
+    g.ajouter('peau', ellipsoide(*TRONC, None, 28, 18), melange_tronc)
+    g.ajouter('ventre', ellipsoide((0.0, 0.80, 0.11), (0.32, 0.38, 0.28), None, 24, 16),
+              melange_tronc)
     for cote, s in ((1, '.l'), (-1, '.r')):
         _bras(g, cote, s)
         _patte(g, cote, s)
@@ -352,7 +353,8 @@ def echarpe(g):
                + np.array([0.0, 0.0, -0.06]) * math.sin(math.pi * t) for t in np.linspace(0, 1, 8)]
         pan.append(np.array(bout))
         largeurs = list(np.linspace(0.06, 0.085, 9))
-        g.ajouter('echarpe', tube(pan, largeurs, 10, (1.0, 0.3)), 'chest')
+        # Le pan est large de côté (vu de dos) et fin d'avant en arrière.
+        g.ajouter('echarpe', tube(pan, largeurs, 10, (0.3, 1.0)), 'chest')
 
 
 GRENOUILLES = {
@@ -441,12 +443,14 @@ def construire(nom, couleurs, extras, source):
             'POSITION': ajouter_donnees(js, binaire, np.array(partie['P'], '<f4'), 5126, 'VEC3',
                                         34962, True),
             'NORMAL': ajouter_donnees(js, binaire, np.array(partie['N'], '<f4'), 5126, 'VEC3', 34962),
-            'JOINTS_0': ajouter_donnees(js, binaire, np.array(partie['J'], '<u2'), 5123, 'VEC4',
+            'JOINTS_0': ajouter_donnees(js, binaire, np.array(partie['J'], 'u1'), 5121, 'VEC4',
                                         34962),
             'WEIGHTS_0': ajouter_donnees(js, binaire, np.array(partie['W'], '<f4'), 5126, 'VEC4',
                                          34962),
         }
-        indices = ajouter_donnees(js, binaire, np.array(partie['T'], '<u4').reshape(-1), 5125,
+        # Moins de 65 536 sommets par couleur : des numéros sur 2 octets suffisent.
+        assert len(partie['P']) < 65536
+        indices = ajouter_donnees(js, binaire, np.array(partie['T'], '<u2').reshape(-1), 5123,
                                   'SCALAR', 34963)
         js['materials'].append({'name': matiere, 'pbrMetallicRoughness': {
             'baseColorFactor': lineaire(couleurs[matiere]) + [1.0], 'metallicFactor': 0.0,

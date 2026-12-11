@@ -631,6 +631,7 @@ func _facteur_vitesse() -> float:
 func _changer_niveau(nouveau: int) -> void:
 	var evolue := niveau > 0 and nouveau > niveau
 	var premier_niveau := niveau == 0
+	var taille_avant := _taille_visible()
 	niveau = nouveau
 	if niveau >= AuraBuddy.NIVEAU:
 		_s_adapter_a_sa_taille()
@@ -640,14 +641,18 @@ func _changer_niveau(nouveau: int) -> void:
 	vie = vie_max if premier_niveau else minf(vie, vie_max)
 	etiquette.text = "%s niv. %d" % [_titre(), niveau]
 	if not evolue:
+		TenueBuddy.remplacer_modele(self)
 		pivot.scale = Vector3.ONE * _taille()
 		_mettre_a_jour_barre()
 		return
 	vie = vie_max
 	_mettre_a_jour_barre()
-	var animation := create_tween()
-	animation.tween_property(pivot, "scale", Vector3.ONE * _taille(), 0.4) \
-		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	# Tenue Ninja : la grenouille suivante (étape 265), qui grandit depuis la taille d'avant.
+	if TenueBuddy.remplacer_modele(self):
+		_grandir_depuis(taille_avant)
+	else:
+		create_tween().tween_property(pivot, "scale", Vector3.ONE * _taille(), 0.4) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	EffetPonctuel.creer(
 		LanceurSort.SCENE_ECLAT_LANCER, joueur.get_parent(), global_position, 2.0, COULEUR
 	)
@@ -665,7 +670,7 @@ func _taille() -> float:
 	# Au niveau 3, il devient géant : 1,5 fois le héros (étape 249, AuraBuddy).
 	if niveau >= AuraBuddy.NIVEAU:
 		return AuraBuddy.taille_voulue(self, _fiche_modele())
-	if evolution != null:
+	if evolution != null or TenueBuddy.fiche(self) != null:
 		return 1.0
 	return AmeliorationBuddy.selon_niveau(reglages.taille_par_niveau, niveau, 1.0)
 
@@ -871,8 +876,12 @@ func _titre() -> String:
 	return evolution.titre_buddy if evolution != null else "Buddy"
 
 
-# Sa fiche de modèle : celle de son évolution, sinon le petit chevalier blanc et or.
+# Sa fiche de modèle : la grenouille de la tenue Ninja (TenueBuddy), sinon celle de son
+# évolution, sinon le petit chevalier blanc et or.
 func _fiche_modele() -> DescriptionModele:
+	var de_la_tenue := TenueBuddy.fiche(self)
+	if de_la_tenue != null:
+		return de_la_tenue
 	if evolution != null and evolution.modele != null:
 		return evolution.modele
 	return reglages.modele

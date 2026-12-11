@@ -29,6 +29,11 @@
   - `oreilles_loup.glb` : deux oreilles pointues faites pour le jeu, posées sur la tête du barbare
     (Loup-garou) par la fiche (`objet_tete`, os `head`).
   - Préparés par `outils/modeles/preparer_creatures.py` (mis en mètres, animations triées, repeints).
+  - `grenouille_verte.glb`, `grenouille_orange.glb`, `grenouille_rouge.glb` (étape 265) : Buddy avec la tenue
+    Ninja. Faites pour le jeu par `outils/modeles/construire_grenouilles.py` : des formes arrondies (sphères
+    étirées, tubes) collées aux os du squelette du chevalier, dont elles gardent toutes les animations. Sans
+    image : les couleurs sont dans les matériaux. Orange : shuriken dans le dos ; rouge : écharpe bleue et
+    2 katanas.
     `golem.glb` et `oreilles_loup.glb` n'ont pas d'image (donc pas de coordonnées de texture) : leurs
     `.import` ont `meshes/ensure_tangents=false` (sinon Godot affiche « UVs are required to generate
     tangents »).

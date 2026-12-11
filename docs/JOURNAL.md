@@ -5852,3 +5852,32 @@ barre des boss en haut de l'écran)
 3. Monter le niveau neutre à 14 : la barre de vie de Buddy est plus longue qu'avant (35 % de tes PV max s'il évolue).
 4. Il ne devient géant qu'au niveau neutre 28.
 5. Le panneau du hub montre la mise à jour n° 54.
+
+## Étape 265 : Buddy en grenouille avec la tenue Ninja (11/12/2026)
+
+**Ce qu'on a fait**
+- 3 nouveaux modèles 3D : une grenouille **verte** toute simple, une **orange** avec un shuriken dans le dos, une
+  **rouge** avec une écharpe bleue et 2 katanas croisés dans le dos (`modeles/creatures/grenouille_*.glb`).
+- Avec la tenue 🌑 Ninja de l'ombre, Buddy prend la grenouille de son niveau : verte (niveau 1), orange (niveau
+  neutre 14), rouge (niveau neutre 28). Elle remplace le modèle de son évolution ; ses pouvoirs ne changent pas.
+- Correction (avant cette étape) : `trait` est un mot réservé de Godot 4.7 ; deux scripts l'utilisaient comme nom
+  de variable (Écho des Ruines, liste de Midas) et ne se chargeaient plus. Renommés.
+
+**Notions apprises**
+- **Un modèle fait par un programme** : `outils/modeles/construire_grenouilles.py` reprend le squelette et les
+  animations du chevalier, enlève ses formes, et pose à la place des formes simples (sphères étirées, tubes,
+  disques). Chaque forme est « collée » à un os (la tête à l'os `head`, la main à `hand.l`...) : quand l'os bouge
+  dans une animation, la forme suit. C'est le **skinning** (poids des os sur chaque point).
+- **Une donnée dans la tenue** : la liste `modeles_buddy` de la fiche de la tenue Ninja suffit ; une autre tenue
+  pourrait un jour changer Buddy autrement, sans toucher au code.
+- **Le fichier `.import`** : Godot en crée un pour chaque modèle ; il est déjà écrit pour les grenouilles.
+
+**Comment tester (éditeur Godot)**
+1. Fermer Godot, faire le Pull, rouvrir Godot (nouvelles classes) : il importe les 3 grenouilles.
+2. Au hub, chez Zango le Dozo, onglet Sapologie : choisir 🌑 Ninja de l'ombre.
+3. Salle d'essai : se donner Buddy (menu des outils) : c'est une petite grenouille verte qui court et frappe.
+4. Monter le niveau neutre à 14 (cartes neutres) : elle devient orange, avec un shuriken dans le dos ; choisir une
+   évolution : elle reste orange (les pouvoirs de l'évolution marchent).
+5. Monter le niveau neutre à 28 : grenouille rouge géante, écharpe bleue et 2 katanas, avec l'aura.
+6. Reprendre une autre tenue : Buddy redevient le petit chevalier (à la partie suivante).
+7. Le panneau du hub montre la mise à jour n° 55.

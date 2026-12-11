@@ -216,6 +216,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 262 : couleur de chaque objet = couleur de son élément (23 objets recolorés).
   - [x] Étape 263 : trésor de Midas présenté en cartes rangées par élément (pastilles pour trier).
   - [x] Étape 264 : Buddy niveau 3 au niveau neutre 28, PV +10 % par niveau, carte « Soins partagés » (25 %).
+  - [x] Étape 265 : avec la tenue Ninja, Buddy devient une grenouille (verte, orange + shuriken, rouge + écharpe et katanas).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

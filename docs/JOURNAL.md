@@ -5983,3 +5983,25 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 2. Frapper le mannequin : sans carte neutre, les dégâts ne changent pas ; avec 10 cartes neutres, +10 %.
 3. Hub : la Collectionneuse le propose (onglet Objets, Neutre) pour 35 Essence.
 4. Le panneau du hub montre la mise à jour n° 59.
+
+## Étape 270 : la carte Complicité (11/12/2026)
+
+**Ce qu'on a fait**
+- Nouvelle carte NEUTRE ⚔ **Complicité** (`donnees/bonus/complicite.tres`) : Buddy gagne **+0,5 % d'attaque par
+  niveau neutre** ⭐ du héros. Elle n'est proposée qu'à partir du **niveau neutre 25**, et seulement si on a Buddy
+  (deux prérequis écrits dans la fiche : `niveau_neutre_requis = 25`, `bonus_requis` = la carte Buddy).
+- Son script `systemes/objets/amelioration_force_buddy.gd` (`AmeliorationForceBuddy`) a une fonction `static`
+  `facteur(joueur)` ; Buddy la multiplie dans `facteur_degats()` (ses coups, ses sorts, ses pouvoirs).
+- Entrée du Lexique ajoutée. (Une carte de montée de niveau ne passe pas par la Collectionneuse.)
+
+**Notions apprises**
+- **Les prérequis dans les données** : on ne code pas « niveau 25 » dans le script ; c'est un réglage de la fiche
+  `.tres`, vérifié pour toutes les cartes par `Bonus.prerequis_remplis()`.
+- **Un fichier presque plein** : `buddy.gd` est à 999 lignes (la limite est 1000). Au lieu d'ajouter une fonction, on
+  a seulement allongé une ligne existante, et le calcul vit dans le script de la carte.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : menu des outils, prendre « Buddy ! », puis des cartes neutres jusqu'au niveau neutre 25.
+2. Avant 25, la carte Complicité n'est jamais proposée ; à partir de 25, elle peut sortir (ou la prendre dans le menu).
+3. Comparer les chiffres de dégâts de Buddy sur le mannequin avant/après : au niveau neutre 30, +15 %.
+4. Le panneau du hub montre la mise à jour n° 60.

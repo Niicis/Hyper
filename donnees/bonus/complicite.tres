@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AmeliorationForceBuddy" format=3 uid="uid://b87xfdkiygjxd"]
+
+[ext_resource type="Script" uid="uid://bollovffptqx7" path="res://systemes/objets/amelioration_force_buddy.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://cd33dkavnuo7y" path="res://donnees/bonus/buddy.tres" id="2_buddy"]
+
+[resource]
+script = ExtResource("1_script")
+part_par_niveau = 0.005
+nom = "Complicité"
+description = "Buddy gagne +0,5 % d'attaque par niveau neutre ⭐ (niveau 40 : +20 %)."
+couleur = Color(0.95, 0.88, 0.65, 1)
+icone = "⚔"
+dans_general = true
+bonus_requis = ExtResource("2_buddy")
+niveau_neutre_requis = 25

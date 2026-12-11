@@ -629,6 +629,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   **Le 3e niveau** (2e évolution : géant, aura, Écrasement) arrive au **niveau neutre 28** (au lieu de 21).
 - **💚 Soins partagés** (étape 264, demande du 11/12/2026) : carte neutre (une prise, il faut avoir Buddy) : à
   chaque soin du héros, Buddy est soigné de **25 %** de ce soin (pas s'il est K.O.). Chiffre « +N PV » sur Buddy.
+- **⚔ Complicité** (étape 270, demande du 11/12/2026) : carte neutre (une prise, il faut avoir Buddy, proposée à partir
+  du **niveau neutre 25**) : Buddy gagne **+0,5 % d'attaque par niveau neutre** du héros (niveau 30 : +15 % ; niveau
+  40 : +20 %). Ses coups, ses sorts et ses pouvoirs suivent (`Buddy.facteur_degats()`).
 - **Évolutions de Buddy** (étape 224, demande du 07/12/2026) : quand le joueur atteint le **niveau neutre 14**
   avec Buddy, un écran de choix « Buddy peut évoluer ! » s'ouvre (une seule fois, sans « or à la place » ni
   relance). Les cartes proposées : celle de la **carte neutre la plus prise** parmi Puissance, Vigueur,

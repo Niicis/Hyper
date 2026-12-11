@@ -323,6 +323,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Étape 264 : paliers 7 / 14 / 28 ; PV seulement : `AmeliorationBuddy.part_de_vie(part, niveau)` (+
   `part_vie_en_plus_par_niveau` 0,1 par niveau au-dessus du 1er) ; carte « Soins partagés » =
   `AmeliorationSoinBuddy` (`donnees/bonus/soins_partages.tres`, crochet `quand_soigne` → `Buddy.soigner()`, 25 %).
+  Étape 270 : carte « Complicité » = `AmeliorationForceBuddy` (`donnees/bonus/complicite.tres`, niveau neutre 25,
+  static `facteur(joueur)` = 1 + 0,5 % × niveau neutre), lue par `Buddy.facteur_degats()` via `AmeliorationBuddy.force()`.
   Étape 265 : modèle de Buddy selon la tenue : `Tenue.modeles_buddy` (un par niveau de Buddy, vide = normal ; Ninja =
   3 grenouilles `donnees/modeles/grenouille_{verte,orange,rouge}.tres`, faites par `outils/modeles/construire_grenouilles.py`
   sur le squelette du chevalier) ; `TenueBuddy` (`acteurs/allies/tenue_buddy.gd`, static : `fiche(buddy)` passe avant

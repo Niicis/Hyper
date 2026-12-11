@@ -787,7 +787,7 @@ func soigner(montant: float) -> void:
 func facteur_degats() -> float:
 	var facteur := AmeliorationBuddy.selon_niveau(reglages.degats_par_niveau, niveau, 1.0)
 	facteur *= 1.0 + _part_du_joueur() * (joueur.facteur_degats - 1.0)
-	return facteur * statuts.produit(&"facteur_degats_infliges")
+	return facteur * statuts.produit(&"facteur_degats_infliges") * reglages.force(joueur)
 
 
 # Au niveau neutre 14 (une seule fois) : il propose d'évoluer. Les cartes proposées : celles de

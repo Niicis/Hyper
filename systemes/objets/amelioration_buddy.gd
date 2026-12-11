@@ -75,6 +75,11 @@ func part_de_vie(part: float, niveau: int) -> float:
 	return part + part_vie_en_plus_par_niveau * maxi(niveau - 1, 0)
 
 
+# L'attaque en plus de Buddy donnée par la carte « Complicité » (étape 270 ; 1 sans elle).
+func force(joueur: Joueur) -> float:
+	return AmeliorationForceBuddy.facteur(joueur)
+
+
 # Un réglage « par niveau » (vie, dégâts, taille) : la case de ce niveau, ou la dernière
 # si la liste est plus courte. « static » : AmeliorationBuddy.selon_niveau(liste, 2, 1.0).
 static func selon_niveau(liste: Array[float], niveau: int, defaut: float) -> float:

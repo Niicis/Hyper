@@ -15,6 +15,6 @@ scene_zone = ExtResource("5_ref")
 espacement = 0.8
 duree_apres = 2.0
 nom = "Tempête de fuego 2"
-description = "La tornade de feu laisse derrière elle une traînée de feu (des sols enflammés qui brûlent les ennemis). Elle reste toute la vie de la tornade, et encore 2 s après."
+description = "La tornade de feu laisse derrière elle une traînée de sol enflammé."
 couleur = Color(1, 0.42, 0.12, 1)
 icone = "🌋"

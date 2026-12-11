@@ -7,8 +7,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "La loterie"
-description = "Un tirage gratuit de la grande roue !
-Une seule fois par monde"
+description = "Un tirage gratuit !"
 couleur = Color(1, 0.78, 0.25, 1)
 plans = Array[PackedScene]([ExtResource("2_arene_ouverte")])
 scene_pnj = ExtResource("3_loterie")

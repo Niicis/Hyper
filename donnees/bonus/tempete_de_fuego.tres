@@ -9,6 +9,6 @@ script = ExtResource("1_script")
 element_requis = ExtResource("2_ref")
 reaction = ExtResource("3_ref")
 nom = "Tempête de fuego"
-description = "Un coup de VENT (attaque ou sort) sur un ennemi qui a 10 Brûlures ou plus consomme ses Brûlures : une tornade de feu naît. Par Brûlure consommée, elle dure 0,5 s et brûle de 8 dégâts par seconde. Les attaques qui déplacent les ennemis la poussent. Le même ennemi ne peut en refaire naître une que 10 s plus tard."
+description = "Un coup de vent sur un ennemi à 10 Brûlures ou plus les consomme : une tornade de feu naît (0,5 s et 8 dégâts par seconde par Brûlure). Un même ennemi : une tornade toutes les 10 s au plus."
 couleur = Color(1, 0.42, 0.12, 1)
 icone = "🌪"

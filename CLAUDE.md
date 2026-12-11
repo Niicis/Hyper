@@ -22,6 +22,9 @@ Aucune expérience en programmation : le projet sert aussi à apprendre. Donc :
   **À chaque nouveauté visible par le joueur** (élément, statut, salle, événement, personnage, type de bonus...),
   **ajouter ou mettre à jour son entrée** dans `donnees/lexique.tres` (et un nouvel élément du joueur dans
   sa liste `elements`). La personne l'a demandé le 02/12/2026.
+- **Textes courts (étape 259, demande du 11/12/2026)** : description d'une carte ≈ 150 caractères au plus (l'effet
+  + les chiffres utiles ; le détail dans le Lexique) ; `TypeSalle.description` = UNE ligne courte sous le nom
+  de la porte (vide pour un simple combat) ; annonce d'un événement = son nom seul ; dialogues en deux lignes.
 
 ## Conventions de code
 - Commentaires **en français**, simples, lisibles par un débutant.

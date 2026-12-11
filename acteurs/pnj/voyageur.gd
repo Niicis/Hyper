@@ -45,9 +45,8 @@ func _montrer(avant: String) -> void:
 	for bonus in objets:
 		choix.append(_texte_de(bonus))
 	choix.append("Terminé")
-	var message := avant + "Choisis jusqu'à %d objets que tu ne veux plus jamais trouver " \
-		% ObjetsRetires.MAXIMUM + "(coffres, Shopper, trésor de Midas). Touche-le encore pour " \
-		+ "le remettre.\nRetirés : %d / %d" % [ObjetsRetires.liste().size(), ObjetsRetires.MAXIMUM]
+	var message := avant + "Retire les objets que tu ne veux plus trouver (touche encore pour " \
+		+ "le remettre).\nRetirés : %d / %d" % [ObjetsRetires.liste().size(), ObjetsRetires.MAXIMUM]
 	dialogue.montrer("Le voyageur D.D", message, choix, _quand_choisi)
 
 

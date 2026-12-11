@@ -5718,3 +5718,27 @@ barre des boss en haut de l'écran)
 5. Pause > Options : décocher « Contrôle à une main (tactile) » : les boutons Attaque et Roulade reviennent, avec le
    joystick à gauche.
 6. Le panneau du hub montre la mise à jour n° 48.
+
+## Étape 259 : des textes plus courts (11/12/2026)
+
+**Ce qu'on a fait**
+- L'annonce de la maison de monstres dit seulement « MAISON DE MONSTRES ! ».
+- Les portes montrent le nom de la salle et, dessous, l'essentiel en quelques mots (rien pour un simple combat).
+- Une cinquantaine de descriptions de cartes (plus de 150 caractères) réécrites en une ou deux phrases.
+- Les messages des personnages (Loterie, marché noir, Doxe, Frère de sang, Voyageur) et ceux du menu Pause
+  sont plus courts.
+
+**Notions apprises**
+- **Les textes sont des données** : presque tous les textes des cartes et des portes sont dans des fichiers `.tres`
+  (champ `description`), pas dans le code. On peut donc les réécrire sans toucher au moindre script.
+- **Un texte vide** : `if not texte.is_empty()` évite d'écrire une ligne vide sous le nom d'une porte.
+- **Écrire pour un joueur** : l'effet d'abord, puis les chiffres qui comptent ; le détail des règles va dans le
+  Lexique, où on a le temps de lire.
+
+**Comment tester (éditeur Godot)**
+1. Lancer une partie et finir la 1re salle : les portes montrent « Combat difficile / XP × 1,5 », « Combat doré /
+   Or × 4 », « Salle au trésor / Un objet »... et « Combat » tout seul.
+2. Bac à sable (salle d'essai) : prendre Buddy, Kirin ou Blaster dans le menu des outils, puis ouvrir Pause >
+   Améliorations : leurs textes tiennent en deux phrases.
+3. Dans une maison de monstres (rare), l'annonce rouge dit seulement « MAISON DE MONSTRES ! ».
+4. Le panneau du hub montre la mise à jour n° 49.

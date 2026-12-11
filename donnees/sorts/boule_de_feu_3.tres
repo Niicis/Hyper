@@ -61,4 +61,4 @@ attaque = SubResource("Resource_attaque")
 recharge = 12.0
 icone = "🔥"
 niveau = 3
-description_amelioration = "L'explosion est plus grande et embrase le sol (zone de feu pendant 3 s). Chaque boule de feu se divise en 3 petites boules qui s'éloignent de la cible (elles ne se divisent pas)."
+description_amelioration = "Explosion plus grande, qui enflamme le sol 3 s. Chaque boule de feu se divise en 3 petites boules."

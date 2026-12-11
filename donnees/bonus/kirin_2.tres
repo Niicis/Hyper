@@ -22,6 +22,6 @@ rayon_foudroiement = 3.5
 element_requis = ExtResource("3_ref")
 bonus_requis = ExtResource("4_ref")
 nom = "Kirin 2"
-description = "Ton nuage de Kirin contient 50 orbes (au lieu de 35) et pleut pendant 50 s (au lieu de 35). Sa pluie soigne 10 PV toutes les 2 s (au lieu de 5) et ses foudroiements font 150 dégâts (au lieu de 100)."
+description = "Le nuage de Kirin contient 50 orbes et pleut 50 s. La pluie soigne 10 PV toutes les 2 s et les foudroiements font 150 dégâts."
 couleur = Color(0.3, 0.6, 1, 1)
 icone = "🐉"

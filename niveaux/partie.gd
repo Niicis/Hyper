@@ -344,11 +344,11 @@ func _titre_salle() -> String:
 		return "%s, avant %s" % [type_actuel.nom, monde.nom]
 	if type_actuel == monde.type_boss:
 		return "%s : %s !" % [monde.nom, type_actuel.nom]
-	var titre := "%s · salle %d / %d : %s" % [
+	var titre := "%s · Salle %d / %d · %s" % [
 		monde.nom, numero_salle, monde.nombre_salles, type_actuel.nom
 	]
 	if evenement_actuel != null:
-		titre += "  —  %s !" % evenement_actuel.nom
+		titre += " · %s" % evenement_actuel.nom
 	return titre
 
 
@@ -423,7 +423,7 @@ func _quand_salle_terminee() -> void:
 		types = _tirer_types(2)
 		_ajouter_salles_speciales(types)
 		_proposer_loterie(types)
-		_afficher("Salle terminée ! Choisis ta prochaine salle.")
+		_afficher("Salle terminée ! Choisis une porte.")
 	_placer_tresor_et_boutique(salle_actuelle.positions_portes())
 	types_portes = types
 	ouvrir_portes()
@@ -471,7 +471,11 @@ func ouvrir_portes() -> void:
 	for i in mini(types.size(), positions.size()):
 		var porte := scene_portail.instantiate() as Portail
 		porte.destination = Portail.Destination.SALLE
-		porte.texte = "%s\n%s" % [types[i].nom, types[i].description]
+		# Le nom de la salle, et en dessous, s'il y en a une, sa particularité en quelques mots
+		# (ex. « XP × 1,5 ») : rien pour un simple combat (étape 259 : textes allégés).
+		porte.texte = types[i].nom
+		if not types[i].description.is_empty():
+			porte.texte += "\n" + types[i].description
 		if type_actuel == type_antichambre:
 			porte.texte = "Vers le donjon\n%s" % monde.nom
 		porte.couleur = types[i].couleur
@@ -528,16 +532,16 @@ func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 			var decalage_x := (i - (nombre - 1) / 2.0) * ecart
 			coffre.global_position = milieu + Vector3(decalage_x, 0.0, 3.5)
 		if nombre > 1:
-			_afficher("Salle terminée ! Ouvre les %d coffres, puis choisis ta prochaine salle." % nombre)
+			_afficher("Salle terminée ! Ouvre les coffres.")
 		else:
-			_afficher("Salle terminée ! Ouvre le coffre, puis choisis ta prochaine salle.")
+			_afficher("Salle terminée ! Ouvre le coffre.")
 	elif evenement_actuel != null and evenement_actuel.coffre_sans_tresor != null:
 		# Une maison de monstres ailleurs que dans une salle au trésor : son coffre à elle
 		# (un coffre au trésor depuis l'étape 99 ; avant, le coffre de statistique).
 		var coffre := evenement_actuel.coffre_sans_tresor.instantiate() as Node3D
 		salle_actuelle.add_child(coffre)
 		coffre.global_position = milieu + Vector3(0.0, 0.0, 3.5)
-		_afficher("Salle terminée ! Ouvre le coffre, puis choisis ta prochaine salle.")
+		_afficher("Salle terminée ! Ouvre le coffre.")
 	# Pas de marchand dans la toute première salle de la partie (on n'a encore rien gagné).
 	if index_monde == 0 and numero_salle == 1:
 		return
@@ -545,12 +549,12 @@ func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 	if hasard.randf() < chance_boutique:
 		shopper_venu = _placer_marchand(scene_shopper, milieu + Vector3(0.0, 0.0, 1.6))
 		if shopper_venu:
-			_afficher("Le Shopper est là ! Parle-lui pour acheter des objets.")
+			_afficher("Le Shopper est là !")
 	# Le marché noir : à côté du Shopper s'il est là, sinon à sa place.
 	if hasard.randf() < chance_marche_noir:
 		var ecart := 2.5 if shopper_venu else 0.0
 		if _placer_marchand(scene_marche_noir, milieu + Vector3(-ecart, 0.0, 1.6)):
-			_afficher("Psst... Le marché noir est là ! Des améliorations, 300 or l'une.")
+			_afficher("Psst... Le marché noir est là !")
 
 
 # Pose un marchand (Shopper, marché noir) à cet endroit de la salle, s'il a quelque chose à
@@ -572,8 +576,8 @@ func _placer_marchand(scene: PackedScene, lieu: Vector3) -> bool:
 # mène au monde suivant.
 func _ouvrir_portail_monde_suivant() -> void:
 	var suivant := mondes[index_monde + 1]
-	var texte := "%s est vaincu ! Le portail mène au monde suivant : %s."
-	_afficher(texte % [type_actuel.nom, suivant.nom])
+	var texte := "Boss vaincu ! Le portail mène à : %s."
+	_afficher(texte % suivant.nom)
 	var positions := salle_actuelle.positions_portes()
 	var porte := scene_portail.instantiate() as Portail
 	porte.destination = Portail.Destination.SALLE
@@ -588,7 +592,7 @@ func _ouvrir_portail_monde_suivant() -> void:
 		var coffre := scene_coffre_boss.instantiate() as Node3D
 		salle_actuelle.add_child(coffre)
 		coffre.global_position = porte.global_position + Vector3(0.0, 0.0, 3.5)
-		_afficher(texte % [type_actuel.nom, suivant.nom] + " Ouvre d'abord son coffre !")
+		_afficher(texte % suivant.nom + " Ouvre d'abord son coffre !")
 
 
 func _quand_portail_monde_franchi() -> void:
@@ -726,7 +730,7 @@ func recompenser_maudit(lieu: Vector3) -> void:
 		salle_actuelle.add_child(coffre)
 		coffre.global_position = Vector3(lieu.x - demi_rangee + i * ecart, 0.0, lieu.z)
 	ouvrir_portes()
-	_afficher("M le Maudit est vaincu ! Ouvre ses coffres, puis choisis ta prochaine salle.")
+	_afficher("M le Maudit est vaincu ! Ouvre ses coffres.")
 	# Comme après un boss : 3 bonus généraux au choix.
 	hud.offrir_bonus_general()
 

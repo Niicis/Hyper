@@ -1168,6 +1168,11 @@ porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages 
   ligne de plus en dessous, avant le bouton Pause du tactile et la barre des boss) ; chaque carré se vide avec le temps qui reste, clignote sous 1 s et montre ses
   cumuls. Les textes au-dessus du héros sont retirés (ceux des ennemis restent).
 - **0,5 s de protection** après le choix d'une montée de niveau (élément, carte, sort).
+- **Textes courts (étape 259, demande du 11/12/2026)** : le joueur doit lire vite. Une carte dit l'effet et les
+  chiffres utiles en une ou deux phrases (environ 150 caractères au plus) ; le détail des règles va dans le
+  Lexique. Une porte : le nom de la salle + une ligne (« XP × 1,5 », « Or × 4 », « Un objet »...), rien pour un
+  simple combat. Une annonce d'événement : son nom seul (« MAISON DE MONSTRES ! »). Les personnages disent
+  l'essentiel en deux lignes.
 
 ### Mini-boss
 - **Récompense du boss d'un monde** (étape 125, demande du 02/12/2026) : à sa mort, en plus du portail vers le

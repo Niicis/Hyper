@@ -29,6 +29,6 @@ bonus_requis = ExtResource("5_requis")
 element_des_bonus_requis = ExtResource("2_njord")
 nombre_bonus_element_requis = 5
 nom = "Typhon mystique 3"
-description = "Tes orbes d'eau sont 50 % plus grosses (toujours), et pendant le Typhon mystique chacune inflige 10 dégâts par tour au lieu de 5. Elles tournent toujours 15 % plus vite par Vent arrière."
+description = "Tes orbes d'eau sont 50 % plus grosses, et font 10 dégâts par tour pendant le Typhon mystique."
 couleur = Color(0.3, 0.6, 1, 1)
 icone = "🌀"

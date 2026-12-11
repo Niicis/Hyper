@@ -450,3 +450,6 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   avant la charge, balayage = moins de 0,3 s et au moins 70 px). Le coup part au LEVER du doigt (comme l'ancien
   bouton) ; l'attaque chargée commence 0,25 s après le toucher (un peu plus longue à charger qu'au bouton).
   Place des boutons Spéciale et Sort ; aide écrite en bas de l'écran (affichée jusqu'au premier geste).
+- **Textes (étape 259)** : les cartes de 130 à 150 caractères n'ont pas été raccourcies (Boucle d'Enel,
+  Gantelets de force, Combo de vent 3...), ni les entrées du Lexique (c'est la place du détail), ni les
+  dialogues du hub (Zango, Para). À revoir en jouant : quels textes gênent encore la lecture ?

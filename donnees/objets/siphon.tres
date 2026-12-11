@@ -11,6 +11,6 @@ famille = ExtResource("3_ref")
 numero_du_coup = 3
 prix = 70
 nom = "Siphon"
-description = "Le 3e coup de ton combo donne l'Aspiration à l'ennemi touché : pendant 2 s, il attire vers lui les autres ennemis, les projectiles ennemis (qu'il avale) et les tornades, jusqu'à 5 m."
+description = "Le 3e coup du combo donne l'Aspiration à l'ennemi touché : pendant 2 s, il attire les ennemis et avale les tirs autour de lui."
 couleur = Color(0.7, 1, 0.85, 1)
 icone = "🌑"

@@ -28,7 +28,7 @@ couleur = Color(0.3, 0.6, 1, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Torrent"
-description = "Un jet d'eau qui pose 4 cumuls de Mouillé. Une orbe d'eau apparaît derrière toi, et 3 autour de l'ennemi touché ; 3 s après le lancer, toutes les orbes explosent en 3 gouttes chacune. 2 utilisations d'affilée."
+description = "Un jet d'eau qui pose 4 Mouillé. 4 orbes d'eau apparaissent, puis explosent en gouttes 3 s plus tard. 2 utilisations d'affilée."
 couleur = Color(0.3, 0.6, 1, 1)
 attaque = SubResource("Resource_attaque")
 scene_orbe = ExtResource("6_orbe")
@@ -40,4 +40,4 @@ recharge = 7.0
 utilisations = 2
 icone = "💧"
 niveau = 3
-description_amelioration = "Le jet pose 4 cumuls de Mouillé au lieu d'1. Une orbe d'eau apparaît derrière toi et 3 autour de l'ennemi touché. 3 s après chaque lancer, toutes les orbes d'eau explosent et lancent chacune 3 gouttes."
+description_amelioration = "Le jet pose 4 Mouillé. 4 orbes d'eau apparaissent, puis explosent en gouttes 3 s après le lancer."

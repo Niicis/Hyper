@@ -208,6 +208,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     liées à l'option « Lumières des torches ».
   - [x] Étape 258 : contrôle à une main au doigt (toucher, rester appuyé, glisser, balayer) et option pour revenir
     aux boutons.
+  - [x] Étape 259 : textes simplifiés (annonce de la maison de monstres, portes, ~50 cartes, messages des
+    personnages et du menu Pause).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

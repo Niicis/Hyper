@@ -20,6 +20,6 @@ degats_foudroiement = 100.0
 rayon_foudroiement = 3.5
 element_requis = ExtResource("3_ref")
 nom = "Kirin"
-description = "Tes orbes d'eau s'envolent et forment au-dessus de toi un nuage noir, qui grossit avec chaque orbe. Toutes les 5 orbes, il lance un éclair sur l'ennemi le plus proche. Plein (35 orbes), il pleut pendant 35 s : +5 PV toutes les 2 s, et un foudroiement (100 dégâts dans une grande zone) toutes les 5 s. Puis il se dissipe ; le suivant se forme 30 s plus tard."
+description = "Tes orbes d'eau forment un nuage au-dessus de toi : un éclair toutes les 5 orbes. Plein (35 orbes), il pleut 35 s : +5 PV toutes les 2 s et un foudroiement (100 dégâts) toutes les 5 s."
 couleur = Color(0.3, 0.6, 1, 1)
 icone = "🐉"

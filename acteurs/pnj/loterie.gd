@@ -124,17 +124,9 @@ func _parler() -> void:
 	if dialogue == null:
 		dialogue = scene_dialogue.instantiate() as BoiteDialogue
 		add_child(dialogue)
-	var noms := PackedStringArray()
-	for bonus in bonus_generaux:
-		if bonus != null:
-			noms.append(bonus.nom)
-	var message := "Approchez, approchez ! Un tirage GRATUIT de la grande roue !\n" \
-		+ "Un seul, et la roue s'en va...\n" \
-		+ "À gagner : %s (1 à %d fois !), %d niveaux, %d 🪙, un trésor de Midas,\n" \
-		% [", ".join(noms), prises_max_bonus, nombre_niveaux, or_gagne] \
-		+ "le SUPER BINGO (%d améliorations générales !), %d relances chez le Shopper " \
-		% [nombre_bingo, relances_boutique] \
-		+ "ou une carte de fidélité (-%d %% chez le Shopper) !" % roundi(reduction_fidelite * 100.0)
+	# Étape 259 : un message court (le détail des lots s'affiche sur la roue elle-même).
+	var message := "Approchez ! Un tirage GRATUIT de la grande roue !\n" \
+		+ "Bonus, niveaux, 🪙, trésor de Midas, SUPER BINGO... Un seul tirage !"
 	var choix := PackedStringArray(["Tourner la roue !", "Plus tard"])
 	dialogue.montrer(TITRE, message, choix, _quand_choisi)
 

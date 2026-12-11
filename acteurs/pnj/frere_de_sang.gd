@@ -48,8 +48,7 @@ func _parler() -> void:
 		dialogue = scene_dialogue.instantiate() as BoiteDialogue
 		add_child(dialogue)
 	var message := "Tu me ressembles, voyageur... Nous sommes du même sang.\n" \
-		+ "Prends ceci : %d améliorations, à choisir comme si tu montais de niveau." \
-		% NOMBRE_AMELIORATIONS
+		+ "Prends ceci : %d améliorations." % NOMBRE_AMELIORATIONS
 	dialogue.montrer(TITRE, message, PackedStringArray(["Accepter"]), _quand_accepte)
 
 

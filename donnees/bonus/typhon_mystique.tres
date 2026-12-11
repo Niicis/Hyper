@@ -23,6 +23,6 @@ rayon = 2.0
 tours_par_seconde = 1.0
 element_requis = ExtResource("2_njord")
 nom = "Typhon mystique"
-description = "Quand tu lances ton sort et qu'il y a au moins une orbe d'eau sur le terrain, toutes les orbes d'eau sont attirées vers toi et tourbillonnent autour de toi : chacune inflige 5 dégâts par tour à chaque ennemi qu'elle touche. Elles sont indestructibles et ne s'évaporent pas pendant le typhon. Durée : 3 s + 1 s par Vent arrière sur toi, et +1 s à chaque nouveau Vent arrière reçu."
+description = "Quand tu lances ton sort, tes orbes d'eau viennent tourner autour de toi (5 dégâts par tour). Durée : 3 s, +1 s par Vent arrière."
 couleur = Color(0.3, 0.6, 1, 1)
 icone = "🌀"

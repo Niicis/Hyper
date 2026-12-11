@@ -11,6 +11,6 @@ nombre = 3
 prix = 90
 famille = ExtResource("f_famille")
 nom = "Anneau des marées"
-description = "Quand le dernier coup de ton combo touche un ennemi, 3 gouttes d'eau jaillissent de lui et filent vers les ennemis les plus proches (12 dégâts chacune)."
+description = "Quand le dernier coup du combo touche, 3 gouttes d'eau jaillissent vers les ennemis proches (12 dégâts chacune)."
 couleur = Color(0.45, 0.75, 1, 1)
 icone = "💍"

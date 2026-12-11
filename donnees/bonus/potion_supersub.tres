@@ -16,5 +16,5 @@ remplace = ExtResource("3_estoc")
 statut_joueur = ExtResource("4_statut")
 rayon_poussee = 4.0
 nom = "Potion Supersub"
-description = "La Potion porte le vent ET la foudre : +50 PV, Célérité (+20 % de vitesse pendant 5 s), et les ennemis autour de toi sont repoussés (2 charges de foudre)."
+description = "La Potion : +50 PV, Célérité (+20 % de vitesse, 5 s), et elle repousse les ennemis autour de toi (2 charges de foudre)."
 couleur = Color(0.7, 1, 0.85, 1)

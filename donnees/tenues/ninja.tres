@@ -7,5 +7,5 @@
 script = ExtResource("1_script")
 nom = "Ninja de l'ombre"
 icone = "🌑"
-description = "Capuche bleu nuit, le bas du visage masqué ; une longue écharpe rouge flotte derrière lui. Un couteau à la place de l'épée, un kunai avec l'arme de jet."
+description = "Capuche bleu nuit, visage masqué et longue écharpe rouge. Un couteau à la place de l'épée, un kunai avec l'arme de jet."
 modele = ExtResource("2_modele")

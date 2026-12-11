@@ -489,7 +489,7 @@ func ouvrir_tresor(
 		# Aucun trésor à proposer (rien de débloqué, ou tout est déjà à toi) :
 		# le coffre donne de l'Essence à la place.
 		joueur.gagner_essence(ESSENCE_COFFRE_VIDE)
-		var texte := "Aucun trésor débloqué dans ce coffre : +%d Essence à la place."
+		var texte := "Coffre vide : +%d Essence"
 		_annoncer(texte % ESSENCE_COFFRE_VIDE)
 		return
 	_afficher_choix(ModeChoix.TRESOR, titre, sous_titre, offres)

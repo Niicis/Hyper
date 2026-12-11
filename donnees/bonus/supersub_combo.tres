@@ -9,5 +9,5 @@ element = ExtResource("2_ref")
 partie = 0
 cumuls_en_plus_dernier_coup = 1
 nom = "Combo Supersub"
-description = "Tous les coups du combo portent le vent ET la foudre : ils chargent de foudre, les premiers attirent l'ennemi, le dernier le repousse loin et pose 2 charges de foudre."
+description = "Tes coups du combo chargent de foudre et déplacent : les premiers attirent, le dernier repousse loin (2 charges de foudre)."
 couleur = Color(0.7, 1, 0.85, 1)

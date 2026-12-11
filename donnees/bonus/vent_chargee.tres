@@ -10,5 +10,5 @@ partie = 1
 attraction_pendant_charge = 3.5
 facteur_recul = 0.5
 nom = "Attaque chargée de vent"
-description = "Pendant que tu charges ton attaque chargée, les ennemis proches (6 m) sont attirés vers toi ; puis elle les repousse (2 fois moins loin qu'un coup de vent ordinaire)."
+description = "Pendant que tu charges ton attaque, les ennemis proches sont attirés vers toi ; puis elle les repousse."
 couleur = Color(0.7, 1, 0.85, 1)

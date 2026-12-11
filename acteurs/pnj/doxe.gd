@@ -51,9 +51,8 @@ func _parler() -> void:
 		_montrer("Je n'ai rien pour toi aujourd'hui : tu as déjà tout ce que je vends !",
 			["Dommage"])
 		return
-	var message := "Moi, c'est Doxe. Un objet pour la route ? Il sera déjà dans ton sac en " \
-		+ "entrant dans le donjon.\nUn seul, %d 💎 (tu as %d 💎).\n" \
-		% [prix_essence, Progression.essence()]
+	var message := "Moi, c'est Doxe. Un objet pour la route ?\nUn seul (tu as %d 💎).\n" \
+		% Progression.essence()
 	var choix: Array[String] = []
 	for offre in offres:
 		message += "\n%s : %s" % [offre.nom_avec_icone(), offre.description]

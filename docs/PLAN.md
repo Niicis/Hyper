@@ -220,6 +220,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 266 : cartes cumulables sans la phrase « autant de fois », PV de base de Buddy + 20 %, Écho des Ruines dégâts ÷ 2.
   - [x] Étape 267 : Buddy n'arrive plus dans la salle suivante avant le héros.
   - [x] Étape 268 : combat de la Dame aux Cierges plus fluide (2 vraies lampes de cierge au plus, flammes au sol plus légères).
+  - [x] Étape 269 : objet neutre Talisman étoilé (+1 % de dégâts par niveau neutre).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

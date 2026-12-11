@@ -441,6 +441,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   = UNE `ZoneTrainee` par rayon (`acteurs/effets/zone_trainee.gd`, `extends ZoneElement` : `largeur`, `troncons`
   de sol navigable, `contient()` refait ; étape 227 : 20 zones rondes par rayon ralentissaient) ;
   `EtatPlasma.gagner_charge(nombre)` (`charges_si_boss` = 2). Beaucoup de zones qui durent = lent : préférer une seule.
+- Dégâts selon le niveau neutre (étape 269) : `ObjetDegatsNiveauNeutre` (Talisman étoilé, `part_par_niveau` 0,01 ×
+  `Bonus.niveau_neutre(joueur)`, dans `modifier_coup`).
 - Dégâts contre un statut : `ObjetDegatsContreStatut` (Coup de grâce, × 2 sur les étourdis) →
   `Joueur.multiplicateurs_contre_statut` (tag -> facteur), lu par `Ennemi._multiplicateur_degats_recus()`.
   Micro-pause plus douce pour une attaque : `Attaque.facteur_ressenti` (Éclair 0,6), lu par `Ressenti`.

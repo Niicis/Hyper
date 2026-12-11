@@ -5961,3 +5961,25 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 3. Attendre sa **Danse des flammes** : la traînée de feu est continue, et le jeu ne ralentit plus.
 4. En haut de l'écran, la ligne des IPS (images par seconde) doit rester stable pendant tout le combat.
 5. Le panneau du hub montre la mise à jour n° 58.
+
+## Étape 269 : l'objet Talisman étoilé (11/12/2026)
+
+**Ce qu'on a fait**
+- Nouvel objet NEUTRE 🌟 **Talisman étoilé** (`donnees/objets/talisman_etoile.tres`) : tes coups font **+1 % de
+  dégâts par niveau neutre** ⭐ (niveau 20 = +20 %).
+- Son script `systemes/objets/objet_degats_niveau_neutre.gd` (`ObjetDegatsNiveauNeutre`) remplace le crochet
+  `modifier_coup` : le joueur l'appelle pour CHAQUE coup (épée, sort, projectile), juste avant qu'il parte.
+- Il est dans les trésors, les boutiques (Shopper, Doxe) et chez la Collectionneuse (35 Essence, dès le départ),
+  et a son entrée dans le Lexique.
+
+**Notions apprises**
+- **Un crochet** (« hook ») : une fonction vide de la classe de base (`Objet.modifier_coup`) que chaque objet peut
+  remplacer. Le joueur appelle la fonction de tous ses objets sans savoir ce qu'ils font.
+- **Calculer au moment voulu** : le bonus n'est pas stocké, il est recalculé à chaque coup avec
+  `Bonus.niveau_neutre(joueur)` : il suit donc tout seul les cartes neutres prises plus tard.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : menu des outils, prendre l'objet **Talisman étoilé**, puis quelques cartes neutres (Vigueur...).
+2. Frapper le mannequin : sans carte neutre, les dégâts ne changent pas ; avec 10 cartes neutres, +10 %.
+3. Hub : la Collectionneuse le propose (onglet Objets, Neutre) pour 35 Essence.
+4. Le panneau du hub montre la mise à jour n° 59.

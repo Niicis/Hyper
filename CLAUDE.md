@@ -622,7 +622,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Carrés des statuts du héros : `StatutsHeros` (`interface/statuts_heros.gd`, À DROITE DE LA BARRE DE VIE de
   `PlaqueJoueur` depuis l'étape 250 : `GAUCHE`/`HAUT` suivent `PlaqueJoueur.CADRE_VIE`, s'arrêtent avant le bouton
   Pause tactile et la barre des boss, `_fin_de_ligne()`) ; malus = `Statut.est_un_malus()` ; le composant `Statuts`
-  du joueur a `textes_au_dessus = false`. `Statut.cumuls_max_joueur` (Fureur : 3) lu par `Statuts.cumuls_max_de()`.
+  du joueur a `textes_au_dessus = false` (sauf les statuts `Statut.montre_sur_le_heros`, étape 260 : Substitution,
+  Plasma, Supersub, Surcharge, Fouet de l'Osa ; `Statuts.facteur_vitesse()` remplacé par `produit(&"facteur_vitesse")`). `Statut.cumuls_max_joueur` (Fureur : 3) lu par `Statuts.cumuls_max_de()`.
   Protection après une montée de niveau : `Joueur.protection_restante` (`PROTECTION_APRES_NIVEAU` 0,5 s, posée par
   `Hud._fermer_choix()`). Buddy niveau 3 : `AuraBuddy` (`acteurs/allies/aura_buddy.gd` : `verifier()`,
   `taille_voulue()`, `rapport_de_taille()`) ; `AmeliorationEvolutionBuddy.style_aura` / `couleur_aura`.

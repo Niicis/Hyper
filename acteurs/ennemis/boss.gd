@@ -452,7 +452,7 @@ func _courir_en_cercle() -> void:
 			sens_course = -sens_course
 	# Il rejoint peu à peu le cercle, et avance le long du cercle.
 	# Ses statuts changent aussi la vitesse de sa course (la Fureur l'accélère, le givre le ralentit).
-	var vitesse := vitesse_course * statuts.facteur_vitesse()
+	var vitesse := vitesse_course * statuts.produit(&"facteur_vitesse")
 	rayon_actuel = move_toward(rayon_actuel, rayon_course, vitesse * delta)
 	angle_course += sens_course * vitesse / maxf(rayon_actuel, 1.0) * delta
 	var voulu := centre_course + Vector3(cos(angle_course), 0.0, sin(angle_course)) * rayon_actuel

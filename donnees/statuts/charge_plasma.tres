@@ -8,4 +8,5 @@ nom = "Plasma"
 tag = &"charge_plasma"
 couleur = Color(1, 0.8, 0.25, 1)
 duree = 3600.0
+montre_sur_le_heros = true
 cumuls_max = 5

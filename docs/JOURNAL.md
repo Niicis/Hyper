@@ -5742,3 +5742,22 @@ barre des boss en haut de l'écran)
    Améliorations : leurs textes tiennent en deux phrases.
 3. Dans une maison de monstres (rare), l'annonce rouge dit seulement « MAISON DE MONSTRES ! ».
 4. Le panneau du hub montre la mise à jour n° 49.
+
+## Étape 260 : les bonus importants au-dessus du héros (11/12/2026)
+
+**Ce qu'on a fait**
+- Substitution, Plasma (charges puis état), Supersub, Surcharge et Fouet de l'Osa s'écrivent de nouveau au-dessus
+  de la tête du héros, avec leurs cumuls (ex. « Plasma 3/5 »). Les autres restent en petits carrés.
+
+**Notions apprises**
+- **Une case à cocher dans une ressource** : `Statut.montre_sur_le_heros` (vrai/faux). Chaque fichier de statut dit
+  lui-même s'il doit être écrit : pour en ajouter un, on coche la case dans l'Inspecteur, sans toucher au code.
+- **Garder un script lisible** : l'outil `gdlint` limite un script à 20 fonctions publiques. On a remplacé
+  `facteur_vitesse()` par `produit(&"facteur_vitesse")`, qui faisait déjà le même calcul.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : menu des outils, prendre le sort Surcharge, le lancer : « Surcharge » s'écrit au-dessus du héros.
+2. Prendre la carte Blaster (Plasma) et étourdir des ennemis : « Plasma 1/5 », « 2/5 »... puis « État plasma ».
+3. Arme de jet avec la spéciale Substitution : la lancer ; « Substitution » s'écrit au-dessus du héros.
+4. Les autres bonus (ex. Célérité) restent seulement dans les petits carrés à côté de la barre de vie.
+5. Le panneau du hub montre la mise à jour n° 50.

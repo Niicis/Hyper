@@ -622,7 +622,7 @@ func _part_du_joueur() -> float:
 
 # Sa vitesse de déplacement : ses statuts, et une part du bonus de vitesse du joueur.
 func _facteur_vitesse() -> float:
-	return statuts.facteur_vitesse() * (1.0 + _part_du_joueur() * joueur.bonus_vitesse)
+	return statuts.produit(&"facteur_vitesse") * (1.0 + _part_du_joueur() * joueur.bonus_vitesse)
 
 
 # Il passe à ce niveau : plus de vie (rendue en entier s'il évolue), plus grand, un coup de plus.

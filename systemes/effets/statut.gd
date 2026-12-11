@@ -12,6 +12,10 @@ extends Resource
 @export var couleur: Color = Color(1, 1, 1)
 ## Durée en secondes. Un nouveau coup la remet au maximum.
 @export var duree: float = 3.0
+## Écrire son nom au-dessus de la tête du HÉROS (étape 260) : ses statuts ne sont plus écrits
+## au-dessus de lui depuis l'étape 249 (petits carrés en haut de l'écran), sauf les bonus
+## importants qui changent sa façon de jouer (Substitution, Plasma, Supersub, Surcharge...).
+@export var montre_sur_le_heros: bool = false
 
 @export_group("Effets")
 ## Dégâts infligés chaque seconde tant que le statut dure (0 = aucun).

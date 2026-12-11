@@ -248,7 +248,7 @@ func _physics_process(delta: float) -> void:
 	match etat:
 		Etat.POURSUITE:
 			# Les statuts peuvent le ralentir.
-			vitesse_voulue = _poursuivre(delta) * statuts.facteur_vitesse()
+			vitesse_voulue = _poursuivre(delta) * statuts.produit(&"facteur_vitesse")
 		Etat.PREPARATION:
 			# Il ajuste encore sa visée pendant qu'il prend son élan.
 			_tourner_vers_cible(delta)

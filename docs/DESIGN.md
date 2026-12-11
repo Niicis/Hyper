@@ -1167,6 +1167,9 @@ porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages 
   avant : sous la ligne des images par seconde), bonus sur la 1re ligne, malus sur la 2e (s'il y en a trop, une
   ligne de plus en dessous, avant le bouton Pause du tactile et la barre des boss) ; chaque carré se vide avec le temps qui reste, clignote sous 1 s et montre ses
   cumuls. Les textes au-dessus du héros sont retirés (ceux des ennemis restent).
+  Étape 260 (demande du 11/12/2026) : SAUF les bonus importants, de nouveau écrits au-dessus de sa tête
+  (`Statut.montre_sur_le_heros`) : Substitution, charges de Plasma et état Plasma, Supersub, Surcharge (1 à 3),
+  Fouet de l'Osa.
 - **0,5 s de protection** après le choix d'une montée de niveau (élément, carte, sort).
 - **Textes courts (étape 259, demande du 11/12/2026)** : le joueur doit lire vite. Une carte dit l'effet et les
   chiffres utiles en une ou deux phrases (environ 150 caractères au plus) ; le détail des règles va dans le

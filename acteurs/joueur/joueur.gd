@@ -399,7 +399,7 @@ func _glisser(marche_voulue: Vector3, delta: float) -> Vector3:
 # La vitesse de déplacement par rapport à la normale (1 = normale ; 1,3 = 30 % plus vite) :
 # bonus « Agilité » et statuts (Surcharge, Fureur, Gelure...).
 func _facteur_vitesse_deplacement() -> float:
-	return (1.0 + bonus_vitesse) * statuts.facteur_vitesse()
+	return (1.0 + bonus_vitesse) * statuts.produit(&"facteur_vitesse")
 
 
 # Un statut du joueur peut ajouter un élément à tous ses coups (la Surcharge : la foudre).

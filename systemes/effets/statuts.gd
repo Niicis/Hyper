@@ -79,7 +79,7 @@ func appliquer(
 		actif = StatutActif.new()
 		actif.statut = statut
 		actif.temps_avant_degats = INTERVALLE_DEGATS
-		if textes_au_dessus:
+		if _a_une_etiquette(statut):
 			actif.etiquette = _creer_etiquette(statut.couleur)
 		actifs[statut.tag] = actif
 		# Un effet qui accompagne le statut (ex. l'Aspiration) : posé sur le porteur.
@@ -231,15 +231,6 @@ func _source_immobilisation() -> Node3D:
 		if actif.statut.immobilise and is_instance_valid(actif.source):
 			return actif.source
 	return null
-
-
-# Multiplicateur de vitesse : le produit de tous les ralentissements (et accélérations).
-func facteur_vitesse() -> float:
-	var facteur := 1.0
-	for valeur in actifs.values():
-		var actif := valeur as StatutActif
-		facteur *= _selon_cumuls(actif.statut.facteur_vitesse, actif)
-	return facteur
 
 
 # Le produit d'un facteur de tous les statuts (1 = normal), en comptant les cumuls si le statut
@@ -483,7 +474,7 @@ func synchroniser(etat_serveur: Array) -> void:
 			actif = StatutActif.new()
 			actif.statut = statut
 			actif.temps_avant_degats = INTERVALLE_DEGATS
-			if textes_au_dessus:
+			if _a_une_etiquette(statut):
 				actif.etiquette = _creer_etiquette(statut.couleur)
 			actifs[statut.tag] = actif
 		actif.cumuls = int(donnees[1])
@@ -541,6 +532,12 @@ func _retirer(tag: StringName) -> void:
 	actifs.erase(tag)
 
 
+# Ce statut a-t-il son nom écrit au-dessus du porteur ? Oui pour les ennemis ; pour le héros
+# (textes_au_dessus faux), seulement les bonus importants (Statut.montre_sur_le_heros, étape 260).
+func _a_une_etiquette(statut: Statut) -> bool:
+	return textes_au_dessus or statut.montre_sur_le_heros
+
+
 func _creer_etiquette(couleur: Color) -> Label3D:
 	var etiquette := Label3D.new()
 	etiquette.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -554,9 +551,8 @@ func _creer_etiquette(couleur: Color) -> Label3D:
 
 
 # Écrit le nom de chaque statut (et ses cumuls), empilés au-dessus de la tête.
+# (Ceux qui n'ont pas d'étiquette sont sautés : la plupart de ceux du héros.)
 func _mettre_a_jour_textes() -> void:
-	if not textes_au_dessus:
-		return
 	var rang := 0
 	for valeur in actifs.values():
 		var actif := valeur as StatutActif

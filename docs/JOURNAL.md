@@ -5805,3 +5805,27 @@ barre des boss en haut de l'écran)
    toutes la même couleur.
 2. En partie, un coffre au trésor : la couleur de la carte dit l'élément de l'objet.
 3. Le panneau du hub montre la mise à jour n° 52.
+
+## Étape 263 : un plus bel écran pour le trésor de Midas (11/12/2026)
+
+**Ce qu'on a fait**
+- Avant : une longue liste de boutons de texte. Maintenant : un écran à lui (`interface/liste_midas.gd`) avec les
+  mêmes cartes que chez la Collectionneuse, rangées par élément sous un titre de la couleur de l'élément, et des
+  pastilles en haut (« Tous », « 🔥 Feu 5 »...) pour n'afficher qu'un élément.
+- On touche une carte pour la choisir, puis « Prendre » : en faisant défiler la liste du doigt, on ne prend plus
+  un objet par erreur.
+
+**Notions apprises**
+- **Un écran construit en code** : `ListeMidas.new()` crée tout (fond, panneau, pastilles, liste qui défile,
+  boutons) dans `_init()`, sans fichier de scène.
+- **GridContainer** : range ses enfants en colonnes (`columns = 2` sur un grand écran, 1 sur un téléphone).
+- **Un rappel qui reçoit un objet** : `montrer(..., rappel)` ; la liste appelle `rappel` avec l'objet pris, ou
+  `null` pour « Plus tard ».
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : poser un trésor de Midas (menu des outils) ou entrer dans un coffre-fort de Midas en partie.
+2. Ouvrir le coffre (E ou B) : les objets sont des cartes groupées par élément ; toucher la pastille « 💧 Eau »
+   ne montre que les objets d'eau.
+3. Toucher une carte : cadre lumineux, le bouton devient « Prendre ... ». Le toucher : l'objet est à toi.
+4. « Plus tard » (ou Échap) : la liste se ferme, le coffre reste fermé, on peut revenir.
+5. Le panneau du hub montre la mise à jour n° 53.

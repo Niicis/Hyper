@@ -172,7 +172,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Coffre-fort de Midas"
 icone = "💰"
-texte = "Une fois sur quarante derrière une porte : 2 coffres, et au milieu, sur son socle de marbre, le grand coffre d'or et de pourpre du trésor de Midas, où tu choisis n'importe quel objet."
+texte = "Une fois sur quarante derrière une porte : 2 coffres, et au milieu, sur son socle de marbre, le grand coffre d'or et de pourpre du trésor de Midas, où tu choisis n'importe quel objet : ils sont rangés par élément (une pastille par élément pour trier) ; touche une carte, puis « Prendre »."
 
 [sub_resource type="Resource" id="Entree_23"]
 script = ExtResource("2_entree")

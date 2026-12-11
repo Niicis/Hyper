@@ -3,7 +3,8 @@
 # En l'ouvrant (E ou B), on choisit 1 trésor parmi 3 (sorts et objets). Une seule fois.
 # Le coffre de statistique (coffre_statistique.tscn) est le même coffre, avec un autre
 # catalogue (les bonus généraux) et d'autres couleurs. Le trésor de Midas
-# (coffre_midas.tscn) propose TOUS les trésors du catalogue, dans une liste.
+# (coffre_midas.tscn) propose TOUS les trésors du catalogue, en cartes rangées par élément
+# (ListeMidas, étape 263).
 # Son allure (étape 194) : le nœud « Modele » (ModeleCoffre) pose un vrai coffre 3D ; les
 # boîtes Caisse et Couvercle ne servent plus que si ce modèle ne se charge pas.
 extends StaticBody3D
@@ -18,12 +19,12 @@ const COULEUR_OUVERT: Color = Color(0.35, 0.3, 0.25)
 ## Si coché : on peut choisir n'importe quel trésor du catalogue (pas encore possédé), dans
 ## une liste, au lieu de 3 tirés au hasard (le trésor de Midas).
 @export var tout_proposer: bool = false
-## La boîte de dialogue qui affiche cette liste (interface/boite_dialogue.tscn).
+## La boîte de dialogue du coffre vide du trésor de Midas (interface/boite_dialogue.tscn).
 @export var scene_dialogue: PackedScene
 
 var ouvert: bool = false
-# Les trésors proposés dans la liste (trésor de Midas), et la boîte de dialogue.
-var offres_liste: Array[Bonus] = []
+# La liste des trésors (trésor de Midas), et la boîte de dialogue (coffre vide).
+var liste: ListeMidas = null
 var dialogue: BoiteDialogue = null
 
 @onready var interaction: Interactif = $Interaction
@@ -76,18 +77,14 @@ func _ouvrir_liste() -> void:
 	if ouvert or joueur == null or catalogue == null or scene_dialogue == null:
 		return
 	var aucun: Array[Bonus] = []
-	offres_liste = catalogue.disponibles_pour(aucun, joueur)
-	if dialogue == null:
-		dialogue = scene_dialogue.instantiate() as BoiteDialogue
-		add_child(dialogue)
-	var choix := PackedStringArray()
-	for bonus in offres_liste:
-		choix.append("%s\n%s" % [bonus.nom_avec_icone(), bonus.description])
-	choix.append("Plus tard")
-	if offres_liste.is_empty():
+	var offres := catalogue.disponibles_pour(aucun, joueur)
+	if offres.is_empty():
 		_coffre_vide(joueur)
 		return
-	dialogue.montrer(titre, sous_titre, choix, _quand_tresor_choisi)
+	if liste == null:
+		liste = ListeMidas.new()
+		add_child(liste)
+	liste.montrer(titre, sous_titre, offres, _quand_tresor_choisi)
 
 
 # Rien à proposer : comme un coffre normal, de l'Essence à la place. On dit pourquoi : aucun objet
@@ -99,17 +96,21 @@ func _coffre_vide(joueur: Joueur) -> void:
 			debloques += 1
 	var raison := "Tu as déjà tous les trésors débloqués !" if debloques > 0 \
 		else "Aucun trésor débloqué : achète des objets chez la Collectionneuse."
+	if dialogue == null:
+		dialogue = scene_dialogue.instantiate() as BoiteDialogue
+		add_child(dialogue)
 	joueur.gagner_essence(Hud.ESSENCE_COFFRE_VIDE)
 	_marquer_ouvert()
 	var texte := "%s\n+%d Essence à la place." % [raison, Hud.ESSENCE_COFFRE_VIDE]
 	dialogue.montrer(titre, texte, PackedStringArray(["OK"]), func(_index: int) -> void: pass)
 
 
-func _quand_tresor_choisi(index: int) -> void:
-	if index >= offres_liste.size():
+# « pris » : l'objet choisi dans la liste, ou null (« Plus tard » : le coffre reste fermé).
+func _quand_tresor_choisi(pris: Bonus) -> void:
+	if pris == null:
 		return
 	var joueur := get_tree().get_first_node_in_group(&"joueur") as Joueur
 	if joueur == null:
 		return
-	joueur.appliquer_bonus(offres_liste[index])
+	joueur.appliquer_bonus(pris)
 	_marquer_ouvert()

@@ -468,6 +468,10 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   Fichiers : `Tenue` (`donnees/tenues/*.tres`), catalogue `donnees/tenues/catalogue.tres` (ordre de la page).
 
 ### Or, Shopper et trésors
+- **Liste du trésor de Midas** (étape 263, demande du 11/12/2026) : des cartes (comme chez la Collectionneuse),
+  rangées par élément sous un titre de sa couleur ; pastilles « Tous », « 🔥 Feu »... pour n'en voir qu'un ;
+  2 cartes par ligne sur grand écran. Toucher une carte la choisit (cadre lumineux), « Prendre » (ou la toucher
+  une 2e fois) la prend : pas de choix par erreur en faisant défiler la liste du doigt. « Plus tard » / Échap.
 - **Couleur d'un objet = couleur de son élément** (étape 262, demande du 11/12/2026) : Feu orange, Eau bleu, Vent
   vert d'eau, Foudre violet ; sans élément (neutre) : le doré pâle de l'élément neutre (`Bonus.COULEUR_NEUTRE`).
 - L'écran de choix (niveau, trésor, boutique) n'accepte un choix qu'**après 0,7 s** (les cartes

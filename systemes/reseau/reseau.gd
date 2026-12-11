@@ -1115,9 +1115,10 @@ func _suis_occupe(mort: bool) -> bool:
 	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
 	if hud != null and hud.ecran_niveau.visible:
 		return true
-	for boite in get_tree().root.find_children("*", "BoiteDialogue", true, false):
-		if (boite as CanvasItem).visible:
-			return true
+	for sorte in ["BoiteDialogue", "ListeMidas"]:
+		for boite in get_tree().root.find_children("*", sorte, true, false):
+			if (boite as CanvasLayer).visible:
+				return true
 	var partie := get_tree().get_first_node_in_group(&"partie")
 	var salle := partie.get("salle_actuelle") as Salle if partie != null else null
 	if salle == null or not salle.est_terminee:

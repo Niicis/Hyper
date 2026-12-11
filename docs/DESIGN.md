@@ -1349,7 +1349,8 @@ porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages 
   collante** (vitesse × 0,5 tant qu'on marche dedans ; la roulade passe au-dessus).
 - **Danse des flammes** (recharge 12 s, dès qu'il y a 2 cierges) : elle devient une flamme et fait **3 sauts** (4
   énervée) de cierge en cierge, à 13 m/s, 0,3 s posée sur chaque ; elle traverse le héros (contact : 18 dégâts, Feu)
-  et laisse une **traînée de feu** (une flamme tous les 1,1 m, 0,8 m de rayon, 4 s : une Brûlure toutes les 0,5 s).
+  et laisse une **traînée de feu** (une flamme tous les 1,5 m depuis l'étape 268 (1,1 avant), 0,8 m de rayon, 4 s :
+  une Brûlure toutes les 0,5 s).
   Chaque cierge atteint est **rallumé** (énervée : **éteint**, elle avale la flamme).
 - **Coup de chandelier** (héros à 2,6 m ou moins) : 140°, 2,8 m, 22 dégâts.
 - **Énervée** (50 %) : tous les cierges s'éteignent ; sa **lueur** (3,6 m autour d'elle) devient la seule lumière
@@ -1357,6 +1358,9 @@ porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages 
 - **Synergies** : chaque **Brûlure posée sur elle** (coup de feu) rallume le cierge éteint le plus proche du héros
   (1 par seconde au plus) ; **Mouillée** (eau) : toutes ses flaques et flammes s'éteignent (vapeur), et si elle
   danse, elle est **sonnée 2 s**.
+- **Étape 268 (chutes d'images, demande du 11/12/2026)** : seuls les **2 cierges allumés les plus proches du héros**
+  éclairent vraiment (une vraie lampe) ; les autres gardent leur cercle de lumière au sol (la règle des Ténèbres ne
+  change pas). Le cercle au sol ne vacille plus (seule la flamme et sa lampe vacillent).
 
 #### La Valseuse de givre (Glacier, étape 253)
 - Patineuse de glace (voleur KayKit à capuche repeint `voleur_givre_texture.png`, × 1,35, sans armes), **3 900 PV**

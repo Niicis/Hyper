@@ -453,3 +453,6 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Textes (étape 259)** : les cartes de 130 à 150 caractères n'ont pas été raccourcies (Boucle d'Enel,
   Gantelets de force, Combo de vent 3...), ni les entrées du Lexique (c'est la place du détail), ni les
   dialogues du hub (Zango, Para). À revoir en jouant : quels textes gênent encore la lecture ?
+- **Fluidité de la Dame aux Cierges (étape 268)** : on ne peut pas mesurer les images par seconde dans le conteneur.
+  Si le combat rame encore sur téléphone, essayer l'option « Lumières des torches » (décochée = aucune vraie lampe),
+  et noter à quel moment ça rame (tout le combat ? la Danse des flammes ? la Pluie de cire ?).

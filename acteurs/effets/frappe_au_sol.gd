@@ -20,6 +20,11 @@ const GROUPE_FRAPPABLES: StringName = &"frappables_au_sol"
 # Les flammes de la frappe (les mêmes que l'impact de la boule de feu).
 const SCENE_IMPACT: PackedScene = preload("res://acteurs/effets/sorts/impact_feu.tscn")
 
+# Les formes des disques, PARTAGÉES par toutes les frappes de même rayon (étape 268 : en
+# fabriquer deux nouvelles à chaque frappe ralentissait le jeu quand il en tombe beaucoup,
+# comme la traînée de flammes de la Dame aux Cierges). Clé : le rayon (au centimètre).
+static var _formes_disques: Dictionary = {}
+
 ## La frappe contre le joueur et ses alliés (ses dégâts, ses éléments).
 var attaque: Attaque = null
 ## L'ennemi qui l'a lancée (null : personne, ou il a déjà disparu).
@@ -72,11 +77,14 @@ func _physics_process(delta: float) -> void:
 		return
 	visible = true
 	if a_frappe:
-		# Elle s'efface : de plus en plus transparente, un peu plus grande.
+		# Elle s'efface : de plus en plus transparente, un peu plus grande. (Un disque caché
+		# par une sous-classe n'est plus retouché : changer un matériau à chaque image coûte.)
 		var fin := clampf((ecoule - delai) / maxf(duree_effacement, 0.01), 0.0, 1.0)
-		materiau_remplissage.albedo_color.a = 0.85 * (1.0 - fin)
-		materiau_disque.albedo_color.a = 0.3 * (1.0 - fin)
-		remplissage.scale = Vector3.ONE * (1.0 + 0.3 * fin)
+		if remplissage.visible:
+			materiau_remplissage.albedo_color.a = 0.85 * (1.0 - fin)
+			remplissage.scale = Vector3.ONE * (1.0 + 0.3 * fin)
+		if disque.visible:
+			materiau_disque.albedo_color.a = 0.3 * (1.0 - fin)
 		_pendant_l_effacement(fin)
 		if fin >= 1.0:
 			queue_free()
@@ -163,10 +171,17 @@ func _sens_vers(cible: Node3D) -> Vector3:
 
 
 func _creer_disque(hauteur: float, materiau: Material) -> MeshInstance3D:
-	var forme := CylinderMesh.new()
-	forme.top_radius = rayon
-	forme.bottom_radius = rayon
-	forme.height = 0.01
+	var cle := snappedf(rayon, 0.01)
+	var forme := _formes_disques.get(cle) as CylinderMesh
+	if forme == null:
+		forme = CylinderMesh.new()
+		forme.top_radius = cle
+		forme.bottom_radius = cle
+		forme.height = 0.01
+		# Un disque plat : 32 côtés suffisent (64 par défaut), et un seul anneau.
+		forme.radial_segments = 32
+		forme.rings = 1
+		_formes_disques[cle] = forme
 	var maillage := MeshInstance3D.new()
 	maillage.mesh = forme
 	maillage.material_override = materiau

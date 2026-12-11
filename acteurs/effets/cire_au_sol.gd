@@ -26,6 +26,8 @@ const SCENE_VAPEUR: PackedScene = preload("res://acteurs/effets/sorts/fumee_subs
 
 static var _forme_goutte: SphereMesh = null
 static var _forme_flammeche: QuadMesh = null
+# Les formes des flaques, partagées par toutes celles de même rayon (étape 268).
+static var _formes_flaques: Dictionary = {}
 
 ## Vrai : une traînée de flammes (Brûlures) ; faux : une flaque de cire (Cire collante).
 var enflammee: bool = false
@@ -120,9 +122,13 @@ func _pendant_l_effacement(fin: float) -> void:
 	var depuis := fin * duree_effacement
 	var reste := duree_effacement - depuis
 	var apparition := clampf(depuis / 0.2, 0.0, 1.0)
-	flaque.scale = Vector3(lerpf(0.4, 1.0, apparition), 1.0, lerpf(0.4, 1.0, apparition))
-	var opacite := 0.55 if enflammee else 0.8
-	materiau_flaque.albedo_color.a = opacite * clampf(reste / FONDU, 0.0, 1.0)
+	if flaque.scale.x < 1.0:
+		flaque.scale = Vector3(lerpf(0.4, 1.0, apparition), 1.0, lerpf(0.4, 1.0, apparition))
+	# Étape 268 : la transparence n'est retouchée que pendant le fondu de la fin (avant, elle
+	# ne change pas : inutile de toucher au matériau à chaque image).
+	if reste < FONDU:
+		var opacite := 0.55 if enflammee else 0.8
+		materiau_flaque.albedo_color.a = opacite * clampf(reste / FONDU, 0.0, 1.0)
 	if flammeches != null and reste < FONDU:
 		flammeches.emitting = false
 	temps_avant_effet -= get_physics_process_delta_time()
@@ -159,13 +165,19 @@ func _creer_la_flaque() -> void:
 		materiau_flaque.albedo_color = Color(COULEUR_FLAMME, 0.55)
 	else:
 		materiau_flaque.albedo_color = Color(COULEUR_CIRE, 0.8)
-	var forme := PlaneMesh.new()
-	# (L'image ronde s'efface vers le bord : le plan est un peu plus grand que le cercle.)
-	forme.size = Vector2(rayon * 2.4, rayon * 2.4)
+	var cle := snappedf(rayon, 0.01)
+	var forme := _formes_flaques.get(cle) as PlaneMesh
+	if forme == null:
+		forme = PlaneMesh.new()
+		# (L'image ronde s'efface vers le bord : le plan est un peu plus grand que le cercle.)
+		forme.size = Vector2(cle * 2.4, cle * 2.4)
+		_formes_flaques[cle] = forme
 	flaque = MeshInstance3D.new()
 	flaque.mesh = forme
 	flaque.material_override = materiau_flaque
 	flaque.position.y = 0.07
+	# Elle grandit à la frappe (de 40 % à sa taille : _pendant_l_effacement).
+	flaque.scale = Vector3(0.4, 1.0, 0.4)
 	flaque.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	flaque.visible = false
 	add_child(flaque)

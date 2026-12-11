@@ -666,6 +666,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   synergies via `statuts.statut_applique`. `ObscuriteSalle` (static) : `assombrir(noeud, part, duree)` /
   `eclaircir()` (soleil + lumière ambiante, valeurs d'avant en meta). Coop : un ennemi peut avoir `etat_special()`
   (int, envoyé en index 12 de l'état des ennemis) et `recevoir_etat_special(code)` sur le miroir.
+  Étape 268 (fluidité) : vraie lumière seulement pour `DameCierges.LUMIERES_MAX` (2) cierges allumés proches du héros
+  (`_choisir_les_lumieres()`, `CiergeDame.lumiere_permise` / `force_lumiere`) : jamais plus de 8 OmniLight3D dans une
+  salle (torches du décor comprises) ; formes des disques de `FrappeAuSol` partagées par rayon (`_formes_disques`,
+  flaques de `CireAuSol` : `_formes_flaques`), matériau retouché seulement s'il change (disque caché = rien).
   La Valseuse de givre (étape 253, `ValseuseGivre extends Boss`, `est_une_valseuse()`) : `MurGlace extends FrappeAuSol`
   (groupe `MurGlace.GROUPE`, StaticBody3D fait en code, `frapper(attaque)` appelé par `CombatJoueur._toucher_les_cibles()`,
   `MurGlace.ebrecher(corps, attaque)` par `Projectile` (obstacle touché par un tir du joueur), `fondre()`) ;

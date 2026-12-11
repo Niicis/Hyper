@@ -5926,3 +5926,38 @@ puis il sautait à côté de lui.
 3. Attendu : le héros est seul à l'entrée, puis Buddy apparaît à côté de lui (cercle doré). Il n'est plus jamais
    vu près des portes de la nouvelle salle.
 4. Le panneau du hub montre la mise à jour n° 57.
+
+## Étape 268 : la Dame aux Cierges sans chute d'images (11/12/2026)
+
+**Le problème**
+Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
+1. **Trop de vraies lampes** : chaque cierge avait sa lampe (`OmniLight3D`), en plus des 4 torches du décor, du
+   chandelier de la Dame et de sa flamme : jusqu'à 12 lampes. La carte graphique calcule, pour CHAQUE point du sol,
+   l'effet de chaque lampe proche (8 au plus par objet) : c'est le plus cher.
+2. **Des formes fabriquées à chaque flamme** : chaque flamme de la traînée (une tous les 1,1 m, une douzaine par
+   seconde pendant la Danse) fabriquait 2 disques et une flaque tout neufs.
+3. **Des matériaux retouchés à chaque image** : chaque flamme (une trentaine) et chaque cierge changeaient la
+   transparence de leurs matériaux 60 fois par seconde, même quand rien ne changeait.
+
+**Ce qu'on a fait**
+- Seuls les **2 cierges allumés les plus proches du héros** gardent leur vraie lampe (choix refait 3 fois par
+  seconde, la lampe s'allume et s'éteint en douceur). Les autres gardent leur cercle de lumière au sol.
+- Les disques des frappes au sol (`FrappeAuSol`, utilisés par tous les boss qui frappent le sol) et les flaques de
+  cire sont **partagés** : une seule forme par taille, pour toutes.
+- Un matériau n'est plus retouché que s'il change vraiment (fondu de la fin, cierge qui s'allume ou s'éteint).
+- La traînée de feu pose une flamme tous les **1,5 m** (au lieu de 1,1) : les flammes se touchent encore.
+
+**Notions apprises**
+- **Le coût d'une lampe** : une vraie lumière coûte pour tout ce qu'elle éclaire, à chaque image. Un cercle lumineux
+  peint au sol (un matériau « unshaded », sans calcul de lumière) donne presque le même effet pour presque rien.
+- **Partager une ressource** : une forme (`Mesh`) peut servir à des centaines de nœuds `MeshInstance3D` à la fois ; on
+  la garde dans une variable `static` (une seule pour toute la classe), rangée dans un dictionnaire par taille.
+- **Ne rien faire quand rien ne change** : tester avant d'écrire (`if reste < FONDU:`) évite du travail à chaque image.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai (bac à sable) : menu des outils, faire apparaître **La Dame aux Cierges**.
+2. Se promener entre les cierges : la lumière suit le héros (les 2 cierges les plus proches éclairent le héros et le
+   sol autour ; les autres ont leur cercle au sol, toujours bien visible). Les Ténèbres marchent comme avant.
+3. Attendre sa **Danse des flammes** : la traînée de feu est continue, et le jeu ne ralentit plus.
+4. En haut de l'écran, la ligne des IPS (images par seconde) doit rester stable pendant tout le combat.
+5. Le panneau du hub montre la mise à jour n° 58.

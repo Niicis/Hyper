@@ -32,6 +32,10 @@ const RECHARGE_SYNERGIE: float = 1.0
 const CIERGES_MAX: int = 8
 const BIT_FLAMME: int = 8
 const DECALAGE_EXTINCTIONS: int = 9
+# Étape 268 : seuls LUMIERES_MAX cierges (allumés, les plus proches du héros) ont une vraie
+# lumière ; le choix est refait toutes les INTERVALLE_LUMIERES secondes.
+const LUMIERES_MAX: int = 2
+const INTERVALLE_LUMIERES: float = 0.3
 
 @export_group("Cierges et Ténèbres")
 @export var nombre_cierges: int = 6
@@ -81,8 +85,9 @@ const DECALAGE_EXTINCTIONS: int = 9
 @export var vitesse_danse: float = 13.0
 ## Temps (s) posée sur un cierge entre deux sauts.
 @export var pause_danse: float = 0.3
-## Distance (m) entre deux flammes de la traînée.
-@export var ecart_flammes: float = 1.1
+## Distance (m) entre deux flammes de la traînée (1,5 depuis l'étape 268 : 1,1 posait beaucoup
+## de flammes, et le jeu ramait ; les flammes se touchent encore).
+@export var ecart_flammes: float = 1.5
 @export var rayon_flamme: float = 0.8
 @export var duree_flammes: float = 4.0
 @export var recharge_danse: float = 12.0
@@ -94,6 +99,7 @@ var temps_avant_danse: float = 9.0
 var temps_avant_tenebres: float = 0.0
 var temps_avant_rallumage: float = 0.0
 var temps_avant_extinction: float = 0.0
+var temps_avant_lumieres: float = 0.0
 # Combien de fois l'eau a éteint sa cire (les téléphones éteignent aussi leurs copies).
 var extinctions: int = 0
 var en_flamme: bool = false
@@ -128,8 +134,13 @@ func _exit_tree() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# Les Ténèbres sont posées par chaque appareil sur SON héros (aussi par un miroir en coop).
+	# Les Ténèbres sont posées par chaque appareil sur SON héros (aussi par un miroir en coop) ;
+	# les vraies lumières suivent aussi SON héros.
 	_poser_les_tenebres(delta)
+	temps_avant_lumieres -= delta
+	if temps_avant_lumieres <= 0.0:
+		temps_avant_lumieres = INTERVALLE_LUMIERES
+		_choisir_les_lumieres()
 	# Coop : un miroir ne pense pas (ses attaques viennent du serveur).
 	if miroir or etat == Etat.MORT:
 		super(delta)
@@ -284,6 +295,7 @@ func _poser_les_cierges() -> void:
 		cierge.position = _au_sol_le_plus_proche(point)
 		get_parent().add_child(cierge)
 		cierges.append(cierge)
+	_choisir_les_lumieres()
 
 
 # Ce point (vu de dessus) est-il éclairé : par un cierge allumé, ou par sa lueur (énervée) ?
@@ -295,6 +307,29 @@ func est_eclaire(point: Vector3) -> bool:
 		var ecart := Vector2(point.x - global_position.x, point.z - global_position.z)
 		return ecart.length() <= rayon_lueur
 	return false
+
+
+# Étape 268 : seuls les LUMIERES_MAX cierges allumés les plus proches du héros de cet appareil
+# gardent leur vraie lumière (les autres : leur cercle au sol seulement). Avec les torches du
+# décor, la Dame et sa flamme, il y avait jusqu'à 12 vraies lumières : le jeu ramait.
+func _choisir_les_lumieres() -> void:
+	var repere := global_position
+	for noeud in get_tree().get_nodes_in_group(GROUPE_CIBLES):
+		if noeud is Joueur:
+			repere = (noeud as Joueur).global_position
+			break
+	var allumes: Array[CiergeDame] = []
+	for cierge in cierges:
+		if is_instance_valid(cierge):
+			cierge.lumiere_permise = false
+			if cierge.allume:
+				allumes.append(cierge)
+	# sort_custom : range la liste avec notre règle (le plus proche du héros d'abord).
+	allumes.sort_custom(func(a: CiergeDame, b: CiergeDame) -> bool:
+		return a.global_position.distance_squared_to(repere) \
+			< b.global_position.distance_squared_to(repere))
+	for i in mini(LUMIERES_MAX, allumes.size()):
+		allumes[i].lumiere_permise = true
 
 
 # Le héros de CET appareil, s'il est dans le noir, reçoit les Ténèbres.

@@ -28,6 +28,12 @@ static var _image_cercle: GradientTexture2D = null
 ## Le rayon (m) du cercle de lumière.
 var rayon_lumiere: float = 3.2
 var allume: bool = true
+## Vrai : sa VRAIE lumière (OmniLight3D) peut briller. Étape 268 : la Dame ne la laisse qu'aux
+## cierges allumés les plus proches du héros (DameCierges._choisir_les_lumieres) ; les autres
+## n'ont que leur cercle au sol. Trop de vraies lumières faisaient chuter les images.
+var lumiere_permise: bool = false
+# De 0 à 1 : sa vraie lumière s'allume et s'éteint en douceur.
+var force_lumiere: float = 0.0
 # De 0 (éteint) à 1 (allumé) : il s'allume et s'éteint en douceur.
 var eclat: float = 1.0
 var temps: float = 0.0
@@ -43,13 +49,15 @@ func _ready() -> void:
 	_construire_la_flamme()
 	_construire_le_cercle()
 	eclat = 1.0 if allume else 0.0
-	_montrer()
+	_montrer(true)
 
 
 func _process(delta: float) -> void:
 	temps += delta
+	var eclat_avant := eclat
 	eclat = move_toward(eclat, 1.0 if allume else 0.0, VITESSE_ECLAT * delta)
-	_montrer()
+	force_lumiere = move_toward(force_lumiere, 1.0 if lumiere_permise else 0.0, VITESSE_ECLAT * delta)
+	_montrer(eclat != eclat_avant)
 
 
 # Ce point (vu de dessus) est-il dans son cercle de lumière ?
@@ -80,16 +88,20 @@ func eteindre(avec_effet: bool = true) -> void:
 
 
 # La flamme vacille, la lumière et le cercle suivent son éclat.
-func _montrer() -> void:
+# « eclat_change » : le cercle au sol n'est retouché que s'il s'allume ou s'éteint (étape 268 :
+# changer un matériau à chaque image, pour chaque cierge, coûte cher).
+func _montrer(eclat_change: bool) -> void:
 	var vacille := 0.9 + 0.1 * sin(temps * 11.0) * sin(temps * 7.3)
-	lumiere.light_energy = ENERGIE_LUMIERE * eclat * vacille
+	var force := eclat * force_lumiere
+	lumiere.light_energy = ENERGIE_LUMIERE * force * vacille
 	# (Option « lumières des torches » éteinte : pas de vraie lumière, le cercle suffit.)
-	lumiere.visible = eclat > 0.01 and Options.lumieres_torches
+	lumiere.visible = force > 0.01 and Options.lumieres_torches
 	flamme.visible = eclat > 0.05
 	var taille_flamme := eclat * (0.92 + 0.12 * sin(temps * 13.0))
 	flamme.scale = Vector3(taille_flamme, taille_flamme * (1.0 + 0.08 * sin(temps * 9.0)), 1.0)
-	materiau_cercle.albedo_color.a = 0.5 * eclat * vacille
-	cercle.visible = eclat > 0.01
+	if eclat_change:
+		materiau_cercle.albedo_color.a = 0.5 * eclat
+		cercle.visible = eclat > 0.01
 
 
 # Le chandelier : un socle, un pied, une tige, une coupelle et le cierge de cire.

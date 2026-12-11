@@ -446,3 +446,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   appareil, à quel moment (boss ? beaucoup d'effets ?), et ce qu'affiche le compteur d'images (2e ligne) juste
   avant. Pistes : trop de lumières et d'effets à la fois sur téléphone (WebGL), coop (messages plus gros avec
   beaucoup d'ennemis). La traversée ne frappe aucun ennemi : elle ne mesure pas les effets des combats.
+- **Contrôle à une main (étape 258)** : seuils à régler en jouant (`GestesUneMain` : 24 px pour glisser, 0,25 s
+  avant la charge, balayage = moins de 0,3 s et au moins 70 px). Le coup part au LEVER du doigt (comme l'ancien
+  bouton) ; l'attaque chargée commence 0,25 s après le toucher (un peu plus longue à charger qu'au bouton).
+  Place des boutons Spéciale et Sort ; aide écrite en bas de l'écran (affichée jusqu'au premier geste).

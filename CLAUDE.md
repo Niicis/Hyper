@@ -266,6 +266,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Commandes tactiles : `interface/commandes_tactiles.gd` (nœud du HUD), via `Input.action_press`.
   Une nouvelle chose avec laquelle on interagit : groupe `interactifs` + `peut_interagir()` +
   `texte_action()` (déjà fourni par `Interactif`). Aide à la visée : `Joueur.viser_ennemi_proche()`.
+  Contrôle à une main (étape 258, `Options.controle_une_main`, vrai par défaut) : `GestesUneMain`
+  (`interface/gestes_une_main.gd`, un `Geste` par doigt : toucher = appui bref d'`attaque`, appui long = `attaque`
+  tenue, glisser = `CommandesTactiles.prendre_joystick()` / `bouger_pouce()`, balayage = `diriger()` + appui bref
+  d'`esquive`) ; boutons Attaque et Roulade cachés. Cases d'options sans code dans `hud.gd` : `CaseOption`
+  (`interface/case_option.gd`, export `reglage` = nom de la variable d'`Options`, `Options.definir_option()`).
   Visée automatique des sorts (étape 226) : `Options.visee_auto_sorts` (case `CaseViseeSorts` du menu Pause),
   `LanceurSort._direction_du_sort()` (ennemi le plus en face, 60°, 14 m ; tourne le joueur si `peut_tourner`).
 - Les clics de souris des actions (Input Map) sont sur l'appareil 0 (`"device":0`) : les touchers créent

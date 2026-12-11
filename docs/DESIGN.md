@@ -44,6 +44,14 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
   **Spéciale**, **Roulade**, **Sort** (à la couleur du sort, son emoji dessus, nom en dessous).
   Pendant la recharge de la Spéciale et du Sort : une part sombre qui diminue et les secondes restantes.
 - Bouton pour **interagir** seulement à côté de quelque chose ; il dit l'action (Parler, Acheter, Ouvrir…).
+- **Contrôle à une main (étape 258, demande du 11/12/2026, choisi par défaut)** : plus de boutons Attaque ni
+  Roulade ; un doigt posé n'importe où (sauf sur un bouton et tout en haut) : **toucher** = un coup du combo (au
+  lever du doigt) ; **rester appuyé** 0,25 s sans bouger = l'attaque chargée commence (elle part au lever ; on peut
+  glisser pour marcher pendant qu'elle se charge) ; **glisser** (plus de 24 px) = joystick qui apparaît là où le
+  doigt s'est posé ; **balayer** (lever en moins de 0,3 s après au moins 70 px) = roulade dans ce sens, quel que
+  soit le côté. Spéciale et Sort restent, l'un au-dessus de l'autre à droite. Petite aide écrite en bas de
+  l'écran jusqu'au premier geste. Option « Contrôle à une main (tactile) » (Pause > Options) : décochée = les
+  anciens boutons. Deux doigts marchent aussi (l'un marche, l'autre touche pour attaquer).
 - **Aide à la visée** (activée par défaut) : si l'on attaque ou lance son sort sans diriger le joystick,
   le personnage se tourne vers l'ennemi le plus proche (à moins de 7 m pour l'arme, 14 m pour le sort).
   Option « Aide à la visée (tactile) » dans le menu Pause, onglet « Options », sauvegardée.

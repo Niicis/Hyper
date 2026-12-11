@@ -21,6 +21,10 @@ var aide_visee: bool = true
 # Visée automatique des sorts (étape 226, demande du 07/12/2026), au clavier, à la manette et au
 # doigt : un sort part vers l'ennemi le plus « en face » du personnage (voir LanceurSort).
 var visee_auto_sorts: bool = true
+# Contrôle à une main au tactile (étape 258, demande du 11/12/2026) : le doigt glisse pour
+# marcher, touche pour attaquer, balaie pour esquiver (voir GestesUneMain). Faux = les anciens
+# boutons Attaque et Roulade, avec le joystick à gauche.
+var controle_une_main: bool = true
 # L'écran tremble un peu aux gros coups et quand on est touché (voir l'autoload Ressenti).
 var tremblement_ecran: bool = true
 # Les torches et bougies du décor éclairent vraiment autour d'elles (plus beau, mais plus
@@ -50,6 +54,13 @@ func definir_aide_visee(active: bool) -> void:
 
 func definir_visee_auto_sorts(active: bool) -> void:
 	visee_auto_sorts = active
+	sauvegarder()
+	options_changees.emit()
+
+
+# Un réglage à cocher, d'après son nom (les cases CaseOption du menu Pause, étape 258).
+func definir_option(nom: StringName, active: bool) -> void:
+	set(nom, active)
 	sauvegarder()
 	options_changees.emit()
 
@@ -105,6 +116,7 @@ func charger() -> void:
 		return
 	aide_visee = bool(fichier.get_value("commandes", "aide_visee", aide_visee))
 	visee_auto_sorts = bool(fichier.get_value("commandes", "visee_auto_sorts", visee_auto_sorts))
+	controle_une_main = bool(fichier.get_value("commandes", "une_main", controle_une_main))
 	tremblement_ecran = bool(fichier.get_value("affichage", "tremblement_ecran", tremblement_ecran))
 	lumieres_torches = bool(fichier.get_value("affichage", "lumieres_torches", lumieres_torches))
 	compteur_images = bool(fichier.get_value("affichage", "compteur_images", compteur_images))
@@ -117,6 +129,7 @@ func sauvegarder() -> void:
 	var fichier := ConfigFile.new()
 	fichier.set_value("commandes", "aide_visee", aide_visee)
 	fichier.set_value("commandes", "visee_auto_sorts", visee_auto_sorts)
+	fichier.set_value("commandes", "une_main", controle_une_main)
 	fichier.set_value("affichage", "tremblement_ecran", tremblement_ecran)
 	fichier.set_value("affichage", "lumieres_torches", lumieres_torches)
 	fichier.set_value("affichage", "compteur_images", compteur_images)

@@ -5686,3 +5686,35 @@ barre des boss en haut de l'écran)
 3. Sur le téléphone, si le jeu plante : refaire la partie avec le compteur affiché, et faire une capture d'écran
    peu avant (surtout pendant un boss).
 4. Le panneau du hub montre la mise à jour n° 47.
+
+## Étape 258 : jouer d'une seule main (11/12/2026)
+
+**Ce qu'on a fait**
+- Au doigt, un seul doigt fait tout, n'importe où sur l'écran : **glisser** pour marcher (le joystick apparaît sous
+  le doigt), **toucher** pour attaquer, **rester appuyé** pour l'attaque chargée (on peut marcher pendant qu'elle se
+  charge), **balayer** vite pour une roulade dans ce sens.
+- Les boutons Attaque et Roulade disparaissent ; Spéciale et Sort restent, à droite.
+- Une case « Contrôle à une main (tactile) » dans Pause > Options pour revenir aux anciens boutons.
+
+**Notions apprises**
+- **Reconnaître un geste** : on note où et quand le doigt se pose, puis on regarde ce qu'il fait. Il bouge peu et se
+  lève vite : un toucher. Il ne bouge pas pendant 0,25 s : un appui long. Il bouge beaucoup : un glissement. Il bouge
+  beaucoup ET se lève vite : un balayage.
+- **Un appui bref** : le jeu lit ses commandes à chaque image de physique ; un appui fait puis relâché dans la même
+  image serait invisible. On garde donc l'action appuyée 2 images de physique (`Engine.get_physics_frames()`).
+- **Une classe à l'intérieur d'une autre** (`class Geste`) : une petite fiche par doigt posé.
+- **`static var`** : une variable partagée par tout le jeu, qui garde sa valeur d'une scène à l'autre (l'aide en bas
+  de l'écran ne revient pas après le premier geste).
+- **Une case à cocher réutilisable** (`CaseOption`) : elle lit et écrit seule son réglage d'après son nom
+  (`Options.get(nom)` / `set(nom, valeur)`), sans rien ajouter dans `hud.gd`.
+
+**Comment tester (éditeur Godot)**
+1. Le plus simple : sur le téléphone (version web). Lancer une partie : l'aide « Glisse : marcher • Touche :
+   attaquer • Balaie : esquiver » est en bas de l'écran, jusqu'au premier geste.
+2. Glisser le doigt : le joystick apparaît sous le doigt et le héros marche. Un toucher court : un coup du combo.
+3. Rester appuyé sans bouger : l'attaque chargée se prépare ; glisser en gardant appuyé : le héros marche ; lâcher :
+   l'attaque chargée part.
+4. Glisser vite et lâcher aussitôt : une roulade dans ce sens.
+5. Pause > Options : décocher « Contrôle à une main (tactile) » : les boutons Attaque et Roulade reviennent, avec le
+   joystick à gauche.
+6. Le panneau du hub montre la mise à jour n° 48.

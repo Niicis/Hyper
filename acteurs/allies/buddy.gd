@@ -270,6 +270,7 @@ func _revenir() -> void:
 	_changer_etat(Etat.SUIVRE)
 	add_to_group(GROUPE)
 	collision.set_deferred("disabled", false)
+	salle_connue = get_tree().get_first_node_in_group(Salle.GROUPE)
 	global_position = _place_pres_du_joueur()
 	reset_physics_interpolation()
 	if modele_anime != null:
@@ -373,18 +374,18 @@ func _chercher_cible() -> Ennemi:
 	return meilleure
 
 
-# Nouvelle salle, ou trop loin du joueur : il le rejoint d'un coup (un instant après un
-# changement de salle, le temps que le joueur soit placé). Vrai pendant qu'il attend.
+# Nouvelle salle, ou trop loin du joueur : il le rejoint d'un coup. Après un changement de
+# salle, il est caché et attend que l'écran se rallume (ArriveeBuddy). Vrai pendant qu'il attend.
 func _rejoindre_le_joueur_si_besoin(delta: float) -> bool:
 	var salle := get_tree().get_first_node_in_group(Salle.GROUPE)
 	if salle != salle_connue:
 		salle_connue = salle
 		attente_rejoindre = ATTENTE_NOUVELLE_SALLE
 		cible = null
-		visuel_arc.cacher()
+		ArriveeBuddy.cacher(self)
 	if attente_rejoindre > 0.0:
 		attente_rejoindre -= delta
-		if attente_rejoindre > 0.0:
+		if attente_rejoindre > 0.0 or ArriveeBuddy.changement_en_cours(self):
 			return true
 		_rejoindre()
 		return false
@@ -402,6 +403,7 @@ func _rejoindre() -> void:
 	chemin.clear()
 	global_position = _place_pres_du_joueur()
 	reset_physics_interpolation()
+	visible = true
 	_apparaitre()
 
 

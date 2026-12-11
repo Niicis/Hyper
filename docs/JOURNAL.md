@@ -5898,3 +5898,31 @@ barre des boss en haut de l'écran)
 1. En partie, choisir l'élément neutre ⭐ : la carte Vigueur s'arrête à « (et 15 PV soignés tout de suite) ».
 2. Salle d'essai : se donner Buddy : sa barre affiche 96 PV de base (plus sa part de tes PV max).
 3. Faire apparaître l'Écho des Ruines : ses coups font 2 fois moins mal qu'à la mise à jour n° 51.
+
+## Étape 267 : Buddy arrive APRÈS le héros (11/12/2026)
+
+**Le problème**
+Buddy suit le héros, mais il ne fait pas partie de la salle (il est rangé sous le héros, en `top_level`). Au
+changement de salle, l'ancienne salle disparaît et la nouvelle est construite au même endroit du monde 3D. Le héros
+est posé tout de suite à l'entrée ; Buddy, lui, attendait 0,3 s à sa place d'avant… qui, dans la nouvelle salle,
+tombe souvent près des portes. Quand l'écran se rallumait vite, on le voyait donc dans la salle avant le héros,
+puis il sautait à côté de lui.
+
+**Ce qu'on a fait**
+- Nouveau petit script `acteurs/allies/arrivee_buddy.gd` (`ArriveeBuddy`) : dès que la salle change, Buddy est
+  caché (`visible = false`, lui et tout ce qu'il porte) ;
+- il attend tant que la partie dit `changement_en_cours` (fondu au noir, construction, préparation des dessins) ;
+- puis il réapparaît à côté du héros, avec son cercle doré, au moment où l'écran se rallume.
+- Revenu d'un K.O. pendant un changement de salle : il ne réapparaît plus deux fois.
+
+**Notions apprises**
+- **`visible` d'un nœud 3D** : le mettre à `false` cache aussi tous ses enfants (modèle, barre de vie, nom).
+- **Lire une variable d'un autre script sans le connaître** : `partie.get(&"changement_en_cours")` demande la
+  valeur par son nom (ici, la partie est trouvée par son groupe `partie`).
+
+**Comment tester (éditeur Godot)**
+1. Lancer une partie, prendre la carte Buddy (élément neutre ⭐, niveau 7).
+2. Finir une salle et passer une porte en regardant bien l'écran qui se rallume.
+3. Attendu : le héros est seul à l'entrée, puis Buddy apparaît à côté de lui (cercle doré). Il n'est plus jamais
+   vu près des portes de la nouvelle salle.
+4. Le panneau du hub montre la mise à jour n° 57.

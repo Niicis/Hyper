@@ -622,6 +622,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   du héros gagne **+10 % à chaque niveau** de Buddy : niveau 1 = 10 %, niveau 2 = 20 % (35 % s'il a évolué),
   niveau 3 = 30 % (45 % évolué). Les autres caractéristiques gardent 10 % / 25 %.
   **Étape 266 (demande du 11/12/2026)** : ses PV de base + 20 % (96 / 144 / 192 au lieu de 80 / 120 / 160).
+  **Étape 267** : au changement de salle, Buddy est caché et ne réapparaît (à côté du héros) qu'une fois
+  la salle prête, quand l'écran se rallume ; on ne le voit plus arriver avant le héros.
   **Le 3e niveau** (2e évolution : géant, aura, Écrasement) arrive au **niveau neutre 28** (au lieu de 21).
 - **💚 Soins partagés** (étape 264, demande du 11/12/2026) : carte neutre (une prise, il faut avoir Buddy) : à
   chaque soin du héros, Buddy est soigné de **25 %** de ce soin (pas s'il est K.O.). Chiffre « +N PV » sur Buddy.

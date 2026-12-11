@@ -218,6 +218,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 264 : Buddy niveau 3 au niveau neutre 28, PV +10 % par niveau, carte « Soins partagés » (25 %).
   - [x] Étape 265 : avec la tenue Ninja, Buddy devient une grenouille (verte, orange + shuriken, rouge + écharpe et katanas).
   - [x] Étape 266 : cartes cumulables sans la phrase « autant de fois », PV de base de Buddy + 20 %, Écho des Ruines dégâts ÷ 2.
+  - [x] Étape 267 : Buddy n'arrive plus dans la salle suivante avant le héros.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

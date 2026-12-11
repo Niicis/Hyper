@@ -9,5 +9,5 @@ statut_gagne = ExtResource("2_fureur")
 prix = 90
 nom = "Éclat de rage"
 description = "Chaque ennemi étourdi te donne 1 Fureur : +15 % de vitesse et de vitesse d'attaque par cumul (3 au plus)."
-couleur = Color(1, 0.45, 0.2, 1)
+couleur = Color(0.95, 0.88, 0.65, 1)
 icone = "💥"

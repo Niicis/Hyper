@@ -10,5 +10,5 @@ multiplicateur = 2.0
 prix = 90
 nom = "Coup de grâce"
 description = "Tes coups font deux fois plus de dégâts aux ennemis étourdis."
-couleur = Color(0.8, 0.8, 0.85, 1)
+couleur = Color(0.95, 0.88, 0.65, 1)
 icone = "☠"

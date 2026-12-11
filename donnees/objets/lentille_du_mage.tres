@@ -9,5 +9,5 @@ aussi_ceux_de_l_arme = false
 prix = 90
 nom = "Lentille du mage"
 description = "Les projectiles de tes sorts et de tes éléments (boule de feu, gouttes...) font 50 % de dégâts en plus. Pas ceux de ton arme."
-couleur = Color(0.8, 0.55, 1, 1)
+couleur = Color(0.95, 0.88, 0.65, 1)
 icone = "🔮"

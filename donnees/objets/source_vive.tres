@@ -13,5 +13,5 @@ prix = 90
 famille = ExtResource("f_famille")
 nom = "Source vive"
 description = "Chaque fois que tu es soigné, une goutte d'eau jaillit de toi et file vers l'ennemi le plus proche (12 dégâts)."
-couleur = Color(0.4, 0.75, 1, 1)
+couleur = Color(0.3, 0.6, 1, 1)
 icone = "💙"

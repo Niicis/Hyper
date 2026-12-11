@@ -12,5 +12,5 @@ prix = 90
 famille = ExtResource("f_famille")
 nom = "Chandelle infernale"
 description = "La brûlure que tu poses peut se cumuler davantage : jusqu'à 15 cumuls au lieu de 10."
-couleur = Color(1, 0.55, 0.25, 1)
+couleur = Color(1, 0.42, 0.12, 1)
 icone = "🕯"

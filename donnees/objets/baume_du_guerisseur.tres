@@ -8,5 +8,5 @@ soin_en_plus = 1.0
 prix = 70
 nom = "Baume du guérisseur"
 description = "Chaque soin que tu reçois te rend 1 PV de plus (orbes d'eau, fontaine, objets...)."
-couleur = Color(1, 0.8, 0.85, 1)
+couleur = Color(0.95, 0.88, 0.65, 1)
 icone = "🩹"

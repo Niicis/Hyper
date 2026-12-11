@@ -5789,3 +5789,19 @@ barre des boss en haut de l'écran)
 4. Après chaque attaque, sa silhouette bleue reste sur place, avec un cercle qui grandit à ses pieds : quand il est
    plein, l'écho rejoue l'attaque.
 5. Ses coups font 2 fois plus mal qu'avant. Le panneau du hub montre la mise à jour n° 51.
+
+## Étape 262 : les objets aux couleurs de leur élément (11/12/2026)
+
+**Ce qu'on a fait**
+- 23 objets avaient une couleur à eux (rose, violet, gris...). Maintenant, chaque objet prend la couleur de son
+  élément (sa « famille ») ; les objets sans élément ont le doré pâle de l'élément neutre.
+
+**Notions apprises**
+- **Une règle vérifiée par un petit programme** : un script Python a lu la famille de chaque objet, la couleur de cet
+  élément, et corrigé les 23 fichiers qui ne suivaient pas la règle (plutôt que de les ouvrir un par un).
+
+**Comment tester (éditeur Godot)**
+1. Chez la Collectionneuse, onglet Objets : les cartes de chaque sous-onglet (Feu, Eau, Vent, Foudre, Neutre) ont
+   toutes la même couleur.
+2. En partie, un coffre au trésor : la couleur de la carte dit l'élément de l'objet.
+3. Le panneau du hub montre la mise à jour n° 52.

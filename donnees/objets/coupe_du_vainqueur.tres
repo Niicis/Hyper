@@ -9,5 +9,5 @@ soin = 4.0
 prix = 80
 nom = "Coupe du vainqueur"
 description = "Chaque ennemi vaincu te rend 4 PV."
-couleur = Color(0.35, 1, 0.55, 1)
+couleur = Color(0.95, 0.88, 0.65, 1)
 icone = "🏆"

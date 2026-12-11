@@ -1,5 +1,5 @@
 # aura_buddy.gd
-# Buddy au niveau 3 (niveau neutre 21 ; étape 249, demande du 10/12/2026) :
+# Buddy au niveau 3 (niveau neutre 28 depuis l'étape 264 ; étape 249, demande du 10/12/2026) :
 # - il devient GÉANT : 1,5 fois la taille du héros (taille_voulue(), lue par Buddy._taille()) ;
 #   sa barre de vie, son nom et sa forme de collision suivent (rapport_de_taille()) ;
 # - une AURA l'entoure, qui dépend de son évolution (AmeliorationEvolutionBuddy.style_aura et

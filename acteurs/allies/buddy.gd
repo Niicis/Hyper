@@ -597,10 +597,12 @@ func _verifier_niveau(delta: float) -> void:
 	_suivre_la_vie_du_joueur()
 
 
-# Sa vie max : celle de son niveau, + une part des PV max du joueur (étape 231).
+# Sa vie max : celle de son niveau, + une part des PV max du joueur (étape 231), qui grandit
+# de 10 % à chaque niveau (étape 264, voir AmeliorationBuddy.part_de_vie).
 func _vie_max_voulue() -> float:
 	var de_son_niveau := AmeliorationBuddy.selon_niveau(reglages.vie_par_niveau, niveau, 80.0)
-	return de_son_niveau + _part_du_joueur() * joueur.points_de_vie.maximum
+	var part := reglages.part_de_vie(_part_du_joueur(), niveau)
+	return de_son_niveau + part * joueur.points_de_vie.maximum
 
 
 # Le joueur a gagné (ou perdu) des PV max : sa vie max suit. Un gain lui est aussi rendu.

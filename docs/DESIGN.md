@@ -585,14 +585,14 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   à plus de 18 m. Il fonce sur l'ennemi le plus proche de lui **parmi ceux à moins de 10 m du joueur**.
   Il **attire les ennemis** (choix du 06/12/2026) : un ennemi vise Buddy s'il est **plus près de lui que du
   joueur (d'au moins 1 m)** ; ses coups et les tirs ennemis le touchent (avec le bonus de dégâts des salles).
-  **Il évolue** avec le niveau neutre (paliers 7, 14, 21) ; son combo « Bête de combat » (choix du 06/12/2026)
+  **Il évolue** avec le niveau neutre (paliers 7, 14, 28 ; le 3e était 21 avant l'étape 264) ; son combo « Bête de combat » (choix du 06/12/2026)
   ne contient que les coups débloqués :
 
   | Niveau de Buddy | Niveau neutre | Vie | Dégâts | Taille | Coups du combo |
   |---|---|---|---|---|---|
   | 1 | 7 (la carte) | 80 | ×1 | ×1 | **Bond griffu** : bondit sur l'ennemi (de 4,5 m) et le lacère de 3 griffures de lumière, 12 dégâts |
   | 2 | 14 | 120 | ×1,25 | ×1,15 | + **Toupie** : tourne sur lui-même, 2 frappes de 8 dégâts tout autour (2 m) |
-  | 3 | 21 | 160 | ×1,5 | ×1,3 | + **Écrasement** : saute haut et retombe, onde de choc de 22 dégâts (2,6 m), gros recul, **étourdit 1 s** |
+  | 3 | 28 | 160 | ×1,5 | ×1,3 | + **Écrasement** : saute haut et retombe, onde de choc de 22 dégâts (2,6 m), gros recul, **étourdit 1 s** |
 
   Quand il évolue : annonce « Buddy évolue ! », éclat doré, vie rendue. Pause de 0,7 s entre deux combos.
   **Niveau 3** (étape 249, demande du 10/12/2026) : Buddy devient **géant, 1,5 fois la taille du héros** (barre de
@@ -612,6 +612,12 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   dégâts (héros à +40 % -> Buddy +4 %), de vitesse, de vitesse d'attaque (Cadence) et de protection (Peau dure).
   Seuls les bonus durables comptent (bonus neutres, objets), pas les statuts du moment.
   Réglages : `AmeliorationBuddy.part_du_joueur` (0,1) et `part_du_joueur_evolue` (0,25).
+  **Étape 264 (demande du 11/12/2026, choix « +10 % par niveau »)** : pour les **PV seulement**, la part des PV max
+  du héros gagne **+10 % à chaque niveau** de Buddy : niveau 1 = 10 %, niveau 2 = 20 % (35 % s'il a évolué),
+  niveau 3 = 30 % (45 % évolué). Les autres caractéristiques gardent 10 % / 25 %.
+  **Le 3e niveau** (2e évolution : géant, aura, Écrasement) arrive au **niveau neutre 28** (au lieu de 21).
+- **💚 Soins partagés** (étape 264, demande du 11/12/2026) : carte neutre (une prise, il faut avoir Buddy) : à
+  chaque soin du héros, Buddy est soigné de **25 %** de ce soin (pas s'il est K.O.). Chiffre « +N PV » sur Buddy.
 - **Évolutions de Buddy** (étape 224, demande du 07/12/2026) : quand le joueur atteint le **niveau neutre 14**
   avec Buddy, un écran de choix « Buddy peut évoluer ! » s'ouvre (une seule fois, sans « or à la place » ni
   relance). Les cartes proposées : celle de la **carte neutre la plus prise** parmi Puissance, Vigueur,

@@ -16,7 +16,7 @@
 script = ExtResource("1_script")
 modele = ExtResource("2_modele")
 combo = Array[ExtResource("6_attaque")]([ExtResource("3_bond"), ExtResource("4_toupie"), ExtResource("5_ecrasement")])
-paliers = Array[int]([7, 14, 21])
+paliers = Array[int]([7, 14, 28])
 vie_par_niveau = Array[float]([80.0, 120.0, 160.0])
 degats_par_niveau = Array[float]([1.0, 1.25, 1.5])
 taille_par_niveau = Array[float]([1.0, 1.15, 1.3])
@@ -24,7 +24,7 @@ duree_retour = 30.0
 niveau_evolution = 14
 evolutions = Array[ExtResource("7_evolution")]([ExtResource("8_puissance"), ExtResource("9_vigueur"), ExtResource("10_agilite"), ExtResource("11_concentration")])
 nom = "Buddy !"
-description = "Un petit chevalier se bat à tes côtés et attire les ennemis. Il prend 10 % de tes forces et gagne des coups avec ton niveau neutre (au niveau 14, il peut évoluer). Vaincu, il revient après 30 s."
+description = "Petit chevalier allié qui attire les ennemis. Il prend 10 % de tes forces (+10 % de PV par niveau). Évolue au niveau neutre 14, grandit au 28."
 couleur = Color(1, 0.86, 0.45, 1)
 icone = "🛡"
 dans_general = true

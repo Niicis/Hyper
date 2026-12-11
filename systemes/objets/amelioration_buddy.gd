@@ -1,10 +1,10 @@
 # amelioration_buddy.gd
 # Carte « Buddy ! » de l'élément neutre (étape 220, demande du 06/12/2026) : un petit chevalier
 # allié, blanc et or, se bat à côté du joueur. Il demande le niveau neutre 7, et il ÉVOLUE avec
-# le niveau neutre (paliers 7, 14 et 21) :
+# le niveau neutre (paliers 7, 14 et 28 ; 21 avant l'étape 264) :
 # - niveau 1 (dès la carte) : seulement le 1er coup de son combo, le Bond griffu ;
 # - niveau 2 (niveau neutre 14) : + la Toupie, et il est plus solide et plus fort ;
-# - niveau 3 (niveau neutre 21) : + l'Écrasement.
+# - niveau 3 (niveau neutre 28) : + l'Écrasement.
 # Au niveau neutre 14, il propose aussi d'ÉVOLUER (étape 224) : voir « evolutions ».
 # Il peut mourir : il revient 30 s plus tard, à côté du joueur.
 # Cette carte ne contient que les RÉGLAGES ; Buddy lui-même est le nœud Buddy
@@ -18,7 +18,7 @@ extends Amelioration
 ## Son combo : 3 coups, dans l'ordre. Il n'a que les premiers tant qu'il n'a pas évolué.
 @export var combo: Array[Attaque] = []
 ## Le niveau neutre qu'il faut pour chacun de ses niveaux (1, 2 puis 3).
-@export var paliers: Array[int] = [7, 14, 21]
+@export var paliers: Array[int] = [7, 14, 28]
 ## Ses points de vie à chaque niveau.
 @export var vie_par_niveau: Array[float] = [80.0, 120.0, 160.0]
 ## Ses dégâts à chaque niveau (1 = les dégâts écrits dans ses attaques).
@@ -31,6 +31,9 @@ extends Amelioration
 ## (ajoutés à sa vie), et 10 % de ses bonus de dégâts, de vitesse, de vitesse d'attaque (Cadence)
 ## et de protection (Peau dure). Ex. : héros à 200 PV et +40 % de dégâts -> Buddy +20 PV, +4 %.
 @export var part_du_joueur: float = 0.1
+## Pour ses PV seulement (étape 264) : la part des PV max du joueur grandit de tant à chaque
+## niveau de Buddy (0,1 : +10 % au niveau 2, +20 % au niveau 3).
+@export var part_vie_en_plus_par_niveau: float = 0.1
 
 @export_group("Évolution (étape 224)")
 ## Le niveau neutre où il propose d'évoluer.
@@ -63,6 +66,13 @@ func niveau_pour(joueur: Joueur) -> int:
 		if niveau_neutre >= paliers[i]:
 			niveau = i + 1
 	return clampi(niveau, 1, maxi(combo.size(), 1))
+
+
+# La part des PV max du joueur que Buddy ajoute à sa vie, à ce niveau : sa part des
+# caractéristiques (10 %, 25 % une fois évolué) + 10 % par niveau au-dessus du 1er (étape 264).
+# Ex. : évolué, au niveau 3 -> 25 % + 20 % = 45 %.
+func part_de_vie(part: float, niveau: int) -> float:
+	return part + part_vie_en_plus_par_niveau * maxi(niveau - 1, 0)
 
 
 # Un réglage « par niveau » (vie, dégâts, taille) : la case de ce niveau, ou la dernière

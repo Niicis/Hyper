@@ -5829,3 +5829,26 @@ barre des boss en haut de l'écran)
 3. Toucher une carte : cadre lumineux, le bouton devient « Prendre ... ». Le toucher : l'objet est à toi.
 4. « Plus tard » (ou Échap) : la liste se ferme, le coffre reste fermé, on peut revenir.
 5. Le panneau du hub montre la mise à jour n° 53.
+
+## Étape 264 : Buddy plus solide, et des soins partagés (11/12/2026)
+
+**Ce qu'on a fait**
+- Le 3e niveau de Buddy (2e évolution : géant, aura, Écrasement) arrive au niveau neutre **28** au lieu de 21
+  (un seul chiffre à changer dans `donnees/bonus/buddy.tres` : `paliers`).
+- Ses PV : la part des PV max du héros grandit de **10 % à chaque niveau** (10 %, puis 20 % ou 35 % s'il a évolué,
+  puis 30 % ou 45 %). Nouveau réglage `part_vie_en_plus_par_niveau` et petite fonction `part_de_vie()`.
+- Nouvelle carte neutre **💚 Soins partagés** (il faut avoir Buddy) : à chaque soin du héros, Buddy reçoit 25 %
+  de ce soin.
+
+**Notions apprises**
+- **Un crochet déjà prêt** : `Joueur.soigner()` appelle `quand_soigne()` sur chaque objet du joueur. La nouvelle
+  carte n'a qu'à remplir ce crochet (3 lignes) : aucune autre partie du jeu n'a changé.
+- **Prérequis dans les données** : `bonus_requis = buddy.tres` dans la fiche de la carte suffit pour qu'elle ne
+  sorte qu'une fois Buddy pris.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : prendre la carte « Buddy ! » (menu des outils), puis « Soins partagés ».
+2. Se faire un peu toucher, puis se soigner (orbe d'eau, Fouet de l'Osa...) : « +N PV » en vert au-dessus de Buddy.
+3. Monter le niveau neutre à 14 : la barre de vie de Buddy est plus longue qu'avant (35 % de tes PV max s'il évolue).
+4. Il ne devient géant qu'au niveau neutre 28.
+5. Le panneau du hub montre la mise à jour n° 54.

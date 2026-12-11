@@ -368,7 +368,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `AmeliorationSoifDeSang` (coups de l'arme comptés par `set_meta` sur le joueur, soin tous les 3),
   `AmeliorationDamocles` (compte les coups de l'arme par ennemi via `set_meta`, pose `EpeeDamocles`,
   effet fait en code dans `acteurs/effets/epee_damocles.gd`, coup à partie -1 ; étape 273 : formes `static`
-  `_formes` / `_materiaux` partagées par toutes les épées, 6 dessins par épée).
+  `_formes` / `_materiaux` partagées par toutes les épées, 6 dessins par épée ; étape 276 : carte Épée de Damoclès 2 =
+  `AmeliorationForceDamocles.facteur(joueur)` (static, +1 % par niveau neutre), lu par `EpeeDamocles.suspendre()`,
+  donc aussi pour les épées de Buddy).
 - Crochet `quand_cumuls_max(joueur, ennemi, statut)` (appelé par `Statuts.appliquer` quand un malus du
   joueur VIENT d'atteindre son maximum ; poser d'autres statuts via `call_deferred`) : `AmeliorationCombustion`,
   `AmeliorationReactionChaine`. Réaction : `ReactionElementaire.delai_par_ennemi` (Tempête de fuego 10 s, meta sur l'ennemi).

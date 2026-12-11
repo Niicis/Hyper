@@ -43,7 +43,8 @@ static func suspendre(
 	var epee := EpeeDamocles.new()
 	epee.cible = cible_visee
 	epee.source = lanceur
-	epee.degats = montant
+	# La carte « Épée de Damoclès 2 » (étape 276) : + 1 % par niveau neutre du joueur.
+	epee.degats = montant * AmeliorationForceDamocles.facteur(lanceur)
 	epee.delai = attente
 	# top_level : elle ne suit pas les rotations de l'ennemi (on la place nous-mêmes).
 	epee.top_level = true
@@ -180,7 +181,7 @@ func _physics_process(delta: float) -> void:
 		_frapper()
 
 
-# Les dégâts sont fixes (pas de bonus de l'arme) : 100, comme écrit sur la carte.
+# Les dégâts sont fixes (pas de bonus de l'arme) : 100, comme écrit sur la carte (+ Damoclès 2).
 func _frapper() -> void:
 	var coup := Coup.new()
 	coup.source = source if is_instance_valid(source) else null

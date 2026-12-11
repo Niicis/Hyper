@@ -698,6 +698,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 👁 Focus (étape 199, après 2 Concentration ; demande du 05/12/2026) | le sort gagne **une utilisation de plus** d'affilée (comme le Parchemin d'écho, et ils s'ajoutent) ; proposé seulement si le sort est **offensif** (pas la Surcharge) — une fois |
   | 🍀 Récupération (étape 146, après 5 Concentration) | chaque ennemi achevé **raccourcit de 1 s** l'attente de la **spéciale** — une fois |
   | ⚔ Épée de Damoclès (étape 147, après **7 Puissance** depuis l'étape 218 ; avant : 10) | au **3e coup de l'arme sur un même ennemi**, une épée apparaît au-dessus de lui ; **3 s plus tard elle tombe : 100 dégâts** (fixes). Puis le compte repart (une épée à la fois par ennemi). Sorts et effets des éléments ne comptent pas — une fois. Modèle (étape 153) : pointe, rainure sombre, garde dorée à boules, gemme rouge, poignée de cuir, pommeau |
+  | ⚔ Épée de Damoclès 2 (étape 276, demande du 11/12/2026 ; après l'**Épée de Damoclès** + **niveau neutre 20**) | les épées de Damoclès font **+1 % de dégâts par niveau neutre** ⭐ (niveau 30 : 130 au lieu de 100). Aussi les épées de **Buddy** (évolution Puissance) — une fois |
   Dégâts et vitesse s'additionnent (+8 %, +16 %, +24 %…). Ils ne complètent pas les cartes d'un élément :
   ils ont leur propre carte. Une longue partie propose donc toujours quelque chose.
 - **Amélioration du sort** (étape 58) : aux **niveaux 10 et 20**, à la place du choix d'élément, une seule
@@ -754,6 +755,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🌱 Combativité | ❤ Vigueur × 2 |
   | 👁 Focus | ⏳ Concentration × 2 |
   | ⚔ Épée de Damoclès | 🗡 Puissance × 7 (étape 218) |
+  | ⚔ Épée de Damoclès 2 | ⚔ Épée de Damoclès + niveau neutre ⭐ 20 (étape 276) |
   | 🦇 Soif de sang | 🗡 Puissance × 5 |
   | 🎯 Allonge | 🗡 Puissance × 2 |
   | 🌟 Maîtrise élémentaire | ⏳ Concentration × 2 |

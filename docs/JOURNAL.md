@@ -6136,3 +6136,26 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 2. Prendre l'objet **Os du compagnon** : sa vie max grandit de 20 % (sa barre se remplit d'autant), il court et
    frappe un peu plus vite, et ses chiffres de dégâts sont 20 % plus grands.
 3. Le panneau du hub montre la mise à jour n° 65.
+
+## Étape 276 : la carte Épée de Damoclès 2 (11/12/2026)
+
+**Ce qu'on a fait**
+- Nouvelle carte NEUTRE ⚔ **Épée de Damoclès 2** (`donnees/bonus/epee_de_damocles_2.tres`, dans
+  `donnees/bonus/catalogue.tres`) : les épées de Damoclès font **+1 % de dégâts par niveau neutre** ⭐.
+- Elle n'est proposée qu'avec la carte **Épée de Damoclès** ET le **niveau neutre 20** (les « prérequis » de la fiche :
+  `bonus_requis` et `niveau_neutre_requis`).
+- Son script `AmeliorationForceDamocles` donne le multiplicateur ; l'épée le lit au moment où elle apparaît
+  (`EpeeDamocles.suspendre`). Comme les épées de Buddy (évolution Puissance) passent par là aussi, elles en profitent.
+
+**Notions apprises**
+- **Les prérequis d'une carte** : rien à coder, ce sont des réglages de la fiche (la carte demandée, le niveau neutre).
+  Le jeu les vérifie avant de la proposer et les écrit sur la carte (« ✨ Débloqué par »).
+- **Un seul endroit pour un calcul** : comme toutes les épées naissent dans `suspendre()`, un seul changement suffit
+  pour celles du héros et celles de Buddy.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, menu des outils : prendre **Épée de Damoclès** puis **Épée de Damoclès 2**.
+2. Frapper 3 fois un mannequin : l'épée tombe et fait 100 dégâts + 1 % par niveau neutre (ex. niveau neutre 10 :
+   110). Prendre des cartes neutres pour monter le niveau : les épées suivantes frappent plus fort.
+3. En partie, la carte n'apparaît qu'au niveau neutre 20 avec l'Épée de Damoclès.
+4. Le panneau du hub montre la mise à jour n° 66.

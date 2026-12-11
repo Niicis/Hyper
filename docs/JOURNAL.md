@@ -5881,3 +5881,20 @@ barre des boss en haut de l'écran)
 5. Monter le niveau neutre à 28 : grenouille rouge géante, écharpe bleue et 2 katanas, avec l'aura.
 6. Reprendre une autre tenue : Buddy redevient le petit chevalier (à la partie suivante).
 7. Le panneau du hub montre la mise à jour n° 55.
+
+## Étape 266 : trois petits réglages (11/12/2026)
+
+**Ce qu'on a fait**
+- Les cartes Vigueur, Puissance, Agilité, Concentration et Peau dure ne disent plus « Cumulable : tu peux le reprendre
+  autant de fois que tu veux » (textes plus courts).
+- Buddy a 20 % de PV de base en plus : 96, 144 et 192 selon son niveau (au lieu de 80, 120 et 160).
+- L'Écho des Ruines fait de nouveau 2 fois moins de dégâts (réglage « Facteur dégâts » de sa scène : 1,2).
+
+**Notions apprises**
+- **Des réglages dans les données** : aucun de ces changements ne touche au code ; seulement des nombres et des
+  textes dans des fichiers `.tres` / `.tscn` (ce qu'on voit dans l'Inspecteur de Godot).
+
+**Comment tester (éditeur Godot)**
+1. En partie, choisir l'élément neutre ⭐ : la carte Vigueur s'arrête à « (et 15 PV soignés tout de suite) ».
+2. Salle d'essai : se donner Buddy : sa barre affiche 96 PV de base (plus sa part de tes PV max).
+3. Faire apparaître l'Écho des Ruines : ses coups font 2 fois moins mal qu'à la mise à jour n° 51.

@@ -20,7 +20,7 @@ extends Amelioration
 ## Le niveau neutre qu'il faut pour chacun de ses niveaux (1, 2 puis 3).
 @export var paliers: Array[int] = [7, 14, 28]
 ## Ses points de vie à chaque niveau.
-@export var vie_par_niveau: Array[float] = [80.0, 120.0, 160.0]
+@export var vie_par_niveau: Array[float] = [96.0, 144.0, 192.0]
 ## Ses dégâts à chaque niveau (1 = les dégâts écrits dans ses attaques).
 @export var degats_par_niveau: Array[float] = [1.0, 1.25, 1.5]
 ## Sa taille à chaque niveau (il grandit quand il évolue).

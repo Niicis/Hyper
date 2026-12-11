@@ -596,9 +596,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 
   | Niveau de Buddy | Niveau neutre | Vie | Dégâts | Taille | Coups du combo |
   |---|---|---|---|---|---|
-  | 1 | 7 (la carte) | 80 | ×1 | ×1 | **Bond griffu** : bondit sur l'ennemi (de 4,5 m) et le lacère de 3 griffures de lumière, 12 dégâts |
-  | 2 | 14 | 120 | ×1,25 | ×1,15 | + **Toupie** : tourne sur lui-même, 2 frappes de 8 dégâts tout autour (2 m) |
-  | 3 | 28 | 160 | ×1,5 | ×1,3 | + **Écrasement** : saute haut et retombe, onde de choc de 22 dégâts (2,6 m), gros recul, **étourdit 1 s** |
+  | 1 | 7 (la carte) | 96 | ×1 | ×1 | **Bond griffu** : bondit sur l'ennemi (de 4,5 m) et le lacère de 3 griffures de lumière, 12 dégâts |
+  | 2 | 14 | 144 | ×1,25 | ×1,15 | + **Toupie** : tourne sur lui-même, 2 frappes de 8 dégâts tout autour (2 m) |
+  | 3 | 28 | 192 | ×1,5 | ×1,3 | + **Écrasement** : saute haut et retombe, onde de choc de 22 dégâts (2,6 m), gros recul, **étourdit 1 s** |
 
   Quand il évolue : annonce « Buddy évolue ! », éclat doré, vie rendue. Pause de 0,7 s entre deux combos.
   **Niveau 3** (étape 249, demande du 10/12/2026) : Buddy devient **géant, 1,5 fois la taille du héros** (barre de
@@ -621,6 +621,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   **Étape 264 (demande du 11/12/2026, choix « +10 % par niveau »)** : pour les **PV seulement**, la part des PV max
   du héros gagne **+10 % à chaque niveau** de Buddy : niveau 1 = 10 %, niveau 2 = 20 % (35 % s'il a évolué),
   niveau 3 = 30 % (45 % évolué). Les autres caractéristiques gardent 10 % / 25 %.
+  **Étape 266 (demande du 11/12/2026)** : ses PV de base + 20 % (96 / 144 / 192 au lieu de 80 / 120 / 160).
   **Le 3e niveau** (2e évolution : géant, aura, Écrasement) arrive au **niveau neutre 28** (au lieu de 21).
 - **💚 Soins partagés** (étape 264, demande du 11/12/2026) : carte neutre (une prise, il faut avoir Buddy) : à
   chaque soin du héros, Buddy est soigné de **25 %** de ce soin (pas s'il est K.O.). Chiffre « +N PV » sur Buddy.
@@ -1329,6 +1330,7 @@ porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages 
   après l'autre), couleur orange ; trait de visée au sol (de lui et de chaque statue vers le héros) pendant la
   préparation des dalles et du disque ; disque plus gros, traînée bleue et marque au sol ; silhouette de l'écho
   plus opaque, avec un cercle au sol qui se remplit jusqu'à l'écho.
+- **Étape 266 (demande du 11/12/2026)** : dégâts ÷ 2 (`facteur_degats` revenu à 1,2) ; les attaques restent lisibles.
 
 #### La Dame aux Cierges (Crypte, étape 252)
 - Dame en deuil (mage KayKit repeint `mage_cierges_texture.png`, × 1,45, sans chapeau ni bâton, un chandelier allumé

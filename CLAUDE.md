@@ -656,7 +656,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   direction, spectrale)`, `_poser_fantome()` ; `DalleLevee extends FrappeAuSol` (`spectrale`) ; `DisqueRicochet extends
   Projectile` (`rebonds` par `intersect_ray` + `bounce`, `dissiper()` = renvoi) ; `StatueEcho extends Ennemi` (3 coups :
   `_multiplicateur_degats_recus` = 1 / dégâts ; foudre → `_relayer_la_foudre`, `fissurer()`).
-  Étape 261 : `facteur_degats` 2,4 ; `FrappeAuSol.visible_pendant_attente` (ligne de dalles annoncée d'un coup), bord
+  Étape 261 : `facteur_degats` 2,4 (redescendu à 1,2 à l'étape 266) ; `FrappeAuSol.visible_pendant_attente` (ligne de dalles annoncée d'un coup), bord
   des dalles = forme partagée `DalleLevee._formes_bord` ; traits de visée `EchoRuines._montrer_les_visees()`.
   La Dame aux Cierges (étape 252, `DameCierges extends Boss`) : `CiergeDame` (Node3D, pas un ennemi, `eclaire()`,
   `allumer()` / `eteindre()`), `est_eclaire(point)`, malus `tenebres.tres` posé par CHAQUE appareil sur son héros

@@ -1120,6 +1120,14 @@ Affiché après la mort **et** après la victoire, avant le retour au hub.
 ### Coop : la cérémonie des meilleurs (étape 248, demande du 09/12/2026)
 Après l'écran de fin d'une partie **à plusieurs**, le bouton devient « **La cérémonie !** » (choix de Noé : un
 bouton sur l'écran de fin) : la cérémonie dure **10 s au plus** (bouton « Passer »), puis retour au hub.
+**Étape 256 (demande du 11/12/2026)** : **20 s**, et **plus de suspense** : chaque prix apparaît avec « ? », les
+pseudos de l'équipe **défilent** (machine à sous, de plus en plus lentement, 1,8 s) puis le gagnant tombe (le panneau
+saute et brille, son chiffre **monte** de 0). Prix à 1 / 3,8 / 6,6 s. À 9,6 s : « **Et le MVP est...** » (points un à
+un, titre qui **bat comme un cœur**, de plus en plus vite), les autres prix s'effacent un peu, les **projecteurs
+balaient le sol** (ils cherchent), se posent sur le podium (12,8 → 13,5 s) ; le héros monte (1,5 s, 3 tours) ; à son
+arrivée : son nom, un **éclair blanc**, les confettis et sa joie. Fondu à 18,8 s. La **caméra recule** (7,8 m au lieu
+de 5,6) : le MVP est plus loin. Le bouton **« Passer »** est **en haut à droite** dès le début (il existait déjà, en
+bas) : il ne ramène au hub **que ce joueur** (chacun a sa propre cérémonie).
 - **💚 Le plus grand soutien** : le plus de « points de soutien » donnés aux alliés = **PV soignés** + **20 points
   par bonus** donné (Fouet de l'Osa sur Buddy ou un coéquipier). Pour qu'il y ait de quoi compter, le **Fouet de
   l'Osa** atteint aussi les **coéquipiers à moins de 10 m** (même bonus de 7 s, soin de 10 % de LEUR vie).

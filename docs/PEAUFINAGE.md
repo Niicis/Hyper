@@ -385,7 +385,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Spéciale pendant une roulade (étape 248, choix fait sans demander)** : la spéciale part maintenant à tout
   moment (combo, attaque chargée, geste d'un sort), SAUF pendant une roulade. À ouvrir aussi à la roulade si on
   le souhaite (attention à la Traversée et à la Danse des ombres, qui sont déjà des ruées).
-- **Cérémonie des meilleurs (étape 248)** : moments (prix à 0,7 / 1,9 / 3,1 s, MVP à 4,5 s), podium, projecteurs
+- **Cérémonie des meilleurs (étape 248 ; 20 s depuis l'étape 256 : prix à 1 / 3,8 / 6,6 s, MVP annoncé à 9,6 s,
+  héros à 13,5 s)** : moments, podium, projecteurs
   et confettis choisis sans essai sur téléphone. Chacun la voit de son côté (pas en même temps que les autres) ;
   un joueur parti avant la fin n'y figure pas. Le « soutien » ne compte que le Fouet de l'Osa (et le soin des
   Buddy) : à élargir si d'autres soins ou bonus aux alliés arrivent.
@@ -437,3 +438,6 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   toutes les 5 s) ; à voir en jouant si le nuage met trop longtemps à se remplir (35 orbes) avant la pluie.
 - **Délai de la Tempête de fuego (étape 255)** : compté en temps réel (`Time.get_ticks_msec`) : une pause ou un menu
   le fait passer quand même. Sans importance pour 10 s ; à revoir s'il faut un délai exact.
+- **« Passer » la cérémonie en coop (étape 256)** : celui qui passe arrive au hub pendant que les autres regardent
+  encore ; s'il est l'hôte et relance une partie tout de suite, la partie démarre pour tout le monde (leur cérémonie
+  est coupée). À voir s'il faut attendre que tout le monde ait fini.

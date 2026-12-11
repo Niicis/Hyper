@@ -5626,3 +5626,34 @@ barre des boss en haut de l'écran)
 5. Une partie avec Feu 7 + Vent 7 : en choisissant **Vents ardents** la 1re fois, une seule carte : Tempête de fuego.
 6. Un boss de monde (menu des outils) : sa barre de vie est 20 % plus longue (ex. Roi des cendres 8 064 PV).
 7. Le panneau du hub montre la mise à jour n° 45.
+
+## Étape 256 : une cérémonie plus longue et pleine de suspense (11/12/2026)
+
+**Ce qu'on a fait**
+- La cérémonie des meilleurs dure **20 s** (au lieu de 10).
+- **Suspense** : pour chaque prix, les pseudos **défilent** comme une machine à sous, de plus en plus lentement,
+  puis le gagnant tombe et son chiffre monte. Avant le MVP : « **Et le MVP est...** », le titre bat comme un cœur, les
+  **projecteurs cherchent** dans le noir puis se posent sur le podium ; à l'arrivée du héros, un éclair blanc et
+  les confettis.
+- La caméra recule : le héros du MVP est plus loin.
+- Le bouton **« Passer »** est en haut à droite dès le début ; il ne ramène au hub que ce joueur.
+
+**Notions apprises**
+- **Une frise du temps** : tout est réglé par des moments (constantes en secondes) comparés au temps écoulé ; changer
+  la mise en scène = changer ces chiffres.
+- **Ralentir un défilement** : le temps entre deux pseudos va de 0,05 s à 0,32 s avec `lerpf(rapide, lent, avancée²)`
+  (au carré : il ralentit surtout à la fin, comme une roue qui s'arrête).
+- **`tween_method`** : une animation qui appelle une fonction avec un nombre qui change (le compteur qui monte de 0
+  au score) ; `bind()` lui donne en plus l'étiquette à écrire.
+- **Orienter une lumière vers un point** : `Basis.looking_at(direction, haut)` (avec un autre « haut » si la
+  direction est presque verticale, sinon le calcul échoue).
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, menu des outils : « Cérémonie (essai) ».
+2. Trois prix arrivent l'un après l'autre : « ? », puis les noms défilent et ralentissent, puis le gagnant (le
+   panneau saute, son chiffre monte).
+3. « Et le MVP est... » : les points arrivent un à un, le titre bat ; les projecteurs se baladent sur le sol, puis
+   se posent tous sur le podium. Le héros monte en tournant (plus petit qu'avant : la caméra a reculé) ; à son
+   arrivée : son nom, un flash blanc, les confettis.
+4. Le bouton « Passer » (en haut à droite) ramène au hub tout de suite. Sans le toucher, retour au hub après 20 s.
+5. Le panneau du hub montre la mise à jour n° 46.

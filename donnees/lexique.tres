@@ -572,7 +572,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Cérémonie des meilleurs"
 icone = "🏆"
-texte = "À la fin d'une partie à plusieurs, après les statistiques, le bouton « La cérémonie ! » la lance (10 s au plus, bouton « Passer » pour aller tout de suite au hub). Trois prix : 💚 le plus grand soutien (le plus de PV soignés aux alliés, plus 20 points par bonus donné, avec le Fouet de l'Osa), 🩹 le sauveteur (le plus d'alliés relevés) et 💀 le chasseur (le plus d'ennemis vaincus). Puis le ⭐ MVP, celui qui a fait le plus de dégâts : son héros monte sur le podium sous les projecteurs, au milieu des confettis. À égalité, tous les gagnants sont nommés."
+texte = "À la fin d'une partie à plusieurs, après les statistiques, le bouton « La cérémonie ! » la lance (20 s ; le bouton « Passer », en haut à droite, t'emmène tout de suite au hub, sans couper la cérémonie des autres). Trois prix, avec suspense (les pseudos défilent avant le nom du gagnant) : 💚 le plus grand soutien (le plus de PV soignés aux alliés, plus 20 points par bonus donné, avec le Fouet de l'Osa), 🩹 le sauveteur (le plus d'alliés relevés) et 💀 le chasseur (le plus d'ennemis vaincus). Puis le ⭐ MVP, celui qui a fait le plus de dégâts : « Et le MVP est... », les projecteurs le cherchent dans le noir, puis son héros monte sur le podium sous les projecteurs, au milieu des confettis. À égalité, tous les gagnants sont nommés."
 
 [sub_resource type="Resource" id="Entree_79"]
 script = ExtResource("2_entree")

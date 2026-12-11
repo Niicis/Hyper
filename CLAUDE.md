@@ -580,7 +580,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Fin : `Hud._afficher_fin` → `envoyer_mon_bilan(joueur)` (dégâts = `Statistiques.degats_infliges`, fiche de la
   tenue, arme) et bouton « La cérémonie ! » → `Ceremonie.lancer(parent, bilans_de_la_partie())`
   (`interface/ceremonie.gd`, CanvasLayer 95 fait en code : SubViewport `own_world_3d`, podium, projecteurs,
-  confettis, `ModeleAnime` du MVP ; 10 s en temps réel, puis `Jeu.aller_au_hub()`). Essai : bouton « Cérémonie
+  confettis, `ModeleAnime` du MVP ; 20 s en temps réel depuis l'étape 256 (frise : `MOMENTS_PRIX`, `MOMENT_ANNONCE_MVP`,
+  `MOMENT_MVP` ; tirage des pseudos `_avancer_les_tirages()`, projecteurs `_balayer()` / `_orienter_projecteur()`),
+  puis `Jeu.aller_au_hub()` ; « Passer » = ce joueur seulement). Essai : bouton « Cérémonie
   (essai) » du menu des outils de la salle d'essai.
   Élites : `Elite` (`acteurs/ennemis/elite.gd`, static : `rendre_elite()` AVANT `add_child` (PV × 3, dégâts × 1,3,
   XP et or × 3, meta `Elite.META`), `habiller()` appelé par `Ennemi._ready()`), `Salle.ennemis_par_elite` (réglé par

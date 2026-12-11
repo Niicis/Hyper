@@ -1,12 +1,16 @@
 # ceremonie.gd
 # La « cérémonie des meilleurs » (étape 248, demande du 09/12/2026) : après l'écran de fin d'une
-# partie À PLUSIEURS, le bouton « La cérémonie ! » la lance (Hud). En 10 secondes au plus :
+# partie À PLUSIEURS, le bouton « La cérémonie ! » la lance (Hud). En 20 secondes (étape 256) :
 #   1. le prix du Soutien (le plus de soins et de bonus donnés aux alliés) ;
 #   2. le prix du Sauveteur (le plus d'alliés relevés) ;
 #   3. le prix du Chasseur (le plus d'ennemis vaincus) ;
-#   4. le MVP (le plus de dégâts) : son héros monte sur le podium en tournant, sous les projecteurs,
-#      avec des confettis, puis il fête sa victoire.
-# Puis retour au hub (le bouton « Passer » y va tout de suite).
+#   4. le MVP (le plus de dégâts) : « Et le MVP est... », les projecteurs cherchent dans le noir,
+#      puis se posent sur le podium ; son héros monte en tournant, sous les confettis, et fête sa
+#      victoire.
+# SUSPENSE (étape 256, demande du 11/12/2026) : pour chaque prix, les pseudos défilent comme une
+# machine à sous, de plus en plus lentement, avant le nom du gagnant (et son chiffre qui monte).
+# Puis retour au hub. Le bouton « Passer » (en haut à droite) y va tout de suite, SEULEMENT pour
+# ce joueur : les autres continuent de regarder.
 # Tout est construit en code. La scène 3D est dans un SubViewport qui a son PROPRE monde
 # (own_world_3d) : la salle de la partie, derrière, ne s'y voit pas.
 # Le jeu est en pause (écran de fin) : ce calque est réglé sur « Always ». Les temps sont comptés
@@ -16,12 +20,24 @@ extends CanvasLayer
 
 # Au-dessus du HUD, de ses menus et du Rideau (90).
 const COUCHE: int = 95
-# Durée totale (la personne a demandé 10 s au plus).
-const DUREE: float = 10.0
-# Moments (en secondes) où chaque prix apparaît, puis le MVP, puis le fondu de la fin.
-const MOMENTS_PRIX: Array[float] = [0.7, 1.9, 3.1]
-const MOMENT_MVP: float = 4.5
-const DEBUT_FONDU: float = 9.3
+# Durée totale (10 s à l'étape 248 ; 20 s depuis l'étape 256).
+const DUREE: float = 20.0
+# Moments (en secondes) où chaque prix apparaît ; ses pseudos défilent DUREE_TIRAGE secondes.
+const MOMENTS_PRIX: Array[float] = [1.0, 3.8, 6.6]
+const DUREE_TIRAGE: float = 1.8
+# « Et le MVP est... » : les projecteurs cherchent, puis se posent sur le podium (CONVERGENCE)
+# et le héros monte (MOMENT_MVP) ; son nom tombe quand il arrive en haut.
+const MOMENT_ANNONCE_MVP: float = 9.6
+const DEBUT_CONVERGENCE: float = 12.8
+const MOMENT_MVP: float = 13.5
+const DEBUT_FONDU: float = 18.8
+# Le temps entre deux pseudos qui défilent : court au début, long à la fin.
+const DEFILEMENT_RAPIDE: float = 0.05
+const DEFILEMENT_LENT: float = 0.32
+const DUREE_COMPTEUR: float = 0.8
+const TITRE: String = "🏆 Cérémonie des meilleurs"
+const TITRE_MVP: String = "Et le MVP est"
+const INCONNU: String = "?"
 # Les prix : clé du bilan (BilanCoop._mon_bilan), emoji, titre, et texte de la valeur.
 const PRIX: Array[Dictionary] = [
 	{
@@ -38,14 +54,15 @@ const COULEUR_FOND: Color = Color(0.05, 0.04, 0.09)
 const HAUTEUR_PODIUM: float = 0.5
 const RAYON_PODIUM: float = 1.0
 const PROFONDEUR_DEPART: float = 2.2
-const DUREE_MONTEE: float = 1.3
-const TOURS_MONTEE: float = 2.0
+const DUREE_MONTEE: float = 1.5
+const TOURS_MONTEE: float = 3.0
 const LAMPES: Array[Vector3] = [
 	Vector3(-2.4, 5.0, 1.2), Vector3(2.4, 5.0, 1.2), Vector3(0.0, 5.5, -1.5),
 ]
 # La caméra, et la largeur gardée libre au milieu pour le héros (écran en largeur).
-const POSITION_CAMERA: Vector3 = Vector3(0.0, 1.9, 5.6)
-const POINT_VISE: Vector3 = Vector3(0.0, 1.75, 0.0)
+# Étape 256 : la caméra recule (5,6 m avant) : le MVP est plus loin, plus petit à l'écran.
+const POSITION_CAMERA: Vector3 = Vector3(0.0, 2.3, 7.8)
+const POINT_VISE: Vector3 = Vector3(0.0, 1.6, 0.0)
 const LARGEUR_MILIEU: float = 380.0
 const LARGEUR_PANNEAU_MAX: float = 460.0
 const ENERGIE_LAMPE: float = 7.0
@@ -63,20 +80,27 @@ var debut_ms: int = 0
 var etape: int = 0
 var fini: bool = false
 var dernier_ms: int = 0
+# Le battement du titre pendant « Et le MVP est... » (sa phase, en radians).
+var battement: float = 0.0
+# Les projecteurs ont fini de chercher : ils restent sur le podium.
+var projecteurs_poses: bool = false
 
 # L'interface.
 var racine: Control = null
 var titre: Label = null
 var liste_prix: VBoxContainer = null
-var panneaux_prix: Array[Control] = []
-var panneau_mvp: Control = null
+# Chaque prix affiché (les 3 prix, puis le MVP) : son panneau, ses étiquettes « nom » et
+# « valeur », ses gagnants, et son tirage (« debut », « fin », « prochain », « revele »).
+var prix_affiches: Array[Dictionary] = []
 var bouton_passer: Button = null
+var eclair_blanc: ColorRect = null
 
 # La scène 3D.
 var monde: SubViewport = null
 var pivot_heros: Node3D = null
 var modele: ModeleAnime = null
 var lampes: Array[SpotLight3D] = []
+var faisceaux: Array[MeshInstance3D] = []
 var materiaux_faisceaux: Array[StandardMaterial3D] = []
 var confettis: CPUParticles3D = null
 var etincelles: CPUParticles3D = null
@@ -110,13 +134,21 @@ func _process(_delta: float) -> void:
 	var temps := (maintenant - debut_ms) / 1000.0
 	if modele != null:
 		modele.mettre_a_jour(delta_reel, 0.0)
+	_avancer_les_tirages(temps)
 	while etape < MOMENTS_PRIX.size() and temps >= MOMENTS_PRIX[etape]:
-		_montrer(panneaux_prix[etape])
+		_commencer_tirage(prix_affiches[etape], MOMENTS_PRIX[etape], DUREE_TIRAGE)
 		etape += 1
-	if etape == MOMENTS_PRIX.size() and temps >= MOMENT_MVP:
+	if etape == MOMENTS_PRIX.size() and temps >= MOMENT_ANNONCE_MVP:
 		etape += 1
-		_couronner_le_mvp()
-	if etape == MOMENTS_PRIX.size() + 1 and temps >= DEBUT_FONDU:
+		_annoncer_le_mvp()
+	if etape == MOMENTS_PRIX.size() + 1:
+		_faire_durer_le_suspense(temps, delta_reel)
+		if temps >= MOMENT_MVP:
+			etape += 1
+			_couronner_le_mvp()
+	if etape > MOMENTS_PRIX.size() and not projecteurs_poses:
+		_balayer(temps)
+	if etape == MOMENTS_PRIX.size() + 2 and temps >= DEBUT_FONDU:
 		etape += 1
 		var fondu := _animation()
 		fondu.tween_property(racine, "modulate", Color.BLACK, DUREE - DEBUT_FONDU)
@@ -131,6 +163,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_terminer()
 
 
+# Fin de la cérémonie (ou « Passer ») : retour au hub, pour CE joueur seulement (en coop, les
+# autres restent dans leur cérémonie : chacun a la sienne).
 func _terminer() -> void:
 	if fini:
 		return
@@ -172,23 +206,28 @@ static func _noms(gagnants: Array[Dictionary]) -> String:
 	return ", ".join(noms.slice(0, noms.size() - 1)) + " et " + noms[noms.size() - 1]
 
 
-# Un panneau de prix : l'emoji et le titre, puis le(s) gagnant(s) et sa valeur.
-func _panneau_prix(icone: String, titre_prix: String, cle: String, texte_valeur: String) -> Control:
-	var gagnants := _meilleurs(cle)
+# Un panneau de prix : l'emoji et le titre, puis le nom (« ? » avant le tirage) et la valeur.
+# Renvoie la fiche du prix (voir prix_affiches).
+func _panneau_prix(
+	icone: String, titre_prix: String, cle: String, texte_valeur: String
+) -> Dictionary:
 	var panneau := PanelContainer.new()
 	var boite := VBoxContainer.new()
 	boite.add_theme_constant_override("separation", 2)
 	panneau.add_child(boite)
 	boite.add_child(_etiquette(icone + " " + titre_prix, &"Section"))
-	if gagnants.is_empty():
-		boite.add_child(_etiquette(PERSONNE, &"Explication"))
-	else:
-		boite.add_child(_etiquette(_noms(gagnants), &"SousTitre"))
-		var valeur := roundi(float(gagnants[0].get(cle, 0)))
-		boite.add_child(_etiquette(texte_valeur % valeur, &"Explication"))
-	# Caché jusqu'à son moment (on garde sa place pour que rien ne saute).
+	var nom := _etiquette(INCONNU, &"SousTitre")
+	boite.add_child(nom)
+	# Un espace : la place de la valeur est gardée (rien ne saute quand elle s'écrit).
+	var valeur := _etiquette(" ", &"Explication")
+	boite.add_child(valeur)
+	# Caché jusqu'à son moment.
 	panneau.modulate.a = 0.0
-	return panneau
+	return {
+		"panneau": panneau, "nom": nom, "valeur": valeur, "gagnants": _meilleurs(cle),
+		"cle": cle, "texte_valeur": texte_valeur, "debut": -1.0, "fin": -1.0, "prochain": 0.0,
+		"revele": false,
+	}
 
 
 func _etiquette(texte: String, variation: StringName) -> Label:
@@ -200,7 +239,7 @@ func _etiquette(texte: String, variation: StringName) -> Label:
 	return etiquette
 
 
-# Un panneau apparaît : il glisse un peu et devient visible.
+# Un panneau apparaît : il grossit un peu et devient visible.
 func _montrer(panneau: Control) -> void:
 	panneau.pivot_offset = panneau.size / 2.0
 	panneau.scale = Vector2(0.7, 0.7)
@@ -210,19 +249,104 @@ func _montrer(panneau: Control) -> void:
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
+# Le prix apparaît, et ses pseudos commencent à défiler (pendant « duree » secondes).
+func _commencer_tirage(prix: Dictionary, debut: float, duree: float) -> void:
+	_montrer(prix["panneau"] as Control)
+	prix["debut"] = debut
+	prix["fin"] = debut + duree
+	prix["prochain"] = debut
+
+
+# Les pseudos qui défilent, de plus en plus lentement ; à la fin du tirage, le gagnant.
+func _avancer_les_tirages(temps: float) -> void:
+	for prix in prix_affiches:
+		var fin := float(prix["fin"])
+		if fin < 0.0 or bool(prix["revele"]):
+			continue
+		if temps >= fin:
+			_reveler(prix)
+			continue
+		if temps < float(prix["prochain"]):
+			continue
+		var debut := float(prix["debut"])
+		var avancee := clampf((temps - debut) / maxf(fin - debut, 0.01), 0.0, 1.0)
+		prix["prochain"] = temps + lerpf(DEFILEMENT_RAPIDE, DEFILEMENT_LENT, avancee * avancee)
+		var etiquette := prix["nom"] as Label
+		etiquette.text = _autre_pseudo(etiquette.text)
+
+
+# Un pseudo au hasard (pas celui qui est affiché, s'il y a le choix ; « ? » aussi).
+func _autre_pseudo(actuel: String) -> String:
+	var possibles := PackedStringArray([INCONNU])
+	for bilan in bilans:
+		var pseudo := str(bilan.get("pseudo", "Héros"))
+		if not pseudo in possibles:
+			possibles.append(pseudo)
+	var index := possibles.find(actuel)
+	if index >= 0 and possibles.size() > 1:
+		possibles.remove_at(index)
+	return possibles[randi() % possibles.size()]
+
+
+# Le gagnant tombe : son nom (le panneau saute et brille), puis son chiffre qui monte.
+func _reveler(prix: Dictionary) -> void:
+	prix["revele"] = true
+	var gagnants: Array[Dictionary] = prix["gagnants"]
+	var nom := prix["nom"] as Label
+	var valeur := prix["valeur"] as Label
+	var panneau := prix["panneau"] as Control
+	if gagnants.is_empty():
+		nom.text = PERSONNE
+		nom.theme_type_variation = &"Explication"
+	else:
+		nom.text = _noms(gagnants)
+		var total := float(gagnants[0].get(str(prix["cle"]), 0))
+		var texte := str(prix["texte_valeur"])
+		_animation().tween_method(_ecrire_valeur.bind(valeur, texte), 0.0, total, DUREE_COMPTEUR) \
+			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	panneau.pivot_offset = panneau.size / 2.0
+	var animation := _animation().set_parallel(true)
+	animation.tween_property(panneau, "scale", Vector2.ONE, 0.4).from(Vector2(1.15, 1.15)) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	animation.tween_property(panneau, "modulate", Color.WHITE, 0.5).from(Color(1.6, 1.4, 0.8))
+
+
+func _ecrire_valeur(nombre: float, etiquette: Label, texte: String) -> void:
+	etiquette.text = texte % roundi(nombre)
+
+
 # --- Le MVP ----------------------------------------------------------------------------------
 
+# « Et le MVP est... » : les autres prix s'effacent un peu, les projecteurs s'allument et
+# cherchent dans le noir ; les pseudos du MVP défilent jusqu'à ce que le héros arrive en haut.
+func _annoncer_le_mvp() -> void:
+	for index in MOMENTS_PRIX.size():
+		_animation().tween_property(prix_affiches[index]["panneau"], "modulate:a", 0.55, 0.6)
+	var duree := MOMENT_MVP + DUREE_MONTEE - MOMENT_ANNONCE_MVP
+	_commencer_tirage(prix_affiches[-1], MOMENT_ANNONCE_MVP, duree)
+	_allumer_les_projecteurs()
+
+
+# Le titre devient « Et le MVP est... » (les points arrivent un à un) et bat comme un cœur,
+# de plus en plus vite.
+func _faire_durer_le_suspense(temps: float, delta_reel: float) -> void:
+	var avancee := clampf(
+		(temps - MOMENT_ANNONCE_MVP) / (MOMENT_MVP - MOMENT_ANNONCE_MVP), 0.0, 1.0
+	)
+	var points := int((temps - MOMENT_ANNONCE_MVP) / 0.6) % 4
+	titre.text = TITRE_MVP + ".".repeat(points)
+	battement += delta_reel * TAU * lerpf(1.0, 2.6, avancee)
+	titre.pivot_offset = titre.size / 2.0
+	titre.scale = Vector2.ONE * (1.0 + 0.07 * pow(maxf(sin(battement), 0.0), 6.0))
+
+
 func _couronner_le_mvp() -> void:
-	_montrer(panneau_mvp)
-	# Les autres prix s'effacent un peu : place au MVP.
-	for panneau in panneaux_prix:
-		_animation().tween_property(panneau, "modulate:a", 0.55, 0.6)
+	titre.text = TITRE
+	titre.scale = Vector2.ONE
 	var gagnants := _meilleurs("degats")
 	if gagnants.is_empty():
 		return
-	_allumer_les_projecteurs()
 	_faire_monter_le_heros(gagnants[0])
-	confettis.restart()
 	etincelles.emitting = true
 
 
@@ -230,12 +354,25 @@ func _allumer_les_projecteurs() -> void:
 	var animation := _animation().set_parallel(true)
 	for index in lampes.size():
 		# Les projecteurs s'allument l'un après l'autre.
-		var attente := index * 0.15
+		var attente := index * 0.25
 		animation.tween_property(lampes[index], "light_energy", ENERGIE_LAMPE, 0.4).set_delay(attente)
 		var faisceau := materiaux_faisceaux[index]
 		var couleur := faisceau.albedo_color
 		couleur.a = OPACITE_FAISCEAU
 		animation.tween_property(faisceau, "albedo_color", couleur, 0.4).set_delay(attente)
+
+
+# Les projecteurs balaient le sol (ils cherchent le MVP), puis se posent tous sur le podium.
+func _balayer(temps: float) -> void:
+	var podium := Vector3(0.0, HAUTEUR_PODIUM + 1.0, 0.0)
+	var vers_podium := smoothstep(DEBUT_CONVERGENCE, MOMENT_MVP, temps)
+	for index in lampes.size():
+		var cherche := Vector3(
+			sin(temps * 1.9 + index * 2.2) * 3.2, 0.0, -0.8 + cos(temps * 1.4 + index * 1.3) * 1.6
+		)
+		_orienter_projecteur(index, cherche.lerp(podium, vers_podium))
+	if temps >= MOMENT_MVP:
+		projecteurs_poses = true
 
 
 # Le héros du MVP sort du podium en tournant, puis fête sa victoire.
@@ -261,7 +398,11 @@ func _faire_monter_le_heros(bilan: Dictionary) -> void:
 	animation.chain().tween_callback(_feter)
 
 
+# Il arrive en haut : éclair blanc, confettis, et il fête sa victoire.
 func _feter() -> void:
+	confettis.restart()
+	eclair_blanc.color.a = 0.7
+	_animation().tween_property(eclair_blanc, "color:a", 0.0, 0.6)
 	if modele != null:
 		modele.jouer_action(ANIMATION_JOIE)
 
@@ -294,7 +435,13 @@ func _construire_l_interface() -> void:
 	cadre.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cadre.add_child(monde)
 	racine.add_child(cadre)
-	# Par-dessus : le titre et les prix en haut, le MVP et le bouton en bas.
+	# L'éclair blanc quand le MVP arrive en haut (transparent le reste du temps).
+	eclair_blanc = ColorRect.new()
+	eclair_blanc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	eclair_blanc.color = Color(1.0, 1.0, 1.0, 0.0)
+	eclair_blanc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	racine.add_child(eclair_blanc)
+	# Par-dessus : le titre et le bouton « Passer » en haut, puis les prix et le MVP.
 	var marges := MarginContainer.new()
 	marges.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for cote: String in ["left", "right", "top", "bottom"]:
@@ -303,8 +450,20 @@ func _construire_l_interface() -> void:
 	var colonne := VBoxContainer.new()
 	colonne.add_theme_constant_override("separation", 10)
 	marges.add_child(colonne)
-	titre = _etiquette("🏆 Cérémonie des meilleurs", &"Titre")
-	colonne.add_child(titre)
+	var haut := HBoxContainer.new()
+	haut.add_theme_constant_override("separation", 8)
+	colonne.add_child(haut)
+	titre = _etiquette(TITRE, &"Titre")
+	titre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	haut.add_child(titre)
+	# « Passer » : bien visible, en haut à droite, dès le début (seulement pour ce joueur).
+	bouton_passer = Button.new()
+	bouton_passer.text = "Passer"
+	bouton_passer.theme_type_variation = &"BoutonPrincipal"
+	bouton_passer.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	bouton_passer.custom_minimum_size = Vector2(110, 48)
+	bouton_passer.pressed.connect(_terminer)
+	haut.add_child(bouton_passer)
 	# Téléphone debout : les prix en haut, le MVP en bas. Écran en largeur : les prix à gauche,
 	# le MVP à droite. Le héros, lui, est au milieu.
 	var milieu := BoxContainer.new()
@@ -319,33 +478,29 @@ func _construire_l_interface() -> void:
 	liste_prix.add_theme_constant_override("separation", 6)
 	liste_prix.custom_minimum_size.x = largeur
 	milieu.add_child(liste_prix)
-	for prix in PRIX:
-		var panneau := _panneau_prix(
-			str(prix["icone"]), str(prix["titre"]), str(prix["cle"]), str(prix["valeur"])
+	for donnees in PRIX:
+		var prix := _panneau_prix(
+			str(donnees["icone"]), str(donnees["titre"]), str(donnees["cle"]), str(donnees["valeur"])
 		)
-		liste_prix.add_child(panneau)
-		panneaux_prix.append(panneau)
+		liste_prix.add_child(prix["panneau"] as Control)
+		prix_affiches.append(prix)
 	# L'espace du milieu : là où le héros monte sur le podium.
 	var espace := Control.new()
 	espace.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	espace.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	espace.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	milieu.add_child(espace)
-	panneau_mvp = _panneau_prix("⭐", "MVP de la partie", "degats", "%d dégâts infligés")
+	var mvp := _panneau_prix("⭐", "MVP de la partie", "degats", "%d dégâts infligés")
+	var panneau_mvp := mvp["panneau"] as Control
 	panneau_mvp.custom_minimum_size.x = largeur
 	milieu.add_child(panneau_mvp)
+	prix_affiches.append(mvp)
 	if Ecran.portrait:
 		liste_prix.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		panneau_mvp.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	else:
 		liste_prix.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		panneau_mvp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	bouton_passer = Button.new()
-	bouton_passer.text = "Passer"
-	bouton_passer.size_flags_horizontal = Control.SIZE_SHRINK_END
-	bouton_passer.custom_minimum_size = Vector2(140, 48)
-	bouton_passer.pressed.connect(_terminer)
-	colonne.add_child(bouton_passer)
 	bouton_passer.grab_focus()
 	titre.modulate.a = 0.0
 	_animation().tween_property(titre, "modulate:a", 1.0, 0.4)
@@ -428,18 +583,16 @@ func _materiau_toon(couleur: Color, avec_contour: bool) -> StandardMaterial3D:
 
 # Un projecteur (éteint au début) et son faisceau de lumière visible (un cône transparent).
 func _poser_un_projecteur(lieu: Vector3) -> void:
-	var cible := Vector3(0.0, HAUTEUR_PODIUM, 0.0)
 	var lampe := SpotLight3D.new()
 	lampe.light_color = COULEUR_OR.lerp(Color.WHITE, 0.5)
 	lampe.light_energy = 0.0
-	lampe.spot_range = 12.0
+	lampe.spot_range = 14.0
 	lampe.spot_angle = 22.0
-	lampe.transform = Transform3D(Basis.looking_at(cible + Vector3.UP - lieu, Vector3.UP), lieu)
+	lampe.position = lieu
 	monde.add_child(lampe)
 	lampes.append(lampe)
-	# Le faisceau : un cône étroit en haut (la lampe), large en bas (le podium).
-	var longueur := lieu.distance_to(cible)
-	var faisceau := _cylindre(0.08, RAYON_PODIUM * 0.9, longueur)
+	# Le faisceau : un cône étroit en haut (la lampe), large en bas (là où il éclaire).
+	var faisceau := _cylindre(0.08, RAYON_PODIUM * 0.9, 1.0)
 	# Sans « couvercles » (sinon un disque se verrait sur le podium).
 	var cone := faisceau.mesh as CylinderMesh
 	cone.cap_top = false
@@ -451,15 +604,27 @@ func _poser_un_projecteur(lieu: Vector3) -> void:
 	GardeMateriaux.garder(materiau)
 	faisceau.material_override = materiau
 	materiaux_faisceaux.append(materiau)
-	# On couche le cône sur la ligne lampe -> podium (son axe Y va vers la lampe).
-	var haut := (lieu - cible).normalized()
+	monde.add_child(faisceau)
+	faisceaux.append(faisceau)
+	_orienter_projecteur(lampes.size() - 1, Vector3(0.0, HAUTEUR_PODIUM + 1.0, 0.0))
+
+
+# Tourne le projecteur n° « index » vers « cible » : la lampe, et son cône de lumière (couché
+# sur la ligne lampe -> cible, son axe Y vers la lampe, sa longueur jusqu'à la cible).
+func _orienter_projecteur(index: int, cible: Vector3) -> void:
+	var lieu := LAMPES[index]
+	var direction := cible - lieu
+	var haut_vue := Vector3.UP if absf(direction.normalized().dot(Vector3.UP)) < 0.98 else Vector3.BACK
+	lampes[index].transform = Transform3D(Basis.looking_at(direction, haut_vue), lieu)
+	var faisceau := faisceaux[index]
+	(faisceau.mesh as CylinderMesh).height = direction.length()
+	var haut := -direction.normalized()
 	var cote := haut.cross(Vector3.BACK)
 	if cote.length() < 0.01:
 		cote = Vector3.RIGHT
 	cote = cote.normalized()
 	faisceau.basis = Basis(cote, haut, cote.cross(haut))
 	faisceau.position = (lieu + cible) / 2.0
-	monde.add_child(faisceau)
 
 
 # Le faisceau est plus lumineux près de la lampe (en haut) et s'efface vers le bas.

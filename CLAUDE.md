@@ -827,6 +827,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   pause rouvre le choix sans relancer le jeu).
   `Hud.offrir_bonus_general()` : 3 bonus généraux au choix (après boss de monde, mini-boss, M le Maudit),
   file `generaux_en_attente` traitée dans `_fermer_choix()` comme `niveaux_en_attente`.
+- `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
+  « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`
   dans `bonus.gd`) : Godot ne peut plus libérer ce script (« resources still in use at exit » à la
   construction web). Écrire `Array[Resource]` et convertir avec `as` (voir `Element.composants`,

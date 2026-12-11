@@ -247,10 +247,10 @@ func _titre_famille(famille: String, nombre: int) -> Control:
 	var couleur := _couleur_de(famille)
 	titre.add_theme_color_override("font_color", couleur.lerp(Color.WHITE, 0.15))
 	boite.add_child(titre)
-	var trait := ColorRect.new()
-	trait.custom_minimum_size.y = 2
-	trait.color = Color(couleur, 0.55)
-	boite.add_child(trait)
+	var souligne := ColorRect.new()
+	souligne.custom_minimum_size.y = 2
+	souligne.color = Color(couleur, 0.55)
+	boite.add_child(souligne)
 	return boite
 
 

@@ -251,8 +251,8 @@ func _montrer_les_visees(montrer: bool) -> void:
 	while visees.size() < departs.size():
 		visees.append(_creer_visee())
 	if departs.is_empty():
-		for trait in visees:
-			trait.visible = false
+		for visee in visees:
+			visee.visible = false
 		return
 	var vise := cible.global_position if cible != null else global_position + direction_regard() * 5.0
 	var longueur := LONGUEUR_VISEE_DISQUE
@@ -261,15 +261,15 @@ func _montrer_les_visees(montrer: bool) -> void:
 	var eclat := 0.4 + 0.3 * sin(Time.get_ticks_msec() * 0.018)
 	materiau_visee.albedo_color = Color(attaque_en_cours.couleur.lightened(0.3), eclat)
 	for i in visees.size():
-		var trait := visees[i]
-		trait.visible = i < departs.size()
-		if not trait.visible:
+		var visee := visees[i]
+		visee.visible = i < departs.size()
+		if not visee.visible:
 			continue
 		var direction := _direction_entre(departs[i], vise)
 		var milieu := departs[i] + direction * longueur / 2.0
-		trait.global_position = Vector3(milieu.x, global_position.y + 0.07, milieu.z)
-		trait.look_at(trait.global_position + direction, Vector3.UP)
-		trait.scale = Vector3(1.0, 1.0, longueur)
+		visee.global_position = Vector3(milieu.x, global_position.y + 0.07, milieu.z)
+		visee.look_at(visee.global_position + direction, Vector3.UP)
+		visee.scale = Vector3(1.0, 1.0, longueur)
 
 
 # Un trait de visée : une bande plate au sol (longueur réglée par son échelle en Z).
@@ -282,14 +282,14 @@ func _creer_visee() -> MeshInstance3D:
 		GardeMateriaux.garder(materiau_visee)
 	var forme := BoxMesh.new()
 	forme.size = Vector3(LARGEUR_VISEE, 0.02, 1.0)
-	var trait := MeshInstance3D.new()
-	trait.mesh = forme
-	trait.material_override = materiau_visee
-	trait.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	trait.top_level = true
-	trait.visible = false
-	add_child(trait)
-	return trait
+	var visee := MeshInstance3D.new()
+	visee.mesh = forme
+	visee.material_override = materiau_visee
+	visee.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	visee.top_level = true
+	visee.visible = false
+	add_child(visee)
+	return visee
 
 
 # La direction (à plat) de « depart » vers « vise ».

@@ -5036,6 +5036,34 @@ téléphone arrêtait d'envoyer sa position.
 « joue avec ... ». S'il perd, les mini-boss apparaissent chez les deux et les portes disparaissent ; une fois
 vaincus, la revanche peut être prise par n'importe qui. Trésors gagnés : chacun voit apparaître ses coffres.
 
+## Étape 325 : petite barre de vie des ennemis, et la vraie cause des plantages du 3e monde
+
+**Ce qu'on a fait**
+- Une **petite barre de vie rouge** au-dessus de chaque ennemi, fine (70 cm de large), montrée seulement une fois
+  l'ennemi touché : à pleine vie, rien. Pas de petite barre pour les boss qui ont déjà la grande barre en haut.
+- **Plantages (la page se rechargeait vers le 3e monde)** : un nouvel essai, `outils/essais/partie_auto.gd`
+  (`godot --headless --fixed-fps 60 -- --partie-auto`), joue une VRAIE partie des 4 mondes tout seul (le héros fonce,
+  frappe, prend des cartes et des trésors) en notant la mémoire à chaque salle. Résultat : pendant les combats, la
+  mémoire montait sans jamais redescendre (209 → 289 Mo). La cause : les **chiffres de dégâts**. Leur police
+  grandissait avec les dégâts (une taille par montant) et Godot garde pour toujours les lettres de chaque taille de
+  police utilisée. Plus on frappe fort (3e monde...), plus il y a de tailles. Maintenant : une seule taille de police,
+  et le chiffre est agrandi comme un dessin. Même partie : 240 Mo à la fin, presque tout étant le chargement des mondes.
+- L'essai a aussi trouvé une erreur répétée plus de 1 000 fois : Buddy regardait un ennemi déjà disparu. Corrigé.
+
+**Notions apprises**
+- **Le cache des polices** : pour écrire vite, Godot dessine chaque lettre une fois par taille et garde ce dessin.
+  C'est très bien pour 3 ou 4 tailles, mais c'est une fuite si la taille change sans arrêt.
+- **Reproduire un bug** : la première vérification ne se battait pas, donc elle ne voyait rien. Il faut refaire ce
+  que fait le joueur (ici, frapper beaucoup) pour faire apparaître le problème.
+- **Une comparaison A/B** : on change UNE chose (une seule taille de police) et on refait la même partie. Si le
+  résultat change, on tient la cause.
+
+**Comment tester**
+1. Lancer une partie : frapper un ennemi. Une petite barre rouge apparaît au-dessus de lui et se vide à gauche.
+   Un ennemi pas encore touché n'a pas de barre. Le boss d'un monde n'a que la grande barre en haut.
+2. Les chiffres de dégâts ont la même taille qu'avant (petits pour les petits coups, gros pour les gros).
+3. Sur iPhone : faire une partie jusqu'au 4e monde, la page ne devrait plus se recharger.
+
 ## Étape 242 : +5 PV par niveau, Parchemin explosif, arme de jet redessinée, tenue Ninja
 
 **Ce qu'on a fait**

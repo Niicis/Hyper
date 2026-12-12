@@ -148,11 +148,17 @@ func _chercher_le_boss() -> void:
 
 
 func _est_a_montrer(ennemi: Ennemi) -> bool:
+	return montre_le_boss(ennemi)
+
+
+## Cet ennemi a-t-il droit à la grande barre ? (Lu aussi par BarreVieEnnemi : alors pas de
+## petite barre au-dessus de lui.)
+static func montre_le_boss(ennemi: Ennemi) -> bool:
 	if ennemi.is_in_group(GROUPE) or ennemi is Maudit:
 		return true
 	if not ennemi is Boss or ennemi.is_in_group(&"invocations"):
 		return false
-	var salle := get_tree().get_first_node_in_group(Salle.GROUPE) as Salle
+	var salle := ennemi.get_tree().get_first_node_in_group(Salle.GROUPE) as Salle
 	return salle != null and salle.salle_du_boss
 
 

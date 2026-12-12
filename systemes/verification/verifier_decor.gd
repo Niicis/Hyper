@@ -368,12 +368,17 @@ func _attendre_le_changement(partie: Node) -> void:
 # Une ligne « VERIF mémoire » : objets, nœuds, ressources, mémoire, puis les groupes suivis et
 # les classes de nœuds les plus nombreuses dans tout le jeu.
 func _noter_la_memoire(moment: String) -> void:
-	var texte := "objets %d, nœuds %d, orphelins %d, ressources %d, mémoire %.1f Mo" % [
+	# (Mémoire vidéo : 0 sans carte graphique, comme sur GitHub ; mesurée avec un vrai affichage.)
+	var modele := "objets %d, nœuds %d, orphelins %d, ressources %d, mémoire %.1f Mo, " \
+		+ "vidéo %.1f Mo (textures %.1f)"
+	var texte := modele % [
 		Performance.get_monitor(Performance.OBJECT_COUNT),
 		Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
 		Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT),
 		Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT),
 		Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
+		Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0,
+		Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0,
 	]
 	var groupes: Array[String] = []
 	for groupe in GROUPES_SUIVIS:

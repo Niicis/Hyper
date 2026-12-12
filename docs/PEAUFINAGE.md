@@ -445,7 +445,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **« Passer » la cérémonie en coop (étape 256)** : celui qui passe arrive au hub pendant que les autres regardent
   encore ; s'il est l'hôte et relance une partie tout de suite, la partie démarre pour tout le monde (leur cérémonie
   est coupée). À voir s'il faut attendre que tout le monde ait fini.
-- **Plantages à partir de la fin du monde 3 (étape 257)** : la traversée automatique des 4 mondes ne montre pas de
+- **Plantages du 3e monde : cause trouvée et corrigée à l'étape 325** (polices des chiffres de dégâts, voir le
+  JOURNAL). À confirmer sur iPhone ; si ça replante, relancer `-- --partie-auto` et regarder les lignes « AUTO ».
+  Ancienne note : **Plantages à partir de la fin du monde 3 (étape 257)** : la traversée automatique des 4 mondes ne montre pas de
   fuite (objets, nœuds et mémoire stables d'une salle à l'autre). Cause encore inconnue : il faut savoir sur quel
   appareil, à quel moment (boss ? beaucoup d'effets ?), et ce qu'affiche le compteur d'images (2e ligne) juste
   avant. Pistes : trop de lumières et d'effets à la fois sur téléphone (WebGL), coop (messages plus gros avec

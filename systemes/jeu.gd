@@ -11,6 +11,9 @@ const SCENE_PARTIE: String = "res://niveaux/partie.tscn"
 const SCENE_BAC_A_SABLE: String = "res://niveaux/bac_a_sable.tscn"
 ## La vérification faite par GitHub à chaque construction de la version web.
 const VERIFICATION: String = "res://systemes/verification/verifier_decor.gd"
+## Essai sans écran : une partie jouée toute seule (« -- --partie-auto », dossier outils/ : absent
+## de la version publiée).
+const PARTIE_AUTO: String = "res://outils/essais/partie_auto.gd"
 ## Changement de lieu (étape 249) : images attendues avant (pour que l'écran « Chargement… »
 ## soit bien affiché) et après (le temps que le nouveau lieu se construise), puis le fondu (s).
 const IMAGES_AVANT_CHANGEMENT: int = 2
@@ -31,10 +34,11 @@ func _ready() -> void:
 	add_child(rideau)
 	# Seulement si le jeu est lancé avec « -- --verifier-decor » (par GitHub, sans écran) :
 	# get_cmdline_user_args() = ce qui suit « -- » dans la commande.
-	if OS.get_cmdline_user_args().has("--verifier-decor"):
-		var script := load(VERIFICATION) as GDScript
-		if script != null:
-			get_tree().root.add_child.call_deferred(script.new() as Node)
+	for essai: Array in [["--verifier-decor", VERIFICATION], ["--partie-auto", PARTIE_AUTO]]:
+		if OS.get_cmdline_user_args().has(str(essai[0])) and ResourceLoader.exists(str(essai[1])):
+			var script := load(str(essai[1])) as GDScript
+			if script != null:
+				get_tree().root.add_child.call_deferred(script.new() as Node)
 
 
 # Retour au hub de démarrage (après une mort ou une victoire).

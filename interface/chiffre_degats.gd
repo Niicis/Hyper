@@ -11,6 +11,12 @@ const TAILLE_POLICE: int = 48
 const DEGATS_NORMAUX: float = 20.0
 const DEGATS_ENORMES: float = 150.0
 const TAILLE_MAX: float = 2.2
+## Taille de police VRAIMENT utilisée (une seule) : la taille voulue se fait en agrandissant le
+## dessin (pixel_size). Godot garde en mémoire les lettres de chaque taille de police utilisée,
+## pour toujours : avec une taille par montant de dégâts, la mémoire montait sans fin pendant
+## les combats, et l'iPhone rechargeait la page vers le 3e monde (étape 325).
+const POLICE_UNIQUE: int = 64
+const TAILLE_POINT: float = 0.01
 
 ## Au plus ce nombre de chiffres à la fois (étape 249 : dans une salle pleine, avec les
 ## brûlures et les coups multiples, des dizaines de textes 3D ralentissaient le jeu) : au-delà,
@@ -60,10 +66,10 @@ static func afficher_texte(
 func _ready() -> void:
 	billboard = BaseMaterial3D.BILLBOARD_ENABLED  # toujours tourné vers la caméra
 	no_depth_test = true  # visible même derrière un mur
-	font_size = taille_police
-	# Le contour grandit avec le texte.
-	outline_size = roundi(10.0 * taille_police / TAILLE_POLICE)
-	pixel_size = 0.01
+	font_size = POLICE_UNIQUE
+	outline_size = roundi(10.0 * POLICE_UNIQUE / TAILLE_POLICE)
+	# La taille à l'écran = font_size × pixel_size : même résultat qu'avant, police unique.
+	pixel_size = TAILLE_POINT * taille_police / POLICE_UNIQUE
 	# Il est animé hors du rythme de la physique : on ne le lisse pas.
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 

@@ -347,12 +347,12 @@ func _suivre_le_joueur(delta: float) -> Vector3:
 
 
 # Un ennemi qu'il peut attaquer : vivant, touchable, et pas trop loin du joueur.
-func _cible_valable(ennemi: Ennemi) -> bool:
-	if not is_instance_valid(ennemi) or not ennemi.is_in_group(&"ennemis"):
+func _cible_valable(ennemi: Variant) -> bool:  # (Variant : la cible peut être déjà libérée.)
+	if not is_instance_valid(ennemi) or not (ennemi as Node).is_in_group(&"ennemis"):
 		return false
-	if not ennemi.peut_etre_touche():
+	if not (ennemi as Ennemi).peut_etre_touche():
 		return false
-	return ennemi.global_position.distance_to(joueur.global_position) <= RAYON_CHASSE + 2.0
+	return (ennemi as Ennemi).global_position.distance_to(joueur.global_position) <= RAYON_CHASSE + 2.0
 
 
 # L'ennemi le plus proche de lui, parmi ceux qui sont près du joueur (null s'il n'y en a pas).

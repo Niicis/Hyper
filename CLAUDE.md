@@ -886,6 +886,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   pause rouvre le choix sans relancer le jeu).
   `Hud.offrir_bonus_general()` : 3 bonus généraux au choix (après boss de monde, mini-boss, M le Maudit),
   file `generaux_en_attente` traitée dans `_fermer_choix()` comme `niveaux_en_attente`.
+- Étape 325 : barre de vie des ennemis = `BarreVieEnnemi` (`acteurs/ennemis/barre_vie_ennemi.gd`, posée par
+  `Ennemi._ready()`, montrée si 0 < vie < max, jamais si `BarreBoss.montre_le_boss(ennemi)`). FUITE DE MÉMOIRE TROUVÉE :
+  chaque taille de police utilisée (Label3D, `font_size_override`...) garde ses lettres en mémoire pour toujours :
+  JAMAIS de taille de police qui varie avec un nombre (dégâts...) : une taille fixe, et agrandir par `pixel_size`
+  (`ChiffreDegats.POLICE_UNIQUE`) ou `scale`. Essai d'une vraie partie jouée seule : `godot --headless --fixed-fps 60
+  -- --partie-auto` (`outils/essais/partie_auto.gd`, lancé par `Jeu._ready()`), lignes « AUTO » (mémoire par salle).
+  Une cible gardée en variable peut être libérée : paramètre `Variant` + `is_instance_valid` avant `as`.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

@@ -5064,6 +5064,21 @@ vaincus, la revanche peut être prise par n'importe qui. Trésors gagnés : chac
 2. Les chiffres de dégâts ont la même taille qu'avant (petits pour les petits coups, gros pour les gros).
 3. Sur iPhone : faire une partie jusqu'au 4e monde, la page ne devrait plus se recharger.
 
+## Étape 326 : le pacte de sang du Frère de sang
+
+**Ce qu'on a fait** : le Frère de sang n'offre plus 3 améliorations gratuites. Il propose un pacte : une
+amélioration contre une part de ta vie, 10 % de tes PV max la première fois, puis 15 %, 20 %... Tu peux recommencer
+autant de fois que tu veux, tant qu'il te reste au moins 1 PV après avoir payé.
+
+**Notions apprises**
+- **Un prix qui monte** : on compte les pactes déjà faits (`pactes`) et on calcule le prix à partir de ce compteur
+  (10 % + 5 % × pactes). Pas besoin de garder une liste des prix.
+- **Payer en vie sans être « touché »** : on retire les PV directement (`points_de_vie.subir_degats`), sans passer par
+  `recevoir_coup` (qui compterait la protection, la roulade, les objets qui réagissent aux coups).
+
+**Comment tester** : bac à sable, pupitre → « Poser : Frere De Sang ». Lui parler : « Accepter (-X PV) » coûte 10 % des
+PV max, puis on choisit l'amélioration. Lui reparler : le prix est à 15 %, puis 20 %... À vie basse, il refuse.
+
 ## Étape 242 : +5 PV par niveau, Parchemin explosif, arme de jet redessinée, tenue Ninja
 
 **Ce qu'on a fait**

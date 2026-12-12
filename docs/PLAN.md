@@ -301,6 +301,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [x] Découper `systemes/reseau/reseau.gd` en 4 étages, et code de la coop sans aucune remarque de gdlint (étape 323).
 - [x] Petite barre de vie au-dessus des ennemis touchés ; plantage du 3e monde trouvé (chiffres de dégâts : une
   taille de police par montant = mémoire qui monte sans fin) et corrigé ; essai `--partie-auto` (étape 325).
+- [x] Frère de sang : pacte de sang répétable (10 % des PV max, +5 % par pacte) au lieu de 3 améliorations offertes (étape 326).
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.

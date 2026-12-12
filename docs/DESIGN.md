@@ -1159,6 +1159,10 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   2 éléments ou la carte « Général », puis 1 bonus parmi 3 (relance et « prendre de l'or » possibles).
   On ne gagne **pas de niveau**, et il n'y a **jamais l'amélioration du sort**. Il ne les donne **qu'une
   fois** (on ne peut plus lui parler ensuite).
+- **Pacte de sang (étape 326, demande du 12/12/2026, remplace les 3 améliorations offertes)** : chaque amélioration
+  se PAIE en vie : **10 % des PV max** la 1re fois, puis **+5 %** à chaque pacte (15 %, 20 %...), pris sur la vie
+  actuelle (les PV max ne baissent pas). **Autant de fois qu'on veut.** Il refuse s'il resterait moins de 1 PV (on ne
+  peut pas mourir en payant), et s'il n'y a plus rien à proposer. Le prix repart à 10 % dans une autre salle.
 - Pour le tester : bac à sable, pupitre → « Poser : Frere De Sang ».
 
 ### Fin de partie : le tableau de statistiques

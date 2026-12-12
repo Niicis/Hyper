@@ -321,7 +321,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Le Frère de sang"
 icone = ""
-texte = "Une fois sur quarante derrière une porte : ton double, un chevalier en armure noire à la cape rouge sang. Parle-lui : il t'offre 3 améliorations, à choisir comme une montée de niveau (une seule fois)."
+texte = "Une fois sur quarante derrière une porte : ton double, un chevalier en armure noire à la cape rouge sang. Parle-lui : pacte de sang. Une amélioration (à choisir comme une montée de niveau) contre 10 % de tes PV max, puis 15 %, 20 %... à chaque nouveau pacte, autant de fois que tu veux. Il refuse s'il te resterait moins de 1 PV."
 
 [sub_resource type="Resource" id="Entree_53"]
 script = ExtResource("2_entree")

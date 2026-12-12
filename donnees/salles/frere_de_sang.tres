@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Le Frère de sang"
-description = "3 améliorations offertes"
+description = "Des améliorations contre ta vie"
 couleur = Color(0.85, 0.1, 0.12, 1)
 plans = Array[PackedScene]([ExtResource("2_arene_ouverte")])
 scene_pnj = ExtResource("3_frere")

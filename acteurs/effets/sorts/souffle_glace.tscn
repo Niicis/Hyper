@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bedlfboy8nyou"]
+
+[ext_resource type="PackedScene" uid="uid://bnw62nr23ruvj" path="res://acteurs/effets/sorts/souffle_vent.tscn" id="1_base"]
+
+[sub_resource type="Gradient" id="Gradient_givre"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(0.9, 0.97, 1, 0, 0.8, 0.93, 1, 0.85, 0.6, 0.82, 1, 0.5, 0.45, 0.7, 1, 0)
+
+[node name="SouffleGlace" instance=ExtResource("1_base")]
+nombre_traits = 16
+couleur = Color(0.75, 0.92, 1, 0.85)
+duree_trait = 0.4
+longueur_trait = 1.8
+largeur_trait = 0.24
+hauteur_min = 0.4
+hauteur_max = 2.0
+
+[node name="Bouffees" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.8)
+amount = 24
+lifetime = 0.7
+gravity = Vector3(0, -0.5, 0)
+scale_amount_min = 1.0
+scale_amount_max = 1.6
+color = Color(1, 1, 1, 1)
+color_ramp = SubResource("Gradient_givre")

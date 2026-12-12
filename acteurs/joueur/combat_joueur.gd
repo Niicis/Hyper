@@ -41,10 +41,19 @@ const DISTANCE_TIR: float = 0.7
 # atterrit à cette distance (m) au-delà de son bord.
 const ANGLE_TRAVERSEE: float = 120.0
 const DISTANCE_DERRIERE: float = 0.9
+# La Danse des ombres : un ennemi est marqué quand la ruée passe à moins de cette distance (m) de
+# son bord ; la marque est plantée à cette hauteur (m) sur lui.
+const DISTANCE_MARQUE: float = 0.9
+const HAUTEUR_MARQUE: float = 1.0
 # Tourbillon de vent : l'attraction commence après ce temps de charge (s), pour ne pas tirer
 # les ennemis à chaque coup du combo ; elle s'arrête à cette distance (m) du joueur.
 const DEBUT_ATTRACTION: float = 0.15
 const DISTANCE_MIN_ATTRACTION: float = 1.3
+# Aide à la visée de l'attaque chargée (comme celle des commandes tactiles) : portée minimale,
+# part de la portée du tir, et poussée du joystick au-delà de laquelle on vise soi-même.
+const PORTEE_VISEE_CHARGEE: float = 7.0
+const PART_PORTEE_TIR: float = 0.85
+const SEUIL_DIRECTION_VISEE: float = 0.2
 
 ## L'arme utilisée si rien n'a été choisi chez le maître d'armes.
 @export var arme: Arme
@@ -69,9 +78,6 @@ var temps_depuis_attaque: float = 0.0
 var peut_enchainer: bool = false
 # Vrai si le joueur a appuyé sur « attaque » pendant une attaque (on s'en souvient).
 var demande_suivante: bool = false
-# Vrai si le joueur a appuyé sur « attaque_speciale » pendant un coup du combo
-# (armes dont la spéciale coupe le combo, comme l'épée) : elle partira dès que possible.
-var demande_speciale: bool = false
 var en_charge: bool = false
 var charge: float = 0.0
 var recharge_speciale: float = 0.0
@@ -92,6 +98,20 @@ var traversee_en_cours: bool = false
 var direction_traversee: Vector3 = Vector3.ZERO
 var distance_traversee: float = 0.0
 var corps_traverses: Array[PhysicsBody3D] = []
+# L'ennemi visé par la Traversée en cours (la Danse des ombres se retourne vers lui à la fin).
+var cible_traversee: Node3D = null
+# La Danse des ombres (une ruée qui traverse tout, réglage « Traverse Tout ») : les ennemis déjà
+# marqués pendant la ruée, le « lancer » partagé par leurs marques (une seule utilisation de
+# l'arme comptée), et la fumée laissée derrière soi.
+var ennemis_marques: Array[Node3D] = []
+var lancer_marques: Dictionary = {}
+var trainee_traversee: CPUParticles3D = null
+# Vrai pendant cette ruée : le héros devient une ombre (le joueur pose un voile sombre).
+var en_ombre: bool = false
+# La Substitution (spéciale de l'arme de jet) : l'attaque qui l'a préparée (sa bûche, ses dégâts),
+# et la force de ses dégâts (les objets du joueur, comme pour une autre attaque). Voir Substitution.
+var attaque_substitution: Attaque = null
+var multiplicateur_substitution: float = 1.0
 var materiau_lame := StandardMaterial3D.new()
 # Vrai quand le héros a un modèle 3D qui tient sa propre arme : la lame n'est plus
 # qu'une traînée lumineuse, visible seulement quand le coup balaie ou pendant la charge.
@@ -167,15 +187,14 @@ func _physics_process(delta: float) -> void:
 
 
 func _lire_commandes(delta: float) -> void:
-	# Attaque spéciale : hors attaque, ou pendant un coup du combo si l'arme le permet
-	# (elle part alors dès que ce coup a frappé), et si la recharge est finie.
+	# Attaque spéciale (étape 248) : à tout moment, dès que sa recharge est finie. Elle coupe
+	# net le coup en cours (combo, attaque chargée, même avant qu'il ait frappé) et la fin
+	# d'un sort.
 	if Input.is_action_just_pressed("attaque_speciale"):
-		if _speciale_possible_maintenant():
+		if _speciale_prete():
 			_lancer_speciale()
 			return
-		if _peut_couper_le_combo():
-			demande_speciale = true
-		elif coups_avant_speciale > 0:
+		if coups_avant_speciale > 0:
 			# Une spéciale qui se recharge en coups (la Potion) : on rappelle combien il en manque.
 			var texte := "Encore %d coup%s" % [coups_avant_speciale, "s" if coups_avant_speciale > 1 else ""]
 			ChiffreDegats.afficher_texte(joueur, texte, COULEUR_RAPPEL)
@@ -200,6 +219,7 @@ func _lire_commandes(delta: float) -> void:
 			en_charge = false
 			if charge >= _duree_charge() and arme.attaque_chargee != null:
 				index_combo = 0
+				_viser_pour_la_chargee(arme.attaque_chargee)
 				_lancer(arme.attaque_chargee, false, Arme.Partie.CHARGEE)
 			else:
 				_lancer_coup_du_combo()
@@ -229,31 +249,28 @@ func _attirer_pendant_charge() -> void:
 			ennemi.recul = vers_joueur / distance * vitesse
 
 
+# Aide à la visée (étape 248, écran tactile) : une attaque chargée qui lance un projectile (le
+# Kunai explosif de l'arme de jet) part vers l'ennemi le plus proche quand on la lâche, si on ne
+# dirige pas le héros à ce moment-là (pendant la charge, il a pu se tourner en marchant).
+func _viser_pour_la_chargee(attaque: Attaque) -> void:
+	if not Options.aide_visee or not Ecran.tactile or attaque.scene_projectile == null:
+		return
+	if joueur.direction_commandes().length() > SEUIL_DIRECTION_VISEE:
+		return
+	joueur.viser_ennemi_proche(maxf(PORTEE_VISEE_CHARGEE, attaque.portee_projectile * PART_PORTEE_TIR))
+
+
 func _speciale_prete() -> bool:
 	return recharge_speciale <= 0.0 and coups_avant_speciale <= 0 and arme.attaque_speciale != null
-
-
-# Vrai si l'attaque en cours est un coup du combo que la spéciale a le droit de couper.
-func _peut_couper_le_combo() -> bool:
-	return (
-		arme.speciale_coupe_combo and _speciale_prete()
-		and etat != Etat.LIBRE and partie_en_cours == Arme.Partie.COMBO
-	)
-
-
-# Hors attaque ; ou, pour une arme qui le permet, pendant la récupération d'un coup du combo
-# (le coup a déjà frappé : on peut le couper sans rien perdre).
-func _speciale_possible_maintenant() -> bool:
-	if not _speciale_prete():
-		return false
-	return etat == Etat.LIBRE or (_peut_couper_le_combo() and etat == Etat.RECUPERATION)
 
 
 func _lancer_speciale() -> void:
 	en_charge = false
 	demande_suivante = false
-	demande_speciale = false
 	index_combo = 0
+	# Une Traversée en cours (Danse des ombres du combo) est rangée : invulnérabilité et
+	# collisions redeviennent normales avant que la spéciale parte.
+	_finir_traversee()
 	# Recharge en coups qui touchent (la Potion) ou en secondes (l'Estoc...).
 	if arme.coups_recharge_speciale > 0:
 		coups_avant_speciale = _coups_recharge_speciale()
@@ -354,17 +371,13 @@ func _avancer_attaque(delta: float) -> void:
 				_finir_traversee()
 				_changer_etat(Etat.RECUPERATION)
 		Etat.RECUPERATION:
-			# La spéciale demandée pendant le coup part tout de suite (avant la suite du combo).
-			if demande_speciale and _speciale_possible_maintenant():
-				_lancer_speciale()
-			elif demande_suivante and peut_enchainer:
+			if demande_suivante and peut_enchainer:
 				_lancer_coup_du_combo()
 			elif temps_dans_etat >= attaque.duree_recuperation:
 				_terminer_attaque()
 
 
 func _terminer_attaque() -> void:
-	demande_speciale = false
 	_finir_traversee()
 	_changer_etat(Etat.LIBRE)
 	attaque_en_cours = null
@@ -422,12 +435,20 @@ func _toucher_les_cibles() -> void:
 		if not tornade in cibles_touchees:
 			cibles_touchees.append(tornade)
 			(tornade as TornadeFeu).pousser(joueur, attaque_en_cours, partie_en_cours, numero_coup)
+	# Les effets au sol qu'on peut frapper : les murs de glace de la Valseuse de givre (étape 253,
+	# 3 coups les brisent), les mares de lave du Serpent des braises (étape 254, l'eau les durcit).
+	var groupe_frappables := FrappeAuSol.GROUPE_FRAPPABLES
+	for effet in attaque_en_cours.trouver_cibles(joueur, direction, groupe_frappables, echelle):
+		if not effet in cibles_touchees:
+			cibles_touchees.append(effet)
+			effet.call("frapper", attaque_en_cours)
 
 
 # Lance les projectiles de l'attaque (en éventail s'il y en a plusieurs).
 func _lancer_projectiles(attaque: Attaque) -> void:
 	# Un « lancer » partagé par tous les projectiles de ce coup : l'arme ne compte
-	# qu'une utilisation, même si plusieurs projectiles touchent.
+	# qu'une utilisation, même si plusieurs projectiles touchent, et un ennemi touché par
+	# plusieurs d'entre eux ne reçoit qu'une fois les effets (statuts, cumuls, objets).
 	var lancer := {"compte": false}
 	var depart := joueur.global_position + Vector3(0.0, HAUTEUR_TIR, 0.0)
 	for direction in attaque.directions_projectiles(joueur.direction_regard()):
@@ -479,6 +500,9 @@ func _preparer_projectile(projectile: Projectile, attaque: Attaque, lancer: Dict
 	# bind() : quand le projectile appellera cette fonction avec la cible touchée,
 	# elle recevra aussi « lancer » (pour ne compter qu'une utilisation par lancer).
 	projectile.quand_cible_touchee = _quand_projectile_touche.bind(lancer)
+	# Le projectile garde aussi le lancer : un ennemi touché par plusieurs projectiles de ce coup
+	# ne reçoit ses effets (statuts, cumuls, objets) qu'une fois (étape 247).
+	projectile.lancer = lancer
 
 
 # Un de nos projectiles a touché une cible : la première fois, pendant une partie,
@@ -536,6 +560,11 @@ func _effets_sur_le_lanceur(attaque: Attaque) -> void:
 			joueur.statuts.appliquer(statut, joueur)
 	if attaque.duree_zone_lanceur > 0.0:
 		_laisser_zones(attaque, attaque.duree_zone_lanceur)
+	# Substitution : le joueur est prêt à esquiver le prochain coup (voir Substitution.tenter).
+	if attaque.statut_substitution != null:
+		attaque_substitution = attaque
+		multiplicateur_substitution = multiplicateur_degats
+		joueur.statuts.appliquer(attaque.statut_substitution, joueur)
 
 
 # Un éclair tombe du ciel sur chaque ennemi qui porte déjà l'élément (à n'importe quelle
@@ -553,6 +582,15 @@ func _frapper_les_ennemis_marques(element: Element) -> void:
 			ennemi.get_parent(), pied + Vector3(0.0, 7.0, 0.0), pied + Vector3(0.0, 0.3, 0.0),
 			element.couleur
 		)
+
+
+# Le saut périlleux du coup en cours (réglage « Saut Perilleux » de l'attaque, ex. le Parchemin
+# explosif) : de 0 (il commence) à 1 (il retombe), ou -1 s'il n'y en a pas en ce moment.
+# Lu par le joueur pour faire tourner son modèle.
+func avancee_saut_perilleux() -> float:
+	if etat != Etat.ACTIVE or attaque_en_cours == null or not attaque_en_cours.saut_perilleux:
+		return -1.0
+	return _progression(attaque_en_cours.duree_active)
 
 
 # De 0 (vient d'être lancée) à 1 (prête) : la recharge de l'attaque spéciale, pour l'affichage.
@@ -695,7 +733,6 @@ func interrompre() -> void:
 		coups_avant_speciale = 0
 	en_charge = false
 	demande_suivante = false
-	demande_speciale = false
 	joueur.elan = Vector3.ZERO
 	joueur.peut_tourner = true
 	if etat != Etat.LIBRE:
@@ -719,16 +756,27 @@ func _commencer_traversee(attaque: Attaque) -> void:
 	direction_traversee = devant.normalized()
 	distance_traversee = attaque.roulade_sans_cible
 	var cible := _ennemi_a_traverser(attaque.portee_traversee)
+	# Danse des ombres (étape 248) : personne devant ? L'ennemi le plus proche, où qu'il soit.
+	if cible == null and attaque.traverse_tout:
+		cible = _ennemi_a_traverser(attaque.portee_traversee, 360.0)
+	cible_traversee = cible
 	if cible != null:
 		var vers_cible := cible.global_position - joueur.global_position
 		vers_cible.y = 0.0
 		direction_traversee = vers_cible.normalized()
 		# On atterrit au-delà de l'ennemi : son centre, puis son rayon, puis un peu plus.
 		distance_traversee = vers_cible.length() + _rayon_au_sol(cible) + DISTANCE_DERRIERE
+	# Danse des ombres : toujours la même longueur, à travers tous les ennemis du chemin.
+	if attaque.traverse_tout:
+		distance_traversee = attaque.roulade_sans_cible
 	joueur.rotation.y = atan2(-direction_traversee.x, -direction_traversee.z)
 	joueur.peut_tourner = false
 	joueur.invulnerable = true
 	traversee_en_cours = true
+	ennemis_marques.clear()
+	lancer_marques = {"compte": false}
+	en_ombre = attaque.traverse_tout
+	_allumer_la_trainee_de_traversee(attaque)
 	# Les « exceptions de collision » : le joueur et les ennemis se traversent (dans les deux
 	# sens). Les murs, eux, arrêtent toujours la roulade.
 	for noeud in joueur.get_tree().get_nodes_in_group(GROUPE_CIBLES):
@@ -744,6 +792,11 @@ func _commencer_traversee(attaque: Attaque) -> void:
 func _rouler_pendant_traversee(attaque: Attaque, vitesse_attaque: float) -> void:
 	var duree := maxf(attaque.duree_preparation, 0.01)
 	joueur.elan = direction_traversee * (distance_traversee / duree * vitesse_attaque)
+	# La Danse des ombres ne culbute pas (une ruée) : elle marque les ennemis qu'elle frôle.
+	if attaque.traverse_tout:
+		if attaque.scene_marque != null:
+			_planter_les_marques(attaque, vitesse_attaque)
+		return
 	joueur.corps.rotation.x = -TAU * _progression(duree)
 
 
@@ -751,6 +804,14 @@ func _rouler_pendant_traversee(attaque: Attaque, vitesse_attaque: float) -> void
 func _retourner_apres_traversee() -> void:
 	joueur.elan = Vector3.ZERO
 	joueur.corps.rotation.x = 0.0
+	# Danse des ombres (étape 248) : après la ruée, le héros se tourne vers sa cible (là où elle
+	# est maintenant ; sans cible, il garde la direction de sa ruée).
+	if attaque_en_cours != null and attaque_en_cours.traverse_tout:
+		if is_instance_valid(cible_traversee):
+			var vers_cible := cible_traversee.global_position - joueur.global_position
+			if Vector2(vers_cible.x, vers_cible.z).length() > 0.1:
+				joueur.rotation.y = atan2(-vers_cible.x, -vers_cible.z)
+		return
 	# Regarder vers « -direction » : l'inverse de l'angle de la roulade.
 	joueur.rotation.y = atan2(direction_traversee.x, direction_traversee.z)
 
@@ -760,6 +821,8 @@ func _finir_traversee() -> void:
 	if not traversee_en_cours:
 		return
 	traversee_en_cours = false
+	en_ombre = false
+	_eteindre_la_trainee_de_traversee()
 	joueur.invulnerable = false
 	joueur.corps.rotation.x = 0.0
 	for corps in corps_traverses:
@@ -770,8 +833,63 @@ func _finir_traversee() -> void:
 	corps_traverses.clear()
 
 
-# L'ennemi le plus proche devant soi (dans le cône ANGLE_TRAVERSEE), à moins de « portee » m.
-func _ennemi_a_traverser(portee: float) -> Node3D:
+# Danse des ombres : un objet (kunai d'ombre) est planté dans chaque ennemi que la ruée frôle,
+# une fois chacun. Ils explosent tous ensemble « Delai Marques » secondes après la fin de la
+# ruée : chacun attend le reste de la ruée, plus ce délai.
+func _planter_les_marques(attaque: Attaque, vitesse_attaque: float) -> void:
+	var reste := maxf(attaque.duree_preparation - temps_dans_etat, 0.0) / maxf(vitesse_attaque, 0.01)
+	for noeud in joueur.get_tree().get_nodes_in_group(GROUPE_CIBLES):
+		var ennemi := noeud as Node3D
+		if ennemi == null or ennemi in ennemis_marques:
+			continue
+		if ennemi.has_method("peut_etre_touche") and not ennemi.call("peut_etre_touche"):
+			continue
+		var vers := ennemi.global_position - joueur.global_position
+		vers.y = 0.0
+		if vers.length() > _rayon_au_sol(ennemi) + DISTANCE_MARQUE:
+			continue
+		ennemis_marques.append(ennemi)
+		var marque := attaque.scene_marque.instantiate() as ParcheminExplosif
+		if marque == null:
+			continue
+		_preparer_projectile(marque, attaque, lancer_marques)
+		joueur.get_parent().add_child(marque)
+		marque.global_position = ennemi.global_position + Vector3(0.0, HAUTEUR_MARQUE, 0.0)
+		marque.reset_physics_interpolation()
+		marque.planter(ennemi, reste + attaque.delai_marques)
+
+
+# Les particules laissées derrière soi pendant la ruée (fumée d'ombre), s'il y en a. Elles sont
+# « dans le monde » (pas attachées au joueur) : celles déjà lancées restent où elles sont.
+func _allumer_la_trainee_de_traversee(attaque: Attaque) -> void:
+	_eteindre_la_trainee_de_traversee()
+	if attaque.scene_trainee == null:
+		return
+	trainee_traversee = attaque.scene_trainee.instantiate() as CPUParticles3D
+	if trainee_traversee == null:
+		return
+	# Placée AVANT d'entrer dans l'arbre : des particules naissent dès ce moment-là.
+	trainee_traversee.position = Vector3(0.0, HAUTEUR_TIR * 0.8, 0.0)
+	joueur.add_child(trainee_traversee)
+
+
+# Fin de la ruée : la fumée arrête d'en lancer, et disparaît quand les dernières sont éteintes.
+func _eteindre_la_trainee_de_traversee() -> void:
+	var trainee := trainee_traversee
+	trainee_traversee = null
+	if not is_instance_valid(trainee):
+		return
+	trainee.emitting = false
+	if joueur.get_parent() == null or not is_inside_tree():
+		trainee.queue_free()
+		return
+	trainee.reparent(joueur.get_parent())
+	get_tree().create_timer(trainee.lifetime).timeout.connect(trainee.queue_free)
+
+
+# L'ennemi le plus proche devant soi (dans un cône de « angle_cone » degrés, ANGLE_TRAVERSEE par
+# défaut ; 360 = tout autour), à moins de « portee » m.
+func _ennemi_a_traverser(portee: float, angle_cone: float = ANGLE_TRAVERSEE) -> Node3D:
 	var devant := joueur.direction_regard()
 	devant.y = 0.0
 	devant = devant.normalized()
@@ -789,7 +907,7 @@ func _ennemi_a_traverser(portee: float) -> Node3D:
 		var distance := vers.length()
 		if distance < 0.01 or distance >= distance_min:
 			continue
-		if rad_to_deg(devant.angle_to(vers / distance)) <= ANGLE_TRAVERSEE / 2.0:
+		if rad_to_deg(devant.angle_to(vers / distance)) <= angle_cone / 2.0:
 			distance_min = distance
 			meilleur = ennemi
 	return meilleur

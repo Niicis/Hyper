@@ -11,5 +11,5 @@ prix = 80
 famille = ExtResource("2_element")
 nom = "Braise contagieuse"
 description = "Quand un ennemi meurt, ses brûlures passent à l'ennemi le plus proche."
-couleur = Color(1, 0.5, 0.15, 1)
+couleur = Color(1, 0.42, 0.12, 1)
 icone = "🦠"

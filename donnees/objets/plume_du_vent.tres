@@ -10,5 +10,5 @@ prix = 90
 famille = ExtResource("f_famille")
 nom = "Plume du vent"
 description = "Tu peux faire une roulade de plus d'affilée (2 roulades avant d'attendre)."
-couleur = Color(0.75, 0.9, 1, 1)
+couleur = Color(0.7, 1, 0.85, 1)
 icone = "🪶"

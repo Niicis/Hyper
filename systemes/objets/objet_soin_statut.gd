@@ -2,6 +2,8 @@
 # Effet déclenché : chaque malus (statut) que le joueur pose sur un ennemi lui rend
 # des points de vie, et aussi (si coché) chaque fois qu'un malus « agit », c'est-à-dire
 # inflige des dégâts dans le temps (ex. chaque petit coup de la brûlure).
+# Étape 255 : la Sangsue ne coche plus « aussi_quand_il_agit », et un malus posé par une ZONE au
+# sol (flammes, traînée de la Tempête de fuego...) ne soigne pas : seulement les malus des coups.
 # Exemple : la « Sangsue » (donnees/objets/sangsue.tres).
 class_name ObjetSoinStatut
 extends Objet
@@ -17,6 +19,9 @@ const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 
 
 func quand_statut_pose(joueur: Joueur, _ennemi: Ennemi, statut: Statut) -> void:
+	# Posé par une zone au sol (un effet, pas un coup) : pas de soin.
+	if ZoneElement.pose_en_cours:
+		return
 	_soigner(joueur, statut)
 
 

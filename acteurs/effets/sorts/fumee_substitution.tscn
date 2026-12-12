@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cvpm354m0iabl"]
+
+[ext_resource type="Script" uid="uid://cqqkggpi330nx" path="res://acteurs/effets/effet_ponctuel.gd" id="1_effet"]
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fumee"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_fumee"]
+material = SubResource("StandardMaterial3D_fumee")
+size = Vector2(0.75, 0.75)
+
+[sub_resource type="Curve" id="Curve_fumee"]
+_data = [Vector2(0, 0.55), 0.0, 1.2, 0, 0, Vector2(1, 1.4), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fumee"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0.95, 0.9, 0.9, 0.92, 0.7, 0.8, 0.8, 0.84, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_feuille"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_feuille"]
+material = SubResource("StandardMaterial3D_feuille")
+size = Vector2(0.09, 0.05)
+
+[sub_resource type="Gradient" id="Gradient_feuille"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(0.45, 0.75, 0.25, 1, 0.55, 0.7, 0.2, 0.9, 0.6, 0.6, 0.2, 0)
+
+[node name="FumeeSubstitution" type="Node3D"]
+script = ExtResource("1_effet")
+duree = 1.0
+couleur_onde = Color(1, 1, 1, 0.45)
+duree_onde = 0.3
+
+[node name="Fumee" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 16
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.95
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_fumee")
+emission_shape = 1
+emission_sphere_radius = 0.35
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0.8, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 3.0
+damping_min = 4.0
+damping_max = 6.0
+scale_amount_min = 0.7
+scale_amount_max = 1.1
+scale_amount_curve = SubResource("Curve_fumee")
+color_ramp = SubResource("Gradient_fumee")
+
+[node name="Feuilles" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 8
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.9
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_feuille")
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 1, 0)
+spread = 90.0
+gravity = Vector3(0, -2.5, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 3.5
+damping_min = 1.0
+damping_max = 2.0
+angular_velocity_min = -360.0
+angular_velocity_max = 360.0
+color_ramp = SubResource("Gradient_feuille")

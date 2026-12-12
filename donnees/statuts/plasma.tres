@@ -9,6 +9,7 @@ nom = "État plasma"
 tag = &"plasma"
 couleur = Color(1, 0.75, 0.25, 1)
 duree = 7.0
+montre_sur_le_heros = true
 facteur_vitesse = 1.25
 facteur_vitesse_attaque = 1.25
 cumuls_max = 1

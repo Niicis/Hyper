@@ -1,6 +1,8 @@
 # compteur_images.gd
 # Petit texte en haut à gauche : le nombre d'images par seconde et la plus longue image
 # des dernières 0,5 s (en millisecondes). Une image de plus de 50 ms se sent : c'est un à-coup.
+# 2e ligne (étape 257, pour comprendre un crash sur téléphone) : le nombre de nœuds du jeu, de
+# dessins par image (« draw calls ») et la mémoire de la carte graphique (textures, formes).
 # Visible seulement si l'option « Images par seconde » est cochée (menu Pause > Options).
 class_name CompteurImages
 extends Label
@@ -38,7 +40,12 @@ func _process(_delta: float) -> void:
 	var ecoule := (maintenant - debut_us) / 1000000.0
 	if ecoule < INTERVALLE:
 		return
-	text = "%d images/s · pire %d ms" % [roundi(images / ecoule), roundi(pire_image_ms)]
+	text = "%d images/s · pire %d ms\n%d nœuds · %d dessins · %d Mo vidéo" % [
+		roundi(images / ecoule), roundi(pire_image_ms),
+		Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
+		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+		roundi(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0),
+	]
 	# Rouge si on a senti un à-coup, jaune si c'est juste un peu lent.
 	if pire_image_ms > 50.0:
 		modulate = Color(1, 0.4, 0.4)

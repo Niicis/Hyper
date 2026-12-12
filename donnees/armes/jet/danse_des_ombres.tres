@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://4jfvyllh7lua"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://r3l0qye77auo" path="res://acteurs/projectiles/kunai_ombre.tscn" id="2_kunai"]
+[ext_resource type="PackedScene" uid="uid://lq5ou001g0qw" path="res://acteurs/effets/trainee_ombre.tscn" id="3_fumee"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Danse des ombres"
+description = "Ruée invincible, kunai qui explosent."
+degats = 7.8
+recul = 6.0
+portee = 0.0
+angle = 0.0
+duree_preparation = 0.3
+duree_active = 0.1
+duree_recuperation = 0.3
+avancee = 0.0
+facteur_deplacement = 0.0
+traverse_la_cible = true
+portee_traversee = 6.0
+roulade_sans_cible = 6.0
+traverse_tout = true
+scene_marque = ExtResource("2_kunai")
+delai_marques = 1.0
+scene_trainee = ExtResource("3_fumee")
+rayon_explosion = 1.2
+couleur = Color(0.65, 0.35, 1, 1)
+balayage_inverse = false

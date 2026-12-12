@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="SpecialeArme" format=3 uid="uid://vkp6fx43capt"]
+
+[ext_resource type="Script" uid="uid://d2nslux2r5fay" path="res://systemes/combat/speciale_arme.gd" id="1_speciale"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Resource" uid="uid://cemsk5wa0j07b" path="res://donnees/statuts/substitution.tres" id="3_statut"]
+[ext_resource type="PackedScene" uid="uid://2v6rqsa405f1" path="res://acteurs/projectiles/buche_substitution.tscn" id="5_buche"]
+[ext_resource type="PackedScene" uid="uid://cvpm354m0iabl" path="res://acteurs/effets/sorts/fumee_substitution.tscn" id="6_fumee"]
+
+[sub_resource type="Resource" id="Attaque_substitution"]
+script = ExtResource("2_attaque")
+nom = "Substitution"
+description = "2 s : un coup reçu devient une bûche."
+degats = 50.0
+recul = 6.0
+portee = 0.0
+angle = 0.0
+duree_preparation = 0.08
+duree_active = 0.05
+duree_recuperation = 0.15
+avancee = 0.0
+facteur_deplacement = 0.6
+geste = 7
+scene_marque = ExtResource("5_buche")
+delai_marques = 0.3
+statut_substitution = ExtResource("3_statut")
+soin_substitution = 10.0
+scene_fumee = ExtResource("6_fumee")
+rayon_explosion = 2.0
+couleur = Color(1, 0.6, 0.25, 1)
+
+[resource]
+script = ExtResource("1_speciale")
+icone = "💨"
+description = "Pendant 2 s, le premier coup que tu reçois ne te fait rien : une bûche apparaît à ta place dans un nuage de fumée et explose (rayon 2 m), tu réapparais derrière l'ennemi qui t'a frappé, tourné vers lui, et tu récupères 10 PV."
+attaque = SubResource("Attaque_substitution")
+recharge = 15.0

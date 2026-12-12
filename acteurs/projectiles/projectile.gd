@@ -10,6 +10,8 @@ extends Area3D
 
 # Tous les projectiles sont dans ce groupe (la Bourrasque les y cherche pour les dissiper).
 const GROUPE: StringName = &"projectiles"
+# Nom du nœud du sol de chaque lieu (salles, hub, bac à sable) : ce n'est pas un obstacle.
+const NOM_SOL: StringName = &"Sol"
 
 ## Vitesse de rotation de la forme, en degrés par seconde (un shuriken qui tourne).
 @export var rotation_forme: float = 0.0
@@ -38,6 +40,10 @@ var angle_orbite: float = 0.0
 # Fonction appelée à chaque cible touchée (le joueur s'en sert pour compter
 # l'utilisation de son arme). Un « Callable » est une fonction rangée dans une variable.
 var quand_cible_touchee: Callable
+# Le « lancer » de l'arme du joueur, PARTAGÉ par tous les projectiles d'un même coup (vide pour
+# les autres tirs). Sa clé « cibles » range { cible -> le projectile qui l'a touchée en premier } :
+# seul ce premier projectile pose ses effets sur elle (voir Coup.effets_deja_poses).
+var lancer: Dictionary = {}
 
 var distance_parcourue: float = 0.0
 # Vrai dès qu'il a touché quelque chose (il ne touche qu'une fois, même s'il
@@ -112,13 +118,23 @@ func _quand_un_corps_entre(corps: Node3D) -> void:
 			_toucher(corps, direction)
 		_apres_impact(corps)
 		_disparaitre()
-	elif corps is StaticBody3D:
+	elif Projectile.est_un_obstacle(corps):
 		# Un mur, un pilier : le projectile s'y écrase (et explose s'il le peut).
 		a_touche = true
+		# Un projectile du joueur ébrèche un mur de glace de la Valseuse (étape 253).
+		if groupe_cibles == &"ennemis":
+			MurGlace.ebrecher(corps, attaque)
 		if attaque.rayon_explosion > 0.0:
 			_exploser()
 		_apres_impact(null)
 		_disparaitre()
+
+
+# Vrai pour un mur, un pilier, un rocher... sur lequel un projectile s'arrête. Le SOL ne compte
+# pas : un gros projectile (Shuriken géant agrandi par la Surcharge) le frôlait dès son lancer et
+# disparaissait aussitôt, sans rien toucher (corrigé à l'étape 247).
+static func est_un_obstacle(corps: Node3D) -> bool:
+	return corps is StaticBody3D and corps.name != NOM_SOL
 
 
 # Crée les projectiles en orbite autour de celui-ci (appelé par le lanceur, une fois
@@ -179,6 +195,7 @@ func _copier_reglages(nouveau: Projectile, son_attaque: Attaque) -> void:
 	nouveau.par_sort = par_sort
 	nouveau.multiplicateur_degats = multiplicateur_degats
 	nouveau.quand_cible_touchee = quand_cible_touchee
+	nouveau.lancer = lancer
 
 
 # Le projectile est soufflé (ex. par la Bourrasque) : il disparaît sans rien toucher
@@ -216,12 +233,29 @@ func _est_une_cible(corps: Node3D) -> bool:
 func _toucher(cible: Node3D, sens: Vector3) -> void:
 	if cible.has_method("recevoir_coup"):
 		var coup := _creer_coup(sens)
+		_noter_la_cible_du_lancer(cible, coup)
 		cible.call("recevoir_coup", coup)
 		# Vol de vie (ex. les orbes de sang du vampire) : le tireur se soigne.
 		if attaque.vol_de_vie > 0.0 and is_instance_valid(source) and source.has_method("voler_vie"):
 			source.call("voler_vie", coup.degats * attaque.vol_de_vie)
 	if quand_cible_touchee.is_valid():
 		quand_cible_touchee.call(cible)
+
+
+# Plusieurs projectiles d'un même lancer de l'arme (Trois kunai, Grues de papier, marques de la
+# Danse des ombres...) : seul le PREMIER qui touche une cible lui pose ses effets (statuts, cumuls,
+# objets) ; ceux qui la touchent après ne font que leurs dégâts. Le même projectile qui la touche
+# encore (la Lune revenante, au retour) pose de nouveau ses effets. (Étape 247.)
+# get_or_add() : la valeur de la clé, créée (ici un dictionnaire vide) si elle n'existe pas.
+func _noter_la_cible_du_lancer(cible: Node3D, coup: Coup) -> void:
+	if lancer.is_empty():
+		return
+	var cibles: Dictionary = lancer.get_or_add("cibles", {})
+	var premier: Variant = cibles.get(cible)
+	if premier == null:
+		cibles[cible] = get_instance_id()
+	elif premier != get_instance_id():
+		coup.effets_deja_poses = true
 
 
 # Touche toutes les cibles dans le rayon d'explosion.

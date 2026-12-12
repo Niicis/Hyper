@@ -50,8 +50,8 @@ func _parler() -> void:
 	if dialogue == null:
 		dialogue = scene_dialogue.instantiate() as BoiteDialogue
 		add_child(dialogue)
-	var message := "Psst... Des améliorations, comme si tu montais de niveau.\n" \
-		+ "%d 🪙 l'une. Tu as %d 🪙." % [prix, joueur.or_possede]
+	var message := "Psst... Une amélioration, comme à une montée de niveau ?\n" \
+		+ "Tu as %d 🪙." % joueur.or_possede
 	var choix := PackedStringArray(["Acheter (%d 🪙)" % prix, "Plus tard"])
 	achat_propose = true
 	if not _reste_des_ameliorations(joueur):

@@ -141,7 +141,10 @@ func combo_choisi(arme: Arme) -> Array[Attaque]:
 		for attaque in debloques:
 			if attaque.resource_path == chemin and not attaque in combo:
 				combo.append(attaque)
-	if combo.is_empty():
+	# Rien de choisi, ou un coup choisi qui n'existe plus (ex. Éventail et Salve, retirés à
+	# l'étape 243) : on reprend le combo de départ de l'arme.
+	if combo.is_empty() or combo.size() < chemins.size():
+		combo.clear()
 		combo.append_array(arme.combo)
 	while combo.size() > Arme.TAILLE_COMBO_MAX:
 		combo.pop_back()
@@ -207,10 +210,11 @@ func essence() -> int:
 	return donnees.get_value("joueur", "essence", 0)
 
 
+# Un montant négatif en RETIRE (un achat chez Doxe, étape 249) ; jamais en dessous de 0.
 func ajouter_essence(montant: int) -> void:
-	if montant <= 0:
+	if montant == 0:
 		return
-	donnees.set_value("joueur", "essence", essence() + montant)
+	donnees.set_value("joueur", "essence", maxi(essence() + montant, 0))
 	essence_changee.emit(essence())
 
 

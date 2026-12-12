@@ -53,7 +53,7 @@ jobs:
       # Elle ne bloque jamais la publication (continue-on-error).
       - name: Vérifier le décor des salles
         continue-on-error: true
-        run: timeout 150 godot --headless -- --verifier-decor
+        run: timeout 240 godot --headless -- --verifier-decor
 
       - name: Exporter la version web
         run: |
@@ -72,7 +72,7 @@ jobs:
           mkdir -p build/essai
           cp "$MODELE" build/essai/jeu.x86_64
           cp build/web/index.pck build/essai/jeu.pck
-          timeout 150 stdbuf -oL -eL build/essai/jeu.x86_64 --headless -- --verifier-decor
+          timeout 240 stdbuf -oL -eL build/essai/jeu.x86_64 --headless -- --verifier-decor
 
       - name: Préparer la publication
         uses: actions/upload-pages-artifact@v3

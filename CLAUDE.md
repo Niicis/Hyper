@@ -22,6 +22,9 @@ Aucune expérience en programmation : le projet sert aussi à apprendre. Donc :
   **À chaque nouveauté visible par le joueur** (élément, statut, salle, événement, personnage, type de bonus...),
   **ajouter ou mettre à jour son entrée** dans `donnees/lexique.tres` (et un nouvel élément du joueur dans
   sa liste `elements`). La personne l'a demandé le 02/12/2026.
+- **Textes courts (étape 259, demande du 11/12/2026)** : description d'une carte ≈ 150 caractères au plus (l'effet
+  + les chiffres utiles ; le détail dans le Lexique) ; `TypeSalle.description` = UNE ligne courte sous le nom
+  de la porte (vide pour un simple combat) ; annonce d'un événement = son nom seul ; dialogues en deux lignes.
 
 ## Conventions de code
 - Commentaires **en français**, simples, lisibles par un débutant.
@@ -49,7 +52,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   matériaux appliqués aux nœuds Sol/Murs/Obstacles des plans, ciel, lumière, `multiplicateur_vie_ennemis`
   appliqué par la salle via `Ennemi.renforcer_vie()` avant `add_child`, sauf aux boss ; `Monde.multiplicateur_experience`
   → `Salle.multiplicateur_experience` (× `experience_donnee` de chaque ennemi, boss et Maudit compris) ; difficulté qui monte
-  à chaque salle : `Partie.bonus_vie_par_salle`, `bonus_degats_par_salle` → `Salle.multiplicateur_degats` →
+  à chaque salle : `Partie.bonus_vie_par_salle`, `bonus_degats_par_salle` (+ `croissance_degats_par_salle` après
+  `salle_debut_croissance_degats`, étape 247 : courbe comme l'XP, `partie._multiplicateur_degats_apres()`) → `Salle.multiplicateur_degats` →
   `Ennemi.multiplicateur_degats` (à transmettre à tout ennemi qu'on fait apparaître ; appliqué dans
   `Joueur.recevoir_coup` / `subir_degats_statut`, fois `Ennemi.facteur_degats` = 1,2 par défaut, M le Maudit 2,4,
   via `Joueur._multiplicateur_de()`), `salles_par_ennemi_en_plus` → `Salle.ennemis_en_plus_par_vague`).
@@ -89,22 +93,29 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `PanneauNouveautes`, E ou B pour lire, boutons « d'avant » / « suivante »). La statue regarde la caméra (support
   `Modele` tourné d'un demi-tour dans `statue_heros.tscn`).
 - Hub : Voyageur D.D (`acteurs/pnj/voyageur.gd`, objets retirés : `ObjetsRetires`, filtrés dans
-  `CatalogueBonus.disponibles_pour`) ; Zango le Dozo (onglets Bestiaire / Sapologie ; bestiaire lu dans les
+  `CatalogueBonus.disponibles_pour` ; liste = `ListeVoyageur extends ListeMidas`, `interface/liste_voyageur.gd`,
+  étape 272 : crochets `_avant_dans_la_liste`, `_texte_du_sous_titre`, `_famille_de`, `_creer_carte`...) ; Zango le Dozo (onglets Bestiaire / Sapologie ; bestiaire lu dans les
   `Monde` ; chaque ennemi a un `nom_bestiaire` : le remplir pour tout nouvel ennemi).
   Tenues du héros (étape 235) : `Tenue` (`systemes/visuel/tenue.gd`, `donnees/tenues/*.tres` : `modele` =
   fiche `donnees/modeles/chevalier_*.tres`), `CatalogueTenues` (`donnees/tenues/catalogue.tres`, `portee()`),
   choix sauvé dans `Options.tenue` (chemin ; signal `Options.tenue_changee` → `Joueur._changer_de_tenue()`,
   `Joueur.modele_de_base`). Ornements : `outils/modeles/construire_tenues.py` → `modeles/tenues/*.glb`
-  (repère de l'os `head`) ; couleurs : `repeindre_textures.py`. Vérifiées par `verifier_decor.gd`. `Attaque.categorie` (ex. &"eau") et
+  (repère de l'os `head`) ; couleurs : `repeindre_textures.py`. Vérifiées par `verifier_decor.gd`.
+  Tenue Ninja (étape 242) : `donnees/modeles/ninja.tres` = voleur à capuche (`voleur_capuche.glb`, même squelette),
+  `objet_tete` = `modeles/tenues/ninja.tscn` (masque `masque_ninja()` de `construire_tenues.py`, fait par lancer de
+  rayons sur la tête du voleur, + 2 `EcharpeFlottante` = ruban simulé en code, `systemes/visuel/echarpe_flottante.gd`). `Attaque.categorie` (ex. &"eau") et
   `Joueur.multiplicateurs_categories` / `multiplicateurs_statuts` (`AmeliorationDegats`) ; `Coup.numero`.
 - Salles spéciales : `TypeSalle.chance_speciale` + liste `Partie.types_speciaux` (`_ajouter_salles_speciales`) :
-  coffre-fort de Midas (`nombre_coffres`, `coffre_en_plus` = `coffre_midas.tscn`, coffre avec `tout_proposer`),
+  coffre-fort de Midas (`nombre_coffres`, `coffre_en_plus` = `coffre_midas.tscn`, coffre avec `tout_proposer`
+  → `ListeMidas` (`interface/liste_midas.gd`, étape 263 : cartes par élément, pastilles, « Prendre »)),
   Parieur (`scene_pnj` posé au centre du sol ; `acteurs/pnj/parieur.gd`), Frère de sang (`frere_de_sang.gd` :
   `Hud.offrir_ameliorations(nombre, titre)` = montées de niveau sans niveau ni sort, file `cadeaux_en_attente`).
   Loterie (étape 200) : `Partie.type_loterie` (`donnees/salles/loterie.tres`), `salle_loterie` / `loterie_visitee`,
   `partie._proposer_loterie()` (dernière porte, seule porte au dernier choix avant le boss) ; stand
   `acteurs/pnj/loterie.tscn` (`loterie.gd` : lots, forain = `donnees/modeles/forain.tres`) + `RoueLoterie`
   (`roue_loterie.gd`, construite en code : `remplir(lots)`, `tourner(index)` → signal `arretee`, `disparaitre()`).
+  Étape 273 : face de la roue = UNE image (`FaceRoue extends Control`, `acteurs/pnj/face_roue.gd`, `FaceRoue.creer(disque,
+  lots, rayon)` : SubViewport `UPDATE_ONCE` dessiné par `_draw()`, posé sur un disque) ; ampoules = 2 MultiMesh.
   Lots de l'étape 213 : Super bingo (`Hud.offrir_bonus_general(nombre, titre)`), boutique pour la partie
   (`Joueur.relances_boutique`, `Joueur.facteur_prix_boutique`, prix via `Hud._prix_boutique()`,
   `Hud.ouvrir_boutique(offres, catalogue)` : la relance remplit la liste du marchand).
@@ -129,7 +140,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Interruption (`Ennemi._est_interrompu_par(coup)`) : tout coup du joueur pendant PREPARATION/ACTIVE, ou un gros
   coup (`Coup.interrompt`), si `interrompu_par_les_coups` (faux : boss, mini-boss, Maudit, golem de glace).
 - Objets (`Objet extends Bonus`) : FAMILLE `Objet.famille` (un `Element` ; vide = Neutre), à remplir pour
-  tout nouvel objet ; `nom_famille()`, `titre_famille()`, tri `Objet.avant(a, b)`. Crochets `modifier_coup`, `quand_ennemi_vaincu`, `debut_roulade`,
+  tout nouvel objet, et sa `couleur` = celle de cet élément (neutre : `Bonus.COULEUR_NEUTRE`, étape 262) ;
+  `nom_famille()`, `titre_famille()`, tri `Objet.avant(a, b)`. Crochets `modifier_coup`, `quand_ennemi_vaincu`, `debut_roulade`,
   `pendant_roulade` ; le joueur les appelle (`Joueur.preparer_coup()` pour TOUT coup du joueur : épée,
   sort, projectile). Sorts (`Sort` = Attaque + recharge) lancés par `LanceurSort` ; trésor de sort =
   `BonusSort`. `Bonus.est_disponible(joueur)` filtre les tirages. Or : `Joueur.gagner_or()`, pièces
@@ -166,7 +178,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Courbe d'expérience (étape 232) : `Experience.necessaire_au_niveau(n)` (20 × n, puis × (1 + `croissance_par_niveau`)
   par niveau après `niveau_debut_croissance` = 13) ; ne jamais recopier la formule ailleurs (Loterie : lot Niveaux).
 - Autoload `Statistiques` : tout nouvel évènement à compter passe par `Statistiques.noter_...()`
-  (sans effet hors partie). Tout soin du joueur passe par `Joueur.soigner(montant, depuis_fontaine)`.
+  (sans effet hors partie ; `statistiques.gd` est à 20 fonctions publiques : nouvelles fonctions privées ou
+  ailleurs ; les compteurs de l'ÉQUIPE en coop passent par `Reseau.bilan.noter_...()`, voir étape 248). Tout soin du joueur passe par `Joueur.soigner(montant, depuis_fontaine)`.
 - Groupes utilisés : `joueur` (cible des ennemis, retiré à la mort), `ennemis` (cibles du joueur ;
   une salle est terminée quand ce groupe est vide).
 - Armes : `donnees/armes/*.tres` + leurs coups dans `donnees/armes/<arme>/` + `donnees/armes/catalogue.tres`.
@@ -186,9 +199,14 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Attaque.element_eclair` via `_frapper_les_ennemis_marques()` ; `BonusElement.facteur_recul` →
   `Attaque.facteur_recul`, × la poussée dans `creer_coup`, ex. Tourbillon de vent 0,5). Tous les projectiles
   sont dans le groupe `Projectile.GROUPE` ; `Attaque.annule_projectiles` (Bourrasque) les dissipe. `Arme.taille_lame`
-  et `couleur_lame` règlent l'arme tenue en main.
+  et `couleur_lame` règlent l'arme tenue en main. Obstacle d'un projectile : `Projectile.est_un_obstacle(corps)`
+  (StaticBody3D SAUF le sol, nœud `Projectile.NOM_SOL` = « Sol » ; étape 247 : le Shuriken géant agrandi par la
+  Surcharge touchait le sol) : toute nouvelle collision de projectile doit l'utiliser. Lancer partagé de l'arme
+  (étape 247) : `Projectile.lancer` (dictionnaire de `CombatJoueur._lancer_projectiles`, copié par
+  `_copier_reglages`) → `_noter_la_cible_du_lancer()` → `Coup.effets_deja_poses` (2e projectile du lancer sur la même
+  cible) : `Ennemi.recevoir_coup` ne fait alors que les dégâts (ni statut, ni réaction, ni objet, ni compteur).
 - Spéciale au choix (étape 214) : `SpecialeArme` (`systemes/combat/speciale_arme.gd` : `attaque`, `recharge`,
-  `coups_pour_recharge` (recharge en COUPS qui touchent, 0 = en secondes), `coupe_combo`, `sorte` (&"potion"),
+  `coups_pour_recharge` (recharge en COUPS qui touchent, 0 = en secondes), `sorte` (&"potion"),
   `icone`, `description`), liste `Arme.speciales` (la spéciale de base reste dans l'arme : `speciale_de_base()`),
   `speciales_possibles()`, `speciale_choisie()` / `choisir_speciale()` (sauvée par chemin de fichier, clé
   `speciale` de la section de l'arme : ne pas déplacer `donnees/armes/epee/potion.tres`), `equiper_speciale()`
@@ -201,6 +219,28 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`remplace` = la carte de l'Estoc, `statut_joueur`, `duree_zone`, `rayon_poussee` ; « potion »).
   Prérequis : `Bonus._prises_de()` compte aussi `bonus_remplace()` ; texte via `nom_dans_prerequis()`.
   `Statut.soin_par_seconde` (Régénération, soin par `Statuts._soigner_porteur()`) ; Célérité = `facteur_vitesse`.
+  Parchemin explosif (étape 242 ; COUP du combo depuis l'étape 245, 350 utilisations, `donnees/armes/jet/parchemin_explosif.tres` = une `Attaque`) :
+  `ParcheminExplosif extends Projectile` (`acteurs/projectiles/parchemin_explosif.gd`, groupe `pieges` : s'accroche
+  au 1er ennemi ou tombe au sol en fin de portée, explose après `delai_explosion`) ; saut périlleux arrière =
+  `Attaque.saut_perilleux` → `CombatJoueur.avancee_saut_perilleux()` (-1 si aucun) → `Joueur._animer_modele()` →
+  `ModeleAnime.pivoter_en_avant(-TAU * avancee, hauteur, levee)` (pas montré aux coéquipiers en coop).
+  Étape 243 (Éventail et Salve RETIRÉS ; `Progression.combo_choisi()` reprend `Arme.combo` si un coup sauvé ne se
+  charge plus) : Lune revenante = `ShurikenRevenant extends Projectile` (`acteurs/projectiles/shuriken_revenant.gd`,
+  aller puis `revient`, statut `donnees/statuts/lune_rattrapee.tres` si rattrapé) ; Grues de papier = `GruePapier
+  extends Projectile` (`grue_papier.gd` : talisman puis grue qui vire vers `cible`, nœud `Forme/Grue` caché DANS la
+  scène pour la copie coop) ; Danse des ombres (COUP du combo depuis l'étape 245, 450 utilisations, `danse_des_ombres.tres` = une `Attaque`) = Traversée avec
+  `Attaque.traverse_tout` (ruée de `roulade_sans_cible` m, ni culbute ni demi-tour), `scene_marque` (un
+  `ParcheminExplosif` planté par `ParcheminExplosif.planter(corps, delai)` dans chaque ennemi frôlé, explosion
+  `delai_marques` s après la ruée), `scene_trainee` (fumée, `CombatJoueur._allumer_la_trainee_de_traversee()`) ;
+  `CombatJoueur.en_ombre` → voile `Joueur.COULEUR_OMBRE`. `verifier_decor.gd` crée les scènes des coups de chaque arme.
+  Substitution (étape 244, 2e spéciale du jet avec le Piège, `substitution.tres`) : `Attaque.statut_substitution` (posé par
+  `CombatJoueur._effets_sur_le_lanceur()`, qui garde `attaque_substitution` / `multiplicateur_substitution`),
+  `statut_apres_substitution` (vide depuis l'étape 248 : plus d'invisibilité), `scene_fumee` (EffetPonctuel) ; bûche = `scene_marque` (ParcheminExplosif planté,
+  `delai_marques`). Logique : `Substitution` (`acteurs/joueur/substitution.gd`, static) : `tenter(joueur, coup)`
+  appelé au début de `Joueur.recevoir_coup` (pas par `subir_degats_statut`) ; `est_cache(noeud)` = un statut
+  `Statut.invisible` (lu par `Ennemi._est_visable()` et `_choisir_cible()`, et le voile `Joueur.COULEUR_CACHE`).
+  Tout nouveau choix de cible d'un ennemi doit ignorer un joueur `Substitution.est_cache()`.
+  Montée de niveau : `Experience.vie_par_niveau` (+5 PV max et rendus, `_gagner_la_vie_du_niveau()`).
   Un coup à 0 dégât n'affiche pas de chiffre (`Ennemi.recevoir_coup`).
 - Les ressources (`epee.tres`, attaques des ennemis) sont partagées entre toutes les instances :
   le joueur travaille sur une copie de son arme (`Arme.copier()`, appelée dans `combat_joueur.gd`).
@@ -222,6 +262,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Jeu._ready()`) ajoute `systemes/verification/verifier_decor.gd` (lignes « VERIF » du journal GitHub),
   lancée avec l'éditeur PUIS avec la version publiée de Godot sur le `.pck` exporté. La version publiée
   n'écrit PAS les erreurs de script (la fonction s'arrête et renvoie null) ; `outils/` n'est pas exporté.
+  Étape 257 : `_traverser_les_mondes()` (entrée + `SALLES_PAR_MONDE` salles de chaque monde, via `partie._entrer_dans_monde`
+  / `_changer_de_salle`) écrit des lignes « VERIF mémoire » (objets, nœuds, orphelins, ressources, groupes, classes
+  les plus nombreuses) : une fuite = un nombre qui monte de salle en salle. `CompteurImages` : 2e ligne (nœuds,
+  dessins, mémoire vidéo).
 - Téléphone tenu DEBOUT (portrait). Autoload `Ecran` (`systemes/ecran.gd`) : `Ecran.tactile`,
   `Ecran.portrait`, `Ecran.est_etroit()`, `Ecran.largeur()`, signal `disposition_changee`. Il règle
   `content_scale_size` (540 au tactile, 720 sinon, sur le petit côté). Tout menu doit tenir sur un écran
@@ -230,6 +274,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Commandes tactiles : `interface/commandes_tactiles.gd` (nœud du HUD), via `Input.action_press`.
   Une nouvelle chose avec laquelle on interagit : groupe `interactifs` + `peut_interagir()` +
   `texte_action()` (déjà fourni par `Interactif`). Aide à la visée : `Joueur.viser_ennemi_proche()`.
+  Contrôle à une main (étape 258, `Options.controle_une_main`, vrai par défaut) : `GestesUneMain`
+  (`interface/gestes_une_main.gd`, un `Geste` par doigt : toucher = appui bref d'`attaque`, appui long = `attaque`
+  tenue, glisser = `CommandesTactiles.prendre_joystick()` / `bouger_pouce()`, balayage = `diriger()` + appui bref
+  d'`esquive`) ; boutons Attaque et Roulade cachés. Cases d'options sans code dans `hud.gd` : `CaseOption`
+  (`interface/case_option.gd`, export `reglage` = nom de la variable d'`Options`, `Options.definir_option()`).
   Visée automatique des sorts (étape 226) : `Options.visee_auto_sorts` (case `CaseViseeSorts` du menu Pause),
   `LanceurSort._direction_du_sort()` (ennemi le plus en face, 60°, 14 m ; tourne le joueur si `peut_tourner`).
 - Les clics de souris des actions (Input Map) sont sur l'appareil 0 (`"device":0`) : les touchers créent
@@ -237,7 +286,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Action `pause` (Échap, Start) : menu Pause du HUD, avec l'inventaire (`TabContainer` « Onglets » :
   Améliorations / Objets / Lexique / Options, script `Inventaire`, `remplir(joueur)` ; un nouveau réglage
   va dans `Onglets/Options/Liste`, branché par `hud.gd`) et le message du lieu (`MessageLieu`,
-  caché en jeu, lu via le groupe `MessageLieu.GROUPE`). Réglages joueur : autoload `Options`
+  caché en jeu, lu via le groupe `MessageLieu.GROUPE`). Section « Image » (étape 245, `interface/reglages_image.gd`,
+  construite en code comme `panneau_coop.gd`) : `Options.luminosite` / `contraste` (0,5 à 1,5), signal `image_changee`,
+  `remettre_image_par_defaut()` ; appliqués par `EnvironnementReglable extends WorldEnvironment`
+  (`systemes/visuel/environnement_reglable.gd`, script du nœud « Environnement » du hub, de la partie et du bac à sable :
+  règle une COPIE de l'Environment, × les réglages de couleurs du lieu, suit le changement d'Environment de la partie) ;
+  tout nouveau lieu 3D doit mettre ce script sur son WorldEnvironment. Curseurs du thème : `HSlider/styles/*`. Réglages joueur : autoload `Options`
   (`user://options.cfg`).
 - Emojis (images des sorts et objets) : `Bonus.icone` / `Sort.icone`, affichés via `nom_avec_icone()`.
   La police `interface/polices/emoji.ttf` (ajoutée en secours par `Ecran`) n'en contient qu'une sélection :
@@ -247,6 +301,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `ICONE_NEUTRE`, `COULEUR_NEUTRE` ; niveau neutre = `Bonus.niveau_neutre(joueur)` (cartes `est_general()` prises),
   prérequis `Bonus.niveau_neutre_requis`. Sort neutre = `Sort.element` vide (Fouet de l'Osa, `Sort.part_soin_lanceur` ;
   `Sort.aux_allies` : statut + soin aussi aux alliés, `LanceurSort._donner_aux_allies()`, étape 234).
+  Renfort des invocations (étape 275) : objet Os du compagnon = `ObjetRenfortInvocations.facteur(joueur)` (static, × 1,2),
+  lu par Buddy via `AmeliorationBuddy.renfort()` (PV max, rythme), `force()` (dégâts), `vitesse(joueur, part)`.
+  Durée des bonus (étape 271) : objet Sablier complice = `ObjetDureeBonusSorts.duree_en_plus(joueur, statut)` (static),
+  passé en `duree_en_plus` de `Statuts.appliquer` par `LanceurSort._duree_en_plus_du_bonus()` (sorts sans élément) et
+  `PouvoirsBuddy._lancer()` (tous les sorts de Buddy) ; pas pour les coéquipiers en coop.
 - Allié Buddy (étape 220) : carte `AmeliorationBuddy` (`donnees/bonus/buddy.tres` : `modele`, `combo` =
   `donnees/allies/buddy/*.tres`, listes `*_par_niveau`, `paliers` de niveau neutre, `niveau_pour(joueur)`),
   `appliquer()` ajoute au joueur le nœud `Buddy` (`acteurs/allies/buddy.gd`, `CharacterBody3D` `top_level`,
@@ -269,6 +328,28 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Part des caractéristiques du joueur (étape 231) : `AmeliorationBuddy.part_du_joueur` (0,1) / `part_du_joueur_evolue`
   (0,25) : `Buddy._vie_max_voulue()` (+ part de `points_de_vie.maximum`, suivie par `_suivre_la_vie_du_joueur()`),
   `facteur_degats()`, `_facteur_vitesse()`, `_rythme()` (Cadence), `_subir()` (protection).
+  Étape 264 : paliers 7 / 14 / 28 ; PV seulement : `AmeliorationBuddy.part_de_vie(part, niveau)` (+
+  `part_vie_en_plus_par_niveau` 0,1 par niveau au-dessus du 1er) ; carte « Soins partagés » =
+  `AmeliorationSoinBuddy` (`donnees/bonus/soins_partages.tres`, crochet `quand_soigne` → `Buddy.soigner()`, 25 %).
+  Étape 270 : carte « Complicité » = `AmeliorationForceBuddy` (`donnees/bonus/complicite.tres`, niveau neutre 25,
+  static `facteur(joueur)` = 1 + 0,5 % × niveau neutre), lue par `Buddy.facteur_degats()` via `AmeliorationBuddy.force()`.
+  Étape 277 : carte « Buddy Puissance 2 » = `AmeliorationRueeBuddy` (`donnees/bonus/buddy_puissance_2.tres`, après
+  `buddy_puissance.tres` + niveau neutre 28 ; static `de(joueur)`, `facteur(joueur)` = × 2 dans `force()`) ; ruée =
+  `RueeBuddy` (`acteurs/allies/ruee_buddy.gd`, RefCounted gardé par `PouvoirsBuddy.ruee` : `peut_foncer()`, `commencer()`
+  → état POUVOIR, `avancer()` appelé par `PouvoirsBuddy.tournoyer()`, exceptions de collision, `annuler()` si l'état change).
+  `AmeliorationBuddy.force()` (Complicité × Os du compagnon × Puissance 2) s'applique aussi au tournoiement et aux épées
+  de Damoclès de Buddy (`PouvoirsBuddy`).
+  Étape 265 : modèle de Buddy selon la tenue : `Tenue.modeles_buddy` (un par niveau de Buddy, vide = normal ; Ninja =
+  3 grenouilles `donnees/modeles/grenouille_{verte,orange,rouge}.tres`, faites par `outils/modeles/construire_grenouilles.py`
+  sur le squelette du chevalier) ; `TenueBuddy` (`acteurs/allies/tenue_buddy.gd`, static : `fiche(buddy)` passe avant
+  l'évolution dans `Buddy._fiche_modele()`, `remplacer_modele(buddy)` dans `_changer_niveau()`). Étape 267 : changement de salle = `ArriveeBuddy`
+  (`acteurs/allies/arrivee_buddy.gd`, static : `cacher(buddy)` dès que la salle change, puis attente tant que
+  `Partie.changement_en_cours`, réapparition dans `_rejoindre()`). buddy.gd : 999 lignes (PLEIN).
+  Étape 247 : évolué, `Buddy._taille()` = 1 (la fiche `buddy_*.tres` règle sa taille, ≈ 0,72 contre 0,82 pour le
+  héros), `_grandir_depuis()`, `_s_adapter_a_sa_taille()` (barre, collision) ; prudence à vie basse = `PrudenceBuddy`
+  (`acteurs/allies/prudence_buddy.gd` : `active`, `menace()`, `point_d_abri()`, `score_cible()`) ; joie de fin de
+  salle = `FeteBuddy` (`fete_buddy.gd`), via `Buddy.feter()` appelé par `AmeliorationBuddy.quand_salle_terminee()`.
+  `buddy.gd` approche 1000 lignes : mettre tout nouveau comportement dans un script à part comme ceux-là.
 - Bonus généraux : `BonusGeneral extends Bonus` (`vie_max`, `degats`, `vitesse`, `recharge`, `protection`,
   `vitesse_combo`, `rapidite_charge`, `bonus_or`, `prises_max` : 0 = sans limite), carte « Général » de
   la montée de niveau ; `Bonus.est_cumulable()` (repris sans limite) ; côté joueur
@@ -292,10 +373,15 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `AmeliorationUtilisationSort` (Focus), objet `ObjetVieMax` (Larme d'ondine),
   `AmeliorationSoifDeSang` (coups de l'arme comptés par `set_meta` sur le joueur, soin tous les 3),
   `AmeliorationDamocles` (compte les coups de l'arme par ennemi via `set_meta`, pose `EpeeDamocles`,
-  effet fait en code dans `acteurs/effets/epee_damocles.gd`, coup à partie -1).
+  effet fait en code dans `acteurs/effets/epee_damocles.gd`, coup à partie -1 ; étape 273 : formes `static`
+  `_formes` / `_materiaux` partagées par toutes les épées, 6 dessins par épée ; étape 276 : carte Épée de Damoclès 2 =
+  `AmeliorationForceDamocles.facteur(joueur)` (static, +1 % par niveau neutre), lu par `EpeeDamocles.suspendre()`,
+  donc aussi pour les épées de Buddy).
 - Crochet `quand_cumuls_max(joueur, ennemi, statut)` (appelé par `Statuts.appliquer` quand un malus du
   joueur VIENT d'atteindre son maximum ; poser d'autres statuts via `call_deferred`) : `AmeliorationCombustion`,
-  `AmeliorationReactionChaine`. `AmeliorationDegats.element_des_coups` (Fournaise : coups de feu, via `modifier_coup`) et `element_des_sorts` (Marée haute : coups des sorts d'eau, `Coup.par_sort`) ; la brûlure de
+  `AmeliorationReactionChaine`. Réaction : `ReactionElementaire.delai_par_ennemi` (Tempête de fuego 10 s, meta sur l'ennemi).
+  Malus posé par une zone : `ZoneElement.pose_en_cours` (vrai pendant `_appliquer_aux_ennemis`, la Sangsue l'ignore).
+  `AmeliorationStatutDeplacement.deplacements_par_statut_joueur` (Vent arrière : 5). `AmeliorationDegats.element_des_coups` (Fournaise : coups de feu, via `modifier_coup`) et `element_des_sorts` (Marée haute : coups des sorts d'eau, `Coup.par_sort`) ; la brûlure de
   `TornadeFeu` et de `AmeliorationCombustion` suit aussi `Joueur.multiplicateurs_statuts`. Chandelle :
   `Joueur.cumuls_max_en_plus` (+5). `Joueur.reductions_selon_statut` (tag -> part en moins, Eau lourde,
   `_reduction_contre()`), `Joueur.bonus_degats_par_cumul` (Statut -> bonus, Champ électrique, lu par
@@ -354,8 +440,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Kirin (refait à l'étape 216) : `AmeliorationKirin` (réglages seuls ; Kirin 2 = même classe aux réglages plus
   forts : la DERNIÈRE carte prise règle le nuage), `appliquer()` ajoute au joueur le nœud `NuageKirin`
   (`acteurs/effets/nuage_kirin.gd`, `top_level`, `NuageKirin.de(joueur)`, états PRET / FORMATION / DISSIPATION /
-  ATTENTE ; étape 236 : transparent sans contour, `DECALAGE_PORTRAIT` si `Ecran.portrait`, pluie = `soin_pluie`
-  toutes les `intervalle_pluie` s). Une `OrbeEau` demande `accueillir_orbe()` dans son `_ready()` (place gardée : `orbes_en_vol`), vole
+  ATTENTE + PLUIE (étape 255) ; étape 236 : transparent sans contour, `DECALAGE_PORTRAIT` si `Ecran.portrait`).
+  Étape 255 : FORMATION = un éclair (`attaque_eclair`, `Eclair.frapper`) toutes les `orbes_par_eclair` orbes, sans pluie ;
+  plein (`orbes_max`) → PLUIE pendant `duree_pluie` s : soin `soin_pluie` toutes les `intervalle_pluie` s et foudroiement
+  toutes les `intervalle_foudroiements` s. Une `OrbeEau` demande `accueillir_orbe()` dans son `_ready()` (place gardée : `orbes_en_vol`), vole
   (`OrbeEau.nuage` non nul), puis `recevoir_orbe()` (ou `orbe_perdue()` si elle disparaît en route) ; une orbe
   en vol n'est ni ramassée, ni capturée (Typhon), ni explosée. Foudroiement : `donnees/attaques/foudroiement.tres`
   (dégâts remplacés par `degats_foudroiement`), sur l'ennemi qui a le plus de voisins dans `rayon_foudroiement`.
@@ -372,6 +460,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   = UNE `ZoneTrainee` par rayon (`acteurs/effets/zone_trainee.gd`, `extends ZoneElement` : `largeur`, `troncons`
   de sol navigable, `contient()` refait ; étape 227 : 20 zones rondes par rayon ralentissaient) ;
   `EtatPlasma.gagner_charge(nombre)` (`charges_si_boss` = 2). Beaucoup de zones qui durent = lent : préférer une seule.
+- Dégâts selon le niveau neutre (étape 269) : `ObjetDegatsNiveauNeutre` (Talisman étoilé, `part_par_niveau` 0,01 ×
+  `Bonus.niveau_neutre(joueur)`, dans `modifier_coup`).
 - Dégâts contre un statut : `ObjetDegatsContreStatut` (Coup de grâce, × 2 sur les étourdis) →
   `Joueur.multiplicateurs_contre_statut` (tag -> facteur), lu par `Ennemi._multiplicateur_degats_recus()`.
   Micro-pause plus douce pour une attaque : `Attaque.facteur_ressenti` (Éclair 0,6), lu par `Ressenti`.
@@ -549,6 +639,99 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   chez les autres ; « combat » : le SERVEUR fait surgir les mini-boss (`Parieur.faire_surgir(nombre, depart)`) et
   dit quand ils sont vaincus (`_parieur_combat_fini` → `Parieur.combat_fini()`). Trésors donnés à chaque joueur.
   `BoiteDialogue` est un `CanvasLayer` (pas un `CanvasItem`) : tester `(boite as CanvasLayer).visible`.
+- Étape 248 (lot du 09/12/2026) :
+  Cérémonie des meilleurs (coop) : `BilanCoop` (`systemes/reseau/bilan_coop.gd`, nœud enfant de l'autoload :
+  `Reseau.bilan`, ses @rpc ne sont pas dans l'empreinte de version). Compteurs de CE joueur `noter_vaincu()`
+  (`Reseau._ennemi_vaincu`, si `tueur` = soi), `noter_releve()` (`_relever_les_allies`), `noter_soutien(points)`
+  (PV soignés + `POINTS_PAR_BONUS` par bonus donné), remis à 0 à chaque nouvelle graine. Le Fouet de l'Osa atteint
+  les coéquipiers : `LanceurSort._donner_aux_allies()` → `Reseau.bilan.donner_soutien()` (`PORTEE_SOUTIEN` 10 m).
+  Fin : `Hud._afficher_fin` → `envoyer_mon_bilan(joueur)` (dégâts = `Statistiques.degats_infliges`, fiche de la
+  tenue, arme) et bouton « La cérémonie ! » → `Ceremonie.lancer(parent, bilans_de_la_partie())`
+  (`interface/ceremonie.gd`, CanvasLayer 95 fait en code : SubViewport `own_world_3d`, podium, projecteurs,
+  confettis, `ModeleAnime` du MVP ; 20 s en temps réel depuis l'étape 256 (frise : `MOMENTS_PRIX`, `MOMENT_ANNONCE_MVP`,
+  `MOMENT_MVP` ; tirage des pseudos `_avancer_les_tirages()`, projecteurs `_balayer()` / `_orienter_projecteur()`),
+  puis `Jeu.aller_au_hub()` ; « Passer » = ce joueur seulement). Essai : bouton « Cérémonie
+  (essai) » du menu des outils de la salle d'essai.
+  Élites : `Elite` (`acteurs/ennemis/elite.gd`, static : `rendre_elite()` AVANT `add_child` (PV × 3, dégâts × 1,3,
+  XP et or × 3, meta `Elite.META`), `habiller()` appelé par `Ennemi._ready()`), `Salle.ennemis_par_elite` (réglé par
+  `Partie.monde_debut_elites` / `ennemis_par_elite`), envoyé aux miroirs (index 11 de l'état des ennemis). Bouton
+  « Élite : oui/non » du menu des outils. `ennemi.gd` est à 994 lignes : tout nouveau comportement d'ennemi dans
+  un script à part (comme `Elite`).
+  Spéciale à tout moment (sauf en roulade) : `CombatJoueur._lire_commandes()` la lance dès `_speciale_prete()`
+  (`_lancer_speciale()` finit d'abord une Traversée) ; `Arme.speciale_coupe_combo` / `SpecialeArme.coupe_combo`
+  RETIRÉS. Visée de l'attaque chargée à projectile : `CombatJoueur._viser_pour_la_chargee()`. Danse des ombres
+  (`traverse_tout`) : `cible_traversee` (avant, cône puis tout autour) → `_retourner_apres_traversee()`.
+  Traces au sol : `partie._entrer_dans_salle()` libère les groupes `ZoneElement.GROUPE` et `TornadeFeu.GROUPE`
+  (comme pièges et orbes) : tout effet qui dure au sol doit être dans un de ces groupes (ou `pieges`).
+  Loup-garou : `Boss.courses_min` / `courses_max` (1 à 3 courses + ruées d'affilée, `courses_restantes`).
+- Étape 249 (lot du 10/12/2026) :
+  Antichambre : `Partie.type_antichambre` (`donnees/salles/antichambre.tres`, scène `acteurs/pnj/antichambre.tscn` =
+  Para + Doxe) : 1re salle du 1er monde, ne compte pas (`_entrer_dans_salle` : ni `numero_salle`, ni
+  `salles_traversees`, ni `Statistiques.noter_salle`), une seule porte vers `monde.type_premiere_salle`, jamais de
+  Maudit ; petit plan `niveaux/salles/antichambre.tscn` (12 × 10 m, dans `outils/salles/generer_plans.py`).
+  Para (`para.gd`) / Doxe (`doxe.gd` : `catalogue` = celui du Shopper, `nombre_offres` 2, `prix_essence` 400,
+  un achat) ; modèle posé par `PersonnageAntichambre.habiller()`. `Progression.ajouter_essence(montant)` accepte un
+  montant NÉGATIF (jamais sous 0) : sauvegarder après.
+  Barre des boss : `BarreBoss` (`interface/barre_boss.gd`, nœud du HUD) : boss de monde (salle du boss), M le Maudit,
+  ou tout ennemi du groupe `BarreBoss.GROUPE` (salle d'essai) ; jamais sans boss (`_part_vie`/`_part_trainee` à 0
+  au départ, étape 250) ; portrait : sous la plaque (`HAUT_ETROIT`), grand écran : à droite de `GAUCHE_MIN_LARGE`.
+  Carrés des statuts du héros : `StatutsHeros` (`interface/statuts_heros.gd`, À DROITE DE LA BARRE DE VIE de
+  `PlaqueJoueur` depuis l'étape 250 : `GAUCHE`/`HAUT` suivent `PlaqueJoueur.CADRE_VIE`, s'arrêtent avant le bouton
+  Pause tactile et la barre des boss, `_fin_de_ligne()`) ; malus = `Statut.est_un_malus()` ; le composant `Statuts`
+  du joueur a `textes_au_dessus = false` (sauf les statuts `Statut.montre_sur_le_heros`, étape 260 : Substitution,
+  Plasma, Supersub, Surcharge, Fouet de l'Osa ; `Statuts.facteur_vitesse()` remplacé par `produit(&"facteur_vitesse")`). `Statut.cumuls_max_joueur` (Fureur : 3) lu par `Statuts.cumuls_max_de()`.
+  Protection après une montée de niveau : `Joueur.protection_restante` (`PROTECTION_APRES_NIVEAU` 0,5 s, posée par
+  `Hud._fermer_choix()`). Buddy niveau 3 : `AuraBuddy` (`acteurs/allies/aura_buddy.gd` : `verifier()`,
+  `taille_voulue()`, `rapport_de_taille()`) ; `AmeliorationEvolutionBuddy.style_aura` / `couleur_aura`.
+  Parieur : `parieur.gd._cacher_les_personnages(cacher)`. Course « bras en arrière » : `DescriptionModele.course_bras_en_arriere`
+  → `CourseBrasEnArriere extends SkeletonModifier3D` (`systemes/visuel/course_bras_en_arriere.gd`, sous le squelette,
+  `suivre(delta, en_course)` appelé par `ModeleAnime.mettre_a_jour`).
+  Fluidité : `Jeu._changer_de_scene()` ferme son `Rideau` (« Chargement… ») 2 images avant de changer de scène et le
+  rouvre 3 images après (le changement est donc différé : `Jeu.changement_en_cours`) ; soleils en
+  `directional_shadow_mode = 0` (une passe) ; formes partagées dans `TraitLumineux` et `CercleApparition` (préférer
+  `material_override` + une forme `static` pour tout effet fréquent) ; `ChiffreDegats.NOMBRE_MAX` (24) ; statue du
+  hub : copies transparentes préparées et échangées (ne jamais changer `transparency` d'un matériau en jeu) ;
+  `Statuts` ne refait ses textes que quand ils changent. `ennemi.gd` est à 998 lignes (limite 1000).
+- Étape 251+ (lot du 10/12/2026) : DEUX boss par monde : `Monde.type_boss.ennemis` en contient deux (tirage
+  `pick_random()` de `Salle._lancer_vague`) ; les `TypeSalle` des boss s'appellent « Le boss » (ne jamais y remettre
+  le nom d'un boss). Tout nouveau boss : l'ajouter à cette liste ET au menu des outils (`menu_outils.tscn`).
+  `verifier_decor.gd._essayer_les_boss()` pose chaque boss de chaque monde 3 × 1,6 s dans la 1re salle (recharges
+  `temps_avant_*` à 0, puis `_s_enerver()`) : lignes « VERIF boss » (nommer les recharges `temps_avant_...`).
+  `FrappeAuSol.scene_impact` (null = rien, réglé dans `_init()`), `_teinte_impact()`, `reglages_coop()` /
+  `appliquer_reglages_coop()` : la coop recrée la MÊME classe (`Reseau._nouvelle_frappe`, chemin du script).
+  L'Écho des Ruines (`EchoRuines extends Boss`, `echo_ruines.gd`) : `echos` (à rejouer), `_jouer(sorte, depart,
+  direction, spectrale)`, `_poser_fantome()` ; `DalleLevee extends FrappeAuSol` (`spectrale`) ; `DisqueRicochet extends
+  Projectile` (`rebonds` par `intersect_ray` + `bounce`, `dissiper()` = renvoi) ; `StatueEcho extends Ennemi` (3 coups :
+  `_multiplicateur_degats_recus` = 1 / dégâts ; foudre → `_relayer_la_foudre`, `fissurer()`).
+  Étape 261 : `facteur_degats` 2,4 (redescendu à 1,2 à l'étape 266) ; `FrappeAuSol.visible_pendant_attente` (ligne de dalles annoncée d'un coup), bord
+  des dalles = forme partagée `DalleLevee._formes_bord` ; traits de visée `EchoRuines._montrer_les_visees()`.
+  La Dame aux Cierges (étape 252, `DameCierges extends Boss`) : `CiergeDame` (Node3D, pas un ennemi, `eclaire()`,
+  `allumer()` / `eteindre()`), `est_eclaire(point)`, malus `tenebres.tres` posé par CHAQUE appareil sur son héros
+  (aussi par un miroir), `CireAuSol extends FrappeAuSol` (groupe `CireAuSol.GROUPE`, `enflammee`, `eteindre()`),
+  synergies via `statuts.statut_applique`. `ObscuriteSalle` (static) : `assombrir(noeud, part, duree)` /
+  `eclaircir()` (soleil + lumière ambiante, valeurs d'avant en meta). Coop : un ennemi peut avoir `etat_special()`
+  (int, envoyé en index 12 de l'état des ennemis) et `recevoir_etat_special(code)` sur le miroir.
+  Étape 268 (fluidité) : vraie lumière seulement pour `DameCierges.LUMIERES_MAX` (2) cierges allumés proches du héros
+  (`_choisir_les_lumieres()`, `CiergeDame.lumiere_permise` / `force_lumiere`) : jamais plus de 8 OmniLight3D dans une
+  salle (torches du décor comprises) ; formes des disques de `FrappeAuSol` partagées par rayon (`_formes_disques`,
+  flaques de `CireAuSol` : `_formes_flaques`), matériau retouché seulement s'il change (disque caché = rien).
+  La Valseuse de givre (étape 253, `ValseuseGivre extends Boss`, `est_une_valseuse()`) : `MurGlace extends FrappeAuSol`
+  (groupe `MurGlace.GROUPE`, StaticBody3D fait en code, `frapper(attaque)` appelé par `CombatJoueur._toucher_les_cibles()`,
+  `MurGlace.ebrecher(corps, attaque)` par `Projectile` (obstacle touché par un tir du joueur), `fondre()`) ;
+  `PlaqueVerglas extends FrappeAuSol` (statut `verglas.tres`, `feu_tout_pres(noeud, distance)`, `sur_la_glace()`) ;
+  `StalactiteGivre extends FrappeAuSol` ; `BlizzardValseuse` (Node3D enfant du boss : `changer(phase, sens)`,
+  `pousser(delta)` = `recul` du héros LOCAL) ; `MiroirGivre extends Ennemi` (3 coups, `miroir_brise()` du boss) ;
+  `EclatGivre extends Projectile` (rebond sur un miroir). Glisser : `Statut.adherence` (< 1 = malus) →
+  `Joueur._glisser()` (`marche_glissee`, `ACCELERATION_GLISSADE`). Synergie vent : `coup.elements` dans
+  `recevoir_coup` (l'élément Vent n'a pas de statut).
+  Le Serpent des braises (étape 254, `SerpentBraises extends Boss`) : corps = `CorpsSerpent` (RefCounted : `creer()`,
+  `suivre(point)` = trace de la tête, `bruler_au_contact()`, `couper()`, `effondrer()` ; static `accepter_coup()`,
+  `anneaux_de()`, `faire_courir_la_foudre()`) qui pose des `AnneauSerpent extends Ennemi` (sans IA, groupe `invocations`,
+  coups transmis à `recevoir_coup_du_corps(coup)` de la tête, `est_petit()` pour reconnaître sa tête sur un téléphone,
+  `etat_special` = sous terre / petit / taille) ; `SerpenteauBraises extends Ennemi` (la division) ; `MareSerpent extends
+  FrappeAuSol` (groupe `MareSerpent.GROUPE`, `poser()`, `durcir()`, `durcie_sous()`, `durcir_autour()`). Effets au sol
+  frappables par le joueur : groupe `FrappeAuSol.GROUPE_FRAPPABLES` + `frapper(attaque)`, appelé par
+  `CombatJoueur._toucher_les_cibles()` (murs de glace et mares de lave).
 - Ressenti des coups : autoload `Ressenti` (`micro_pause`, `ralenti`, `secouer`, `quand_coup_porte(coup)`,
   `quand_joueur_touche()`, `quand_explosion()`, `ralenti_final()`) via `Engine.time_scale` (temps réel) ;
   tremblement = `CameraSuiveuse.secouer()` (h_offset/v_offset), option `Options.tremblement_ecran`.
@@ -566,7 +749,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   pendant le jeu, `echelle`, `objets_caches`, `objets_des_armes`, noms d'animations, `moment_du_coup`).
   `ModeleAnime.creer(parent, fiche)` (null si pas de fichier : garder la capsule) : `mettre_a_jour(delta,
   vitesse)`, `jouer_action(nom, duree, prioritaire)`, `jouer_attaque(attaque, vitesse_attaque)`,
-  `mourir()`, `voiler(couleur)` (material_overlay), `montrer_objets(identifiant_arme)`.
+  `mourir()`, `voiler(couleur)` (material_overlay), `montrer_objets(identifiant_arme)`, `ranimer(fiche)` (étape 273 :
+  relève le MÊME modèle au lieu d'en recréer un, faux = fiche différente, modèle libéré ; retour de Buddy).
+  `objets_des_armes` accepte aussi un chemin de scène `res://...` (étape 242 : `modeles/armes/kunai_en_main.tscn`),
+  accrochée à la main droite au 1er besoin par `ModeleAnime._montrer_objet_en_main()` (`objets_en_main`).
   `DescriptionModele.texture` : autre image des couleurs (modèle repeint, ex. Frère de sang =
   `chevalier_noir_texture.png`, `outils/modeles/repeindre_textures.py`) ; PNJ animé : `ModeleAnime.creer()`
   + `mettre_a_jour(delta, 0.0)` dans `_process` (`frere_de_sang.gd`). Geste d'un coup :
@@ -685,18 +871,23 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   pas de `GeometryInstance3D.transparency` (ignorée) : un matériau par forme dont on anime l'alpha.
   Un CPUParticles3D émet DÈS son entrée dans l'arbre (et à `emitting = true`, `restart()`) : placer le
   nœud AVANT `add_child` (`top_level` + `position`).
+  Étape 273 : au plus `EffetPonctuel.NOMBRE_MAX` (14) effets à la fois (`nombre_actifs` ; au-delà `creer()` renvoie
+  null : ne jamais compter sur son retour) ; flash, onde et lueur = formes partagées (`_forme_partagee()`).
+  `GardeMateriaux` coupe l'ombre de tout `CPUParticles3D` et `Label3D` ajouté (ils n'en ont pas besoin).
 - Menus en `CanvasLayer` : mettre `visible = false` DANS la scène (.tscn), pas seulement dans `_ready()`,
   pour qu'un script qui ne se charge pas ne laisse pas un menu bloquer l'écran.
 - Coup débloqué : `interface/notification_nouveaute.gd` (nœud du HUD, en haut à droite, écoute
   `Progression.coup_debloque` / `nouveautes_changees`) ; `Progression.nouveaux_coups(marquer_vus)` (section
   `nouveautes` de la sauvegarde), vidée à l'ouverture du menu du maître d'armes (« ! » au-dessus de lui).
   `progression.gd` est à 20 fonctions publiques (limite gdlint) : ajouter plutôt des fonctions privées.
-- `interface/hud.gd` approche la limite de 1000 lignes de gdlint (973 à l'étape 241) : avant d'y ajouter beaucoup, en extraire
+- `interface/hud.gd` approche la limite de 1000 lignes de gdlint (984 à l'étape 249) : avant d'y ajouter beaucoup, en extraire
   une partie dans un script à part (comme `inventaire.gd`, `tableau_fin.gd` = tableau de fin de partie).
   Menu Pause ouvrable depuis l'écran de choix (`Hud.pause_sur_choix`, bouton `BoutonMenuPause` ; fermer la
   pause rouvre le choix sans relancer le jeu).
   `Hud.offrir_bonus_general()` : 3 bonus généraux au choix (après boss de monde, mini-boss, M le Maudit),
   file `generaux_en_attente` traitée dans `_fermer_choix()` comme `niveaux_en_attente`.
+- `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
+  « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`
   dans `bonus.gd`) : Godot ne peut plus libérer ce script (« resources still in use at exit » à la
   construction web). Écrire `Array[Resource]` et convertir avec `as` (voir `Element.composants`,

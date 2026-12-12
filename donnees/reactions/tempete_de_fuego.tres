@@ -13,4 +13,5 @@ statut_requis = ExtResource("2_brulure")
 cumuls_requis = 10
 scene_effet = ExtResource("3_tornade")
 duree_par_cumul = 0.5
-degats_par_cumul = 10.0
+degats_par_cumul = 8.0
+delai_par_ennemi = 10.0

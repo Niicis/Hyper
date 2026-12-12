@@ -26,6 +26,18 @@ const COULEUR_BLESSE: Color = Color(1.0, 0.35, 0.35)
 const COULEUR_ANTI_SOIN: Color = Color(0.75, 0.35, 1.0)
 # Hauteur (m) du point autour duquel le modèle tourne pendant une vraie roulade (Souplesse).
 const HAUTEUR_PIVOT_ROULADE: float = 0.8
+# Hauteur (m) du saut périlleux d'une attaque (Parchemin explosif), au milieu du saut.
+const HAUTEUR_SAUT_PERILLEUX: float = 1.1
+# Le voile du héros devenu ombre (ruée de la Danse des ombres).
+const COULEUR_OMBRE: Color = Color(0.1, 0.04, 0.18, 0.8)
+# Le voile du héros caché (Invisible, après une Substitution) : pâle, comme une silhouette de
+# fumée ; il palpite doucement.
+const COULEUR_CACHE: Color = Color(0.78, 0.84, 0.95, 0.72)
+## Après le choix d'une montée de niveau : tant de secondes sans subir de dégâts (étape 249).
+const PROTECTION_APRES_NIVEAU: float = 0.5
+# Sur le verglas (étape 253) : la marche rattrape la direction voulue à cette vitesse (m/s par
+# seconde) multipliée par l'adhérence des statuts (Verglas : 0,1).
+const ACCELERATION_GLISSADE: float = 60.0
 
 ## Vitesse de déplacement, en mètres par seconde.
 @export var vitesse: float = 6.0
@@ -44,6 +56,9 @@ var peut_tourner: bool = true
 var elan: Vector3 = Vector3.ZERO
 # Vrai pendant la roulade : les coups ennemis ne nous font rien.
 var invulnerable: bool = false
+# Secondes de protection restantes (aucun dégât, ni coup ni statut), réglées par le HUD après
+# le choix d'une montée de niveau (voir PROTECTION_APRES_NIVEAU).
+var protection_restante: float = 0.0
 
 var est_mort: bool = false
 # Salle d'essai : si vrai, le joueur ne perd plus de points de vie.
@@ -129,6 +144,10 @@ var modele_anime: ModeleAnime = null
 # tenue choisie chez Zango (étape 235).
 var modele_de_base: DescriptionModele = null
 var roulait: bool = false
+# La marche gardée d'une image à l'autre (sur le verglas, elle change lentement : on glisse).
+var marche_glissee: Vector3 = Vector3.ZERO
+# Vrai si le modèle faisait un saut périlleux à l'image d'avant (pour le remettre droit après).
+var sautait: bool = false
 
 @onready var points_de_vie: PointsDeVie = $PointsDeVie
 @onready var corps: MeshInstance3D = $Corps
@@ -160,10 +179,12 @@ func _physics_process(delta: float) -> void:
 	# 2. Vitesse horizontale = notre marche + l'élan (attaque, roulade) + le recul d'un coup reçu.
 	# Les statuts peuvent ralentir la marche.
 	var vitesse_marche := vitesse * _facteur_vitesse_deplacement() * facteur_vitesse
-	velocity.x = direction.x * vitesse_marche + elan.x + recul.x
-	velocity.z = direction.z * vitesse_marche + elan.z + recul.z
+	var marche := _glisser(direction * vitesse_marche, delta)
+	velocity.x = marche.x + elan.x + recul.x
+	velocity.z = marche.z + elan.z + recul.z
 	# move_toward() rapproche le recul de zéro : il s'éteint en douceur.
 	recul = recul.move_toward(Vector3.ZERO, FREINAGE_RECUL * delta)
+	protection_restante = maxf(protection_restante - delta, 0.0)
 
 	# 3. Gravité : si on n'est pas au sol, on accélère vers le bas.
 	# get_gravity() donne la gravité du monde (9,8 m/s² vers le bas).
@@ -194,7 +215,7 @@ func _physics_process(delta: float) -> void:
 	var teinte := statuts.couleur_dominante()
 	if temps_flash > 0.0:
 		materiau.albedo_color = COULEUR_BLESSE
-	elif invulnerable:
+	elif invulnerable or protection_restante > 0.0:
 		materiau.albedo_color = couleur.lightened(0.5)
 	elif teinte.a > 0.0:
 		materiau.albedo_color = couleur.lerp(teinte, 0.5)
@@ -263,7 +284,7 @@ func peut_agir() -> bool:
 
 # Le joueur peut-il être touché ? (les flèches traversent un joueur qui roule)
 func peut_etre_touche() -> bool:
-	return not est_mort and not invulnerable
+	return not est_mort and not invulnerable and protection_restante <= 0.0
 
 
 # Applique un bonus (carte de niveau, trésor, achat), et s'en souvient.
@@ -363,10 +384,22 @@ func _retirer_elements_de_l_arme(coup: Coup, partie: int) -> void:
 		coup.cumuls_bonus.erase(element)
 
 
+# Sur le verglas (statut à « adherence » < 1, étape 253) : la marche ne suit la direction voulue
+# que lentement, on garde son élan (on glisse). Sinon elle la suit tout de suite.
+func _glisser(marche_voulue: Vector3, delta: float) -> Vector3:
+	var adherence := statuts.produit(&"adherence")
+	if adherence >= 1.0 or est_mort:
+		marche_glissee = marche_voulue
+	else:
+		var pas := ACCELERATION_GLISSADE * adherence * delta
+		marche_glissee = marche_glissee.move_toward(marche_voulue, pas)
+	return marche_glissee
+
+
 # La vitesse de déplacement par rapport à la normale (1 = normale ; 1,3 = 30 % plus vite) :
 # bonus « Agilité » et statuts (Surcharge, Fureur, Gelure...).
 func _facteur_vitesse_deplacement() -> float:
-	return (1.0 + bonus_vitesse) * statuts.facteur_vitesse()
+	return (1.0 + bonus_vitesse) * statuts.produit(&"facteur_vitesse")
 
 
 # Un statut du joueur peut ajouter un élément à tous ses coups (la Surcharge : la foudre).
@@ -450,7 +483,10 @@ func soigner(montant: float, depuis_fontaine: bool = false) -> float:
 
 # Appelée par une attaque ennemie qui nous touche.
 func recevoir_coup(coup: Coup) -> void:
-	if est_mort or invulnerable or invincible:
+	if est_mort or invulnerable or invincible or protection_restante > 0.0:
+		return
+	# La Substitution (spéciale de l'arme de jet) : le coup est évité, une bûche explose à sa place.
+	if Substitution.tenter(self, coup):
 		return
 	# Les ennemis frappent plus fort au fil de la partie (voir Partie.bonus_degats_par_salle).
 	coup.degats *= Joueur._multiplicateur_de(coup.source) * facteur_degats_subis
@@ -492,7 +528,7 @@ func _renvoyer_degats(attaquant: Ennemi, degats: float) -> void:
 
 # Appelée par le composant Statuts pour les dégâts dans le temps (brûlure...).
 func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void:
-	if est_mort or invincible:
+	if est_mort or invincible or protection_restante > 0.0:
 		return
 	montant *= Joueur._multiplicateur_de(source) * facteur_degats_subis
 	Statistiques.noter_degats_subis(montant)
@@ -589,12 +625,26 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 		modele_anime.arreter_action()
 	roulait = roulade.en_cours
 	modele_anime.mettre_a_jour(delta, Vector2(velocity.x, velocity.z).length())
+	# Le saut périlleux arrière d'une attaque (Parchemin explosif) : un tour vers l'arrière, en l'air
+	# (sin(PI × avancée) : 0 au départ, 1 au milieu, 0 à l'arrivée).
+	var saut := combat.avancee_saut_perilleux()
+	if saut >= 0.0:
+		var levee := sin(PI * saut) * HAUTEUR_SAUT_PERILLEUX
+		modele_anime.pivoter_en_avant(-TAU * saut, HAUTEUR_PIVOT_ROULADE, levee)
 	# Avec Souplesse : une vraie roulade, un tour complet vers l'avant autour de la taille.
-	if roulade.roulade_complete:
+	elif roulade.roulade_complete:
 		modele_anime.pivoter_en_avant(TAU * roulade.avancee(), HAUTEUR_PIVOT_ROULADE)
+	elif sautait:
+		modele_anime.pivoter_en_avant(0.0, 0.0)
+	sautait = saut >= 0.0
 	if temps_flash > 0.0:
 		modele_anime.voiler(Color(COULEUR_BLESSE, 0.55))
-	elif invulnerable:
+	elif combat.en_ombre:
+		modele_anime.voiler(COULEUR_OMBRE)
+	elif Substitution.est_cache(self):
+		var palpitation := 0.12 * sin(Time.get_ticks_msec() * 0.008)
+		modele_anime.voiler(Color(COULEUR_CACHE, COULEUR_CACHE.a + palpitation))
+	elif invulnerable or protection_restante > 0.0:
 		modele_anime.voiler(Color(1.0, 1.0, 1.0, 0.3))
 	elif teinte.a > 0.0:
 		modele_anime.voiler(Color(teinte, 0.35))

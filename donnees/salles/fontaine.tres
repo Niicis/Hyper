@@ -6,8 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Fontaine de soin"
-description = "Pas de combat
-Rend 50 % des PV"
+description = "Rend 50 % des PV"
 couleur = Color(0.35, 1, 0.55, 1)
 plans = Array[PackedScene]([ExtResource("2_salle_fontaine")])
 vagues = Array[int]([])

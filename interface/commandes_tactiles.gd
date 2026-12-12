@@ -7,6 +7,8 @@
 #   secondes restantes), Roulade, et un bouton pour interagir,
 #   affiché seulement à côté d'un personnage, d'un coffre, du pupitre... ;
 # - en haut à droite, le bouton Pause.
+# Contrôle à une main (étape 258, choisi par défaut, option du menu Pause) : plus de bouton
+# Attaque ni Roulade, un seul doigt glisse, touche et balaie partout (voir GestesUneMain).
 # Ces commandes « appuient » sur les mêmes actions que le clavier et la manette
 # (Input.action_press) : le reste du jeu ne voit aucune différence.
 # Elles ne s'affichent qu'en mode tactile (voir l'autoload Ecran), et jamais
@@ -37,6 +39,15 @@ const COULEUR_RECHARGE: Color = Color(0, 0, 0, 0.6)
 # Quand le sort redevient prêt, un anneau de lumière s'élargit autour de son bouton
 # pendant cette durée (en secondes).
 const DUREE_ECLAT_SORT: float = 0.45
+
+# À une main : où vont les boutons Spéciale et Sort (à droite, l'un au-dessus de l'autre),
+# et l'aide écrite en bas de l'écran avant le premier geste.
+const SPECIALE_UNE_MAIN: Vector2 = Vector2(-85.0, -150.0)
+const SORT_UNE_MAIN: Vector2 = Vector2(-85.0, -290.0)
+const SPECIALE_BOUTONS: Vector2 = Vector2(-215.0, -265.0)
+const SORT_BOUTONS: Vector2 = Vector2(-85.0, -310.0)
+const AIDE_UNE_MAIN: String = "Glisse : marcher   •   Touche : attaquer   •   Balaie : esquiver"
+const HAUTEUR_AIDE: float = 70.0
 
 # Les 4 actions de déplacement, dans l'ordre : droite, gauche, bas, haut.
 const ACTIONS_DEPLACEMENT: Array[StringName] = [
@@ -84,10 +95,10 @@ var bouton_roulade := BoutonTactile.new(
 	&"esquive", "Roulade", Vector2(-255.0, -110.0), 46.0, Color(0.45, 0.75, 1.0)
 )
 var bouton_speciale := BoutonTactile.new(
-	&"attaque_speciale", "Spéciale", Vector2(-215.0, -265.0), 46.0, Color(1.0, 0.8, 0.35)
+	&"attaque_speciale", "Spéciale", SPECIALE_BOUTONS, 46.0, Color(1.0, 0.8, 0.35)
 )
 var bouton_sort := BoutonTactile.new(
-	&"sort", "Sort", Vector2(-85.0, -310.0), 46.0, Color(0.75, 0.55, 1.0)
+	&"sort", "Sort", SORT_BOUTONS, 46.0, Color(0.75, 0.55, 1.0)
 )
 var bouton_interagir := BoutonTactile.new(
 	&"interagir", "Parler", Vector2(-200.0, -420.0), 50.0, Color(0.5, 1.0, 0.65)
@@ -110,12 +121,15 @@ var joueur: Joueur = null
 var eclat_sort: float = 0.0
 var sort_pret: bool = true
 var dernier_instant: float = 0.0
+# Les gestes du contrôle à une main.
+var gestes: GestesUneMain = null
 
 
 func _ready() -> void:
 	# Ce calque ne bloque jamais les clics : les menus en dessous restent utilisables.
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
+	gestes = GestesUneMain.new(self)
 
 
 # Appelée quand ce nœud quitte le jeu (on change de scène : hub -> partie...).
@@ -138,6 +152,8 @@ func _process(_delta: float) -> void:
 	visible = true
 	joueur = get_tree().get_first_node_in_group(&"joueur") as Joueur
 	_mettre_a_jour_boutons()
+	if _une_main():
+		gestes.mettre_a_jour()
 	# L'anneau du sort prêt s'efface en temps réel (le jeu peut être ralenti : Ressenti).
 	var maintenant := Time.get_ticks_msec() / 1000.0
 	var ecoule := clampf(maintenant - dernier_instant, 0.0, 0.1)
@@ -148,6 +164,12 @@ func _process(_delta: float) -> void:
 
 # Place les boutons selon la taille de l'écran, et montre ou cache ceux qui dépendent du jeu.
 func _mettre_a_jour_boutons() -> void:
+	# À une main : ni Attaque ni Roulade (le doigt touche et balaie), Spéciale et Sort à droite.
+	var une_main := _une_main()
+	bouton_attaque.visible = not une_main
+	bouton_roulade.visible = not une_main
+	bouton_speciale.decalage = SPECIALE_UNE_MAIN if une_main else SPECIALE_BOUTONS
+	bouton_sort.decalage = SORT_UNE_MAIN if une_main else SORT_BOUTONS
 	for bouton in boutons:
 		var coin := Vector2(size.x, 0.0) if bouton.en_haut else size
 		bouton.centre = coin + bouton.decalage
@@ -180,6 +202,10 @@ func _interaction_proche() -> Node:
 		if noeud.has_method("peut_interagir") and noeud.call("peut_interagir"):
 			return noeud
 	return null
+
+
+func _une_main() -> bool:
+	return Options.controle_une_main
 
 
 # --- Les doigts ---------------------------------------------------------------------
@@ -216,6 +242,11 @@ func _quand_doigt_pose(doigt: int, point: Vector2) -> void:
 			bouton.doigt = doigt
 			_appuyer(bouton)
 			return
+	# À une main : partout ailleurs (sauf tout en haut : vie, or...), le doigt fait les gestes.
+	if _une_main():
+		if point.y > HAUT_RESERVE:
+			gestes.poser(doigt, point)
+		return
 	# ... sinon, la moitié gauche de l'écran fait apparaître le joystick.
 	if doigt_joystick == -1 and point.x < size.x * 0.5 and point.y > HAUT_RESERVE:
 		doigt_joystick = doigt
@@ -224,20 +255,18 @@ func _quand_doigt_pose(doigt: int, point: Vector2) -> void:
 
 
 func _quand_doigt_glisse(doigt: int, point: Vector2) -> void:
-	if doigt != doigt_joystick:
+	if _une_main():
+		gestes.glisser(doigt, point)
 		return
-	# Si le pouce sort du cercle, le cercle le suit (on ne « perd » jamais le joystick).
-	var ecart := point - centre_joystick
-	if ecart.length() > RAYON_JOYSTICK:
-		centre_joystick = point - ecart.normalized() * RAYON_JOYSTICK
-	position_pouce = point
-	_appliquer_direction((position_pouce - centre_joystick) / RAYON_JOYSTICK)
+	if doigt == doigt_joystick:
+		bouger_pouce(point)
 
 
 func _quand_doigt_leve(doigt: int) -> void:
-	if doigt == doigt_joystick:
-		doigt_joystick = -1
-		_appliquer_direction(Vector2.ZERO)
+	if _une_main():
+		gestes.lever(doigt)
+	elif doigt == doigt_joystick:
+		lacher_joystick()
 	for bouton in boutons:
 		if bouton.doigt == doigt:
 			bouton.doigt = -1
@@ -250,14 +279,41 @@ func _appuyer(bouton: BoutonTactile) -> void:
 		bouton.doigt = -1
 		pause_demandee.emit()
 		return
-	# Aide à la visée : on attaque sans diriger le joystick -> vers l'ennemi le plus proche.
-	if Options.aide_visee and joueur != null and not _joystick_dirige():
-		if bouton == bouton_attaque or bouton == bouton_speciale:
-			var portee_tir := joueur.combat.portee_de_tir() * PART_PORTEE_TIR
-			joueur.viser_ennemi_proche(maxf(PORTEE_VISEE_ATTAQUE, portee_tir))
-		elif bouton == bouton_sort:
-			joueur.viser_ennemi_proche(PORTEE_VISEE_SORT)
+	viser_avant(bouton.action)
 	Input.action_press(bouton.action)
+
+
+# Aide à la visée : on attaque sans diriger le joystick -> vers l'ennemi le plus proche.
+func viser_avant(action: StringName) -> void:
+	if not Options.aide_visee or joueur == null or _joystick_dirige():
+		return
+	if action == &"attaque" or action == &"attaque_speciale":
+		var portee_tir := joueur.combat.portee_de_tir() * PART_PORTEE_TIR
+		joueur.viser_ennemi_proche(maxf(PORTEE_VISEE_ATTAQUE, portee_tir))
+	elif action == &"sort":
+		joueur.viser_ennemi_proche(PORTEE_VISEE_SORT)
+
+
+# Le joystick apparaît sous ce doigt (centré sur ce point).
+func prendre_joystick(doigt: int, centre: Vector2) -> void:
+	doigt_joystick = doigt
+	centre_joystick = centre
+	position_pouce = centre
+
+
+# Le pouce du joystick bouge : le héros marche dans ce sens.
+func bouger_pouce(point: Vector2) -> void:
+	# Si le pouce sort du cercle, le cercle le suit (on ne « perd » jamais le joystick).
+	var ecart := point - centre_joystick
+	if ecart.length() > RAYON_JOYSTICK:
+		centre_joystick = point - ecart.normalized() * RAYON_JOYSTICK
+	position_pouce = point
+	diriger((position_pouce - centre_joystick) / RAYON_JOYSTICK)
+
+
+func lacher_joystick() -> void:
+	doigt_joystick = -1
+	diriger(Vector2.ZERO)
 
 
 func _joystick_dirige() -> bool:
@@ -268,7 +324,7 @@ func _joystick_dirige() -> bool:
 
 # Transforme la position du pouce en « appuis » sur les 4 actions de déplacement.
 # Ex. pouce en haut à droite -> un peu « droite » et un peu « haut ».
-func _appliquer_direction(direction: Vector2) -> void:
+func diriger(direction: Vector2) -> void:
 	direction = direction.limit_length(1.0)
 	var forces := [
 		maxf(direction.x, 0.0), maxf(-direction.x, 0.0),
@@ -286,8 +342,10 @@ func _appliquer_direction(direction: Vector2) -> void:
 
 
 func _tout_relacher() -> void:
+	if gestes != null:
+		gestes.tout_relacher()
 	doigt_joystick = -1
-	_appliquer_direction(Vector2.ZERO)
+	diriger(Vector2.ZERO)
 	for bouton in boutons:
 		if bouton.doigt != -1 and bouton.action != &"":
 			Input.action_release(bouton.action)
@@ -303,7 +361,8 @@ func _draw() -> void:
 			_dessiner_bouton(bouton)
 	if joueur == null:
 		return
-	_dessiner_charges_roulade()
+	if bouton_roulade.visible:
+		_dessiner_charges_roulade()
 	# Les recharges : celle de l'attaque spéciale et celle du sort.
 	# (Une spéciale qui se recharge en coups, la Potion : le nombre de coups qui manquent.)
 	var coups := joueur.combat.coups_avant_speciale
@@ -329,6 +388,12 @@ func _draw() -> void:
 
 
 func _dessiner_joystick() -> void:
+	if doigt_joystick == -1 and _une_main():
+		# À une main : une petite aide en bas de l'écran, jusqu'au premier geste.
+		if not GestesUneMain.deja_utilise:
+			_ecrire(AIDE_UNE_MAIN, Vector2(size.x / 2.0, size.y - HAUTEUR_AIDE), 16,
+				Color(1, 1, 1, 0.7), size.x - 32.0)
+		return
 	if doigt_joystick == -1:
 		# Au repos : un cercle très léger, pour montrer où poser le pouce.
 		var repos := Vector2(REPOS_JOYSTICK.x, size.y + REPOS_JOYSTICK.y)
@@ -409,9 +474,11 @@ func _texte_secondes(secondes: float) -> String:
 
 
 # Écrit un texte centré sur un point, avec un contour sombre pour bien le lire.
-func _ecrire(texte: String, centre: Vector2, taille: int, couleur: Color) -> void:
+# « largeur » : la place donnée au texte (centré dedans).
+func _ecrire(
+	texte: String, centre: Vector2, taille: int, couleur: Color, largeur: float = 300.0
+) -> void:
 	var police := get_theme_default_font()
-	var largeur := 300.0
 	# draw_string() place le texte par sa « ligne de base » (le bas des lettres).
 	var depart := Vector2(centre.x - largeur / 2.0, centre.y + taille * 0.35)
 	draw_string_outline(

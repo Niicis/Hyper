@@ -5,14 +5,15 @@
 [ext_resource type="PackedScene" uid="uid://bq4lk184c4s7t" path="res://niveaux/salles/arene_boss_cour.tscn" id="p_arene_boss_cour"]
 [ext_resource type="PackedScene" uid="uid://db5roihe5evgg" path="res://niveaux/salles/arene_boss_croix.tscn" id="p_arene_boss_croix"]
 [ext_resource type="PackedScene" uid="uid://c8d5aqgewkdw8" path="res://acteurs/ennemis/boss_ruines.tscn" id="e_boss"]
+[ext_resource type="PackedScene" uid="uid://dc8pa7pg1kw1l" path="res://acteurs/ennemis/echo_ruines.tscn" id="e_echo"]
 
 [resource]
 script = ExtResource("1_script")
-nom = "Mini-boss"
-description = "Le gardien de la sortie"
+nom = "Le boss"
+description = "Qui garde la sortie ?"
 couleur = Color(0.75, 0.3, 1, 1)
 plans = Array[PackedScene]([ExtResource("p_arene_boss"), ExtResource("p_arene_boss_cour"), ExtResource("p_arene_boss_croix")])
-ennemis = Array[PackedScene]([ExtResource("e_boss")])
+ennemis = Array[PackedScene]([ExtResource("e_boss"), ExtResource("e_echo")])
 vagues = Array[int]([1])
 multiplicateur_experience = 1.0
 poids = 0.0

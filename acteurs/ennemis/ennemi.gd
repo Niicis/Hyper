@@ -191,6 +191,7 @@ func _ready() -> void:
 	if modele_anime != null:
 		corps.visible = false
 		modele_anime.montrer_objets("")
+	Elite.habiller(self)  # Un ennemi d'élite (étape 248) : plus grand, doré.
 	# On « branche » le signal « mort » des points de vie sur notre fonction _mourir.
 	points_de_vie.mort.connect(_mourir)
 	if duree_apparition > 0.0:
@@ -247,7 +248,7 @@ func _physics_process(delta: float) -> void:
 	match etat:
 		Etat.POURSUITE:
 			# Les statuts peuvent le ralentir.
-			vitesse_voulue = _poursuivre(delta) * statuts.facteur_vitesse()
+			vitesse_voulue = _poursuivre(delta) * statuts.produit(&"facteur_vitesse")
 		Etat.PREPARATION:
 			# Il ajuste encore sa visée pendant qu'il prend son élan.
 			_tourner_vers_cible(delta)
@@ -603,6 +604,11 @@ func recevoir_coup(coup: Coup) -> void:
 	# instant même s'il n'attaquait pas (sauf s'il résiste : boss, mini-boss, golem).
 	if _est_interrompu_par(coup):
 		_changer_etat(Etat.ETOURDI)
+	# Un autre projectile du même lancer l'a déjà touché (Trois kunai...) : ce coup ne fait que
+	# ses dégâts, sans statut, ni réaction, ni effet d'objet (étape 247).
+	if coup.effets_deja_poses:
+		points_de_vie.subir_degats(coup.degats)
+		return
 	# Une réaction élémentaire (ex. du vent sur 10 Brûlures : Tempête de fuego), avant les
 	# dégâts : elle a lieu même si ce coup le termine.
 	_declencher_reactions(coup)
@@ -870,6 +876,9 @@ func _joueur_vainqueur() -> Joueur:
 
 # Peut-il viser ce nœud ? Le joueur (vivant) ou un allié (pas K.O.).
 func _est_visable(noeud: Node3D) -> bool:
+	# Un joueur caché (Invisible, après une Substitution) ne peut pas être visé.
+	if Substitution.est_cache(noeud):
+		return false
 	return noeud.is_in_group(GROUPE_CIBLES) or noeud.is_in_group(GROUPE_ALLIES)
 
 
@@ -879,12 +888,19 @@ func _choisir_cible() -> Node3D:
 	# Le joueur le plus proche (en coop, il y en a plusieurs sur le serveur).
 	var meilleure: Node3D = null
 	var meilleure_distance := INF
+	var un_joueur_cache := false
 	for noeud in get_tree().get_nodes_in_group(GROUPE_CIBLES):
 		var joueur := noeud as Node3D
-		if joueur != null and global_position.distance_to(joueur.global_position) < meilleure_distance:
+		if joueur == null:
+			continue
+		# Un joueur caché (Invisible) n'est pas visé, mais ses alliés (Buddy) peuvent l'être.
+		if Substitution.est_cache(joueur):
+			un_joueur_cache = true
+			continue
+		if global_position.distance_to(joueur.global_position) < meilleure_distance:
 			meilleure = joueur
 			meilleure_distance = global_position.distance_to(joueur.global_position)
-	if meilleure == null:
+	if meilleure == null and not un_joueur_cache:
 		return null
 	for noeud in get_tree().get_nodes_in_group(GROUPE_ALLIES):
 		var allie := noeud as Node3D
@@ -918,10 +934,14 @@ func _mettre_a_jour_visuel() -> void:
 	# lumineux par-dessus (material_overlay), qui marche même s'il brille déjà (boss énervé).
 	if temps_flash > 0.0:
 		couleur_affichee = Color.WHITE
-	corps.material_overlay = _materiau_flash() if temps_flash > 0.0 else null
+	# (Seulement quand ça change : beaucoup d'ennemis à chaque image, ça compte ; étape 249.)
+	var voile_voulu: Material = _materiau_flash() if temps_flash > 0.0 else null
+	if corps.material_overlay != voile_voulu:
+		corps.material_overlay = voile_voulu
 	# Transparent si c'est un spectre, et presque invisible quand il est intangible.
 	couleur_affichee.a = opacite * (0.25 if est_intangible() else 1.0)
-	materiau.albedo_color = couleur_affichee
+	if materiau.albedo_color != couleur_affichee:
+		materiau.albedo_color = couleur_affichee
 	# Style toon : un contour sombre, qui s'efface quand il devient transparent
 	# (spectre, vampire intangible) : le contour, lui, resterait bien visible.
 	var contour_voulu: Material = StyleToon.contour() if couleur_affichee.a >= 1.0 else null

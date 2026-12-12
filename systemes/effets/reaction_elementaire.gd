@@ -24,6 +24,9 @@ extends Resource
 @export var duree_par_cumul: float = 0.5
 ## Dégâts de l'effet à chaque seconde : nombre de cumuls consommés × cette valeur.
 @export var degats_par_cumul: float = 10.0
+## Temps (s) pendant lequel l'ennemi qui l'a déclenchée ne peut plus la déclencher (0 = aucun).
+## Ex. Tempête de fuego : 10 s (étape 255).
+@export var delai_par_ennemi: float = 0.0
 
 
 # Essaie de déclencher la réaction sur « cible », que « coup » vient de toucher.
@@ -34,6 +37,13 @@ func essayer(cible: Ennemi, coup: Coup) -> bool:
 	var cumuls := cible.statuts.cumuls_de(statut_requis)
 	if cumuls < cumuls_requis:
 		return false
+	# Cet ennemi l'a déclenchée il y a peu : pas encore (ses cumuls restent sur lui).
+	var cle := _cle_du_delai()
+	var maintenant := Time.get_ticks_msec()
+	if maintenant < int(cible.get_meta(cle, 0)):
+		return false
+	if delai_par_ennemi > 0.0:
+		cible.set_meta(cle, maintenant + int(delai_par_ennemi * 1000.0))
 	var joueur := coup.source as Joueur
 	# Les cumuls sont consommés.
 	cible.statuts.retirer(statut_requis.tag)
@@ -52,3 +62,9 @@ func essayer(cible: Ennemi, coup: Coup) -> bool:
 	ChiffreDegats.afficher_texte(cible, nom + " !", statut_requis.couleur, 60)
 	Ressenti.quand_explosion()
 	return true
+
+
+# Le nom sous lequel l'ennemi note jusqu'à quand il ne peut plus la déclencher (une par réaction,
+# ex. « reaction_tempete_de_fuego »).
+func _cle_du_delai() -> StringName:
+	return StringName("reaction_" + resource_path.get_file().get_basename())

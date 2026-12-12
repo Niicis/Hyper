@@ -18,8 +18,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Combat difficile"
-description = "Plus d'ennemis
-Expérience ×1,5"
+description = "XP × 1,5"
 couleur = Color(1, 0.45, 0.25, 1)
 plans = Array[PackedScene]([ExtResource("p_salle_cour"), ExtResource("p_salle_galerie"), ExtResource("p_salle_croix"), ExtResource("p_salle_alcoves"), ExtResource("p_salle_equerre"), ExtResource("p_salle_murets"), ExtResource("p_salle_nef"), ExtResource("p_salle_eboulis"), ExtResource("p_salle_t"), ExtResource("p_salle_vestibule")])
 ennemis = Array[PackedScene]([ExtResource("e_loup"), ExtResource("e_loup"), ExtResource("e_loup"), ExtResource("e_golem"), ExtResource("e_esprit"), ExtResource("e_esprit")])

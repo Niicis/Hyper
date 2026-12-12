@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://cvb1p7i4aqq0i"]
+
+[ext_resource type="Script" uid="uid://c6swtwrh42vdu" path="res://acteurs/projectiles/shuriken_revenant.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://76alol4u5ac0" path="res://donnees/statuts/lune_rattrapee.tres" id="2_statut"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lune"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.86, 0.9, 1, 1)
+roughness = 0.45
+emission_enabled = true
+emission = Color(0.6, 0.72, 1, 1)
+emission_energy_multiplier = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_moyeu"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.2, 0.22, 0.32, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trou"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.05, 0.05, 0.08, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_halo"]
+shading_mode = 0
+albedo_color = Color(0.75, 0.85, 1, 1)
+emission_enabled = true
+emission = Color(0.6, 0.75, 1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_base"]
+material = SubResource("StandardMaterial3D_lune")
+size = Vector3(0.204, 0.221, 0.051)
+
+[sub_resource type="PrismMesh" id="PrismMesh_pointe"]
+material = SubResource("StandardMaterial3D_lune")
+left_to_right = 0.0
+size = Vector3(0.204, 0.408, 0.051)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_moyeu"]
+material = SubResource("StandardMaterial3D_moyeu")
+top_radius = 0.1275
+bottom_radius = 0.1275
+height = 0.085
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trou"]
+material = SubResource("StandardMaterial3D_trou")
+top_radius = 0.051
+bottom_radius = 0.051
+height = 0.09519999999999999
+radial_segments = 8
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_halo"]
+material = SubResource("StandardMaterial3D_halo")
+inner_radius = 0.28900000000000003
+outer_radius = 0.3145
+rings = 32
+ring_segments = 4
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trainee"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_trainee"]
+material = SubResource("StandardMaterial3D_trainee")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="Curve" id="Curve_trainee"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_trainee"]
+offsets = PackedFloat32Array(0.00, 0.50, 1.00)
+colors = PackedColorArray(0.95, 0.97, 1.0, 0.75, 0.65, 0.78, 1.0, 0.35, 0.45, 0.55, 1.0, 0.0)
+
+[node name="LuneRevenante" type="Area3D"]
+script = ExtResource("1_script")
+rotation_forme = 1080.0
+statut_rattrape = ExtResource("2_statut")
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="Forme" type="Node3D" parent="."]
+
+[node name="Base1" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.2125)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_base")
+
+[node name="Pointe1" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(0.6691, -0.7431, 0, 0, 0, 1, -0.7431, -0.6691, 0, -0.1516, 0, -0.4595)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_pointe")
+
+[node name="Base2" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(-0.5, -0.866, 0, 0, 0, 1, -0.866, 0.5, 0, -0.184, 0, 0.1062)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_base")
+
+[node name="Pointe2" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(-0.9781, -0.2079, 0, 0, 0, 1, -0.2079, 0.9781, 0, -0.3221, 0, 0.361)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_pointe")
+
+[node name="Base3" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(-0.5, 0.866, 0, 0, 0, 1, 0.866, 0.5, 0, 0.184, 0, 0.1063)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_base")
+
+[node name="Pointe3" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(0.309, 0.9511, 0, 0, 0, 1, 0.9511, -0.309, 0, 0.4737, 0, 0.0985)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_pointe")
+
+[node name="Moyeu" type="MeshInstance3D" parent="Forme"]
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_moyeu")
+
+[node name="Trou" type="MeshInstance3D" parent="Forme"]
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_trou")
+
+[node name="Halo" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.01, 0)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_halo")
+
+[node name="Trainee" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 18
+lifetime = 0.22
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_trainee")
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0.0, 0)
+initial_velocity_min = 0.0
+initial_velocity_max = 0.1
+scale_amount_min = 0.6
+scale_amount_max = 1.0
+scale_amount_curve = SubResource("Curve_trainee")
+color_ramp = SubResource("Gradient_trainee")

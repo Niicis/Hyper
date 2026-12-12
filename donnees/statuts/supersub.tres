@@ -8,4 +8,5 @@ nom = "Supersub"
 tag = &"supersub"
 couleur = Color(0.7, 0.6, 1, 1)
 duree = 3600.0
+montre_sur_le_heros = true
 cumuls_max = 10

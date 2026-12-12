@@ -40,7 +40,8 @@ func recevoir_coup(coup: Coup) -> void:
 	Ressenti.quand_coup_porte(coup)
 	# Une spéciale qui se recharge en coups (la Potion) se recharge aussi sur le mannequin :
 	# on peut l'essayer au hub.
-	if coup.source is Joueur:
+	# (Pas un 2e projectile du même lancer qui le touche : un seul coup compte, étape 247.)
+	if coup.source is Joueur and not coup.effets_deja_poses:
 		(coup.source as Joueur).combat.compter_coup_pour_la_speciale(coup)
 	total += coup.degats
 	temps_sans_coup = 0.0

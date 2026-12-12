@@ -12,6 +12,10 @@ extends Resource
 @export var couleur: Color = Color(1, 1, 1)
 ## Durée en secondes. Un nouveau coup la remet au maximum.
 @export var duree: float = 3.0
+## Écrire son nom au-dessus de la tête du HÉROS (étape 260) : ses statuts ne sont plus écrits
+## au-dessus de lui depuis l'étape 249 (petits carrés en haut de l'écran), sauf les bonus
+## importants qui changent sa façon de jouer (Substitution, Plasma, Supersub, Surcharge...).
+@export var montre_sur_le_heros: bool = false
 
 @export_group("Effets")
 ## Dégâts infligés chaque seconde tant que le statut dure (0 = aucun).
@@ -51,13 +55,22 @@ extends Resource
 ## Multiplie la taille de la zone touchée par les coups de l'ARME du joueur qui le porte
 ## (2 = deux fois plus grande : portée et largeur ; ses projectiles aussi). Ex. la Surcharge.
 @export_range(0.1, 4.0) var facteur_zone_coups: float = 1.0
+## L'adhérence au sol du joueur (étape 253, le Verglas) : 1 = normale ; plus petite, il GLISSE
+## (sa marche change de direction lentement, il garde son élan).
+@export_range(0.02, 1.0) var adherence: float = 1.0
 ## Si coché : pendant ce statut, la zone des coups du joueur s'illumine de petits éclairs
 ## (de la couleur du statut). Ex. la Surcharge.
 @export var eclairs_zone_coups: bool = false
+## Si coché : le porteur est CACHÉ, les ennemis ne le visent plus (ils l'oublient et ne le
+## choisissent plus comme cible). Ex. « Invisible », après la Substitution de l'arme de jet.
+@export var invisible: bool = false
 
 @export_group("Cumuls")
 ## Nombre maximum de cumuls (« stacks »). 1 = pas de cumul.
 @export var cumuls_max: int = 1
+## Maximum de cumuls SUR LE HÉROS, s'il est plus petit (0 = comme cumuls_max). Ex. la Fureur :
+## 10 pour le loup-garou, 3 pour le héros (étape 249).
+@export var cumuls_max_joueur: int = 0
 ## Statut déclenché quand on atteint le maximum de cumuls (les cumuls disparaissent).
 @export var statut_au_max: Statut
 ## Si coché : les dégâts par seconde sont multipliés par le nombre de cumuls
@@ -86,3 +99,11 @@ extends Resource
 @export var attaque_eclatement: Attaque
 ## Temps (s) pendant lequel les projectiles flottent avant de partir.
 @export var delai_eclatement: float = 0.5
+
+
+# Est-ce un MALUS (il gêne son porteur) ? Sinon c'est un bonus. Sert à ranger les statuts du
+# héros en deux lignes de carrés de couleur (StatutsHeros, étape 249).
+func est_un_malus() -> bool:
+	return degats_par_seconde > 0.0 or immobilise or bloque_soins or facteur_vitesse < 1.0 \
+		or facteur_vitesse_attaque < 1.0 or degats_recus_en_plus > 0.0 \
+		or facteur_degats_infliges < 1.0 or facteur_vitesse_roulade < 1.0 or adherence < 1.0

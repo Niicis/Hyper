@@ -13,7 +13,7 @@ portee = 10.0
 attaque_charge = ExtResource("10_charge")
 element_requis = ExtResource("2_foudre")
 nom = "Pas de l'éclair"
-description = "Ta roulade revient 30 % plus vite, et chaque roulade lance un éclair sur l'ennemi le plus proche (10 m) : 15 dégâts et une charge de foudre.
+description = "Ta roulade revient 30 % plus vite et lance un éclair sur l'ennemi le plus proche (15 dégâts, 1 charge de foudre).
 Demande la foudre."
 couleur = Color(0.7, 0.6, 1, 1)
 icone = "✨"

@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://d224mcurea2o"]
+
+[ext_resource type="Script" uid="uid://c3c3loc21ge2h" path="res://acteurs/pnj/para.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://dwh2sp260oimq" path="res://acteurs/pnj/interaction.tscn" id="2_interaction"]
+[ext_resource type="PackedScene" uid="uid://cujh15ywjnu4i" path="res://interface/boite_dialogue.tscn" id="3_dialogue"]
+[ext_resource type="Resource" uid="uid://dyqpalvkmu356" path="res://donnees/modeles/para.tres" id="4_modele"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_corps"]
+albedo_color = Color(0.16, 0.2, 0.42, 1)
+roughness = 0.6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_corps"]
+material = SubResource("StandardMaterial3D_corps")
+radius = 0.4
+height = 1.8
+
+[node name="Para" type="StaticBody3D"]
+script = ExtResource("1_script")
+scene_dialogue = ExtResource("3_dialogue")
+modele = ExtResource("4_modele")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_corps")
+
+[node name="Modele" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Corps" type="MeshInstance3D" parent="Modele"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_corps")
+
+[node name="Nom" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+modulate = Color(0.75, 0.82, 1, 1)
+text = "Para"
+font_size = 36
+outline_size = 8
+
+[node name="Interaction" parent="." instance=ExtResource("2_interaction")]
+texte_invite = "E ou B : parler"

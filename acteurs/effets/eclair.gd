@@ -1,7 +1,8 @@
 # eclair.gd
 # « L'éclair » (étape 170) : un éclair frappe un ennemi d'un coup du joueur. Son attaque est
 # dans donnees/attaques/eclair.tres : 30 dégâts et la foudre (donc 1 charge de foudre).
-# Utilisé par Mjölnir (un éclair tombe du ciel sur l'ennemi étourdi).
+# Utilisé par Mjölnir (un éclair tombe du ciel sur l'ennemi étourdi) et par le nuage de Kirin
+# pendant qu'il se charge (étape 255 : un éclair toutes les 5 orbes).
 # (Avant l'étape 216, les orbes de Kirin en lançaient aussi, et Kirin 2 les faisait passer
 # par une orbe d'eau : Kirin est maintenant un nuage, voir acteurs/effets/nuage_kirin.gd.)
 # Ce n'est pas un nœud : juste des fonctions « static », appelées par Eclair.frapper(...).

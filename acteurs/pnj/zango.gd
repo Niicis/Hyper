@@ -60,10 +60,15 @@ func _quand_monde_choisi(index: int) -> void:
 		var fois := monde.multiplicateur_vie_ennemis * Salle.FACTEUR_VIE_ENNEMIS
 		var note := "Les ennemis ordinaires ont %s fois leurs PV de base ici, puis +5 %% par salle " \
 			% String.num(fois, 2) + "traversée. Boss : PV fixes (déjà comptés). " \
-			+ "Les dégâts de tous montent de 3 % par salle traversée."
+			+ "Les dégâts de tous montent de 4 % par salle traversée, puis de plus en plus " \
+			+ "vite après 13 salles (20 salles : × 2,2 ; 40 salles : × 5,8)."
 		if monde.multiplicateur_experience != 1.0:
 			note += " Ici, l'expérience est multipliée par %s (déjà comptée)." \
 				% String.num(monde.multiplicateur_experience, 1)
+		# Les élites (étape 248) : à partir du 3e monde.
+		if index >= 2:
+			note += " Ici, 3 ennemis en plus d'une vague forment un ÉLITE (doré, plus grand) : " \
+				+ "PV × 3, coups +30 %, XP et or × 3."
 		_montrer_liste(monde.nom, _scenes_du_monde(monde), monde.multiplicateur_vie_ennemis, note,
 			monde.multiplicateur_experience)
 	elif index == mondes.size():

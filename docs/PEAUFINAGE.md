@@ -118,6 +118,53 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - Au départ, aucun objet : les premières salles au trésor ne donnent que de l'Essence.
 - La salle d'essai (pupitre) donne accès à tout, même à ce qui n'est pas débloqué (outil de test).
 - Plus tard : d'autres choses à débloquer (améliorations ? départ amélioré ?) si on le souhaite.
+- **Arbre d'avancement (souhait de Noé, 09/12/2026, « à terme »)** : transformer l'arborescence des cartes (les
+  prérequis : niveaux d'élément, cartes débloquées par d'autres cartes, combinaisons à Feu 7 + Foudre 7...) en
+  un **arbre d'avancement** permanent, visible dans le jeu. C'est par lui que le joueur **débloquera le contenu**
+  (objets, améliorations, combinaisons), à la place (ou en plus) de la liste de la Collectionneuse.
+  Pistes proposées par Claude (rien n'est décidé) :
+  - **Forme** : un tronc « Neutre » au centre (bases, Buddy, Fouet de l'Osa) et une branche par élément (Feu, Eau,
+    Foudre, Vent : carte de base → améliorations → objets de sa famille) ; chaque **combinaison** est un **pont**
+    entre deux branches (Vents ardents entre Feu et Vent), qui s'ouvre quand les deux côtés sont assez avancés :
+    l'arbre apprend les synergies au joueur.
+  - **Où** : un grand arbre ancien au milieu de la clairière du hub (le hub est déjà une clairière), ou la
+    Collectionneuse qui en devient la gardienne.
+  - **Prix** : l'Essence, comme aujourd'hui ; certains nœuds demandent aussi un exploit (« ??? » tant qu'il
+    n'est pas réussi), comme les `Deblocage` actuels.
+  - **Données** : un nœud = une ressource (contenus débloqués, prix, nœuds parents, exploit, place), comme
+    `Deblocage` aujourd'hui ; l'arbre peut être en grande partie construit depuis les prérequis déjà écrits.
+  Questions à trancher : qu'est-ce qui est ouvert dès la 1re partie (assez pour qu'elle reste amusante) ? les
+  prérequis PENDANT une partie (3 Agilité → Souplesse) restent-ils, ou l'arbre les remplace-t-il ? la
+  Collectionneuse disparaît-elle ? les achats déjà faits sont-ils gardés (sauvegarde par chemin de fichier) ?
+  les coups des armes (maître d'armes) et les tenues (Zango) restent-ils à part ? comment l'afficher sur un
+  téléphone debout (500 px de large : une branche à la fois, ou un arbre qu'on fait glisser et zoomer) ?
+  Plutôt à faire quand la liste du contenu sera à peu près stable, et peut-être comme un jalon à part
+  entière (ce n'est pas un petit réglage) : la règle « chaque nouveauté = un `Deblocage` » deviendrait alors
+  « chaque nouveauté = un nœud de l'arbre ».
+  **Conseils de Claude (notés à la demande de Noé, 09/12/2026)** :
+  - *Pourquoi c'est une bonne idée* : le joueur voit où il va (cases « ??? » à découvrir : envie de relancer une
+    partie) ; l'arbre colle au cœur du jeu (une combinaison = un pont entre deux branches, il apprend les
+    synergies sans passer par le Lexique) ; les premières parties sont plus lisibles (plus de 90 cartes
+    aujourd'hui : moins au départ, puis le jeu s'enrichit) ; presque tout existe déjà (Essence, exploits,
+    `Deblocage`, filtre des tirages, prérequis des cartes).
+  - *Ne pas avoir deux arbres qui se ressemblent* : l'arbre permanent (ce qu'on a le droit de trouver) et les
+    prérequis pendant une partie (3 Agilité → Souplesse). Choisir : garder les deux (et bien les distinguer à
+    l'écran) ou laisser l'arbre remplacer les prérequis.
+  - *Ne pas trop verrouiller* : la 1re partie doit rester amusante ; l'arbre débloque surtout de la VARIÉTÉ
+    (nouvelles cartes, objets, combinaisons), avec peu de bonus de puissance pure, pour ne pas devenir une
+    corvée (farmer de l'Essence) ; la PREMIÈRE combinaison doit arriver vite.
+  - *Ne pas diluer les tirages* : plus de contenu = moins de chances de tomber sur la carte voulue ; les
+    branches par élément aident ; plus tard, pouvoir « mettre en sommeil » un contenu débloqué.
+  - *Affichage sur téléphone debout* (500 px) : une branche à la fois (comme les sous-onglets de la
+    Collectionneuse) ou un arbre qu'on fait glisser et zoomer au doigt. C'est la plus grosse partie du travail.
+  - *Garder les achats déjà faits* au passage à l'arbre (sauvegarde par chemin de fichier).
+  - *Lieu* : un grand arbre ancien au milieu de la clairière du hub, où l'on dépense son Essence ; la
+    Collectionneuse peut en être la gardienne.
+  - *Moment* : quand la liste du contenu sera à peu près stable (sinon chaque nouveauté doit trouver sa place
+    dans l'arbre).
+  - *Taille* : une vraie fonctionnalité, pas un réglage : un jalon à part dans `docs/PLAN.md` (« Jalon 6 ter »).
+  - *Pour commencer* : trancher d'abord les questions ci-dessus (ce qui est ouvert au départ, sort des
+    prérequis en partie, rôle de la Collectionneuse, affichage).
 
 ## Statistiques
 - Les dégâts comptés sont ceux du coup, même au-delà des points de vie restants (un coup de 20 sur
@@ -304,3 +351,119 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Coop, ce qui ne se voit pas encore chez les autres** (étape 322) : les particules des effets (pluie et
   étincelles du nuage de Kirin...), la zone d'attaque (arc au sol) des coups des coéquipiers, les noms des
   statuts au-dessus des coéquipiers.
+
+- **Parchemin explosif (étape 242)** : en coop, les coéquipiers voient le parchemin et l'explosion, mais pas
+  le saut périlleux du héros qui le lance (il recule simplement). Le saut ne rend pas invulnérable : à
+  décider en jouant (et les 91 dégâts sont à régler).
+- **Ninja (étape 242)** : l'écharpe est simulée en code ; vérifier qu'elle ne traverse pas trop le corps dans
+  certaines animations (roulade, attaques).
+- **Nouveaux coups de l'arme de jet (étape 243)** : réglages à décider en jouant. Lune revenante (14 dégâts à
+  l'aller et au retour, Lune rattrapée +50 % de vitesse d'attaque 2,5 s : facile ou dur à rattraper ?), Grues de
+  papier (3 × 9 dégâts, virage 320°/s : trop sûres ? pas assez ?), Danse des ombres (39 dégâts par kunai, rayon
+  1,2 m : des ennemis serrés prennent plusieurs explosions ; 6 m, recharge 12 s). En coop, les coéquipiers ne
+  voient pas le héros devenir une ombre (seulement la ruée, la fumée n'est pas recopiée).
+- **Substitution (étape 244)** : réglages à décider en jouant (fenêtre 2 s, bûche 50 dégâts rayon 2 m, Invisible
+  1,5 s, recharge 10 s). L'invisibilité n'est qu'un voile pâle sur le modèle (une vraie transparence demanderait
+  de changer ses matériaux). En coop, les ennemis du SERVEUR ne savent pas que le joueur est invisible (il
+  faudrait l'envoyer avec sa position : à voir avec Nicolas) ; la substitution et la téléportation marchent, le
+  héros réapparaît derrière l'ennemi le plus proche (le serveur ne dit pas qui a frappé). Les dégâts dans le
+  temps (brûlure, lave) ne déclenchent pas la substitution.
+- **Coups Parchemin explosif et Danse des ombres (étape 245, 08/12/2026)** : dégâts choisis sans essai en jeu
+  (26 et 15,6 par kunai, au lieu de 91 et 39 en spéciale) et seuils de déblocage 350 / 450 utilisations : à
+  rééquilibrer après essai. La Danse reste une ruée invincible à chaque tour de combo (comme la Traversée de
+  l'épée) : à surveiller si elle rend le jeu trop facile.
+- **Réglages Luminosité / Contraste (étape 245)** : ils ne changent que l'image 3D, pas les menus ni le HUD
+  (dessinés par-dessus). Si la personne veut aussi assombrir les menus, il faudrait un filtre plein écran
+  (plus coûteux sur téléphone).
+- **Arme de jet ÷ 2 et dégâts des monstres (étape 247, 08/12/2026)** : les coups du combo du jet sont à moitié
+  (l'attaque chargée et les spéciales non) et les monstres frappent bien plus fort au fil des salles (× 5,8 après
+  40 salles) : l'équilibre global (arme de jet trop faible ? fin de partie trop dure ?) est à revoir après essai.
+- **Grues de papier (étape 247)** : grues × 2,4 ; pendant la Surcharge (projectiles × 2), elles deviennent très
+  grandes (environ 3 m d'envergure) : à réduire si c'est gênant.
+- **Un seul effet par ennemi pour les coups à plusieurs projectiles (étape 247)** : la Lune revenante pose de
+  nouveau ses effets au retour (c'est le même projectile) ; les sorts à plusieurs projectiles (éclats de la
+  Boule de feu 3...) ne sont pas concernés. À décider si on l'étend.
+- **Prudence de Buddy (étape 247)** : il évite les attaques des ennemis, mais pas les zones au sol (lave, zone
+  maudite, ondes annoncées) ; il recule tout droit (il peut buter contre un mur). Réglages (35 % / 55 %, 3 m,
+  pause × 1,8) choisis sans essai.
+- **Spéciale pendant une roulade (étape 248, choix fait sans demander)** : la spéciale part maintenant à tout
+  moment (combo, attaque chargée, geste d'un sort), SAUF pendant une roulade. À ouvrir aussi à la roulade si on
+  le souhaite (attention à la Traversée et à la Danse des ombres, qui sont déjà des ruées).
+- **Cérémonie des meilleurs (étape 248 ; 20 s depuis l'étape 256 : prix à 1 / 3,8 / 6,6 s, MVP annoncé à 9,6 s,
+  héros à 13,5 s)** : moments, podium, projecteurs
+  et confettis choisis sans essai sur téléphone. Chacun la voit de son côté (pas en même temps que les autres) ;
+  un joueur parti avant la fin n'y figure pas. Le « soutien » ne compte que le Fouet de l'Osa (et le soin des
+  Buddy) : à élargir si d'autres soins ou bonus aux alliés arrivent.
+- **Ennemis d'élite (étape 248)** : PV × 3, coups +30 %, XP et or × 3, taille × 1,3, à partir du 3e monde et pour
+  3 ennemis en plus : réglages à revoir après essai (salles assez difficiles ? élites trop longs à abattre ?).
+  Un élite qui invoque (Nécromancien) invoque des créatures normales.
+- **gdlint de `systemes/reseau/reseau.gd` (code de la coop, Nicolas)** : 32 remarques déjà là avant l'étape 248
+  (fichier de plus de 1000 lignes, plus de 20 fonctions publiques, lignes trop longues). Les nouveautés de
+  l'étape 248 n'en ajoutent aucune ; à découper un jour (comme `BilanCoop`), d'accord avec Nicolas.
+- **gdlint de `systemes/effets/statuts.gd`** : 21 fonctions publiques (limite 20), déjà le cas avant l'étape 249
+  (toutes servent ailleurs). À découper un jour (ex. l'affichage des statuts dans un script à part).
+- **Para présentera les nouveaux boss (étape 249)** : pour l'instant il ne fait que l'annoncer. Idées : une fiche
+  du prochain boss (nom, attaques, faiblesse), ou une petite scène où il apparaît.
+- **Doxe (étape 249)** : 2 objets à 400 💎, un seul achat par partie ; à revoir après essai (prix, nombre d'objets,
+  objets plus rares ?). En coop, chacun a ses propres offres.
+- **Course « bras en arrière » du Ninja (étape 249)** : angles choisis sans essai (buste penché de 29°, bras vers
+  l'arrière, un peu vers le bas et écartés) : à régler en jeu (`CourseBrasEnArriere`, constantes PENCHE, BAS, ECART).
+- **Ralentissements (étape 249)** : corrigés d'après la lecture du code (pas de mesure possible dans le cloud).
+  Ombres du soleil en une seule passe (`directional_shadow_mode = 0`) : si elles paraissent moins nettes, essayer
+  2 passes. Pistes encore ouvertes si des salles pleines restent lentes : le contour des personnages est aussi
+  dessiné dans les ombres (inutile), et chaque ennemi a son squelette animé à chaque image.
+- **Deux boss par monde (étape 251)** : tirage 50/50, le même boss peut revenir deux parties de suite. Option : ne
+  jamais tirer deux fois de suite le même (à mémoriser dans la sauvegarde).
+- **L'Écho des Ruines en coop (étape 251)** : ses dalles (copies exactes) et ses statues (ennemis) se voient sur les
+  téléphones, mais pas la silhouette bleu pâle de son écho ; son disque y est une boule simple (comme tout tir
+  d'ennemi). Le renvoi du disque par la Bourrasque ne marche qu'en solo (les tirs sont calculés par le serveur).
+- **Réglages de l'Écho des Ruines (étape 251)** : chiffres choisis sans essai (PV 1 450, dégâts, recharges, 3 coups
+  par statue, cachette à 6 % de vie perdue en 3 s, renvoi × 4) : à régler en jouant.
+- **La Dame aux Cierges en coop (étape 252)** : les cierges, la nuit et sa danse se voient sur les téléphones (l'état
+  des cierges part avec celui des ennemis), mais les dégâts des Ténèbres n'y suivent pas la difficulté de la salle
+  (un miroir n'a pas la force du vrai boss) ; le souffle glacé ne s'y dessine pas (seule sa zone d'attaque).
+- **Réglages de la Dame aux Cierges (étape 252)** : chiffres choisis sans essai (PV 5 200, Ténèbres 5 par seconde,
+  12 % de lumière, cercles de 3,2 m, flaques 6 s, danse 3 sauts, traînée 4 s) : à régler en jouant. Si la salle est
+  trop sombre sur un téléphone, monter `part_lumiere`.
+- **La Valseuse de givre en coop (étape 253)** : chaque appareil a ses propres murs de glace (copies) : un mur brisé
+  ou fondu par un joueur reste debout chez les autres jusqu'à sa fin (10 s). Le vent du blizzard pousse chacun
+  sur son téléphone (la direction est la même pour tous). Un miroir brisé la fait tomber sur le serveur.
+- **Réglages de la Valseuse de givre (étape 253)** : chiffres choisis sans essai (PV 3 900, Verglas : adhérence
+  0,12, murs 10 s et 3 coups, grand 8 de 7 × 3,5 m à 10 m/s, blizzard 3,6 m/s, éclats toutes les 4,5 s) : à régler
+  en jouant. Si le Verglas est trop pénible, monter `adherence` dans `donnees/statuts/verglas.tres`.
+- **Le Serpent des braises en coop (étape 254)** : chaque appareil a ses propres mares (copies) : une mare durcie par
+  un coup d'eau ne l'est que chez celui qui l'a frappée (le serveur ne le sait pas : le serpent ne s'y cogne pas).
+  Mouillé sur le serpent durcit bien les mares du serveur. Sa tête laisse passer les héros pendant le plongeon et
+  l'anneau.
+- **Réglages du Serpent des braises (étape 254)** : chiffres choisis sans essai (PV 7 200, tête × 2 / corps × 0,5,
+  10 anneaux, contact 10, mares 12 s, anneau de 3,6 m en 2,2 s, Serpenteau à 18 % des PV) : à régler en jouant.
+  Formes simples (pas de modèle 3D) : un vrai modèle de serpent pourra venir au peaufinage.
+- **Kirin en deux temps (étape 255)** : chiffres demandés (éclair toutes les 5 orbes, pluie 35 / 50 s, foudroiement
+  toutes les 5 s) ; à voir en jouant si le nuage met trop longtemps à se remplir (35 orbes) avant la pluie.
+- **Délai de la Tempête de fuego (étape 255)** : compté en temps réel (`Time.get_ticks_msec`) : une pause ou un menu
+  le fait passer quand même. Sans importance pour 10 s ; à revoir s'il faut un délai exact.
+- **« Passer » la cérémonie en coop (étape 256)** : celui qui passe arrive au hub pendant que les autres regardent
+  encore ; s'il est l'hôte et relance une partie tout de suite, la partie démarre pour tout le monde (leur cérémonie
+  est coupée). À voir s'il faut attendre que tout le monde ait fini.
+- **Plantages à partir de la fin du monde 3 (étape 257)** : la traversée automatique des 4 mondes ne montre pas de
+  fuite (objets, nœuds et mémoire stables d'une salle à l'autre). Cause encore inconnue : il faut savoir sur quel
+  appareil, à quel moment (boss ? beaucoup d'effets ?), et ce qu'affiche le compteur d'images (2e ligne) juste
+  avant. Pistes : trop de lumières et d'effets à la fois sur téléphone (WebGL), coop (messages plus gros avec
+  beaucoup d'ennemis). La traversée ne frappe aucun ennemi : elle ne mesure pas les effets des combats.
+- **Contrôle à une main (étape 258)** : seuils à régler en jouant (`GestesUneMain` : 24 px pour glisser, 0,25 s
+  avant la charge, balayage = moins de 0,3 s et au moins 70 px). Le coup part au LEVER du doigt (comme l'ancien
+  bouton) ; l'attaque chargée commence 0,25 s après le toucher (un peu plus longue à charger qu'au bouton).
+  Place des boutons Spéciale et Sort ; aide écrite en bas de l'écran (affichée jusqu'au premier geste).
+- **Textes (étape 259)** : les cartes de 130 à 150 caractères n'ont pas été raccourcies (Boucle d'Enel,
+  Gantelets de force, Combo de vent 3...), ni les entrées du Lexique (c'est la place du détail), ni les
+  dialogues du hub (Zango, Para). À revoir en jouant : quels textes gênent encore la lecture ?
+- **Fluidité de la Dame aux Cierges (étape 268)** : on ne peut pas mesurer les images par seconde dans le conteneur.
+  Si le combat rame encore sur téléphone, essayer l'option « Lumières des torches » (décochée = aucune vraie lampe),
+  et noter à quel moment ça rame (tout le combat ? la Danse des flammes ? la Pluie de cire ?).
+- **Fluidité (étape 273)** : impossible de mesurer les images par seconde dans le conteneur. À vérifier sur
+  téléphone avec le compteur : salle de la Loterie, hub, retour de Buddy, épée de Damoclès, beaucoup d'effets.
+  Pistes encore possibles : flammes du décor (`LueurDecor` : 2 dessins et un `_process` par flamme), modèles des
+  PNJ du hub (chacun avec son contour), nombre d'effets permis (`EffetPonctuel.NOMBRE_MAX` = 14 : baisser si besoin).
+- **Coup critique (proposé à l'étape 273, « plus tard »)** : nouvelle statistique « chance de critique » (coup
+  × 1,5). Idées : Fouet de l'Osa = +20 % de chance de critique pendant le bonus ; 2 objets : +10 % de chance de
+  critique ; un critique pose +1 cumul de l'élément du coup. À décider ensemble au moment du peaufinage.

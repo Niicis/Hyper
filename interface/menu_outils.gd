@@ -29,6 +29,9 @@ const MARGES: float = 80.0
 ## Les coffres qu'on peut poser (coffre au trésor, coffre de statistique).
 @export var coffres: Array[PackedScene] = []
 
+# Étape 248 : les prochains ennemis apparus sont des élites (bouton « Élite : oui/non »).
+var en_elite: bool = false
+
 @onready var boite: VBoxContainer = $Defilement/Centre/Panneau/Boite
 @onready var boite_ennemis: HFlowContainer = $Defilement/Centre/Panneau/Boite/Ennemis
 @onready var boite_elements: HFlowContainer = $Defilement/Centre/Panneau/Boite/Elements
@@ -82,7 +85,9 @@ func _construire(message: String) -> void:
 			enfant.queue_free()
 	for scene in ennemis:
 		_ajouter_bouton(boite_ennemis, _nom_de_scene(scene), _faire_apparaitre.bind(scene))
+	_ajouter_bouton(boite_ennemis, "Élite : %s" % ("oui" if en_elite else "non"), _basculer_elite)
 	_ajouter_bouton(boite_ennemis, "Vider la salle", _vider_la_salle)
+	_ajouter_bouton(boite_ennemis, "Finir la salle", _finir_la_salle)
 	if catalogue_elements != null:
 		for bonus in catalogue_elements.bonus:
 			_ajouter_bouton(boite_elements, bonus.nom_avec_icone(), _donner.bind(bonus))
@@ -102,6 +107,7 @@ func _construire(message: String) -> void:
 	for scene in coffres:
 		var nom_coffre := "Poser : %s" % _nom_de_scene(scene)
 		_ajouter_bouton(boite_joueur, nom_coffre, _poser_coffre.bind(scene))
+	_ajouter_bouton(boite_joueur, "Cérémonie (essai)", _essayer_la_ceremonie)
 	_ajouter_bouton(boite_joueur, "Tout réinitialiser", _reinitialiser)
 	aide.text = message
 
@@ -124,10 +130,44 @@ func _nom_de_scene(scene: PackedScene) -> String:
 
 func _faire_apparaitre(scene: PackedScene) -> void:
 	var ennemi := scene.instantiate() as Node3D
+	if en_elite and ennemi is Ennemi and not ennemi is Boss:
+		Elite.rendre_elite(ennemi as Ennemi)
+	# Salle d'essai : tout boss (mini-boss compris) a sa grande barre de vie en haut (BarreBoss).
+	if ennemi is Boss:
+		ennemi.add_to_group(BarreBoss.GROUPE)
 	get_tree().current_scene.add_child(ennemi)
 	var depart := point_apparition.global_position if point_apparition != null else Vector3.ZERO
 	ennemi.global_position = depart + Vector3(randf_range(-2.0, 2.0), 0.0, randf_range(-1.0, 1.0))
 	_construire("%s est apparu. (Ferme le menu pour le combattre.)" % _nom_de_scene(scene))
+
+
+func _basculer_elite() -> void:
+	en_elite = not en_elite
+	_construire("Les prochains ennemis seront des élites." if en_elite else "Ennemis normaux.")
+
+
+# La cérémonie des meilleurs (coop) avec des bilans inventés : toi (MVP) et 2 coéquipiers.
+func _essayer_la_ceremonie() -> void:
+	var joueur := _joueur()
+	var fiche := joueur.modele.resource_path if joueur != null and joueur.modele != null else ""
+	var arme := joueur.combat.arme.identifiant if joueur != null and joueur.combat.arme != null else ""
+	var bilans: Array[Dictionary] = [
+		_bilan_invente("Toi", fiche, arme, [5200, 31, 1, 60]),
+		_bilan_invente("Léa", "", "", [3900, 38, 0, 245]),
+		_bilan_invente("Tom", "", "", [2600, 22, 3, 0]),
+	]
+	fermer()
+	# Après le « plus de pause » de fermer() (lui aussi en différé) : tout s'arrête derrière.
+	get_tree().set_deferred("paused", true)
+	Ceremonie.lancer(get_tree().current_scene, bilans)
+
+
+# chiffres = [dégâts, ennemis vaincus, alliés relevés, soutien] (voir BilanCoop._mon_bilan).
+func _bilan_invente(pseudo: String, fiche: String, arme: String, chiffres: Array) -> Dictionary:
+	return {
+		"pseudo": pseudo, "fiche": fiche, "arme": arme, "degats": chiffres[0],
+		"vaincus": chiffres[1], "releves": chiffres[2], "soutien": chiffres[3],
+	}
 
 
 # Supprime les ennemis (pas les mannequins).
@@ -136,6 +176,16 @@ func _vider_la_salle() -> void:
 		if noeud is Ennemi:
 			noeud.queue_free()
 	_construire("Salle vidée.")
+
+
+# Comme à la fin d'une vraie salle (étape 247) : les ennemis disparaissent, et les améliorations
+# du joueur qui agissent en fin de salle se déclenchent (Combativité, joie de Buddy...).
+func _finir_la_salle() -> void:
+	_vider_la_salle()
+	var joueur := _joueur()
+	if joueur != null and not joueur.est_mort:
+		Amelioration.notifier_salle_terminee(joueur)
+	_construire("Salle finie : les effets de fin de salle ont lieu (Combativité, joie de Buddy...).")
 
 
 func _donner(bonus: Bonus) -> void:

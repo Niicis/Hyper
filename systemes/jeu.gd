@@ -11,12 +11,24 @@ const SCENE_PARTIE: String = "res://niveaux/partie.tscn"
 const SCENE_BAC_A_SABLE: String = "res://niveaux/bac_a_sable.tscn"
 ## La vérification faite par GitHub à chaque construction de la version web.
 const VERIFICATION: String = "res://systemes/verification/verifier_decor.gd"
+## Changement de lieu (étape 249) : images attendues avant (pour que l'écran « Chargement… »
+## soit bien affiché) et après (le temps que le nouveau lieu se construise), puis le fondu (s).
+const IMAGES_AVANT_CHANGEMENT: int = 2
+const IMAGES_APRES_CHANGEMENT: int = 3
+const DUREE_OUVERTURE: float = 0.35
 
 # Vrai pendant une partie (réglé par la partie elle-même), faux dans le hub.
 var en_partie: bool = false
+# L'écran noir « Chargement… » des changements de lieu (étape 249). Le jeu se fige un instant
+# le temps de fabriquer le nouveau lieu (hub, partie...) : derrière cet écran, ça ne se voit
+# plus (avant, l'image restait bloquée sur l'ancien lieu).
+var rideau: Rideau = null
+var changement_en_cours: bool = false
 
 
 func _ready() -> void:
+	rideau = Rideau.new()
+	add_child(rideau)
 	# Seulement si le jeu est lancé avec « -- --verifier-decor » (par GitHub, sans écran) :
 	# get_cmdline_user_args() = ce qui suit « -- » dans la commande.
 	if OS.get_cmdline_user_args().has("--verifier-decor"):
@@ -53,5 +65,15 @@ func aller_au_bac_a_sable() -> void:
 func _changer_de_scene(chemin: String) -> void:
 	# Si le jeu était en pause (écran de mort), on le relance.
 	get_tree().paused = false
+	if changement_en_cours:
+		return
+	changement_en_cours = true
+	rideau.fermer_tout_de_suite(true)
+	for _i in IMAGES_AVANT_CHANGEMENT:
+		await get_tree().process_frame
 	# Remplace toute la scène actuelle par une autre.
 	get_tree().change_scene_to_file(chemin)
+	for _i in IMAGES_APRES_CHANGEMENT:
+		await get_tree().process_frame
+	changement_en_cours = false
+	rideau.ouvrir(DUREE_OUVERTURE)

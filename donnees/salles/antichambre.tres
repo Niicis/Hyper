@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TypeSalle" format=3 uid="uid://dll8rqothoqe2"]
+
+[ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://2wf8isphm117" path="res://niveaux/salles/antichambre.tscn" id="2_plan_antichambre"]
+[ext_resource type="PackedScene" uid="uid://gj628uue6mhy" path="res://acteurs/pnj/antichambre.tscn" id="3_antichambre"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "L'antichambre"
+description = "Para et Doxe t'attendent
+avant le donjon"
+couleur = Color(0.45, 0.75, 1, 1)
+plans = Array[PackedScene]([ExtResource("2_plan_antichambre")])
+scene_pnj = ExtResource("3_antichambre")
+poids = 0.0

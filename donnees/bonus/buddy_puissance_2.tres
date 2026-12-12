@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AmeliorationRueeBuddy" format=3 uid="uid://bxg41xmyx20vh"]
+
+[ext_resource type="Script" uid="uid://c7iawolyxfvwg" path="res://systemes/objets/amelioration_ruee_buddy.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dv7q4vix7tr50" path="res://donnees/bonus/buddy_puissance.tres" id="2_puissance"]
+
+[resource]
+script = ExtResource("1_script")
+facteur_degats = 2.0
+recharge_ruee = 20.0
+longueur_ruee = 5.0
+largeur_ruee = 1.6
+duree_ruee = 0.3
+degats_ruee = 400.0
+recul_ruee = 4.0
+nom = "Buddy Puissance 2"
+description = "Buddy Puissance fait 2 fois plus de dégâts. Toutes les 20 s, il fonce 5 m droit devant et traverse les ennemis : 400 dégâts à chacun."
+couleur = Color(1, 0.45, 0.32, 1)
+icone = "🪓"
+dans_general = true
+bonus_requis = ExtResource("2_puissance")
+niveau_neutre_requis = 28

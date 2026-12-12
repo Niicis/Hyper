@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://b0wbpyrbwn2fa"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Cire collante"
+tag = &"cire"
+couleur = Color(0.96, 0.9, 0.72, 1)
+duree = 0.4
+facteur_vitesse = 0.5

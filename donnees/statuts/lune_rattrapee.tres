@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://76alol4u5ac0"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Lune rattrapée"
+tag = &"lune_rattrapee"
+couleur = Color(0.75, 0.85, 1, 1)
+duree = 2.5
+facteur_vitesse_attaque = 1.5
+cumuls_max = 1

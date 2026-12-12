@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bkf4b32gis0u1"]
+
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://dqrssckbry08" path="res://acteurs/ennemis/anneau_serpent.gd" id="2_script"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_anneau"]
+radius = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_anneau"]
+radius = 0.6
+height = 1.2
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_braise"]
+shading_mode = 0
+albedo_color = Color(1, 0.5, 0.1, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_braise"]
+material = SubResource("StandardMaterial3D_braise")
+inner_radius = 0.5
+outer_radius = 0.66
+rings = 16
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roche"]
+albedo_color = Color(0.2, 0.09, 0.06, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_ecaille"]
+material = SubResource("StandardMaterial3D_roche")
+size = Vector3(0.18, 0.4, 0.5)
+
+[node name="AnneauSerpent" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+modele = null
+attaque = null
+vitesse = 0.0
+vitesse_rotation = 0.0
+couleur = Color(0.3, 0.12, 0.07, 1)
+experience_donnee = 0.0
+or_donne = 0
+essence_donnee = 0
+duree_apparition = 0.0
+nom_bestiaire = "Anneau de braise"
+interrompu_par_les_coups = false
+etourdi_par_les_coups = false
+resistance_recul = 1.0
+
+[node name="Collision" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("SphereShape3D_anneau")
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("SphereMesh_anneau")
+
+[node name="Yeux" parent="Corps"]
+visible = false
+
+[node name="Braise" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("TorusMesh_braise")
+
+[node name="Ecaille" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0.05)
+mesh = SubResource("PrismMesh_ecaille")
+
+[node name="PointsDeVie" parent="."]
+maximum = 100000.0
+
+[node name="Statuts" parent="."]
+hauteur_textes = 1.6

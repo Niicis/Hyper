@@ -318,3 +318,94 @@ repeindre('barbare_texture.png', 'barbare_cendres_texture.png', {
     (3, 2): ((0.08, 0.06, 0.06), (0.24, 0.19, 0.18)),   # jambes -> cendre sombre
     (7, 2): ((0.55, 0.08, 0.02), (1.00, 0.42, 0.06)),   # bandes des bras -> lave
 })
+
+# La tenue Ninja de l'ombre (étape 242) : le voleur à capuche en bleu nuit presque noir, bandes
+# rouges aux bras (comme son écharpe), cuir et bottes noirs, boucle d'acier.
+repeindre('voleur_texture.png', 'voleur_ninja_texture.png', {
+    (1, 1): ((0.04, 0.05, 0.09), (0.17, 0.19, 0.30)),   # capuche -> bleu nuit
+    (0, 1): ((0.06, 0.07, 0.11), (0.22, 0.24, 0.34)),   # tunique -> bleu nuit plus clair
+    (5, 2): ((0.35, 0.03, 0.05), (0.80, 0.10, 0.12)),   # bandes des bras -> rouge
+    (5, 0): ((0.05, 0.04, 0.05), (0.18, 0.15, 0.17)),   # cuir -> noir
+    (6, 0): ((0.05, 0.04, 0.05), (0.18, 0.15, 0.17)),
+    (3, 0): ((0.35, 0.37, 0.42), (0.80, 0.82, 0.88)),   # boucle -> acier
+    (3, 2): ((0.05, 0.06, 0.10), (0.18, 0.20, 0.30)),   # jambes -> bleu nuit
+    (7, 1): ((0.03, 0.03, 0.04), (0.12, 0.12, 0.15)),   # bottes -> noires
+    (1, 0): ((0.03, 0.03, 0.04), (0.12, 0.11, 0.13)),   # cheveux -> noirs
+})
+
+# Para, le héraut de la salle d'entrée (étape 249) : le mage en bleu nuit et argent.
+PARA = {
+    (0, 1): ((0.03, 0.06, 0.16), (0.14, 0.24, 0.48)),   # robe violette -> bleu nuit
+    (1, 1): ((0.03, 0.06, 0.16), (0.14, 0.24, 0.48)),
+    (7, 1): ((0.02, 0.03, 0.08), (0.08, 0.12, 0.26)),   # violet foncé -> presque noir
+    (2, 1): ((0.40, 0.42, 0.50), (0.86, 0.88, 0.95)),   # cape rose -> argent
+    (5, 0): ((0.55, 0.58, 0.66), (0.95, 0.96, 1.00)),   # bordures orange -> argent clair
+    (2, 2): ((0.70, 0.55, 0.10), (1.00, 0.90, 0.45)),   # pierres -> or
+    (6, 2): ((0.70, 0.55, 0.10), (1.00, 0.90, 0.45)),   # pierre du bâton -> or
+}
+repeindre('mage_texture.png', 'mage_para_texture.png', PARA)
+
+# Doxe, le marchand de la salle d'entrée (étape 249) : le voleur à capuche en bleu Essence.
+DOXE = {
+    (1, 1): ((0.03, 0.10, 0.22), (0.16, 0.42, 0.72)),   # capuche et cape -> bleu profond
+    (0, 1): ((0.06, 0.24, 0.36), (0.30, 0.72, 0.92)),   # tunique -> bleu Essence
+    (5, 2): ((0.05, 0.16, 0.26), (0.22, 0.50, 0.70)),   # bandes des bras
+    (3, 0): ((0.40, 0.75, 0.95), (0.85, 0.98, 1.00)),   # boucle -> cristal
+    (3, 2): ((0.04, 0.06, 0.10), (0.16, 0.20, 0.28)),   # jambes -> sombres
+    (7, 1): ((0.03, 0.04, 0.06), (0.14, 0.16, 0.20)),   # bottes -> noires
+}
+repeindre('voleur_texture.png', 'voleur_doxe_texture.png', DOXE)
+
+# L'Écho des Ruines, second boss des Ruines (étape 251) : le mage taillé dans la pierre des ruines,
+# yeux et pierres d'un bleu pâle d'écho.
+repeindre('mage_texture.png', 'mage_pierre_texture.png', {
+    (0, 1): ((0.34, 0.33, 0.30), (0.66, 0.64, 0.59)),   # robe violette -> pierre grise
+    (1, 1): ((0.34, 0.33, 0.30), (0.66, 0.64, 0.59)),
+    (7, 1): ((0.20, 0.20, 0.19), (0.42, 0.41, 0.38)),   # violet foncé -> pierre sombre
+    (2, 1): ((0.24, 0.32, 0.34), (0.48, 0.60, 0.62)),   # cape rose -> pierre bleutée (mousse)
+    (5, 0): ((0.36, 0.62, 0.70), (0.70, 0.92, 1.00)),   # bordures orange -> bleu d'écho
+    (3, 0): ((0.30, 0.28, 0.24), (0.58, 0.55, 0.48)),   # métal -> pierre ancienne
+    (4, 0): ((0.30, 0.28, 0.24), (0.58, 0.55, 0.48)),
+    (0, 0): ((0.48, 0.47, 0.44), (0.74, 0.72, 0.68)),   # peau -> pierre claire
+    (7, 2): ((0.48, 0.47, 0.44), (0.74, 0.72, 0.68)),   # mains
+    (1, 0): ((0.40, 0.39, 0.36), (0.62, 0.60, 0.56)),   # cheveux -> pierre
+    (2, 0): ((0.35, 0.80, 1.00), (0.80, 0.97, 1.00)),   # yeux -> bleu d'écho lumineux
+    (2, 2): ((0.35, 0.80, 1.00), (0.80, 0.97, 1.00)),   # pierres -> bleu d'écho
+    (6, 2): ((0.35, 0.80, 1.00), (0.80, 0.97, 1.00)),   # pierre du bâton -> bleu d'écho
+    (3, 2): ((0.22, 0.21, 0.20), (0.44, 0.42, 0.40)),   # jambes -> pierre sombre
+})
+
+
+# La Dame aux Cierges, second boss de la Crypte (étape 252) : la mage en robe de deuil noire et
+# violette, voile couleur de cire, peau blême, cheveux blancs, bordures dorées de chandelle.
+repeindre('mage_texture.png', 'mage_cierges_texture.png', {
+    (0, 1): ((0.06, 0.04, 0.09), (0.24, 0.17, 0.32)),   # robe violette -> deuil noir-violet
+    (1, 1): ((0.06, 0.04, 0.09), (0.24, 0.17, 0.32)),
+    (7, 1): ((0.03, 0.02, 0.05), (0.14, 0.10, 0.20)),   # violet foncé -> presque noir
+    (2, 1): ((0.62, 0.58, 0.48), (0.96, 0.92, 0.80)),   # cape rose -> voile couleur de cire
+    (5, 0): ((0.62, 0.40, 0.12), (1.00, 0.80, 0.42)),   # bordures orange -> or de chandelle
+    (3, 0): ((0.30, 0.26, 0.20), (0.62, 0.55, 0.42)),   # métal -> laiton terni
+    (4, 0): ((0.30, 0.26, 0.20), (0.62, 0.55, 0.42)),
+    (0, 0): ((0.62, 0.64, 0.70), (0.86, 0.88, 0.93)),   # peau -> blême
+    (7, 2): ((0.62, 0.64, 0.70), (0.86, 0.88, 0.93)),   # mains
+    (1, 0): ((0.78, 0.78, 0.82), (0.98, 0.98, 1.00)),   # cheveux -> blancs
+    (2, 0): ((0.95, 0.70, 0.30), (1.00, 0.92, 0.60)),   # yeux -> or de flamme
+    (2, 2): ((0.95, 0.70, 0.30), (1.00, 0.92, 0.60)),   # pierres -> or de flamme
+    (3, 2): ((0.04, 0.03, 0.06), (0.18, 0.14, 0.24)),   # jambes -> noir-violet
+})
+
+
+# La Valseuse de givre, second boss du Glacier (étape 253) : la voleuse à capuche en patineuse :
+# capuche et cape blanc givré, tunique bleu glace, bandes et boucle de cristal, bottes argent.
+repeindre('voleur_texture.png', 'voleur_givre_texture.png', {
+    (1, 1): ((0.62, 0.72, 0.82), (0.96, 0.98, 1.00)),   # capuche et cape -> blanc givré
+    (0, 1): ((0.22, 0.44, 0.66), (0.58, 0.82, 0.98)),   # tunique -> bleu glace
+    (5, 2): ((0.40, 0.72, 0.92), (0.82, 0.96, 1.00)),   # bandes des bras -> cristal
+    (5, 0): ((0.30, 0.40, 0.52), (0.66, 0.78, 0.90)),   # cuir -> argent bleuté
+    (6, 0): ((0.30, 0.40, 0.52), (0.66, 0.78, 0.90)),
+    (3, 0): ((0.45, 0.80, 0.98), (0.88, 0.99, 1.00)),   # boucle -> cristal
+    (3, 2): ((0.16, 0.30, 0.48), (0.42, 0.62, 0.84)),   # jambes -> bleu nuit glacé
+    (7, 1): ((0.55, 0.62, 0.70), (0.92, 0.95, 1.00)),   # bottes -> patins d'argent
+    (1, 0): ((0.80, 0.86, 0.92), (0.98, 0.99, 1.00)),   # cheveux -> blancs
+    (0, 0): ((0.66, 0.72, 0.80), (0.90, 0.93, 0.98)),   # peau -> pâle et froide
+})

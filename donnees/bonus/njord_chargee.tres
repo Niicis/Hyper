@@ -10,6 +10,6 @@ bonus_requis = ExtResource("9_typhon")
 element = ExtResource("2_ref")
 partie = 1
 cumuls_en_plus_dernier_coup = 1
-nom = "Tourbillon de Njord"
+nom = "Attaque chargée de Njord"
 description = "L'attaque chargée porte l'eau ET le vent : elle mouille les ennemis autour de toi (2 Mouillé) et les repousse loin."
 couleur = Color(0.3, 0.6, 1, 1)

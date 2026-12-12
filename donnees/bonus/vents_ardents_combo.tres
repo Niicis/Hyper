@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dfce7u5o8ggok" path="res://systemes/progression/bonus_element.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://r0cco7x17ahs" path="res://donnees/elements/vents_ardents.tres" id="2_ref"]
+[ext_resource type="Resource" uid="uid://b6oglbjmvi4hy" path="res://donnees/bonus/tempete_de_fuego.tres" id="9_tempete"]
 
 [resource]
 script = ExtResource("1_script")
+bonus_requis = ExtResource("9_tempete")
 element = ExtResource("2_ref")
 partie = 0
 cumuls_en_plus_dernier_coup = 1
 nom = "Combo ardent"
-description = "Tous les coups du combo portent le feu ET le vent : ils enflamment (Brûlure), les premiers attirent l'ennemi, le dernier le repousse loin et pose 2 Brûlures."
+description = "Tes coups du combo enflamment et déplacent : les premiers attirent, le dernier repousse loin (2 Brûlures)."
 couleur = Color(1, 0.42, 0.12, 1)

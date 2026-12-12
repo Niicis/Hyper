@@ -90,6 +90,9 @@ func _serveur_annoncer_effet(noeud: Node3D) -> void:
 		d["reglages"] = Vector4(frappe.rayon, frappe.delai, frappe.attente,
 				1.0 if frappe.secousse else 0.0)
 		d["couleur"] = frappe.couleur
+		# Étape 251 : la classe exacte (dalle, stalactite...) et ses réglages en plus.
+		d["classe"] = (frappe.get_script() as Script).resource_path
+		d["en_plus"] = frappe.reglages_coop()
 		if noeud is MeteoreVolcan:
 			d["rocher"] = Vector2((noeud as MeteoreVolcan).duree_rocher,
 					(noeud as MeteoreVolcan).rayon_rocher)
@@ -179,9 +182,11 @@ func _serveur_envoyer_ennemis() -> void:
 			statuts_vrai.append([actif.statut.resource_path, actif.cumuls, actif.temps_restant])
 		# Le bouclier du Roi des cendres (il réduit les dégâts : les téléphones doivent le savoir).
 		var bouclier: bool = ennemi.get("bouclier_actif") == true
+		# L'état propre à un boss (étape 252 : les cierges de la Dame), résumé en un nombre.
+		var special: int = int(ennemi.call("etat_special")) if ennemi.has_method("etat_special") else 0
 		liste.append([ennemi.get_meta(&"id_reseau"), ennemi.scene_file_path, ennemi.global_position,
 			ennemi.rotation.y, ennemi.velocity, vie.actuels, vie.maximum, int(ennemi.etat), chemin_attaque,
-			statuts_vrai, bouclier])
+			statuts_vrai, bouclier, Elite.est_elite(ennemi), special])
 	# Les tirs ennemis (vers les joueurs), pour qu'on les voie arriver.
 	var projectiles: Array = []
 	for noeud in get_tree().get_nodes_in_group(Projectile.GROUPE):
@@ -395,7 +400,9 @@ func _etat_ennemis(endroit: String, liste: Array, projectiles: Array) -> void:
 		miroirs_vus[id] = maintenant
 		var miroir: Variant = miroirs.get(id)
 		if not is_instance_valid(miroir):
-			miroir = _creer_miroir(salle, id, str(donnees[1]), donnees[2] as Vector3)
+			# (Étape 248 : un ennemi d'élite est montré en élite : plus grand, doré.)
+			var elite: bool = donnees.size() > 11 and donnees[11] == true
+			miroir = _creer_miroir(salle, id, str(donnees[1]), donnees[2] as Vector3, elite)
 			if miroir == null:
 				continue
 			miroirs[id] = miroir
@@ -419,7 +426,9 @@ func _etat_ennemis(endroit: String, liste: Array, projectiles: Array) -> void:
 
 
 # Un vrai ennemi de la même scène, en miroir : il ne pense pas, ses dégâts partent au serveur.
-func _creer_miroir(salle: Node, id: int, chemin_scene: String, lieu: Vector3) -> Ennemi:
+func _creer_miroir(
+	salle: Node, id: int, chemin_scene: String, lieu: Vector3, elite: bool = false
+) -> Ennemi:
 	var scene := load(chemin_scene) as PackedScene
 	if scene == null:
 		return null
@@ -427,6 +436,8 @@ func _creer_miroir(salle: Node, id: int, chemin_scene: String, lieu: Vector3) ->
 	if miroir == null:
 		return null
 	miroir.miroir = true
+	if elite:
+		miroir.set_meta(Elite.META, true)
 	miroir.set_meta(&"id_reseau", id)
 	miroir.lieu_serveur = lieu
 	salle.add_child(miroir)
@@ -462,6 +473,8 @@ func _mettre_a_jour_miroir(miroir: Ennemi, d: Array) -> void:
 		var visuel := miroir.get("bouclier_visuel") as Node3D
 		if visuel != null:
 			visuel.visible = bool(d[10])
+	if d.size() > 12 and miroir.has_method("recevoir_etat_special"):
+		miroir.call("recevoir_etat_special", int(d[12]))
 
 
 func _retirer_absents(images: Dictionary, vus: Dictionary) -> void:
@@ -514,11 +527,7 @@ func _effet_pose(endroit: String, sorte: String, d: Dictionary) -> void:
 		salle.add_child(maree)
 		return
 	elif sorte == "frappe" or sorte == "meteore" or sorte == "geyser":
-		var frappe: FrappeAuSol = FrappeAuSol.new()
-		if sorte == "meteore":
-			frappe = MeteoreVolcan.new()
-		elif sorte == "geyser":
-			frappe = GeyserFeu.new()
+		var frappe := _nouvelle_frappe(sorte, str(d.get("classe", "")))
 		var reglages := d["reglages"] as Vector4
 		frappe.rayon = reglages.x
 		frappe.delai = reglages.y
@@ -529,6 +538,7 @@ func _effet_pose(endroit: String, sorte: String, d: Dictionary) -> void:
 			var rocher := d["rocher"] as Vector2
 			(frappe as MeteoreVolcan).duree_rocher = rocher.x
 			(frappe as MeteoreVolcan).rayon_rocher = rocher.y
+		frappe.appliquer_reglages_coop(d.get("en_plus", {}) as Dictionary)
 		# (Sans attaque : la copie ne touche personne.)
 		frappe.top_level = true
 		frappe.position = d["lieu"] as Vector3
@@ -551,6 +561,21 @@ func _effet_pose(endroit: String, sorte: String, d: Dictionary) -> void:
 		effet = CercleApparition.creer(d["couleur"] as Color, float(d["duree"]))
 	salle.add_child(effet)
 	effet.global_position = d["lieu"] as Vector3
+
+
+# La copie d'une frappe au sol : de la même classe que celle du serveur (étape 251 : dalles de
+# l'Écho, stalactites...), sinon une frappe simple.
+func _nouvelle_frappe(sorte: String, classe: String) -> FrappeAuSol:
+	var script := load(classe) as Script if classe.begins_with("res://") else null
+	if script != null:
+		var copie := script.new() as FrappeAuSol
+		if copie != null:
+			return copie
+	if sorte == "meteore":
+		return MeteoreVolcan.new()
+	if sorte == "geyser":
+		return GeyserFeu.new()
+	return FrappeAuSol.new()
 
 
 # Une copie de l'attaque, avec la force de l'ennemi qui l'a lancée (il n'existe que sur le serveur).
@@ -594,6 +619,8 @@ func _ennemi_vaincu(endroit: String, id: int, tueur: int, experience: float, mon
 	var joueur := _joueur()
 	if joueur == null or endroit != _lieu():
 		return
+	if tueur == multiplayer.get_unique_id():
+		bilan.noter_vaincu()
 	var miroir: Variant = miroirs.get(id)
 	miroirs.erase(id)
 	if is_instance_valid(miroir) and (miroir as Ennemi).etat != Ennemi.Etat.MORT:

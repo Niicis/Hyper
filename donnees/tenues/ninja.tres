@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Tenue" format=3 uid="uid://b2w3l0fjtohdd"]
+
+[ext_resource type="Script" uid="uid://dj4mwusgr5ms8" path="res://systemes/visuel/tenue.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://b2kfiu1x25212" path="res://donnees/modeles/ninja.tres" id="2_modele"]
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="6_description"]
+[ext_resource type="Resource" uid="uid://d4hta62danggg" path="res://donnees/modeles/grenouille_verte.tres" id="3_verte"]
+[ext_resource type="Resource" uid="uid://bgcfci70goy7s" path="res://donnees/modeles/grenouille_orange.tres" id="4_orange"]
+[ext_resource type="Resource" uid="uid://bcktksntlnlpa" path="res://donnees/modeles/grenouille_rouge.tres" id="5_rouge"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Ninja de l'ombre"
+icone = "🌑"
+description = "Capuche bleu nuit, visage masqué et longue écharpe rouge. Un couteau à la place de l'épée, un kunai au jet. Buddy y devient une grenouille."
+modele = ExtResource("2_modele")
+modeles_buddy = Array[ExtResource("6_description")]([ExtResource("3_verte"), ExtResource("4_orange"), ExtResource("5_rouge")])

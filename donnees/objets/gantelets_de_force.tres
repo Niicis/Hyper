@@ -12,5 +12,5 @@ aussi_les_sorts = false
 prix = 90
 nom = "Gantelets de force"
 description = "Chaque roulade te donne 1 cumul de Force (10 au plus, perdus 5 s après le dernier). Chaque attaque (pas les sorts) en dépense un : +30 % de dégâts."
-couleur = Color(1, 0.6, 0.2, 1)
+couleur = Color(0.95, 0.88, 0.65, 1)
 icone = "🧤"

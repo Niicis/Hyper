@@ -43,6 +43,8 @@ var hote: int = 0
 var arrivees: Array[int] = []
 # Graine du hasard de la partie à venir (0 = hasard normal), lue par Partie._ready().
 var graine: int = 0
+# Ce que chaque joueur fait pour l'équipe (cérémonie des meilleurs, étape 248) : voir BilanCoop.
+var bilan := BilanCoop.new()
 # Serveur : identifiant du joueur -> sa doublure (JoueurDistant) ; numéro donné au prochain ennemi.
 var doublures: Dictionary = {}
 var doublures_buddy: Dictionary = {}

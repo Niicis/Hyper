@@ -7,6 +7,6 @@
 script = ExtResource("1_script")
 element = ExtResource("2_element")
 partie = 2
-nom = "Estoc de vent"
+nom = "Spéciale de vent"
 description = "La spéciale projette les ennemis transpercés."
 couleur = Color(0.7, 1, 0.85, 1)

@@ -7,8 +7,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Coffre-fort de Midas"
-description = "Pas de combat
-2 trésors + le trésor de Midas"
+description = "3 trésors, sans combat"
 couleur = Color(1, 0.85, 0.2, 1)
 plans = Array[PackedScene]([ExtResource("2_arene_ouverte")])
 contient_tresor = true

@@ -1,55 +1,162 @@
 [gd_scene format=3 uid="uid://dhui131si7ofk"]
 
-[ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_projectile"]
+[ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_script"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
 radius = 0.25
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lame"]
-albedo_color = Color(0.45, 0.47, 0.52, 1)
-metallic = 0.7
-roughness = 0.3
-
-[sub_resource type="BoxMesh" id="BoxMesh_lame"]
-material = SubResource("StandardMaterial3D_lame")
-size = Vector3(0.07, 0.03, 0.4)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_acier"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.8, 0.84, 0.92, 1)
+roughness = 0.45
+emission_enabled = true
+emission = Color(0.55, 0.62, 0.8, 1)
+emission_energy_multiplier = 0.35
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_manche"]
-albedo_color = Color(0.15, 0.12, 0.1, 1)
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.42, 0.1, 0.1, 1)
+roughness = 0.45
 
-[sub_resource type="BoxMesh" id="BoxMesh_manche"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_anneau"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.3, 0.3, 0.36, 1)
+roughness = 0.45
+
+[sub_resource type="PrismMesh" id="PrismMesh_pointe"]
+material = SubResource("StandardMaterial3D_acier")
+size = Vector3(0.13, 0.3, 0.03)
+
+[sub_resource type="PrismMesh" id="PrismMesh_talon"]
+material = SubResource("StandardMaterial3D_acier")
+size = Vector3(0.13, 0.06, 0.03)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_manche"]
 material = SubResource("StandardMaterial3D_manche")
-size = Vector3(0.04, 0.04, 0.18)
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.16
+radial_segments = 8
+rings = 1
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_etiquette"]
-albedo_color = Color(1, 0.5, 0.1, 1)
+[sub_resource type="TorusMesh" id="TorusMesh_anneau"]
+material = SubResource("StandardMaterial3D_anneau")
+inner_radius = 0.022
+outer_radius = 0.045
+rings = 12
+ring_segments = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_papier"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.95, 0.86, 0.64, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sceau"]
+albedo_color = Color(1, 0.35, 0.12, 1)
 emission_enabled = true
-emission = Color(1, 0.45, 0.05, 1)
-emission_energy_multiplier = 2.5
+emission = Color(1, 0.3, 0.05, 1)
+emission_energy_multiplier = 3.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_etiquette"]
-material = SubResource("StandardMaterial3D_etiquette")
-size = Vector3(0.12, 0.02, 0.14)
+material = SubResource("StandardMaterial3D_papier")
+size = Vector3(0.11, 0.06, 0.15)
+
+[sub_resource type="SphereMesh" id="SphereMesh_sceau"]
+material = SubResource("StandardMaterial3D_sceau")
+radius = 0.035
+height = 0.07
+radial_segments = 8
+rings = 4
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trainee"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_trainee"]
+material = SubResource("StandardMaterial3D_trainee")
+size = Vector2(0.15, 0.15)
+
+[sub_resource type="Curve" id="Curve_trainee"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_trainee"]
+offsets = PackedFloat32Array(0.00, 0.50, 1.00)
+colors = PackedColorArray(1.0, 0.95, 0.6, 1.0, 1.0, 0.5, 0.12, 0.85, 0.6, 0.15, 0.05, 0.0)
 
 [node name="KunaiExplosif" type="Area3D"]
-script = ExtResource("1_projectile")
+script = ExtResource("1_script")
 
 [node name="Zone" type="CollisionShape3D" parent="."]
 shape = SubResource("SphereShape3D_zone")
 
 [node name="Forme" type="Node3D" parent="."]
 
-[node name="Lame" type="MeshInstance3D" parent="Forme"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.08)
+[node name="Pointe" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.13)
 cast_shadow = 0
-mesh = SubResource("BoxMesh_lame")
+mesh = SubResource("PrismMesh_pointe")
+
+[node name="Talon" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.05)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_talon")
 
 [node name="Manche" type="MeshInstance3D" parent="Forme"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.16)
 cast_shadow = 0
-mesh = SubResource("BoxMesh_manche")
+mesh = SubResource("CylinderMesh_manche")
+
+[node name="Anneau" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.27)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_anneau")
 
 [node name="Etiquette" type="MeshInstance3D" parent="Forme"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.16)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_etiquette")
+
+[node name="Sceau" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0.16)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_sceau")
+
+[node name="Trainee" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 22
+lifetime = 0.32
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_trainee")
+emission_shape = 1
+emission_sphere_radius = 0.06
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -2.5, 0)
+initial_velocity_min = 0.4
+initial_velocity_max = 1.0
+scale_amount_min = 0.6
+scale_amount_max = 1.0
+scale_amount_curve = SubResource("Curve_trainee")
+color_ramp = SubResource("Gradient_trainee")

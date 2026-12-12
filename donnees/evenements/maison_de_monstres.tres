@@ -6,8 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Maison de monstres"
-annonce = "MAISON DE MONSTRES !
-Deux fois plus d'ennemis... un mini-boss, et un coffre à la fin."
+annonce = "MAISON DE MONSTRES !"
 couleur = Color(1, 0.2, 0.15, 1)
 chance = 0.05
 multiplicateur_vagues = 2.0

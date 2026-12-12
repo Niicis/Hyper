@@ -163,6 +163,73 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Réglages du 07/12/2026 (6) (étape 241) : Tourbillon de hache du Boss des Ruines (puis tournis), PV du
     Vampire +30 % et du Roi des cendres +40 %, vie des ennemis × 2 à deux en coop, Surcharge 2 et 3 +15 % / +30 %
     de dégâts, Potion 1 min 30, Allonge (combo 30 % plus loin), carte Buddy proposée d'office au niveau neutre 7.
+  - [x] Lot du 08/12/2026 (étape 242) : +5 PV par montée de niveau, spéciale Parchemin explosif de l'arme de
+    jet (saut périlleux arrière), projectiles de l'arme de jet redessinés et kunai tenu en main, tenue Ninja de
+    l'ombre (masque, longue écharpe qui flotte). 6 nouveaux coups de l'arme de jet proposés (à choisir).
+  - [x] Arme de jet (étape 243) : coups Lune revenante (boomerang, rattrapée = attaques plus rapides) et Grues
+    de papier (chercheuses), spéciale Danse des ombres (ruée d'ombre, kunai qui explosent ensemble) ; Éventail
+    et Salve retirés.
+  - [x] Spéciale Substitution de l'arme de jet (étape 244) : 2 s pour esquiver un coup, bûche qui explose à sa
+    place, réapparition derrière l'attaquant, Invisible 1,5 s (les ennemis ne visent plus le joueur).
+  - [x] Étape 245 : Parchemin explosif (350 utilisations) et Danse des ombres (450) deviennent des coups du
+    combo de l'arme de jet (dégâts baissés) ; Pause > Options > Image : curseurs Luminosité et Contraste
+    (50 à 150 %) et bouton « Par défaut ».
+  - [x] Étape 246 : recharge de la Substitution 15 s (au lieu de 10 s).
+  - [x] Étape 247 : bug du Shuriken géant pendant la Surcharge, coups du jet ÷ 2 (grues à 7, plus grandes),
+    un seul effet par ennemi pour les coups à plusieurs projectiles, dégâts des monstres plus forts (courbe
+    comme l'XP), Buddy plus grand une fois évolué, prudent à vie basse, joyeux en fin de salle.
+  - [x] Étape 248 : cérémonie des meilleurs en coop (soutien, sauveteur, chasseur, MVP sur un podium), Fouet de
+    l'Osa aux coéquipiers, ennemis d'élite dès le 3e monde, spéciales à tout moment (sauf roulade), visée du
+    kunai explosif, Substitution sans invisibilité, Danse des ombres tournée vers sa cible, cartes « Spéciale »
+    et « Attaque chargée », Plasma −1/3, traces de feu effacées entre les salles, loup-garou 1 à 3 courses.
+  - [x] Étape 249 : l'antichambre avant le donjon (Para, Doxe : 1 objet sur 2 pour 400 💎), barre de vie des
+    boss de monde et de M le Maudit, carrés des bonus/malus du héros, 0,5 s de protection après une montée de
+    niveau, Fureur 3 au plus pour le héros, Buddy géant avec une aura au niveau 3, personnages du Parieur cachés
+    pendant les mini-boss, course « bras en arrière » du Ninja de l'ombre, Plasma ÷ 2, Estoc +17 dégâts et
+    +1,4 m, moins de ralentissements (statue, changements de lieu, ombres, éclairs, chiffres de dégâts).
+  - [x] Étape 250 : plus de fausse « barre de chargement » (barre des boss sans boss), barre des boss plus haute,
+    carrés des bonus/malus à droite de la barre de vie du héros, antichambre plus petite ; 4 idées de second
+    boss par monde proposées.
+  - [x] Étape 251 : deux boss par monde (tirés au hasard, porte « Le boss ») ; nouveau boss des Ruines, l'Écho des
+    Ruines (écho de ses attaques, dalles levées, disque ricochet, statues d'écho ; foudre et vent) ; chaque boss
+    essayé automatiquement sur GitHub.
+  - [x] Étape 252 : nouveau boss de la Crypte, la Dame aux Cierges (salle sombre, cierges et malus Ténèbres, souffle
+    glacé, pluie de cire, danse des flammes ; feu et eau).
+  - [x] Étape 253 : nouveau boss du Glacier, la Valseuse de givre (arabesque et murs de glace, verglas où l'on
+    glisse, stalactites, miroirs et éclats qui rebondissent, blizzard ; feu et vent).
+  - [x] Étape 254 : nouveau boss du Volcan, le Serpent des braises (corps en anneaux qui brûle, plongeon sous la
+    lave, anneau de feu, crachats et mares de lave, division en Serpenteau ; eau et foudre).
+  - [x] Étape 255 : réglages (Kirin en deux temps, Vent arrière tous les 5 ennemis, Sangsue, Tempête de fuego,
+    Tempête de fuego proposée seule, vie des boss de monde +20 %).
+  - [x] Étape 256 : cérémonie des meilleurs en 20 s, avec suspense (pseudos qui défilent, « Et le MVP est... »,
+    projecteurs qui cherchent), MVP plus loin, bouton « Passer » en haut.
+  - [x] Étape 257 : plantages après le monde 3 : traversée des 4 mondes dans la vérification GitHub (mémoire stable,
+    pas de fuite), 2e ligne du compteur d'images (nœuds, dessins, mémoire vidéo), lumières de la Dame aux Cierges
+    liées à l'option « Lumières des torches ».
+  - [x] Étape 258 : contrôle à une main au doigt (toucher, rester appuyé, glisser, balayer) et option pour revenir
+    aux boutons.
+  - [x] Étape 259 : textes simplifiés (annonce de la maison de monstres, portes, ~50 cartes, messages des
+    personnages et du menu Pause).
+  - [x] Étape 260 : bonus importants de nouveau écrits au-dessus du héros (Substitution, Plasma, Supersub,
+    Surcharge, Fouet de l'Osa).
+  - [x] Étape 261 : l'Écho des Ruines frappe 2 fois plus fort ; ses attaques et leurs annonces se voient mieux.
+  - [x] Étape 262 : couleur de chaque objet = couleur de son élément (23 objets recolorés).
+  - [x] Étape 263 : trésor de Midas présenté en cartes rangées par élément (pastilles pour trier).
+  - [x] Étape 264 : Buddy niveau 3 au niveau neutre 28, PV +10 % par niveau, carte « Soins partagés » (25 %).
+  - [x] Étape 265 : avec la tenue Ninja, Buddy devient une grenouille (verte, orange + shuriken, rouge + écharpe et katanas).
+  - [x] Étape 266 : cartes cumulables sans la phrase « autant de fois », PV de base de Buddy + 20 %, Écho des Ruines dégâts ÷ 2.
+  - [x] Étape 267 : Buddy n'arrive plus dans la salle suivante avant le héros.
+  - [x] Étape 268 : combat de la Dame aux Cierges plus fluide (2 vraies lampes de cierge au plus, flammes au sol plus légères).
+  - [x] Étape 269 : objet neutre Talisman étoilé (+1 % de dégâts par niveau neutre).
+  - [x] Étape 270 : carte neutre Complicité (niveau neutre 25) : Buddy +0,5 % d'attaque par niveau neutre.
+  - [x] Étape 271 : objet neutre Sablier complice (bonus des sorts neutres et de Buddy + 50 % de durée).
+  - [x] Étape 272 : le Voyageur D.D présente ses objets comme le trésor de Midas (cartes par élément, pastilles).
+  - [x] Étape 273 : fluidité (roue de la Loterie, retour de Buddy, épée de Damoclès, effets nombreux, ombres).
+  - [x] Étape 274 : réglages (Glacier 10 salles, Crypte 9, Substitution +10 PV, Blaster sans bonus contre les boss,
+    Buddy 90 % des PV du héros à son dernier niveau).
+  - [x] Étape 275 : objet neutre Os du compagnon (invocations + 20 % de PV, dégâts, vitesse, vitesse d'attaque).
+  - [x] Étape 276 : carte neutre Épée de Damoclès 2 (+1 % de dégâts des épées par niveau neutre ; niveau neutre 20).
+  - [x] Étape 277 : carte neutre Buddy Puissance 2 (dégâts × 2, ruée de 5 m toutes les 20 s : 400 dégâts).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs
@@ -239,6 +306,17 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   portes, relever un coéquipier, difficulté selon le nombre de joueurs.
 - [ ] Version web : serveur relais (WebSocket/WebRTC, adresse https), code de partie, hub commun.
 - **C'est fini quand** Noé, David et Nicolas finissent une partie ensemble, chacun sur son iPhone.
+
+## Jalon 6 ter : Arbre d'avancement (souhait de Noé du 09/12/2026, « à terme »)
+Le joueur débloque le contenu du jeu (objets, améliorations, combinaisons) par un arbre d'avancement
+permanent, visible dans le jeu, tiré de l'arborescence des cartes. Pistes, conseils et questions à trancher :
+`docs/PEAUFINAGE.md` (partie « Essence et Collectionneuse »). À faire quand la liste du contenu sera à peu près
+stable.
+- [ ] Trancher les questions (ce qui est ouvert au départ, prérequis en partie gardés ou non, rôle de la
+  Collectionneuse, coups des armes et tenues à part ou non, affichage sur téléphone).
+- [ ] Les données de l'arbre (un nœud = contenus, prix, parents, exploit, place), en gardant les achats déjà faits.
+- [ ] L'écran de l'arbre (téléphone debout) et son lieu dans le hub.
+- **C'est fini quand** un nouveau joueur voit, dès sa 1re visite, ce qu'il peut débloquer ensuite et pourquoi.
 
 ## Jalon 7 : Optimisation et tests
 - Performances sur téléphone (fluidité, batterie, chauffe), poids de l'application.

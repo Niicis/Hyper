@@ -21,6 +21,11 @@ const COULEUR_RAINURE_MENACE: Color = Color(0.55, 0.05, 0.05)
 const COULEUR_POIGNEE: Color = Color(0.32, 0.18, 0.1)
 const COULEUR_GEMME: Color = Color(0.9, 0.1, 0.15)
 
+# Partagés par toutes les épées (étape 273) : les formes (nom -> ArrayMesh) et les matériaux
+# qui ne changent pas de couleur (nom -> matériau).
+static var _formes: Dictionary = {}
+static var _materiaux: Dictionary = {}
+
 var cible: Ennemi = null
 var source: Joueur = null
 var degats: float = 100.0
@@ -38,7 +43,8 @@ static func suspendre(
 	var epee := EpeeDamocles.new()
 	epee.cible = cible_visee
 	epee.source = lanceur
-	epee.degats = montant
+	# La carte « Épée de Damoclès 2 » (étape 276) : + 1 % par niveau neutre du joueur.
+	epee.degats = montant * AmeliorationForceDamocles.facteur(lanceur)
 	epee.delai = attente
 	# top_level : elle ne suit pas les rotations de l'ennemi (on la place nous-mêmes).
 	epee.top_level = true
@@ -49,69 +55,102 @@ static func suspendre(
 
 func _ready() -> void:
 	# Le nœud est à la POINTE de l'épée ; la lame monte au-dessus, puis la garde, la poignée,
-	# le pommeau et enfin le fil qui la retient.
+	# le pommeau et enfin le fil qui la retient. Étape 273 : les formes sont faites UNE fois
+	# et partagées par toutes les épées (6 dessins par épée au lieu de 10).
+	_preparer_les_formes()
 	_preparer(materiau_lame, COULEUR_LAME)
 	_preparer(materiau_rainure, COULEUR_RAINURE)
-	# La pointe : un prisme (triangle) retourné pour pointer vers le bas.
+	_ajouter(_formes[&"lame"] as Mesh, materiau_lame)
+	_ajouter(_formes[&"rainure"] as Mesh, materiau_rainure)
+	for nom: StringName in [&"or", &"gemme", &"poignee"]:
+		_ajouter(_formes[nom] as Mesh, _materiaux[nom] as Material)
+	fil = _ajouter(_formes[&"fil"] as Mesh, _materiaux[&"fil"] as Material)
+
+
+# Les formes de l'épée (nom -> forme) et les matériaux qui ne changent pas, faits une fois.
+static func _preparer_les_formes() -> void:
+	if not _formes.is_empty():
+		return
 	var pointe := PrismMesh.new()
 	pointe.size = Vector3(0.16, 0.28, 0.04)
-	var morceau_pointe := _ajouter_forme(pointe, Vector3(0.0, 0.14, 0.0), materiau_lame)
-	morceau_pointe.rotation.z = PI
-	# La lame, et sa rainure sombre au milieu (un peu plus épaisse pour dépasser des deux côtés).
-	_ajouter_boite(Vector3(0.16, 0.95, 0.04), Vector3(0.0, 0.755, 0.0), materiau_lame)
-	_ajouter_boite(Vector3(0.04, 0.85, 0.046), Vector3(0.0, 0.76, 0.0), materiau_rainure)
-	# La garde dorée, avec une boule à chaque bout et une gemme rouge au centre.
-	var materiau_garde := _preparer(StandardMaterial3D.new(), COULEUR_GARDE)
-	_ajouter_boite(Vector3(0.56, 0.08, 0.1), Vector3(0.0, 1.27, 0.0), materiau_garde)
-	for cote: float in [-1.0, 1.0]:
-		_ajouter_forme(_boule(0.065), Vector3(0.3 * cote, 1.27, 0.0), materiau_garde)
-	var materiau_gemme := _preparer(StandardMaterial3D.new(), COULEUR_GEMME)
-	var gemme := _ajouter_forme(_boule(0.06), Vector3(0.0, 1.27, 0.0), materiau_gemme)
-	gemme.scale = Vector3(1.0, 1.0, 1.1)  # elle dépasse un peu devant et derrière la garde
-	# La poignée (un cylindre de cuir) et le pommeau doré.
+	# La pointe : un prisme (triangle) retourné pour pointer vers le bas, puis la lame.
+	_formes[&"lame"] = _assembler([
+		[pointe, Transform3D(Basis(Vector3.BACK, PI), Vector3(0.0, 0.14, 0.0))],
+		[_boite(Vector3(0.16, 0.95, 0.04)), _place(Vector3(0.0, 0.755, 0.0))],
+	])
+	# La rainure sombre au milieu (un peu plus épaisse pour dépasser des deux côtés).
+	_formes[&"rainure"] = _assembler([
+		[_boite(Vector3(0.04, 0.85, 0.046)), _place(Vector3(0.0, 0.76, 0.0))],
+	])
+	# La garde dorée, une boule à chaque bout, et le pommeau doré.
+	_formes[&"or"] = _assembler([
+		[_boite(Vector3(0.56, 0.08, 0.1)), _place(Vector3(0.0, 1.27, 0.0))],
+		[_boule(0.065), _place(Vector3(-0.3, 1.27, 0.0))],
+		[_boule(0.065), _place(Vector3(0.3, 1.27, 0.0))],
+		[_boule(0.075), _place(Vector3(0.0, 1.65, 0.0))],
+	])
+	# La gemme rouge au centre de la garde (elle dépasse un peu devant et derrière).
+	_formes[&"gemme"] = _assembler([
+		[_boule(0.06), Transform3D(Basis.from_scale(Vector3(1.0, 1.0, 1.1)), Vector3(0.0, 1.27, 0.0))],
+	])
+	# La poignée (un cylindre de cuir).
 	var poignee := CylinderMesh.new()
 	poignee.top_radius = 0.035
 	poignee.bottom_radius = 0.035
 	poignee.height = 0.3
-	var materiau_poignee := _preparer(StandardMaterial3D.new(), COULEUR_POIGNEE)
-	_ajouter_forme(poignee, Vector3(0.0, 1.46, 0.0), materiau_poignee)
-	_ajouter_forme(_boule(0.075), Vector3(0.0, 1.65, 0.0), materiau_garde)
+	_formes[&"poignee"] = _assembler([[poignee, _place(Vector3(0.0, 1.46, 0.0))]])
 	# Le fil qui la retient, au-dessus du pommeau.
+	_formes[&"fil"] = _assembler([
+		[_boite(Vector3(0.015, 2.5, 0.015)), _place(Vector3(0.0, 2.97, 0.0))],
+	])
+	_materiaux[&"or"] = _preparer(StandardMaterial3D.new(), COULEUR_GARDE)
+	_materiaux[&"gemme"] = _preparer(StandardMaterial3D.new(), COULEUR_GEMME)
+	_materiaux[&"poignee"] = _preparer(StandardMaterial3D.new(), COULEUR_POIGNEE)
 	var materiau_fil := _preparer(StandardMaterial3D.new(), Color(0.9, 0.9, 0.9, 0.7))
 	materiau_fil.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	fil = _ajouter_boite(Vector3(0.015, 2.5, 0.015), Vector3(0.0, 2.97, 0.0), materiau_fil)
+	_materiaux[&"fil"] = materiau_fil
 
 
 # Règle un matériau : couleur unie, sans ombres ni lumière (bien visible partout).
-func _preparer(materiau: StandardMaterial3D, couleur: Color) -> StandardMaterial3D:
+static func _preparer(materiau: StandardMaterial3D, couleur: Color) -> StandardMaterial3D:
 	materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	materiau.albedo_color = couleur
 	return materiau
 
 
-func _boule(rayon: float) -> SphereMesh:
+static func _boule(rayon: float) -> SphereMesh:
 	var boule := SphereMesh.new()
 	boule.radius = rayon
 	boule.height = rayon * 2.0
+	boule.radial_segments = 12
+	boule.rings = 6
 	return boule
 
 
-func _ajouter_boite(
-	taille: Vector3, position_locale: Vector3, materiau: Material
-) -> MeshInstance3D:
-	var forme := BoxMesh.new()
-	forme.size = taille
-	return _ajouter_forme(forme, position_locale, materiau)
+static func _boite(taille: Vector3) -> BoxMesh:
+	var boite := BoxMesh.new()
+	boite.size = taille
+	return boite
 
 
-# Ajoute une forme (boîte, boule, cylindre...) à l'épée, à cette position.
-func _ajouter_forme(
-	forme: PrimitiveMesh, position_locale: Vector3, materiau: Material
-) -> MeshInstance3D:
+static func _place(lieu: Vector3) -> Transform3D:
+	return Transform3D(Basis.IDENTITY, lieu)
+
+
+# Une seule forme faite de plusieurs morceaux : [[forme simple, place], ...].
+static func _assembler(morceaux: Array) -> ArrayMesh:
+	var outil := SurfaceTool.new()
+	outil.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for morceau: Array in morceaux:
+		outil.append_from(morceau[0] as Mesh, 0, morceau[1] as Transform3D)
+	return outil.commit()
+
+
+# Ajoute à l'épée un morceau (une forme partagée, avec ce matériau).
+func _ajouter(forme: Mesh, materiau: Material) -> MeshInstance3D:
 	var morceau := MeshInstance3D.new()
-	forme.material = materiau
 	morceau.mesh = forme
-	morceau.position = position_locale
+	morceau.material_override = materiau
 	morceau.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(morceau)
 	return morceau
@@ -142,7 +181,7 @@ func _physics_process(delta: float) -> void:
 		_frapper()
 
 
-# Les dégâts sont fixes (pas de bonus de l'arme) : 100, comme écrit sur la carte.
+# Les dégâts sont fixes (pas de bonus de l'arme) : 100, comme écrit sur la carte (+ Damoclès 2).
 func _frapper() -> void:
 	var coup := Coup.new()
 	coup.source = source if is_instance_valid(source) else null

@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://bk28nso501gq7"]
+
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://tatngmj46c85" path="res://acteurs/ennemis/valseuse_givre.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="4_element"]
+[ext_resource type="Resource" uid="uid://ci2jt7pkjfnuu" path="res://donnees/elements/givre.tres" id="5_givre"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="6_feu"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="7_vent"]
+[ext_resource type="Resource" uid="uid://b0lm0x0rx1ubc" path="res://donnees/statuts/sonne.tres" id="8_sonne"]
+[ext_resource type="Resource" uid="uid://ba5hy1acpnv73" path="res://donnees/statuts/verglas.tres" id="9_verglas"]
+[ext_resource type="PackedScene" uid="uid://lsfg2bvhglnf" path="res://acteurs/ennemis/miroir_givre.tscn" id="10_miroir"]
+[ext_resource type="PackedScene" uid="uid://dc3hfqiq8lo1v" path="res://acteurs/projectiles/eclat_givre.tscn" id="11_eclat"]
+[ext_resource type="Resource" uid="uid://duicjqq4lmgbc" path="res://donnees/modeles/valseuse_givre.tres" id="95_modele"]
+
+[sub_resource type="Resource" id="Attaque_pirouette"]
+script = ExtResource("3_attaque")
+nom = "Pirouette tranchante"
+geste = 4
+degats = 20.0
+recul = 8.0
+portee = 2.6
+angle = 360.0
+duree_preparation = 0.6
+duree_active = 0.2
+duree_recuperation = 0.6
+elements = Array[ExtResource("4_element")]([ExtResource("5_givre")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.72, 0.92, 1, 1)
+
+[sub_resource type="Resource" id="Attaque_arabesque"]
+script = ExtResource("3_attaque")
+nom = "Arabesque"
+geste = 4
+degats = 16.0
+recul = 9.0
+portee = 1.3
+angle = 360.0
+duree_preparation = 1.0
+duree_active = 12.0
+duree_recuperation = 1.0
+elements = Array[ExtResource("4_element")]([ExtResource("5_givre")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.72, 0.92, 1, 1)
+
+[sub_resource type="Resource" id="Attaque_verglas"]
+script = ExtResource("3_attaque")
+nom = "Verglas"
+geste = 6
+degats = 10.0
+recul = 2.0
+portee = 0.0
+angle = 360.0
+duree_preparation = 0.8
+duree_active = 0.1
+duree_recuperation = 0.6
+elements = Array[ExtResource("4_element")]([ExtResource("5_givre")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.75, 0.92, 1, 1)
+
+[sub_resource type="Resource" id="Attaque_stalactites"]
+script = ExtResource("3_attaque")
+nom = "Stalactites"
+geste = 7
+degats = 20.0
+recul = 5.0
+portee = 0.0
+angle = 360.0
+duree_preparation = 1.0
+duree_active = 0.1
+duree_recuperation = 0.8
+elements = Array[ExtResource("4_element")]([ExtResource("5_givre")])
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.78, 0.94, 1, 1)
+
+[sub_resource type="Resource" id="Attaque_miroirs"]
+script = ExtResource("3_attaque")
+nom = "Galerie des glaces"
+geste = 7
+degats = 0.0
+recul = 0.0
+portee = 0.0
+angle = 360.0
+duree_preparation = 1.0
+duree_active = 0.1
+duree_recuperation = 0.8
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.85, 0.96, 1, 1)
+
+[sub_resource type="Resource" id="Attaque_eclats"]
+script = ExtResource("3_attaque")
+nom = "Éclats de givre"
+geste = 5
+degats = 14.0
+recul = 4.0
+portee = 0.0
+angle = 360.0
+duree_preparation = 0.7
+duree_active = 0.1
+duree_recuperation = 0.6
+elements = Array[ExtResource("4_element")]([ExtResource("5_givre")])
+avancee = 0.0
+facteur_deplacement = 0.0
+scene_projectile = ExtResource("11_eclat")
+vitesse_projectile = 13.0
+portee_projectile = 24.0
+couleur = Color(0.75, 0.93, 1, 1)
+
+[node name="ValseuseGivre" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+modele = ExtResource("95_modele")
+vitesse = 3.4
+couleur = Color(0.72, 0.88, 1, 1)
+attaque_balayage = SubResource("Attaque_pirouette")
+attaque_charge = null
+distance_balayage = 2.4
+nom_annonce = "La Valseuse de givre"
+seuil_colere = 0.5
+acceleration_colere = 1.2
+couleur_colere = Color(0.55, 0.8, 1, 1)
+lueur_colere = Color(0.8, 0.95, 1, 0.5)
+attaque_onde = null
+attaque_invocation = null
+creatures = Array[PackedScene]([])
+nom_bestiaire = "La Valseuse de givre"
+element_feu = ExtResource("6_feu")
+element_vent = ExtResource("7_vent")
+statut_sonnee = ExtResource("8_sonne")
+attaque_arabesque = SubResource("Attaque_arabesque")
+attaque_verglas = SubResource("Attaque_verglas")
+statut_verglas = ExtResource("9_verglas")
+attaque_stalactites = SubResource("Attaque_stalactites")
+attaque_miroirs = SubResource("Attaque_miroirs")
+scene_miroir = ExtResource("10_miroir")
+attaque_eclats = SubResource("Attaque_eclats")
+
+[node name="PointsDeVie" parent="."]
+maximum = 4680.0
+
+[node name="Statuts" parent="."]
+hauteur_textes = 3.4

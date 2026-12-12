@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AmeliorationSoinBuddy" format=3 uid="uid://dn6alyuhcjl10"]
+
+[ext_resource type="Script" uid="uid://d1sjagfjofoau" path="res://systemes/objets/amelioration_soin_buddy.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://cd33dkavnuo7y" path="res://donnees/bonus/buddy.tres" id="2_buddy"]
+
+[resource]
+script = ExtResource("1_script")
+part_soin = 0.25
+nom = "Soins partagés"
+description = "Quand tu es soigné, Buddy l'est aussi : il reçoit 25 % de chacun de tes soins."
+couleur = Color(0.95, 0.88, 0.65, 1)
+icone = "💚"
+dans_general = true
+bonus_requis = ExtResource("2_buddy")

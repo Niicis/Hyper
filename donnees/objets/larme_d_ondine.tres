@@ -10,5 +10,5 @@ prix = 90
 famille = ExtResource("f_famille")
 nom = "Larme d'ondine"
 description = "+50 points de vie maximum (et 50 PV soignés tout de suite)."
-couleur = Color(0.4, 0.75, 1, 1)
+couleur = Color(0.3, 0.6, 1, 1)
 icone = "💧"

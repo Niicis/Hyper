@@ -17,6 +17,6 @@ element_requis = ExtResource("6_ref")
 cumuls_consommes_par_seconde = 2.0
 attraction_lame_vent = 7.0
 nom = "Supersub"
-description = "Chaque ennemi que tu étourdis te donne 1 cumul de Supersub. À 10 cumuls, tu entres dans l'état Supersub : chaque ennemi touché par une attaque ou ta spéciale reçoit une lame, à tour de rôle d'éclair (10 dégâts, 1 charge de foudre) et de vent (10 dégâts, il est attiré vers toi). L'état consomme 2 cumuls par seconde (5 s) ; pendant ce temps, tu n'en gagnes pas."
+description = "Chaque ennemi étourdi te donne 1 cumul. À 10, état Supersub pendant 5 s : chaque ennemi que tu frappes reçoit une lame d'éclair ou de vent (10 dégâts)."
 couleur = Color(0.7, 1, 0.85, 1)
 icone = "🌙"

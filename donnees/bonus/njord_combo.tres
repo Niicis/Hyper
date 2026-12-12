@@ -11,5 +11,5 @@ element = ExtResource("2_ref")
 partie = 0
 cumuls_en_plus_dernier_coup = 1
 nom = "Combo de Njord"
-description = "Tous les coups du combo portent l'eau ET le vent : ils mouillent (Mouillé), les premiers attirent l'ennemi, le dernier le repousse loin et pose 2 Mouillé."
+description = "Tes coups du combo mouillent et déplacent : les premiers attirent, le dernier repousse loin (2 Mouillé)."
 couleur = Color(0.3, 0.6, 1, 1)

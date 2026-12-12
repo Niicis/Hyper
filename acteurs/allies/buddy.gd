@@ -13,6 +13,11 @@
 #   carte neutre la plus prise, il devient Buddy Puissance, Vigueur, Agilité ou Concentration
 #   (nouveau modèle, et des pouvoirs : le nœud PouvoirsBuddy, acteurs/allies/pouvoirs_buddy.gd).
 #   Il porte des statuts (composant Statuts : la Fureur, le Fouet de l'Osa).
+#   Évolué, il grandit : un peu plus petit que le héros (étape 247).
+# - Vie basse : il se bat avec PRUDENCE (étape 247, acteurs/allies/prudence_buddy.gd) : il
+#   s'écarte des ennemis qui vont frapper, recule après son combo, achève plutôt les blessés.
+# - Salle terminée : il saute de joie (étape 247, feter(), appelée par sa carte AmeliorationBuddy ;
+#   la fête elle-même : acteurs/allies/fete_buddy.gd).
 # Il suit le joueur d'une salle à l'autre : c'est un enfant du joueur, mais « top_level »
 # (sa position ne suit pas celle du joueur : il se déplace tout seul).
 class_name Buddy
@@ -55,8 +60,12 @@ const INTERVALLE_CHEMIN: float = 0.3
 const DISTANCE_POINT_ATTEINT: float = 0.4
 const INTERVALLE_NIVEAU: float = 0.5
 const DUREE_FLASH: float = 0.12
-## Sa barre de vie et son nom, au-dessus de sa tête.
+## Sa barre de vie et son nom, au-dessus de sa tête (plus haut une fois évolué : il est plus grand).
 const HAUTEUR_BARRE: float = 1.45
+const HAUTEUR_BARRE_EVOLUE: float = 1.95
+## Sa forme de collision une fois évolué (rayon et hauteur, en m).
+const RAYON_EVOLUE: float = 0.35
+const HAUTEUR_EVOLUE: float = 1.5
 const LARGEUR_BARRE: float = 0.8
 ## Pendant un pouvoir (le tournoiement), il avance vers son ennemi à cette part de sa vitesse.
 const PART_VITESSE_POUVOIR: float = 0.45
@@ -94,6 +103,10 @@ var evolution: AmeliorationEvolutionBuddy = null
 var pouvoirs: PouvoirsBuddy = null
 var evolution_proposee: bool = false
 var temps_avant_evolution: float = 0.0
+## Sa prudence quand sa vie est basse (étape 247).
+var prudence: PrudenceBuddy = PrudenceBuddy.new()
+## Sa joie à la fin d'une salle (étape 247).
+var fete: FeteBuddy = FeteBuddy.new()
 
 var modele_anime: ModeleAnime = null
 ## Porte le modèle : sa hauteur suit les sauts, son échelle la taille de Buddy.
@@ -150,6 +163,7 @@ func _physics_process(delta: float) -> void:
 		_attendre_retour(delta)
 		return
 	_verifier_niveau(delta)
+	prudence.mettre_a_jour(self)
 	if _rejoindre_le_joueur_si_besoin(delta):
 		return
 	# Pendant un coup, le temps passe plus vite s'il attaque plus vite (la Fureur...).
@@ -159,7 +173,8 @@ func _physics_process(delta: float) -> void:
 	var vitesse_voulue := Vector3.ZERO
 	match etat:
 		Etat.SUIVRE, Etat.POURSUITE:
-			vitesse_voulue = _se_deplacer(delta)
+			# Pendant sa fête de fin de salle, il reste sur place.
+			vitesse_voulue = Vector3.ZERO if fete.en_cours(self, delta) else _se_deplacer(delta)
 		Etat.PREPARATION:
 			vitesse_voulue = _preparer_le_coup(delta)
 		Etat.ACTIVE:
@@ -222,6 +237,7 @@ func _tomber() -> void:
 	_changer_etat(Etat.KO)
 	remove_from_group(GROUPE)
 	cible = null
+	fete.arreter(self)
 	statuts.vider()
 	pivot.rotation.y = 0.0
 	temps_avant_retour = reglages.duree_retour
@@ -248,17 +264,17 @@ func _attendre_retour(delta: float) -> void:
 		_revenir()
 
 
-# Il revient à côté du joueur, avec toute sa vie (un modèle tout neuf : l'ancien est tombé).
+# Il revient à côté du joueur, avec toute sa vie ; il se relève (même modèle, étape 273).
 func _revenir() -> void:
 	vie = vie_max
 	_changer_etat(Etat.SUIVRE)
 	add_to_group(GROUPE)
 	collision.set_deferred("disabled", false)
+	salle_connue = get_tree().get_first_node_in_group(Salle.GROUPE)
 	global_position = _place_pres_du_joueur()
 	reset_physics_interpolation()
-	if modele_anime != null:
-		modele_anime.queue_free()
-	_creer_le_modele()
+	if modele_anime == null or not modele_anime.ranimer(_fiche_modele()):
+		_creer_le_modele()
 	pivot.visible = true
 	pivot.scale = Vector3.ONE * _taille()
 	barre.visible = true
@@ -273,6 +289,11 @@ func _revenir() -> void:
 # Hors combat, il suit le joueur ; s'il y a un ennemi près du joueur, il fonce dessus.
 func _se_deplacer(delta: float) -> Vector3:
 	pause_restante = maxf(pause_restante - delta, 0.0)
+	# Prudent (vie basse) : un ennemi tout près va frapper, il s'écarte d'abord (étape 247).
+	if prudence.active:
+		var danger := prudence.menace(self)
+		if danger != null:
+			return _aller_a_l_abri(danger, delta)
 	if not _cible_valable(cible):
 		cible = _chercher_cible()
 		numero_coup = 0
@@ -288,10 +309,23 @@ func _se_deplacer(delta: float) -> Vector3:
 	if pause_restante <= 0.0 and distance <= distance_du_coup:
 		_commencer_coup()
 		return Vector3.ZERO
+	# Prudent : pendant sa pause après un combo, il recule un peu (il ne reste pas collé).
+	if prudence.active and pause_restante > 0.0 and distance < PrudenceBuddy.DISTANCE_ATTENTE:
+		return -vers_cible.normalized() * VITESSE * 0.6 * _facteur_vitesse()
 	# Pendant sa pause après un combo, il reste au contact sans coller l'ennemi.
 	if distance <= DISTANCE_CONTACT:
 		return Vector3.ZERO
 	return _direction_vers(cible.global_position, delta) * VITESSE * _facteur_vitesse()
+
+
+# Prudent : il s'éloigne de l'ennemi qui va frapper (ou sort de la ligne d'un tireur), en
+# regardant où il va ; il reviendra frapper quand l'ennemi aura fini son attaque.
+func _aller_a_l_abri(danger: Ennemi, delta: float) -> Vector3:
+	etat = Etat.POURSUITE
+	var abri := prudence.point_d_abri(self, danger)
+	var direction := _direction_vers(abri, delta)
+	_tourner_vers(direction, delta)
+	return direction * VITESSE_RATTRAPAGE * _facteur_vitesse()
 
 
 func _suivre_le_joueur(delta: float) -> Vector3:
@@ -331,25 +365,26 @@ func _chercher_cible() -> Ennemi:
 			continue
 		if ennemi.global_position.distance_to(joueur.global_position) > RAYON_CHASSE:
 			continue
-		var distance := global_position.distance_to(ennemi.global_position)
+		# Prudent, il préfère un ennemi blessé à achever, et évite celui qui attaque.
+		var distance := prudence.score_cible(ennemi, global_position.distance_to(ennemi.global_position))
 		if distance < meilleure_distance:
 			meilleure = ennemi
 			meilleure_distance = distance
 	return meilleure
 
 
-# Nouvelle salle, ou trop loin du joueur : il le rejoint d'un coup (un instant après un
-# changement de salle, le temps que le joueur soit placé). Vrai pendant qu'il attend.
+# Nouvelle salle, ou trop loin du joueur : il le rejoint d'un coup. Après un changement de
+# salle, il est caché et attend que l'écran se rallume (ArriveeBuddy). Vrai pendant qu'il attend.
 func _rejoindre_le_joueur_si_besoin(delta: float) -> bool:
 	var salle := get_tree().get_first_node_in_group(Salle.GROUPE)
 	if salle != salle_connue:
 		salle_connue = salle
 		attente_rejoindre = ATTENTE_NOUVELLE_SALLE
 		cible = null
-		visuel_arc.cacher()
+		ArriveeBuddy.cacher(self)
 	if attente_rejoindre > 0.0:
 		attente_rejoindre -= delta
-		if attente_rejoindre > 0.0:
+		if attente_rejoindre > 0.0 or ArriveeBuddy.changement_en_cours(self):
 			return true
 		_rejoindre()
 		return false
@@ -361,11 +396,13 @@ func _rejoindre_le_joueur_si_besoin(delta: float) -> bool:
 func _rejoindre() -> void:
 	_changer_etat(Etat.SUIVRE)
 	cible = null
+	fete.arreter(self)
 	pivot.position.y = 0.0
 	pivot.rotation.y = 0.0
 	chemin.clear()
 	global_position = _place_pres_du_joueur()
 	reset_physics_interpolation()
+	visible = true
 	_apparaitre()
 
 
@@ -537,6 +574,9 @@ func _coup_suivant() -> void:
 	if numero_coup >= mini(_coups_debloques(), reglages.combo.size()) or not _cible_valable(cible):
 		numero_coup = 0
 		pause_restante = PAUSE_APRES_COMBO
+		# Prudent : il souffle plus longtemps entre deux combos.
+		if prudence.active:
+			pause_restante *= PrudenceBuddy.FACTEUR_PAUSE
 	_changer_etat(Etat.POURSUITE)
 
 
@@ -558,10 +598,12 @@ func _verifier_niveau(delta: float) -> void:
 	_suivre_la_vie_du_joueur()
 
 
-# Sa vie max : celle de son niveau, + une part des PV max du joueur (étape 231).
+# Sa vie max : celle de son niveau, + une part des PV max du joueur (étape 231), qui grandit
+# de 10 % à chaque niveau (étape 264, voir AmeliorationBuddy.part_de_vie).
 func _vie_max_voulue() -> float:
 	var de_son_niveau := AmeliorationBuddy.selon_niveau(reglages.vie_par_niveau, niveau, 80.0)
-	return de_son_niveau + _part_du_joueur() * joueur.points_de_vie.maximum
+	var part := reglages.part_de_vie(_part_du_joueur(), niveau)
+	return (de_son_niveau + part * joueur.points_de_vie.maximum) * reglages.renfort(joueur)
 
 
 # Le joueur a gagné (ou perdu) des PV max : sa vie max suit. Un gain lui est aussi rendu.
@@ -581,29 +623,37 @@ func _part_du_joueur() -> float:
 	return reglages.part_du_joueur_evolue if evolution != null else reglages.part_du_joueur
 
 
-# Sa vitesse de déplacement : ses statuts, et une part du bonus de vitesse du joueur.
+# Sa vitesse : ses statuts, une part du bonus de vitesse du joueur, l'Os du compagnon.
 func _facteur_vitesse() -> float:
-	return statuts.facteur_vitesse() * (1.0 + _part_du_joueur() * joueur.bonus_vitesse)
+	return statuts.produit(&"facteur_vitesse") * reglages.vitesse(joueur, _part_du_joueur())
 
 
 # Il passe à ce niveau : plus de vie (rendue en entier s'il évolue), plus grand, un coup de plus.
 func _changer_niveau(nouveau: int) -> void:
 	var evolue := niveau > 0 and nouveau > niveau
 	var premier_niveau := niveau == 0
+	var taille_avant := _taille_visible()
 	niveau = nouveau
+	if niveau >= AuraBuddy.NIVEAU:
+		_s_adapter_a_sa_taille()
+		AuraBuddy.verifier(self)
 	vie_max = _vie_max_voulue()
 	# À son arrivée, toute sa vie (avec la part des PV max du joueur).
 	vie = vie_max if premier_niveau else minf(vie, vie_max)
 	etiquette.text = "%s niv. %d" % [_titre(), niveau]
 	if not evolue:
+		TenueBuddy.remplacer_modele(self)
 		pivot.scale = Vector3.ONE * _taille()
 		_mettre_a_jour_barre()
 		return
 	vie = vie_max
 	_mettre_a_jour_barre()
-	var animation := create_tween()
-	animation.tween_property(pivot, "scale", Vector3.ONE * _taille(), 0.4) \
-		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	# Tenue Ninja : la grenouille suivante (étape 265), qui grandit depuis la taille d'avant.
+	if TenueBuddy.remplacer_modele(self):
+		_grandir_depuis(taille_avant)
+	else:
+		create_tween().tween_property(pivot, "scale", Vector3.ONE * _taille(), 0.4) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	EffetPonctuel.creer(
 		LanceurSort.SCENE_ECLAT_LANCER, joueur.get_parent(), global_position, 2.0, COULEUR
 	)
@@ -615,8 +665,22 @@ func _changer_niveau(nouveau: int) -> void:
 		hud.annoncer("Buddy évolue ! (niveau %d)%s" % [niveau, nouveau_coup], COULEUR)
 
 
+# Sa taille (échelle du support du modèle). Évolué, c'est la fiche de son nouveau modèle qui la
+# règle (un peu plus petit que le héros, étape 247) : il ne grandit plus avec son niveau.
 func _taille() -> float:
+	# Au niveau 3, il devient géant : 1,5 fois le héros (étape 249, AuraBuddy).
+	if niveau >= AuraBuddy.NIVEAU:
+		return AuraBuddy.taille_voulue(self, _fiche_modele())
+	if evolution != null or TenueBuddy.fiche(self) != null:
+		return 1.0
 	return AmeliorationBuddy.selon_niveau(reglages.taille_par_niveau, niveau, 1.0)
+
+
+# Sa taille à l'écran : celle du support × celle de la fiche du modèle.
+func _taille_visible() -> float:
+	var fiche := _fiche_modele()
+	var echelle := fiche.echelle if fiche != null and modele_anime != null else 1.0
+	return pivot.scale.x * echelle
 
 
 # --- Évolution (étape 224) ------------------------------------------------------------------
@@ -625,6 +689,7 @@ func _taille() -> float:
 func evoluer(carte: AmeliorationEvolutionBuddy) -> void:
 	if evolution != null or carte == null:
 		return
+	var taille_avant := _taille_visible()
 	evolution = carte
 	# Évolué, il prend 25 % des caractéristiques du joueur (au lieu de 10 %) : plus de vie.
 	vie_max = _vie_max_voulue()
@@ -634,21 +699,59 @@ func evoluer(carte: AmeliorationEvolutionBuddy) -> void:
 	pouvoirs.evolution = carte
 	add_child(pouvoirs)
 	etiquette.text = "%s niv. %d" % [_titre(), niveau]
+	_s_adapter_a_sa_taille()
 	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
 	if hud != null:
 		hud.annoncer("Buddy évolue : %s !" % _titre(), carte.couleur)
 	# K.O. : il reviendra évolué (_revenir lui donne son nouveau modèle).
 	if etat == Etat.KO:
+		pivot.scale = Vector3.ONE * _taille()
 		return
 	if modele_anime != null:
 		modele_anime.queue_free()
 	_creer_le_modele()
+	_grandir_depuis(taille_avant)
 	vie = vie_max
 	_mettre_a_jour_barre()
 	EffetPonctuel.creer(
 		LanceurSort.SCENE_ECLAT_LANCER, joueur.get_parent(), global_position, 2.0, carte.couleur
 	)
 	_apparaitre()
+
+
+# Évolué, il est plus grand : sa barre de vie, son nom et ses statuts montent au-dessus de sa
+# tête, et sa forme de collision grandit.
+func _s_adapter_a_sa_taille() -> void:
+	# Géant au niveau 3 : tout monte et grandit encore (rapport = 1 avant, voir AuraBuddy).
+	var rapport := AuraBuddy.rapport_de_taille(self)
+	barre.position.y = HAUTEUR_BARRE_EVOLUE * rapport
+	etiquette.position.y = HAUTEUR_BARRE_EVOLUE * rapport + 0.22
+	statuts.hauteur_textes = HAUTEUR_BARRE_EVOLUE * rapport + 0.55
+	var forme := collision.shape as CapsuleShape3D
+	if forme != null:
+		forme.radius = RAYON_EVOLUE * minf(rapport, 1.4)
+		forme.height = HAUTEUR_EVOLUE * rapport
+		# Ses pieds restent au sol : sa capsule grandit vers le haut.
+		collision.position.y = forme.height / 2.0
+
+
+# Le nouveau modèle apparaît à la taille de l'ancien, puis grandit d'un coup (avec un petit
+# rebond, TRANS_BACK) jusqu'à sa taille d'évolué.
+func _grandir_depuis(taille_avant: float) -> void:
+	var fiche := _fiche_modele()
+	if fiche == null or modele_anime == null or fiche.echelle <= 0.0:
+		pivot.scale = Vector3.ONE * _taille()
+		return
+	pivot.scale = Vector3.ONE * (taille_avant / fiche.echelle)
+	create_tween().tween_property(pivot, "scale", Vector3.ONE * _taille(), 0.6) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+# La salle est terminée (étape 247, appelée par sa carte, AmeliorationBuddy.quand_salle_terminee) :
+# il fera la fête dès qu'il aura fini son coup en cours (voir FeteBuddy).
+func feter() -> void:
+	if etat != Etat.KO:
+		fete.a_faire = true
 
 
 # Libre pour un pouvoir ? (ni en train de frapper, ni K.O., ni déjà occupé)
@@ -683,7 +786,7 @@ func soigner(montant: float) -> void:
 func facteur_degats() -> float:
 	var facteur := AmeliorationBuddy.selon_niveau(reglages.degats_par_niveau, niveau, 1.0)
 	facteur *= 1.0 + _part_du_joueur() * (joueur.facteur_degats - 1.0)
-	return facteur * statuts.produit(&"facteur_degats_infliges")
+	return facteur * statuts.produit(&"facteur_degats_infliges") * reglages.force(joueur)
 
 
 # Au niveau neutre 14 (une seule fois) : il propose d'évoluer. Les cartes proposées : celles de
@@ -755,7 +858,7 @@ func _avancer_pendant_le_pouvoir(delta: float) -> Vector3:
 # Le rythme de ses coups (1 = normal ; la Fureur et le Fouet de l'Osa l'accélèrent).
 # Sa vitesse d'attaque : ses statuts (la Fureur...), × une part du bonus Cadence du joueur.
 func _rythme() -> float:
-	var du_joueur := 1.0 + _part_du_joueur() * joueur.bonus_vitesse_combo
+	var du_joueur := (1.0 + _part_du_joueur() * joueur.bonus_vitesse_combo) * reglages.renfort(joueur)
 	return statuts.facteur_vitesse_attaque() * du_joueur
 
 
@@ -774,8 +877,12 @@ func _titre() -> String:
 	return evolution.titre_buddy if evolution != null else "Buddy"
 
 
-# Sa fiche de modèle : celle de son évolution, sinon le petit chevalier blanc et or.
+# Sa fiche de modèle : la grenouille de la tenue Ninja (TenueBuddy), sinon celle de son
+# évolution, sinon le petit chevalier blanc et or.
 func _fiche_modele() -> DescriptionModele:
+	var de_la_tenue := TenueBuddy.fiche(self)
+	if de_la_tenue != null:
+		return de_la_tenue
 	if evolution != null and evolution.modele != null:
 		return evolution.modele
 	return reglages.modele

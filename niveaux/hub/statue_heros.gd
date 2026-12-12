@@ -6,6 +6,10 @@
 # demi-tour dans la scène (étape 222).
 # Quand le héros passe derrière la statue (caché à la caméra), elle devient transparente,
 # pour qu'on le voie toujours.
+# Étape 249 (le jeu ralentissait quand on passait derrière) : changer la transparence d'un
+# matériau oblige Godot à fabriquer un nouveau « shader » (le petit programme de la carte
+# graphique), et le jeu se figeait. Maintenant, les matériaux transparents sont préparés à
+# l'avance (des copies), dessinés une fois dès l'arrivée au hub, puis simplement échangés.
 class_name StatueHeros
 extends StaticBody3D
 
@@ -30,8 +34,12 @@ const VITESSE_FONDU: float = 3.0
 var anime: ModeleAnime = null
 # Les matériaux d'or du modèle, et leur contour (retiré pendant le fondu).
 var materiaux_or: Array[BaseMaterial3D] = []
-var contours: Array[Material] = []
+# Leurs copies transparentes (sans contour), préparées à l'avance.
+var materiaux_transparents: Array[BaseMaterial3D] = []
+# Chaque surface du modèle : [forme, numéro de la surface, matériau opaque, copie transparente].
+var surfaces: Array[Array] = []
 var opacite: float = 1.0
+var transparente: bool = false
 
 
 func _ready() -> void:
@@ -45,6 +53,14 @@ func _ready() -> void:
 	anime.montrer_objets("epee")
 	_figer()
 	_dorer()
+	_preparer_la_transparence()
+	# Échauffement : les copies transparentes sont dessinées 2 images dès l'arrivée (opacité
+	# pleine : ça ne se voit pas), pour que leur shader soit fabriqué tout de suite.
+	_rendre_transparente(true)
+	for _i in 2:
+		await get_tree().process_frame
+	if opacite >= 0.99:
+		_rendre_transparente(false)
 
 
 func _process(delta: float) -> void:
@@ -75,7 +91,22 @@ func _dorer() -> void:
 		materiau.emission = Color(1.0, 0.78, 0.35)
 		materiau.emission_energy_multiplier = lueur
 		materiaux_or.append(materiau)
-		contours.append(materiau.next_pass)
+
+
+# Une copie transparente (et sans contour) de chaque matériau d'or, et la liste des surfaces
+# du modèle qui les utilisent, pour les échanger d'un coup.
+func _preparer_la_transparence() -> void:
+	for materiau in materiaux_or:
+		var copie := materiau.duplicate() as BaseMaterial3D
+		copie.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+		copie.next_pass = null
+		GardeMateriaux.garder(copie)
+		materiaux_transparents.append(copie)
+	for forme in anime.formes:
+		for index in forme.mesh.get_surface_count():
+			var place := materiaux_or.find(forme.get_surface_override_material(index))
+			if place >= 0:
+				surfaces.append([forme, index, materiaux_or[place], materiaux_transparents[place]])
 
 
 # Vrai si le héros est juste derrière la statue (plus loin de la caméra, qui regarde
@@ -88,16 +119,20 @@ func _heros_cache() -> bool:
 	return ecart.z < -0.5 and ecart.z > -PROFONDEUR_CACHEE and absf(ecart.x) < LARGEUR_CACHEE
 
 
-# Rend la statue plus ou moins transparente. Pendant le fondu, le contour est retiré
-# (sinon on le verrait à travers la statue).
+# Rend la statue plus ou moins transparente. Pendant le fondu, ce sont les copies
+# transparentes (sans contour : on le verrait à travers la statue) ; seule leur couleur change.
 func _appliquer_opacite() -> void:
-	var transparente := opacite < 0.99
-	for i in materiaux_or.size():
-		var materiau := materiaux_or[i]
-		if transparente:
-			materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
-			materiau.next_pass = null
-		else:
-			materiau.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
-			materiau.next_pass = contours[i]
-		materiau.albedo_color.a = opacite
+	_rendre_transparente(opacite < 0.99)
+	for copie in materiaux_transparents:
+		copie.albedo_color.a = opacite
+
+
+# Pose sur le modèle les copies transparentes (vrai) ou les matériaux d'or opaques (faux),
+# seulement si ça change.
+func _rendre_transparente(oui: bool) -> void:
+	if oui == transparente:
+		return
+	transparente = oui
+	for surface in surfaces:
+		var forme := surface[0] as MeshInstance3D
+		forme.set_surface_override_material(surface[1] as int, surface[3 if oui else 2] as Material)

@@ -52,9 +52,6 @@ const NOMS_PARTIES: Dictionary = {
 @export var attaque_speciale: Attaque
 ## Temps (s) avant de pouvoir réutiliser l'attaque spéciale.
 @export var recharge_speciale: float = 2.5
-## Si coché : l'attaque spéciale peut couper un coup du combo. Appuyée pendant un coup,
-## elle part dès que ce coup a frappé (au lieu d'attendre la fin du combo).
-@export var speciale_coupe_combo: bool = false
 ## Les AUTRES spéciales qu'on peut choisir à la place chez le maître d'armes (étape 214,
 ## ex. la Potion de l'épée). Celle réglée juste au-dessus reste la spéciale « de base ».
 ## Une fois choisie, une spéciale est sauvegardée par le chemin de son fichier : ne pas
@@ -124,7 +121,6 @@ func speciale_de_base() -> SpecialeArme:
 	var base := SpecialeArme.new()
 	base.attaque = attaque_speciale
 	base.recharge = recharge_speciale
-	base.coupe_combo = speciale_coupe_combo
 	return base
 
 
@@ -159,6 +155,5 @@ func equiper_speciale(speciale: SpecialeArme) -> void:
 		return
 	attaque_speciale = speciale.attaque.copier()
 	recharge_speciale = speciale.recharge
-	speciale_coupe_combo = speciale.coupe_combo
 	coups_recharge_speciale = speciale.coups_pour_recharge
 	sorte_speciale = speciale.sorte

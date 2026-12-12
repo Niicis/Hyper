@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://dc8pa7pg1kw1l"]
+
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://d64l75aurjty" path="res://acteurs/ennemis/echo_ruines.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
+[ext_resource type="PackedScene" uid="uid://x75awoq42rcl" path="res://acteurs/projectiles/disque_ricochet.tscn" id="4_disque"]
+[ext_resource type="PackedScene" uid="uid://yml88mc67rmc" path="res://acteurs/ennemis/statue_echo.tscn" id="5_statue"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="6_foudre"]
+[ext_resource type="Resource" uid="uid://ckkn5lpdrbqwj" path="res://donnees/modeles/echo_ruines.tres" id="95_modele"]
+
+[sub_resource type="Resource" id="Attaque_onde_pierre"]
+script = ExtResource("3_attaque")
+nom = "Onde de pierre"
+geste = 6
+degats = 12.0
+recul = 16.0
+portee = 3.4
+angle = 360.0
+duree_preparation = 0.75
+duree_active = 0.15
+duree_recuperation = 0.7
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.45, 0.85, 1, 1)
+
+[sub_resource type="Resource" id="Attaque_dalles"]
+script = ExtResource("3_attaque")
+nom = "Dalles levées"
+geste = 6
+degats = 18.0
+recul = 8.0
+portee = 0.0
+angle = 360.0
+duree_preparation = 1.0
+duree_active = 0.1
+duree_recuperation = 0.7
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.62, 0.25, 1)
+
+[sub_resource type="Resource" id="Attaque_disque"]
+script = ExtResource("3_attaque")
+nom = "Disque ricochet"
+geste = 5
+degats = 14.0
+recul = 7.0
+portee = 0.0
+angle = 360.0
+duree_preparation = 0.8
+duree_active = 0.1
+duree_recuperation = 0.6
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.45, 0.85, 1, 1)
+scene_projectile = ExtResource("4_disque")
+vitesse_projectile = 9.0
+portee_projectile = 70.0
+perforant = true
+
+[sub_resource type="Resource" id="Attaque_statues"]
+script = ExtResource("3_attaque")
+nom = "Statues d'écho"
+geste = 7
+degats = 0.0
+recul = 0.0
+portee = 0.0
+angle = 360.0
+duree_preparation = 1.2
+duree_active = 0.1
+duree_recuperation = 0.6
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.45, 0.85, 1, 1)
+
+[node name="EchoRuines" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+modele = ExtResource("95_modele")
+facteur_degats = 1.2
+vitesse = 2.6
+couleur = Color(0.5, 0.49, 0.45, 1)
+attaque_balayage = SubResource("Attaque_onde_pierre")
+attaque_charge = null
+distance_balayage = 2.8
+nom_annonce = "L'Écho des Ruines"
+seuil_colere = 0.5
+acceleration_colere = 1.2
+couleur_colere = Color(0.3, 0.6, 0.75, 1)
+lueur_colere = Color(0.45, 0.85, 1, 0.5)
+attaque_onde = null
+attaque_invocation = null
+creatures = Array[PackedScene]([])
+nom_bestiaire = "L'Écho des Ruines"
+element_foudre = ExtResource("6_foudre")
+attaque_dalles = SubResource("Attaque_dalles")
+attaque_disque = SubResource("Attaque_disque")
+attaque_statues = SubResource("Attaque_statues")
+scene_statue = ExtResource("5_statue")
+
+[node name="PointsDeVie" parent="."]
+maximum = 1740.0
+
+[node name="Statuts" parent="."]
+hauteur_textes = 3.8

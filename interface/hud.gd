@@ -489,7 +489,7 @@ func ouvrir_tresor(
 		# Aucun trésor à proposer (rien de débloqué, ou tout est déjà à toi) :
 		# le coffre donne de l'Essence à la place.
 		joueur.gagner_essence(ESSENCE_COFFRE_VIDE)
-		var texte := "Aucun trésor débloqué dans ce coffre : +%d Essence à la place."
+		var texte := "Coffre vide : +%d Essence"
 		_annoncer(texte % ESSENCE_COFFRE_VIDE)
 		return
 	_afficher_choix(ModeChoix.TRESOR, titre, sous_titre, offres)
@@ -840,6 +840,9 @@ func _fermer_choix() -> void:
 		# set_deferred : la pause s'arrête à la fin de l'image en cours. Ainsi, le
 		# bouton utilisé pour choisir (Espace, A...) ne déclenche pas aussi une roulade.
 		get_tree().set_deferred("paused", false)
+		# Après une montée de niveau : 0,5 s sans dégâts pour reprendre ses esprits (étape 249).
+		if mode_choix in [ModeChoix.NIVEAU, ModeChoix.ELEMENT, ModeChoix.SORT]:
+			joueur.protection_restante = Joueur.PROTECTION_APRES_NIVEAU
 
 
 # --- Fin de partie : mort ou victoire -------------------------------------------
@@ -881,6 +884,10 @@ func _afficher_fin(titre: String, couleur: Color) -> void:
 	titre_fin.text = titre
 	titre_fin.add_theme_color_override("font_color", couleur)
 	TableauFin.remplir(colonne_gauche, colonne_droite, joueur)
+	# Coop (étape 248) : on partage son bilan ; le bouton lance la cérémonie des meilleurs.
+	if Reseau.est_connecte():
+		Reseau.bilan.envoyer_mon_bilan(joueur)
+		bouton_hub.text = "La cérémonie !"
 	# Pause : tout s'arrête, sauf ce HUD (réglé sur « Process > Mode : Always »).
 	get_tree().paused = true
 	ecran_fin.visible = true
@@ -889,6 +896,10 @@ func _afficher_fin(titre: String, couleur: Color) -> void:
 
 
 func _quand_bouton_hub_appuye() -> void:
+	# Coop (étape 248) : la cérémonie des meilleurs (interface/ceremonie.gd) ramène ensuite au hub.
+	if Reseau.est_connecte() and Ceremonie.lancer(self, Reseau.bilan.bilans_de_la_partie()) != null:
+		ecran_fin.visible = false
+		return
 	Jeu.aller_au_hub()
 
 

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://br0andsby34x8"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cvb1p7i4aqq0i" path="res://acteurs/projectiles/lune_revenante.tscn" id="2_projectile"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Lune revenante"
+description = "Revient ; rattrapée : coups plus vifs."
+degats = 7.15
+recul = 3.0
+portee = 1.0
+angle = 120.0
+duree_preparation = 0.14
+duree_active = 0.1
+duree_recuperation = 0.32
+avancee = 0.0
+facteur_deplacement = 0.3
+vitesse_projectile = 16.0
+portee_projectile = 9.0
+rayon_explosion = 0.0
+nombre_projectiles = 1
+ecart_projectiles = 0.0
+perforant = true
+couleur = Color(0.75, 0.85, 1, 1)
+balayage_inverse = false
+scene_projectile = ExtResource("2_projectile")

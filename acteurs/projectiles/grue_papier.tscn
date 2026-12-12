@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://bp3rchaq1eca4"]
+
+[ext_resource type="Script" uid="uid://cv0v5n4etrv4f" path="res://acteurs/projectiles/grue_papier.gd" id="1_script"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_papier"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.95, 0.88, 0.7, 1)
+roughness = 0.45
+emission_enabled = true
+emission = Color(0.5, 0.45, 0.3, 1)
+emission_energy_multiplier = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_encre"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.75, 0.1, 0.1, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grue"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.98, 0.97, 0.95, 1)
+roughness = 0.45
+emission_enabled = true
+emission = Color(0.95, 0.75, 0.8, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rouge"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.85, 0.12, 0.15, 1)
+roughness = 0.45
+emission_enabled = true
+emission = Color(0.6, 0.05, 0.08, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_papier"]
+material = SubResource("StandardMaterial3D_papier")
+size = Vector3(0.11, 0.008, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_encre"]
+material = SubResource("StandardMaterial3D_encre")
+size = Vector3(0.035, 0.01, 0.18)
+
+[sub_resource type="PrismMesh" id="PrismMesh_corps"]
+material = SubResource("StandardMaterial3D_grue")
+size = Vector3(0.1, 0.08, 0.26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cou"]
+material = SubResource("StandardMaterial3D_grue")
+size = Vector3(0.022, 0.022, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tete"]
+material = SubResource("StandardMaterial3D_rouge")
+size = Vector3(0.024, 0.024, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_queue"]
+material = SubResource("StandardMaterial3D_grue")
+size = Vector3(0.022, 0.022, 0.15)
+
+[sub_resource type="PrismMesh" id="PrismMesh_aile"]
+material = SubResource("StandardMaterial3D_grue")
+size = Vector3(0.17, 0.3, 0.008)
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trainee"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_trainee"]
+material = SubResource("StandardMaterial3D_trainee")
+size = Vector2(0.2, 0.2)
+
+[sub_resource type="Curve" id="Curve_trainee"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_trainee"]
+offsets = PackedFloat32Array(0.00, 0.50, 1.00)
+colors = PackedColorArray(1.0, 0.95, 0.9, 0.7, 1.0, 0.7, 0.75, 0.35, 1.0, 0.6, 0.7, 0.0)
+
+[node name="GruePapier" type="Area3D"]
+script = ExtResource("1_script")
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="Forme" type="Node3D" parent="."]
+
+[node name="Talisman" type="Node3D" parent="Forme"]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
+
+[node name="Papier" type="MeshInstance3D" parent="Forme/Talisman"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_papier")
+
+[node name="Encre" type="MeshInstance3D" parent="Forme/Talisman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0.02)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_encre")
+
+[node name="Grue" type="Node3D" parent="Forme"]
+transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 0, 0, 0)
+visible = false
+
+[node name="Corps" type="MeshInstance3D" parent="Forme/Grue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_corps")
+
+[node name="Cou" type="MeshInstance3D" parent="Forme/Grue"]
+transform = Transform3D(1, 0, 0, 0, 0.766, -0.6428, 0, 0.6428, 0.766, 0, 0.07, -0.17)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_cou")
+
+[node name="Tete" type="MeshInstance3D" parent="Forme/Grue"]
+transform = Transform3D(1, 0, 0, 0, 0.8192, 0.5736, 0, -0.5736, 0.8192, 0, 0.13, -0.25)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_tete")
+
+[node name="Queue" type="MeshInstance3D" parent="Forme/Grue"]
+transform = Transform3D(1, 0, 0, 0, 0.8192, 0.5736, 0, -0.5736, 0.8192, 0, 0.06, 0.17)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_queue")
+
+[node name="AileDroite" type="Node3D" parent="Forme/Grue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.03, 0.01)
+
+[node name="Aile" type="MeshInstance3D" parent="Forme/Grue/AileDroite"]
+transform = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, 0.15, 0, 0)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_aile")
+
+[node name="AileGauche" type="Node3D" parent="Forme/Grue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.03, 0.01)
+
+[node name="Aile" type="MeshInstance3D" parent="Forme/Grue/AileGauche"]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -0.15, 0, 0)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_aile")
+
+[node name="Trainee" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 14
+lifetime = 0.3
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_trainee")
+emission_shape = 1
+emission_sphere_radius = 0.15
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -0.5, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.3
+scale_amount_min = 0.6
+scale_amount_max = 1.0
+scale_amount_curve = SubResource("Curve_trainee")
+color_ramp = SubResource("Gradient_trainee")

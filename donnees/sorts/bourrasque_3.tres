@@ -41,7 +41,7 @@ couleur = Color(0.7, 1, 0.85, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Bourrasque"
-description = "Souffle un vent sur 160° devant toi (300 % des dégâts) qui repousse violemment les ennemis et dissipe leurs projectiles ; le vent souffle encore 3 fois (une par seconde, 200 %). Se lance à tout moment, même en roulade ou en attaque."
+description = "Un souffle de vent sur 160° (300 % des dégâts) repousse les ennemis et dissipe leurs tirs, puis souffle encore 3 fois. Se lance à tout moment."
 couleur = Color(0.7, 1, 0.85, 1)
 attaque = SubResource("Resource_attaque")
 echos = 3
@@ -51,5 +51,5 @@ recharge = 5.0
 lancable_a_tout_moment = true
 icone = "💨"
 niveau = 3
-description_amelioration = "Le vent souffle sur 160° et inflige 300 % des dégâts ; ensuite, il continue de souffler devant toi une fois par seconde pendant 3 s (200 % des dégâts)."
+description_amelioration = "Souffle sur 160° (300 % des dégâts), puis souffle encore 3 fois (200 %)."
 scene_souffle = ExtResource("9_souffle")

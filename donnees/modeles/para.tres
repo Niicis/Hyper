@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://dyqpalvkmu356"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/kaykit/mage.glb"
+echelle = 0.8
+texture = "res://modeles/kaykit/mage_para_texture.png"
+objets_caches = PackedStringArray("Spellbook", "1H_Wand", "2H_Staff")

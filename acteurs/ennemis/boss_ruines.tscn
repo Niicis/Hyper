@@ -26,3 +26,6 @@ recharge_tourbillon = 12.0
 intervalle_tourbillon = 0.5
 rotation_tourbillon = 2.5
 facteur_degats_tournis = 1.5
+
+[node name="PointsDeVie" parent="."]
+maximum = 1866.0

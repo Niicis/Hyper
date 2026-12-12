@@ -8,11 +8,12 @@
 [resource]
 script = ExtResource("1_script")
 statut_joueur = ExtResource("2_ref")
+deplacements_par_statut_joueur = 5
 element_requis = ExtResource("3_ref")
 bonus_requis = ExtResource("4_ref")
 element_des_bonus_requis = ExtResource("3_ref")
 nombre_bonus_element_requis = 2
 nom = "Vent arrière"
-description = "Chaque ennemi que tu déplaces te rend 15 % plus rapide et ta roulade 5 % plus rapide, pendant 3 s (jusqu'à 3 fois : +45 % et +15 %)."
+description = "Tous les 5 ennemis que tu déplaces : 1 Vent arrière (+15 % de vitesse et roulade 5 % plus rapide pendant 3 s, jusqu'à 3 fois)."
 couleur = Color(0.7, 1, 0.85, 1)
 icone = "💨"

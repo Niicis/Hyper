@@ -45,6 +45,9 @@ class StatutActif:
 @export var multiplicateur_cumuls: int = 1
 ## Hauteur du premier texte au-dessus du personnage.
 @export var hauteur_textes: float = 2.3
+## Écrire le nom des statuts au-dessus de la tête ? Faux pour le héros : ses bonus et malus sont
+## des carrés de couleur en haut à gauche de l'écran (StatutsHeros, étape 249).
+@export var textes_au_dessus: bool = true
 
 # Les statuts actifs, rangés par tag : { tag -> StatutActif }.
 var actifs: Dictionary = {}
@@ -76,7 +79,8 @@ func appliquer(
 		actif = StatutActif.new()
 		actif.statut = statut
 		actif.temps_avant_degats = INTERVALLE_DEGATS
-		actif.etiquette = _creer_etiquette(statut.couleur)
+		if _a_une_etiquette(statut):
+			actif.etiquette = _creer_etiquette(statut.couleur)
 		actifs[statut.tag] = actif
 		# Un effet qui accompagne le statut (ex. l'Aspiration) : posé sur le porteur.
 		if statut.scene_pendant != null:
@@ -114,8 +118,8 @@ func appliquer(
 	_mettre_a_jour_textes()
 	statut_applique.emit(statut)
 	# Coop : tout statut posé sur un ennemi miroir est aussi posé sur le vrai, au serveur (avec la
-	# durée et la force des dégâts calculées ici, bonus du joueur compris) : les statuts des ennemis
-	# sont COMMUNS à tous les joueurs (le serveur les additionne et les renvoie à tous).
+	# durée et la force des dégâts calculées ici, bonus du joueur compris) : les statuts des
+	# ennemis sont COMMUNS à tous les joueurs (le serveur les additionne et les renvoie à tous).
 	if porteur is Ennemi and (porteur as Ennemi).miroir:
 		var facteur := 1.0
 		if is_instance_valid(source) and source is Joueur:
@@ -156,6 +160,8 @@ func _cumuls_max_pour(statut: Statut, source: Variant) -> int:
 func cumuls_max_de(statut: Statut) -> int:
 	if statut.cumuls_max <= 1:
 		return 1
+	if statut.cumuls_max_joueur > 0 and get_parent() is Joueur:
+		return mini(statut.cumuls_max, statut.cumuls_max_joueur)
 	if statut.statut_au_max == null:
 		return statut.cumuls_max
 	return statut.cumuls_max * maxi(multiplicateur_cumuls, 1)
@@ -225,15 +231,6 @@ func _source_immobilisation() -> Node3D:
 		if actif.statut.immobilise and is_instance_valid(actif.source):
 			return actif.source
 	return null
-
-
-# Multiplicateur de vitesse : le produit de tous les ralentissements (et accélérations).
-func facteur_vitesse() -> float:
-	var facteur := 1.0
-	for valeur in actifs.values():
-		var actif := valeur as StatutActif
-		facteur *= _selon_cumuls(actif.statut.facteur_vitesse, actif)
-	return facteur
 
 
 # Le produit d'un facteur de tous les statuts (1 = normal), en comptant les cumuls si le statut
@@ -376,11 +373,15 @@ func _physics_process(delta: float) -> void:
 	# Statistiques : le temps passé par les ennemis à être étourdis par un élément du joueur.
 	if _source_immobilisation() is Joueur:
 		Statistiques.noter_etourdissement(delta)
+	# Les textes ne sont réécrits que si un cumul ou un statut a changé (étape 249 : les
+	# réécrire à chaque image, pour chaque ennemi, coûtait du temps).
+	var change := false
 	# keys() donne une copie de la liste : on peut retirer des statuts pendant la boucle.
 	for tag in actifs.keys():
 		var actif := actifs.get(tag) as StatutActif
 		if actif == null:
 			continue  # déjà retiré (le personnage est peut-être mort entre-temps)
+		var cumuls_avant := actif.cumuls
 		actif.temps_restant -= delta
 		if actif.statut.degats_par_seconde > 0.0 or actif.statut.soin_par_seconde > 0.0:
 			actif.temps_avant_degats -= delta
@@ -392,7 +393,11 @@ func _physics_process(delta: float) -> void:
 					_soigner_porteur(actif)
 		if actif.temps_restant <= 0.0 or _perd_un_cumul(actif, delta):
 			_retirer(tag)
-	_mettre_a_jour_textes()
+			change = true
+		elif actif.cumuls != cumuls_avant:
+			change = true
+	if change:
+		_mettre_a_jour_textes()
 
 
 # Un statut qui s'use (la Fureur) perd 1 cumul toutes les « perte_cumul_intervalle »
@@ -446,8 +451,8 @@ func _degats_en_coop(actif: StatutActif, ennemi: Ennemi) -> void:
 		return
 	if is_instance_valid(actif.source) and actif.source is Joueur:
 		var joueur := actif.source as Joueur
-		montant *= joueur.facteur_degats_indirects \
-				* float(joueur.multiplicateurs_statuts.get(actif.statut.tag, 1.0))
+		var facteur_statut := float(joueur.multiplicateurs_statuts.get(actif.statut.tag, 1.0))
+		montant *= joueur.facteur_degats_indirects * facteur_statut
 		Objet.notifier_statut_agit(joueur, ennemi, actif.statut, montant)
 	ChiffreDegats.afficher(ennemi, montant, actif.statut.couleur)
 
@@ -468,7 +473,8 @@ static func synchroniser(statuts: Statuts, etat_serveur: Array) -> void:
 			actif = StatutActif.new()
 			actif.statut = statut
 			actif.temps_avant_degats = INTERVALLE_DEGATS
-			actif.etiquette = statuts._creer_etiquette(statut.couleur)
+			if statuts._a_une_etiquette(statut):
+				actif.etiquette = statuts._creer_etiquette(statut.couleur)
 			statuts.actifs[statut.tag] = actif
 		actif.cumuls = int(donnees[1])
 		actif.temps_restant = float(donnees[2])
@@ -525,6 +531,12 @@ func _retirer(tag: StringName) -> void:
 	actifs.erase(tag)
 
 
+# Ce statut a-t-il son nom écrit au-dessus du porteur ? Oui pour les ennemis ; pour le héros
+# (textes_au_dessus faux), seulement les bonus importants (Statut.montre_sur_le_heros, étape 260).
+func _a_une_etiquette(statut: Statut) -> bool:
+	return textes_au_dessus or statut.montre_sur_le_heros
+
+
 func _creer_etiquette(couleur: Color) -> Label3D:
 	var etiquette := Label3D.new()
 	etiquette.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -538,10 +550,13 @@ func _creer_etiquette(couleur: Color) -> Label3D:
 
 
 # Écrit le nom de chaque statut (et ses cumuls), empilés au-dessus de la tête.
+# (Ceux qui n'ont pas d'étiquette sont sautés : la plupart de ceux du héros.)
 func _mettre_a_jour_textes() -> void:
 	var rang := 0
 	for valeur in actifs.values():
 		var actif := valeur as StatutActif
+		if actif.etiquette == null:
+			continue
 		var texte := actif.statut.nom
 		if actif.statut.cumuls_max > 1:
 			texte += " %d/%d" % [actif.cumuls, _cumuls_max_pour(actif.statut, actif.source)]

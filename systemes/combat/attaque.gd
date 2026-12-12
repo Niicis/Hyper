@@ -107,6 +107,10 @@ const RAYON_CIBLE: float = 0.4
 @export var avancee: float = 0.0
 ## Vitesse de déplacement autorisée pendant l'attaque (0 = immobile, 1 = normale).
 @export_range(0.0, 1.0) var facteur_deplacement: float = 0.2
+## Si coché (joueur) : pendant le coup (phase active), le héros fait un SAUT PÉRILLEUX vers
+## l'arrière (un tour complet en l'air). Avec une « Avancee » négative, il recule en même temps
+## (ex. le Parchemin explosif de l'arme de jet).
+@export var saut_perilleux: bool = false
 
 @export_group("Traversée")
 ## Si coché : pendant la préparation, le joueur ROULE à travers l'ennemi le plus proche devant lui
@@ -118,6 +122,33 @@ const RAYON_CIBLE: float = 0.4
 @export var portee_traversee: float = 5.0
 ## Longueur de la roulade (m) quand aucun ennemi n'est devant.
 @export var roulade_sans_cible: float = 3.0
+## Si coché (avec « Traverse La Cible ») : une RUÉE en ligne droite, toujours longue de
+## « Roulade Sans Cible » m, à travers TOUS les ennemis du chemin, sans culbute et sans se
+## retourner à la fin (ex. la Danse des ombres de l'arme de jet).
+@export var traverse_tout: bool = false
+## Un objet planté dans chaque ennemi frôlé par la ruée (une scène ParcheminExplosif : ex. un
+## kunai d'ombre qui explose). Ses dégâts et son rayon d'explosion sont ceux de cette attaque.
+## (Pour une Substitution : la bûche laissée à la place du joueur.)
+@export var scene_marque: PackedScene
+## Les objets plantés explosent tous ensemble, ce temps (s) après la fin de la ruée.
+## (Pour une Substitution : la bûche explose ce temps après le coup évité.)
+@export var delai_marques: float = 1.0
+## Des particules laissées derrière le joueur pendant la ruée (un CPUParticles3D : ex. une
+## fumée d'ombre).
+@export var scene_trainee: PackedScene
+
+@export_group("Substitution")
+## Si renseigné : ce statut est posé sur le joueur quand le coup part. Tant qu'il l'a, le
+## PREMIER coup qu'il reçoit est évité : une bûche (« Scene Marque ») apparaît à sa place et
+## explose (dégâts et rayon de cette attaque), et le joueur réapparaît derrière l'ennemi qui
+## l'a frappé (ex. la Substitution de l'arme de jet).
+@export var statut_substitution: Statut
+## Posé sur le joueur quand la substitution a lieu (ex. « Invisible »).
+@export var statut_apres_substitution: Statut
+## PV rendus au joueur quand la substitution a lieu (étape 274 : 10).
+@export var soin_substitution: float = 0.0
+## Un nuage de fumée (une scène EffetPonctuel), là où le joueur disparaît et là où il réapparaît.
+@export var scene_fumee: PackedScene
 
 @export_group("Projectile")
 ## Si renseigné, l'attaque tire ce projectile (une flèche...) au lieu de frapper au corps à corps.

@@ -11,7 +11,7 @@ partie = 1
 scene_orbe = ExtResource("3_orbe")
 element_requis = ExtResource("2_eau")
 nom = "Ressac"
-description = "Chaque ennemi touché par ton attaque chargée laisse une orbe d'eau (elle te soigne si tu la ramasses, ou blesse l'ennemi qui la touche).
+description = "Chaque ennemi touché par ton attaque chargée laisse une orbe d'eau (elle te soigne, ou blesse les ennemis).
 Demande l'eau."
 couleur = Color(0.3, 0.6, 1, 1)
 icone = "🌊"

@@ -20,6 +20,8 @@ extends Resource
 @export var objets_caches: PackedStringArray = []
 ## L'objet tenu selon l'arme du héros : { identifiant de l'arme : nom de l'objet }.
 ## Les objets de cette liste qui ne vont pas avec l'arme du moment sont cachés.
+## Le nom peut aussi être le chemin d'une scène (« res://... ») : elle est accrochée à la main
+## droite (ex. le kunai de l'arme de jet : res://modeles/armes/kunai_en_main.tscn).
 @export var objets_des_armes: Dictionary = {}
 ## Le moment où le coup porte dans les animations d'attaque (0,4 = aux 40 % de l'animation) :
 ## sert à caler l'animation sur le moment où l'attaque touche vraiment.
@@ -48,6 +50,9 @@ extends Resource
 ## Vitesse (m/s) à laquelle l'animation de course est jouée à vitesse normale (taille 1).
 @export var vitesse_course: float = 6.0
 @export var anim_roulade: String = "Dodge_Forward"
+## Vrai : en course, le buste se penche et les bras partent tendus vers l'arrière
+## (CourseBrasEnArriere, par-dessus l'animation de course ; tenue Ninja de l'ombre, étape 249).
+@export var course_bras_en_arriere: bool = false
 
 @export_group("Réactions")
 @export var anim_touche: String = "Hit_A"

@@ -263,12 +263,314 @@ resume = "• Le Boss des Ruines a un nouveau coup, le Tourbillon de hache : il 
 [sub_resource type="Resource" id="Resource_maj_32"]
 script = ExtResource("2_mise_a_jour")
 numero = 32
-date = "07/12/2026"
-resume = "• Coop (essai) : si la connexion au serveur est perdue en pleine partie, tu continues SEUL, normalement : les ennemis de la salle redeviennent de vrais ennemis (avec leur vie), la salle se termine quand ils sont vaincus, et la suite se joue en solo. (Si tu étais à terre, plus personne ne peut te relever : c'est la fin de la partie.)"
+date = "08/12/2026"
+resume = "• Chaque montée de niveau donne +5 PV maximum (et rend 5 PV).
+• Arme de jet : nouvelle attaque spéciale au choix chez le maître d'armes, le Parchemin explosif (recharge 10 s). Tu le lances devant toi en faisant un saut périlleux arrière ; il s'accroche au premier ennemi touché (ou tombe au sol à 5 m) et explose 2 s plus tard (rayon 1,5 m).
+• Arme de jet plus belle : shurikens à lames en pointe autour d'un moyeu, kunai en forme de feuille avec manche et anneau, traînées dans l'air (étincelles pour les explosifs), piège mieux dessiné. Le héros tient un kunai en main.
+• Nouvelle tenue chez Zango (Sapologie) : 🌑 Ninja de l'ombre, capuche bleu nuit, bas du visage masqué, longue écharpe rouge qui flotte derrière lui."
 
 [sub_resource type="Resource" id="Resource_maj_33"]
 script = ExtResource("2_mise_a_jour")
 numero = 33
+date = "08/12/2026"
+resume = "• Arme de jet : deux nouveaux coups à mettre dans ton combo chez le maître d'armes. 🌙 Lune revenante (débloquée après 30 utilisations de l'arme) : un grand shuriken qui revient comme un boomerang et touche à l'aller et au retour ; rattrape-le pour gagner « Lune rattrapée » (attaques 50 % plus rapides pendant 2,5 s). Grues de papier (après 150 utilisations) : trois talismans qui se plient en grues de papier et chassent chacune un ennemi.
+• Arme de jet : troisième attaque spéciale au choix, 🌑 Danse des ombres (recharge 12 s). Tu deviens une ombre et fonces sur 6 m, invincible, à travers les ennemis ; un kunai d'ombre est planté dans chacun et ils explosent tous ensemble 1 s après.
+• Les coups Éventail et Salve de l'arme de jet sont retirés. Si tu les avais dans ton combo, ton combo revient à celui de départ.
+• Le parchemin explosif a une description plus courte chez le maître d'armes."
+
+[sub_resource type="Resource" id="Resource_maj_34"]
+script = ExtResource("2_mise_a_jour")
+numero = 34
+date = "08/12/2026"
+resume = "• Arme de jet : quatrième attaque spéciale au choix chez le maître d'armes, 💨 Substitution (recharge 10 s). Pendant 2 s, des feuilles tourbillonnent autour de toi : le premier coup que tu reçois ne te fait rien. Une bûche apparaît à ta place dans un nuage de fumée et explose (rayon 2 m), et tu réapparais derrière l'ennemi qui t'a frappé, invisible pendant 1,5 s : les ennemis ne te visent plus.
+• Lexique : nouvelles fiches Lune rattrapée, Substitution et Invisible (onglet Statuts)."
+
+[sub_resource type="Resource" id="Resource_maj_35"]
+script = ExtResource("2_mise_a_jour")
+numero = 35
+date = "08/12/2026"
+resume = "• Arme de jet : le 📜 Parchemin explosif et la 🌑 Danse des ombres ne sont plus des attaques spéciales mais des COUPS à mettre dans ton combo chez le maître d'armes. Parchemin explosif : débloqué après 350 utilisations de l'arme, 26 dégâts (au lieu de 91), toujours collé à l'ennemi, explosion 2 s après et saut périlleux arrière. Danse des ombres : débloquée après 450 utilisations, 16 dégâts par kunai (au lieu de 39), toujours une ruée invincible de 6 m. Les attaques spéciales de l'arme de jet sont maintenant le Piège à kunai et la Substitution. Si tu avais choisi le Parchemin ou la Danse comme spéciale, tu as de nouveau le Piège à kunai.
+• Menu Pause > Options : nouvelle section Image, avec un curseur Luminosité et un curseur Contraste (de 50 % à 150 %), et un bouton « Par défaut » qui remet les deux à 100 %. Tes réglages sont gardés d'une partie à l'autre."
+
+[sub_resource type="Resource" id="Resource_maj_36"]
+script = ExtResource("2_mise_a_jour")
+numero = 36
+date = "08/12/2026"
+resume = "• Arme de jet : la 💨 Substitution se recharge plus lentement, en 15 s au lieu de 10 s."
+
+[sub_resource type="Resource" id="Resource_maj_37"]
+script = ExtResource("2_mise_a_jour")
+numero = 37
+date = "08/12/2026"
+resume = "• Bug corrigé : pendant la Surcharge, le Shuriken géant (agrandi) touchait le sol dès son lancer et disparaissait sans rien faire. Le sol ne compte plus comme un mur pour les projectiles.
+• Arme de jet : les dégâts des coups du combo sont divisés par 2 (ex. Shuriken géant 12 au lieu de 23, Trois kunai 3 par kunai). L'attaque chargée et les spéciales ne changent pas. Les Grues de papier font 7 dégâts chacune, et les grues sont bien plus grandes (plus faciles à voir).
+• Un coup qui lance plusieurs projectiles (Deux shurikens, Trois kunai, Grues de papier, explosions de la Danse des ombres...) : un ennemi touché par plusieurs d'entre eux reçoit tous les dégâts, mais une seule fois les effets (brûlure, charge, statut, effets d'objets, compteurs).
+• Les monstres frappent plus fort : +4 % de dégâts par salle traversée (au lieu de 3 %), puis la hausse accélère après 13 salles, comme l'expérience à gagner par niveau (× 2,2 après 20 salles, × 5,8 après 40).
+• Buddy : quand il évolue, il grandit jusqu'à être à peine plus petit que toi. Quand sa vie passe sous 35 %, il se bat avec prudence : il s'écarte des ennemis qui vont frapper, recule après son combo et préfère achever les blessés. À la fin de chaque salle, il saute de joie."
+
+[sub_resource type="Resource" id="Resource_maj_38"]
+script = ExtResource("2_mise_a_jour")
+numero = 38
+date = "09/12/2026"
+resume = "• Coop : la « cérémonie des meilleurs ». À la fin d'une partie à plusieurs, après les statistiques, le bouton devient « La cérémonie ! ». En 10 s au plus (bouton « Passer »), elle remet 3 prix : 💚 le plus grand soutien (PV soignés aux alliés + 20 points par bonus donné), 🩹 le sauveteur (alliés relevés) et 💀 le chasseur (ennemis vaincus). Puis le ⭐ MVP (le plus de dégâts) : son héros monte sur un podium en tournant, sous trois projecteurs, au milieu des confettis, et fête sa victoire.
+• Coop : le Fouet de l'Osa soigne et renforce aussi tes coéquipiers à moins de 10 m (10 % de LEUR vie + le bonus de 7 s).
+• Moins d'ennemis à partir de la Crypte (3e monde) : chaque groupe de 3 ennemis ajoutés par la difficulté devient UN ennemi d'élite (plus grand, doré, anneau d'or) : PV × 3, coups +30 %, expérience et or × 3.
+• Les attaques spéciales partent à tout moment dès qu'elles sont prêtes : au milieu d'un combo, pendant une attaque ou pendant le geste d'un sort (mais pas pendant une roulade).
+• Arme de jet : l'attaque chargée (kunai explosif) profite de l'aide à la visée, comme le combo. La 💨 Substitution ne rend plus invisible. La 🌑 Danse des ombres te tourne vers ta cible avant la ruée, et de nouveau vers elle après.
+• Les cartes de la spéciale s'appellent « Spéciale de feu / de foudre / de vent... » (plus « Estoc »), et celles de l'attaque chargée « Attaque chargée de feu / de foudre / de vent... » (plus « Tourbillon »).
+• Plasma : un tiers de dégâts en moins. Le rayon fait 133 dégâts (au lieu de 200), et 178 sur un boss (au lieu de 400).
+• Bug corrigé : des traces de feu au sol (attaque chargée de feu, rayon du Plasma, tornades) restaient d'une salle à l'autre.
+• Le loup-garou (boss du Glacier), une fois énervé, enchaîne sa course autour de toi et sa ruée de 1 à 3 fois de suite.
+• Salle d'essai (menu des outils) : bouton « Élite : oui/non » (les prochains ennemis sont des élites) et bouton « Cérémonie (essai) ».
+• Lexique : nouvelles fiches Ennemis d'élite, Le Loup-garou et Cérémonie des meilleurs ; fiches mises à jour (Commandes, Difficulté, Fouet de l'Osa, Coop, arme de jet, Plasma, cartes renommées). La fiche Invisible est retirée."
+
+[sub_resource type="Resource" id="Resource_maj_39"]
+script = ExtResource("2_mise_a_jour")
+numero = 39
+date = "10/12/2026"
+resume = "• Nouvelle salle : l'antichambre. Après le portail du hub, tu arrives d'abord dans une salle sans ennemis (elle ne compte pas dans les salles du monde), avec deux personnages. Para, le héraut en bleu nuit et argent, connaît tous les boss : bientôt, il te présentera les nouveaux. Doxe, le marchand en bleu Essence, te montre 2 objets que tu as débloqués et t'en vend UN, pour 400 💎 Essence : il est tout de suite dans ton sac pour toute la partie. Une seule porte : « Vers le donjon ».
+• Barre de vie en haut de l'écran pour les boss de monde et M le Maudit : leur nom, leur vie (avec la traînée des dégâts) et le pourcentage ; elle devient rouge vif et bat quand le boss est en colère.
+• Tes bonus et malus s'affichent en petits carrés de couleur, en haut à gauche sous la ligne des images par seconde : 1re ligne les bonus, 2e ligne les malus. Chaque carré se vide avec le temps qui passe, clignote juste avant de finir, et montre son nombre de cumuls (les textes au-dessus de ton héros sont retirés).
+• Après une montée de niveau, une fois ton amélioration choisie, tu es protégé des dégâts pendant 0,5 s.
+• Fureur : 3 cumuls au plus pour toi (toujours 10 pour le loup-garou et Buddy).
+• Buddy au niveau 3 (niveau neutre 21) : il devient géant (1,5 fois ta taille) et une aura l'entoure, selon son évolution : flammes (Puissance), bulles de vie (Vigueur), vent qui tourne (Agilité), éclats d'arcanes (Concentration), éclats dorés sans évolution. Il a aussi son 3e coup, l'Écrasement (c'était déjà le cas à ce niveau).
+• Salle du Parieur : quand les mini-boss arrivent, le Parieur et les autres personnages disparaissent dans un nuage, et reviennent quand les mini-boss sont vaincus.
+• Tenue Ninja de l'ombre : il court penché en avant, les bras tendus vers l'arrière.
+• Plasma : dégâts du rayon divisés par 2 (66,5 ; 89 sur un boss).
+• Estoc : +17 dégâts (49,5) et +1,4 m de portée (3 m).
+• Moins de ralentissements : la statue du hub ne fige plus le jeu quand tu passes derrière ; un écran « Chargement… » cache la construction du hub et de la partie ; ombres du soleil dessinées en une seule passe au lieu de 4 ; éclairs et cercles d'apparition des ennemis plus légers ; 24 chiffres de dégâts au plus à la fois ; textes des statuts au-dessus des ennemis mis à jour seulement quand ils changent ; ennemis moins coûteux à redessiner."
+
+[sub_resource type="Resource" id="Resource_maj_40"]
+script = ExtResource("2_mise_a_jour")
+numero = 40
+date = "10/12/2026"
+resume = "• Plus de « barre de chargement » au lancement du jeu et au début d'une partie : c'était la barre de vie des boss qui s'affichait sans boss, puis se vidait. Elle n'apparaît plus qu'avec un boss.
+• La barre de vie des boss est plus haute : sur téléphone, juste sous ta plaque (au lieu d'être sous les carrés des bonus) ; sur grand écran, toujours en haut, un peu décalée à droite pour laisser la place à tes bonus.
+• Tes bonus et malus (les petits carrés de couleur) sont maintenant juste à droite de ta barre de vie : 1re ligne les bonus, 2e ligne les malus.
+• L'antichambre de Para et Doxe est plus petite (12 m sur 10 au lieu de 18 sur 18) : la porte vers le donjon est juste derrière eux."
+
+[sub_resource type="Resource" id="Resource_maj_41"]
+script = ExtResource("2_mise_a_jour")
+numero = 41
+date = "10/12/2026"
+resume = "• Chaque monde aura DEUX boss : à la fin du monde, l'un des deux t'attend, tiré au hasard. La porte n'affiche plus son nom (« Le boss — Qui garde la sortie ? ») : tu découvres ton adversaire en entrant.
+• Nouveau boss des Ruines : L'ÉCHO DES RUINES, un mage de pierre qui combat à distance. Chacune de ses attaques est rejouée 1,5 s plus tard au même endroit par son écho (bleu pâle).
+• Ses attaques : Dalles levées (une ligne de dalles jaillit du sol vers toi), Disque ricochet (il rebondit 3 fois sur les murs), Statues d'écho (3 statues qui se brisent en 3 coups ; tant qu'elles tiennent, ses attaques partent aussi d'elles), Onde de pierre (il te repousse si tu es trop près).
+• Énervé : deux échos au lieu d'un, et il se cache dans une statue si tu le frappes trop vite.
+• Synergies : la foudre saute de statue en statue jusqu'à lui ; la Bourrasque lui renvoie son disque, 4 fois plus fort.
+• Il est dans le bestiaire de Zango, le Lexique, et la salle d'essai."
+
+[sub_resource type="Resource" id="Resource_maj_42"]
+script = ExtResource("2_mise_a_jour")
+numero = 42
+date = "10/12/2026"
+resume = "• Nouveau boss de la Crypte : LA DAME AUX CIERGES (elle alterne au hasard avec le Vampire). Quand elle arrive, la salle s'assombrit : seuls ses six grands cierges font des cercles de lumière au sol.
+• Hors de la lumière, tu reçois le malus Ténèbres (des dégâts tant que tu restes dans le noir).
+• Ses attaques : Souffle glacé (un cône de givre qui éteint les cierges), Pluie de cire (des flaques qui collent aux pieds), Danse des flammes (elle file de cierge en cierge en laissant une traînée de feu), Coup de chandelier (de près).
+• Énervée : tous les cierges s'éteignent, il ne reste que sa propre lueur ; sa danse avale les flammes.
+• Synergies : un coup de feu sur elle rallume un cierge ; l'eau éteint sa cire et ses flammes, et la sonne si elle danse.
+• Elle est dans le bestiaire de Zango, le Lexique, et la salle d'essai."
+
+[sub_resource type="Resource" id="Resource_maj_43"]
+script = ExtResource("2_mise_a_jour")
+numero = 43
+date = "10/12/2026"
+resume = "• Nouveau boss du Glacier : LA VALSEUSE DE GIVRE (elle alterne au hasard avec le Loup-garou). Une patineuse de glace très rapide.
+• Arabesque : elle patine en grand 8 dans la salle et laisse des murs de glace (3 coups les brisent, le feu les fait fondre).
+• Verglas : des plaques de glace où l'on glisse (nouveau malus Verglas : on démarre et on s'arrête lentement).
+• Pluie de stalactites, et Galerie des glaces : 3 miroirs où rebondissent ses éclats de glace ; chaque miroir brisé la fait tomber.
+• Énervée : le blizzard se lève et pousse le héros (une flèche annonce d'où vient le vent).
+• Synergies : le feu fait fondre sa glace autour de toi ; le vent la déséquilibre quand elle patine, et la fait glisser loin sur son verglas.
+• Elle est dans le bestiaire de Zango, le Lexique, et la salle d'essai."
+
+[sub_resource type="Resource" id="Resource_maj_44"]
+script = ExtResource("2_mise_a_jour")
+numero = 44
+date = "11/12/2026"
+resume = "• Nouveau boss du Volcan : LE SERPENT DES BRAISES (il alterne au hasard avec le Roi des cendres). Chaque monde a maintenant deux boss.
+• Sa tête prend double dégâts ; son long corps d'anneaux en prend moitié moins, et il brûle au contact (roule pour le traverser).
+• Plongeon : il nage sous la lave et jaillit sous le héros (la lave bouillonne avant). Il laisse des mares de lave qui brûlent.
+• Anneau de feu : il s'enroule autour du héros, puis l'intérieur du cercle s'embrase. Crachats de magma : des boules qui font de nouvelles mares.
+• Énervé : il se divise, l'arrière de son corps devient un Serpenteau.
+• Synergies : l'eau durcit la lave (il se cogne s'il jaillit d'une mare durcie) ; la foudre court le long de tous ses anneaux.
+• Il est dans le bestiaire de Zango, le Lexique, et la salle d'essai."
+
+[sub_resource type="Resource" id="Resource_maj_45"]
+script = ExtResource("2_mise_a_jour")
+numero = 45
+date = "11/12/2026"
+resume = "• 🐉 Kirin refait : pendant que le nuage se charge, il ne pleut plus ; il lance un éclair sur l'ennemi le plus proche toutes les 5 orbes.
+• 🐉 Kirin plein (35 orbes ; 50 avec Kirin 2) : il pleut pendant 35 s (50 s avec Kirin 2) : soin toutes les 2 s, et un foudroiement toutes les 5 s.
+• 💨 Vent arrière : 1 Vent arrière tous les 5 ennemis déplacés (au lieu de chaque ennemi).
+• 🩸 Sangsue : elle ne soigne plus quand un malus fait ses dégâts (brûlure...) ni quand une zone au sol pose un malus : seulement les malus posés par tes coups.
+• 🌪 Tempête de fuego : 20 % de dégâts en moins, et l'ennemi qui l'a fait naître ne peut pas en refaire naître une avant 10 s.
+• 🔥💨 Vents ardents : la 1re fois, seule la carte Tempête de fuego est proposée (comme Kirin pour Aquafulgur et Typhon mystique pour Njord).
+• Les 8 boss de monde ont 20 % de vie en plus."
+
+[sub_resource type="Resource" id="Resource_maj_46"]
+script = ExtResource("2_mise_a_jour")
+numero = 46
+date = "11/12/2026"
+resume = "• 🏆 Cérémonie des meilleurs : elle dure 20 s (au lieu de 10) et a plus de suspense : pour chaque prix, les pseudos défilent de plus en plus lentement avant le nom du gagnant, et son chiffre monte.
+• ⭐ MVP : « Et le MVP est... », les projecteurs cherchent dans le noir, puis se posent sur le podium ; le héros monte en tournant, un éclair blanc et les confettis à son arrivée.
+• Le héros du MVP est plus loin de la caméra.
+• Le bouton « Passer » est en haut à droite dès le début : il t'emmène au hub sans couper la cérémonie des autres joueurs."
+
+[sub_resource type="Resource" id="Resource_maj_47"]
+script = ExtResource("2_mise_a_jour")
+numero = 47
+date = "11/12/2026"
+resume = "• Plantages à partir de la fin du monde 3 : une vérification automatique traverse maintenant les 4 mondes, salle après salle, en notant la mémoire. Résultat : pas de fuite (la mémoire reste stable du monde 1 au monde 4).
+• Option « Images par seconde » (Pause > Options) : une 2e ligne montre le nombre de nœuds, de dessins par image et la mémoire vidéo. Pratique pour comprendre un plantage : fais une capture juste avant.
+• Les lumières de la Dame aux Cierges suivent l'option « Lumières des torches » : décochée, le jeu est plus léger."
+
+[sub_resource type="Resource" id="Resource_maj_48"]
+script = ExtResource("2_mise_a_jour")
+numero = 48
+date = "11/12/2026"
+resume = "• Contrôle à une main (au doigt, choisi d'office) : glisse pour marcher, touche l'écran pour attaquer, reste appuyé pour l'attaque chargée (tu peux marcher pendant qu'elle se charge), balaie vite pour une roulade dans ce sens.
+• Plus de boutons Attaque ni Roulade : seuls Spéciale et Sort restent, à droite (et Parler à côté d'un personnage).
+• Pause > Options > « Contrôle à une main » : décoche-le pour retrouver les anciens boutons et le joystick à gauche."
+
+[sub_resource type="Resource" id="Resource_maj_49"]
+script = ExtResource("2_mise_a_jour")
+numero = 49
+date = "11/12/2026"
+resume = "• Textes plus courts et plus faciles à lire.
+• Maison de monstres : l'annonce dit seulement « MAISON DE MONSTRES ! ».
+• Portes : le nom de la salle, et en dessous l'essentiel en quelques mots (« XP × 1,5 », « Or × 4 », « Un objet »...) ; rien de plus pour un simple combat.
+• Une cinquantaine de cartes réécrites plus court (Buddy et ses évolutions, Blaster, Kirin, Typhon mystique, Supersub, Surcharge, Bourrasque...), en gardant les chiffres utiles.
+• Messages plus courts : Loterie, marché noir, Doxe, Frère de sang, Voyageur, coffre vide, messages de salle du menu Pause."
+
+[sub_resource type="Resource" id="Resource_maj_50"]
+script = ExtResource("2_mise_a_jour")
+numero = 50
+date = "11/12/2026"
+resume = "• Les bonus importants sont de nouveau écrits au-dessus du héros : Substitution, charges de Plasma et état Plasma, Supersub, Surcharge et Fouet de l'Osa.
+• Les autres bonus et malus restent en petits carrés à côté de la barre de vie."
+
+[sub_resource type="Resource" id="Resource_maj_51"]
+script = ExtResource("2_mise_a_jour")
+numero = 51
+date = "11/12/2026"
+resume = "• L'Écho des Ruines frappe 2 fois plus fort.
+• Ses attaques se voient mieux : toute la ligne des Dalles levées s'annonce d'un coup (cercles orange au bord lumineux), un trait au sol montre où partent ses dalles et son disque pendant qu'il les prépare.
+• Le Disque ricochet est plus gros, laisse une traînée bleue et marque le sol sous lui.
+• Sa silhouette d'écho est plus visible, avec un cercle au sol qui se remplit jusqu'au moment où l'écho rejoue l'attaque."
+
+[sub_resource type="Resource" id="Resource_maj_52"]
+script = ExtResource("2_mise_a_jour")
+numero = 52
+date = "11/12/2026"
+resume = "• Chaque objet a la couleur de son élément : orange pour le Feu, bleu pour l'Eau, vert d'eau pour le Vent, violet pour la Foudre, doré pâle pour les objets neutres."
+
+[sub_resource type="Resource" id="Resource_maj_53"]
+script = ExtResource("2_mise_a_jour")
+numero = 53
+date = "11/12/2026"
+resume = "• Trésor de Midas : les objets sont maintenant de vraies cartes, rangées par élément, avec une pastille par élément pour trier. Touche une carte pour la choisir, puis « Prendre » (ou touche-la une 2e fois)."
+
+[sub_resource type="Resource" id="Resource_maj_54"]
+script = ExtResource("2_mise_a_jour")
+numero = 54
+date = "11/12/2026"
+resume = "• Buddy : son 3e niveau (géant, aura, Écrasement) arrive au niveau neutre 28 (au lieu de 21). Sa part de tes PV max grandit de 10 % à chaque niveau (jusqu'à 45 % s'il a évolué).
+• Nouvelle carte neutre « Soins partagés » : Buddy est soigné de 25 % de chacun de tes soins."
+
+[sub_resource type="Resource" id="Resource_maj_55"]
+script = ExtResource("2_mise_a_jour")
+numero = 55
+date = "11/12/2026"
+resume = "• Tenue 🌑 Ninja de l'ombre : Buddy devient une grenouille ! Verte au début, orange avec un shuriken dans le dos au niveau neutre 14, rouge avec une écharpe bleue et 2 katanas au niveau neutre 28.
+• Correction : l'Écho des Ruines et le trésor de Midas ne marchaient plus (un mot réservé de Godot utilisé comme nom)."
+
+[sub_resource type="Resource" id="Resource_maj_56"]
+script = ExtResource("2_mise_a_jour")
+numero = 56
+date = "11/12/2026"
+resume = "• Cartes Vigueur, Puissance, Agilité, Concentration et Peau dure : textes plus courts (sans « tu peux le reprendre autant de fois que tu veux »).
+• Buddy : +20 % de PV de base (96 / 144 / 192).
+• L'Écho des Ruines fait de nouveau 2 fois moins de dégâts."
+
+[sub_resource type="Resource" id="Resource_maj_57"]
+script = ExtResource("2_mise_a_jour")
+numero = 57
+date = "11/12/2026"
+resume = "• Buddy n'arrive plus dans la salle suivante avant toi : il apparaît à tes côtés quand l'écran se rallume."
+
+[sub_resource type="Resource" id="Resource_maj_58"]
+script = ExtResource("2_mise_a_jour")
+numero = 58
+date = "11/12/2026"
+resume = "• Combat de la Dame aux Cierges plus fluide : seuls les 2 cierges les plus proches de toi éclairent vraiment (les autres gardent leur cercle de lumière), et sa traînée de flammes est plus légère."
+
+[sub_resource type="Resource" id="Resource_maj_59"]
+script = ExtResource("2_mise_a_jour")
+numero = 59
+date = "11/12/2026"
+resume = "• Nouvel objet 🌟 Talisman étoilé : tes coups font +1 % de dégâts par niveau neutre ⭐ (35 Essence chez la Collectionneuse)."
+
+[sub_resource type="Resource" id="Resource_maj_60"]
+script = ExtResource("2_mise_a_jour")
+numero = 60
+date = "11/12/2026"
+resume = "• Nouvelle carte neutre ⚔ Complicité (à partir du niveau neutre 25, avec Buddy) : Buddy gagne +0,5 % d'attaque par niveau neutre."
+
+[sub_resource type="Resource" id="Resource_maj_61"]
+script = ExtResource("2_mise_a_jour")
+numero = 61
+date = "11/12/2026"
+resume = "• Nouvel objet ⌛ Sablier complice : les bonus de tes sorts neutres (Fouet de l'Osa) et des sorts de Buddy durent 50 % plus longtemps (35 Essence chez la Collectionneuse)."
+
+[sub_resource type="Resource" id="Resource_maj_62"]
+script = ExtResource("2_mise_a_jour")
+numero = 62
+date = "11/12/2026"
+resume = "• Le Voyageur D.D présente ses objets comme le trésor de Midas : rangés par élément, avec des pastilles ; touche une carte pour retirer l'objet, encore une fois pour le remettre."
+
+[sub_resource type="Resource" id="Resource_maj_63"]
+script = ExtResource("2_mise_a_jour")
+numero = 63
+date = "11/12/2026"
+resume = "• Jeu plus fluide : roue de la Loterie dessinée en une seule image, retour de Buddy sans à-coup, épées de Damoclès plus légères, au plus 14 effets de sort à la fois, moins d'ombres inutiles."
+
+[sub_resource type="Resource" id="Resource_maj_64"]
+script = ExtResource("2_mise_a_jour")
+numero = 64
+date = "11/12/2026"
+resume = "• Le Glacier a 10 salles et la Crypte 9.
+• Substitution : tu récupères 10 PV quand elle évite un coup.
+• Blaster : le rayon ne fait plus de dégâts en plus sur les boss.
+• Buddy, à son niveau 3 : 90 % de tes PV max en plus de sa vie."
+
+[sub_resource type="Resource" id="Resource_maj_65"]
+script = ExtResource("2_mise_a_jour")
+numero = 65
+date = "11/12/2026"
+resume = "• Nouvel objet 🦴 Os du compagnon : tes invocations (Buddy) ont +20 % de PV, de dégâts, de vitesse et de vitesse d'attaque (35 Essence chez la Collectionneuse)."
+
+[sub_resource type="Resource" id="Resource_maj_66"]
+script = ExtResource("2_mise_a_jour")
+numero = 66
+date = "11/12/2026"
+resume = "• Nouvelle carte neutre ⚔ Épée de Damoclès 2 (avec l'Épée de Damoclès, niveau neutre 20) : tes épées de Damoclès font +1 % de dégâts par niveau neutre, celles de Buddy aussi."
+
+[sub_resource type="Resource" id="Resource_maj_67"]
+script = ExtResource("2_mise_a_jour")
+numero = 67
+date = "11/12/2026"
+resume = "• Nouvelle carte neutre 🪓 Buddy Puissance 2 (niveau neutre 28, Buddy évolué en Puissance) : Buddy fait 2 fois plus de dégâts, et toutes les 20 s il fonce 5 m droit devant et traverse les ennemis (400 dégâts à chacun).
+• Complicité et l'Os du compagnon renforcent aussi le tournoiement et les épées de Damoclès de Buddy."
+
+[sub_resource type="Resource" id="Resource_maj_68"]
+script = ExtResource("2_mise_a_jour")
+numero = 68
+date = "07/12/2026"
+resume = "• Coop (essai) : si la connexion au serveur est perdue en pleine partie, tu continues SEUL, normalement : les ennemis de la salle redeviennent de vrais ennemis (avec leur vie), la salle se termine quand ils sont vaincus, et la suite se joue en solo. (Si tu étais à terre, plus personne ne peut te relever : c'est la fin de la partie.)"
+
+[sub_resource type="Resource" id="Resource_maj_69"]
+script = ExtResource("2_mise_a_jour")
+numero = 69
 date = "07/12/2026"
 resume = "• Coop (essai) : le Buddy de chaque joueur se voit chez tous, et les ennemis peuvent le viser et le mettre K.O. comme en solo.
 • Coop : les orbes d'eau sont communes : n'importe quel joueur peut ramasser celles des autres (c'est lui qui est soigné, avec ses bonus). Le nuage de Kirin n'aspire que les orbes de son joueur.
@@ -276,19 +578,26 @@ resume = "• Coop (essai) : le Buddy de chaque joueur se voit chez tous, et les
 • Coop : la Bourrasque dissipe vraiment les tirs ennemis, et l'Aspiration les avale.
 • Coop : le Fouet de l'Osa profite aussi aux autres joueurs (et à leurs Buddy)."
 
-[sub_resource type="Resource" id="Resource_maj_34"]
+[sub_resource type="Resource" id="Resource_maj_70"]
 script = ExtResource("2_mise_a_jour")
-numero = 34
+numero = 70
 date = "07/12/2026"
 resume = "• Coop : rangement du code du jeu en réseau (découpé en plusieurs fichiers, vérifié par l'outil gdlint). Rien ne change en jeu."
 
-[sub_resource type="Resource" id="Resource_maj_35"]
+[sub_resource type="Resource" id="Resource_maj_71"]
 script = ExtResource("2_mise_a_jour")
-numero = 35
+numero = 71
 date = "08/12/2026"
 resume = "• Coop : le Parieur joue avec un seul joueur à la fois, pour toute l'équipe (les autres voient « joue avec ... »). Ses mini-boss apparaissent chez TOUS les joueurs (avant : seulement chez celui qui avait parié) et les portes disparaissent pour tous jusqu'à leur défaite. Chaque trésor gagné (au jeu ou après le combat) est donné à chaque joueur.
 • Coop : correction d'un bug : quand un joueur ouvrait un dialogue (Parieur, Loterie, Frère de sang, Marché noir), son téléphone arrêtait d'envoyer sa position aux autres."
 
+[sub_resource type="Resource" id="Resource_maj_72"]
+script = ExtResource("2_mise_a_jour")
+numero = 72
+date = "12/12/2026"
+resume = "• Copie d'essai mise à jour avec la version de Noé (ses mises à jour 36 à 67 : deux boss par monde, élites, antichambre, cérémonie des meilleurs, contrôle à une main...), en gardant la coop d'essai (Parieur en équipe, Buddy, orbes et effets partagés).
+• Nos notes 32 à 35 de ce panneau deviennent 68 à 71."
+
 [resource]
 script = ExtResource("1_notes")
-mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13"), SubResource("Resource_maj_14"), SubResource("Resource_maj_15"), SubResource("Resource_maj_16"), SubResource("Resource_maj_17"), SubResource("Resource_maj_18"), SubResource("Resource_maj_19"), SubResource("Resource_maj_20"), SubResource("Resource_maj_21"), SubResource("Resource_maj_22"), SubResource("Resource_maj_23"), SubResource("Resource_maj_24"), SubResource("Resource_maj_25"), SubResource("Resource_maj_26"), SubResource("Resource_maj_27"), SubResource("Resource_maj_28"), SubResource("Resource_maj_29"), SubResource("Resource_maj_30"), SubResource("Resource_maj_31"), SubResource("Resource_maj_32"), SubResource("Resource_maj_33"), SubResource("Resource_maj_34"), SubResource("Resource_maj_35")])
+mises_a_jour = Array[ExtResource("2_mise_a_jour")]([SubResource("Resource_maj_1"), SubResource("Resource_maj_2"), SubResource("Resource_maj_3"), SubResource("Resource_maj_4"), SubResource("Resource_maj_5"), SubResource("Resource_maj_6"), SubResource("Resource_maj_7"), SubResource("Resource_maj_8"), SubResource("Resource_maj_9"), SubResource("Resource_maj_10"), SubResource("Resource_maj_11"), SubResource("Resource_maj_12"), SubResource("Resource_maj_13"), SubResource("Resource_maj_14"), SubResource("Resource_maj_15"), SubResource("Resource_maj_16"), SubResource("Resource_maj_17"), SubResource("Resource_maj_18"), SubResource("Resource_maj_19"), SubResource("Resource_maj_20"), SubResource("Resource_maj_21"), SubResource("Resource_maj_22"), SubResource("Resource_maj_23"), SubResource("Resource_maj_24"), SubResource("Resource_maj_25"), SubResource("Resource_maj_26"), SubResource("Resource_maj_27"), SubResource("Resource_maj_28"), SubResource("Resource_maj_29"), SubResource("Resource_maj_30"), SubResource("Resource_maj_31"), SubResource("Resource_maj_32"), SubResource("Resource_maj_33"), SubResource("Resource_maj_34"), SubResource("Resource_maj_35"), SubResource("Resource_maj_36"), SubResource("Resource_maj_37"), SubResource("Resource_maj_38"), SubResource("Resource_maj_39"), SubResource("Resource_maj_40"), SubResource("Resource_maj_41"), SubResource("Resource_maj_42"), SubResource("Resource_maj_43"), SubResource("Resource_maj_44"), SubResource("Resource_maj_45"), SubResource("Resource_maj_46"), SubResource("Resource_maj_47"), SubResource("Resource_maj_48"), SubResource("Resource_maj_49"), SubResource("Resource_maj_50"), SubResource("Resource_maj_51"), SubResource("Resource_maj_52"), SubResource("Resource_maj_53"), SubResource("Resource_maj_54"), SubResource("Resource_maj_55"), SubResource("Resource_maj_56"), SubResource("Resource_maj_57"), SubResource("Resource_maj_58"), SubResource("Resource_maj_59"), SubResource("Resource_maj_60"), SubResource("Resource_maj_61"), SubResource("Resource_maj_62"), SubResource("Resource_maj_63"), SubResource("Resource_maj_64"), SubResource("Resource_maj_65"), SubResource("Resource_maj_66"), SubResource("Resource_maj_67"), SubResource("Resource_maj_68"), SubResource("Resource_maj_69"), SubResource("Resource_maj_70"), SubResource("Resource_maj_71"), SubResource("Resource_maj_72")])

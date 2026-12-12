@@ -8,7 +8,8 @@
 [ext_resource type="Resource" uid="uid://b74dpp1dvxre5" path="res://donnees/tenues/sables.tres" id="6_sables"]
 [ext_resource type="Resource" uid="uid://eupkco2fqwyk" path="res://donnees/tenues/bronze.tres" id="7_bronze"]
 [ext_resource type="Resource" uid="uid://dpabsjg5mbrxq" path="res://donnees/tenues/nuit.tres" id="8_nuit"]
+[ext_resource type="Resource" uid="uid://b2w3l0fjtohdd" path="res://donnees/tenues/ninja.tres" id="9_ninja"]
 
 [resource]
 script = ExtResource("1_script")
-tenues = Array[ExtResource("2_tenue")]([ExtResource("3_acier"), ExtResource("4_ivoire"), ExtResource("5_clan"), ExtResource("6_sables"), ExtResource("7_bronze"), ExtResource("8_nuit")])
+tenues = Array[ExtResource("2_tenue")]([ExtResource("3_acier"), ExtResource("4_ivoire"), ExtResource("5_clan"), ExtResource("6_sables"), ExtResource("7_bronze"), ExtResource("8_nuit"), ExtResource("9_ninja")])

@@ -39,6 +39,11 @@ var est_mort: bool = false
 var echelle_normale: Vector3 = Vector3.ONE
 # Le modèle chargé (le fichier .glb), seul enfant de ce nœud : c'est lui qui tourne en roulade.
 var instance_modele: Node3D = null
+# Les objets d'arme faits d'une SCÈNE (ex. le kunai de l'arme de jet), accrochés à la main
+# droite la première fois qu'ils sont montrés : chemin de la scène -> l'objet.
+var objets_en_main: Dictionary = {}
+# La course « bras en arrière » (si la fiche la demande), posée sur le squelette.
+var bras_en_arriere: CourseBrasEnArriere = null
 
 
 # Crée le modèle décrit par cette fiche et l'ajoute sous « parent ».
@@ -92,6 +97,8 @@ func _preparer(instance: Node3D) -> void:
 	lecteur = instance.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if lecteur == null:
 		return
+	if description.course_bras_en_arriere:
+		bras_en_arriere = CourseBrasEnArriere.creer(instance)
 	# Les animations de déplacement tournent en boucle (les autres se jouent une fois).
 	for nom in [description.anim_repos, description.anim_marche, description.anim_course]:
 		if lecteur.has_animation(nom):
@@ -101,19 +108,21 @@ func _preparer(instance: Node3D) -> void:
 
 # Ajoute un objet à part (une épée, un bouclier, des oreilles...) sur un os du squelette
 # (une main, la tête) : un BoneAttachment3D suit cet os pendant les animations, et l'objet
-# avec lui.
-func _attacher(instance: Node3D, fichier: String, nom_os: String) -> void:
+# avec lui. Renvoie l'objet ajouté (null si rien n'a pu être ajouté).
+func _attacher(instance: Node3D, fichier: String, nom_os: String) -> Node3D:
 	var scene := _charger(fichier)
 	var squelettes := instance.find_children("*", "Skeleton3D", true, false)
 	if scene == null or squelettes.is_empty():
-		return
+		return null
 	var squelette := squelettes[0] as Skeleton3D
 	if squelette.find_bone(nom_os) < 0:
-		return
+		return null
 	var attache := BoneAttachment3D.new()
 	attache.bone_name = nom_os
 	squelette.add_child(attache)
-	attache.add_child(scene.instantiate())
+	var objet := scene.instantiate() as Node3D
+	attache.add_child(objet)
+	return objet
 
 
 # Chaque matériau du modèle est copié une fois (avec l'autre image des couleurs, s'il y en
@@ -157,15 +166,37 @@ func montrer_objets(identifiant_arme: String) -> void:
 		_montrer(str(description.objets_des_armes[identifiant_arme]), true)
 
 
+# « nom » : un objet du fichier du modèle (ex. « 1H_Sword »), ou le chemin d'une scène
+# (« res://... », ex. le kunai de l'arme de jet), accrochée à la main droite.
 func _montrer(nom: String, visible_ou_non: bool) -> void:
+	if nom.begins_with("res://"):
+		_montrer_objet_en_main(nom, visible_ou_non)
+		return
 	var noeud := find_child(nom, true, false) as Node3D
 	if noeud != null:
 		noeud.visible = visible_ou_non
 
 
+# Un objet d'arme fait d'une scène : il est accroché à la main droite la première fois qu'il
+# faut le montrer, puis simplement montré ou caché.
+func _montrer_objet_en_main(chemin: String, visible_ou_non: bool) -> void:
+	var objet := objets_en_main.get(chemin) as Node3D
+	if objet == null:
+		if not visible_ou_non or instance_modele == null:
+			return
+		objet = _attacher(instance_modele, chemin, description.os_main_droite)
+		if objet == null:
+			return
+		objets_en_main[chemin] = objet
+	objet.visible = visible_ou_non
+
+
 # À appeler à chaque image : repos, marche ou course selon la vitesse (m/s), sauf pendant
 # une action. L'animation de marche/course est accélérée ou ralentie pour suivre la vitesse.
 func mettre_a_jour(delta: float, vitesse: float) -> void:
+	if bras_en_arriere != null and lecteur != null:
+		var en_course := lecteur.current_animation == description.anim_course
+		bras_en_arriere.suivre(delta, en_course and action.is_empty() and not est_mort)
 	if lecteur == null or est_mort:
 		return
 	if not action.is_empty():
@@ -250,31 +281,54 @@ func arreter_action() -> void:
 # Fait tourner le modèle vers l'avant, autour d'un point à « hauteur » mètres du sol
 # (ex. au niveau de la taille) : angle = 0 -> debout, TAU (un tour complet) -> debout aussi.
 # Entre les deux, il se ramasse en boule (TAILLE_EN_BOULE). Sert à la roulade du joueur.
-func pivoter_en_avant(angle: float, hauteur: float) -> void:
+# Un angle NÉGATIF le fait tourner vers l'arrière (le saut périlleux du Parchemin explosif) ;
+# « levee » : il est soulevé d'autant de mètres (un saut).
+func pivoter_en_avant(angle: float, hauteur: float, levee: float = 0.0) -> void:
 	if instance_modele == null:
 		return
-	if is_zero_approx(angle):
+	if is_zero_approx(angle) and is_zero_approx(levee):
 		instance_modele.transform = Transform3D.IDENTITY
 		return
 	# Le modèle regarde vers +Z dans son fichier (demi_tour) : « vers l'avant » = tourner
 	# autour de l'axe X dans le sens positif (le haut du corps part vers +Z).
 	var sens := 1.0 if description.demi_tour else -1.0
-	# sin(angle / 2) : 0 au début, 1 au milieu du tour, 0 à la fin.
-	var taille := lerpf(1.0, TAILLE_EN_BOULE, sin(angle / 2.0))
+	# sin(angle / 2) : 0 au début, 1 au milieu du tour, 0 à la fin (absf : dans les deux sens).
+	var taille := lerpf(1.0, TAILLE_EN_BOULE, absf(sin(angle / 2.0)))
 	var base := Basis(Vector3.RIGHT, angle * sens).scaled(Vector3.ONE * taille)
 	# Le point autour duquel il tourne, dans l'espace de ce nœud (qui a déjà l'échelle du modèle).
-	var pivot := Vector3(0.0, hauteur / maxf(description.echelle, 0.01), 0.0)
+	var echelle := maxf(description.echelle, 0.01)
+	var pivot := Vector3(0.0, hauteur / echelle, 0.0)
+	var en_haut := Vector3(0.0, levee / echelle, 0.0)
 	# Tourner autour du pivot = le ramener à l'origine, tourner, puis le remettre en place.
-	instance_modele.transform = Transform3D(base, pivot - base * pivot)
+	instance_modele.transform = Transform3D(base, pivot - base * pivot + en_haut)
 
 
 # Il tombe (animation de mort), et ne bouge plus.
 func mourir() -> void:
 	pivoter_en_avant(0.0, 0.0)
+	# La course « bras en arrière » s'arrête net (sa pose ne se mélange pas à la chute).
+	if bras_en_arriere != null:
+		bras_en_arriere.suivre(1.0, false)
 	if lecteur != null and lecteur.has_animation(description.anim_mort):
 		lecteur.get_animation(description.anim_mort).loop_mode = Animation.LOOP_NONE
 		_jouer(description.anim_mort, 1.0)
 	est_mort = true
+
+
+# Le personnage revient (ex. Buddy après un K.O., étape 273) : on GARDE ce modèle s'il a la
+# même fiche, et il se relève (animation de repos). Refaire un modèle tout neuf coûte cher
+# (une chute d'images). Renvoie faux s'il faut un modèle neuf (autre fiche) : celui-ci est retiré.
+func ranimer(fiche: DescriptionModele) -> bool:
+	if fiche != description:
+		queue_free()
+		return false
+	est_mort = false
+	action = ""
+	temps_action = 0.0
+	pivoter_en_avant(0.0, 0.0)
+	if lecteur != null:
+		_jouer(description.anim_repos, 1.0)
+	return true
 
 
 # Pose un voile de cette couleur par-dessus le modèle. Son alpha règle sa force

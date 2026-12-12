@@ -18,7 +18,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Les commandes"
 icone = ""
-texte = "Combo : appui court (jusqu'à 3 coups qui s'enchaînent). Attaque chargée : appui long. Spéciale : 2e bouton (elle se recharge). Roulade : tu es invulnérable presque toute sa durée (plus longtemps avec le Voile du zéphyr), et elle coupe ton attaque en cours, même en pleine frappe. En marchant contre un ennemi (boss compris), tu le pousses doucement : encerclé, tu n'es jamais bloqué. Sort : il se recharge (certains ont plusieurs utilisations) ; avec la visée automatique (Pause > Options, cochée au départ), il part vers l'ennemi le plus en face de toi."
+texte = "Au doigt (contrôle à une main) : glisse pour marcher, touche l'écran pour attaquer, reste appuyé pour l'attaque chargée (tu peux marcher pendant qu'elle se charge), balaie vite pour une roulade dans ce sens. Les anciens boutons Attaque et Roulade : Pause > Options. Combo : appui court (jusqu'à 3 coups qui s'enchaînent). Attaque chargée : appui long. Spéciale : 2e bouton (elle se recharge) ; une fois prête, elle part à tout moment, même au milieu d'un combo ou pendant le geste d'un sort (pas pendant une roulade). Roulade : tu es invulnérable presque toute sa durée (plus longtemps avec le Voile du zéphyr), et elle coupe ton attaque en cours, même en pleine frappe. En marchant contre un ennemi (boss compris), tu le pousses doucement : encerclé, tu n'es jamais bloqué. Sort : il se recharge (certains ont plusieurs utilisations) ; avec la visée automatique (Pause > Options, cochée au départ), il part vers l'ennemi le plus en face de toi."
 
 [sub_resource type="Resource" id="Entree_1"]
 script = ExtResource("2_entree")
@@ -32,7 +32,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Monter de niveau"
 icone = ""
-texte = "Les ennemis vaincus rapportent de l'expérience (XP). Chaque niveau demande un peu plus d'XP que le précédent, et à partir du niveau 13, de plus en plus (+10 % de plus à chaque niveau). À chaque niveau : choisis un élément (ou l'élément neutre ⭐), puis une amélioration. Aux niveaux 10 et 20 : ton sort s'améliore. 3 relances par partie ; ou prends de l'or à la place."
+texte = "Les ennemis vaincus rapportent de l'expérience (XP). Chaque niveau demande un peu plus d'XP que le précédent, et à partir du niveau 13, de plus en plus (+10 % de plus à chaque niveau). À chaque niveau : +5 PV maximum (et 5 PV rendus), puis choisis un élément (ou l'élément neutre ⭐), puis une amélioration. Aux niveaux 10 et 20 : ton sort s'améliore. 3 relances par partie ; ou prends de l'or à la place. Une fois ton choix fait, tu es protégé des dégâts pendant 0,5 s (le temps de reprendre tes esprits)."
 
 [sub_resource type="Resource" id="Entree_3"]
 script = ExtResource("2_entree")
@@ -53,7 +53,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "La difficulté"
 icone = ""
-texte = "Chaque salle traversée donne +5 % de PV aux ennemis et +3 % à leurs dégâts (boss compris), et un ennemi de plus par vague toutes les 4 salles. Tous les ennemis ont 10 % de PV en plus, et les boss (mini-boss et M le Maudit compris) 20 % de plus. Les PV des ennemis sont aussi multipliés selon le monde (× 1,5 au Glacier, × 2 dans la Crypte, × 2,5 dans le Volcan), tout comme l'expérience qu'ils donnent (mêmes nombres)."
+texte = "Chaque salle traversée donne +5 % de PV aux ennemis et +4 % à leurs dégâts (boss compris), et un ennemi de plus par vague toutes les 4 salles. Tous les ennemis ont 10 % de PV en plus, et les boss (mini-boss et M le Maudit compris) 20 % de plus. Les PV des ennemis sont aussi multipliés selon le monde (× 1,5 au Glacier, × 2 dans la Crypte, × 2,5 dans le Volcan), tout comme l'expérience qu'ils donnent (mêmes nombres). Après 13 salles, leurs dégâts montent de plus en plus vite, comme l'expérience à gagner pour monter de niveau : × 2,2 après 20 salles, × 5,8 après 40. À partir de la Crypte (3e monde), 3 ennemis en plus d'une vague forment un seul ennemi d'élite (voir sa fiche, dans « Salles »)."
 
 [sub_resource type="Resource" id="Entree_6"]
 script = ExtResource("2_entree")
@@ -95,7 +95,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Fureur"
 icone = "💥"
-texte = "+15 % de vitesse de déplacement et d'attaque par cumul (10 au plus). Elle perd 1 cumul toutes les 3 s, mais chaque cumul gagné relance ces 3 s. Le loup-garou en gagne 1 à chaque loup vaincu ; toi, 1 avec l'Éclat de rage."
+texte = "+15 % de vitesse de déplacement et d'attaque par cumul (10 au plus pour le loup-garou et Buddy, 3 au plus pour toi). Elle perd 1 cumul toutes les 3 s, mais chaque cumul gagné relance ces 3 s. Le loup-garou en gagne 1 à chaque loup vaincu ; toi, 1 avec l'Éclat de rage."
 
 [sub_resource type="Resource" id="Entree_12"]
 script = ExtResource("2_entree")
@@ -165,21 +165,21 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Boss du monde"
 icone = "👑"
-texte = "Après 8 salles dans les Ruines (11 dans le Glacier, la Crypte et le Volcan), une seule porte mène au boss. Sa mort termine la salle : ses créatures tombent avec lui, un coffre de statistique t'offre un bonus général au choix, et un portail mène au monde suivant."
+texte = "Après 8 salles dans les Ruines (11 dans le Glacier, la Crypte et le Volcan), une seule porte mène au boss. Sa mort termine la salle : ses créatures tombent avec lui, un coffre de statistique t'offre un bonus général au choix, et un portail mène au monde suivant. Pendant le combat, sa barre de vie est en haut de l'écran (rouge vif quand il est en colère)."
 
 [sub_resource type="Resource" id="Entree_22"]
 script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Coffre-fort de Midas"
 icone = "💰"
-texte = "Une fois sur quarante derrière une porte : 2 coffres, et au milieu, sur son socle de marbre, le grand coffre d'or et de pourpre du trésor de Midas, où tu choisis n'importe quel objet."
+texte = "Une fois sur quarante derrière une porte : 2 coffres, et au milieu, sur son socle de marbre, le grand coffre d'or et de pourpre du trésor de Midas, où tu choisis n'importe quel objet : ils sont rangés par élément (une pastille par élément pour trier) ; touche une carte, puis « Prendre »."
 
 [sub_resource type="Resource" id="Entree_23"]
 script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Le Parieur"
 icone = ""
-texte = "Une fois sur quarante derrière une porte : pierre-feuille-ciseaux. Gagne : un trésor, ou quitte ou double. Perds : des mini-boss à vaincre."
+texte = "Une fois sur quarante derrière une porte : pierre-feuille-ciseaux. Gagne : un trésor, ou quitte ou double. Perds : des mini-boss à vaincre ; pendant ce combat, le Parieur et les autres personnages de la salle disparaissent dans un nuage, et reviennent quand les mini-boss sont vaincus."
 
 [sub_resource type="Resource" id="Entree_24"]
 script = ExtResource("2_entree")
@@ -193,7 +193,7 @@ script = ExtResource("2_entree")
 categorie = "Événements"
 titre = "M le Maudit"
 icone = "💀"
-texte = "Une fois sur quatre-vingts, quand tu touches une porte pour partir (jamais dans une salle avec une fontaine) : les portes disparaissent et M le Maudit attaque (zones, rayon, téléportations, Anti-soin). Vaincu : trois coffres (un trésor, un trésor de Midas et un coffre de statistique), et les portes reviennent."
+texte = "Une fois sur quatre-vingts, quand tu touches une porte pour partir (jamais dans une salle avec une fontaine) : les portes disparaissent et M le Maudit attaque (zones, rayon, téléportations, Anti-soin). Vaincu : trois coffres (un trésor, un trésor de Midas et un coffre de statistique), et les portes reviennent. Sa barre de vie est en haut de l'écran."
 
 [sub_resource type="Resource" id="Entree_26"]
 script = ExtResource("2_entree")
@@ -214,7 +214,7 @@ script = ExtResource("2_entree")
 categorie = "Personnages du hub"
 titre = "Le maître d'armes"
 icone = "⚔"
-texte = "Choisis ton arme, compose ton combo (les coups se débloquent en jouant), choisis ton attaque spéciale (pour l'épée : l'Estoc ou la Potion) et ton sort de départ. Un « ! » au-dessus de lui (et « ⚔ ! » en haut à droite) : un nouveau coup t'attend."
+texte = "Choisis ton arme, compose ton combo (les coups se débloquent en jouant), choisis ton attaque spéciale (pour l'épée : l'Estoc ou la Potion ; pour l'arme de jet : le Piège à kunai ou la Substitution) et ton sort de départ. Un « ! » au-dessus de lui (et « ⚔ ! » en haut à droite) : un nouveau coup t'attend."
 
 [sub_resource type="Resource" id="Entree_28"]
 script = ExtResource("2_entree")
@@ -228,7 +228,7 @@ script = ExtResource("2_entree")
 categorie = "Personnages du hub"
 titre = "Le voyageur D.D"
 icone = "🎒"
-texte = "Retire jusqu'à 5 objets de tes parties : on ne les trouve plus nulle part. Les objets encore à découvrir restent des « ??? »."
+texte = "Retire jusqu'à 5 objets de tes parties : on ne les trouve plus nulle part. Ses objets sont rangés par élément, comme dans le trésor de Midas : touche une carte pour retirer l'objet, encore une fois pour le remettre. Les objets encore à découvrir restent des « ??? »."
 
 [sub_resource type="Resource" id="Entree_30"]
 script = ExtResource("2_entree")
@@ -267,8 +267,8 @@ texte = "Les cartes « Amélioration » renforcent un élément que tu as déjà
 Le NIVEAU d'un élément (visible dans ce menu, onglet Améliorations) : chaque carte de cet élément prise pendant la partie ajoute 1 (Combo d'eau 1, 2, 3, Vague chargée, chaque prise de Marée haute...), et chaque objet de sa famille aussi. Le combo de l'eau, du feu et de la foudre a 3 niveaux : 1 = le dernier coup pose 1 cumul, 2 = il en pose 2, 3 = chaque coup en pose 1 (le dernier toujours 2).
 Certaines améliorations n'apparaissent qu'à partir d'un niveau d'élément (la carte l'indique : « ✨ Débloqué par ») :
 Le Combo 3 (eau, feu, foudre, vent) demande le Combo 2 et le niveau 2 de son élément.
-Eau : Ressac (Vague chargée + niveau 4), Ressac 2 (après Ressac : +1 PV par orbe d'eau), Marée haute (niveau 3 ; gouttes, orbes et sorts d'eau : +20 %), Eau lourde (niveau 8). Feu : Combustion (Combo de feu 1 + niveau 4), Fournaise (niveau 5), Doux foyer (Tourbillon de feu + niveau 4 ; pas avec Combustion), Doux foyer 2 (après Doux foyer). Foudre : Pas de l'éclair (Estoc de foudre + niveau 3 ; ta roulade lance un éclair de 15 dégâts), Pas de l'éclair 2 (après Pas de l'éclair + niveau 4 : 2 cibles, 30 dégâts, 20 m), Haute tension (niveau 5), Champ électrique (Tourbillon de foudre + niveau 6), Réaction en chaîne (niveau 8).
-Feu : Combustion : au maximum de brûlures, l'ennemi explose et enflamme ses voisins. Eau : Eau lourde : les ennemis mouillés frappent 15 % moins fort. Foudre : Réaction en chaîne : un ennemi étourdi par la foudre envoie 2 charges à son voisin ; Champ électrique : +3 % de dégâts par charge de foudre sur l'ennemi. Vent : Collision (après Tourbillon de vent) : un ennemi déplacé qui heurte un mur ou un autre ennemi subit 10 dégâts ; Vent arrière (après Combo de vent + niveau 2) : chaque ennemi déplacé te rend 15 % plus rapide (et ta roulade 5 % plus rapide) pendant 3 s (3 fois au plus) ; Combo de vent 3 (après Combo de vent 2 + niveau 2) : tous les 6 coups de ton combo de vent qui touchent, 1 Vent arrière ; Coupe-vent (après Estoc de vent) : un ennemi déplacé est Fragilisé (+20 % de dégâts subis, 2 s) ; Tourbillon de vent 2 (après Tourbillon de vent) : les ennemis touchés par l'attaque chargée de vent sont Sonnés 0,5 s. Vents ardents (combinaison Feu 7 + Vent 7) : Tempête de fuego, puis Tempête de fuego 2. Njord (combinaison Eau 7 + Vent 7) : Typhon mystique (proposé SEUL la 1re fois que tu choisis Njord ; ses autres cartes viennent après), Source de Njord, Typhon mystique 2 (Njord niveau 3), Typhon mystique 3 (Njord niveau 5). Aquafulgur (combinaison Eau 7 + Foudre 7) : Kirin, puis Kirin 2. Supersub (combinaison Vent 7 + Foudre 7) : Supersub. Plasma (combinaison Feu 7 + Foudre 7) : Blaster."
+Eau : Ressac (Vague chargée + niveau 4), Ressac 2 (après Ressac : +1 PV par orbe d'eau), Marée haute (niveau 3 ; gouttes, orbes et sorts d'eau : +20 %), Eau lourde (niveau 8). Feu : Combustion (Combo de feu 1 + niveau 4), Fournaise (niveau 5), Doux foyer (Attaque chargée de feu + niveau 4 ; pas avec Combustion), Doux foyer 2 (après Doux foyer). Foudre : Pas de l'éclair (Spéciale de foudre + niveau 3 ; ta roulade lance un éclair de 15 dégâts), Pas de l'éclair 2 (après Pas de l'éclair + niveau 4 : 2 cibles, 30 dégâts, 20 m), Haute tension (niveau 5), Champ électrique (Attaque chargée de foudre + niveau 6), Réaction en chaîne (niveau 8).
+Feu : Combustion : au maximum de brûlures, l'ennemi explose et enflamme ses voisins. Eau : Eau lourde : les ennemis mouillés frappent 15 % moins fort. Foudre : Réaction en chaîne : un ennemi étourdi par la foudre envoie 2 charges à son voisin ; Champ électrique : +3 % de dégâts par charge de foudre sur l'ennemi. Vent : Collision (après Attaque chargée de vent) : un ennemi déplacé qui heurte un mur ou un autre ennemi subit 10 dégâts ; Vent arrière (après Combo de vent + niveau 2) : tous les 5 ennemis déplacés, 1 Vent arrière (15 % plus rapide, roulade 5 % plus rapide, 3 s, 3 fois au plus) ; Combo de vent 3 (après Combo de vent 2 + niveau 2) : tous les 6 coups de ton combo de vent qui touchent, 1 Vent arrière ; Coupe-vent (après Spéciale de vent) : un ennemi déplacé est Fragilisé (+20 % de dégâts subis, 2 s) ; Attaque chargée de vent 2 (après Attaque chargée de vent) : les ennemis touchés par l'attaque chargée de vent sont Sonnés 0,5 s. Vents ardents (combinaison Feu 7 + Vent 7) : Tempête de fuego (proposée SEULE la 1re fois que tu choisis les Vents ardents ; ses autres cartes viennent après), puis Tempête de fuego 2. Njord (combinaison Eau 7 + Vent 7) : Typhon mystique (proposé SEUL la 1re fois que tu choisis Njord ; ses autres cartes viennent après), Source de Njord, Typhon mystique 2 (Njord niveau 3), Typhon mystique 3 (Njord niveau 5). Aquafulgur (combinaison Eau 7 + Foudre 7) : Kirin, puis Kirin 2. Supersub (combinaison Vent 7 + Foudre 7) : Supersub. Plasma (combinaison Feu 7 + Foudre 7) : Blaster."
 
 [sub_resource type="Resource" id="Entree_34"]
 script = ExtResource("2_entree")
@@ -314,7 +314,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Vent arrière"
 icone = "💨"
-texte = "Donné par l'amélioration Vent arrière (chaque ennemi que tu déplaces) et par Combo de vent 3 (tous les 6 coups de ton combo de vent qui touchent) : te rend 15 % plus rapide, et ta roulade 5 % plus rapide, pendant 3 s (3 cumuls au plus : +45 % et +15 %). Il prolonge aussi le Typhon mystique (Njord) : +1 s par Vent arrière reçu."
+texte = "Donné par l'amélioration Vent arrière (tous les 5 ennemis que tu déplaces) et par Combo de vent 3 (tous les 6 coups de ton combo de vent qui touchent) : te rend 15 % plus rapide, et ta roulade 5 % plus rapide, pendant 3 s (3 cumuls au plus : +45 % et +15 %). Il prolonge aussi le Typhon mystique (Njord) : +1 s par Vent arrière reçu."
 
 [sub_resource type="Resource" id="Entree_40"]
 script = ExtResource("2_entree")
@@ -335,7 +335,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Sonné"
 icone = ""
-texte = "Posé par l'objet Œil du cyclone (un ennemi que tu déplaces et qui heurte un mur ou un autre ennemi) et par l'amélioration Tourbillon de vent 2 (attaque chargée de vent) : l'ennemi ne bouge plus pendant 0,5 s. Contrairement à Étourdi, il n'empêche pas d'être étourdi ensuite. Le Roi des cendres est sonné 2 s s'il heurte un mur ou un rocher en chargeant."
+texte = "Posé par l'objet Œil du cyclone (un ennemi que tu déplaces et qui heurte un mur ou un autre ennemi) et par l'amélioration Attaque chargée de vent 2 (attaque chargée de vent) : l'ennemi ne bouge plus pendant 0,5 s. Contrairement à Étourdi, il n'empêche pas d'être étourdi ensuite. Le Roi des cendres est sonné 2 s s'il heurte un mur ou un rocher en chargeant."
 
 [sub_resource type="Resource" id="Entree_42"]
 script = ExtResource("2_entree")
@@ -356,7 +356,7 @@ script = ExtResource("2_entree")
 categorie = "Réactions élémentaires"
 titre = "Tempête de fuego"
 icone = "🌪"
-texte = "Carte des 🔥💨 Vents ardents. Un coup de VENT (attaque ou sort) sur un ennemi qui a 10 Brûlures ou plus consomme toutes ses Brûlures : une tornade de feu naît à cet endroit. Elle dure 0,5 s par Brûlure consommée et inflige, chaque seconde, 10 dégâts par Brûlure consommée aux ennemis qui s'y trouvent. Les attaques qui déplacent les ennemis (Bourrasque, combo du vent...) la poussent aussi. Plus elle consomme de Brûlures, plus elle est grande (15 Brûlures : 1,5 fois plus grande). Tempête de fuego 2 : elle laisse une traînée de feu (jusqu'à 2 s après sa disparition)."
+texte = "1re carte des 🔥💨 Vents ardents (proposée seule). Un coup de VENT (attaque ou sort) sur un ennemi qui a 10 Brûlures ou plus consomme toutes ses Brûlures : une tornade de feu naît à cet endroit. Elle dure 0,5 s par Brûlure consommée et inflige, chaque seconde, 8 dégâts par Brûlure consommée aux ennemis qui s'y trouvent. L'ennemi qui l'a fait naître ne peut pas en refaire naître une avant 10 s. Les attaques qui déplacent les ennemis (Bourrasque, combo du vent...) la poussent aussi. Plus elle consomme de Brûlures, plus elle est grande (15 Brûlures : 1,5 fois plus grande). Tempête de fuego 2 : elle laisse une traînée de feu (jusqu'à 2 s après sa disparition)."
 
 [sub_resource type="Resource" id="Entree_45"]
 script = ExtResource("2_entree")
@@ -370,7 +370,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Aspiration"
 icone = "🌑"
-texte = "Posée par l'amélioration Tourbillon de vent 2 (attaque chargée de vent) et par l'objet Siphon (3e coup du combo) : pendant 2 s, l'ennemi attire vers lui tout ce qui est à 5 m autour : les autres ennemis, les projectiles ennemis (qu'il avale) et les Tempêtes de fuego. Pratique pour regrouper les ennemis avant un gros coup."
+texte = "Posée par l'amélioration Attaque chargée de vent 2 (attaque chargée de vent) et par l'objet Siphon (3e coup du combo) : pendant 2 s, l'ennemi attire vers lui tout ce qui est à 5 m autour : les autres ennemis, les projectiles ennemis (qu'il avale) et les Tempêtes de fuego. Pratique pour regrouper les ennemis avant un gros coup."
 
 [sub_resource type="Resource" id="Entree_47"]
 script = ExtResource("2_entree")
@@ -412,14 +412,14 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Kirin"
 icone = "🐉"
-texte = "1re carte des 💧⚡ Aquafulgur (proposée seule). Tes orbes d'eau s'envolent et forment au-dessus de toi un énorme NUAGE NOIR, qui te suit et grossit avec chaque orbe (35 au plus ; le nombre est écrit au milieu). Dès 10 orbes, il PLEUT : +5 PV toutes les 2 secondes jusqu'à la fin du nuage. À 15 orbes, puis à 20, 25, 30 et 35, le nuage FOUDROIE : un gros éclair bleu tombe là où il touchera le plus d'ennemis, 100 dégâts et 1 charge de foudre à chaque ennemi de la zone (s'il n'y a personne, il attend le prochain ennemi). Après son 5e foudroiement, il se dissipe. Un nouveau nuage ne peut se former que 30 s plus tard : en attendant, tes orbes d'eau restent au sol, normales."
+texte = "1re carte des 💧⚡ Aquafulgur (proposée seule). Tes orbes d'eau s'envolent et forment au-dessus de toi un NUAGE NOIR qui te suit et grossit avec chaque orbe (le nombre est écrit au milieu). Pendant qu'il se charge, toutes les 5 orbes, il lance un ÉCLAIR sur l'ennemi le plus proche (30 dégâts, 1 charge de foudre). Plein (35 orbes), il PLEUT pendant 35 s (le temps restant est écrit au milieu) : +5 PV toutes les 2 secondes, et toutes les 5 secondes il FOUDROIE : un gros éclair bleu tombe là où il touchera le plus d'ennemis, 100 dégâts et 1 charge de foudre à chaque ennemi de la zone. Puis il se dissipe ; un nouveau nuage ne peut se former que 30 s plus tard (en attendant, tes orbes d'eau restent au sol, normales)."
 
 [sub_resource type="Resource" id="Entree_56"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Kirin 2"
 icone = "🐉"
-texte = "2e carte des 💧⚡ Aquafulgur (après Kirin, proposée seule). Ton nuage de Kirin devient plus grand et plus fort : il peut contenir 50 orbes au lieu de 35, donc il foudroie 8 fois (à 15, 20, 25, 30, 35, 40, 45 et 50 orbes) avant de se dissiper. Ses foudroiements font 150 dégâts (au lieu de 100) et sa pluie soigne 10 PV toutes les 2 secondes (au lieu de 5)."
+texte = "2e carte des 💧⚡ Aquafulgur (après Kirin, proposée seule). Ton nuage de Kirin devient plus grand et plus fort : il contient 50 orbes au lieu de 35, et une fois plein il pleut pendant 50 s au lieu de 35. Ses foudroiements font 150 dégâts (au lieu de 100) et sa pluie soigne 10 PV toutes les 2 secondes (au lieu de 5)."
 
 [sub_resource type="Resource" id="Entree_51"]
 script = ExtResource("2_entree")
@@ -461,78 +461,232 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Fouet de l'Osa"
 icone = "🌟"
-texte = "Le sort neutre (à choisir chez le maître d'armes, onglet Sorts, ⭐ Neutre ; débloqué chez la Collectionneuse) : à chaque lancer, tu te soignes de 10 % de ta vie maximum, puis pendant 7 s tu attaques 10 % plus vite, tu te déplaces 10 % plus vite et tes coups font 10 % de dégâts en plus. Tous tes alliés présents (Buddy...) reçoivent le même bonus et sont soignés de 10 % de LEUR vie maximum (et quand Buddy Agilité le lance, toi aussi). Recharge : 30 s."
+texte = "Le sort neutre (à choisir chez le maître d'armes, onglet Sorts, ⭐ Neutre ; débloqué chez la Collectionneuse) : à chaque lancer, tu te soignes de 10 % de ta vie maximum, puis pendant 7 s tu attaques 10 % plus vite, tu te déplaces 10 % plus vite et tes coups font 10 % de dégâts en plus. Tous tes alliés présents (Buddy...) reçoivent le même bonus et sont soignés de 10 % de LEUR vie maximum (et quand Buddy Agilité le lance, toi aussi). En coop, tes coéquipiers à moins de 10 m de toi le reçoivent aussi (bonus et soin de 10 % de LEUR vie). Recharge : 30 s."
 
 [sub_resource type="Resource" id="Entree_60"]
 script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Potions élémentaires"
 icone = "🧪"
-texte = "Avec la Potion comme spéciale, les cartes d'élément de la spéciale deviennent des potions (les cartes de l'Estoc ne sont plus proposées) : Feu = une zone de feu sous toi pendant 10 s ; Eau = Régénération (2 PV/s pendant 10 s) ; Foudre = Célérité (+20 % de vitesse pendant 5 s) ; Vent = les ennemis autour de toi sont repoussés. Les combinaisons font les deux : Njord (Régénération + poussée, 2 Mouillé), Supersub (Célérité + poussée, 2 charges de foudre), Potion ardente (zone de feu + poussée, 2 Brûlures). Une carte Potion demande le niveau 4 de son élément. Une carte qui demande un Estoc (Coupe-vent, Pas de l'éclair) accepte aussi sa Potion."
+texte = "Avec la Potion comme spéciale, les cartes d'élément de la spéciale deviennent des potions (les cartes « Spéciale de ... » ne sont plus proposées) : Feu = une zone de feu sous toi pendant 10 s ; Eau = Régénération (2 PV/s pendant 10 s) ; Foudre = Célérité (+20 % de vitesse pendant 5 s) ; Vent = les ennemis autour de toi sont repoussés. Les combinaisons font les deux : Njord (Régénération + poussée, 2 Mouillé), Supersub (Célérité + poussée, 2 charges de foudre), Potion ardente (zone de feu + poussée, 2 Brûlures). Une carte Potion demande le niveau 4 de son élément. Une carte qui demande un Estoc (Coupe-vent, Pas de l'éclair) accepte aussi sa Potion."
 
 [sub_resource type="Resource" id="Entree_62"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Buddy"
 icone = "🛡"
-texte = "Un petit chevalier blanc et or, ton allié (carte « Buddy ! » de l'élément neutre, dès le niveau neutre 7). La première fois que tu peux l'avoir, sa carte est forcément proposée quand tu choisis l'élément neutre ; si tu ne la prends pas, elle revient ensuite au hasard. Il te suit, fonce sur les ennemis proches de toi et les attire à lui. Il évolue avec ton niveau neutre : niveau 1, Bond griffu (il bondit et lacère) ; niveau neutre 14, + Toupie (2 frappes tout autour de lui), plus de vie et de dégâts, et il grandit ; niveau neutre 21, + Écrasement (il saute haut et retombe : onde de choc qui repousse et étourdit 1,5 s). Il gagne 10 % de tes caractéristiques (25 % une fois évolué) : 10 % de tes PV max en plus de sa vie, et 10 % de tes bonus de dégâts, de vitesse, de vitesse d'attaque et de protection. Ses victoires te rapportent expérience et or. Vaincu, il revient 30 s plus tard à côté de toi. Au niveau neutre 14, il propose d'ÉVOLUER (voir « Évolutions de Buddy »)."
+texte = "Un petit chevalier blanc et or, ton allié (carte « Buddy ! » de l'élément neutre, dès le niveau neutre 7). La première fois que tu peux l'avoir, sa carte est forcément proposée quand tu choisis l'élément neutre ; si tu ne la prends pas, elle revient ensuite au hasard. Il te suit, fonce sur les ennemis proches de toi et les attire à lui. Il évolue avec ton niveau neutre : niveau 1, Bond griffu (il bondit et lacère) ; niveau neutre 14, + Toupie (2 frappes tout autour de lui), plus de vie et de dégâts, et il grandit ; niveau neutre 28 (son niveau 3), + Écrasement (il saute haut et retombe : onde de choc qui repousse et étourdit 1,5 s) ; à ce niveau 3, il devient GÉANT (1,5 fois ta taille) et une aura l'entoure : flammes orange (Puissance), bulles vertes de vie (Vigueur), vent bleu clair qui tourne (Agilité), éclats violets d'arcanes (Concentration), ou éclats dorés s'il n'a pas évolué. Il gagne 10 % de tes caractéristiques (25 % une fois évolué) : 10 % de tes PV max en plus de sa vie (+10 % à chacun de ses niveaux : 35 % au niveau 2 s'il a évolué ; à son niveau 3, 90 %), et 10 % de tes bonus de dégâts, de vitesse, de vitesse d'attaque et de protection. Ses victoires te rapportent expérience et or. Vaincu, il revient 30 s plus tard à côté de toi. Quand sa vie passe sous 35 %, il devient prudent (« Prudence ! ») : il continue à se battre, mais s'écarte des ennemis qui vont frapper (pas de côté contre un tireur qui le vise), puis revient frapper quand ils ont fini ; il recule après son combo et souffle plus longtemps, et il préfère achever un ennemi déjà blessé. Il redevient hardi au-dessus de 55 % de sa vie. À la fin de chaque salle, il saute de joie (« Youpi ! »). Au niveau neutre 14, il propose d'ÉVOLUER (voir « Évolutions de Buddy »). Avec la tenue 🌑 Ninja de l'ombre, Buddy est une grenouille : verte, puis orange avec un shuriken dans le dos (niveau neutre 14), puis rouge avec une écharpe bleue et 2 katanas (niveau neutre 28)."
 
 [sub_resource type="Resource" id="Entree_63"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Blaster"
 icone = "💥"
-texte = "Carte des 🔥⚡ Plasma (combinaison Feu 7 + Foudre 7, proposée seule). Tes coups d'arme (combo, attaque chargée, spéciale) ne posent plus de Brûlure et ne laissent plus de flammes au sol (tes sorts, eux, brûlent toujours). Chaque ennemi que tu étourdis te donne 1 charge de plasma, et un boss étourdi 2 charges (« Plasma 3/5 » au-dessus de toi ; elles ne se perdent jamais). À 5 charges, tu entres dans l'ÉTAT Plasma pendant 7 s (des étincelles jaunes et rouges t'entourent) : tu te déplaces et tu attaques 25 % plus vite, et le 3e coup de ton combo lance un RAYON D'ÉNERGIE, jaune au bord rouge, tout droit devant toi et très loin (il traverse les murs) : 200 dégâts (400 sur un boss, mini-boss et M le Maudit compris) et 5 Brûlures à chaque ennemi touché, et une traînée de feu au sol pendant 10 s. Pendant l'état, tu ne gagnes pas de charge. Il ne peut revenir que 10 s après sa fin (si tu as déjà 5 charges, il revient tout seul à ce moment-là)."
+texte = "Carte des 🔥⚡ Plasma (combinaison Feu 7 + Foudre 7, proposée seule). Tes coups d'arme (combo, attaque chargée, spéciale) ne posent plus de Brûlure et ne laissent plus de flammes au sol (tes sorts, eux, brûlent toujours). Chaque ennemi que tu étourdis te donne 1 charge de plasma, et un boss étourdi 2 charges (« Plasma 3/5 » au-dessus de toi ; elles ne se perdent jamais). À 5 charges, tu entres dans l'ÉTAT Plasma pendant 7 s (des étincelles jaunes et rouges t'entourent) : tu te déplaces et tu attaques 25 % plus vite, et le 3e coup de ton combo lance un RAYON D'ÉNERGIE, jaune au bord rouge, tout droit devant toi et très loin (il traverse les murs) : 66,5 dégâts (autant sur un boss) et 5 Brûlures à chaque ennemi touché, et une traînée de feu au sol pendant 10 s. Pendant l'état, tu ne gagnes pas de charge. Il ne peut revenir que 10 s après sa fin (si tu as déjà 5 charges, il revient tout seul à ce moment-là)."
 
 [sub_resource type="Resource" id="Entree_64"]
 script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "État plasma"
 icone = "🔥⚡"
-texte = "Sur toi (carte Blaster, à 5 charges de plasma) : pendant 7 s, +25 % de vitesse de déplacement et d'attaque, et le 3e coup de ton combo lance un rayon d'énergie (200 dégâts, 400 sur un boss, 5 Brûlures, traînée de feu 10 s)."
+texte = "Sur toi (carte Blaster, à 5 charges de plasma) : pendant 7 s, +25 % de vitesse de déplacement et d'attaque, et le 3e coup de ton combo lance un rayon d'énergie (66,5 dégâts, 5 Brûlures, traînée de feu 10 s)."
 
 [sub_resource type="Resource" id="Entree_65"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Évolutions de Buddy"
 icone = "🛡"
-texte = "Quand tu atteins le niveau neutre 14 avec Buddy, il propose d'évoluer (une seule fois). L'évolution proposée dépend de ta carte neutre la plus prise (à égalité : toutes les égales ; aucune prise : les 4). Il a alors au moins son 2e coup (la Toupie), un nouveau look, toute sa vie, et un pouvoir. 🪓 Buddy Puissance (petit barbare) : toutes les 8 s, il tournoie 3 s (50 dégâts toutes les 0,5 s autour de lui) ; tous les 5 coups qui touchent, une épée de Damoclès. 💚 Buddy Vigueur (petit paladin) : quand ta vie passe sous 50 %, il te soigne de 30 % de ta vie (toutes les 30 s au plus). 🪶 Buddy Agilité (petit voleur) : en combat, il lance le Fouet de l'Osa (toutes les 30 s) sur lui ET sur toi (bonus et soin de 10 %) ; tous les 5 coups qui touchent, +2 Fureur. 🔮 Buddy Concentration (petit mage) : il lance Torrent et Boule de feu (5 s de recharge chacun) ; tous les 5 coups qui touchent, +2 Fureur."
+texte = "Quand tu atteins le niveau neutre 14 avec Buddy, il propose d'évoluer (une seule fois). L'évolution proposée dépend de ta carte neutre la plus prise (à égalité : toutes les égales ; aucune prise : les 4). Il a alors au moins son 2e coup (la Toupie), un nouveau look, toute sa vie, et un pouvoir ; il grandit aussi d'un coup, jusqu'à être à peine plus petit que toi (au niveau neutre 28, il devient géant, avec l'aura de son évolution : voir « Buddy »). 🪓 Buddy Puissance (petit barbare) : toutes les 8 s, il tournoie 3 s (50 dégâts toutes les 0,5 s autour de lui) ; tous les 5 coups qui touchent, une épée de Damoclès. 💚 Buddy Vigueur (petit paladin) : quand ta vie passe sous 50 %, il te soigne de 30 % de ta vie (toutes les 30 s au plus). 🪶 Buddy Agilité (petit voleur) : en combat, il lance le Fouet de l'Osa (toutes les 30 s) sur lui ET sur toi (bonus et soin de 10 %) ; tous les 5 coups qui touchent, +2 Fureur. 🔮 Buddy Concentration (petit mage) : il lance Torrent et Boule de feu (5 s de recharge chacun) ; tous les 5 coups qui touchent, +2 Fureur."
 
 [sub_resource type="Resource" id="Entree_68"]
 script = ExtResource("2_entree")
 categorie = "Personnages du hub"
 titre = "Tenues"
 icone = "✨"
-texte = "Chez Zango le Dozo, onglet Sapologie : 6 tenues au choix, gratuites, gardées d'une partie à l'autre. Elles changent seulement ton allure (rien au combat). 🛡 Chevalier d'acier (la tenue de départ) ; ✨ Paladin d'ivoire (ivoire et or, cape bleue, auréole) ; 🪓 Chef de clan (fourrure, cape verte, casque à cornes) ; 🪶 Nomade des sables (sable et turquoise, sans cape, longue plume) ; ⚔ Légionnaire de bronze (bronze, cape cramoisie, crête rouge) ; 🌙 Prince de la nuit (bleu nuit et violet, tête nue, couronne d'argent)."
+texte = "Chez Zango le Dozo, onglet Sapologie : 7 tenues au choix, gratuites, gardées d'une partie à l'autre. Elles changent seulement ton allure (rien au combat). 🛡 Chevalier d'acier (la tenue de départ) ; ✨ Paladin d'ivoire (ivoire et or, cape bleue, auréole) ; 🪓 Chef de clan (fourrure, cape verte, casque à cornes) ; 🪶 Nomade des sables (sable et turquoise, sans cape, longue plume) ; ⚔ Légionnaire de bronze (bronze, cape cramoisie, crête rouge) ; 🌙 Prince de la nuit (bleu nuit et violet, tête nue, couronne d'argent) ; 🌑 Ninja de l'ombre (capuche bleu nuit, bas du visage masqué, longue écharpe rouge qui flotte derrière lui ; couteau à la place de l'épée ; il court penché en avant, les bras tendus vers l'arrière ; avec lui, Buddy devient une grenouille)."
 
 [sub_resource type="Resource" id="Entree_69"]
 script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Les mondes"
 icone = "🌋"
-texte = "Une partie traverse quatre mondes, chacun gardé par son boss : les Ruines (8 salles), le Glacier, la Crypte puis le Volcan (11 salles chacun). Le Volcan (4e monde) : basalte, cristaux de magma, flaques de lave et braises qui volent. Ses ennemis sont les plus solides (PV × 2,5) et rapportent le plus d'expérience (× 2,5). Ils brûlent : le Molosse de lave bondit et mord, le Pyromancien lance des boules de lave qui explosent, et le Squelette calciné EXPLOSE à sa mort (un disque orange se remplit au sol : éloignez-vous ou roulez). Son explosion blesse aussi les autres ennemis : achevez-le au milieu d'eux ! Mini-boss : le Titan de magma (énervé, il fait trembler le sol et appelle des Squelettes calcinés). Son boss : le Roi des cendres (voir sa fiche, dans « Salles »)."
+texte = "Une partie traverse quatre mondes. Chaque monde a DEUX boss : à la fin, l'un des deux t'attend, tiré au hasard (la porte ne dit pas lequel : « Le boss »). les Ruines (8 salles), le Glacier (10 salles), la Crypte (9 salles) puis le Volcan (11 salles). Le Volcan (4e monde) : basalte, cristaux de magma, flaques de lave et braises qui volent. Ses ennemis sont les plus solides (PV × 2,5) et rapportent le plus d'expérience (× 2,5). Ils brûlent : le Molosse de lave bondit et mord, le Pyromancien lance des boules de lave qui explosent, et le Squelette calciné EXPLOSE à sa mort (un disque orange se remplit au sol : éloignez-vous ou roulez). Son explosion blesse aussi les autres ennemis : achevez-le au milieu d'eux ! Mini-boss : le Titan de magma (énervé, il fait trembler le sol et appelle des Squelettes calcinés). Ses boss : le Roi des cendres ou le Serpent des braises (voir leurs fiches, dans « Salles »)."
 
 [sub_resource type="Resource" id="Entree_70"]
 script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Le Roi des cendres"
 icone = "👑"
-texte = "Le boss du Volcan, un géant d'obsidienne et de lave armé d'un marteau de forge. Marteau de forge (de près) : il frappe le sol devant lui, et une fissure de lave reste 6 s : elle pose des Brûlures à qui marche dessus (roule pour la franchir). Pluie de météores : 5 cercles rouges au sol, dont un sous toi ; les météores tombent 1,5 s plus tard et laissent des rochers pendant 8 s, qui arrêtent les projectiles et sa charge. Charge du titan (de loin) : il fonce en ligne droite ; s'il heurte un mur ou un rocher, il est Sonné 2 s. Souffle ardent : un cône de flammes devant lui, qui pose 5 Brûlures d'un coup. À la moitié de sa vie, il s'énerve, va plus vite et gagne 3 attaques. Marée de lave : la moitié de la salle où tu es clignote en rouge pendant 2 s, puis se couvre de lave pendant 6 s (dégâts et Brûlures) : change de côté ! Geysers en spirale : des cercles s'allument l'un après l'autre en spirale autour de lui, puis des colonnes de feu jaillissent. Cœur en fusion : il se couvre d'un bouclier de basalte (il ne subit presque plus de dégâts et ne bouge plus) et appelle 3 Squelettes calcinés. Seule l'explosion d'un Squelette calciné près de lui brise le bouclier : il est alors sonné. Attire les squelettes jusqu'à lui avant de les achever ! S'il n'en reste plus, il en rappelle."
+texte = "L'un des deux boss du Volcan (l'autre : le Serpent des braises), un géant d'obsidienne et de lave armé d'un marteau de forge. Marteau de forge (de près) : il frappe le sol devant lui, et une fissure de lave reste 6 s : elle pose des Brûlures à qui marche dessus (roule pour la franchir). Pluie de météores : 5 cercles rouges au sol, dont un sous toi ; les météores tombent 1,5 s plus tard et laissent des rochers pendant 8 s, qui arrêtent les projectiles et sa charge. Charge du titan (de loin) : il fonce en ligne droite ; s'il heurte un mur ou un rocher, il est Sonné 2 s. Souffle ardent : un cône de flammes devant lui, qui pose 5 Brûlures d'un coup. À la moitié de sa vie, il s'énerve, va plus vite et gagne 3 attaques. Marée de lave : la moitié de la salle où tu es clignote en rouge pendant 2 s, puis se couvre de lave pendant 6 s (dégâts et Brûlures) : change de côté ! Geysers en spirale : des cercles s'allument l'un après l'autre en spirale autour de lui, puis des colonnes de feu jaillissent. Cœur en fusion : il se couvre d'un bouclier de basalte (il ne subit presque plus de dégâts et ne bouge plus) et appelle 3 Squelettes calcinés. Seule l'explosion d'un Squelette calciné près de lui brise le bouclier : il est alors sonné. Attire les squelettes jusqu'à lui avant de les achever ! S'il n'en reste plus, il en rappelle."
 
 [sub_resource type="Resource" id="Entree_71"]
 script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Coop (essai)"
-texte = "Jusqu'à 3 joueurs, chacun sur son appareil (Pause > Options > Coop). Le premier connecté est l'hôte : il lance la partie et choisit les portes, tout le monde le suit. Les ennemis sont les mêmes pour tous (calculés par le serveur) ; à plusieurs, ils ont plus de vie (2 fois plus à deux, 3 fois plus à trois) et sont plus nombreux. Chaque ennemi vaincu donne son expérience et son or à TOUS (chacun garde son or). À 0 PV, tu tombes à terre : un allié qui reste 3 s à côté de toi te relève avec 30 % de ta vie. Si toute l'équipe est à terre, la partie est perdue. Le Parieur joue avec un seul joueur à la fois, pour toute l'équipe : ses mini-boss apparaissent chez tous, et chaque trésor gagné est donné à chacun."
+texte = "Jusqu'à 3 joueurs, chacun sur son appareil (Pause > Options > Coop). Le premier connecté est l'hôte : il lance la partie et choisit les portes, tout le monde le suit. Les ennemis sont les mêmes pour tous (calculés par le serveur) ; à plusieurs, ils ont plus de vie (2 fois plus à deux, 3 fois plus à trois) et sont plus nombreux. Chaque ennemi vaincu donne son expérience et son or à TOUS (chacun garde son or). À 0 PV, tu tombes à terre : un allié qui reste 3 s à côté de toi te relève avec 30 % de ta vie. Si toute l'équipe est à terre, la partie est perdue. Le Parieur joue avec un seul joueur à la fois, pour toute l'équipe : ses mini-boss apparaissent chez tous, et chaque trésor gagné est donné à chacun. À la fin d'une partie à plusieurs, le bouton « La cérémonie ! » lance la cérémonie des meilleurs (voir sa fiche)."
 
 [sub_resource type="Resource" id="Entree_72"]
 script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Le Boss des Ruines"
 icone = "🪓"
-texte = "Le boss du premier monde, un grand chef barbare à la hache. Balayage (de près) : un coup tout autour de lui. Charge (de loin) : il fonce en ligne droite. Tourbillon de hache : il se ramasse (zone rouge autour de lui), puis tourne sur lui-même pendant 3 s en avançant vers toi ; tout ce qui est près de lui est touché plusieurs fois. Il est plus lent que toi : éloigne-toi en courant, ou roule à travers. Ensuite, il a le TOURNIS 2 s : il titube sur place et prend 50 % de dégâts en plus, c'est le moment de frapper ! À la moitié de sa vie, il s'énerve : plus rapide, onde de choc, il invoque des créatures, et ses tourbillons reviennent plus souvent."
+texte = "L'un des deux boss des Ruines (l'autre : l'Écho des Ruines), un grand chef barbare à la hache. Balayage (de près) : un coup tout autour de lui. Charge (de loin) : il fonce en ligne droite. Tourbillon de hache : il se ramasse (zone rouge autour de lui), puis tourne sur lui-même pendant 3 s en avançant vers toi ; tout ce qui est près de lui est touché plusieurs fois. Il est plus lent que toi : éloigne-toi en courant, ou roule à travers. Ensuite, il a le TOURNIS 2 s : il titube sur place et prend 50 % de dégâts en plus, c'est le moment de frapper ! À la moitié de sa vie, il s'énerve : plus rapide, onde de choc, il invoque des créatures, et ses tourbillons reviennent plus souvent."
+
+[sub_resource type="Resource" id="Entree_73"]
+script = ExtResource("2_entree")
+categorie = "Les bases"
+titre = "L'arme de jet"
+icone = "🎯"
+texte = "Une arme à distance (choisie chez le maître d'armes) : son combo lance des shurikens et des kunai ; l'attaque chargée lance un kunai explosif (avec l'aide à la visée : vers l'ennemi le plus proche quand tu la lâches sans diriger le héros). Des coups à débloquer en jouant, à mettre dans ton combo : 🌙 Lune revenante (30 utilisations : un grand shuriken qui revient comme un boomerang ; il touche à l'aller ET au retour ; si tu le rattrapes, tu gagnes « Lune rattrapée » : tes attaques vont 50 % plus vite pendant 2,5 s), Grues de papier (150 utilisations : trois talismans qui se plient en grandes grues de papier et chassent chacune un ennemi, par-dessus les murs ; 7 dégâts par grue), 📜 Parchemin explosif (350 utilisations : tu le lances devant toi en faisant un saut périlleux arrière de 3,5 m ; il s'accroche au premier ennemi touché (il le suit), à un mur, ou tombe au sol au bout de 5 m, et explose 2 s plus tard (rayon 1,5 m), même si l'ennemi porteur meurt avant) et 🌑 Danse des ombres (450 utilisations : tu te tournes vers l'ennemi le plus proche, deviens une ombre et fonces sur 6 m, invincible, à travers les ennemis, puis te retournes vers lui ; tu plantes un kunai d'ombre dans chacun, et ils explosent tous ensemble 1 s après la ruée (rayon 1,2 m)). Quand un coup lance plusieurs projectiles (Deux shurikens, Trois kunai, Grues...), un ennemi touché par plusieurs d'entre eux reçoit tous leurs dégâts, mais une seule fois leurs effets (brûlure, charge, effets d'objets...). Deux attaques spéciales au choix. 🪤 Piège à kunai (recharge 5 s) : posé à tes pieds, il explose quand un ennemi entre dans son cercle. 💨 Substitution (recharge 15 s) : pendant 2 s, le premier coup que tu reçois ne te fait rien ; une bûche apparaît à ta place dans un nuage de fumée et explose (rayon 2 m), et tu réapparais derrière l'ennemi qui t'a frappé, tourné vers lui."
+
+[sub_resource type="Resource" id="Entree_74"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Lune rattrapée"
+icone = "🌙"
+texte = "Sur toi (arme de jet) : quand tu rattrapes ta Lune revenante, tes attaques vont 50 % plus vite pendant 2,5 s."
+
+[sub_resource type="Resource" id="Entree_75"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Substitution"
+icone = "💨"
+texte = "Sur toi (spéciale de l'arme de jet), pendant 2 s : des feuilles tourbillonnent autour de toi. Le premier coup que tu reçois ne te fait rien : une bûche prend ta place et explose, tu réapparais derrière l'ennemi qui t'a frappé et tu récupères 10 PV."
+
+[sub_resource type="Resource" id="Entree_76"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Ennemis d'élite"
+icone = "✨"
+texte = "À partir de la Crypte (3e monde), la difficulté ajoute des ennemis aux vagues : chaque groupe de 3 ennemis en plus est remplacé par UN ennemi d'élite. Il est plus grand, doré, avec un anneau d'or à ses pieds. Il a 3 fois plus de PV, ses coups font 30 % de dégâts en plus, et il rapporte 3 fois plus d'expérience et d'or. Moins d'ennemis à l'écran, mais des cibles plus dures (et plus payantes). Les boss et mini-boss ne sont jamais des élites."
+
+[sub_resource type="Resource" id="Entree_77"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Le Loup-garou"
+icone = "🌙"
+texte = "L'un des deux boss du Glacier (l'autre : la Valseuse de givre). Il appelle des loups dès le début (puis de nouveau toutes les 14 s, 4 au plus) ; chaque loup vaincu lui donne 1 Fureur (il va plus vite). Morsure (de près) et Souffle de givre (de loin, il pose de la Gelure). À la moitié de sa vie, il s'énerve : il court en cercle autour de la salle, puis bondit sur toi en ligne droite (la ruée). Il enchaîne la course et la ruée de 1 à 3 fois de suite : reste prêt à rouler après la première !"
+
+[sub_resource type="Resource" id="Entree_78"]
+script = ExtResource("2_entree")
+categorie = "Les bases"
+titre = "Cérémonie des meilleurs"
+icone = "🏆"
+texte = "À la fin d'une partie à plusieurs, après les statistiques, le bouton « La cérémonie ! » la lance (20 s ; le bouton « Passer », en haut à droite, t'emmène tout de suite au hub, sans couper la cérémonie des autres). Trois prix, avec suspense (les pseudos défilent avant le nom du gagnant) : 💚 le plus grand soutien (le plus de PV soignés aux alliés, plus 20 points par bonus donné, avec le Fouet de l'Osa), 🩹 le sauveteur (le plus d'alliés relevés) et 💀 le chasseur (le plus d'ennemis vaincus). Puis le ⭐ MVP, celui qui a fait le plus de dégâts : « Et le MVP est... », les projecteurs le cherchent dans le noir, puis son héros monte sur le podium sous les projecteurs, au milieu des confettis. À égalité, tous les gagnants sont nommés."
+
+[sub_resource type="Resource" id="Entree_79"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "L'antichambre"
+icone = "🌙"
+texte = "La petite salle d'entrée, juste après le portail du hub, avant la 1re salle du donjon. Pas d'ennemis, et elle ne compte pas dans les salles du monde. Deux personnages t'y attendent : Para et Doxe. Une seule porte, « Vers le donjon », mène à la 1re salle des Ruines."
+
+[sub_resource type="Resource" id="Entree_80"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Para"
+icone = "👑"
+texte = "Le héraut de l'antichambre, en bleu nuit et argent. Il connaît tous les boss du donjon : bientôt, il te présentera les nouveaux."
+
+[sub_resource type="Resource" id="Entree_81"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Doxe"
+icone = "💎"
+texte = "Le marchand de l'antichambre, en bleu Essence. Il te montre 2 objets tirés au hasard parmi ceux que tu as débloqués (et pas encore pris) ; tu peux en acheter UN seul, pour 400 💎 Essence (la monnaie qui reste d'une partie à l'autre). L'objet est tout de suite dans ton sac : tu entres dans le donjon avec."
+
+[sub_resource type="Resource" id="Entree_82"]
+script = ExtResource("2_entree")
+categorie = "Les bases"
+titre = "Bonus et malus du héros"
+icone = "✨"
+texte = "En haut, juste à droite de ta barre de vie : de petits carrés de couleur. Première ligne : tes bonus (Célérité, Fureur, Surcharge...) ; deuxième ligne : tes malus (Brûlure, Anti-soin, Étourdi...). Chaque carré a la couleur du statut, se vide à mesure que le temps passe et clignote juste avant de finir ; le chiffre dedans est son nombre de cumuls."
+
+[sub_resource type="Resource" id="Entree_83"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "L'Écho des Ruines"
+icone = "🪨"
+texte = "L'un des deux boss des Ruines (l'autre : le Boss des Ruines), un mage taillé dans la pierre, qui combat à distance et recule si tu t'approches. Son ÉCHO : chacune de ses attaques est rejouée 1,5 s plus tard, au même endroit (une silhouette bleu pâle reste là où il l'a lancée, et les dalles et disques de l'écho sont bleu pâle). Dalles levées : une ligne de cercles gris avance vers toi, puis des dalles de pierre jaillissent l'une après l'autre. Disque ricochet : un disque de pierre qui rebondit 3 fois sur les murs et les piliers, et peut te retoucher après chaque rebond. Statues d'écho : il pose 3 statues ; chacune se brise en 3 coups, quelle que soit leur force ; tant qu'elles sont debout, ses dalles et ses disques partent AUSSI de chaque statue. Il n'en repose que quand toutes sont brisées. Onde de pierre (de près) : il te repousse. À la moitié de sa vie, il s'énerve : plus rapide, et DEUX échos (1,5 s puis 3 s après chaque attaque) ; si tu le frappes trop d'un coup, il se cache dans une statue (il prend sa place et elle vole en éclats). Synergies : un coup de FOUDRE sur une statue fait sauter un éclair vers les autres statues (un coup de moins chacune) et jusqu'à lui (il subit les dégâts de ton coup) ; le VENT (la Bourrasque) ne dissipe pas son disque : il le RENVOIE, 4 fois plus fort, sur lui."
+
+[sub_resource type="Resource" id="Entree_84"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "La Dame aux Cierges"
+icone = "🕯"
+texte = "L'un des deux boss de la Crypte (l'autre : le Vampire). Quand elle arrive, la salle s'ASSOMBRIT : seuls ses six grands cierges font des cercles de lumière au sol. Hors de la lumière, tu reçois le malus TÉNÈBRES (des dégâts tant que tu restes dans le noir) : reste dans les cercles ! Souffle glacé : un cône de givre devant elle (il te ralentit) qui ÉTEINT les cierges qu'il touche. Pluie de cire : des cercles pâles apparaissent (sur toi et sur les cercles de lumière), puis des gouttes de cire tombent et laissent des flaques qui collent aux pieds (malus Cire collante : tu marches deux fois moins vite dedans ; la roulade passe au-dessus). Danse des flammes : elle devient une flamme et file de cierge en cierge (elle les rallume), en laissant une traînée de feu qui brûle ; elle te brûle aussi si elle te traverse. Coup de chandelier : de près, elle frappe avec son chandelier. À la moitié de sa vie, elle s'énerve : TOUS les cierges s'éteignent, il ne reste que sa propre lueur bleu pâle autour d'elle (il faut se battre tout près d'elle), et sa danse avale les flammes au lieu de les rallumer. Synergies : chaque Brûlure que tu lui poses (un coup de FEU) rallume le cierge éteint le plus proche de toi ; l'EAU (Mouillé) éteint toutes ses flaques de cire et ses flammes, et si elle danse, la flamme est soufflée : elle est sonnée 2 s."
+
+[sub_resource type="Resource" id="Entree_85"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "La Valseuse de givre"
+icone = "❄"
+texte = "L'un des deux boss du Glacier (l'autre : le Loup-garou). Une patineuse de glace qui danse autour de toi. Arabesque : elle patine très vite en dessinant un grand 8 dans la salle et laisse derrière elle des MURS DE GLACE (ils bloquent le passage 10 s ; 3 coups les brisent, un coup de feu les fait fondre). Verglas : 3 plaques de glace au sol autour de toi ; dessus, tu GLISSES (malus Verglas : tu mets du temps à démarrer et à t'arrêter). Pluie de stalactites : des ombres au sol, puis des pics de glace tombent du plafond. Galerie des glaces : elle fait surgir 3 miroirs autour de la salle, puis lance des éclats de glace qui REBONDISSENT sur les miroirs avant de foncer sur toi (3 coups brisent un miroir ; chaque miroir brisé la fait tomber, sonnée). Pirouette : de près, elle tourne sur elle-même. À la moitié de sa vie, elle s'énerve : le BLIZZARD se lève. Toutes les 8 s, une flèche annonce d'où vient le vent, puis il te pousse pendant 2,5 s. Synergies : un coup de FEU sur elle fait fondre sa glace autour de toi (murs et verglas) ; un coup de VENT pendant qu'elle patine la déséquilibre (elle tombe, sonnée 2 s), et sur son propre verglas elle glisse bien plus loin."
+
+[sub_resource type="Resource" id="Entree_86"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Verglas"
+icone = "🧊"
+texte = "Malus posé par les plaques de glace de la Valseuse de givre : tant que tu es dessus, tu GLISSES. Tu mets du temps à prendre de la vitesse et à t'arrêter, comme sur une patinoire. Il s'en va très vite quand tu quittes la glace. Le feu fait fondre les plaques."
+
+[sub_resource type="Resource" id="Entree_87"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Le Serpent des braises"
+icone = "🐉"
+texte = "L'un des deux boss du Volcan (l'autre : le Roi des cendres). Un long serpent de roche et de lave : sa TÊTE est son point faible (dégâts × 2), son CORPS est une file d'anneaux (les coups sur le corps ne font que la moitié des dégâts). Le corps BRÛLE au contact : tu peux le traverser, mais en roulant. Plongeon : il plonge dans la lave, nage sous le sol... la lave BOUILLONNE sous toi, et il jaillit ! Chaque plongeon laisse des MARES DE LAVE (12 s) qui posent des Brûlures à qui marche dedans. Anneau de feu : il s'enroule autour de toi ; le cercle se remplit pendant qu'il en fait le tour, puis tout l'intérieur s'embrase : sors avant, ou roule par-dessus son corps. Crachats de magma (de loin) : 3 boules de lave qui retombent en mares. Morsure de près. À la moitié de sa vie, il s'énerve et SE DIVISE : l'arrière de son corps devient un Serpenteau qui te chasse aussi (il mord et crache). Synergies : l'EAU durcit la lave (une mare touchée par un coup d'eau devient de l'obsidienne, sans danger ; Mouillé, il durcit les mares autour de lui) : s'il jaillit d'une mare durcie, il s'y cogne la tête (Sonné). La FOUDRE court le long de tous ses anneaux : des dégâts en plus pour chaque anneau."
+
+[sub_resource type="Resource" id="Entree_88"]
+script = ExtResource("2_entree")
+categorie = "Bonus et objets"
+titre = "Soins partagés"
+icone = "💚"
+texte = "Carte de l'élément neutre (il faut avoir pris « Buddy ! ») : chaque fois que tu es soigné (fontaine, orbe d'eau, sort, objet...), Buddy est soigné de 25 % de ce soin (sauf s'il est vaincu)."
+
+[sub_resource type="Resource" id="Entree_89"]
+script = ExtResource("2_entree")
+categorie = "Bonus et objets"
+titre = "Talisman étoilé"
+icone = "🌟"
+texte = "Objet neutre (trésors, boutiques ; 35 Essence chez la Collectionneuse) : tous tes coups (arme, sorts, projectiles) font 1 % de dégâts en plus par niveau neutre ⭐. Le niveau neutre = le nombre de cartes neutres que tu as prises dans la partie : au niveau 20, +20 %. Il grandit donc à chaque carte neutre."
+
+[sub_resource type="Resource" id="Entree_90"]
+script = ExtResource("2_entree")
+categorie = "Bonus et objets"
+titre = "Complicité"
+icone = "⚔"
+texte = "Carte de l'élément neutre, proposée à partir du niveau neutre 25 (il faut avoir pris « Buddy ! ») : Buddy gagne 0,5 % d'attaque par niveau neutre (niveau 30 : +15 % ; niveau 40 : +20 %). Ses coups, ses sorts et ses pouvoirs en profitent, et le bonus grandit à chaque carte neutre prise ensuite."
+
+[sub_resource type="Resource" id="Entree_91"]
+script = ExtResource("2_entree")
+categorie = "Bonus et objets"
+titre = "Sablier complice"
+icone = "⌛"
+texte = "Objet neutre (trésors, boutiques ; 35 Essence chez la Collectionneuse) : les bonus donnés par tes sorts neutres (le Fouet de l'Osa : sur toi et sur Buddy) et par les sorts de Buddy durent 50 % plus longtemps (7 s → 10,5 s). En coop, le bonus reçu par tes coéquipiers garde sa durée normale."
+
+[sub_resource type="Resource" id="Entree_92"]
+script = ExtResource("2_entree")
+categorie = "Bonus et objets"
+titre = "Os du compagnon"
+icone = "🦴"
+texte = "Objet neutre (trésors, boutiques ; 35 Essence chez la Collectionneuse) : tes invocations (Buddy) ont +20 % de PV max, de dégâts (coups, sorts et pouvoirs), de vitesse de déplacement et de vitesse d'attaque."
+
+[sub_resource type="Resource" id="Entree_93"]
+script = ExtResource("2_entree")
+categorie = "Bonus et objets"
+titre = "Épée de Damoclès 2"
+icone = "⚔"
+texte = "Carte de l'élément neutre, proposée à partir du niveau neutre 20 (il faut avoir pris l'Épée de Damoclès) : tes épées de Damoclès font 1 % de dégâts en plus par niveau neutre (niveau 20 : 120 ; niveau 30 : 130). Les épées de Buddy (évolution Puissance) en profitent aussi. Le bonus grandit à chaque carte neutre prise."
+
+[sub_resource type="Resource" id="Entree_94"]
+script = ExtResource("2_entree")
+categorie = "Bonus et objets"
+titre = "Buddy Puissance 2"
+icone = "🪓"
+texte = "Carte de l'élément neutre, proposée au niveau neutre 28 si Buddy a évolué en Puissance. Buddy fait 2 fois plus de dégâts (ses coups, son tournoiement, ses épées de Damoclès). Et toutes les 20 s, quand un ennemi est près de lui, il crie « Ruée ! » et fonce tout droit sur 5 m : il traverse tous les ennemis sur son passage et leur inflige 400 dégâts chacun (il s'arrête avant un mur)."
 
 [resource]
 script = ExtResource("1_lexique")
 elements = Array[ExtResource("3_element")]([ExtResource("4_feu"), ExtResource("5_foudre"), ExtResource("6_vent"), ExtResource("7_eau"), ExtResource("9_vents_ardents"), ExtResource("10_njord"), ExtResource("11_aquafulgur"), ExtResource("12_supersub"), ExtResource("13_plasma")])
-entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_69"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_58"), SubResource("Entree_59"), SubResource("Entree_15"), SubResource("Entree_54"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_70"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_52"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_68"), SubResource("Entree_31"), SubResource("Entree_55"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_53"), SubResource("Entree_41"), SubResource("Entree_42"), SubResource("Entree_43"), SubResource("Entree_44"), SubResource("Entree_45"), SubResource("Entree_46"), SubResource("Entree_47"), SubResource("Entree_66"), SubResource("Entree_67"), SubResource("Entree_48"), SubResource("Entree_49"), SubResource("Entree_50"), SubResource("Entree_56"), SubResource("Entree_51"), SubResource("Entree_57"), SubResource("Entree_60"), SubResource("Entree_61"), SubResource("Entree_62"), SubResource("Entree_63"), SubResource("Entree_64"), SubResource("Entree_65"), SubResource("Entree_71"), SubResource("Entree_72")])
+entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_69"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_58"), SubResource("Entree_59"), SubResource("Entree_74"), SubResource("Entree_75"), SubResource("Entree_15"), SubResource("Entree_54"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_70"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_52"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_68"), SubResource("Entree_31"), SubResource("Entree_55"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_53"), SubResource("Entree_41"), SubResource("Entree_42"), SubResource("Entree_43"), SubResource("Entree_44"), SubResource("Entree_45"), SubResource("Entree_46"), SubResource("Entree_47"), SubResource("Entree_66"), SubResource("Entree_67"), SubResource("Entree_48"), SubResource("Entree_49"), SubResource("Entree_50"), SubResource("Entree_56"), SubResource("Entree_51"), SubResource("Entree_57"), SubResource("Entree_60"), SubResource("Entree_61"), SubResource("Entree_62"), SubResource("Entree_63"), SubResource("Entree_64"), SubResource("Entree_65"), SubResource("Entree_88"), SubResource("Entree_89"), SubResource("Entree_90"), SubResource("Entree_91"), SubResource("Entree_92"), SubResource("Entree_93"), SubResource("Entree_94"), SubResource("Entree_76"), SubResource("Entree_77"), SubResource("Entree_71"), SubResource("Entree_78"), SubResource("Entree_72"), SubResource("Entree_83"), SubResource("Entree_84"), SubResource("Entree_85"), SubResource("Entree_86"), SubResource("Entree_87"), SubResource("Entree_73"), SubResource("Entree_79"), SubResource("Entree_80"), SubResource("Entree_81"), SubResource("Entree_82")])

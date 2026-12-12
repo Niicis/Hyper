@@ -12,6 +12,15 @@ const DEGATS_NORMAUX: float = 20.0
 const DEGATS_ENORMES: float = 150.0
 const TAILLE_MAX: float = 2.2
 
+## Au plus ce nombre de chiffres à la fois (étape 249 : dans une salle pleine, avec les
+## brûlures et les coups multiples, des dizaines de textes 3D ralentissaient le jeu) : au-delà,
+## le plus ancien s'efface tout de suite.
+const NOMBRE_MAX: int = 24
+
+# Les chiffres affichés en ce moment, du plus ancien au plus récent. (Array[Node] et pas
+# Array[ChiffreDegats] : jamais de liste de son propre type dans un script, voir CLAUDE.md.)
+static var en_vol: Array[Node] = []
+
 var taille_police: int = TAILLE_POLICE
 
 
@@ -28,7 +37,12 @@ static func afficher(cible: Node3D, montant: float, couleur: Color) -> void:
 static func afficher_texte(
 	cible: Node3D, texte: String, couleur: Color, taille: int = TAILLE_POLICE
 ) -> void:
+	while en_vol.size() >= NOMBRE_MAX:
+		var ancien: Node = en_vol.pop_front()
+		if is_instance_valid(ancien):
+			ancien.queue_free()
 	var chiffre := ChiffreDegats.new()
+	en_vol.append(chiffre)
 	chiffre.taille_police = taille
 	chiffre.text = texte
 	chiffre.modulate = couleur
@@ -52,6 +66,10 @@ func _ready() -> void:
 	pixel_size = 0.01
 	# Il est animé hors du rythme de la physique : on ne le lisse pas.
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+
+
+func _exit_tree() -> void:
+	en_vol.erase(self)
 
 
 func animer() -> void:

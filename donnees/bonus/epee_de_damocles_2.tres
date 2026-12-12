@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AmeliorationForceDamocles" format=3 uid="uid://drclusxbptkgi"]
+
+[ext_resource type="Script" uid="uid://vjkelm31b0x3" path="res://systemes/objets/amelioration_force_damocles.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://d10l4m8kc2n7q" path="res://donnees/bonus/epee_de_damocles.tres" id="2_damocles"]
+
+[resource]
+script = ExtResource("1_script")
+part_par_niveau = 0.01
+nom = "Épée de Damoclès 2"
+description = "Tes épées de Damoclès font +1 % de dégâts par niveau neutre ⭐ (niveau 30 : +30 %), celles de Buddy aussi."
+couleur = Color(0.95, 0.4, 0.35, 1)
+icone = "⚔"
+dans_general = true
+bonus_requis = ExtResource("2_damocles")
+niveau_neutre_requis = 20

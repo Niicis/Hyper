@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://b2kfiu1x25212"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/kaykit/voleur_capuche.glb"
+echelle = 0.82
+texture = "res://modeles/kaykit/voleur_ninja_texture.png"
+objets_caches = PackedStringArray("Knife_Offhand", "1H_Crossbow", "2H_Crossbow", "Throwable", "Rogue_Cape")
+objets_des_armes = {
+"epee": "Knife",
+"jet": "res://modeles/armes/kunai_en_main.tscn"
+}
+objet_tete = "res://modeles/tenues/ninja.tscn"
+course_bras_en_arriere = true

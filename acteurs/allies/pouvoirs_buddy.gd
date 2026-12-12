@@ -37,6 +37,8 @@ var pause_sorts: float = 0.0
 ## Le tournoiement en cours : temps restant, et temps avant la prochaine frappe.
 var temps_tournoiement: float = 0.0
 var avant_frappe: float = 0.0
+## La ruée de la carte « Buddy Puissance 2 » (étape 277).
+var ruee: RueeBuddy = RueeBuddy.new()
 
 
 func _ready() -> void:
@@ -51,8 +53,15 @@ func mettre_a_jour(delta: float) -> void:
 	pause_sorts = maxf(pause_sorts - delta, 0.0)
 	for i in recharges_sorts.size():
 		recharges_sorts[i] = maxf(recharges_sorts[i] - delta, 0.0)
+	ruee.attendre(delta)
+	# Une ruée coupée (K.O., changement de salle...) : on remet tout en ordre.
+	if ruee.en_cours and buddy.etat != Buddy.Etat.POUVOIR:
+		ruee.annuler(buddy)
 	_soigner_le_joueur_si_besoin()
 	if not buddy.est_disponible():
+		return
+	if ruee.peut_foncer(buddy):
+		ruee.commencer(buddy)
 		return
 	if _peut_tournoyer():
 		_commencer_tournoiement()
@@ -80,6 +89,9 @@ func _commencer_tournoiement() -> void:
 # Appelée par Buddy pendant son état POUVOIR : il tourne et frappe tout autour de lui.
 # Renvoie faux quand le tournoiement est fini.
 func tournoyer(delta: float) -> bool:
+	# Pendant la ruée (Buddy Puissance 2), c'est elle qui le fait avancer.
+	if ruee.en_cours:
+		return ruee.avancer(buddy, delta)
 	temps_tournoiement -= delta
 	avant_frappe -= delta
 	buddy.pivot.rotation.y += TAU * TOURS_PAR_SECONDE * delta
@@ -96,7 +108,8 @@ func tournoyer(delta: float) -> bool:
 	return false
 
 
-# Une frappe du tournoiement : chaque ennemi autour de lui (dégâts fixes, 50).
+# Une frappe du tournoiement : chaque ennemi autour de lui (50 dégâts, × les cartes qui renforcent
+# Buddy depuis l'étape 277).
 func _frapper_autour(attaque: Attaque) -> void:
 	var salle := buddy.joueur.get_parent()
 	EffetPonctuel.creer(
@@ -114,6 +127,8 @@ func _frapper_autour(attaque: Attaque) -> void:
 		var coup := attaque.creer_coup(buddy, ennemi.global_position - buddy.global_position)
 		# Comme ses coups de combo : il ne coupe pas l'attaque des ennemis.
 		coup.interrompt = false
+		# Les cartes qui renforcent Buddy (Complicité, Buddy Puissance 2, Os du compagnon).
+		coup.degats *= buddy.reglages.force(buddy.joueur)
 		ennemi.recevoir_coup(coup)
 		quand_coup_porte(ennemi)
 
@@ -138,7 +153,8 @@ func _suspendre_une_epee(ennemi: Ennemi) -> void:
 	if is_instance_valid(ennemi.get_meta(AmeliorationDamocles.META_EPEE, null)):
 		return
 	var epee := EpeeDamocles.suspendre(
-		ennemi, buddy.joueur, evolution.degats_damocles, evolution.delai_damocles
+		ennemi, buddy.joueur, evolution.degats_damocles * buddy.reglages.force(buddy.joueur),
+		evolution.delai_damocles
 	)
 	ennemi.set_meta(AmeliorationDamocles.META_EPEE, epee)
 
@@ -211,10 +227,12 @@ func _lancer(sort: Sort) -> bool:
 		LanceurSort.SCENE_ECLAT_LANCER, salle, buddy.global_position, -1.0, sort.couleur
 	)
 	# Sort d'amélioration (Fouet de l'Osa) : sur Buddy ET sur le joueur ; Buddy se soigne aussi.
+	# (Le Sablier complice du joueur les fait durer plus longtemps : étape 271.)
 	if sort.statut_lanceur != null:
-		buddy.statuts.appliquer(sort.statut_lanceur, buddy)
+		var en_plus := ObjetDureeBonusSorts.duree_en_plus(buddy.joueur, sort.statut_lanceur)
+		buddy.statuts.appliquer(sort.statut_lanceur, buddy, null, 1, en_plus)
 		if not buddy.joueur.est_mort:
-			buddy.joueur.statuts.appliquer(sort.statut_lanceur, buddy.joueur)
+			buddy.joueur.statuts.appliquer(sort.statut_lanceur, buddy.joueur, null, 1, en_plus)
 			ChiffreDegats.afficher_texte(buddy.joueur, sort.statut_lanceur.nom, sort.couleur)
 		ChiffreDegats.afficher_texte(buddy, "Buddy : %s" % sort.nom, sort.couleur)
 		if sort.part_soin_lanceur > 0.0:

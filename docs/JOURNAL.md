@@ -5035,3 +5035,1222 @@ téléphone arrêtait d'envoyer sa position.
 **Comment tester** : à deux en coop, aller dans la salle du Parieur (rare). Le premier lui parle : l'autre voit
 « joue avec ... ». S'il perd, les mini-boss apparaissent chez les deux et les portes disparaissent ; une fois
 vaincus, la revanche peut être prise par n'importe qui. Trésors gagnés : chacun voit apparaître ses coffres.
+
+## Étape 242 : +5 PV par niveau, Parchemin explosif, arme de jet redessinée, tenue Ninja
+
+**Ce qu'on a fait**
+- **Montée de niveau** : à chaque niveau, le héros gagne **+5 PV maximum** et récupère ces 5 PV.
+- **Parchemin explosif**, nouvelle spéciale de l'arme de jet (au choix chez le maître d'armes, à la place du
+  Piège) : le héros lance un parchemin devant lui et fait **en même temps un saut périlleux arrière**. Le
+  parchemin s'accroche au **premier ennemi** touché, ou tombe **au sol au bout de 5 m**. Un cercle au sol se
+  remplit pendant **2 secondes**, puis tout explose (rayon **1,5 m**, 91 dégâts). Recharge : **10 s**.
+- **Arme de jet redessinée** : shurikens à 4 lames, kunai avec poignée enroulée et anneau, shuriken géant à
+  anneau rouge, kunai explosif avec un papier-sceau, traînées d'air ou d'étincelles, piège = kunai planté dans
+  un cercle. Le héros tient maintenant un **kunai** dans la main.
+- **Tenue « Ninja de l'ombre »** chez Zango (Sapologie) : le voleur à capuche du kit, repeint en bleu nuit, avec
+  un **masque sur la bouche** et une **longue écharpe rouge** à deux pans qui **flotte** derrière lui (1,5 fois
+  la longueur des capes des autres modèles).
+
+**Notions apprises**
+- **L'héritage** : `ParcheminExplosif extends Projectile` reprend tout ce que sait un projectile (voler, toucher,
+  exploser, disparaître) et ne change que ce qui est nouveau : s'accrocher puis attendre 2 s.
+- **Un ruban simulé** : l'écharpe est une chaîne de 12 morceaux. À chaque image, chaque morceau se rapproche
+  de la place qu'il « voudrait » (derrière le morceau d'avant, un peu vers le bas, avec une ondulation), sans
+  changer de longueur. Comme ces places sont calculées dans le monde, l'écharpe traîne quand le héros court.
+  On la dessine avec un `ImmediateMesh` (des triangles refaits à chaque image).
+- **Lancer des rayons** pour fabriquer le masque : depuis l'intérieur de la tête, le script lance des rayons
+  vers l'avant et regarde où ils sortent du visage ; le masque suit ainsi exactement la forme du visage, avec
+  un petit écart.
+- **Un angle négatif** : la roulade fait tourner le modèle vers l'avant (angle positif) ; le saut périlleux
+  utilise la même fonction avec un angle négatif (vers l'arrière), plus une petite levée (un arc de sinus).
+- **Un chemin de scène dans une fiche** : `objets_des_armes` pouvait seulement montrer/cacher un objet du
+  modèle ; il accepte maintenant aussi le chemin d'une scène (`res://...`), accrochée à la main au besoin.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot**, faire le Pull dans GitHub Desktop, puis rouvrir le projet (deux nouvelles classes :
+   `ParcheminExplosif`, `EcharpeFlottante`). Laisser Godot importer les nouveaux fichiers.
+2. **Tenue Ninja** : lancer le jeu (F5), aller voir **Zango** → **✨ Sapologie** → choisir **🌑 Ninja de
+   l'ombre**. Le héros a une capuche, un masque et une écharpe rouge. Courir : l'écharpe flotte derrière lui.
+3. **Kunai en main** : chez le **maître d'armes**, choisir l'**arme de jet** : le héros tient un kunai.
+4. **Parchemin explosif** : chez le maître d'armes (arme de jet), choisir la spéciale **📜 Parchemin
+   explosif**. Aller dans la **salle d'essai** (ou une partie), viser un ennemi et appuyer sur Spéciale : le
+   héros fait un saut périlleux arrière, le parchemin se colle à l'ennemi, le cercle se remplit et clignote,
+   puis explosion 2 s plus tard. Sans ennemi devant : le parchemin tombe au sol à 5 m et explose aussi.
+5. **+5 PV** : en partie, monter d'un niveau : le maximum de la barre de vie gagne 5 (100 → 105).
+6. **Lexique** (menu Pause) : nouvelle entrée « L'arme de jet » ; « Niveaux » parle des +5 PV.
+
+---
+
+## Étape 243 : Lune revenante, Grues de papier, Danse des ombres (arme de jet)
+
+**Ce qu'on a fait**
+- **Lune revenante** (nouveau coup du combo, débloqué après **30 utilisations** de l'arme de jet, à la place
+  d'Éventail) : un grand shuriken en croissant de lune qui part à 9 m en ralentissant, puis **revient comme un
+  boomerang**. Il touche chaque ennemi à l'aller ET au retour. Si le héros le **rattrape**, il gagne « **Lune
+  rattrapée** » : ses attaques vont **50 % plus vite pendant 2,5 s**.
+- **Grues de papier** (nouveau coup, débloqué après **150 utilisations**, à la place de Salve) : trois
+  talismans qui filent tout droit, puis **se plient en grues de papier** et **chassent** chacune un ennemi
+  (en virant peu à peu vers lui, par-dessus les murs).
+- **Danse des ombres** (3e spéciale au choix, recharge **12 s**, disponible tout de suite) : le héros devient
+  une **ombre**, fonce tout droit sur **6 m**, invincible, à travers les ennemis, et plante un **kunai d'ombre**
+  dans chacun ; tous explosent **ensemble 1 s après**.
+- **Éventail et Salve sont retirés.** Un combo sauvegardé qui en contenait un revient au combo de départ.
+- La vérification automatique de GitHub crée maintenant chaque scène des coups de chaque arme et signale celle
+  dont le script ne marche pas (lignes « VERIF arme ... »).
+
+**Notions apprises**
+- **Un projectile en deux phases** : la Lune revenante a une variable `revient` (faux à l'aller, vrai au
+  retour). Sa fonction `_physics_process` choisit quoi faire selon cette variable : `_partir()` ou `_revenir()`.
+  C'est une petite « machine à états », comme les ennemis (PREPARATION, ACTIVE...).
+- **`get_overlapping_bodies()`** : une `Area3D` sait quels corps sont DÉJÀ dedans. Au demi-tour, le shuriken
+  touche ainsi un ennemi sur lequel il se trouve (le signal `body_entered` ne prévient qu'à l'entrée).
+- **Viser en tournant peu à peu** : une grue ne se tourne pas d'un coup vers sa cible. À chaque image, elle
+  calcule l'angle qui manque (`angle_to`) et n'en fait qu'une partie (`slerp` = un mélange de deux directions,
+  ici limité à 320° par seconde). C'est ce qui donne la jolie courbe des missiles « à tête chercheuse ».
+- **Une animation de pliage avec un `Tween`** : au pliage, la grue apparaît toute petite et grandit en 0,15 s ;
+  `TRANS_BACK` la fait un peu dépasser sa taille avant de revenir (effet « pop »).
+- **Réutiliser plutôt que réécrire** : la Danse des ombres reprend la Traversée (déjà là pour l'épée :
+  invincibilité, ennemis qu'on traverse) avec un nouveau réglage `traverse_tout`, et ses kunai d'ombre sont des
+  `ParcheminExplosif` (étape 242) plantés tout de suite par une nouvelle fonction `planter()`.
+- **Une sauvegarde qui reste valable** : le combo choisi est sauvé avec les chemins des fichiers des coups. Un
+  fichier supprimé (Éventail, Salve) ne se charge plus ; `combo_choisi()` voit qu'il manque un coup et reprend
+  le combo de départ, au lieu de laisser un combo troué.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot**, faire le Pull dans GitHub Desktop, puis rouvrir le projet (deux nouvelles classes :
+   `ShurikenRevenant`, `GruePapier`).
+2. **Danse des ombres** : lancer le jeu (F5), aller voir le **maître d'armes**, choisir l'**arme de jet**, puis la
+   spéciale **🌑 Danse des ombres**. Aller dans la **salle d'essai** (ou une partie), se placer face à 2 ou 3
+   ennemis et appuyer sur Spéciale : le héros devient sombre, fonce à travers eux en laissant une fumée
+   violette, un kunai reste planté dans chacun et ils explosent tous ensemble 1 s plus tard.
+3. **Les deux coups** se débloquent après 30 et 150 utilisations de l'arme de jet. Pour les essayer tout de
+   suite : dans le panneau FileSystem, double-cliquer `donnees/armes/jet.tres` ; dans l'Inspecteur, ouvrir
+   **Coups**, puis le coup « Lune revenante » et mettre **Utilisations Requises** à 0 (pareil pour « Grues de
+   papier »). Chez le maître d'armes, les mettre dans le combo. **Après l'essai**, remettre 30 et 150 (ou, dans
+   GitHub Desktop, clic droit sur `jet.tres` → « Discard changes »).
+4. **Lune revenante** : en salle d'essai, la lancer vers un ennemi : elle le traverse, ralentit, revient et le
+   touche encore. Rester sur place pour la rattraper : « Rattrapée ! » s'affiche et les coups suivants partent
+   plus vite. En se déplaçant, elle suit le héros.
+5. **Grues de papier** : les lancer à côté des ennemis (pas droit dessus) : les talismans tournoient, se plient
+   en grues qui battent des ailes, puis virent chacune vers un ennemi différent.
+6. **Lexique** (menu Pause) : « L'arme de jet » parle des nouveaux coups et des trois spéciales ; « Le maître
+   d'armes » cite la Danse des ombres. Le **panneau en bois** devant la statue montre la mise à jour n° 33.
+
+---
+
+## Étape 244 : la Substitution (arme de jet)
+
+**Ce qu'on a fait**
+- **Substitution**, 4e attaque spéciale de l'arme de jet (au choix chez le maître d'armes, recharge **10 s**) :
+  le héros fait un signe et des **feuilles tourbillonnent** autour de lui pendant **2 s**. Le **premier coup**
+  reçu pendant ce temps ne lui fait **rien** : une **bûche piégée** apparaît à sa place dans un nuage de fumée
+  et **explose** (50 dégâts, rayon 2 m), et le héros **réapparaît derrière l'ennemi** qui l'a frappé, tourné
+  vers lui.
+- Après la substitution, le héros est **Invisible pendant 1,5 s** : il devient pâle comme de la fumée et **les
+  ennemis ne le visent plus** (ils oublient leur cible ; Buddy peut être visé à sa place).
+- Lexique : fiches « Lune rattrapée », « Substitution » et « Invisible » (onglet Statuts).
+
+**Notions apprises**
+- **Intercepter un évènement** : quand un coup arrive, `Joueur.recevoir_coup()` demande d'abord à la
+  Substitution « veux-tu ce coup ? ». Si oui (`tenter()` renvoie vrai), la fonction s'arrête tout de suite avec
+  `return` : le reste (perdre des PV, reculer...) n'est jamais fait.
+- **Une classe sans nœud** : `Substitution extends RefCounted` ne contient que des fonctions `static`. On ne la
+  place nulle part dans une scène : on l'appelle directement par son nom (`Substitution.tenter(...)`), depuis
+  le joueur comme depuis les ennemis (`Substitution.est_cache(...)`).
+- **Un statut comme « fenêtre de temps »** : plutôt que de compter 2 s nous-mêmes, on pose un statut de 2 s sur
+  le joueur. Tant qu'il l'a, la substitution est prête ; le composant `Statuts` le retire tout seul à la fin
+  (et retire l'aura de feuilles avec lui).
+- **Un réglage partagé par tous les ennemis** : l'invisibilité est une simple case à cocher du `Statut`
+  (`invisible`). La fonction des ennemis qui choisit leur cible saute les joueurs qui ont ce statut : TOUS les
+  ennemis (et les boss) en profitent sans rien changer à chacun d'eux.
+- **Se téléporter sans tomber dans un mur** : le point « derrière l'ennemi » peut être dans un mur ou un
+  pilier. On demande à la carte de navigation le point marchable le plus proche
+  (`NavigationServer3D.map_get_closest_point`), comme pour les créatures invoquées.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot**, faire le Pull dans GitHub Desktop, puis rouvrir le projet (nouvelle classe :
+   `Substitution`).
+2. Lancer le jeu (F5), aller voir le **maître d'armes**, choisir l'**arme de jet**, puis la spéciale
+   **💨 Substitution**.
+3. Aller dans la **salle d'essai**, faire apparaître un ennemi qui frappe au corps à corps (ex. un
+   squelette), s'en approcher et appuyer sur **Spéciale** : des feuilles tournent autour du héros
+   (« Substitution » s'écrit au-dessus de lui).
+4. Se laisser frapper dans les 2 s : « Substitution ! » s'affiche, aucun PV n'est perdu, une bûche apparaît dans
+   la fumée là où le héros était, puis explose (cercle orange au sol). Le héros est **derrière l'ennemi**,
+   tourné vers lui, tout pâle.
+5. Pendant 1,5 s, l'ennemi ne le poursuit plus (il s'arrête ou attaque ailleurs). Ensuite, il le vise de
+   nouveau.
+6. Essayer aussi avec un **archer** (tir de loin) : le héros réapparaît derrière l'archer.
+7. **Lexique** (menu Pause) : « L'arme de jet » parle des quatre spéciales ; onglet **Statuts** : nouvelles
+   fiches. Le **panneau en bois** du hub montre la mise à jour n° 34.
+
+## Étape 245 : Parchemin explosif et Danse des ombres deviennent des coups ; luminosité et contraste
+
+**Ce qu'on a fait** (demande du 08/12/2026)
+- Arme de jet : le **📜 Parchemin explosif** et la **🌑 Danse des ombres** ne sont plus des attaques
+  spéciales mais des **coups du combo**, à débloquer en jouant puis à placer chez le maître d'armes :
+  - Parchemin explosif : **350 utilisations**, **26 dégâts** (91 en spéciale), recul 8 ; toujours collé au
+    premier ennemi, explosion 2 s après (1,5 m) et saut périlleux arrière ;
+  - Danse des ombres : **450 utilisations**, **15,6 dégâts par kunai** (39 en spéciale) ; toujours une ruée
+    invincible de 6 m, kunai qui explosent ensemble 1 s après.
+  Les dégâts sont baissés car un coup du combo n'a pas de recharge : on peut le relancer à chaque tour de
+  combo (un même coup ne peut être qu'une fois dans le combo).
+- Les spéciales de l'arme de jet sont maintenant le Piège à kunai et la Substitution. Si le Parchemin ou la
+  Danse était la spéciale choisie, le jeu reprend le Piège (rien à faire : `Arme.speciale_choisie()` ne
+  trouve plus le fichier dans la liste des spéciales).
+- Chez le maître d'armes, la carte de la Danse des ombres dit « 16 dégâts · ruée 6 m · explosion 1,2 m ».
+- Menu Pause > **Options** : nouvelle section **Image**, avec deux curseurs, **Luminosité** et **Contraste**
+  (de 50 % à 150 %), et un bouton **« Par défaut »** qui remet les deux à 100 %. Les réglages sont sauvegardés.
+- Les curseurs ont le style du thème Grimoire (glissière sombre bordée d'or, partie remplie dorée).
+
+**Notions apprises**
+- **Changer le type d'un fichier sans changer son chemin** : `parchemin_explosif.tres` était une
+  `SpecialeArme` (une attaque + une recharge) ; il devient une simple `Attaque`. On garde le même chemin et
+  le même UID : le combo est sauvegardé par chemin de fichier, et l'arme (`jet.tres`) y fait déjà référence.
+- **Les « réglages de couleurs » d'un Environment** (`adjustment_brightness`, `adjustment_contrast`) : Godot
+  les applique à toute l'image 3D, après le calcul de la lumière, presque sans coût. Les menus (dessinés
+  par-dessus) ne changent pas.
+- **Étendre un nœud de Godot avec un script** : `EnvironnementReglable extends WorldEnvironment` garde tout ce
+  que fait un WorldEnvironment et ajoute notre réglage. On a seulement mis ce script sur le nœud
+  « Environnement » du hub, de la partie et du bac à sable.
+- **Régler une copie** : si on modifiait l'Environment de la scène, il resterait modifié en mémoire et serait
+  assombri encore une fois à chaque retour au hub. On travaille donc sur une copie (`duplicate()`).
+- **Repérer un changement** : la partie remplace l'Environment à chaque nouveau monde. Chaque image,
+  `_process` compare l'Environment actuel avec celui qu'on a réglé ; s'ils sont différents, on règle le nouveau.
+- **Ne pas écrire le fichier à chaque petit pas** : en faisant glisser un curseur, la valeur change des dizaines
+  de fois. L'autoload Options attend 0,5 s (un minuteur qui marche même en pause) avant de sauvegarder.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot**, faire le Pull dans GitHub Desktop, puis rouvrir le projet (nouvelle classe :
+   `EnvironnementReglable`).
+2. Lancer le jeu (F5). Ouvrir le **menu Pause** (Échap), onglet **Options** : sous « Images par seconde »,
+   la section **Image** montre Luminosité 100 % et Contraste 100 %.
+3. Faire glisser **Luminosité** vers la gauche : le hub derrière le menu s'assombrit, le pourcentage baisse.
+   Même chose avec **Contraste** : les couleurs deviennent plus grises.
+4. Fermer le menu, entrer dans une partie : l'image reste réglée (dans chaque monde). Quitter le jeu et le
+   relancer : les réglages sont gardés.
+5. Appuyer sur **Par défaut** : les deux curseurs reviennent à 100 % et l'image redevient normale.
+6. **Maître d'armes**, arme de jet : il n'y a plus que deux spéciales (Piège à kunai, Substitution). Dans les
+   coups, **Parchemin explosif** (« Débloqué à 350 utilisations ») et **Danse des ombres** (450).
+7. Pour les essayer tout de suite : dans le panneau FileSystem, double-cliquer `donnees/armes/jet.tres` ;
+   dans l'Inspecteur, ouvrir **Coups**, puis « Parchemin explosif » et « Danse des ombres », et mettre
+   **Utilisations Requises** à 0. Chez le maître d'armes, les mettre dans le combo, puis frapper en salle
+   d'essai : le 📜 parchemin se colle et explose 2 s après (26 dégâts), la 🌑 Danse traverse les ennemis
+   (16 dégâts par kunai). **Après l'essai**, remettre 350 et 450 (ou, dans GitHub Desktop, clic droit sur
+   `jet.tres` → « Discard changes »).
+8. Le **panneau en bois** du hub montre la mise à jour n° 35.
+
+## Étape 246 : la Substitution se recharge en 15 s
+
+**Ce qu'on a fait** (demande du 08/12/2026)
+- La recharge de la 💨 Substitution (spéciale de l'arme de jet) passe de 10 s à **15 s** (réglage
+  « Recharge » du fichier `donnees/armes/jet/substitution.tres`). Lexique et mise à jour n° 36 à jour.
+
+**Notions apprises**
+- **Régler sans toucher au code** : la recharge d'une spéciale est une donnée de sa fiche (`SpecialeArme`).
+  Changer un nombre dans le fichier suffit ; le maître d'armes et le bouton Spéciale lisent cette valeur.
+
+**Comment tester (éditeur Godot)**
+1. Faire le Pull dans GitHub Desktop (pas besoin de fermer Godot : aucune nouvelle classe).
+2. **Maître d'armes**, arme de jet : la carte de la Substitution indique une recharge de **15 s**.
+3. En salle d'essai, lancer la Substitution : le bouton Spéciale redevient prêt 15 s plus tard (et non 10 s).
+4. Le **panneau en bois** du hub montre la mise à jour n° 36.
+
+## Étape 247 : Shuriken géant et Surcharge, arme de jet rééquilibrée, monstres plus forts, Buddy plus malin
+
+**Ce qu'on a fait** (demande du 08/12/2026, 8 points)
+- **Bug** : pendant la Surcharge, le **Shuriken géant** ne partait pas. La Surcharge rend les projectiles 2 fois
+  plus gros ; sa sphère de collision (0,75 m de rayon → 1,5 m), lancée à 1,1 m de haut, **touchait le sol** dès le
+  départ. Or le projectile prenait tout `StaticBody3D` pour un mur : il disparaissait aussitôt. Le sol (nœud
+  « Sol ») n'est plus un obstacle (`Projectile.est_un_obstacle()`).
+- **Arme de jet** : dégâts des **coups du combo ÷ 2** (pas l'attaque chargée ni les spéciales) ; **Grues de papier
+  à 7** dégâts et **2,4 fois plus grandes** (l'animation du pliage remettait leur taille à 1).
+- **Coup à plusieurs projectiles** : un ennemi touché par plusieurs projectiles du même lancer prend tous les
+  dégâts, mais ne reçoit **qu'une fois** les effets (statuts, cumuls, objets, compteurs).
+- **Monstres** : +4 % de dégâts par salle, puis la hausse accélère après 13 salles (× 2,2 après 20 salles,
+  × 5,8 après 40), comme la courbe d'expérience.
+- **Buddy** : il grandit en évoluant (un peu plus petit que le héros) ; **prudent** sous 35 % de vie (il s'écarte
+  des ennemis qui vont frapper, recule après son combo, achève les blessés) ; **saute de joie** à la fin de
+  chaque salle (« Youpi ! »). Salle d'essai : nouveau bouton **Finir la salle**.
+
+**Notions apprises**
+- **Formes de collision et échelle** : agrandir un nœud (`scale`) agrandit aussi sa forme de collision ; un objet
+  agrandi peut donc toucher des choses qu'il ne touchait pas (ici le sol).
+- **Une donnée partagée** : un même dictionnaire (`lancer`) donné à plusieurs projectiles est le MÊME objet pour
+  tous ; ce que l'un y écrit (« j'ai touché cet ennemi »), les autres le lisent.
+- **Courbe qui accélère** : `pow(1.03, n)` multiplie n fois par 1,03 : +3 % qui se cumulent (intérêts composés).
+- **Hystérésis** : deux seuils différents (35 % pour devenir prudent, 55 % pour redevenir hardi), pour que Buddy
+  ne change pas d'avis à chaque petit coup.
+- **Découper un script trop long** : la prudence et la fête de Buddy sont dans deux petits scripts à part
+  (`RefCounted` : de simples objets de données), car `buddy.gd` approchait les 1000 lignes.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot** avant le Pull dans GitHub Desktop (deux nouvelles classes : `PrudenceBuddy`, `FeteBuddy`),
+   puis le rouvrir.
+2. **Shuriken géant** : chez le maître d'armes, prendre l'arme de jet ; entrer dans la **salle d'essai** ; dans le
+   menu des outils, se donner la **Surcharge** et faire apparaître un ennemi. Lancer la Surcharge, puis faire le
+   combo : au 3e coup, un **très gros** shuriken part, traverse l'ennemi et le blesse.
+3. **Dégâts** : chez le maître d'armes, les cartes des coups montrent « 2 × 4 dégâts » (Deux shurikens),
+   « 3 × 3 dégâts » (Trois kunai), « 12 dégâts » (Shuriken géant) ; les Grues « 3 × 7 dégâts ».
+   Pour voir les grues : dans `donnees/armes/jet.tres`, Inspecteur → **Coups** → « Grues de papier » →
+   **Utilisations Requises** à 0, les mettre dans le combo et frapper : de grandes grues blanches chassent les
+   ennemis. **Après l'essai**, remettre 150 (ou « Discard changes » dans GitHub Desktop).
+4. **Un seul effet par ennemi** : en salle d'essai, se donner une carte de **feu** pour le combo, se coller à un
+   ennemi et lancer **Trois kunai** : même si les 3 kunai le touchent, il ne prend **qu'une** Brûlure par lancer
+   (3 chiffres de dégâts, 1 cumul).
+5. **Monstres** : chez **Zango**, le bestiaire d'un monde dit maintenant « +4 % par salle traversée, puis de plus
+   en plus vite après 13 salles ». En partie, les coups font mal plus vite au fil des salles.
+6. **Buddy** : en salle d'essai, se donner la carte **Buddy !**, puis une évolution (ex. **Buddy Vigueur**) : il
+   grandit d'un coup jusqu'à presque ta taille, barre de vie au-dessus de sa tête. Faire apparaître plusieurs
+   ennemis et le laisser se faire taper : sous 35 % de vie, « **Prudence !** » s'affiche ; il recule quand un
+   ennemi prépare son coup, puis revient frapper. Enfin, bouton **Finir la salle** du menu des outils, puis fermer
+   le menu : Buddy se tourne vers toi et **saute deux fois de joie** (« Youpi ! »). En partie, il le fait à la fin
+   de chaque salle.
+7. Le **panneau en bois** du hub montre la mise à jour n° 37.
+
+## Étape 248 : cérémonie des meilleurs (coop), ennemis d'élite, spéciales à tout moment, Plasma −1/3
+
+**Ce qu'on a fait** (demande du 09/12/2026, 14 points ; 4 choix posés à Noé, réponses : les options conseillées)
+- **Cérémonie des meilleurs** (coop) : après l'écran de fin d'une partie à plusieurs, le bouton « **La cérémonie !** »
+  lance 10 s de remise des prix : 💚 soutien (PV soignés + 20 points par bonus donné), 🩹 sauveteur (alliés
+  relevés), 💀 chasseur (ennemis vaincus), puis le ⭐ **MVP** (le plus de dégâts) : son héros monte sur un podium en
+  tournant, sous trois projecteurs, avec des confettis, et fête sa victoire. Bouton « Passer ».
+- **Fouet de l'Osa** : en coop, il soigne et renforce aussi les coéquipiers à moins de 10 m (sinon, le prix du
+  soutien n'aurait presque rien à compter).
+- **Ennemis d'élite** (« trop d'ennemis à partir du monde 3 ») : dès la Crypte, 3 ennemis ajoutés par la
+  difficulté deviennent UN élite (plus grand, doré, anneau d'or) : PV × 3, coups +30 %, expérience et or × 3.
+- **Spéciales** : elles partent à tout moment dès qu'elles sont prêtes (combo, attaque chargée, geste d'un sort),
+  sauf pendant une roulade.
+- **Arme de jet** : le kunai explosif (attaque chargée) profite de l'aide à la visée ; la Substitution ne rend plus
+  invisible ; la Danse des ombres tourne le héros vers sa cible avant ET après la ruée.
+- **Textes** : cartes « Estoc de ... » → « Spéciale de ... », « Tourbillon de ... » → « Attaque chargée de ... ».
+- **Plasma** : rayon 133 dégâts (au lieu de 200), 178 sur un boss (au lieu de 400).
+- **Bug** : des traces de feu au sol restaient d'une salle à l'autre (elles appartenaient à la partie, pas à la
+  salle) : elles sont maintenant effacées à chaque changement de salle.
+- **Loup-garou** : une fois énervé, il enchaîne course + ruée 1 à 3 fois de suite.
+- Salle d'essai : boutons « **Élite : oui/non** » et « **Cérémonie (essai)** ».
+
+**Notions apprises**
+- **SubViewport** : une « fenêtre » qui dessine sa propre scène 3D (ici avec son PROPRE monde, `own_world_3d`) ;
+  un `SubViewportContainer` l'affiche comme un élément d'interface. La cérémonie a ainsi son podium, sa caméra
+  et ses lumières, sans rien voir de la salle derrière.
+- **Message réseau d'un joueur à un autre** : `rpc_id(numero, ...)` envoie un message à UN joueur ; le serveur le
+  fait passer (relais), et `get_remote_sender_id()` dit qui l'a envoyé (ici : « merci, ton Fouet m'a soigné de
+  37 PV » revient vers celui qui l'a lancé, qui compte ses points de soutien).
+- **Données de jeu en « dictionnaire »** : le bilan de chaque joueur est un `Dictionary` (« pseudo », « dégâts »...),
+  facile à envoyer par le réseau et à comparer.
+- **Un nœud qui appartient à qui ?** Les traces de feu étaient ajoutées à la partie (qui dure toute la run) et pas
+  à la salle (remplacée à chaque porte) : il fallait donc les effacer nous-mêmes, comme les pièges et les orbes.
+- **Égalité** : pour trouver « le meilleur », on garde la liste de TOUS ceux qui ont le record.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot** avant le Pull dans GitHub Desktop (nouvelles classes : `Elite`, `BilanCoop`, `Ceremonie`),
+   puis le rouvrir.
+2. **Cérémonie** : entrer dans la **salle d'essai**, ouvrir le menu des outils, bouton **Cérémonie (essai)** (dans
+   « Joueur »). On doit voir : le titre « 🏆 Cérémonie des meilleurs », puis l'un après l'autre « Le plus grand
+   soutien : Léa », « Le sauveteur : Tom », « Le chasseur : Léa » ; vers 4,5 s, « ⭐ MVP de la partie : Toi » :
+   les projecteurs s'allument, ton héros (avec ta tenue et ton arme) sort du podium en tournant, les confettis
+   jaillissent, il fait un geste de joie. Vers 9 s l'écran s'assombrit, puis retour au hub. Recommencer et appuyer
+   sur **Passer** : retour au hub tout de suite. Essayer aussi avec la fenêtre en largeur et en hauteur.
+3. **Élites** : menu des outils, **Élite : non** → il passe à « oui » ; faire apparaître un ennemi : il est plus
+   grand, brille en doré, avec un anneau d'or à ses pieds, et a 3 fois plus de vie. En partie, c'est à partir de
+   la Crypte (3e monde), quand la difficulté ajoute 3 ennemis ou plus à une vague.
+4. **Spéciales** : en salle d'essai, faire le combo et appuyer sur la spéciale au milieu d'un coup : elle part
+   aussitôt (avant, il fallait attendre que le coup ait frappé). Pendant une roulade : elle ne part pas.
+5. **Substitution** (arme de jet) : lancer la Substitution, se faire frapper : la bûche explose, tu réapparais
+   derrière l'ennemi, tourné vers lui, et les ennemis te visent tout de suite (plus de silhouette pâle).
+6. **Danse des ombres** : mettre le coup dans le combo (dans `donnees/armes/jet.tres`, Utilisations Requises à 0
+   pour l'essai, puis remettre 450) : le héros se tourne vers l'ennemi, fonce à travers lui, puis se retourne
+   vers lui.
+7. **Cartes** : menu des outils, onglet des éléments : les cartes « Spéciale de feu », « Attaque chargée de
+   foudre »... (plus de « Estoc » ni de « Tourbillon »).
+8. **Plasma** : se donner Feu 7 + Foudre 7 puis le **Blaster** : la carte dit « 133 dégâts (178 sur un boss) ».
+9. **Loup-garou** : en salle d'essai, faire apparaître le loup-garou et le descendre sous la moitié de sa vie : il
+   tourne autour de la salle puis bondit, et parfois recommence tout de suite (jusqu'à 3 fois).
+10. **Traces de feu** : en partie, avec l'attaque chargée de feu (ou le rayon du Plasma), laisser du feu au sol
+    et passer une porte juste après : dans la salle suivante, plus aucune trace.
+11. **Kunai explosif visé** : sur le téléphone (version web), arme de jet, sans diriger le héros, maintenir puis
+    lâcher l'attaque : le kunai part vers l'ennemi le plus proche.
+12. **Coop** (2 téléphones) : le Fouet de l'Osa de l'un soigne l'autre s'il est à moins de 10 m (« +N PV » vert) ;
+    à la fin de la partie, le bouton dit « La cérémonie ! ».
+13. Le **panneau en bois** du hub montre la mise à jour n° 38.
+
+## Étape 249 : l'antichambre (Para et Doxe), barre de vie des boss, carrés des statuts, Buddy géant, moins de ralentissements
+
+**Ce qu'on a fait** (demande du 10/12/2026, 14 points ; 3 choix posés à Noé : Doxe montre 2 objets à 400 💎 Essence ;
+ralentissements dans les salles pleines, les effets et sorts, les changements de lieu et derrière la statue du hub ;
+barre des boss en haut de l'écran)
+- **L'antichambre** : après le portail du hub, une salle sans ennemis (elle ne compte pas dans les salles du monde),
+  avec **Para** (héraut en bleu nuit et argent : il présentera bientôt les nouveaux boss) et **Doxe** (marchand en
+  bleu Essence : 2 objets débloqués au choix, UN seul acheté, 400 💎, tout de suite dans le sac). Une seule porte,
+  « Vers le donjon ».
+- **Barre de vie des boss** (boss de monde et M le Maudit) en haut de l'écran : nom, vie avec la traînée des dégâts,
+  pourcentage ; rouge vif et battante en colère.
+- **Bonus et malus du héros** : petits carrés de couleur sous la ligne des images par seconde (1re ligne : bonus,
+  2e : malus), qui se vident avec le temps, clignotent à la fin et montrent leurs cumuls. Plus de textes au-dessus du
+  héros.
+- **Après une montée de niveau** : 0,5 s sans dégâts une fois l'amélioration choisie.
+- **Fureur** : 3 cumuls au plus pour le héros (10 pour le loup-garou et Buddy).
+- **Buddy niveau 3** (niveau neutre 21) : géant (1,5 fois le héros) et une aura selon son évolution ; son 3e coup
+  (l'Écrasement) venait déjà avec ce niveau.
+- **Parieur** : pendant le combat des mini-boss, les personnages de la salle disparaissent dans un nuage, puis
+  reviennent.
+- **Ninja de l'ombre** : il court penché en avant, les bras tendus vers l'arrière.
+- **Plasma** ÷ 2 (66,5 dégâts, 89 sur un boss). **Estoc** : 49,5 dégâts, portée 3 m.
+- **Ralentissements** : statue du hub (matériaux transparents préparés à l'avance), écran « Chargement… » pendant la
+  construction du hub et de la partie, ombres du soleil en une seule passe (au lieu de 4), éclairs et cercles
+  d'apparition qui partagent leurs formes, 24 chiffres de dégâts au plus, textes des statuts des ennemis mis à jour
+  seulement quand ils changent, ennemis qui ne renvoient plus leurs couleurs à la carte graphique à chaque image.
+
+**Notions apprises**
+- **Modificateur de squelette** (`SkeletonModifier3D`) : un nœud placé sous le squelette, qui passe JUSTE APRÈS
+  l'animation, à chaque image, et peut changer la pose des os. Sa force (`influence`, de 0 à 1) mélange sa pose avec
+  celle de l'animation : on s'en sert pour un fondu doux entre la course normale et la course « bras en arrière ».
+- **Repère d'un os** : un os est toujours posé par rapport à son parent. Pour le tourner « dans le monde », on calcule
+  l'orientation voulue, puis on la ramène dans le repère du parent (`parent.inverse() * voulue`).
+- **Pourquoi un jeu se fige** : la carte graphique a besoin d'un petit programme (shader) par sorte de matériau ; en
+  changer un réglage comme la transparence en fabrique un nouveau. Mieux vaut préparer les deux versions à l'avance
+  et les échanger.
+- **Partager une forme** : 100 éclairs peuvent utiliser la MÊME boîte de 1 m, chacun étirée à sa taille (`scale`) et
+  avec son propre matériau (`material_override`), au lieu de fabriquer 100 formes.
+- **Ombres en « morceaux »** : le soleil découpe la vue en 4 parties pour ses ombres (4 dessins de chaque objet) ; avec
+  notre caméra fixe et proche, une seule partie suffit.
+- **Monnaie qu'on dépense** : `Progression.ajouter_essence(-400)` retire de l'Essence (jamais sous 0), puis on
+  sauvegarde.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot** avant le Pull dans GitHub Desktop (nouvelles classes : `AuraBuddy`, `BarreBoss`,
+   `StatutsHeros`, `CourseBrasEnArriere`, `PersonnageAntichambre`), puis le rouvrir. Deux nouvelles images
+   (`mage_para_texture.png`, `voleur_doxe_texture.png`) ont leur `.import` déjà écrit : si Godot en modifie un,
+   committer le changement.
+2. **Antichambre** : depuis le hub, prendre le portail de la partie : on arrive dans « L'antichambre, avant Ruines »,
+   sans ennemis, avec Para (à gauche) et Doxe (à droite). Parler à Para (E ou B) : il annonce de nouveaux boss.
+   Parler à Doxe : 2 objets avec leur effet et leur prix (400 💎). Sans assez d'Essence : « Il te manque N 💎 ». Avec
+   assez : l'objet choisi est dans le sac (Pause > Objets), l'Essence baisse de 400, Doxe devient « Doxe (vendu) ».
+   La porte « Vers le donjon » mène à la salle 1 / 8 des Ruines.
+3. **Barre des boss** : salle d'essai, faire apparaître un boss : sa barre apparaît en haut (nom, vie, %). Le
+   descendre sous 50 % : elle devient rouge vif et bat. En partie : au boss de chaque monde et contre M le Maudit.
+4. **Carrés des statuts** : salle d'essai, se donner un sort qui pose un bonus (Fouet de l'Osa, Surcharge) : un
+   carré de sa couleur apparaît sous les images par seconde, se vide, clignote, disparaît. Se faire brûler par un
+   ennemi de feu : un carré sur la 2e ligne.
+5. **Protection** : salle d'essai, menu des outils, « Gagner un niveau », choisir : pendant 0,5 s, les coups ne font
+   rien (le héros a un léger voile).
+6. **Fureur** : avec l'Éclat de rage, les cumuls de Fureur s'arrêtent à 3 (carré « 3 »).
+7. **Buddy** : se donner Buddy puis monter le niveau neutre jusqu'à 21 (cartes neutres) : il devient plus grand que
+   le héros, avec une aura (dorée sans évolution ; flammes, bulles, vent ou arcanes s'il a évolué au niveau 14).
+8. **Parieur** : en partie, perdre au pierre-feuille-ciseaux : le Parieur disparaît dans un nuage pendant le combat
+   des mini-boss, puis revient.
+9. **Ninja de l'ombre** : chez Zango, Sapologie, prendre la tenue ; courir dans le hub : buste penché, bras tendus
+   vers l'arrière ; en marchant, attaquant ou roulant, les bras reprennent leurs gestes habituels.
+10. **Plasma / Estoc** : carte Blaster « 66,5 dégâts (89 sur un boss) » ; l'Estoc va plus loin (3 m) et frappe plus
+    fort.
+11. **Ralentissements** : passer derrière la statue du hub (plus d'arrêt) ; prendre le portail : écran
+    « Chargement… » au lieu d'une image figée ; dans une salle pleine avec des éclairs, comparer le compteur
+    d'images par seconde.
+12. Le **panneau en bois** du hub montre la mise à jour n° 39.
+
+## Étape 250 : la fausse barre de chargement, la place des barres en haut de l'écran, une antichambre plus petite
+
+**Ce qu'on a fait**
+- La « grosse barre de chargement » qu'on voyait au lancement du jeu et au début d'une partie était en fait la
+  **barre de vie des boss** (étape 249) : elle commençait PLEINE alors qu'il n'y avait pas de boss, s'affichait, puis
+  se vidait toute seule. Elle commence maintenant VIDE et ne se montre qu'avec un vrai boss.
+- La barre des boss est **plus haute** : sur téléphone (écran étroit), juste sous la plaque du héros ; sur grand
+  écran, toujours tout en haut, un peu décalée vers la droite pour laisser la place aux carrés des statuts.
+- Les **carrés des bonus et malus** sont **à droite de la barre de vie** du héros (1re ligne les bonus, 2e les malus).
+  S'il y en a trop, une ligne de plus se forme en dessous, sans passer sous le bouton Pause ni sous la barre des boss.
+- **L'antichambre** a son propre petit plan : 12 m sur 10 (au lieu de l'arène de 18 sur 18), ajouté au générateur de
+  plans `outils/salles/generer_plans.py`.
+
+**Notions apprises**
+- **Une valeur de départ compte** : `var _part_vie: float = 1.0` suffisait à faire croire au script qu'il y avait une
+  barre à montrer. Quand on écrit une interface qui « apparaît quand il se passe quelque chose », il faut vérifier
+  ce qu'elle fait au tout premier instant, quand rien ne s'est encore passé.
+- **Placer en code plutôt qu'avec des ancres** : la barre et les carrés se placent dans `_se_placer()`, appelée à
+  chaque changement d'écran (`Ecran.disposition_changee`, en différé avec `CONNECT_DEFERRED` pour que la nouvelle
+  taille soit connue). Les carrés se règlent sur la plaque du héros (constantes `GAUCHE`, `HAUT`).
+- **Générer un plan de salle** : on décrit le sol, les obstacles et les repères dans le script Python ; il calcule les
+  murs et écrit la scène `.tscn` (en gardant les UID des plans qui existent déjà).
+
+**Comment tester (éditeur Godot)**
+1. Lancer le jeu (F5) : plus de barre qui apparaît puis se vide au hub. Prendre le portail : pas de barre non plus.
+2. **Antichambre** : elle est nettement plus petite ; Para et Doxe au milieu, la porte « Vers le donjon » juste derrière.
+3. **Carrés** : dans la salle d'essai, lancer la Surcharge ou le Fouet de l'Osa : le carré apparaît juste à droite de la
+   barre de vie (1re ligne) ; se faire brûler : un carré sur la 2e ligne.
+4. **Barre des boss** : dans la salle d'essai, faire apparaître un boss : sur grand écran, la barre est en haut, à droite
+   des carrés ; en fenêtre étroite (rétrécir la fenêtre en largeur), elle est juste sous la plaque du héros.
+5. Le **panneau en bois** du hub montre la mise à jour n° 40.
+
+## Étape 251 : deux boss par monde, et l'Écho des Ruines (10/12/2026)
+
+**Ce qu'on a fait**
+- **Deux boss par monde** : la salle du boss tire son boss au hasard dans sa liste d'ennemis (comme une salle normale
+  tire ses ennemis). La porte n'en dit plus le nom : « Le boss — Qui garde la sortie ? ».
+- **L'Écho des Ruines**, le second boss des Ruines : un mage de pierre qui combat de loin. Son **écho** rejoue chacune
+  de ses attaques 1,5 s plus tard au même endroit. Il lève des **dalles** en ligne, lance un **disque qui ricoche**
+  sur les murs, et pose des **statues** (3 coups chacune) d'où partent aussi ses attaques.
+- **Synergies** : la foudre saute de statue en statue jusqu'à lui ; la Bourrasque lui renvoie son disque.
+- **Essai automatique des boss** : sur GitHub, chaque boss est posé quelques secondes dans une vraie salle, ses
+  attaques prêtes, puis énervé : une erreur dans son script apparaît dans le journal (lignes « VERIF boss »).
+- **Coop** : une frappe au sol (dalle, météore...) est recopiée sur les téléphones avec SA classe exacte
+  (`Reseau._nouvelle_frappe`) : les dalles y sont de vraies dalles, pas un simple disque.
+
+**Notions apprises**
+- **Un « écho » = une liste de choses à refaire plus tard** : à chaque attaque, on note `{temps, sorte, départ,
+  direction}` dans un tableau ; à chaque pas de physique, on retire du temps à chacune, et celles arrivées à 0 sont
+  rejouées puis retirées (on parcourt le tableau à l'envers pour pouvoir retirer sans se tromper d'indice).
+- **Faire rebondir un objet** : un « rayon de test » (`intersect_ray`) regarde s'il va toucher un mur pendant ce
+  pas ; s'il en touche un, `direction.bounce(normale)` donne la nouvelle direction, comme une balle (la normale = la
+  direction perpendiculaire au mur).
+- **Compter les coups au lieu des dégâts** : la statue multiplie chaque coup par `1 / dégâts` : il ne lui retire
+  donc qu'un point, et elle a 3 points de vie.
+- **Une classe recréée depuis son chemin** : `load(chemin).new()` fabrique un objet du même script ; c'est ainsi que
+  la coop recopie n'importe quelle frappe au sol sans devoir les connaître toutes.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull** (nouvelles classes : `EchoRuines`, `StatueEcho`, `DalleLevee`, `DisqueRicochet`), puis
+   le rouvrir. Il importera la nouvelle texture `mage_pierre_texture.png` : committer le `.import` s'il change.
+2. Salle d'essai (bouton du hub, ou `Jeu.aller_au_bac_a_sable()`) : menu des outils > « Echo ruines ». Il apparaît,
+   recule si tu t'approches, puis lance ses dalles (cercles gris en ligne vers toi, puis dalles de pierre) ; 1,5 s
+   après, les mêmes dalles en bleu pâle au même endroit (une silhouette bleue y attend).
+3. Son disque : il rebondit 3 fois sur les murs. Avec la Bourrasque (sort de vent), lance-la quand le disque arrive :
+   « Renvoyé ! », il repart vers l'Écho et le frappe fort.
+4. Ses statues (3, autour de lui) : chacune se brise en 3 coups. Tant qu'il en reste, ses dalles partent aussi d'elles.
+   Avec une arme de foudre : frappe une statue, un éclair saute vers les autres et vers lui.
+5. Enlève-lui la moitié de sa vie : « L'Écho des Ruines s'énerve ! », « Double écho ! » (deux échos par attaque) ;
+   frappe-le très vite : « Caché ! », il prend la place d'une statue.
+6. Une partie : à la fin des Ruines, la porte dit « Le boss — Qui garde la sortie ? » ; c'est l'un ou l'autre des deux
+   boss (plusieurs parties pour voir les deux).
+7. Le **panneau en bois** du hub montre la mise à jour n° 41.
+
+## Étape 252 : la Dame aux Cierges, second boss de la Crypte (10/12/2026)
+
+**Ce qu'on a fait**
+- **La Dame aux Cierges** : quand elle arrive, la salle s'assombrit. Six grands cierges font des cercles de lumière
+  au sol ; dans le noir, le héros reçoit le malus **Ténèbres** (des dégâts tant qu'il y reste).
+- Ses attaques : **Souffle glacé** (il éteint les cierges), **Pluie de cire** (des flaques qui collent aux pieds),
+  **Danse des flammes** (elle file de cierge en cierge en flamme, avec une traînée de feu), **Coup de chandelier**.
+- **Énervée** : tous les cierges s'éteignent ; il ne reste que sa lueur autour d'elle.
+- **Synergies** : le feu rallume un cierge ; l'eau éteint sa cire et ses flammes, et la sonne si elle danse.
+- **Coop** : un boss peut maintenant envoyer aux téléphones un petit nombre qui résume son état (`etat_special()` /
+  `recevoir_etat_special()`) : ici, quels cierges sont allumés.
+
+**Notions apprises**
+- **Assombrir une scène** : la lumière d'une scène 3D vient du soleil (`DirectionalLight3D.light_energy`) et de
+  l'environnement (`Environment.ambient_light_energy`). On les baisse avec un `Tween`, après avoir noté leur valeur
+  d'avant (`set_meta`) pour pouvoir la remettre.
+- **Une lumière ponctuelle** (`OmniLight3D`) éclaire autour d'elle, comme une bougie (`omni_range` = sa portée).
+- **Ranger plusieurs vrai/faux dans un seul nombre** (« bits ») : le cierge n° 3 allumé = le bit 3 vaut 1
+  (`code |= 1 << 3`) ; pour le relire : `(code & (1 << 3)) != 0`. Pratique pour envoyer beaucoup d'informations en
+  une seule valeur sur le réseau.
+- **Écouter un signal** : `statuts.statut_applique.connect(...)` : la Dame est prévenue chaque fois qu'un statut lui
+  est posé (une Brûlure = un coup de feu, Mouillé = de l'eau).
+- **Passer à travers quelqu'un** : `add_collision_exception_with(corps)` fait que deux corps ne se bloquent plus
+  (pendant la danse), `remove_collision_exception_with()` remet tout comme avant.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull** (nouvelles classes : `DameCierges`, `CiergeDame`, `CireAuSol`, `ObscuriteSalle`),
+   puis le rouvrir. Il importera la nouvelle texture `mage_cierges_texture.png` : committer le `.import` s'il change.
+2. Salle d'essai : menu des outils > « Dame cierges ». La salle devient sombre, six cierges s'allument en cercle.
+   Sors des cercles : un carré violet « Ténèbres » apparaît à droite de ta barre de vie, et tu perds de la vie.
+3. Approche-toi : son Souffle glacé (cône bleu) éteint les cierges devant elle (petite fumée).
+4. Pluie de cire : des cercles pâles au sol, des gouttes tombent du plafond ; marche dans une flaque : tu es ralenti
+   (carré « Cire collante »).
+5. Danse des flammes : elle disparaît dans une grande flamme, file de cierge en cierge (ils se rallument) en laissant
+   une traînée de feu (Brûlures si tu marches dedans).
+6. Avec un coup de feu (Tourbillon de feu...) : « Rallumé ! » sur un cierge éteint. Avec de l'eau pendant sa danse :
+   « Éteinte ! », elle est sonnée et ses flammes disparaissent en vapeur.
+7. Enlève-lui la moitié de sa vie : tous les cierges s'éteignent, un cercle bleu pâle l'entoure : c'est la seule
+   lumière. À sa mort, la lumière revient.
+8. Une partie : à la fin de la Crypte, c'est le Vampire OU la Dame (plusieurs parties pour voir les deux). Le panneau
+   du hub montre la mise à jour n° 42.
+
+## Étape 253 : la Valseuse de givre, second boss du Glacier (10/12/2026)
+
+**Ce qu'on a fait**
+- **La Valseuse de givre** : une patineuse de glace, qui alterne au hasard avec le Loup-garou à la fin du Glacier.
+- Ses attaques : **Arabesque** (elle patine un grand 8 et laisse des murs de glace), **Verglas** (des plaques où
+  l'on glisse), **Pluie de stalactites**, **Galerie des glaces** (des miroirs où rebondissent ses éclats ; chaque
+  miroir brisé la fait tomber), **Pirouette** de près.
+- **Énervée** : le **blizzard** souffle et pousse le héros (une flèche annonce d'où vient le vent).
+- **Synergies** : le feu fait fondre sa glace autour du héros ; le vent la fait tomber quand elle patine.
+- Nouveau réglage des statuts : **l'adhérence** (`Statut.adherence`). En dessous de 1, le héros glisse : il met du
+  temps à démarrer et à s'arrêter. Le malus **Verglas** l'utilise ; un futur sol glissant pourra le réutiliser.
+
+**Notions apprises**
+- **L'inertie (glisser)** : au lieu de donner tout de suite au héros la vitesse voulue, on la fait approcher peu à
+  peu avec `move_toward(voulue, pas)` : `pas` = accélération × délai d'une image. Plus `pas` est petit, plus on
+  glisse.
+- **Un chemin en forme de 8** (une « lemniscate ») : `x = A × sin(t)` et `z = B × sin(2t)`. Quand `t` va de 0 à
+  2π (`TAU`), le point dessine un 8 complet. Pour avancer à vitesse constante, on avance `t` d'un pas = distance /
+  longueur de la dérivée.
+- **Créer un mur en code** : un `StaticBody3D` avec une `CollisionShape3D` (une `BoxShape3D`) bloque les corps.
+  `add_collision_exception_with()` laisse passer un corps précis (la Valseuse traverse ses propres murs).
+- **Un projectile qui rebondit** : il vise d'abord un miroir ; arrivé tout près, il change de direction vers le
+  héros le plus proche et remet sa distance parcourue à 0.
+- **Ranger plusieurs informations dans un nombre (bits)** : la phase du blizzard (2 bits), sa direction (2 bits) et
+  « elle patine » (1 bit) partent en un seul nombre vers les téléphones.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull** (nouvelles classes : `ValseuseGivre`, `MurGlace`, `PlaqueVerglas`,
+   `StalactiteGivre`, `BlizzardValseuse`, `MiroirGivre`, `EclatGivre`), puis le rouvrir. Il importera la nouvelle
+   texture `voleur_givre_texture.png` : committer le `.import` s'il change.
+2. Salle d'essai : menu des outils > « Valseuse Givre ». Une patineuse blanche et bleue arrive.
+3. Arabesque : elle file au centre puis patine en grand 8 ; des murs de glace se dressent derrière elle. Frappe un
+   mur 3 fois : il se fend puis se brise.
+4. Verglas : des cercles bleus au sol, puis des plaques de glace. Marche dessus : tu glisses (carré « Verglas » à
+   droite de ta barre de vie), tu as du mal à t'arrêter.
+5. Stalactites : des ombres au sol, un pic tremble au-dessus puis tombe.
+6. Galerie des glaces : 3 miroirs sortent du sol ; ses éclats foncent vers un miroir, brillent, puis repartent vers
+   toi. Brise un miroir (3 coups) : « Reflet brisé ! », elle tombe, sonnée.
+7. Avec un coup de feu sur elle : « Fondu ! », les murs et le verglas près de toi fondent. Avec un coup de vent
+   pendant son arabesque : « Déséquilibrée ! », elle tombe.
+8. Enlève-lui la moitié de sa vie : « Le blizzard se lève ! ». Une flèche « Blizzard → » annonce le vent, puis la
+   neige file et te pousse.
+9. Une partie : à la fin du Glacier, c'est le Loup-garou OU la Valseuse (plusieurs parties pour voir les deux). Le
+   panneau du hub montre la mise à jour n° 43.
+
+## Étape 254 : le Serpent des braises, second boss du Volcan (11/12/2026)
+
+**Ce qu'on a fait**
+- **Le Serpent des braises** : un long serpent de roche et de lave, qui alterne au hasard avec le Roi des cendres à
+  la fin du Volcan. Les quatre mondes ont maintenant chacun **deux boss**.
+- Sa **tête** prend double dégâts ; son **corps** (10 anneaux) en prend moitié moins, et brûle au contact.
+- Ses attaques : **Plongeon** (il nage sous la lave et jaillit sous le héros), **Anneau de feu** (il s'enroule autour
+  du héros, puis l'intérieur s'embrase), **Crachats de magma** (des mares de lave), **Morsure** de près.
+- **Énervé**, il **se divise** : l'arrière de son corps devient un **Serpenteau**.
+- **Synergies** : l'**eau** durcit la lave (il se cogne s'il jaillit d'une mare durcie) ; la **foudre** court le
+  long de tous ses anneaux.
+- Les coups du joueur peuvent maintenant toucher des **effets au sol** (groupe `frappables_au_sol`) : les murs de
+  glace de la Valseuse et les mares du Serpent.
+
+**Notions apprises**
+- **Un corps qui suit comme un train** : la tête note ses positions (une « trace ») ; chaque anneau est posé sur
+  cette trace, à 1 m du précédent, en mesurant la distance LE LONG de la trace. Les anneaux passent donc exactement
+  par où la tête est passée, même dans les virages.
+- **Plonger sous le sol** : la tête ne s'enfonce pas vraiment (sa collision reste au sol) ; on note une trace SOUS le
+  sol, et seuls son dessin et ses anneaux descendent. Un anneau plus bas que le sol est caché et ne peut être touché.
+- **Les exceptions de collision** : `add_collision_exception_with(corps)` laisse deux corps se traverser (le héros
+  et les anneaux, la tête et son propre corps).
+- **Des fonctions `static`** partagées par deux classes (le boss et le Serpenteau) : `CorpsSerpent.accepter_coup()`,
+  `faire_courir_la_foudre()`... écrites une seule fois.
+- **Ranger plusieurs informations dans un nombre (bits)** : un anneau envoie aux téléphones « sous terre » (1 bit),
+  « du Serpenteau » (1 bit) et sa taille (4 bits) en un seul nombre.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull** (nouvelles classes : `SerpentBraises`, `AnneauSerpent`, `CorpsSerpent`,
+   `SerpenteauBraises`, `MareSerpent`), puis le rouvrir.
+2. Salle d'essai : menu des outils > « Serpent Braises ». Une tête ronde à cornes arrive, suivie de 10 anneaux.
+3. Frappe la tête : gros chiffres. Frappe le corps : chiffres plus petits. Marche dans le corps : tu brûles ; roule
+   à travers : rien.
+4. Plongeon : il pique du nez et disparaît dans une mare ; un cercle bouillonne sous toi : écarte-toi, il jaillit !
+   Marche dans une mare de lave : Brûlures.
+5. Anneau de feu : « Anneau de feu ! », il tourne autour de toi et le cercle se remplit : sors avant qu'il se
+   referme (ou roule par-dessus son corps).
+6. Crachats : il se dresse et crache 3 boules qui retombent en mares.
+7. Avec un coup d'eau sur une mare : « Durcie ! », elle devient noire. S'il jaillit dessus : « Il se cogne ! », il est
+   sonné. Avec un coup de foudre : un éclair court le long de ses anneaux, « Court-circuit ! ».
+8. Enlève-lui la moitié de sa vie : « Il se divise ! », un Serpenteau part de l'arrière de son corps.
+9. Une partie : à la fin du Volcan, c'est le Roi des cendres OU le Serpent (plusieurs parties pour voir les deux). Le
+   panneau du hub montre la mise à jour n° 44.
+
+## Étape 255 : réglages de Kirin, Vent arrière, Sangsue, Tempête de fuego et des boss (11/12/2026)
+
+**Ce qu'on a fait**
+- 🐉 **Kirin** en deux temps : le nuage se **charge** (pas de pluie ; un éclair toutes les 5 orbes), puis, **plein**,
+  il **pleut** 35 s (50 s avec Kirin 2) en soignant et en foudroyant toutes les 5 s.
+- 💨 **Vent arrière** : 1 cumul tous les 5 ennemis déplacés.
+- 🩸 **Sangsue** : plus de soin quand une brûlure fait ses dégâts, ni quand une zone au sol pose un malus.
+- 🌪 **Tempête de fuego** : −20 % de dégâts, et 10 s avant que le même ennemi puisse en refaire naître une.
+- 🔥💨 **Vents ardents** : la 1re fois, la carte Tempête de fuego est proposée seule (Njord le faisait déjà avec
+  Typhon mystique).
+- **Boss de monde** : +20 % de vie.
+
+**Notions apprises**
+- **Un état de plus dans une « machine à états »** : le nuage avait PRET / FORMATION / DISSIPATION / ATTENTE ; on
+  ajoute PLUIE. Chaque état dit ce que le nuage fait à chaque image (`match etat`), et on passe de l'un à l'autre à
+  un moment précis (nuage plein → PLUIE ; temps écoulé → DISSIPATION).
+- **Le reste d'une division (`%`)** : `orbes % 5 == 0` est vrai à 5, 10, 15... orbes : un éclair toutes les 5 orbes.
+- **Une variable `static var`** partagée par toutes les zones : `ZoneElement.pose_en_cours` vaut vrai PENDANT qu'une
+  zone pose son élément ; la Sangsue la lit pour savoir que le malus ne vient pas d'un coup.
+- **Une « meta » avec une date** : l'ennemi note jusqu'à quand il ne peut plus déclencher la tempête
+  (`set_meta` + `Time.get_ticks_msec()`, des millisecondes).
+- **Surcharger une valeur dans une scène héritée** : `boss_ruines.tscn` hérite de `boss.tscn` (partagé par d'autres
+  boss) ; on écrit sa vie dans SA scène plutôt que de changer la scène de base.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, menu des outils : prends **Kirin**. Fais tomber des orbes d'eau (coups d'eau) : le nuage grossit
+   sans pleuvoir ; à 5, 10, 15... orbes, un éclair tombe sur l'ennemi le plus proche. À 35 : « Pluie de Kirin », il
+   pleut, le nuage affiche les secondes qui restent (35), soin toutes les 2 s, gros éclair bleu toutes les 5 s.
+   Avec Kirin 2 : 50 orbes, 50 s.
+2. **Vent arrière** : repousse des ennemis : le carré « Vent arrière » n'apparaît qu'au 5e ennemi déplacé.
+3. **Sangsue** (objet) : un coup de feu → +1 PV ; la brûlure qui tique ensuite ne soigne plus ; marcher les ennemis
+   dans une zone de feu ne soigne pas.
+4. **Tempête de fuego** : 10 Brûlures sur un ennemi puis un coup de vent : tornade. Remets-lui 10 Brûlures et frappe
+   de vent tout de suite : pas de tornade (ses Brûlures restent) ; 10 s plus tard, ça marche.
+5. Une partie avec Feu 7 + Vent 7 : en choisissant **Vents ardents** la 1re fois, une seule carte : Tempête de fuego.
+6. Un boss de monde (menu des outils) : sa barre de vie est 20 % plus longue (ex. Roi des cendres 8 064 PV).
+7. Le panneau du hub montre la mise à jour n° 45.
+
+## Étape 256 : une cérémonie plus longue et pleine de suspense (11/12/2026)
+
+**Ce qu'on a fait**
+- La cérémonie des meilleurs dure **20 s** (au lieu de 10).
+- **Suspense** : pour chaque prix, les pseudos **défilent** comme une machine à sous, de plus en plus lentement,
+  puis le gagnant tombe et son chiffre monte. Avant le MVP : « **Et le MVP est...** », le titre bat comme un cœur, les
+  **projecteurs cherchent** dans le noir puis se posent sur le podium ; à l'arrivée du héros, un éclair blanc et
+  les confettis.
+- La caméra recule : le héros du MVP est plus loin.
+- Le bouton **« Passer »** est en haut à droite dès le début ; il ne ramène au hub que ce joueur.
+
+**Notions apprises**
+- **Une frise du temps** : tout est réglé par des moments (constantes en secondes) comparés au temps écoulé ; changer
+  la mise en scène = changer ces chiffres.
+- **Ralentir un défilement** : le temps entre deux pseudos va de 0,05 s à 0,32 s avec `lerpf(rapide, lent, avancée²)`
+  (au carré : il ralentit surtout à la fin, comme une roue qui s'arrête).
+- **`tween_method`** : une animation qui appelle une fonction avec un nombre qui change (le compteur qui monte de 0
+  au score) ; `bind()` lui donne en plus l'étiquette à écrire.
+- **Orienter une lumière vers un point** : `Basis.looking_at(direction, haut)` (avec un autre « haut » si la
+  direction est presque verticale, sinon le calcul échoue).
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, menu des outils : « Cérémonie (essai) ».
+2. Trois prix arrivent l'un après l'autre : « ? », puis les noms défilent et ralentissent, puis le gagnant (le
+   panneau saute, son chiffre monte).
+3. « Et le MVP est... » : les points arrivent un à un, le titre bat ; les projecteurs se baladent sur le sol, puis
+   se posent tous sur le podium. Le héros monte en tournant (plus petit qu'avant : la caméra a reculé) ; à son
+   arrivée : son nom, un flash blanc, les confettis.
+4. Le bouton « Passer » (en haut à droite) ramène au hub tout de suite. Sans le toucher, retour au hub après 20 s.
+5. Le panneau du hub montre la mise à jour n° 46.
+
+## Étape 257 : chercher la cause des plantages (11/12/2026)
+
+**Ce qu'on a fait**
+- La vérification automatique de GitHub **traverse les 4 mondes** comme en jouant (héros invincible) : l'entrée,
+  3 salles et la salle du boss de chaque monde. À chaque salle, elle écrit une ligne « VERIF mémoire » : objets,
+  nœuds, ressources, mémoire, ennemis, et les sortes de nœuds les plus nombreuses.
+- Résultat : **pas de fuite**. Dans une salle vide, on retrouve ~520 nœuds et ~5 400 objets, du monde 1 au monde 4 ;
+  la mémoire passe de 198 à 203 Mo (les modèles des nouveaux mondes), sans monter de salle en salle.
+- Le compteur d'images (Pause > Options) a une **2e ligne** : nœuds, dessins par image, mémoire vidéo.
+- Les lumières de la Dame aux Cierges suivent l'option « Lumières des torches ».
+
+**Notions apprises**
+- **Une fuite de mémoire** : des objets créés et jamais libérés. Elle se voit comme un nombre qui **monte sans jamais
+  redescendre** quand on refait la même chose (ici : changer de salle).
+- **`Performance.get_monitor()`** : les compteurs du moteur (objets, nœuds, ressources, mémoire, dessins par image,
+  mémoire vidéo). La version publiée ne compte pas la mémoire (elle affiche 0).
+- **Un nœud orphelin** : un nœud créé mais jamais ajouté à l'arbre (ni libéré) : il reste en mémoire pour rien.
+  Ici : 0.
+- **« draw call » (dessin)** : chaque objet visible demande au moins un dessin à la carte graphique ; sur téléphone,
+  c'est souvent ce nombre qui fait ramer.
+
+**Comment tester (éditeur Godot)**
+1. Pause > Options : cocher « Images par seconde ». En haut à gauche : la ligne habituelle, puis « … nœuds · …
+   dessins · … Mo vidéo ».
+2. Changer plusieurs fois de salle : le nombre de nœuds monte pendant les combats puis redescend.
+3. Sur le téléphone, si le jeu plante : refaire la partie avec le compteur affiché, et faire une capture d'écran
+   peu avant (surtout pendant un boss).
+4. Le panneau du hub montre la mise à jour n° 47.
+
+## Étape 258 : jouer d'une seule main (11/12/2026)
+
+**Ce qu'on a fait**
+- Au doigt, un seul doigt fait tout, n'importe où sur l'écran : **glisser** pour marcher (le joystick apparaît sous
+  le doigt), **toucher** pour attaquer, **rester appuyé** pour l'attaque chargée (on peut marcher pendant qu'elle se
+  charge), **balayer** vite pour une roulade dans ce sens.
+- Les boutons Attaque et Roulade disparaissent ; Spéciale et Sort restent, à droite.
+- Une case « Contrôle à une main (tactile) » dans Pause > Options pour revenir aux anciens boutons.
+
+**Notions apprises**
+- **Reconnaître un geste** : on note où et quand le doigt se pose, puis on regarde ce qu'il fait. Il bouge peu et se
+  lève vite : un toucher. Il ne bouge pas pendant 0,25 s : un appui long. Il bouge beaucoup : un glissement. Il bouge
+  beaucoup ET se lève vite : un balayage.
+- **Un appui bref** : le jeu lit ses commandes à chaque image de physique ; un appui fait puis relâché dans la même
+  image serait invisible. On garde donc l'action appuyée 2 images de physique (`Engine.get_physics_frames()`).
+- **Une classe à l'intérieur d'une autre** (`class Geste`) : une petite fiche par doigt posé.
+- **`static var`** : une variable partagée par tout le jeu, qui garde sa valeur d'une scène à l'autre (l'aide en bas
+  de l'écran ne revient pas après le premier geste).
+- **Une case à cocher réutilisable** (`CaseOption`) : elle lit et écrit seule son réglage d'après son nom
+  (`Options.get(nom)` / `set(nom, valeur)`), sans rien ajouter dans `hud.gd`.
+
+**Comment tester (éditeur Godot)**
+1. Le plus simple : sur le téléphone (version web). Lancer une partie : l'aide « Glisse : marcher • Touche :
+   attaquer • Balaie : esquiver » est en bas de l'écran, jusqu'au premier geste.
+2. Glisser le doigt : le joystick apparaît sous le doigt et le héros marche. Un toucher court : un coup du combo.
+3. Rester appuyé sans bouger : l'attaque chargée se prépare ; glisser en gardant appuyé : le héros marche ; lâcher :
+   l'attaque chargée part.
+4. Glisser vite et lâcher aussitôt : une roulade dans ce sens.
+5. Pause > Options : décocher « Contrôle à une main (tactile) » : les boutons Attaque et Roulade reviennent, avec le
+   joystick à gauche.
+6. Le panneau du hub montre la mise à jour n° 48.
+
+## Étape 259 : des textes plus courts (11/12/2026)
+
+**Ce qu'on a fait**
+- L'annonce de la maison de monstres dit seulement « MAISON DE MONSTRES ! ».
+- Les portes montrent le nom de la salle et, dessous, l'essentiel en quelques mots (rien pour un simple combat).
+- Une cinquantaine de descriptions de cartes (plus de 150 caractères) réécrites en une ou deux phrases.
+- Les messages des personnages (Loterie, marché noir, Doxe, Frère de sang, Voyageur) et ceux du menu Pause
+  sont plus courts.
+
+**Notions apprises**
+- **Les textes sont des données** : presque tous les textes des cartes et des portes sont dans des fichiers `.tres`
+  (champ `description`), pas dans le code. On peut donc les réécrire sans toucher au moindre script.
+- **Un texte vide** : `if not texte.is_empty()` évite d'écrire une ligne vide sous le nom d'une porte.
+- **Écrire pour un joueur** : l'effet d'abord, puis les chiffres qui comptent ; le détail des règles va dans le
+  Lexique, où on a le temps de lire.
+
+**Comment tester (éditeur Godot)**
+1. Lancer une partie et finir la 1re salle : les portes montrent « Combat difficile / XP × 1,5 », « Combat doré /
+   Or × 4 », « Salle au trésor / Un objet »... et « Combat » tout seul.
+2. Bac à sable (salle d'essai) : prendre Buddy, Kirin ou Blaster dans le menu des outils, puis ouvrir Pause >
+   Améliorations : leurs textes tiennent en deux phrases.
+3. Dans une maison de monstres (rare), l'annonce rouge dit seulement « MAISON DE MONSTRES ! ».
+4. Le panneau du hub montre la mise à jour n° 49.
+
+## Étape 260 : les bonus importants au-dessus du héros (11/12/2026)
+
+**Ce qu'on a fait**
+- Substitution, Plasma (charges puis état), Supersub, Surcharge et Fouet de l'Osa s'écrivent de nouveau au-dessus
+  de la tête du héros, avec leurs cumuls (ex. « Plasma 3/5 »). Les autres restent en petits carrés.
+
+**Notions apprises**
+- **Une case à cocher dans une ressource** : `Statut.montre_sur_le_heros` (vrai/faux). Chaque fichier de statut dit
+  lui-même s'il doit être écrit : pour en ajouter un, on coche la case dans l'Inspecteur, sans toucher au code.
+- **Garder un script lisible** : l'outil `gdlint` limite un script à 20 fonctions publiques. On a remplacé
+  `facteur_vitesse()` par `produit(&"facteur_vitesse")`, qui faisait déjà le même calcul.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : menu des outils, prendre le sort Surcharge, le lancer : « Surcharge » s'écrit au-dessus du héros.
+2. Prendre la carte Blaster (Plasma) et étourdir des ennemis : « Plasma 1/5 », « 2/5 »... puis « État plasma ».
+3. Arme de jet avec la spéciale Substitution : la lancer ; « Substitution » s'écrit au-dessus du héros.
+4. Les autres bonus (ex. Célérité) restent seulement dans les petits carrés à côté de la barre de vie.
+5. Le panneau du hub montre la mise à jour n° 50.
+
+## Étape 261 : l'Écho des Ruines, plus fort et plus lisible (11/12/2026)
+
+**Ce qu'on a fait**
+- Ses dégâts sont doublés (réglage « Facteur dégâts » de sa scène : 2,4 au lieu de 1,2).
+- Les Dalles levées : toute la ligne de cercles apparaît d'un coup, en orange, avec un bord lumineux ; chaque cercle
+  se remplit ensuite à son tour, puis la dalle jaillit.
+- Pendant qu'il prépare ses dalles ou son disque, un trait clignotant au sol montre la direction (de lui, et de
+  chacune de ses statues).
+- Le disque est plus gros, laisse une traînée et a une marque au sol sous lui (plus facile à suivre vu de haut).
+- La silhouette de l'écho est plus visible, et un cercle grandit à ses pieds jusqu'au moment où l'écho rejoue.
+
+**Notions apprises**
+- **Un réglage hérité** : `facteur_degats` est défini dans `Ennemi` ; chaque scène d'ennemi peut le changer pour
+  elle seule (comme M le Maudit à 2,4).
+- **Une variable `static` partagée** (`DalleLevee._formes_bord`) : une seule forme d'anneau pour toutes les dalles de
+  même taille, au lieu d'une par dalle (moins de travail pour le téléphone).
+- **`look_at()` et l'échelle** : on tourne une bande vers le héros avec `look_at`, puis on l'allonge avec son échelle
+  en Z (sa longueur).
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : menu des outils, faire apparaître « L'Écho des Ruines ».
+2. Pendant qu'il lève le bras : un trait orange clignote au sol vers le héros ; puis toute une ligne de cercles orange
+   apparaît, qui se remplissent l'un après l'autre.
+3. Son disque : plus gros, avec une traînée bleue et une tache bleue au sol sous lui.
+4. Après chaque attaque, sa silhouette bleue reste sur place, avec un cercle qui grandit à ses pieds : quand il est
+   plein, l'écho rejoue l'attaque.
+5. Ses coups font 2 fois plus mal qu'avant. Le panneau du hub montre la mise à jour n° 51.
+
+## Étape 262 : les objets aux couleurs de leur élément (11/12/2026)
+
+**Ce qu'on a fait**
+- 23 objets avaient une couleur à eux (rose, violet, gris...). Maintenant, chaque objet prend la couleur de son
+  élément (sa « famille ») ; les objets sans élément ont le doré pâle de l'élément neutre.
+
+**Notions apprises**
+- **Une règle vérifiée par un petit programme** : un script Python a lu la famille de chaque objet, la couleur de cet
+  élément, et corrigé les 23 fichiers qui ne suivaient pas la règle (plutôt que de les ouvrir un par un).
+
+**Comment tester (éditeur Godot)**
+1. Chez la Collectionneuse, onglet Objets : les cartes de chaque sous-onglet (Feu, Eau, Vent, Foudre, Neutre) ont
+   toutes la même couleur.
+2. En partie, un coffre au trésor : la couleur de la carte dit l'élément de l'objet.
+3. Le panneau du hub montre la mise à jour n° 52.
+
+## Étape 263 : un plus bel écran pour le trésor de Midas (11/12/2026)
+
+**Ce qu'on a fait**
+- Avant : une longue liste de boutons de texte. Maintenant : un écran à lui (`interface/liste_midas.gd`) avec les
+  mêmes cartes que chez la Collectionneuse, rangées par élément sous un titre de la couleur de l'élément, et des
+  pastilles en haut (« Tous », « 🔥 Feu 5 »...) pour n'afficher qu'un élément.
+- On touche une carte pour la choisir, puis « Prendre » : en faisant défiler la liste du doigt, on ne prend plus
+  un objet par erreur.
+
+**Notions apprises**
+- **Un écran construit en code** : `ListeMidas.new()` crée tout (fond, panneau, pastilles, liste qui défile,
+  boutons) dans `_init()`, sans fichier de scène.
+- **GridContainer** : range ses enfants en colonnes (`columns = 2` sur un grand écran, 1 sur un téléphone).
+- **Un rappel qui reçoit un objet** : `montrer(..., rappel)` ; la liste appelle `rappel` avec l'objet pris, ou
+  `null` pour « Plus tard ».
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : poser un trésor de Midas (menu des outils) ou entrer dans un coffre-fort de Midas en partie.
+2. Ouvrir le coffre (E ou B) : les objets sont des cartes groupées par élément ; toucher la pastille « 💧 Eau »
+   ne montre que les objets d'eau.
+3. Toucher une carte : cadre lumineux, le bouton devient « Prendre ... ». Le toucher : l'objet est à toi.
+4. « Plus tard » (ou Échap) : la liste se ferme, le coffre reste fermé, on peut revenir.
+5. Le panneau du hub montre la mise à jour n° 53.
+
+## Étape 264 : Buddy plus solide, et des soins partagés (11/12/2026)
+
+**Ce qu'on a fait**
+- Le 3e niveau de Buddy (2e évolution : géant, aura, Écrasement) arrive au niveau neutre **28** au lieu de 21
+  (un seul chiffre à changer dans `donnees/bonus/buddy.tres` : `paliers`).
+- Ses PV : la part des PV max du héros grandit de **10 % à chaque niveau** (10 %, puis 20 % ou 35 % s'il a évolué,
+  puis 30 % ou 45 %). Nouveau réglage `part_vie_en_plus_par_niveau` et petite fonction `part_de_vie()`.
+- Nouvelle carte neutre **💚 Soins partagés** (il faut avoir Buddy) : à chaque soin du héros, Buddy reçoit 25 %
+  de ce soin.
+
+**Notions apprises**
+- **Un crochet déjà prêt** : `Joueur.soigner()` appelle `quand_soigne()` sur chaque objet du joueur. La nouvelle
+  carte n'a qu'à remplir ce crochet (3 lignes) : aucune autre partie du jeu n'a changé.
+- **Prérequis dans les données** : `bonus_requis = buddy.tres` dans la fiche de la carte suffit pour qu'elle ne
+  sorte qu'une fois Buddy pris.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : prendre la carte « Buddy ! » (menu des outils), puis « Soins partagés ».
+2. Se faire un peu toucher, puis se soigner (orbe d'eau, Fouet de l'Osa...) : « +N PV » en vert au-dessus de Buddy.
+3. Monter le niveau neutre à 14 : la barre de vie de Buddy est plus longue qu'avant (35 % de tes PV max s'il évolue).
+4. Il ne devient géant qu'au niveau neutre 28.
+5. Le panneau du hub montre la mise à jour n° 54.
+
+## Étape 265 : Buddy en grenouille avec la tenue Ninja (11/12/2026)
+
+**Ce qu'on a fait**
+- 3 nouveaux modèles 3D : une grenouille **verte** toute simple, une **orange** avec un shuriken dans le dos, une
+  **rouge** avec une écharpe bleue et 2 katanas croisés dans le dos (`modeles/creatures/grenouille_*.glb`).
+- Avec la tenue 🌑 Ninja de l'ombre, Buddy prend la grenouille de son niveau : verte (niveau 1), orange (niveau
+  neutre 14), rouge (niveau neutre 28). Elle remplace le modèle de son évolution ; ses pouvoirs ne changent pas.
+- Correction (avant cette étape) : `trait` est un mot réservé de Godot 4.7 ; deux scripts l'utilisaient comme nom
+  de variable (Écho des Ruines, liste de Midas) et ne se chargeaient plus. Renommés.
+
+**Notions apprises**
+- **Un modèle fait par un programme** : `outils/modeles/construire_grenouilles.py` reprend le squelette et les
+  animations du chevalier, enlève ses formes, et pose à la place des formes simples (sphères étirées, tubes,
+  disques). Chaque forme est « collée » à un os (la tête à l'os `head`, la main à `hand.l`...) : quand l'os bouge
+  dans une animation, la forme suit. C'est le **skinning** (poids des os sur chaque point).
+- **Une donnée dans la tenue** : la liste `modeles_buddy` de la fiche de la tenue Ninja suffit ; une autre tenue
+  pourrait un jour changer Buddy autrement, sans toucher au code.
+- **Le fichier `.import`** : Godot en crée un pour chaque modèle ; il est déjà écrit pour les grenouilles.
+
+**Comment tester (éditeur Godot)**
+1. Fermer Godot, faire le Pull, rouvrir Godot (nouvelles classes) : il importe les 3 grenouilles.
+2. Au hub, chez Zango le Dozo, onglet Sapologie : choisir 🌑 Ninja de l'ombre.
+3. Salle d'essai : se donner Buddy (menu des outils) : c'est une petite grenouille verte qui court et frappe.
+4. Monter le niveau neutre à 14 (cartes neutres) : elle devient orange, avec un shuriken dans le dos ; choisir une
+   évolution : elle reste orange (les pouvoirs de l'évolution marchent).
+5. Monter le niveau neutre à 28 : grenouille rouge géante, écharpe bleue et 2 katanas, avec l'aura.
+6. Reprendre une autre tenue : Buddy redevient le petit chevalier (à la partie suivante).
+7. Le panneau du hub montre la mise à jour n° 55.
+
+## Étape 266 : trois petits réglages (11/12/2026)
+
+**Ce qu'on a fait**
+- Les cartes Vigueur, Puissance, Agilité, Concentration et Peau dure ne disent plus « Cumulable : tu peux le reprendre
+  autant de fois que tu veux » (textes plus courts).
+- Buddy a 20 % de PV de base en plus : 96, 144 et 192 selon son niveau (au lieu de 80, 120 et 160).
+- L'Écho des Ruines fait de nouveau 2 fois moins de dégâts (réglage « Facteur dégâts » de sa scène : 1,2).
+
+**Notions apprises**
+- **Des réglages dans les données** : aucun de ces changements ne touche au code ; seulement des nombres et des
+  textes dans des fichiers `.tres` / `.tscn` (ce qu'on voit dans l'Inspecteur de Godot).
+
+**Comment tester (éditeur Godot)**
+1. En partie, choisir l'élément neutre ⭐ : la carte Vigueur s'arrête à « (et 15 PV soignés tout de suite) ».
+2. Salle d'essai : se donner Buddy : sa barre affiche 96 PV de base (plus sa part de tes PV max).
+3. Faire apparaître l'Écho des Ruines : ses coups font 2 fois moins mal qu'à la mise à jour n° 51.
+
+## Étape 267 : Buddy arrive APRÈS le héros (11/12/2026)
+
+**Le problème**
+Buddy suit le héros, mais il ne fait pas partie de la salle (il est rangé sous le héros, en `top_level`). Au
+changement de salle, l'ancienne salle disparaît et la nouvelle est construite au même endroit du monde 3D. Le héros
+est posé tout de suite à l'entrée ; Buddy, lui, attendait 0,3 s à sa place d'avant… qui, dans la nouvelle salle,
+tombe souvent près des portes. Quand l'écran se rallumait vite, on le voyait donc dans la salle avant le héros,
+puis il sautait à côté de lui.
+
+**Ce qu'on a fait**
+- Nouveau petit script `acteurs/allies/arrivee_buddy.gd` (`ArriveeBuddy`) : dès que la salle change, Buddy est
+  caché (`visible = false`, lui et tout ce qu'il porte) ;
+- il attend tant que la partie dit `changement_en_cours` (fondu au noir, construction, préparation des dessins) ;
+- puis il réapparaît à côté du héros, avec son cercle doré, au moment où l'écran se rallume.
+- Revenu d'un K.O. pendant un changement de salle : il ne réapparaît plus deux fois.
+
+**Notions apprises**
+- **`visible` d'un nœud 3D** : le mettre à `false` cache aussi tous ses enfants (modèle, barre de vie, nom).
+- **Lire une variable d'un autre script sans le connaître** : `partie.get(&"changement_en_cours")` demande la
+  valeur par son nom (ici, la partie est trouvée par son groupe `partie`).
+
+**Comment tester (éditeur Godot)**
+1. Lancer une partie, prendre la carte Buddy (élément neutre ⭐, niveau 7).
+2. Finir une salle et passer une porte en regardant bien l'écran qui se rallume.
+3. Attendu : le héros est seul à l'entrée, puis Buddy apparaît à côté de lui (cercle doré). Il n'est plus jamais
+   vu près des portes de la nouvelle salle.
+4. Le panneau du hub montre la mise à jour n° 57.
+
+## Étape 268 : la Dame aux Cierges sans chute d'images (11/12/2026)
+
+**Le problème**
+Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
+1. **Trop de vraies lampes** : chaque cierge avait sa lampe (`OmniLight3D`), en plus des 4 torches du décor, du
+   chandelier de la Dame et de sa flamme : jusqu'à 12 lampes. La carte graphique calcule, pour CHAQUE point du sol,
+   l'effet de chaque lampe proche (8 au plus par objet) : c'est le plus cher.
+2. **Des formes fabriquées à chaque flamme** : chaque flamme de la traînée (une tous les 1,1 m, une douzaine par
+   seconde pendant la Danse) fabriquait 2 disques et une flaque tout neufs.
+3. **Des matériaux retouchés à chaque image** : chaque flamme (une trentaine) et chaque cierge changeaient la
+   transparence de leurs matériaux 60 fois par seconde, même quand rien ne changeait.
+
+**Ce qu'on a fait**
+- Seuls les **2 cierges allumés les plus proches du héros** gardent leur vraie lampe (choix refait 3 fois par
+  seconde, la lampe s'allume et s'éteint en douceur). Les autres gardent leur cercle de lumière au sol.
+- Les disques des frappes au sol (`FrappeAuSol`, utilisés par tous les boss qui frappent le sol) et les flaques de
+  cire sont **partagés** : une seule forme par taille, pour toutes.
+- Un matériau n'est plus retouché que s'il change vraiment (fondu de la fin, cierge qui s'allume ou s'éteint).
+- La traînée de feu pose une flamme tous les **1,5 m** (au lieu de 1,1) : les flammes se touchent encore.
+
+**Notions apprises**
+- **Le coût d'une lampe** : une vraie lumière coûte pour tout ce qu'elle éclaire, à chaque image. Un cercle lumineux
+  peint au sol (un matériau « unshaded », sans calcul de lumière) donne presque le même effet pour presque rien.
+- **Partager une ressource** : une forme (`Mesh`) peut servir à des centaines de nœuds `MeshInstance3D` à la fois ; on
+  la garde dans une variable `static` (une seule pour toute la classe), rangée dans un dictionnaire par taille.
+- **Ne rien faire quand rien ne change** : tester avant d'écrire (`if reste < FONDU:`) évite du travail à chaque image.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai (bac à sable) : menu des outils, faire apparaître **La Dame aux Cierges**.
+2. Se promener entre les cierges : la lumière suit le héros (les 2 cierges les plus proches éclairent le héros et le
+   sol autour ; les autres ont leur cercle au sol, toujours bien visible). Les Ténèbres marchent comme avant.
+3. Attendre sa **Danse des flammes** : la traînée de feu est continue, et le jeu ne ralentit plus.
+4. En haut de l'écran, la ligne des IPS (images par seconde) doit rester stable pendant tout le combat.
+5. Le panneau du hub montre la mise à jour n° 58.
+
+## Étape 269 : l'objet Talisman étoilé (11/12/2026)
+
+**Ce qu'on a fait**
+- Nouvel objet NEUTRE 🌟 **Talisman étoilé** (`donnees/objets/talisman_etoile.tres`) : tes coups font **+1 % de
+  dégâts par niveau neutre** ⭐ (niveau 20 = +20 %).
+- Son script `systemes/objets/objet_degats_niveau_neutre.gd` (`ObjetDegatsNiveauNeutre`) remplace le crochet
+  `modifier_coup` : le joueur l'appelle pour CHAQUE coup (épée, sort, projectile), juste avant qu'il parte.
+- Il est dans les trésors, les boutiques (Shopper, Doxe) et chez la Collectionneuse (35 Essence, dès le départ),
+  et a son entrée dans le Lexique.
+
+**Notions apprises**
+- **Un crochet** (« hook ») : une fonction vide de la classe de base (`Objet.modifier_coup`) que chaque objet peut
+  remplacer. Le joueur appelle la fonction de tous ses objets sans savoir ce qu'ils font.
+- **Calculer au moment voulu** : le bonus n'est pas stocké, il est recalculé à chaque coup avec
+  `Bonus.niveau_neutre(joueur)` : il suit donc tout seul les cartes neutres prises plus tard.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : menu des outils, prendre l'objet **Talisman étoilé**, puis quelques cartes neutres (Vigueur...).
+2. Frapper le mannequin : sans carte neutre, les dégâts ne changent pas ; avec 10 cartes neutres, +10 %.
+3. Hub : la Collectionneuse le propose (onglet Objets, Neutre) pour 35 Essence.
+4. Le panneau du hub montre la mise à jour n° 59.
+
+## Étape 270 : la carte Complicité (11/12/2026)
+
+**Ce qu'on a fait**
+- Nouvelle carte NEUTRE ⚔ **Complicité** (`donnees/bonus/complicite.tres`) : Buddy gagne **+0,5 % d'attaque par
+  niveau neutre** ⭐ du héros. Elle n'est proposée qu'à partir du **niveau neutre 25**, et seulement si on a Buddy
+  (deux prérequis écrits dans la fiche : `niveau_neutre_requis = 25`, `bonus_requis` = la carte Buddy).
+- Son script `systemes/objets/amelioration_force_buddy.gd` (`AmeliorationForceBuddy`) a une fonction `static`
+  `facteur(joueur)` ; Buddy la multiplie dans `facteur_degats()` (ses coups, ses sorts, ses pouvoirs).
+- Entrée du Lexique ajoutée. (Une carte de montée de niveau ne passe pas par la Collectionneuse.)
+
+**Notions apprises**
+- **Les prérequis dans les données** : on ne code pas « niveau 25 » dans le script ; c'est un réglage de la fiche
+  `.tres`, vérifié pour toutes les cartes par `Bonus.prerequis_remplis()`.
+- **Un fichier presque plein** : `buddy.gd` est à 999 lignes (la limite est 1000). Au lieu d'ajouter une fonction, on
+  a seulement allongé une ligne existante, et le calcul vit dans le script de la carte.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : menu des outils, prendre « Buddy ! », puis des cartes neutres jusqu'au niveau neutre 25.
+2. Avant 25, la carte Complicité n'est jamais proposée ; à partir de 25, elle peut sortir (ou la prendre dans le menu).
+3. Comparer les chiffres de dégâts de Buddy sur le mannequin avant/après : au niveau neutre 30, +15 %.
+4. Le panneau du hub montre la mise à jour n° 60.
+
+## Étape 271 : l'objet Sablier complice (11/12/2026)
+
+**Ce qu'on a fait**
+- Nouvel objet NEUTRE ⌛ **Sablier complice** (`donnees/objets/sablier_complice.tres`) : les bonus des **sorts
+  neutres** (Fouet de l'Osa, sur toi et sur Buddy) et des **sorts de Buddy** durent **50 % plus longtemps**.
+- Son script `systemes/objets/objet_duree_bonus_sorts.gd` (`ObjetDureeBonusSorts`) donne, avec une fonction `static`,
+  le temps à ajouter ; le lanceur de sorts du joueur (`LanceurSort`) et les pouvoirs de Buddy (`PouvoirsBuddy`) le
+  passent à `Statuts.appliquer(..., duree_en_plus)`, un réglage qui existait déjà.
+- Trésors, boutiques, Collectionneuse (35 Essence, dès le départ), Lexique.
+
+**Notions apprises**
+- **Les paramètres par défaut** : `appliquer(statut, source, element = null, nombre_cumuls = 1, duree_en_plus = 0.0)`.
+  Pour donner le 5e, il faut aussi écrire les 3e et 4e (`null, 1`), même s'ils gardent leur valeur habituelle.
+- **Un sort « neutre »** : un sort sans élément (`element_du_sort()` renvoie `null`).
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : choisir le sort **Fouet de l'Osa** chez le maître d'armes (ou dans le menu des outils).
+2. Le lancer : le carré du bonus (à droite de ta barre de vie) dure 7 s.
+3. Prendre l'objet **Sablier complice** dans le menu des outils, relancer le sort : 10,5 s, pour toi et pour Buddy.
+4. Avec Buddy évolué en Agilité (il lance aussi le Fouet), son bonus dure aussi 50 % de plus.
+5. Le panneau du hub montre la mise à jour n° 61.
+
+## Étape 272 : le Voyageur D.D présenté comme le trésor de Midas (11/12/2026)
+
+**Ce qu'on a fait**
+- Le Voyageur D.D n'utilise plus une boîte de dialogue avec une longue liste de boutons : il ouvre une
+  **ListeVoyageur** (`interface/liste_voyageur.gd`), la même présentation que le trésor de Midas : cartes rangées par
+  élément, pastilles en haut pour filtrer, objets encore mystérieux à part, à la fin (« 🗝 Mystères »).
+- Toucher une carte **retire** l'objet (cadre lumineux, « ✖ RETIRÉ ») ; la toucher encore le **remet**. Sous le
+  titre : « Retirés : n / 5 ». Bouton « Terminé » (ou Échap) pour fermer.
+- `ListeMidas` a reçu deux petits « crochets » (`_avant_dans_la_liste`, `_texte_du_sous_titre`) pour que
+  `ListeVoyageur` puisse changer l'ordre et le texte sans recopier le reste.
+
+**Notions apprises**
+- **L'héritage pour réutiliser un écran** : `class_name ListeVoyageur extends ListeMidas`. La classe fille garde tout
+  (panneau, pastilles, défilement) et ne **remplace** que quelques fonctions (`_creer_carte`, `_famille_de`...).
+  Dans une fonction remplacée, `super(...)` appelle la version de la classe mère.
+- **Un écran fait en code** : `ListeVoyageur.new()` puis `add_child()` : pas besoin de scène `.tscn`.
+
+**Comment tester (éditeur Godot)**
+1. Lancer le jeu (hub), aller voir le **Voyageur D.D** (sac à dos), appuyer sur E (ou B).
+2. Une grande liste s'ouvre, comme celle du coffre de Midas : objets rangés par élément, pastilles en haut.
+3. Toucher un objet : il passe en « ✖ RETIRÉ » avec un cadre lumineux, le compte devient « Retirés : 1 / 5 ».
+4. Le toucher encore : il est remis. Au 6e objet : message « remets-en un d'abord ».
+5. Un objet « 🗝 ??? » (exploit pas réussi) ne peut pas être retiré.
+6. « Terminé » ferme la liste ; la sélection est gardée (rouvrir pour vérifier).
+7. Le panneau du hub montre la mise à jour n° 62.
+
+## Étape 273 : un jeu plus fluide (11/12/2026)
+
+**Ce qu'on a fait**
+- **Roue de la Loterie** : avant, chaque part, chaque séparation et chaque texte (avec son contour) était un objet
+  dessiné à part (une cinquantaine de « dessins »). Maintenant la face de la roue est **une seule image**, peinte une
+  fois au début (`FaceRoue`), et les 14 ampoules sont 2 groupes (`MultiMeshInstance3D`).
+- **Retour de Buddy** : après un K.O., le jeu recréait tout son modèle 3D (chargement + copie des matériaux), d'où
+  l'à-coup de 150 ms au « Buddy est de retour ! ». Maintenant il **relève le même modèle** (`ModeleAnime.ranimer`).
+- **Épée de Damoclès** : chaque épée fabriquait 10 formes et 5 matériaux. Maintenant les formes sont faites **une
+  seule fois** et partagées par toutes les épées (6 dessins au lieu de 10).
+- **Beaucoup d'effets en même temps** : au plus **14 effets de sort** à l'écran ; au-delà, l'effet en plus n'est pas
+  montré (les dégâts, eux, sont toujours faits). Le flash, l'onde et la lueur des effets partagent leurs formes.
+- **Ombres** : les particules et les textes 3D ne font plus d'ombre ; au hub, les ombres s'arrêtent à 40 m
+  (comme en partie).
+
+**Notions apprises**
+- **Un « dessin » (draw call)** : chaque objet visible demande au processeur graphique un travail à part. Sur
+  téléphone, c'est souvent le nombre de dessins qui ralentit, plus que la taille des objets. Le compteur d'images
+  affiche ce nombre (« dessins »).
+- **Peindre une image une seule fois** : un `SubViewport` en mode `UPDATE_ONCE` dessine son contenu (ici avec
+  `_draw()`, des polygones et du texte) puis garde le résultat comme une texture, qu'on colle sur un disque.
+- **MultiMesh** : beaucoup de copies d'une même forme en un seul dessin.
+- **`static var`** : une variable partagée par toutes les instances d'un script (les formes de l'épée).
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull**, puis le rouvrir (nouvelle classe `FaceRoue`).
+2. Afficher le compteur d'images (s'il n'est pas affiché : menu Pause > Options).
+3. **Loterie** : en partie, aller jusqu'à la salle de la Loterie (dernière porte avant le boss) ; la roue doit
+   montrer les mêmes parts, emojis et noms qu'avant, les ampoules clignoter, et la roue tourner. Comparer les
+   « dessins » et les images par seconde avec la photo d'avant (23 images/s, 366 dessins).
+4. **Buddy** : avec Buddy, le laisser tomber K.O. ; à son retour, il se relève sans figer le jeu.
+5. **Damoclès** : prendre l'Épée de Damoclès (salle d'essai, menu des outils) : les épées tombent comme avant.
+6. **Effets** : dans la salle d'essai, lancer beaucoup de sorts sur un groupe d'ennemis : le jeu doit moins ramer.
+7. Le panneau du hub montre la mise à jour n° 63.
+
+## Étape 274 : réglages (11/12/2026)
+
+**Ce qu'on a fait**
+- **Moins de salles** : le Glacier (monde 2) passe de 11 à **10 salles**, la Crypte (monde 3) de 11 à **9 salles**
+  (`nombre_salles` dans `donnees/mondes/glacier.tres` et `crypte.tres`).
+- **Substitution** : quand elle évite un coup, le héros **récupère 10 PV** (nouveau réglage « Soin Substitution »
+  de l'attaque, dans `donnees/armes/jet/substitution.tres`).
+- **Blaster** : le rayon fait les **mêmes dégâts** sur un boss que sur un autre ennemi (« Facteur Degats Boss » = 1).
+  Un boss étourdi donne toujours 2 charges.
+- **Buddy** : à son **dernier niveau** (niveau 3, niveau neutre 28), il gagne **90 %** des PV max du héros (45 %
+  avant s'il avait évolué).
+
+**Notions apprises**
+- **Un réglage dans les données** : plutôt qu'écrire « 10 » dans le code, on ajoute une variable exportée
+  (`soin_substitution`) à l'attaque. On peut ensuite la changer dans l'Inspecteur de Godot, sans toucher au code.
+- **`maxf(a, b)`** : garde le plus grand des deux nombres (Buddy n'a jamais moins de 90 % à son dernier niveau).
+
+**Comment tester (éditeur Godot)**
+1. **Substitution** : chez le maître d'armes, arme de jet, spéciale « Substitution ». En partie (ou salle d'essai),
+   perdre quelques PV, lancer la spéciale et se faire frapper : bûche, réapparition derrière l'ennemi et un
+   chiffre vert **+10** (rien si la vie est pleine).
+2. **Salles** : dans une partie, le Glacier affiche « Salle … / 10 » et la Crypte « … / 9 ».
+3. **Blaster** : salle d'essai, menu des outils, prendre Blaster, étourdir des ennemis jusqu'à 5 charges, puis
+   tirer le rayon sur un boss : 66,5 dégâts (avant : 89).
+4. **Buddy** : salle d'essai, prendre Buddy et monter le niveau neutre à 28 : sa vie doit beaucoup grandir.
+5. Le panneau du hub montre la mise à jour n° 64.
+
+## Étape 275 : l'objet Os du compagnon (11/12/2026)
+
+**Ce qu'on a fait**
+- Nouvel objet NEUTRE 🦴 **Os du compagnon** (`donnees/objets/os_du_compagnon.tres`) : tes invocations (Buddy) ont
+  **+20 %** de PV max, de dégâts, de vitesse de déplacement et de vitesse d'attaque.
+- Son script `systemes/objets/objet_renfort_invocations.gd` (`ObjetRenfortInvocations`) donne le multiplicateur
+  (× 1,2) avec une fonction `static`. Buddy le lit à travers ses réglages (`AmeliorationBuddy.renfort()`, `force()`,
+  `vitesse()`), car son propre script est presque plein (près de 1 000 lignes).
+- Trésors, boutiques, Collectionneuse (35 Essence, dès le départ), Lexique.
+
+**Notions apprises**
+- **Passer par un intermédiaire** : quand un fichier est trop long, on met le calcul ailleurs (ici dans les réglages
+  de Buddy) et on ne change qu'un mot dans le fichier plein (`reglages.renfort(joueur)`).
+- **Multiplier plutôt qu'additionner** : (PV de base + part du héros) × 1,2 : le bonus s'applique à tout le total.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : prendre **Buddy** dans le menu des outils, regarder sa barre de vie.
+2. Prendre l'objet **Os du compagnon** : sa vie max grandit de 20 % (sa barre se remplit d'autant), il court et
+   frappe un peu plus vite, et ses chiffres de dégâts sont 20 % plus grands.
+3. Le panneau du hub montre la mise à jour n° 65.
+
+## Étape 276 : la carte Épée de Damoclès 2 (11/12/2026)
+
+**Ce qu'on a fait**
+- Nouvelle carte NEUTRE ⚔ **Épée de Damoclès 2** (`donnees/bonus/epee_de_damocles_2.tres`, dans
+  `donnees/bonus/catalogue.tres`) : les épées de Damoclès font **+1 % de dégâts par niveau neutre** ⭐.
+- Elle n'est proposée qu'avec la carte **Épée de Damoclès** ET le **niveau neutre 20** (les « prérequis » de la fiche :
+  `bonus_requis` et `niveau_neutre_requis`).
+- Son script `AmeliorationForceDamocles` donne le multiplicateur ; l'épée le lit au moment où elle apparaît
+  (`EpeeDamocles.suspendre`). Comme les épées de Buddy (évolution Puissance) passent par là aussi, elles en profitent.
+
+**Notions apprises**
+- **Les prérequis d'une carte** : rien à coder, ce sont des réglages de la fiche (la carte demandée, le niveau neutre).
+  Le jeu les vérifie avant de la proposer et les écrit sur la carte (« ✨ Débloqué par »).
+- **Un seul endroit pour un calcul** : comme toutes les épées naissent dans `suspendre()`, un seul changement suffit
+  pour celles du héros et celles de Buddy.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, menu des outils : prendre **Épée de Damoclès** puis **Épée de Damoclès 2**.
+2. Frapper 3 fois un mannequin : l'épée tombe et fait 100 dégâts + 1 % par niveau neutre (ex. niveau neutre 10 :
+   110). Prendre des cartes neutres pour monter le niveau : les épées suivantes frappent plus fort.
+3. En partie, la carte n'apparaît qu'au niveau neutre 20 avec l'Épée de Damoclès.
+4. Le panneau du hub montre la mise à jour n° 66.
+
+## Étape 277 : la carte Buddy Puissance 2 (11/12/2026)
+
+**Ce qu'on a fait**
+- Nouvelle carte NEUTRE 🪓 **Buddy Puissance 2** (`donnees/bonus/buddy_puissance_2.tres`) : proposée au **niveau
+  neutre 28** (le dernier niveau de Buddy), seulement si Buddy a évolué en **Puissance**.
+- Buddy fait **2 fois plus de dégâts** : ses coups, son tournoiement et ses épées de Damoclès. (Les cartes Complicité
+  et l'objet Os du compagnon renforcent maintenant aussi son tournoiement et ses épées.)
+- **La Ruée** (`acteurs/allies/ruee_buddy.gd`, `RueeBuddy`) : toutes les 20 s, quand un ennemi est à moins de 5 m,
+  Buddy crie « Ruée ! » et fonce tout droit sur 5 m en 0,3 s. Il **traverse** les ennemis (on retire un moment les
+  collisions entre eux) et inflige **400 dégâts** à chacun quand il passe. Il s'arrête avant un mur.
+
+**Notions apprises**
+- **Un rayon (raycast)** : `intersect_ray` demande au moteur physique « qu'est-ce qui est touché entre ces deux
+  points ? ». On s'en sert pour arrêter la ruée avant un mur.
+- **Les exceptions de collision** : `add_collision_exception_with(ennemi)` laisse deux corps se traverser, puis
+  `remove_collision_exception_with` les rend solides à nouveau.
+- **Le produit scalaire** (`dot`) : il dit « de combien un point est devant moi » le long d'une direction. On l'utilise
+  pour savoir si un ennemi est dans le couloir de la ruée, et s'il est déjà dépassé.
+- **`RefCounted`** : un petit objet en mémoire, sans nœud dans la scène, gardé par `PouvoirsBuddy`.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull**, puis le rouvrir (nouvelles classes).
+2. Salle d'essai, menu des outils : prendre **Buddy !**, puis **Buddy Puissance**, puis **Buddy Puissance 2**
+   (monter le niveau neutre à 28 avec des cartes neutres pour voir son 3e coup).
+3. Faire apparaître des ennemis : quand l'un d'eux est près de Buddy, il crie « Ruée ! », fonce et traverse ceux qui
+   sont devant lui (chiffres de 400). Pas d'autre ruée pendant 20 s.
+4. Près d'un mur : il s'arrête avant le mur, sans le traverser.
+5. Les chiffres de ses coups et de son tournoiement sont 2 fois plus grands qu'avant la carte.
+6. Le panneau du hub montre la mise à jour n° 67.

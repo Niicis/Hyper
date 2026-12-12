@@ -25,6 +25,12 @@ const DUREE_PETIT_ECLAIR: float = 0.22
 const EPAISSEUR_HALO_PETIT: float = 0.1
 const EPAISSEUR_COEUR_PETIT: float = 0.035
 
+# Les formes partagées par TOUS les traits (étape 249) : une boîte de 1 m, étirée à la taille
+# de chaque morceau, et la boule de l'éclat. Avant, chaque morceau fabriquait sa propre forme
+# (14 par éclair !), ce qui ralentissait le jeu pendant les sorts de foudre.
+static var _boite: BoxMesh = null
+static var _boule: SphereMesh = null
+
 # Les deux matériaux d'un éclair (halo coloré, cœur presque blanc), pour l'animer.
 var materiau_halo: StandardMaterial3D
 var materiau_coeur: StandardMaterial3D
@@ -151,10 +157,11 @@ func _ajouter_morceau(depart: Vector3, arrivee: Vector3, epaisseur: float,
 	if longueur < 0.01:
 		return
 	var morceau := MeshInstance3D.new()
-	var forme := BoxMesh.new()
-	forme.size = Vector3(epaisseur, epaisseur, longueur)
-	forme.material = materiau
-	morceau.mesh = forme
+	if _boite == null:
+		_boite = BoxMesh.new()
+	morceau.mesh = _boite
+	# material_override : le matériau de ce trait, sans toucher à la forme partagée.
+	morceau.material_override = materiau
 	morceau.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(morceau)
 	# Au milieu des deux points, tourné de l'un vers l'autre (la boîte est allongée sur Z).
@@ -163,17 +170,20 @@ func _ajouter_morceau(depart: Vector3, arrivee: Vector3, epaisseur: float,
 	if absf((arrivee - depart).normalized().dot(Vector3.UP)) > 0.95:
 		haut = Vector3.RIGHT
 	morceau.position = (depart + arrivee) / 2.0
-	morceau.basis = Basis.looking_at(arrivee - depart, haut)
+	# from_scale : la boîte de 1 m est étirée (épaisseur × épaisseur × longueur).
+	morceau.basis = Basis.looking_at(arrivee - depart, haut) \
+		* Basis.from_scale(Vector3(epaisseur, epaisseur, longueur))
 
 
 # Une boule de lumière au point d'impact (elle grossit en s'effaçant).
 func _ajouter_eclat(lieu: Vector3, materiau: StandardMaterial3D) -> MeshInstance3D:
 	var eclat := MeshInstance3D.new()
-	var forme := SphereMesh.new()
-	forme.radius = RAYON_ECLAT
-	forme.height = RAYON_ECLAT * 2.0
-	forme.material = materiau
-	eclat.mesh = forme
+	if _boule == null:
+		_boule = SphereMesh.new()
+		_boule.radius = RAYON_ECLAT
+		_boule.height = RAYON_ECLAT * 2.0
+	eclat.mesh = _boule
+	eclat.material_override = materiau
 	eclat.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(eclat)
 	eclat.position = lieu

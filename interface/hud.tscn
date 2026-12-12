@@ -10,6 +10,10 @@
 [ext_resource type="Script" uid="uid://bsakuy5prta08" path="res://interface/icone_sort.gd" id="24_icone_sort"]
 [ext_resource type="Script" uid="uid://ho3a2thw5dcq" path="res://interface/compteur_images.gd" id="25_compteur"]
 [ext_resource type="Script" uid="uid://pe4womvixuem" path="res://interface/panneau_coop.gd" id="26_coop"]
+[ext_resource type="Script" uid="uid://3ciy60ajxjaw" path="res://interface/reglages_image.gd" id="27_image"]
+[ext_resource type="Script" uid="uid://88yg5qx01o51" path="res://interface/barre_boss.gd" id="28_barre_boss"]
+[ext_resource type="Script" uid="uid://bg08x4gvyt0nf" path="res://interface/statuts_heros.gd" id="29_statuts_heros"]
+[ext_resource type="Script" uid="uid://cgjurefv1qvu8" path="res://interface/case_option.gd" id="30_case_option"]
 
 [node name="Hud" type="CanvasLayer"]
 process_mode = 3
@@ -36,6 +40,25 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 16
 mouse_filter = 2
 script = ExtResource("25_compteur")
+
+[node name="StatutsHeros" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 332.0
+offset_top = 28.0
+offset_right = 512.0
+offset_bottom = 104.0
+mouse_filter = 2
+script = ExtResource("29_statuts_heros")
+
+[node name="BarreBoss" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_left = 508.0
+offset_top = 14.0
+offset_right = 968.0
+offset_bottom = 68.0
+mouse_filter = 2
+script = ExtResource("28_barre_boss")
 
 [node name="Aide" type="Label" parent="."]
 anchors_preset = 2
@@ -386,6 +409,21 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
+[node name="CaseUneMain" type="CheckButton" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+button_pressed = true
+text = "Contrôle à une main (tactile)"
+script = ExtResource("30_case_option")
+reglage = &"controle_une_main"
+
+[node name="ExplicationUneMain" type="Label" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
+layout_mode = 2
+theme_type_variation = &"Explication"
+theme_override_font_sizes/font_size = 15
+text = "Glisse pour marcher, touche pour attaquer (reste appuyé pour charger), balaie pour esquiver. Décoché : les boutons Attaque et Roulade reviennent."
+autowrap_mode = 3
+
 [node name="CaseAideVisee" type="CheckButton" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
@@ -440,8 +478,13 @@ text = "Images par seconde"
 layout_mode = 2
 theme_type_variation = &"Explication"
 theme_override_font_sizes/font_size = 15
-text = "Affiche en haut à gauche le nombre d'images par seconde et la plus longue image (en millisecondes). Au-dessus de 50 ms (rouge), on sent un à-coup."
+text = "Affiche en haut à gauche les images par seconde et la plus longue image (au-dessus de 50 ms, en rouge : un à-coup), puis les nœuds du jeu, les dessins par image et la mémoire vidéo (utile si le jeu plante)."
 autowrap_mode = 3
+
+[node name="Image" type="VBoxContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("27_image")
 
 [node name="Coop" type="VBoxContainer" parent="EcranPause/Defilement/Centre/Panneau/Boite/Onglets/Options/Liste"]
 layout_mode = 2

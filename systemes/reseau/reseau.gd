@@ -38,6 +38,9 @@ func _ready() -> void:
 	reflets.name = "Reflets"
 	add_child(reflets)
 	_charger()
+	# Étape 248 : le bilan de chacun pour la cérémonie des meilleurs (et le Fouet aux coéquipiers).
+	bilan.name = BilanCoop.NOM
+	add_child(bilan)
 	multiplayer.connected_to_server.connect(_changer_etat.bind("Connecté !"))
 	multiplayer.connection_failed.connect(_changer_etat.bind("Connexion impossible"))
 	multiplayer.server_disconnected.connect(_quand_serveur_perdu)
@@ -368,9 +371,10 @@ func _suis_occupe(mort: bool) -> bool:
 	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
 	if hud != null and hud.ecran_niveau.visible:
 		return true
-	for boite in get_tree().root.find_children("*", "BoiteDialogue", true, false):
-		if (boite as CanvasLayer).visible:
-			return true
+	for sorte in ["BoiteDialogue", "ListeMidas"]:
+		for boite in get_tree().root.find_children("*", sorte, true, false):
+			if (boite as CanvasLayer).visible:
+				return true
 	var partie := get_tree().get_first_node_in_group(&"partie")
 	var salle := partie.get("salle_actuelle") as Salle if partie != null else null
 	if salle == null or not salle.est_terminee:
@@ -438,6 +442,7 @@ func _relever_les_allies(joueur: Node3D, duree: float) -> void:
 		allie.montrer_releve(temps / DUREE_RELEVE)
 		if temps >= DUREE_RELEVE:
 			temps_releve.erase(id)
+			bilan.noter_releve()
 			_serveur_relever.rpc_id(1, id)
 
 

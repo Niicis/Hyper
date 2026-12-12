@@ -21,8 +21,6 @@ extends Resource
 ## (combo et attaque chargée) qui touchent un ennemi. 0 = recharge en secondes (la Potion,
 ## depuis l'étape 225 : 120 s).
 @export var coups_pour_recharge: int = 0
-## Si coché : elle peut couper un coup du combo (voir Arme.speciale_coupe_combo).
-@export var coupe_combo: bool = false
 
 
 # Le texte de sa recharge, ex. « Recharge : 2,5 s », « Recharge : 2 min »,

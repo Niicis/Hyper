@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://c8y7fafrn2kqu"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bavo26g7jhn0g" path="res://acteurs/projectiles/parchemin_explosif.tscn" id="2_parchemin"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Parchemin explosif"
+description = "Collé, explose 2 s après. Saut arrière."
+degats = 13.0
+recul = 8.0
+portee = 1.0
+angle = 0.0
+duree_preparation = 0.08
+duree_active = 0.42
+duree_recuperation = 0.15
+avancee = -3.5
+facteur_deplacement = 0.0
+saut_perilleux = true
+vitesse_projectile = 14.0
+portee_projectile = 5.0
+rayon_explosion = 1.5
+nombre_projectiles = 1
+ecart_projectiles = 0.0
+perforant = false
+couleur = Color(1, 0.4, 0.15, 1)
+balayage_inverse = false
+scene_projectile = ExtResource("2_parchemin")

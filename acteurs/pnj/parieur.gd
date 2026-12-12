@@ -5,7 +5,9 @@
 #   encore, 2 trésors ; s'il perd, 3 mini-boss surgissent (vaincus : 2 trésors) ;
 # - le Parieur gagne : 2 mini-boss surgissent. Une fois vaincus, le Parieur propose une REVANCHE
 #   (gagnée : 2 trésors ; perdue : 3 mini-boss, puis 2 trésors), ou de partir sans rien.
-# Égalité : on rejoue. Pendant les combats, les portes de la salle disparaissent.
+# Égalité : on rejoue. Pendant les combats, les portes de la salle disparaissent, et les
+# personnages de la salle aussi (lui, et un marchand s'il y en a un) : ils reviennent quand les
+# mini-boss sont vaincus (étape 249, demande du 10/12/2026).
 # Pierre bat Ciseaux, Ciseaux bat Feuille, Feuille bat Pierre.
 # Coop (étape 324) : UN pari pour l'équipe. Le premier qui lui parle le « réserve » (Reseau) ; les
 # autres voient « joue avec ... ». Les mini-boss surgissent sur le serveur (donc chez tous), et les
@@ -22,6 +24,9 @@ enum Enjeu { PREMIERE, DOUBLE }
 const COUPS: Array[String] = ["Pierre", "Feuille", "Ciseaux"]
 const COULEUR_COMBAT: Color = Color(1.0, 0.2, 0.15)
 const COULEUR_GAIN: Color = Color(1.0, 0.85, 0.35)
+## La bouffée qui accompagne un personnage qui disparaît ou revient.
+const COULEUR_BOUFFEE: Color = Color(0.75, 0.6, 1.0)
+const META_ACTIF: StringName = &"interaction_active_avant_combat"
 
 ## Les mini-boss qui peuvent surgir (tirés au hasard, sans doublon s'il y en a assez).
 @export var mini_boss: Array[PackedScene] = []
@@ -142,6 +147,7 @@ func _commencer_combat(nombre: int, texte: String) -> void:
 	var partie := get_tree().get_first_node_in_group(&"partie")
 	if partie != null:
 		partie.call("retirer_portes")
+	_cacher_les_personnages(true)
 
 
 # Fait surgir « nombre » mini-boss loin de « depart » (en coop : appelé sur le serveur).
@@ -189,6 +195,7 @@ func combat_fini() -> void:
 	var partie := get_tree().get_first_node_in_group(&"partie")
 	if partie != null:
 		partie.call("ouvrir_portes")
+	_cacher_les_personnages(false)
 	if taille_combat >= 3:
 		_donner_tresors(2)
 		var pour := "chaque joueur" if Reseau.en_coop() else "toi"
@@ -285,3 +292,29 @@ func _annoncer(texte: String, couleur: Color) -> void:
 	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
 	if hud != null:
 		hud.annoncer(texte, couleur)
+
+
+# Les personnages de la salle : lui, et ceux qui ont une interaction (un marchand...), pas les
+# coffres. Cachés (ni vus, ni solides, ni à qui parler) pendant le combat, puis de retour.
+func _cacher_les_personnages(cacher: bool) -> void:
+	var personnages: Array[Node3D] = [self]
+	for enfant in get_parent().get_children():
+		if enfant != self and enfant is Node3D and enfant.has_node("Interaction") \
+				and not enfant.is_in_group(&"coffres"):
+			personnages.append(enfant as Node3D)
+	for personnage in personnages:
+		EffetPonctuel.creer(LanceurSort.SCENE_ECLAT_LANCER, get_parent(),
+			personnage.global_position + Vector3.UP, 1.5, COULEUR_BOUFFEE)
+		personnage.visible = not cacher
+		# Désactivé, un corps solide sort aussi du monde physique (on passe au travers).
+		personnage.process_mode = Node.PROCESS_MODE_DISABLED if cacher \
+			else Node.PROCESS_MODE_INHERIT
+		var son_interaction := personnage.get_node("Interaction") as Interactif
+		if son_interaction == null or personnage == self:
+			continue
+		if cacher:
+			son_interaction.set_meta(META_ACTIF, son_interaction.actif)
+			son_interaction.actif = false
+		else:
+			son_interaction.actif = bool(son_interaction.get_meta(META_ACTIF, true))
+

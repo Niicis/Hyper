@@ -44,12 +44,23 @@ const DUREE_OUVERTURE_MONDE: float = 0.4
 ## Les PV des ennemis augmentent de ce pourcentage (0,05 = 5 %) pour chaque salle déjà traversée
 ## depuis le début de la partie (en plus du multiplicateur du monde). Pas les boss.
 @export var bonus_vie_par_salle: float = 0.05
-## Les dégâts des ennemis augmentent de ce pourcentage (0,03 = 3 %) pour chaque salle déjà
-## traversée (boss compris) : une hausse progressive (20e salle : +60 %, 40e : +120 %).
-## Étape 236 (demande du 07/12/2026) : 3 % au lieu de 2 %. Zango le dit dans son bestiaire.
-@export var bonus_degats_par_salle: float = 0.03
+## Les dégâts des ennemis augmentent de ce pourcentage (0,04 = 4 %) pour chaque salle déjà
+## traversée (boss compris). Étape 247 (demande du 08/12/2026) : 4 % au lieu de 3 %, et la hausse
+## ACCÉLÈRE ensuite, comme la courbe d'expérience (voir « Croissance Degats Par Salle »).
+## Zango le dit dans son bestiaire.
+@export var bonus_degats_par_salle: float = 0.04
+## Après « Salle Debut Croissance Degats » salles traversées, les dégâts sont en plus multipliés
+## par (1 + ce nombre) à chaque salle (0,03 = × 1,03 par salle, et ça se cumule).
+## Exemple : 20 salles traversées : × 2,2 ; 40 : × 5,8 (avant l'étape 247 : × 1,6 et × 2,2).
+@export var croissance_degats_par_salle: float = 0.03
+@export var salle_debut_croissance_degats: int = 13
 ## Un ennemi de plus par vague toutes les « N » salles traversées (0 = jamais). Pas chez les boss.
 @export var salles_par_ennemi_en_plus: int = 4
+## Ennemis d'élite (étape 248, demande du 09/12/2026 : trop d'ennemis à partir du monde 3) : à
+## partir de ce monde (1 = le premier), chaque groupe de « Ennemis Par Elite » ennemis en plus
+## d'une vague devient UN élite (voir Elite). 0 = jamais.
+@export var monde_debut_elites: int = 3
+@export var ennemis_par_elite: int = 3
 @export_group("")
 
 ## Les événements de salle possibles (ex. la maison de monstres), tirés en entrant dans
@@ -62,6 +73,10 @@ const DUREE_OUVERTURE_MONDE: float = 0.4
 ## porte, et revient tant qu'on n'y est pas entré. Au dernier choix avant le boss, si on ne l'a
 ## toujours pas visitée, c'est la seule porte.
 @export var type_loterie: TypeSalle
+## L'antichambre (étape 249) : la salle d'entrée, avant la 1re salle du 1er monde, avec Para et
+## Doxe (donnees/salles/antichambre.tres). Pas d'ennemis ; elle ne compte pas dans les salles.
+## Vide = on entre tout de suite dans le donjon.
+@export var type_antichambre: TypeSalle
 @export_group("M le Maudit (embuscade au départ d'une salle)")
 ## Le boss qui surgit parfois quand on touche une porte pour partir.
 @export var scene_maudit: PackedScene
@@ -161,13 +176,19 @@ func _entrer_dans_monde(index: int) -> void:
 		monde.ambiance.appliquer(environnement, soleil, vignette)
 	elif vignette != null:
 		vignette.regler(Color.BLACK, 0.0)
-	_entrer_dans_salle(monde.type_premiere_salle)
+	# Au tout début de la partie, on passe d'abord par l'antichambre (Para et Doxe).
+	if index == 0 and type_antichambre != null:
+		_entrer_dans_salle(type_antichambre)
+	else:
+		_entrer_dans_salle(monde.type_premiere_salle)
 	# Ce qu'on prépare : le monde (ses salles, ses ennemis...), le catalogue des bonus (sorts,
 	# éléments, objets...), l'arme du joueur, et les scènes de la partie (coffres, portail...).
 	var sources: Array[Resource] = [monde, scene_portail, scene_coffre, scene_coffre_boss]
 	sources.append_array([scene_coffre_midas, scene_maudit, scene_shopper, scene_marche_noir])
 	sources.append_array(types_speciaux)
 	sources.append_array(evenements)
+	if index == 0 and type_antichambre != null:
+		sources.append(type_antichambre)
 	if hud != null:
 		sources.append(hud.catalogue)
 	if joueur != null and joueur.combat != null:
@@ -242,7 +263,10 @@ func _modeles_du_monde() -> Array[DescriptionModele]:
 
 
 func _entrer_dans_salle(type: TypeSalle) -> void:
-	numero_salle += 1
+	# L'antichambre ne compte pas : la 1re salle du donjon reste la « salle 1 ».
+	var compte := type != type_antichambre
+	if compte:
+		numero_salle += 1
 	type_actuel = type
 	maudit_tente = false
 	if type == type_loterie:
@@ -255,6 +279,11 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	# call_group : appelle queue_free() sur chaque nœud du groupe « pieges » (et « orbes »).
 	get_tree().call_group(&"pieges", "queue_free")
 	get_tree().call_group(&"orbes", "queue_free")
+	# Les zones au sol posées par le joueur (traînées de feu du Plasma, des Bottes de braise, du
+	# Tourbillon...) et les Tempêtes de fuego : elles sont posées à côté du héros, pas dans la
+	# salle, et restaient dans la salle suivante jusqu'à leur fin (étape 248).
+	get_tree().call_group(ZoneElement.GROUPE, "queue_free")
+	get_tree().call_group(TornadeFeu.GROUPE, "queue_free")
 	# 2. On fabrique la nouvelle à partir d'un des plans possibles, tiré au hasard.
 	var plan := _tirer_plan(type)
 	salle_actuelle = plan.instantiate() as Salle
@@ -264,18 +293,22 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	# traversée : plus de PV, des vagues plus nombreuses (pas chez les boss), et des coups un peu
 	# plus forts (boss compris).
 	var progression := salles_traversees
-	salles_traversees += 1
+	if compte:
+		salles_traversees += 1
 	salle_actuelle.multiplicateur_vie = monde.multiplicateur_vie_ennemis \
 		* (1.0 + bonus_vie_par_salle * progression)
-	salle_actuelle.multiplicateur_degats = 1.0 + bonus_degats_par_salle * progression
+	salle_actuelle.multiplicateur_degats = _multiplicateur_degats_apres(progression)
 	salle_actuelle.multiplicateur_experience = monde.multiplicateur_experience
 	if type != monde.type_boss and salles_par_ennemi_en_plus > 0:
 		# floori : on arrondit vers le bas (0 à 4 salles : 0 ; 5 à 9 : 1...).
 		salle_actuelle.ennemis_en_plus_par_vague = floori(progression / float(salles_par_ennemi_en_plus))
+		if monde_debut_elites > 0 and index_monde + 1 >= monde_debut_elites:
+			salle_actuelle.ennemis_par_elite = ennemis_par_elite
 	# Un événement de salle ? (une maison de monstres, une fois sur vingt...)
 	evenement_actuel = _tirer_evenement(type)
 	salle_actuelle.evenement = evenement_actuel
-	Statistiques.noter_salle(numero_salle, type == monde.type_boss, _nom_salle())
+	if compte:
+		Statistiques.noter_salle(numero_salle, type == monde.type_boss, _nom_salle())
 	if evenement_actuel != null and evenement_actuel.avec_mini_boss:
 		salle_actuelle.mini_boss = monde.mini_boss
 	# Coop (serveur) : la salle est plus dure à plusieurs.
@@ -307,13 +340,15 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 
 
 func _titre_salle() -> String:
+	if type_actuel == type_antichambre:
+		return "%s, avant %s" % [type_actuel.nom, monde.nom]
 	if type_actuel == monde.type_boss:
 		return "%s : %s !" % [monde.nom, type_actuel.nom]
-	var titre := "%s · salle %d / %d : %s" % [
+	var titre := "%s · Salle %d / %d · %s" % [
 		monde.nom, numero_salle, monde.nombre_salles, type_actuel.nom
 	]
 	if evenement_actuel != null:
-		titre += "  —  %s !" % evenement_actuel.nom
+		titre += " · %s" % evenement_actuel.nom
 	return titre
 
 
@@ -373,6 +408,12 @@ func _quand_salle_terminee() -> void:
 			Statistiques.noter_prime_victoire(prime_victoire)
 			hud.afficher_victoire()
 		return
+	# L'antichambre : une seule porte, vers la 1re salle du donjon (ni trésor, ni boutique).
+	if type_actuel == type_antichambre:
+		_afficher("%s : la porte du donjon est ouverte." % _titre_salle())
+		types_portes = [monde.type_premiere_salle]
+		ouvrir_portes()
+		return
 	# Quels types derrière les portes ?
 	var types: Array[TypeSalle] = []
 	if numero_salle >= monde.nombre_salles:
@@ -382,7 +423,7 @@ func _quand_salle_terminee() -> void:
 		types = _tirer_types(2)
 		_ajouter_salles_speciales(types)
 		_proposer_loterie(types)
-		_afficher("Salle terminée ! Choisis ta prochaine salle.")
+		_afficher("Salle terminée ! Choisis une porte.")
 	_placer_tresor_et_boutique(salle_actuelle.positions_portes())
 	types_portes = types
 	ouvrir_portes()
@@ -430,7 +471,13 @@ func ouvrir_portes() -> void:
 	for i in mini(types.size(), positions.size()):
 		var porte := scene_portail.instantiate() as Portail
 		porte.destination = Portail.Destination.SALLE
-		porte.texte = "%s\n%s" % [types[i].nom, types[i].description]
+		# Le nom de la salle, et en dessous, s'il y en a une, sa particularité en quelques mots
+		# (ex. « XP × 1,5 ») : rien pour un simple combat (étape 259 : textes allégés).
+		porte.texte = types[i].nom
+		if not types[i].description.is_empty():
+			porte.texte += "\n" + types[i].description
+		if type_actuel == type_antichambre:
+			porte.texte = "Vers le donjon\n%s" % monde.nom
 		porte.couleur = types[i].couleur
 		porte.delai_activation = 1.0
 		salle_actuelle.add_child(porte)
@@ -485,16 +532,16 @@ func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 			var decalage_x := (i - (nombre - 1) / 2.0) * ecart
 			coffre.global_position = milieu + Vector3(decalage_x, 0.0, 3.5)
 		if nombre > 1:
-			_afficher("Salle terminée ! Ouvre les %d coffres, puis choisis ta prochaine salle." % nombre)
+			_afficher("Salle terminée ! Ouvre les coffres.")
 		else:
-			_afficher("Salle terminée ! Ouvre le coffre, puis choisis ta prochaine salle.")
+			_afficher("Salle terminée ! Ouvre le coffre.")
 	elif evenement_actuel != null and evenement_actuel.coffre_sans_tresor != null:
 		# Une maison de monstres ailleurs que dans une salle au trésor : son coffre à elle
 		# (un coffre au trésor depuis l'étape 99 ; avant, le coffre de statistique).
 		var coffre := evenement_actuel.coffre_sans_tresor.instantiate() as Node3D
 		salle_actuelle.add_child(coffre)
 		coffre.global_position = milieu + Vector3(0.0, 0.0, 3.5)
-		_afficher("Salle terminée ! Ouvre le coffre, puis choisis ta prochaine salle.")
+		_afficher("Salle terminée ! Ouvre le coffre.")
 	# Pas de marchand dans la toute première salle de la partie (on n'a encore rien gagné).
 	if index_monde == 0 and numero_salle == 1:
 		return
@@ -502,12 +549,12 @@ func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 	if hasard.randf() < chance_boutique:
 		shopper_venu = _placer_marchand(scene_shopper, milieu + Vector3(0.0, 0.0, 1.6))
 		if shopper_venu:
-			_afficher("Le Shopper est là ! Parle-lui pour acheter des objets.")
+			_afficher("Le Shopper est là !")
 	# Le marché noir : à côté du Shopper s'il est là, sinon à sa place.
 	if hasard.randf() < chance_marche_noir:
 		var ecart := 2.5 if shopper_venu else 0.0
 		if _placer_marchand(scene_marche_noir, milieu + Vector3(-ecart, 0.0, 1.6)):
-			_afficher("Psst... Le marché noir est là ! Des améliorations, 300 or l'une.")
+			_afficher("Psst... Le marché noir est là !")
 
 
 # Pose un marchand (Shopper, marché noir) à cet endroit de la salle, s'il a quelque chose à
@@ -529,8 +576,8 @@ func _placer_marchand(scene: PackedScene, lieu: Vector3) -> bool:
 # mène au monde suivant.
 func _ouvrir_portail_monde_suivant() -> void:
 	var suivant := mondes[index_monde + 1]
-	var texte := "%s est vaincu ! Le portail mène au monde suivant : %s."
-	_afficher(texte % [type_actuel.nom, suivant.nom])
+	var texte := "Boss vaincu ! Le portail mène à : %s."
+	_afficher(texte % suivant.nom)
 	var positions := salle_actuelle.positions_portes()
 	var porte := scene_portail.instantiate() as Portail
 	porte.destination = Portail.Destination.SALLE
@@ -545,7 +592,7 @@ func _ouvrir_portail_monde_suivant() -> void:
 		var coffre := scene_coffre_boss.instantiate() as Node3D
 		salle_actuelle.add_child(coffre)
 		coffre.global_position = porte.global_position + Vector3(0.0, 0.0, 3.5)
-		_afficher(texte % [type_actuel.nom, suivant.nom] + " Ouvre d'abord son coffre !")
+		_afficher(texte % suivant.nom + " Ouvre d'abord son coffre !")
 
 
 func _quand_portail_monde_franchi() -> void:
@@ -611,7 +658,8 @@ func _partir_par_la_porte(type: TypeSalle) -> void:
 # Une seule chance par salle (chance_maudit), jamais dans la salle du boss,
 # ni dans une salle où se trouve une fontaine.
 func _le_maudit_surgit() -> bool:
-	if maudit_tente or scene_maudit == null or type_actuel == monde.type_boss:
+	if maudit_tente or scene_maudit == null or type_actuel == monde.type_boss \
+		or type_actuel == type_antichambre:
 		return false
 	if _salle_a_une_fontaine():
 		return false
@@ -682,7 +730,7 @@ func recompenser_maudit(lieu: Vector3) -> void:
 		salle_actuelle.add_child(coffre)
 		coffre.global_position = Vector3(lieu.x - demi_rangee + i * ecart, 0.0, lieu.z)
 	ouvrir_portes()
-	_afficher("M le Maudit est vaincu ! Ouvre ses coffres, puis choisis ta prochaine salle.")
+	_afficher("M le Maudit est vaincu ! Ouvre ses coffres.")
 	# Comme après un boss : 3 bonus généraux au choix.
 	hud.offrir_bonus_general()
 
@@ -690,3 +738,13 @@ func recompenser_maudit(lieu: Vector3) -> void:
 func _afficher(texte: String) -> void:
 	if message != null:
 		message.text = texte
+
+
+# Multiplicateur des dégâts des ennemis après « progression » salles traversées (étape 247) : il
+# monte en ligne droite, puis de plus en plus vite après « salle_debut_croissance_degats » salles :
+# la même forme que la courbe d'expérience (Experience.necessaire_au_niveau).
+# pow(a, b) = a multiplié b fois par lui-même ; maxi(x, 0) = x, mais jamais moins de 0.
+func _multiplicateur_degats_apres(progression: int) -> float:
+	var droite := 1.0 + bonus_degats_par_salle * progression
+	var salles_en_plus := maxi(progression - salle_debut_croissance_degats, 0)
+	return droite * pow(1.0 + croissance_degats_par_salle, salles_en_plus)

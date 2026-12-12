@@ -2,20 +2,19 @@
 
 [ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_projectile"]
 [ext_resource type="PackedScene" uid="uid://x0y13i4jti5o" path="res://acteurs/effets/sorts/impact_feu.tscn" id="2_impact"]
+[ext_resource type="Mesh" uid="uid://3h3q5antnwxi" path="res://modeles/effets/boule_de_feu.obj" id="3_forme"]
+[ext_resource type="Shader" uid="uid://nsb4ejx5x6a3" path="res://systemes/visuel/feu.gdshader" id="4_feu"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
 radius = 0.35
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_feu"]
-albedo_color = Color(1, 0.85, 0.45, 1)
-emission_enabled = true
-emission = Color(1, 0.6, 0.15, 1)
-emission_energy_multiplier = 4.0
-
-[sub_resource type="SphereMesh" id="SphereMesh_feu"]
-material = SubResource("StandardMaterial3D_feu")
-radius = 0.3
-height = 0.6
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_feu"]
+render_priority = 0
+shader = ExtResource("4_feu")
+shader_parameter/axe = Vector3(0, 0, 1)
+shader_parameter/cote_chaud = -0.2
+shader_parameter/cote_froid = 1.4
+shader_parameter/ondulation = 0.05
 
 [sub_resource type="Gradient" id="Gradient_rond"]
 offsets = PackedFloat32Array(0, 0.35, 1)
@@ -70,7 +69,8 @@ shape = SubResource("SphereShape3D_zone")
 
 [node name="Forme" type="MeshInstance3D" parent="."]
 cast_shadow = 0
-mesh = SubResource("SphereMesh_feu")
+mesh = ExtResource("3_forme")
+surface_material_override/0 = SubResource("ShaderMaterial_feu")
 
 [node name="Halo" type="MeshInstance3D" parent="."]
 cast_shadow = 0

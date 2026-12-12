@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Mesh" uid="uid://cvxfuts38nv3o" path="res://modeles/effets/spectre_corps.obj" id="3_corps"]
+[ext_resource type="Mesh" uid="uid://c6r4rbk2ulnnj" path="res://modeles/effets/spectre_chaine.obj" id="4_chaine"]
+[ext_resource type="Script" uid="uid://c7fy8howsqft6" path="res://acteurs/ennemis/spectre.gd" id="5_script"]
 
 [sub_resource type="Resource" id="Attaque_griffe"]
 script = ExtResource("2_attaque")
@@ -17,11 +20,36 @@ avancee = 1.2
 facteur_deplacement = 0.0
 couleur = Color(0.6, 0.85, 1, 1)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_spectre"]
-radius = 0.42
-height = 1.5
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_visage"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.02, 0.03, 0.05, 0.9)
+
+[sub_resource type="SphereMesh" id="SphereMesh_visage"]
+material = SubResource("StandardMaterial3D_visage")
+radius = 0.25
+height = 0.5
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yeux"]
+shading_mode = 0
+albedo_color = Color(0.5, 1, 0.92, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_oeil"]
+material = SubResource("StandardMaterial3D_yeux")
+radius = 0.045
+height = 0.11
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chaine"]
+albedo_color = Color(0.35, 0.35, 0.42, 1)
+metallic = 0.6
+roughness = 0.4
 
 [node name="Spectre" instance=ExtResource("1_base")]
+script = ExtResource("5_script")
 modele = null
 vitesse = 2.8
 distance_attaque = 1.6
@@ -37,8 +65,30 @@ opacite = 0.65
 nom_bestiaire = "Spectre"
 
 [node name="Corps" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
-mesh = SubResource("CapsuleMesh_spectre")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("3_corps")
+
+[node name="Yeux" parent="Corps"]
+visible = false
+
+[node name="Visage" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, 0, 1.76, -0.17)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_visage")
+
+[node name="OeilGauche" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 1.79, -0.33)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_oeil")
+
+[node name="OeilDroit" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 1.79, -0.33)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_oeil")
+
+[node name="Chaine" type="MeshInstance3D" parent="Corps"]
+mesh = ExtResource("4_chaine")
+surface_material_override/0 = SubResource("StandardMaterial3D_chaine")
 
 [node name="PointsDeVie" parent="."]
 maximum = 91.0

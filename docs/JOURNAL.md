@@ -6297,3 +6297,63 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 4. Près d'un mur : il s'arrête avant le mur, sans le traverser.
 5. Les chiffres de ses coups et de son tournoiement sont 2 fois plus grands qu'avant la carte.
 6. Le panneau du hub montre la mise à jour n° 67.
+
+## Étape 327 : les premiers modèles faits avec Blender
+
+**Ce qu'on a fait**
+- Blender (logiciel libre de modélisation 3D) est installé sur le PC. On a d'abord fait des **images d'aperçu** de
+  plusieurs idées, puis Nicolas a choisi (version A pour les orbes, les gouttes et les fantômes).
+- Le script `outils/modeles/construire_effets.py` fabrique dans Blender les formes du jeu et les écrit en `.obj`
+  dans `modeles/effets/` (des formes seules, sans couleurs : le jeu leur met ses matériaux).
+- **Boule de feu** : une comète de feu (tête ronde et flammes qui ondulent derrière), et une **explosion** en gerbe
+  de feu qui gonfle puis se résorbe (`BouleExplosion`). Les deux utilisent le shader `systemes/visuel/feu.gdshader`.
+- **Torrent** : une goutte d'eau (avant rond, pointe fine) avec un reflet. **Orbe d'eau** : une bulle avec un
+  tourbillon qui tourne dedans, un reflet et trois gouttelettes autour (`TourneSurPlace`).
+- **Nuage de Kirin** : bleu-gris clair, deux cornes d'éclair bleu, et même ses petits éclairs sont bleus.
+- **Élémentaires** : un corps de roche qui flotte, une queue d'énergie, un cœur et des yeux lumineux, une chevelure
+  de flammes (feu) ou d'éclairs (foudre), et deux poings qui reculent puis frappent quand il attaque.
+- **Spectre** : une robe à capuche avec de longs bras griffus, un visage sombre aux yeux lumineux, une chaîne brisée.
+- **Arbre de compétence** dans le hub (à l'est, entre Zango et le mannequin) : décor pour l'instant.
+
+**Notions apprises**
+- **Un shader** : un petit programme exécuté par la carte graphique pour chaque point d'une forme. Le nôtre colore le
+  feu selon l'angle avec la caméra (centre tourné vers nous = jaune presque blanc, bords = rouge) et fait bouger les
+  sommets avec le temps (`TIME`) : les flammes dansent sans aucune animation à faire à la main.
+- **Le format `.obj`** : un fichier texte qui décrit une forme (des points et des triangles). Godot l'importe
+  directement comme une forme (`Mesh`) qu'on donne à un `MeshInstance3D`.
+- **Lisser une forme** : la « subdivision » coupe chaque face en plus petites pour arrondir, et l'« ombrage doux »
+  cache les arêtes. Attention : sur un cône, la subdivision écrase la pointe.
+- **Animer en code sans squelette** : les poings de l'élémentaire suivent son état (préparation, coup) en glissant vers
+  une place voulue (`lerp`), comme une petite marionnette.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull**, puis le rouvrir (nouvelles classes et nouveaux fichiers à importer).
+2. Hub : l'arbre de compétence est à droite, entre Zango et le mannequin ; ses orbes flottent doucement.
+3. Salle d'essai, menu des outils : prendre le sort **Boule de feu**, la lancer : une comète de feu qui explose en gerbe.
+   Le **Torrent** lance des gouttes. Une carte qui donne des orbes d'eau : bulles avec tourbillon. La carte **Kirin**
+   (Aquafulgur) : nuage clair à cornes, foudre bleue.
+4. Faire apparaître un **élémentaire de feu** et **de foudre** : il flotte, ses poings frappent ; un **Spectre** :
+   robe à capuche.
+5. Le panneau du hub montre la mise à jour n° 75.
+
+## Étape 328 : des coups secrets, et un Spectre qui attaque vraiment
+
+**Ce qu'on a fait**
+- Chez le **maître d'armes**, un coup pas encore débloqué ne montre plus son nom : sa carte dit « VERROUILLÉ — ??? »
+  et à combien d'utilisations il arrive (l'en-tête aussi : « Prochain coup : ???, à 300 utilisations »). On sait qu'il
+  existe, mais c'est une surprise (constante `COUP_SECRET` de `interface/menu_armes.gd`).
+- Le **Spectre** a son script (`acteurs/ennemis/spectre.gd`, `Spectre extends Ennemi`) : il flotte en ondulant, se
+  **cabre** quand il prépare son coup (il monte et se penche en arrière) et **plonge** en avant quand il frappe.
+  Les élémentaires frappaient déjà avec leurs poings (étape 327).
+
+**Notions apprises**
+- **Animer selon l'état** : chaque image, on calcule la « pose voulue » d'après l'état de l'ennemi (poursuite,
+  préparation, coup) et le corps la rejoint en douceur (`lerp`). Pas besoin de squelette ni de fichier d'animation.
+- **`rotation.x`** : tourner autour de l'axe X penche le corps en avant ou en arrière.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull**, puis le rouvrir (nouvelle classe `Spectre`).
+2. Maître d'armes : les coups verrouillés affichent « ??? » (plus leur nom).
+3. Salle d'essai : faire apparaître un Spectre et le laisser attaquer : il se cabre puis plonge.
+4. Le panneau du hub montre la mise à jour n° 76.
+

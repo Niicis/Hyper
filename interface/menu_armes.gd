@@ -21,6 +21,8 @@ extends CanvasLayer
 
 const COULEUR_CHOISIE: Color = Color(1, 0.85, 0.35)
 const COULEUR_VERROUILLE: Color = Color(0.55, 0.55, 0.6)
+# Ce qu'on montre à la place du nom d'un coup jamais obtenu (étape 328).
+const COUP_SECRET: String = "???"
 const TEXTE_AIDE: String = "Choisis un emplacement du combo, puis un coup débloqué pour l'y placer."
 const TEXTE_AIDE_SORTS: String = "Choisis le sort avec lequel tu commences chaque partie."
 # Largeur du contenu du menu, au plus ; et la place prise par les marges (panneau + écran).
@@ -248,8 +250,9 @@ func _rafraichir(message: String) -> void:
 		arme.nom, Progression.niveau(arme), utilisations
 	]
 	if prochain != null:
+		# Le nom d'un coup jamais obtenu reste secret (étape 328) : on sait seulement quand il arrive.
 		texte += "\nProchain coup : %s, à %d utilisations" % [
-			prochain.attaque.nom, prochain.utilisations_requises
+			COUP_SECRET, prochain.utilisations_requises
 		]
 		barre_progression.max_value = prochain.utilisations_requises
 		barre_progression.value = utilisations
@@ -343,7 +346,8 @@ func _rafraichir_sorts(message: String) -> void:
 
 
 # La carte d'un coup de l'arme : ce qu'il fait (dégâts, portée...) et son effet spécial.
-# Dans le combo : cadre lumineux. Pas encore débloqué : grisée, avec ce qu'il faut faire.
+# Dans le combo : cadre lumineux. Pas encore débloqué : grisée, SANS son nom (« ??? », étape 328 :
+# on voit qu'il existe et quand il arrive, pas ce qu'il est).
 func _creer_carte_coup(coup: CoupDeblocable, largeur: float) -> CarteChoix:
 	var carte := CarteChoix.new()
 	carte.custom_minimum_size.x = largeur
@@ -351,7 +355,7 @@ func _creer_carte_coup(coup: CoupDeblocable, largeur: float) -> CarteChoix:
 	var attaque := coup.attaque
 	if not Progression.est_debloque(arme, coup):
 		carte.remplir(
-			"VERROUILLÉ", "", attaque.nom,
+			"VERROUILLÉ", "", COUP_SECRET,
 			"Débloqué à %d utilisations" % coup.utilisations_requises, COULEUR_VERROUILLE
 		)
 		carte.disabled = true

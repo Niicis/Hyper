@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://dfej6m4qv3uo6" path="res://interface/vignette.tscn" id="97_vignette"]
 [ext_resource type="PackedScene" uid="uid://nsua0dt8p7mm" path="res://niveaux/hub/panneau_nouveautes.tscn" id="98_panneau"]
 [ext_resource type="Script" uid="uid://d2312dxcuwtc1" path="res://systemes/visuel/environnement_reglable.gd" id="99_environnement"]
+[ext_resource type="Script" uid="uid://1y0p8drwlcox" path="res://niveaux/hub/arbre_competence.gd" id="100_arbre"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.36, 0.5, 0.72, 1)
@@ -99,7 +100,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, -0.5)
 [node name="Zango" parent="." instance=ExtResource("92_zango")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 5.5)
 
-[node name="Clairiere" type="Node3D" parent="." node_paths=PackedStringArray("environnement", "soleil", "vignette", "herbe", "maitre_armes", "collectionneuse", "voyageur", "zango", "mannequin", "portail_partie", "portail_essai")]
+[node name="ArbreCompetence" type="Node3D" parent="."]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 10.4, 0, 2.2)
+script = ExtResource("100_arbre")
+
+[node name="Clairiere" type="Node3D" parent="." node_paths=PackedStringArray("environnement", "soleil", "vignette", "herbe", "maitre_armes", "collectionneuse", "voyageur", "zango", "mannequin", "portail_partie", "portail_essai", "arbre")]
 script = ExtResource("93_clairiere")
 decor = ExtResource("94_decor")
 ambiance = ExtResource("95_ambiance")
@@ -114,6 +119,7 @@ zango = NodePath("../Zango")
 mannequin = NodePath("../Mannequin")
 portail_partie = NodePath("../PortailPartie")
 portail_essai = NodePath("../PortailEssai")
+arbre = NodePath("../ArbreCompetence")
 
 [node name="Joueur" parent="." instance=ExtResource("1_joueur")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.5)

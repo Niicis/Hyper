@@ -58,6 +58,8 @@ const ARBRES_MOYENS: Array[String] = [
 @export var mannequin: Node3D
 @export var portail_partie: Node3D
 @export var portail_essai: Node3D
+## L'arbre de compétence (étape 327) : un décor posé à la main, la clairière lui laisse sa place.
+@export var arbre: Node3D
 
 var constructeur: ConstructeurDecor = null
 var hasard := RandomNumberGenerator.new()
@@ -141,6 +143,8 @@ func _decorer_les_personnages() -> void:
 		_decorer_portail_partie(_lieu_de(portail_partie))
 	if portail_essai != null:
 		_decorer_portail_essai(_lieu_de(portail_essai))
+	if arbre != null:
+		_reserver(_lieu_de(arbre), 2.0)
 
 
 # Le maître d'armes : un pilier chargé d'armes, un pan de mur avec des armes dorées

@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://betovc181nhig" path="res://systemes/combat/points_de_vie.gd" id="3_pv"]
 [ext_resource type="Script" uid="uid://okemkbuib6av" path="res://systemes/combat/visuel_arc.gd" id="4_arc"]
 [ext_resource type="Script" uid="uid://bd1ebadx521gg" path="res://systemes/effets/statuts.gd" id="5_statuts"]
+[ext_resource type="Mesh" uid="uid://t5t74mkq8pp3" path="res://modeles/effets/elementaire_corps.obj" id="6_corps"]
+[ext_resource type="Mesh" uid="uid://cl6plrflk5lyy" path="res://modeles/effets/elementaire_poing.obj" id="7_poing"]
+[ext_resource type="Mesh" uid="uid://bap6gmfdn1rdc" path="res://modeles/effets/elementaire_queue.obj" id="8_queue"]
 
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
@@ -28,17 +31,23 @@ height = 1.8
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_corps"]
 albedo_color = Color(0.6, 0.6, 0.6, 1)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_corps"]
-material = SubResource("StandardMaterial3D_corps")
-radius = 0.5
-height = 1.8
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yeux"]
+shading_mode = 0
 albedo_color = Color(1, 1, 1, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_yeux"]
+[sub_resource type="SphereMesh" id="SphereMesh_oeil"]
 material = SubResource("StandardMaterial3D_yeux")
-size = Vector3(0.55, 0.12, 0.2)
+radius = 0.06
+height = 0.08
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_coeur"]
+material = SubResource("StandardMaterial3D_yeux")
+radius = 0.14
+height = 0.28
+radial_segments = 12
+rings = 6
 
 [node name="Elementaire" type="CharacterBody3D" groups=["ennemis"]]
 script = ExtResource("1_script")
@@ -55,12 +64,42 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_corps")
 
 [node name="Corps" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-mesh = SubResource("CapsuleMesh_corps")
+mesh = ExtResource("6_corps")
+surface_material_override/0 = SubResource("StandardMaterial3D_corps")
 
-[node name="Yeux" type="MeshInstance3D" parent="Corps"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.42)
-mesh = SubResource("BoxMesh_yeux")
+[node name="Yeux" type="Node3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -0.24)
+
+[node name="OeilGauche" type="MeshInstance3D" parent="Corps/Yeux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_oeil")
+
+[node name="OeilDroit" type="MeshInstance3D" parent="Corps/Yeux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_oeil")
+
+[node name="Coeur" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.38)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_coeur")
+
+[node name="Queue" type="MeshInstance3D" parent="Corps"]
+cast_shadow = 0
+mesh = ExtResource("8_queue")
+surface_material_override/0 = SubResource("StandardMaterial3D_yeux")
+
+[node name="PoingGauche" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.95, -0.15)
+mesh = ExtResource("7_poing")
+
+[node name="PoingDroit" type="MeshInstance3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.95, -0.15)
+mesh = ExtResource("7_poing")
+
+[node name="Cheveux" type="MeshInstance3D" parent="Corps"]
+cast_shadow = 0
 
 [node name="PointsDeVie" type="Node" parent="."]
 script = ExtResource("3_pv")

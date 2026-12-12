@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://x0y13i4jti5o"]
 
 [ext_resource type="Script" uid="uid://cqqkggpi330nx" path="res://acteurs/effets/effet_ponctuel.gd" id="1_effet"]
+[ext_resource type="Script" uid="uid://lg56roe4i58e" path="res://acteurs/effets/boule_explosion.gd" id="2_boule"]
+[ext_resource type="Mesh" uid="uid://ds6ht3rowv0vd" path="res://modeles/effets/explosion_feu.obj" id="3_forme"]
+[ext_resource type="Shader" uid="uid://nsb4ejx5x6a3" path="res://systemes/visuel/feu.gdshader" id="4_feu"]
 
 [sub_resource type="Gradient" id="Gradient_rond"]
 offsets = PackedFloat32Array(0, 0.35, 1)
@@ -54,6 +57,14 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.4, 1, 1, 1, 0)
 [sub_resource type="Gradient" id="Gradient_braises"]
 offsets = PackedFloat32Array(0, 0.4, 1)
 colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.7, 0.25, 1, 1, 0.3, 0.05, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_feu"]
+render_priority = 0
+shader = ExtResource("4_feu")
+shader_parameter/axe = Vector3(0, 1, 0)
+shader_parameter/cote_chaud = -0.3
+shader_parameter/cote_froid = 1.8
+shader_parameter/ondulation = 0.08
 
 [node name="ImpactFeu" type="Node3D"]
 script = ExtResource("1_effet")
@@ -133,3 +144,10 @@ damping_max = 0.5
 scale_amount_min = 0.12
 scale_amount_max = 0.22
 color_ramp = SubResource("Gradient_braises")
+
+[node name="BouleDeFeu" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("3_forme")
+surface_material_override/0 = SubResource("ShaderMaterial_feu")
+script = ExtResource("2_boule")
+taille = 0.85

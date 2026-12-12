@@ -893,6 +893,18 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`ChiffreDegats.POLICE_UNIQUE`) ou `scale`. Essai d'une vraie partie jouée seule : `godot --headless --fixed-fps 60
   -- --partie-auto` (`outils/essais/partie_auto.gd`, lancé par `Jeu._ready()`), lignes « AUTO » (mémoire par salle).
   Une cible gardée en variable peut être libérée : paramètre `Variant` + `is_instance_valid` avant `as`.
+- Étape 327 : modèles faits avec Blender sur le PC de Nicolas (`outils/modeles/construire_effets.py` → `.obj` SANS matériau
+  dans `modeles/effets/`, `.obj.import` avec `generate_tangents=false`). Feu = shader `systemes/visuel/feu.gdshader`
+  (unshaded : chaleur = face caméra × position le long de `axe`, ondulation des sommets avec `TIME`) sur la boule de
+  feu (`boule_de_feu.tscn`, aussi le Pyromancien) et `BouleExplosion` (`acteurs/effets/boule_explosion.gd`, enfant de
+  `impact_feu.tscn`, suit `EffetPonctuel.taille`). `TourneSurPlace` (`systemes/visuel/tourne_sur_place.gd`) : rotation
+  décorative (orbe d'eau). Élémentaire : `Corps` = roche (origine au sol) + enfants `Yeux`, `Coeur`, `Queue`,
+  `PoingGauche`/`PoingDroit` (même `materiau` que le corps, animés dans `Elementaire._process`), `Cheveux`
+  (`Elementaire.cheveux`, réglé par chaque variante). Spectre : `Corps` = robe à capuche (`Yeux` de la base cachés).
+  Nuage de Kirin : `_ajouter_les_cornes()`, `_attaque_eclair_bleue()`. Hub : `ArbreCompetence`
+  (`niveaux/hub/arbre_competence.gd`, décor, export `Clairiere.arbre` qui réserve sa place).
+  Étape 328 : `Spectre extends Ennemi` (`acteurs/ennemis/spectre.gd`, pose du corps selon `etat` dans `_process`) ;
+  coups verrouillés du maître d'armes = `MenuArmes.COUP_SECRET` (« ??? ») à la place de leur nom.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

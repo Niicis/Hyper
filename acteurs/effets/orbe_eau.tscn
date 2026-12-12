@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://dt72qok4l4bcm" path="res://acteurs/effets/orbe_eau.gd" id="1_script"]
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
 [ext_resource type="Resource" uid="uid://buj0dewi051yc" path="res://donnees/statuts/mouille.tres" id="3_mouille"]
+[ext_resource type="Mesh" uid="uid://1p0p34405wh3" path="res://modeles/effets/orbe_tourbillon.obj" id="4_tourbillon"]
+[ext_resource type="Script" uid="uid://djpp7lek8si6e" path="res://systemes/visuel/tourne_sur_place.gd" id="5_tourne"]
 
 [sub_resource type="Resource" id="Attaque_orbe"]
 script = ExtResource("2_attaque")
@@ -18,15 +20,43 @@ radius = 0.7
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_orbe"]
 transparency = 1
-albedo_color = Color(0.35, 0.7, 1, 0.75)
+albedo_color = Color(0.4, 0.75, 1, 0.5)
+roughness = 0.1
 emission_enabled = true
 emission = Color(0.25, 0.55, 1, 1)
-emission_energy_multiplier = 1.2
+emission_energy_multiplier = 0.8
+rim_enabled = true
+rim = 0.8
+rim_tint = 0.2
 
 [sub_resource type="SphereMesh" id="SphereMesh_orbe"]
 material = SubResource("StandardMaterial3D_orbe")
 radius = 0.35
 height = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tourbillon"]
+albedo_color = Color(0.1, 0.38, 0.95, 1)
+emission_enabled = true
+emission = Color(0.1, 0.35, 0.9, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_reflet"]
+shading_mode = 0
+albedo_color = Color(0.92, 0.98, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_reflet"]
+material = SubResource("StandardMaterial3D_reflet")
+radius = 0.07
+height = 0.14
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_gouttelette"]
+material = SubResource("StandardMaterial3D_orbe")
+radius = 0.06
+height = 0.12
+radial_segments = 10
+rings = 5
 
 [node name="OrbeEau" type="Area3D"]
 script = ExtResource("1_script")
@@ -41,3 +71,34 @@ shape = SubResource("CylinderShape3D_zone")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 cast_shadow = 0
 mesh = SubResource("SphereMesh_orbe")
+
+[node name="Tourbillon" type="MeshInstance3D" parent="Forme"]
+cast_shadow = 0
+mesh = ExtResource("4_tourbillon")
+surface_material_override/0 = SubResource("StandardMaterial3D_tourbillon")
+script = ExtResource("5_tourne")
+vitesse = 160.0
+
+[node name="Reflet" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.16, -0.24)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_reflet")
+
+[node name="Gouttelettes" type="Node3D" parent="Forme"]
+script = ExtResource("5_tourne")
+vitesse = -110.0
+
+[node name="Gouttelette1" type="MeshInstance3D" parent="Forme/Gouttelettes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.12, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_gouttelette")
+
+[node name="Gouttelette2" type="MeshInstance3D" parent="Forme/Gouttelettes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -0.1, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_gouttelette")
+
+[node name="Gouttelette3" type="MeshInstance3D" parent="Forme/Gouttelettes"]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0.18, 0.55)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_gouttelette")

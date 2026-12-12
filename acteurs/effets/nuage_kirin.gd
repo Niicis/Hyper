@@ -23,7 +23,8 @@ enum Etat { PRET, FORMATION, PLUIE, DISSIPATION, ATTENTE }
 
 const NOM_NOEUD: String = "NuageKirin"
 # Le nuage est un peu TRANSPARENT (alpha 0,55, étape 236) : on voit le terrain à travers.
-const COULEUR_NUAGE: Color = Color(0.1, 0.1, 0.15, 0.55)
+# Bleu-gris clair depuis l'étape 327 (modèle choisi par Nicolas, avant : presque noir).
+const COULEUR_NUAGE: Color = Color(0.38, 0.44, 0.62, 0.55)
 const COULEUR_FOUDRE: Color = Color(0.35, 0.65, 1.0)
 const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 const COULEUR_PLUIE: Color = Color(0.6, 0.8, 1.0, 0.5)
@@ -81,6 +82,10 @@ var temps: float = 0.0
 
 var corps: Node3D
 var materiau: StandardMaterial3D
+# L'attaque de l'éclair (pendant qu'il se charge), recopiée en BLEU (étape 327) ; « source_eclair »
+# = l'attaque des réglages dont elle est la copie (une autre carte Kirin peut la changer).
+var eclair_bleu: Attaque
+var source_eclair: Attaque
 var pluie: CPUParticles3D
 var etiquette: Label3D
 
@@ -261,8 +266,19 @@ func _lancer_un_eclair() -> bool:
 	if cible == null:
 		return false
 	eclat = 1.0
-	Eclair.frapper(joueur, cible, reglages.attaque_eclair, global_position + Vector3(0.0, -0.5, 0.0))
+	Eclair.frapper(joueur, cible, _attaque_eclair_bleue(), global_position + Vector3(0.0, -0.5, 0.0))
 	return true
+
+
+# L'attaque de l'éclair des réglages, en bleu comme toute la foudre du nuage (copie faite une fois).
+func _attaque_eclair_bleue() -> Attaque:
+	if reglages.attaque_eclair != source_eclair:
+		source_eclair = reglages.attaque_eclair
+		eclair_bleu = null
+		if source_eclair != null:
+			eclair_bleu = source_eclair.copier()
+			eclair_bleu.couleur = COULEUR_FOUDRE
+	return eclair_bleu
 
 
 # Un gros éclair bleu tombe sur l'ennemi qui a le plus d'ennemis autour de lui, et frappe tous
@@ -409,6 +425,7 @@ func _construire() -> void:
 		bouffee.position = Vector3(valeurs.x, valeurs.y, valeurs.z)
 		bouffee.scale = Vector3.ONE * valeurs.w
 		corps.add_child(bouffee)
+	_ajouter_les_cornes(corps.get_child(0) as Node3D)
 	etiquette = Label3D.new()
 	etiquette.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	etiquette.no_depth_test = true
@@ -419,6 +436,28 @@ func _construire() -> void:
 	add_child(etiquette)
 	pluie = _creer_pluie()
 	add_child(pluie)
+
+
+# Deux petites cornes de Kirin en éclair bleu (étape 327), sur la bouffée du haut (elles suivent
+# donc sa taille et son balancement) : chaque corne = 3 bâtons en zigzag.
+func _ajouter_les_cornes(bouffee: Node3D) -> void:
+	var materiau_corne := StandardMaterial3D.new()
+	materiau_corne.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	materiau_corne.albedo_color = COULEUR_FOUDRE.lightened(0.35)
+	for cote: float in [-1.0, 1.0]:
+		var points: Array[Vector3] = [Vector3(cote * 0.35, 0.8, 0.0), Vector3(cote * 0.5, 1.15, 0.0),
+			Vector3(cote * 0.36, 1.35, 0.0), Vector3(cote * 0.6, 1.8, 0.0)]
+		for i in points.size() - 1:
+			var direction := points[i + 1] - points[i]
+			var baton := BoxMesh.new()
+			baton.size = Vector3(0.09, direction.length() + 0.05, 0.09)
+			var segment := MeshInstance3D.new()
+			segment.mesh = baton
+			segment.material_override = materiau_corne
+			segment.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			segment.basis = Basis(Quaternion(Vector3.UP, direction.normalized()))
+			segment.position = (points[i] + points[i + 1]) * 0.5
+			bouffee.add_child(segment)
 
 
 # La pluie : des gouttes (de fins traits bleus) qui tombent d'une large zone sous le nuage.

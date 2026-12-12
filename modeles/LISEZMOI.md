@@ -98,3 +98,12 @@ Les fichiers d'origine (.gltf) ont été allégés avant d'être ajoutés ici :
 
 Si le fichier du modèle manque ou ne se charge pas, le personnage garde sa forme simple (sa capsule) :
 le jeu marche quand même.
+
+## `effets/` (étape 327)
+Formes faites pour le jeu dans **Blender** par `outils/modeles/construire_effets.py` (sur le PC de Nicolas, où
+Blender est installé : `blender -b --factory-startup --python outils/modeles/construire_effets.py -- <projet>`).
+Des `.obj` SANS matériau (le jeu met les siens) : boule de feu, explosion de feu (shader `systemes/visuel/feu.gdshader`),
+goutte d'eau (Torrent), tourbillon de l'orbe d'eau, élémentaire (corps, poing, queue, chevelures de flammes et
+d'éclairs), spectre (corps à capuche, chaîne) et arbre de compétence (tronc, feuillage, pierres).
+Leurs `.obj.import` ont `generate_tangents=false` (pas de coordonnées de texture).
+
